@@ -121,8 +121,8 @@ public sealed class ExternalDataHub(HttpClient http,DataHubOptions options,Histo
         foreach(var article in articles.EnumerateArray().Take(Math.Clamp(options.MaxNewsPerQuery,1,100)))
         {
             var link=Get(article,"url");if(!Uri.TryCreate(link,UriKind.Absolute,out var uri)||uri.Scheme!="https")continue;
-            var published=Get(article,"seendate");var timestamp=DateTimeOffset.UtcNow;
-            if(DateTimeOffset.TryParseExact(published,"yyyyMMdd'T'HHmmss'Z'",Inv,DateTimeStyles.AssumeUniversal,out var parsed))timestamp=parsed;
+            var published=Get(article,"seendate");var firstSeen=DateTimeOffset.UtcNow;
+            if(!DateTimeOffset.TryParseExact(published,"yyyyMMdd'T'HHmmss'Z'",Inv,DateTimeStyles.AssumeUniversal|DateTimeStyles.AdjustToUniversal,out var timestamp)||timestamp>firstSeen)continue;
             id.Value=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(uri.AbsoluteUri)));title.Value=Get(article,"title")[..Math.Min(Get(article,"title").Length,500)];page.Value=uri.AbsoluteUri;source.Value=Get(article,"domain");pub.Value=timestamp.ToString("O");seen.Value=firstSeen.ToString("O");q.Value=query;
             count+=await cmd.ExecuteNonQueryAsync(ct);
         }

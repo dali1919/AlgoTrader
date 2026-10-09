@@ -46,7 +46,7 @@ try
     if((await adapter.ReadDocumentsAsync(new(2020,1,3,2,0,0,TimeSpan.FromHours(2)),10,CancellationToken.None)).Length!=1)throw new Exception("UTC as-of query failed");
     var budget=new SqliteStore(dbPath);await budget.InitializeAsync(CancellationToken.None);
     var quota=new MonthlyDocumentQuota("Data Source="+dbPath,new DocumentFilterOptions{MaximumDocumentsPerMonth=1});await quota.InitializeAsync(CancellationToken.None);
-    var fake=new FakeExtractor();var analysis=new DocumentAnalysisService(fake,budget,quota,"Data Source="+dbPath);
+    var fake=new FakeExtractor();var analysis=new DocumentAnalysisService(fake,budget,quota,new SqliteExtractionCache("Data Source="+dbPath));
     await analysis.AnalyzeAsync(source,CancellationToken.None);
     await analysis.AnalyzeAsync(source with {Id="different-id",Url="https://other.example.org"},CancellationToken.None);
     if(fake.Calls!=1||await quota.GetUsedAsync(CancellationToken.None)!=1)throw new Exception("Cache charged twice for same model/content");

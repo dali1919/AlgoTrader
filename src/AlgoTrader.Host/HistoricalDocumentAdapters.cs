@@ -8,21 +8,16 @@ using AlgoTrader.Prediction;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
-
-public sealed record ArchiveImportRequest(DateOnly From, DateOnly To, int MaxDays = 7, int MaxRowsPerDay = 10000);
-public sealed record ArchiveImportResult(int Days, int Imported, int Skipped, string[] Errors);
-public sealed record CrawlLookupRequest(string Url, int MaxIndexes = 4);
-public sealed record CrawlCapture(string Url, DateTimeOffset CapturedAt, string Crawl, string Digest, string WarcFile, long Offset, long Length);
-
 // GDELT v1 daily export is a bounded, public historical feed. It does not contain article bodies.
 // Its DATEADDED is the earliest defensible availability bound, not the historical event's SQLDATE.
 public sealed class HistoricalDocumentAdapters(HttpClient http, string connection, ILogger<HistoricalDocumentAdapters> logger)
 {
-    private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
-    private readonly SemaphoreSlim gate = new(1, 1);
+    private static readonly CultureInfo _inv = CultureInfo.InvariantCulture;
+    private readonly SemaphoreSlim _gate = new(1, 1);
     public async Task InitializeAsync(CancellationToken ct)
     {
-        await using var db = new SqliteConnection(connection); await db.OpenAsync(ct);
+        await using var db = new SqliteConnection(connection);
+        await db.OpenAsync(ct);
         await using var cmd = db.CreateCommand();
         cmd.CommandText = """
             CREATE TABLE IF NOT EXISTS historical_documents (
@@ -38,111 +33,250 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
             """;
         await cmd.ExecuteNonQueryAsync(ct);
     }
+
     public async Task<ArchiveImportResult> ImportGdeltDailyAsync(ArchiveImportRequest req, CancellationToken ct)
     {
-        if (req.To < req.From || req.MaxDays is < 1 or > 31 || req.MaxRowsPerDay is < 1 or > 100000 || req.From < new DateOnly(2013,4,1) || req.To > DateOnly.FromDateTime(DateTime.UtcNow))
+        if (req.To < req.From || req.MaxDays is < 1 or > 31 || req.MaxRowsPerDay is < 1 or > 100000 || req.From < new DateOnly(2013, 4, 1) || req.To > DateOnly.FromDateTime(DateTime.UtcNow))
+        {
             throw new ArgumentException("Invalid GDELT daily archive bounds");
-        if (req.To.DayNumber - req.From.DayNumber + 1 > req.MaxDays) throw new ArgumentException("Requested window exceeds MaxDays");
-        if (!await gate.WaitAsync(0,ct)) throw new InvalidOperationException("Archive import already running");
-        var errors = new List<string>(); int count = 0, skipped = 0, days = 0;
+        }
+
+        if (req.To.DayNumber - req.From.DayNumber + 1 > req.MaxDays)
+        {
+            throw new ArgumentException("Requested window exceeds MaxDays");
+        }
+
+        if (!await _gate.WaitAsync(0, ct))
+        {
+            throw new InvalidOperationException("Archive import already running");
+        }
+
+        var errors = new List<string>();
+        int count = 0, skipped = 0, days = 0;
         try
         {
             for (var day = req.From; day <= req.To; day = day.AddDays(1))
             {
-                ct.ThrowIfCancellationRequested(); days++;
+                ct.ThrowIfCancellationRequested();
+                days++;
                 try
                 {
                     var uri = $"https://data.gdeltproject.org/events/{day:yyyyMMdd}.export.CSV.zip";
-                    using var response = await http.GetAsync(uri,HttpCompletionOption.ResponseHeadersRead,ct);
+                    using var response = await http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, ct);
                     response.EnsureSuccessStatusCode();
                     // Bound compressed bytes to prevent excessive memory use.
-                    if (response.Content.Headers.ContentLength is > 35_000_000) throw new InvalidDataException("Archive exceeds compressed size cap");
+                    if (response.Content.Headers.ContentLength is > 35_000_000)
+                    {
+                        throw new InvalidDataException("Archive exceeds compressed size cap");
+                    }
+
                     await using var input = await response.Content.ReadAsStreamAsync(ct);
                     using var bounded = new MemoryStream();
-                    var buffer = new byte[81920]; int n;
-                    while ((n = await input.ReadAsync(buffer,ct)) > 0) { if (bounded.Length + n > 35_000_000) throw new InvalidDataException("Archive exceeds size cap"); await bounded.WriteAsync(buffer.AsMemory(0,n),ct); }
-                    bounded.Position = 0;
-                    using var zip = new ZipArchive(bounded,ZipArchiveMode.Read,leaveOpen:true);
-                    var entry = zip.Entries.FirstOrDefault(e=>e.FullName.EndsWith(".CSV",StringComparison.OrdinalIgnoreCase));
-                    if (entry is null || entry.Length > 400_000_000) throw new InvalidDataException("Missing or oversized GDELT CSV");
-                    await using var data = entry.Open(); using var reader = new StreamReader(data,Encoding.UTF8);
-                    await using var db = new SqliteConnection(connection); await db.OpenAsync(ct);
-                    await using var tx = (SqliteTransaction)await db.BeginTransactionAsync(ct);
-                    await using var cmd = db.CreateCommand(); cmd.Transaction=tx;
-                    cmd.CommandText="INSERT OR IGNORE INTO historical_documents(id,provider,source_url,published_at,first_available_at,discovered_at,text,publisher,verified) VALUES($id,'gdelt-events',$url,$published,$available,$discovered,$text,'GDELT',0)";
-                    foreach(var key in new[]{"$id","$url","$published","$available","$discovered","$text"})cmd.Parameters.AddWithValue(key,"");
-                    cmd.Prepare();
-                    int dayCount=0;
-                    for(int i=0;i<req.MaxRowsPerDay;i++)
+                    var buffer = new byte[81920];
+                    int n;
+                    while ((n = await input.ReadAsync(buffer, ct)) > 0)
                     {
-                        var line = await reader.ReadLineAsync(ct); if(line is null)break;
-                        var cols=line.Split('\t');
+                        if (bounded.Length + n > 35_000_000)
+                        {
+                            throw new InvalidDataException("Archive exceeds size cap");
+                        }
+
+                        await bounded.WriteAsync(buffer.AsMemory(0, n), ct);
+                    }
+
+                    bounded.Position = 0;
+                    using var zip = new ZipArchive(bounded, ZipArchiveMode.Read, leaveOpen: true);
+                    var entry = zip.Entries.FirstOrDefault(e => e.FullName.EndsWith(".CSV", StringComparison.OrdinalIgnoreCase));
+                    if (entry is null || entry.Length > 400_000_000)
+                    {
+                        throw new InvalidDataException("Missing or oversized GDELT CSV");
+                    }
+
+                    await using var data = entry.Open();
+                    using var reader = new StreamReader(data, Encoding.UTF8);
+                    await using var db = new SqliteConnection(connection);
+                    await db.OpenAsync(ct);
+                    await using var tx = (SqliteTransaction)await db.BeginTransactionAsync(ct);
+                    await using var cmd = db.CreateCommand();
+                    cmd.Transaction = tx;
+                    cmd.CommandText = "INSERT OR IGNORE INTO historical_documents(id,provider,source_url,published_at,first_available_at,discovered_at,text,publisher,verified) VALUES($id,'gdelt-events',$url,$published,$available,$discovered,$text,'GDELT',0)";
+                    foreach (var key in new[]
+                    {
+                        "$id",
+                        "$url",
+                        "$published",
+                        "$available",
+                        "$discovered",
+                        "$text"
+                    }
+
+                    )
+                    {
+                        cmd.Parameters.AddWithValue(key, "");
+                    }
+
+                    cmd.Prepare();
+                    int dayCount = 0;
+                    for (int i = 0; i < req.MaxRowsPerDay; i++)
+                    {
+                        var line = await reader.ReadLineAsync(ct);
+                        if (line is null)
+                        {
+                            break;
+                        }
+
+                        var cols = line.Split('\t');
                         // GDELT 1.0: id=0, SQLDATE=1, Actor1Name=6, Actor2Name=16, EventCode=26,
                         // Goldstein=30, NumMentions=31, AvgTone=34, DATEADDED=59, SOURCEURL=60.
-                        if(cols.Length<61 || !DateTime.TryParseExact(cols[59],"yyyyMMdd",Inv,DateTimeStyles.None,out var added) ||
-                           !DateTime.TryParseExact(cols[1],"yyyyMMdd",Inv,DateTimeStyles.None,out var eventDay) ||
-                           !Uri.TryCreate(cols[60],UriKind.Absolute,out var source) || source.Scheme is not ("https" or "http")) {skipped++;continue;}
+                        if (cols.Length < 61 || !DateTime.TryParseExact(cols[59], "yyyyMMdd", _inv, DateTimeStyles.None, out var added) || !DateTime.TryParseExact(cols[1], "yyyyMMdd", _inv, DateTimeStyles.None, out var eventDay) || !Uri.TryCreate(cols[60], UriKind.Absolute, out var source) || source.Scheme is not ("https" or "http"))
+                        {
+                            skipped++;
+                            continue;
+                        }
+
                         // DATEADDED only gives day granularity: 23:59:59Z is a conservative bound.
-                        var available=new DateTimeOffset(added.Date.AddDays(1).AddTicks(-1),TimeSpan.Zero);
-                        var eventDate=new DateTimeOffset(eventDay.Date,TimeSpan.Zero);
-                        if(eventDate>available) {skipped++;continue;}
-                        var text=$"actor1:{cols[6]} actor2:{cols[16]} event_code:{cols[26]} goldstein:{cols[30]} mentions:{cols[31]} tone:{cols[34]}";
-                        cmd.Parameters["$id"].Value=cols[0];cmd.Parameters["$url"].Value=source.AbsoluteUri;
-                        cmd.Parameters["$published"].Value=available.ToString("O"); // event date is NOT article publication date
-                        cmd.Parameters["$available"].Value=available.ToString("O");cmd.Parameters["$discovered"].Value=DateTimeOffset.UtcNow.ToString("O");
-                        cmd.Parameters["$text"].Value=text[..Math.Min(text.Length,4000)];
-                        dayCount+=await cmd.ExecuteNonQueryAsync(ct);
+                        var available = new DateTimeOffset(added.Date.AddDays(1).AddTicks(-1), TimeSpan.Zero);
+                        var eventDate = new DateTimeOffset(eventDay.Date, TimeSpan.Zero);
+                        if (eventDate > available)
+                        {
+                            skipped++;
+                            continue;
+                        }
+
+                        var text = $"actor1:{cols[6]} actor2:{cols[16]} event_code:{cols[26]} goldstein:{cols[30]} mentions:{cols[31]} tone:{cols[34]}";
+                        cmd.Parameters["$id"].Value = cols[0];
+                        cmd.Parameters["$url"].Value = source.AbsoluteUri;
+                        cmd.Parameters["$published"].Value = available.ToString("O"); // event date is NOT article publication date
+                        cmd.Parameters["$available"].Value = available.ToString("O");
+                        cmd.Parameters["$discovered"].Value = DateTimeOffset.UtcNow.ToString("O");
+                        cmd.Parameters["$text"].Value = text[..Math.Min(text.Length, 4000)];
+                        dayCount += await cmd.ExecuteNonQueryAsync(ct);
                     }
-                    await tx.CommitAsync(ct);count+=dayCount;
+
+                    await tx.CommitAsync(ct);
+                    count += dayCount;
                 }
-                catch(OperationCanceledException) when(ct.IsCancellationRequested){throw;}
-                catch(Exception ex){logger.LogWarning(ex,"GDELT daily archive failed {Day}",day);errors.Add($"{day:yyyy-MM-dd}: {ex.Message}");}
+                catch (OperationCanceledException) when (ct.IsCancellationRequested)
+                {
+                    throw;
+                }
+                catch (Exception ex)
+                {
+                    logger.LogWarning(ex, "GDELT daily archive failed {Day}", day);
+                    errors.Add($"{day:yyyy-MM-dd}: {ex.Message}");
+                }
             }
-            return new(days,count,skipped,errors.ToArray());
+
+            return new(days, count, skipped, errors.ToArray());
         }
-        finally{gate.Release();}
+        finally
+        {
+            _gate.Release();
+        }
     }
-    public async Task<CrawlCapture[]> FindCommonCrawlCapturesAsync(CrawlLookupRequest request,CancellationToken ct)
+
+    public async Task<CrawlCapture[]> FindCommonCrawlCapturesAsync(CrawlLookupRequest request, CancellationToken ct)
     {
-        if(!Uri.TryCreate(request.Url,UriKind.Absolute,out var target)||target.Scheme!="https"||request.MaxIndexes is < 1 or > 12 || target.Host is "localhost" or "127.0.0.1")
+        if (!Uri.TryCreate(request.Url, UriKind.Absolute, out var target) || target.Scheme != "https" || request.MaxIndexes is < 1 or > 12 || target.Host is "localhost" or "127.0.0.1")
+        {
             throw new ArgumentException("An external HTTPS URL and 1-12 indexes are required");
-        using var indexesResponse=await http.GetAsync("https://index.commoncrawl.org/collinfo.json",ct);indexesResponse.EnsureSuccessStatusCode();
-        using var indexes=JsonDocument.Parse(await indexesResponse.Content.ReadAsStringAsync(ct));
-        var captures=new List<CrawlCapture>();
-        foreach(var item in indexes.RootElement.EnumerateArray().Take(request.MaxIndexes))
+        }
+
+        using var indexesResponse = await http.GetAsync("https://index.commoncrawl.org/collinfo.json", ct);
+        indexesResponse.EnsureSuccessStatusCode();
+        using var indexes = JsonDocument.Parse(await indexesResponse.Content.ReadAsStringAsync(ct));
+        var captures = new List<CrawlCapture>();
+        foreach (var item in indexes.RootElement.EnumerateArray().Take(request.MaxIndexes))
         {
             ct.ThrowIfCancellationRequested();
-            if(!item.TryGetProperty("cdx-api",out var api)||!item.TryGetProperty("id",out var name))continue;
-            var endpoint=api.GetString();if(!Uri.TryCreate(endpoint,UriKind.Absolute,out var apiUri)||apiUri.Host!="index.commoncrawl.org"||apiUri.Scheme!="https")continue;
-            var url=endpoint+"?url="+Uri.EscapeDataString(target.AbsoluteUri)+"&output=json&filter=status:200";
-            using var resp=await http.GetAsync(url,ct);
-            if(resp.StatusCode==System.Net.HttpStatusCode.NotFound)continue;
-            resp.EnsureSuccessStatusCode();
-            var payload=await resp.Content.ReadAsStringAsync(ct);
-            foreach(var line in payload.Split('\n',StringSplitOptions.RemoveEmptyEntries).Take(100))
+            if (!item.TryGetProperty("cdx-api", out var api) || !item.TryGetProperty("id", out var name))
             {
-                using var row=JsonDocument.Parse(line);var r=row.RootElement;
-                string Get(string key)=>r.TryGetProperty(key,out var v)?v.ToString():"";
-                if(!DateTimeOffset.TryParseExact(Get("timestamp"),"yyyyMMddHHmmss",Inv,DateTimeStyles.AssumeUniversal,out var captured)||
-                    !long.TryParse(Get("offset"),out var offset)||!long.TryParse(Get("length"),out var length)||length<1||length>20_000_000)continue;
-                captures.Add(new(Get("url"),captured,name.GetString()??"",Get("digest"),Get("filename"),offset,length));
+                continue;
+            }
+
+            var endpoint = api.GetString();
+            if (!Uri.TryCreate(endpoint, UriKind.Absolute, out var apiUri) || apiUri.Host != "index.commoncrawl.org" || apiUri.Scheme != "https")
+            {
+                continue;
+            }
+
+            var url = endpoint + "?url=" + Uri.EscapeDataString(target.AbsoluteUri) + "&output=json&filter=status:200";
+            using var resp = await http.GetAsync(url, ct);
+            if (resp.StatusCode == System.Net.HttpStatusCode.NotFound)
+            {
+                continue;
+            }
+
+            resp.EnsureSuccessStatusCode();
+            var payload = await resp.Content.ReadAsStringAsync(ct);
+            foreach (var line in payload.Split('\n', StringSplitOptions.RemoveEmptyEntries).Take(100))
+            {
+                using var row = JsonDocument.Parse(line);
+                var r = row.RootElement;
+                string Get(string key) => r.TryGetProperty(key, out var v) ? v.ToString() : "";
+                if (!DateTimeOffset.TryParseExact(Get("timestamp"), "yyyyMMddHHmmss", _inv, DateTimeStyles.AssumeUniversal, out var captured) || !long.TryParse(Get("offset"), out var offset) || !long.TryParse(Get("length"), out var length) || length < 1 || length > 20_000_000)
+                {
+                    continue;
+                }
+
+                captures.Add(new(Get("url"), captured, name.GetString() ?? "", Get("digest"), Get("filename"), offset, length));
             }
         }
-        await using var db=new SqliteConnection(connection);await db.OpenAsync(ct);
-        await using var tx=(SqliteTransaction)await db.BeginTransactionAsync(ct);
-        await using var cmd=db.CreateCommand();cmd.Transaction=tx;
-        cmd.CommandText="INSERT OR IGNORE INTO commoncrawl_captures(url,crawl,captured_at,digest,warc_file,offset,length) VALUES($u,$c,$t,$d,$f,$o,$l)";
-        foreach(var key in new[]{"$u","$c","$t","$d","$f","$o","$l"})cmd.Parameters.AddWithValue(key,"");cmd.Prepare();
-        foreach(var c in captures){cmd.Parameters["$u"].Value=c.Url;cmd.Parameters["$c"].Value=c.Crawl;cmd.Parameters["$t"].Value=c.CapturedAt.ToString("O");cmd.Parameters["$d"].Value=c.Digest;cmd.Parameters["$f"].Value=c.WarcFile;cmd.Parameters["$o"].Value=c.Offset;cmd.Parameters["$l"].Value=c.Length;await cmd.ExecuteNonQueryAsync(ct);}
-        await tx.CommitAsync(ct);return captures.ToArray();
+
+        await using var db = new SqliteConnection(connection);
+        await db.OpenAsync(ct);
+        await using var tx = (SqliteTransaction)await db.BeginTransactionAsync(ct);
+        await using var cmd = db.CreateCommand();
+        cmd.Transaction = tx;
+        cmd.CommandText = "INSERT OR IGNORE INTO commoncrawl_captures(url,crawl,captured_at,digest,warc_file,offset,length) VALUES($u,$c,$t,$d,$f,$o,$l)";
+        foreach (var key in new[]
+        {
+            "$u",
+            "$c",
+            "$t",
+            "$d",
+            "$f",
+            "$o",
+            "$l"
+        }
+
+        )
+        {
+            cmd.Parameters.AddWithValue(key, "");
+        }
+
+        cmd.Prepare();
+        foreach (var c in captures)
+        {
+            cmd.Parameters["$u"].Value = c.Url;
+            cmd.Parameters["$c"].Value = c.Crawl;
+            cmd.Parameters["$t"].Value = c.CapturedAt.ToString("O");
+            cmd.Parameters["$d"].Value = c.Digest;
+            cmd.Parameters["$f"].Value = c.WarcFile;
+            cmd.Parameters["$o"].Value = c.Offset;
+            cmd.Parameters["$l"].Value = c.Length;
+            await cmd.ExecuteNonQueryAsync(ct);
+        }
+
+        await tx.CommitAsync(ct);
+        return captures.ToArray();
     }
-    public async Task<ResearchDocument[]> ReadDocumentsAsync(DateTimeOffset asOf,int limit,CancellationToken ct)
+
+    public async Task<ResearchDocument[]> ReadDocumentsAsync(DateTimeOffset asOf, int limit, CancellationToken ct)
     {
-        await using var db=new SqliteConnection(connection);await db.OpenAsync(ct);
-        await using var cmd=db.CreateCommand();cmd.CommandText="SELECT id,source_url,published_at,first_available_at,text,publisher FROM historical_documents WHERE first_available_at <= $asof ORDER BY first_available_at DESC LIMIT $limit";
-        cmd.Parameters.AddWithValue("$asof",asOf.ToUniversalTime().ToString("O"));cmd.Parameters.AddWithValue("$limit",Math.Clamp(limit,1,10000));
-        var list=new List<ResearchDocument>();await using var r=await cmd.ExecuteReaderAsync(ct);
-        while(await r.ReadAsync(ct))list.Add(new(r.GetString(0),r.GetString(1),DateTimeOffset.Parse(r.GetString(2),Inv),DateTimeOffset.Parse(r.GetString(3),Inv),r.GetString(4),r.GetString(5),false));
+        await using var db = new SqliteConnection(connection);
+        await db.OpenAsync(ct);
+        await using var cmd = db.CreateCommand();
+        cmd.CommandText = "SELECT id,source_url,published_at,first_available_at,text,publisher FROM historical_documents WHERE first_available_at <= $asof ORDER BY first_available_at DESC LIMIT $limit";
+        cmd.Parameters.AddWithValue("$asof", asOf.ToUniversalTime().ToString("O"));
+        cmd.Parameters.AddWithValue("$limit", Math.Clamp(limit, 1, 10000));
+        var list = new List<ResearchDocument>();
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        while (await r.ReadAsync(ct))
+        {
+            list.Add(new(r.GetString(0), r.GetString(1), DateTimeOffset.Parse(r.GetString(2), _inv), DateTimeOffset.Parse(r.GetString(3), _inv), r.GetString(4), r.GetString(5), false));
+        }
+
         return list.ToArray();
     }
 }

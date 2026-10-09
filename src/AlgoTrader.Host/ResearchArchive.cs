@@ -4,20 +4,16 @@ using System.Text;
 using System.Text.Json;
 using AlgoTrader.Prediction;
 using Microsoft.Data.Sqlite;
+
 namespace AlgoTrader.HostV6;
-
-public sealed record ArchiveCoverage(int Available, int Selected, string[] EmptyMonths, bool Truncated, int MetadataExcluded);
-public sealed record ArchiveDataset(ResearchDocument[] Documents, ArchiveCoverage Coverage);
-public sealed record DocumentSnapshot(string Id, string SourceUrl, string Text, string Publisher,
-    DateTimeOffset PublishedAt, DateTimeOffset FirstAvailableAt, DateTimeOffset CollectedAt,
-    string AvailabilityBasis, string[]? RelatedSymbols = null, EvidenceClaim[]? Claims = null, string Kind = "article");
-
 public sealed class ResearchArchive(string connection)
 {
     public async Task InitializeAsync(CancellationToken ct)
     {
-        await using var db=new SqliteConnection(connection);await db.OpenAsync(ct);
-        await using var cmd=db.CreateCommand();cmd.CommandText="""
+        await using var db = new SqliteConnection(connection);
+        await db.OpenAsync(ct);
+        await using var cmd = db.CreateCommand();
+        cmd.CommandText = """
             CREATE TABLE IF NOT EXISTS document_snapshots(
               id TEXT PRIMARY KEY,source_url TEXT NOT NULL,text TEXT NOT NULL,publisher TEXT NOT NULL,
               published_at TEXT NOT NULL,available_at TEXT NOT NULL,collected_at TEXT NOT NULL,
@@ -27,58 +23,93 @@ public sealed class ResearchArchive(string connection)
             """;
         await cmd.ExecuteNonQueryAsync(ct);
     }
-    public async Task SaveAnalyzedAsync(string id,AlgoTrader.Domain.SourceDocument document,EvidenceClaim[] claims,CancellationToken ct)
+
+    public async Task SaveAnalyzedAsync(string id, AlgoTrader.Domain.SourceDocument document, EvidenceClaim[] claims, CancellationToken ct)
     {
-        await using var db=new SqliteConnection(connection);await db.OpenAsync(ct);
-        await using var cmd=db.CreateCommand();cmd.CommandText="SELECT COUNT(*) FROM document_snapshots WHERE id=$id";cmd.Parameters.AddWithValue("$id",id);
-        if(Convert.ToInt32(await cmd.ExecuteScalarAsync(ct))>0)return;
-        var now=DateTimeOffset.UtcNow;
-        await SaveAsync(new(id,document.Url,document.Text,new Uri(document.Url).Host,document.FirstSeenAt,now,now,"live-collection",Claims:claims),ct);
+        await using var db = new SqliteConnection(connection);
+        await db.OpenAsync(ct);
+        await using var cmd = db.CreateCommand();
+        cmd.CommandText = "SELECT COUNT(*) FROM document_snapshots WHERE id=$id";
+        cmd.Parameters.AddWithValue("$id", id);
+        if (Convert.ToInt32(await cmd.ExecuteScalarAsync(ct)) > 0)
+        {
+            return;
+        }
+
+        var now = DateTimeOffset.UtcNow;
+        await SaveAsync(new(id, document.Url, document.Text, new Uri(document.Url).Host, document.FirstSeenAt, now, now, "live-collection", Claims: claims), ct);
     }
-    public async Task SaveAsync(DocumentSnapshot snapshot,CancellationToken ct)
+
+    public async Task SaveAsync(DocumentSnapshot snapshot, CancellationToken ct)
     {
-        if(snapshot.CollectedAt<snapshot.FirstAvailableAt || snapshot.FirstAvailableAt<snapshot.PublishedAt ||
-           snapshot.CollectedAt>DateTimeOffset.UtcNow.AddMinutes(1) ||
-           snapshot.AvailabilityBasis is not ("live-collection" or "archive-capture" or "provider-timestamp") ||
-           snapshot.Kind is not ("article" or "news-title" or "gdelt-metadata") ||
-           (snapshot.AvailabilityBasis=="live-collection" && snapshot.FirstAvailableAt!=snapshot.CollectedAt))
+        if (snapshot.CollectedAt < snapshot.FirstAvailableAt || snapshot.FirstAvailableAt < snapshot.PublishedAt || snapshot.CollectedAt > DateTimeOffset.UtcNow.AddMinutes(1) || snapshot.AvailabilityBasis is not ("live-collection" or "archive-capture" or "provider-timestamp") || snapshot.Kind is not ("article" or "news-title" or "gdelt-metadata") || (snapshot.AvailabilityBasis == "live-collection" && snapshot.FirstAvailableAt != snapshot.CollectedAt))
+        {
             throw new ArgumentException("Invalid snapshot provenance");
-        ResearchSignalExtractor.Validate([new(snapshot.Id,snapshot.SourceUrl,snapshot.PublishedAt,snapshot.FirstAvailableAt,
-            snapshot.Text,snapshot.Publisher,false,snapshot.RelatedSymbols,snapshot.Kind,snapshot.Claims)]);
-        await using var db=new SqliteConnection(connection);await db.OpenAsync(ct);
-        await using var cmd=db.CreateCommand();cmd.CommandText="""
+        }
+
+        ResearchSignalExtractor.Validate([new(snapshot.Id, snapshot.SourceUrl, snapshot.PublishedAt, snapshot.FirstAvailableAt, snapshot.Text, snapshot.Publisher, false, snapshot.RelatedSymbols, snapshot.Kind, snapshot.Claims)]);
+        await using var db = new SqliteConnection(connection);
+        await db.OpenAsync(ct);
+        await using var cmd = db.CreateCommand();
+        cmd.CommandText = """
             INSERT INTO document_snapshots VALUES($id,$url,$text,$publisher,$published,$available,$collected,$basis,$hash,$symbols,$claims,$kind)
             ON CONFLICT(id) DO NOTHING;
             """;
-        var hash=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(snapshot.Text)));
-        foreach(var (key,value) in new (string,object)[]{("$id",snapshot.Id),("$url",snapshot.SourceUrl),("$text",snapshot.Text),
-            ("$publisher",snapshot.Publisher),("$published",snapshot.PublishedAt.ToUniversalTime().ToString("O")),
-            ("$available",snapshot.FirstAvailableAt.ToUniversalTime().ToString("O")),("$collected",snapshot.CollectedAt.ToUniversalTime().ToString("O")),
-            ("$basis",snapshot.AvailabilityBasis),("$hash",hash),("$symbols",JsonSerializer.Serialize(snapshot.RelatedSymbols??[])),
-            ("$claims",JsonSerializer.Serialize(snapshot.Claims??[])),("$kind",snapshot.Kind)})cmd.Parameters.AddWithValue(key,value);
-        var inserted=await cmd.ExecuteNonQueryAsync(ct);
-        if(inserted==0)
+        var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(snapshot.Text)));
+        foreach (var (key, value) in new (string, object)[]
         {
-            cmd.Parameters.Clear();cmd.CommandText="SELECT content_hash || '|' || available_at || '|' || claims_json || '|' || symbols_json || '|' || source_url || '|' || publisher || '|' || published_at || '|' || collected_at || '|' || availability_basis || '|' || kind FROM document_snapshots WHERE id=$id";
-            cmd.Parameters.AddWithValue("$id",snapshot.Id);
-            var expected=hash+"|"+snapshot.FirstAvailableAt.ToUniversalTime().ToString("O")+"|"+JsonSerializer.Serialize(snapshot.Claims??[])+"|"+JsonSerializer.Serialize(snapshot.RelatedSymbols??[])+"|"+snapshot.SourceUrl+"|"+snapshot.Publisher+"|"+snapshot.PublishedAt.ToUniversalTime().ToString("O")+"|"+snapshot.CollectedAt.ToUniversalTime().ToString("O")+"|"+snapshot.AvailabilityBasis+"|"+snapshot.Kind;
-            if((string?)await cmd.ExecuteScalarAsync(ct)!=expected)throw new InvalidOperationException("Snapshot IDs are immutable; use a new version ID");
+            ("$id", snapshot.Id),
+            ("$url", snapshot.SourceUrl),
+            ("$text", snapshot.Text),
+            ("$publisher", snapshot.Publisher),
+            ("$published", snapshot.PublishedAt.ToUniversalTime().ToString("O")),
+            ("$available", snapshot.FirstAvailableAt.ToUniversalTime().ToString("O")),
+            ("$collected", snapshot.CollectedAt.ToUniversalTime().ToString("O")),
+            ("$basis", snapshot.AvailabilityBasis),
+            ("$hash", hash),
+            ("$symbols", JsonSerializer.Serialize(snapshot.RelatedSymbols ?? [])),
+            ("$claims", JsonSerializer.Serialize(snapshot.Claims ?? [])),
+            ("$kind", snapshot.Kind)
+        }
+
+        )
+        {
+            cmd.Parameters.AddWithValue(key, value);
+        }
+
+        var inserted = await cmd.ExecuteNonQueryAsync(ct);
+        if (inserted == 0)
+        {
+            cmd.Parameters.Clear();
+            cmd.CommandText = "SELECT content_hash || '|' || available_at || '|' || claims_json || '|' || symbols_json || '|' || source_url || '|' || publisher || '|' || published_at || '|' || collected_at || '|' || availability_basis || '|' || kind FROM document_snapshots WHERE id=$id";
+            cmd.Parameters.AddWithValue("$id", snapshot.Id);
+            var expected = hash + "|" + snapshot.FirstAvailableAt.ToUniversalTime().ToString("O") + "|" + JsonSerializer.Serialize(snapshot.Claims ?? []) + "|" + JsonSerializer.Serialize(snapshot.RelatedSymbols ?? []) + "|" + snapshot.SourceUrl + "|" + snapshot.Publisher + "|" + snapshot.PublishedAt.ToUniversalTime().ToString("O") + "|" + snapshot.CollectedAt.ToUniversalTime().ToString("O") + "|" + snapshot.AvailabilityBasis + "|" + snapshot.Kind;
+            if ((string?)await cmd.ExecuteScalarAsync(ct) != expected)
+            {
+                throw new InvalidOperationException("Snapshot IDs are immutable; use a new version ID");
+            }
         }
     }
-    public async Task<ArchiveDataset> ReadWindowAsync(DateTimeOffset from,DateTimeOffset to,int limit,CancellationToken ct)
+
+    public async Task<ArchiveDataset> ReadWindowAsync(DateTimeOffset from, DateTimeOffset to, int limit, CancellationToken ct)
     {
-        if(from>to || limit is <1 or >100000)throw new ArgumentException("Invalid research window");
-        await using var db=new SqliteConnection(connection);await db.OpenAsync(ct);
-        await using var cmd=db.CreateCommand();
+        if (from > to || limit is < 1 or > 100000)
+        {
+            throw new ArgumentException("Invalid research window");
+        }
+
+        await using var db = new SqliteConnection(connection);
+        await db.OpenAsync(ct);
+        await using var cmd = db.CreateCommand();
         // Rank round-robin by month, so bounded reads retain early periods instead of only latest news.
-        const string union="""
+        const string union = """
             SELECT id,source_url,published_at,available_at,text,publisher,kind,symbols_json,claims_json FROM document_snapshots
             UNION ALL
             SELECT id,source_url,published_at,first_available_at,text,publisher,
               CASE WHEN provider='gdelt-events' THEN 'gdelt-metadata' ELSE 'article' END,'[]','[]'
             FROM historical_documents WHERE id NOT IN (SELECT id FROM document_snapshots)
             """;
-        cmd.CommandText=$"""
+        cmd.CommandText = $"""
             WITH docs AS ({union}), eligible AS (
               SELECT *,substr(available_at,1,7) AS month FROM docs
               WHERE available_at>=$from AND available_at<=$to
@@ -87,20 +118,32 @@ public sealed class ResearchArchive(string connection)
             SELECT id,source_url,published_at,available_at,text,publisher,kind,symbols_json,claims_json,
               (SELECT COUNT(*) FROM eligible) FROM ranked ORDER BY rank,month,id LIMIT $limit
             """;
-        cmd.Parameters.AddWithValue("$from",from.ToUniversalTime().ToString("O"));cmd.Parameters.AddWithValue("$to",to.ToUniversalTime().ToString("O"));cmd.Parameters.AddWithValue("$limit",limit);
-        var documents=new List<ResearchDocument>();int available=0;
-        await using(var reader=await cmd.ExecuteReaderAsync(ct))while(await reader.ReadAsync(ct))
+        cmd.Parameters.AddWithValue("$from", from.ToUniversalTime().ToString("O"));
+        cmd.Parameters.AddWithValue("$to", to.ToUniversalTime().ToString("O"));
+        cmd.Parameters.AddWithValue("$limit", limit);
+        var documents = new List<ResearchDocument>();
+        int available = 0;
+        await using (var reader = await cmd.ExecuteReaderAsync(ct))
         {
-            documents.Add(new(reader.GetString(0),reader.GetString(1),DateTimeOffset.Parse(reader.GetString(2),CultureInfo.InvariantCulture),
-                DateTimeOffset.Parse(reader.GetString(3),CultureInfo.InvariantCulture),reader.GetString(4),reader.GetString(5),false,
-                JsonSerializer.Deserialize<string[]>(reader.GetString(7)),reader.GetString(6),JsonSerializer.Deserialize<EvidenceClaim[]>(reader.GetString(8))));
-            available=reader.GetInt32(9);
+            while (await reader.ReadAsync(ct))
+            {
+                documents.Add(new(reader.GetString(0), reader.GetString(1), DateTimeOffset.Parse(reader.GetString(2), CultureInfo.InvariantCulture), DateTimeOffset.Parse(reader.GetString(3), CultureInfo.InvariantCulture), reader.GetString(4), reader.GetString(5), false, JsonSerializer.Deserialize<string[]>(reader.GetString(7)), reader.GetString(6), JsonSerializer.Deserialize<EvidenceClaim[]>(reader.GetString(8))));
+                available = reader.GetInt32(9);
+            }
         }
-        cmd.CommandText=$"WITH docs AS ({union}) SELECT COUNT(*) FROM docs WHERE kind='gdelt-metadata' AND available_at BETWEEN $from AND $to";
-        int excluded=Convert.ToInt32(await cmd.ExecuteScalarAsync(ct));
-        var months=documents.Select(d=>d.FirstSeenAt.ToUniversalTime().ToString("yyyy-MM")).ToHashSet();var empty=new List<string>();
-        for(var m=new DateTime(from.UtcDateTime.Year,from.UtcDateTime.Month,1);m<=to.UtcDateTime;m=m.AddMonths(1))
-            if(!months.Contains(m.ToString("yyyy-MM")))empty.Add(m.ToString("yyyy-MM"));
-        return new(documents.OrderBy(d=>d.FirstSeenAt).ThenBy(d=>d.Id,StringComparer.Ordinal).ToArray(),new(available,documents.Count,empty.ToArray(),available>documents.Count,excluded));
+
+        cmd.CommandText = $"WITH docs AS ({union}) SELECT COUNT(*) FROM docs WHERE kind='gdelt-metadata' AND available_at BETWEEN $from AND $to";
+        int excluded = Convert.ToInt32(await cmd.ExecuteScalarAsync(ct));
+        var months = documents.Select(d => d.FirstSeenAt.ToUniversalTime().ToString("yyyy-MM")).ToHashSet();
+        var empty = new List<string>();
+        for (var m = new DateTime(from.UtcDateTime.Year, from.UtcDateTime.Month, 1); m <= to.UtcDateTime; m = m.AddMonths(1))
+        {
+            if (!months.Contains(m.ToString("yyyy-MM")))
+            {
+                empty.Add(m.ToString("yyyy-MM"));
+            }
+        }
+
+        return new(documents.OrderBy(d => d.FirstSeenAt).ThenBy(d => d.Id, StringComparer.Ordinal).ToArray(), new(available, documents.Count, empty.ToArray(), available > documents.Count, excluded));
     }
 }

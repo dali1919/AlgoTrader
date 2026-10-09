@@ -25,3 +25,7 @@ jobs:
 
       - name: Verify actual host startup and restart offline
         run: python3 scripts/test-host-startup.py
+      - name: Verify production formatting
+        run: dotnet format whitespace src --folder --verify-no-changes
+      - name: Run solution test targets
+        run: dotnet test AlgoTrader.sln --configuration Release --no-build

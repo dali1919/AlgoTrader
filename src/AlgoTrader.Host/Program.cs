@@ -1,18 +1,19 @@
-using AlgoTrader.Prediction;
-using AlgoTrader.HostV6;
-using AlgoTrader.HistoricalIntelligence;
-using AlgoTrader.Quant;
-using AlgoTrader.Trading;
 using AlgoTrader.Application;
 using AlgoTrader.Domain;
+using AlgoTrader.HistoricalIntelligence;
+using AlgoTrader.HostV6;
 using AlgoTrader.Infrastructure;
-using Microsoft.Extensions.Options;
-using Microsoft.EntityFrameworkCore;
+using AlgoTrader.Prediction;
+using AlgoTrader.Quant;
+using AlgoTrader.Trading;
 using Microsoft.AspNetCore.Diagnostics;
-var builder=WebApplication.CreateBuilder(args);
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+
+var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddEnvironmentVariables();
 builder.Services.Configure<ResearchOptions>(builder.Configuration.GetSection("Research"));
-var settings=builder.Configuration.GetSection("Research").Get<ResearchOptions>()??new();
+var settings = builder.Configuration.GetSection("Research").Get<ResearchOptions>() ?? new();
 // Industrial persistence: EF Core transactional metadata + ADO.NET OHLCV bulk path.
 var industrialPath = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(settings.DatabasePath))!, "algtrader-industrial.db");
 Directory.CreateDirectory(Path.GetDirectoryName(industrialPath)!);
@@ -23,156 +24,269 @@ builder.Services.AddSingleton(sp => new AdoMarketBarRepository(industrialConnect
 builder.Services.AddHostedService<OutboxDispatcher>();
 builder.Services.AddHealthChecks().AddCheck<TradingDbHealthCheck>("trading-database");
 builder.Logging.AddJsonConsole(o => o.IncludeScopes = true);
-var db=new SqliteStore(settings.DatabasePath){MonthlyLimitUsd=settings.MonthlyBudgetUsd,DailyLimitUsd=settings.DailyBudgetUsd};
+var db = new SqliteStore(settings.DatabasePath)
+{
+    MonthlyLimitUsd = settings.MonthlyBudgetUsd,
+    DailyLimitUsd = settings.DailyBudgetUsd
+};
 await db.InitializeAsync(CancellationToken.None);
-builder.Services.AddSingleton(db);builder.Services.AddSingleton<IRepository>(db);builder.Services.AddSingleton<IBudgetGuard>(db);
-builder.Services.AddHttpClient("external",c=>{c.Timeout=TimeSpan.FromSeconds(20);c.DefaultRequestHeaders.UserAgent.ParseAdd("AlgoTrader-Research/0.1");}).ConfigurePrimaryHttpMessageHandler(()=>new HttpClientHandler{AllowAutoRedirect=false});
-builder.Services.AddSingleton<IWebSearch>(sp=>{var http=sp.GetRequiredService<IHttpClientFactory>().CreateClient("external");return settings.SearchProvider.Equals("brave",StringComparison.OrdinalIgnoreCase)?new BraveSearch(http,Environment.GetEnvironmentVariable("BRAVE_API_KEY")??""):new RssSearch(http);});
-builder.Services.AddSingleton<IWebDocumentFetcher>(sp=>new SafePageFetcher(sp.GetRequiredService<IHttpClientFactory>().CreateClient("external")));
-builder.Services.AddSingleton<IAiExtractor>(sp=>new OpenAiExtractor(sp.GetRequiredService<IHttpClientFactory>().CreateClient("external"),Environment.GetEnvironmentVariable("OPENAI_API_KEY")??"",settings.OpenAiModel,settings.InputCostPerMillionUsd,settings.OutputCostPerMillionUsd));
-var filterOptions=builder.Configuration.GetSection("DocumentFilter").Get<DocumentFilterOptions>()??new();
+builder.Services.AddSingleton(db);
+builder.Services.AddSingleton<IRepository>(db);
+builder.Services.AddSingleton<IBudgetGuard>(db);
+builder.Services.AddHttpClient("external", c =>
+{
+    c.Timeout = TimeSpan.FromSeconds(20);
+    c.DefaultRequestHeaders.UserAgent.ParseAdd("AlgoTrader-Research/0.1");
+}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
+builder.Services.AddSingleton<IWebSearch>(sp =>
+{
+    var http = sp.GetRequiredService<IHttpClientFactory>().CreateClient("external");
+    return settings.SearchProvider.Equals("brave", StringComparison.OrdinalIgnoreCase) ? new BraveSearch(http, Environment.GetEnvironmentVariable("BRAVE_API_KEY") ?? "") : new RssSearch(http);
+});
+builder.Services.AddSingleton<IWebDocumentFetcher>(sp => new SafePageFetcher(sp.GetRequiredService<IHttpClientFactory>().CreateClient("external")));
+builder.Services.AddSingleton<IAiExtractor>(sp => new OpenAiExtractor(sp.GetRequiredService<IHttpClientFactory>().CreateClient("external"), Environment.GetEnvironmentVariable("OPENAI_API_KEY") ?? "", settings.OpenAiModel, settings.InputCostPerMillionUsd, settings.OutputCostPerMillionUsd));
+var filterOptions = builder.Configuration.GetSection("DocumentFilter").Get<DocumentFilterOptions>() ?? new();
 builder.Services.AddSingleton(filterOptions);
 builder.Services.AddSingleton<DocumentPreFilter>();
-builder.Services.AddSingleton(new MonthlyDocumentQuota("Data Source="+settings.DatabasePath,filterOptions));
-builder.Services.AddSingleton(sp=>new DocumentAnalysisService(sp.GetRequiredService<IAiExtractor>(),sp.GetRequiredService<IBudgetGuard>(),sp.GetRequiredService<MonthlyDocumentQuota>(),"Data Source="+settings.DatabasePath));
+builder.Services.AddSingleton(new MonthlyDocumentQuota("Data Source=" + settings.DatabasePath, filterOptions));
+builder.Services.AddSingleton<IMonthlyDocumentQuota>(sp => sp.GetRequiredService<MonthlyDocumentQuota>());
+builder.Services.AddSingleton<IExtractionCache>(new SqliteExtractionCache("Data Source=" + settings.DatabasePath));
+builder.Services.AddSingleton<DocumentAnalysisService>();
 builder.Services.AddSingleton(new ResearchArchive(industrialConnection));
 builder.Services.AddSingleton(new MacroVintageStore(industrialConnection));
-builder.Services.AddSingleton<IAnalyzedDocumentSink,AnalyzedDocumentSink>();
-builder.Services.AddSingleton<ResearchPipeline>();builder.Services.AddSingleton<AutonomousResearchAgent>();builder.Services.AddHostedService<ResearchWorker>();
+builder.Services.AddSingleton<IAnalyzedDocumentSink, AnalyzedDocumentSink>();
+builder.Services.AddSingleton<ResearchPipeline>();
+builder.Services.AddSingleton<AutonomousResearchAgent>();
+builder.Services.AddHostedService<ResearchWorker>();
 // V6: public-data adapters are opt-in and read-only. DataHub uses the same transactional OHLCV store.
-var dataHubOptions=builder.Configuration.GetSection("DataHub").Get<DataHubOptions>()??new();
+var dataHubOptions = builder.Configuration.GetSection("DataHub").Get<DataHubOptions>() ?? new();
 builder.Services.AddSingleton(dataHubOptions);
-builder.Services.AddHttpClient("data-hub",c=>{c.Timeout=TimeSpan.FromSeconds(45);c.DefaultRequestHeaders.UserAgent.ParseAdd("AlgoTrader-DataHub/1.0 (research)");})
-    .AddHttpMessageHandler(()=>new SafeGetRetryHandler());
-builder.Services.AddSingleton(sp=>new ExternalDataHub(sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"),dataHubOptions,sp.GetRequiredService<HistoricalSqliteStore>(),sp.GetRequiredService<AdoMarketBarRepository>(),sp.GetRequiredService<ILogger<ExternalDataHub>>()));
+builder.Services.AddHttpClient("data-hub", c =>
+{
+    c.Timeout = TimeSpan.FromSeconds(45);
+    c.DefaultRequestHeaders.UserAgent.ParseAdd("AlgoTrader-DataHub/1.0 (research)");
+}).AddHttpMessageHandler(() => new SafeGetRetryHandler());
+builder.Services.AddSingleton(sp => new ExternalDataHub(sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"), dataHubOptions, sp.GetRequiredService<HistoricalSqliteStore>(), sp.GetRequiredService<AdoMarketBarRepository>(), sp.GetRequiredService<ILogger<ExternalDataHub>>()));
 builder.Services.AddHostedService<DataHubWorker>();
 // Public historical documentary adapters, disabled until an operator explicitly invokes the protected API.
-builder.Services.AddSingleton(sp=>new HistoricalDocumentAdapters(sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"), industrialConnection,sp.GetRequiredService<ILogger<HistoricalDocumentAdapters>>()));
-builder.Services.AddSingleton(sp=>new CommonCrawlWarcReader(sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"),industrialConnection,sp.GetRequiredService<ILogger<CommonCrawlWarcReader>>()));
-builder.Services.AddSingleton(sp=>new DiscoveryOrchestrator(sp.GetRequiredService<ResearchArchive>(),industrialConnection,sp.GetRequiredService<DataHubOptions>()));
+builder.Services.AddSingleton(sp => new HistoricalDocumentAdapters(sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"), industrialConnection, sp.GetRequiredService<ILogger<HistoricalDocumentAdapters>>()));
+builder.Services.AddSingleton(sp => new CommonCrawlWarcReader(sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"), industrialConnection, sp.GetRequiredService<ILogger<CommonCrawlWarcReader>>()));
+builder.Services.AddSingleton(sp => new DiscoveryOrchestrator(sp.GetRequiredService<ResearchArchive>(), industrialConnection, sp.GetRequiredService<DataHubOptions>()));
 var historicalDb = new HistoricalSqliteStore("Data Source=" + settings.DatabasePath);
 await historicalDb.InitializeAsync();
 builder.Services.AddSingleton(historicalDb);
-var dataHubConnection=industrialConnection;
-builder.Configuration["DataHub:ConnectionString"]=dataHubConnection;
+var dataHubConnection = industrialConnection;
+builder.Configuration["DataHub:ConnectionString"] = dataHubConnection;
 var configStore = new StrategyConfigurationStore("Data Source=" + settings.DatabasePath);
 await configStore.InitializeAsync();
 var stateStore = new PositionStateStore("Data Source=" + settings.DatabasePath);
 await stateStore.InitializeAsync();
 var predictionStore = new PredictionSqliteStore(industrialConnection);
-
 builder.Services.AddSingleton(predictionStore);
-var app=builder.Build();
+var app = builder.Build();
 await app.Services.GetRequiredService<MonthlyDocumentQuota>().InitializeAsync(CancellationToken.None);
 // The industrial DB is separate from the legacy SQLite schema to prevent EF EnsureCreated conflicts.
-await using (var initScope=app.Services.CreateAsyncScope())
+await using (var initScope = app.Services.CreateAsyncScope())
 {
-    var factory=initScope.ServiceProvider.GetRequiredService<IDbContextFactory<TradingDbContext>>();
-    await using var tradingDb=await factory.CreateDbContextAsync();
+    var factory = initScope.ServiceProvider.GetRequiredService<IDbContextFactory<TradingDbContext>>();
+    await using var tradingDb = await factory.CreateDbContextAsync();
     await DatabaseBootstrap.InitializeAsync(tradingDb, CancellationToken.None);
     await tradingDb.Database.ExecuteSqlRawAsync("PRAGMA journal_mode=WAL;");
     await tradingDb.Database.ExecuteSqlRawAsync("PRAGMA busy_timeout=30000;");
 }
+
 await predictionStore.InitializeAsync(CancellationToken.None);
-await app.Services.GetRequiredService<ExternalDataHub>().InitializeAsync(dataHubConnection,CancellationToken.None);
+await app.Services.GetRequiredService<ExternalDataHub>().InitializeAsync(dataHubConnection, CancellationToken.None);
 await app.Services.GetRequiredService<HistoricalDocumentAdapters>().InitializeAsync(CancellationToken.None);
 await app.Services.GetRequiredService<ResearchArchive>().InitializeAsync(CancellationToken.None);
-app.MapGet("/api/macro/vintages",async(string series,DateTimeOffset asOf,MacroVintageStore store,CancellationToken ct)=>Results.Ok(await store.ReadAsync(series,asOf,ct))).AddEndpointFilter(HistoricalWriteAuth);
-app.MapPost("/api/discovery/portfolio",(ResearchPortfolioRequest request)=>{
-    if(!request.TradablePricesConfirmed||string.IsNullOrWhiteSpace(request.BaseCurrency)||request.BaseCurrency.Length!=3||request.Market.Length>500000||request.Forecasts.Length>500000)throw new ArgumentException("Confirm tradable, consistently adjusted prices converted into a three-letter base currency");
-    return Results.Ok(ResearchPortfolioBacktester.Run(request.Market,request.Forecasts,request.Settings));
+app.MapGet("/api/macro/vintages", async (string series, DateTimeOffset asOf, MacroVintageStore store, CancellationToken ct) => Results.Ok(await store.ReadAsync(series, asOf, ct))).AddEndpointFilter(HistoricalWriteAuth);
+app.MapPost("/api/discovery/portfolio", (ResearchPortfolioRequest request) =>
+{
+    if (!request.TradablePricesConfirmed || string.IsNullOrWhiteSpace(request.BaseCurrency) || request.BaseCurrency.Length != 3 || request.Market.Length > 500000 || request.Forecasts.Length > 500000)
+    {
+        throw new ArgumentException("Confirm tradable, consistently adjusted prices converted into a three-letter base currency");
+    }
+
+    return Results.Ok(ResearchPortfolioBacktester.Run(request.Market, request.Forecasts, request.Settings));
 }).AddEndpointFilter(HistoricalWriteAuth);
-app.MapPost("/api/archive/snapshots",async(DocumentSnapshot snapshot,ResearchArchive archive,CancellationToken ct)=>{await archive.SaveAsync(snapshot,ct);return Results.Ok(new{snapshot.Id});}).AddEndpointFilter(HistoricalWriteAuth);
-app.MapPost("/api/archive/gdelt/daily",async(ArchiveImportRequest request,HistoricalDocumentAdapters adapter,CancellationToken ct)=>Results.Ok(await adapter.ImportGdeltDailyAsync(request,ct))).AddEndpointFilter(HistoricalWriteAuth);
-app.MapPost("/api/archive/commoncrawl/lookup",async(CrawlLookupRequest request,HistoricalDocumentAdapters adapter,CancellationToken ct)=>Results.Ok(await adapter.FindCommonCrawlCapturesAsync(request,ct))).AddEndpointFilter(HistoricalWriteAuth);
-app.MapGet("/api/archive/documents",async(DateTimeOffset? asOf,int? limit,HistoricalDocumentAdapters adapter,CancellationToken ct)=>Results.Ok(await adapter.ReadDocumentsAsync(asOf??DateTimeOffset.UtcNow,limit??500,ct))).AddEndpointFilter(HistoricalWriteAuth);
-app.MapPost("/api/archive/commoncrawl/extract",async(CrawlExtractRequest request,CommonCrawlWarcReader reader,CancellationToken ct)=>Results.Ok(await reader.ImportAsync(request,ct))).AddEndpointFilter(HistoricalWriteAuth);
-app.MapPost("/api/discovery/train-validate",async(DiscoveryTrainRequest request,DiscoveryOrchestrator runner,CancellationToken ct)=>Results.Ok(await runner.RunAsync(request,ct))).AddEndpointFilter(HistoricalWriteAuth);
-app.MapGet("/api/discovery/reports/{id}",async(string id,DiscoveryOrchestrator runner,CancellationToken ct)=>{
-    var json=await runner.GetReportAsync(id,ct);return json is null?Results.NotFound():Results.Content(json,"application/json");
+app.MapPost("/api/archive/snapshots", async (DocumentSnapshot snapshot, ResearchArchive archive, CancellationToken ct) =>
+{
+    await archive.SaveAsync(snapshot, ct);
+    return Results.Ok(new
+    {
+        snapshot.Id
+    });
+}).AddEndpointFilter(HistoricalWriteAuth);
+app.MapPost("/api/archive/gdelt/daily", async (ArchiveImportRequest request, HistoricalDocumentAdapters adapter, CancellationToken ct) => Results.Ok(await adapter.ImportGdeltDailyAsync(request, ct))).AddEndpointFilter(HistoricalWriteAuth);
+app.MapPost("/api/archive/commoncrawl/lookup", async (CrawlLookupRequest request, HistoricalDocumentAdapters adapter, CancellationToken ct) => Results.Ok(await adapter.FindCommonCrawlCapturesAsync(request, ct))).AddEndpointFilter(HistoricalWriteAuth);
+app.MapGet("/api/archive/documents", async (DateTimeOffset? asOf, int? limit, HistoricalDocumentAdapters adapter, CancellationToken ct) => Results.Ok(await adapter.ReadDocumentsAsync(asOf ?? DateTimeOffset.UtcNow, limit ?? 500, ct))).AddEndpointFilter(HistoricalWriteAuth);
+app.MapPost("/api/archive/commoncrawl/extract", async (CrawlExtractRequest request, CommonCrawlWarcReader reader, CancellationToken ct) => Results.Ok(await reader.ImportAsync(request, ct))).AddEndpointFilter(HistoricalWriteAuth);
+app.MapPost("/api/discovery/train-validate", async (DiscoveryTrainRequest request, DiscoveryOrchestrator runner, CancellationToken ct) => Results.Ok(await runner.RunAsync(request, ct))).AddEndpointFilter(HistoricalWriteAuth);
+app.MapGet("/api/discovery/reports/{id}", async (string id, DiscoveryOrchestrator runner, CancellationToken ct) =>
+{
+    var json = await runner.GetReportAsync(id, ct);
+    return json is null ? Results.NotFound() : Results.Content(json, "application/json");
 }).AddEndpointFilter(HistoricalWriteAuth);
 // AI/ML training is explicitly operator-controlled: no automatic model promotion or live trading.
-app.MapPost("/api/ai/training-rows", async (EventFeatureRow[] rows,PredictionSqliteStore store,CancellationToken ct) =>
-    Results.Ok(new {upserted=await store.UpsertRowsAsync(rows,ct)})).AddEndpointFilter(HistoricalWriteAuth);
-app.MapPost("/api/ai/models/train",async (TrainEventModelRequest request,PredictionSqliteStore store,CancellationToken ct) =>
+app.MapPost("/api/ai/training-rows", async (EventFeatureRow[] rows, PredictionSqliteStore store, CancellationToken ct) => Results.Ok(new { upserted = await store.UpsertRowsAsync(rows, ct) })).AddEndpointFilter(HistoricalWriteAuth);
+app.MapPost("/api/ai/models/train", async (TrainEventModelRequest request, PredictionSqliteStore store, CancellationToken ct) =>
 {
-    if (string.IsNullOrWhiteSpace(request.Category) || request.Category.Length>100 || request.Cutoff>DateTimeOffset.UtcNow)
+    if (string.IsNullOrWhiteSpace(request.Category) || request.Category.Length > 100 || request.Cutoff > DateTimeOffset.UtcNow)
+    {
         return Results.BadRequest("Invalid category or future cutoff");
-    try {
-        var rows=await store.GetMatureRowsAsync(request.Category,request.Cutoff,ct);
-        var model=EventProbabilityTrainer.Train(request.Category,rows,request.Cutoff,request.Options);
-        await store.SaveModelAsync(model,ct);
+    }
+
+    try
+    {
+        var rows = await store.GetMatureRowsAsync(request.Category, request.Cutoff, ct);
+        var model = EventProbabilityTrainer.Train(request.Category, rows, request.Cutoff, request.Options);
+        await store.SaveModelAsync(model, ct);
         return Results.Ok(model);
-    } catch (ArgumentException ex) { return Results.BadRequest(ex.Message); }
-      catch (InvalidOperationException ex) { return Results.Problem(ex.Message,statusCode:422); }
+    }
+    catch (ArgumentException ex)
+    {
+        return Results.BadRequest(ex.Message);
+    }
+    catch (InvalidOperationException ex)
+    {
+        return Results.Problem(ex.Message, statusCode: 422);
+    }
 }).AddEndpointFilter(HistoricalWriteAuth);
-app.MapPost("/api/ai/models/predict",async (PredictEventRequest request,PredictionSqliteStore store,CancellationToken ct) =>
+app.MapPost("/api/ai/models/predict", async (PredictEventRequest request, PredictionSqliteStore store, CancellationToken ct) =>
 {
-    var model=await store.GetModelAsync(request.ModelId,ct);
-    if(model is null)return Results.NotFound();
-    try {
-        var forecast=EventProbabilityTrainer.Forecast(model,request.AsOf,request.Features);
-        await store.SaveForecastAsync(forecast,ct);
+    var model = await store.GetModelAsync(request.ModelId, ct);
+    if (model is null)
+    {
+        return Results.NotFound();
+    }
+
+    try
+    {
+        var forecast = EventProbabilityTrainer.Forecast(model, request.AsOf, request.Features);
+        await store.SaveForecastAsync(forecast, ct);
         return Results.Ok(forecast);
-    } catch (ArgumentException ex) { return Results.BadRequest(ex.Message); }
-      catch (InvalidOperationException ex) { return Results.Problem(ex.Message,statusCode:422); }
+    }
+    catch (ArgumentException ex)
+    {
+        return Results.BadRequest(ex.Message);
+    }
+    catch (InvalidOperationException ex)
+    {
+        return Results.Problem(ex.Message, statusCode: 422);
+    }
 }).AddEndpointFilter(HistoricalWriteAuth);
-app.MapGet("/api/ai/models/{id}",async(string id,PredictionSqliteStore store,CancellationToken ct) =>
-    await store.GetModelAsync(id,ct) is { } model ? Results.Ok(model) : Results.NotFound()).AddEndpointFilter(HistoricalWriteAuth);
+app.MapGet("/api/ai/models/{id}", async (string id, PredictionSqliteStore store, CancellationToken ct) => await store.GetModelAsync(id, ct) is { } model ? Results.Ok(model) : Results.NotFound()).AddEndpointFilter(HistoricalWriteAuth);
 // Manual synchronization requires the same admin token as other write endpoints.
-app.MapPost("/api/data/sync",async(ExternalDataHub hub,CancellationToken ct)=>Results.Ok(await hub.SynchronizeAsync(dataHubConnection,ct))).AddEndpointFilter(HistoricalWriteAuth);
-app.MapPost("/api/predictions/event-impact",async(PredictionRequest req,HistoricalSqliteStore store,CancellationToken ct)=>
+app.MapPost("/api/data/sync", async (ExternalDataHub hub, CancellationToken ct) => Results.Ok(await hub.SynchronizeAsync(dataHubConnection, ct))).AddEndpointFilter(HistoricalWriteAuth);
+app.MapPost("/api/predictions/event-impact", async (PredictionRequest req, HistoricalSqliteStore store, CancellationToken ct) =>
 {
-    try{return Results.Ok(await HistoricalPredictionEngine.PredictAsync(store,req,ct));}
-    catch(InvalidOperationException ex){return Results.Problem(ex.Message,statusCode:422);}
-    catch(ArgumentException ex){return Results.BadRequest(ex.Message);}
+    try
+    {
+        return Results.Ok(await HistoricalPredictionEngine.PredictAsync(store, req, ct));
+    }
+    catch (InvalidOperationException ex)
+    {
+        return Results.Problem(ex.Message, statusCode: 422);
+    }
+    catch (ArgumentException ex)
+    {
+        return Results.BadRequest(ex.Message);
+    }
 });
-app.MapGet("/api/data/news",async(int? limit,CancellationToken ct)=>
+app.MapGet("/api/data/news", async (int? limit, CancellationToken ct) =>
 {
-    var results=new List<NewsCandidate>();await using var db=new Microsoft.Data.Sqlite.SqliteConnection(dataHubConnection);await db.OpenAsync(ct);
-    await using var cmd=db.CreateCommand();cmd.CommandText="SELECT id,title,url,source,published_utc,first_seen_utc,search_query FROM external_news_candidates ORDER BY first_seen_utc DESC LIMIT $n";cmd.Parameters.AddWithValue("$n",Math.Clamp(limit??30,1,200));
-    await using var r=await cmd.ExecuteReaderAsync(ct);while(await r.ReadAsync(ct))results.Add(new(r.GetString(0),r.GetString(1),r.GetString(2),r.GetString(3),r.GetString(4),r.GetString(5),r.GetString(6)));
+    var results = new List<NewsCandidate>();
+    await using var db = new Microsoft.Data.Sqlite.SqliteConnection(dataHubConnection);
+    await db.OpenAsync(ct);
+    await using var cmd = db.CreateCommand();
+    cmd.CommandText = "SELECT id,title,url,source,published_utc,first_seen_utc,search_query FROM external_news_candidates ORDER BY first_seen_utc DESC LIMIT $n";
+    cmd.Parameters.AddWithValue("$n", Math.Clamp(limit ?? 30, 1, 200));
+    await using var r = await cmd.ExecuteReaderAsync(ct);
+    while (await r.ReadAsync(ct))
+    {
+        results.Add(new(r.GetString(0), r.GetString(1), r.GetString(2), r.GetString(3), r.GetString(4), r.GetString(5), r.GetString(6)));
+    }
+
     return Results.Ok(results);
 });
 app.UseExceptionHandler(handler => handler.Run(async context =>
 {
-    var ex=context.Features.Get<IExceptionHandlerFeature>()?.Error;
-    var logger=context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("UnhandledException");
-    logger.LogError(ex,"Unhandled request error {TraceId}",context.TraceIdentifier);
-    context.Response.StatusCode=500;
-    await Results.Problem(title:"Unexpected server error",detail:"See server logs with trace identifier",statusCode:500,extensions:new Dictionary<string,object?> { ["traceId"]=context.TraceIdentifier }).ExecuteAsync(context);
+    var ex = context.Features.Get<IExceptionHandlerFeature>()?.Error;
+    var logger = context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("UnhandledException");
+    logger.LogError(ex, "Unhandled request error {TraceId}", context.TraceIdentifier);
+    context.Response.StatusCode = 500;
+    await Results.Problem(title: "Unexpected server error", detail: "See server logs with trace identifier", statusCode: 500, extensions: new Dictionary<string, object?> { ["traceId"] = context.TraceIdentifier }).ExecuteAsync(context);
 }));
-static async ValueTask<object?> HistoricalWriteAuth(EndpointFilterInvocationContext ctx,EndpointFilterDelegate next){
- var configured=Environment.GetEnvironmentVariable("ALGOTRADER_ADMIN_TOKEN");
- var received=ctx.HttpContext.Request.Headers["X-Admin-Token"].ToString();
- if(string.IsNullOrEmpty(configured)||received.Length!=configured.Length||!System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(System.Text.Encoding.UTF8.GetBytes(received),System.Text.Encoding.UTF8.GetBytes(configured)))return Results.Unauthorized();
- return await next(ctx);
+static async ValueTask<object?> HistoricalWriteAuth(EndpointFilterInvocationContext ctx, EndpointFilterDelegate next)
+{
+    var configured = Environment.GetEnvironmentVariable("ALGOTRADER_ADMIN_TOKEN");
+    var received = ctx.HttpContext.Request.Headers["X-Admin-Token"].ToString();
+    if (string.IsNullOrEmpty(configured) || received.Length != configured.Length || !System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(System.Text.Encoding.UTF8.GetBytes(received), System.Text.Encoding.UTF8.GetBytes(configured)))
+    {
+        return Results.Unauthorized();
+    }
+
+    return await next(ctx);
 }
+
 // Historical event intelligence endpoints: no paid APIs; caller supplies verified point-in-time data.
-app.MapPost("/api/historical/events",async(HistoricalEvent e,HistoricalSqliteStore store,CancellationToken ct)=>{await store.UpsertEventAsync(e,ct);return Results.Ok(new{e.Id});}).AddEndpointFilter(HistoricalWriteAuth);
-app.MapPost("/api/historical/bars",async(HistoricalBar[] bars,HistoricalSqliteStore store,CancellationToken ct)=>{if(bars.Length>100000)return Results.BadRequest("Max 100000 bars");await store.UpsertBarsAsync(bars,ct);return Results.Ok(new{count=bars.Length});}).AddEndpointFilter(HistoricalWriteAuth);
-app.MapPost("/api/historical/contexts",async(HistoricalContext c,HistoricalSqliteStore store,CancellationToken ct)=>{await store.UpsertContextAsync(c,ct);return Results.Ok(new{c.EventId});}).AddEndpointFilter(HistoricalWriteAuth);
-app.MapGet("/api/historical/events",async(HistoricalSqliteStore store,CancellationToken ct)=>Results.Ok(await store.EventsAsync(DateTimeOffset.UtcNow,ct)));
-app.MapPost("/api/historical/impacts",(ImpactRequest x)=>Results.Ok(HistoricalAnalytics.CalculateImpacts(x.Event,x.AssetBars,x.BenchmarkBars,x.Horizons,x.Alpha,x.Beta)));
-app.MapPost("/api/historical/forecast",async(ForecastRequest x,HistoricalSqliteStore store,CancellationToken ct)=>{
- var candidates=await store.AnalogsAsync(x.AsOf,x.Category,ct);
- var matches=HistoricalAnalytics.FindAnalogs(x.Target,candidates,x.AsOf,x.MaxAnalogs);
- return Results.Ok(HistoricalAnalytics.Forecast(x.Symbol,x.HorizonBars,matches,x.HistoricalImpacts));
+app.MapPost("/api/historical/events", async (HistoricalEvent e, HistoricalSqliteStore store, CancellationToken ct) =>
+{
+    await store.UpsertEventAsync(e, ct);
+    return Results.Ok(new
+    {
+        e.Id
+    });
+}).AddEndpointFilter(HistoricalWriteAuth);
+app.MapPost("/api/historical/bars", async (HistoricalBar[] bars, HistoricalSqliteStore store, CancellationToken ct) =>
+{
+    if (bars.Length > 100000)
+    {
+        return Results.BadRequest("Max 100000 bars");
+    }
+
+    await store.UpsertBarsAsync(bars, ct);
+    return Results.Ok(new
+    {
+        count = bars.Length
+    });
+}).AddEndpointFilter(HistoricalWriteAuth);
+app.MapPost("/api/historical/contexts", async (HistoricalContext c, HistoricalSqliteStore store, CancellationToken ct) =>
+{
+    await store.UpsertContextAsync(c, ct);
+    return Results.Ok(new
+    {
+        c.EventId
+    });
+}).AddEndpointFilter(HistoricalWriteAuth);
+app.MapGet("/api/historical/events", async (HistoricalSqliteStore store, CancellationToken ct) => Results.Ok(await store.EventsAsync(DateTimeOffset.UtcNow, ct)));
+app.MapPost("/api/historical/impacts", (ImpactRequest x) => Results.Ok(HistoricalAnalytics.CalculateImpacts(x.Event, x.AssetBars, x.BenchmarkBars, x.Horizons, x.Alpha, x.Beta)));
+app.MapPost("/api/historical/forecast", async (ForecastRequest x, HistoricalSqliteStore store, CancellationToken ct) =>
+{
+    var candidates = await store.AnalogsAsync(x.AsOf, x.Category, ct);
+    var matches = HistoricalAnalytics.FindAnalogs(x.Target, candidates, x.AsOf, x.MaxAnalogs);
+    return Results.Ok(HistoricalAnalytics.Forecast(x.Symbol, x.HorizonBars, matches, x.HistoricalImpacts));
 });
 // Multi-strategy registry and deterministic portfolio coordination (no broker execution).
 var strategyRegistry = StrategyRegistry.BuiltIn();
 var portfolioCoordinator = new PortfolioCoordinator(strategyRegistry);
 // Only explicitly hash-approved local assemblies may be loaded. Disabled by default.
-var pluginHashes = builder.Configuration.GetSection("StrategyPlugins:ApprovedSha256").Get<Dictionary<string,string>>() ?? new();
+var pluginHashes = builder.Configuration.GetSection("StrategyPlugins:ApprovedSha256").Get<Dictionary<string, string>>() ?? new();
 TrustedStrategyPluginLoader.Load(strategyRegistry, Path.GetFullPath("plugins"), pluginHashes);
 app.MapGet("/api/strategy-configurations", async (CancellationToken ct) => Results.Ok(await configStore.ListAsync(ct)));
-app.MapGet("/api/strategy-configurations/{id}", async (string id, CancellationToken ct) =>
-    await configStore.LoadAsync(id, ct) is { } saved ? Results.Ok(saved) : Results.NotFound()).AddEndpointFilter(HistoricalWriteAuth);
+app.MapGet("/api/strategy-configurations/{id}", async (string id, CancellationToken ct) => await configStore.LoadAsync(id, ct) is { } saved ? Results.Ok(saved) : Results.NotFound()).AddEndpointFilter(HistoricalWriteAuth);
 app.MapPut("/api/strategy-configurations/{id}", async (string id, StrategyEngineSettings body, CancellationToken ct) =>
 {
-    foreach (var allocation in body.Allocations) strategyRegistry.Create(allocation.StrategyId);
+    foreach (var allocation in body.Allocations)
+    {
+        strategyRegistry.Create(allocation.StrategyId);
+    }
+
     await configStore.SaveAsync(id, body, ct);
-    return Results.Ok(new { id });
+    return Results.Ok(new
+    {
+        id
+    });
 }).AddEndpointFilter(HistoricalWriteAuth);
 app.MapPost("/api/strategy-state/{portfolio}/{symbol}", async (string portfolio, string symbol, EventRiskUpdate update, CancellationToken ct) =>
 {
@@ -182,99 +296,81 @@ app.MapPost("/api/strategy-state/{portfolio}/{symbol}", async (string portfolio,
     await stateStore.SaveAsync(portfolio, next, ct);
     return Results.Ok(next);
 }).AddEndpointFilter(HistoricalWriteAuth);
-app.MapGet("/api/strategy-state/{portfolio}/{symbol}", async (string portfolio, string symbol, CancellationToken ct) =>
-    await stateStore.LoadAsync(portfolio, symbol, ct) is { } state ? Results.Ok(state) : Results.NotFound()).AddEndpointFilter(HistoricalWriteAuth);
-
+app.MapGet("/api/strategy-state/{portfolio}/{symbol}", async (string portfolio, string symbol, CancellationToken ct) => await stateStore.LoadAsync(portfolio, symbol, ct) is { } state ? Results.Ok(state) : Results.NotFound()).AddEndpointFilter(HistoricalWriteAuth);
 app.MapGet("/api/strategies", () => Results.Ok(strategyRegistry.List()));
-app.MapPost("/api/strategies/evaluate", (StrategyEvaluationRequest x) =>
-    Results.Ok(portfolioCoordinator.Evaluate(x.Snapshot, x.Settings)));
-app.MapPost("/api/strategies/backtest", (MultiStrategyBacktestRequest x) =>
-    Results.Ok(MultiAssetBacktester.Run(x.Market, portfolioCoordinator, x.StrategySettings,
-        x.BacktestSettings, x.EventRiskByDate)));
-app.MapGet("/health/live",()=>Results.Ok(new {status="alive"}));
+app.MapPost("/api/strategies/evaluate", (StrategyEvaluationRequest x) => Results.Ok(portfolioCoordinator.Evaluate(x.Snapshot, x.Settings)));
+app.MapPost("/api/strategies/backtest", (MultiStrategyBacktestRequest x) => Results.Ok(MultiAssetBacktester.Run(x.Market, portfolioCoordinator, x.StrategySettings, x.BacktestSettings, x.EventRiskByDate)));
+app.MapGet("/health/live", () => Results.Ok(new { status = "alive" }));
 app.MapHealthChecks("/health/ready");
-app.MapGet("/health",()=>Results.Ok(new {status="alive", readiness="/health/ready"}));
-app.MapPost("/api/market/bars/bulk", async (MarketBarInput[] bars,AdoMarketBarRepository repo,CancellationToken ct) =>
-    Results.Ok(new { inserted=await repo.UpsertAsync(bars,ct) })).AddEndpointFilter(HistoricalWriteAuth);
-app.MapGet("/api/market/bars/{symbol}",async(string symbol,DateTimeOffset from,DateTimeOffset to,int? limit,AdoMarketBarRepository repo,CancellationToken ct) =>
-    Results.Ok(await repo.ReadAsync(symbol,from,to,limit??1000,ct)));
-app.MapGet("/api/orders/recent",async(int? limit,EfTradingRepository repo,CancellationToken ct) =>
-    Results.Ok(await repo.RecentOrdersAsync(limit??50,ct))).AddEndpointFilter(HistoricalWriteAuth);
-app.MapPost("/api/orders/intent",async(OrderEntity order,EfTradingRepository repo,CancellationToken ct) =>
-    Results.Ok(new { created=await repo.InsertOrderIntentAsync(order,System.Text.Json.JsonSerializer.Serialize(order),ct) })).AddEndpointFilter(HistoricalWriteAuth);
-app.MapPost("/api/quant/risk",(RiskRequest x)=>Results.Ok(RiskAnalytics.Evaluate(x.DailyReturns,x.Confidence,x.AnnualRiskFreeRate)));
-app.MapPost("/api/quant/factors",(FactorRequest x)=>Results.Ok(FactorModel.Fit(x.AssetReturns,x.Factors,x.Ridge)));
-app.MapPost("/api/quant/scenarios",(ScenarioRequest x)=>Results.Ok(ScenarioAnalytics.Evaluate(x.Probabilities,x.AssetReturns,x.Weights)));
-app.MapPost("/api/quant/garch",(GarchRequest x)=>Results.Ok(Garch11.Forecast(x.Residuals,x.Omega,x.Alpha,x.Beta,x.LastVariance)));
-app.MapPost("/api/quant/walk-forward",(WalkForwardRequest x)=>Results.Ok(WalkForward.Generate(x.Samples,x.Train,x.Test,x.Embargo)));
+app.MapGet("/health", () => Results.Ok(new { status = "alive", readiness = "/health/ready" }));
+app.MapPost("/api/market/bars/bulk", async (MarketBarInput[] bars, AdoMarketBarRepository repo, CancellationToken ct) => Results.Ok(new { inserted = await repo.UpsertAsync(bars, ct) })).AddEndpointFilter(HistoricalWriteAuth);
+app.MapGet("/api/market/bars/{symbol}", async (string symbol, DateTimeOffset from, DateTimeOffset to, int? limit, AdoMarketBarRepository repo, CancellationToken ct) => Results.Ok(await repo.ReadAsync(symbol, from, to, limit ?? 1000, ct)));
+app.MapGet("/api/orders/recent", async (int? limit, EfTradingRepository repo, CancellationToken ct) => Results.Ok(await repo.RecentOrdersAsync(limit ?? 50, ct))).AddEndpointFilter(HistoricalWriteAuth);
+app.MapPost("/api/orders/intent", async (OrderEntity order, EfTradingRepository repo, CancellationToken ct) => Results.Ok(new { created = await repo.InsertOrderIntentAsync(order, System.Text.Json.JsonSerializer.Serialize(order), ct) })).AddEndpointFilter(HistoricalWriteAuth);
+app.MapPost("/api/quant/risk", (RiskRequest x) => Results.Ok(RiskAnalytics.Evaluate(x.DailyReturns, x.Confidence, x.AnnualRiskFreeRate)));
+app.MapPost("/api/quant/factors", (FactorRequest x) => Results.Ok(FactorModel.Fit(x.AssetReturns, x.Factors, x.Ridge)));
+app.MapPost("/api/quant/scenarios", (ScenarioRequest x) => Results.Ok(ScenarioAnalytics.Evaluate(x.Probabilities, x.AssetReturns, x.Weights)));
+app.MapPost("/api/quant/garch", (GarchRequest x) => Results.Ok(Garch11.Forecast(x.Residuals, x.Omega, x.Alpha, x.Beta, x.LastVariance)));
+app.MapPost("/api/quant/walk-forward", (WalkForwardRequest x) => Results.Ok(WalkForward.Generate(x.Samples, x.Train, x.Test, x.Embargo)));
 // Pure numerical endpoints: no external API or brokerage connection.
-app.MapPost("/api/quant/black-scholes",(OptionRequest x)=>Results.Ok(BlackScholes.Evaluate(x.IsCall,x.Spot,x.Strike,x.Years,x.Rate,x.Volatility,x.DividendYield)));
-app.MapPost("/api/quant/implied-volatility",(ImpliedVolRequest x)=>Results.Ok(new{volatility=BlackScholes.ImpliedVolatility(x.IsCall,x.MarketPrice,x.Spot,x.Strike,x.Years,x.Rate,x.DividendYield)}));
-app.MapPost("/api/quant/capm",(CapmRequest x)=>Results.Ok(Capm.Fit(x.AssetReturns,x.MarketReturns,x.AnnualRiskFreeRate)));
-app.MapPost("/api/quant/markowitz",(MarkowitzRequest x)=>{
- var n=x.ExpectedReturns.Length;
- if(x.Covariance.Length!=n||x.Covariance.Any(row=>row.Length!=n))return Results.BadRequest("Covariance must be NxN");
- var matrix=new double[n,n];for(int i=0;i<n;i++)for(int j=0;j<n;j++)matrix[i,j]=x.Covariance[i][j];
- return Results.Ok(Markowitz.Optimize(x.ExpectedReturns,matrix,x.RiskAversion));
+app.MapPost("/api/quant/black-scholes", (OptionRequest x) => Results.Ok(BlackScholes.Evaluate(x.IsCall, x.Spot, x.Strike, x.Years, x.Rate, x.Volatility, x.DividendYield)));
+app.MapPost("/api/quant/implied-volatility", (ImpliedVolRequest x) => Results.Ok(new { volatility = BlackScholes.ImpliedVolatility(x.IsCall, x.MarketPrice, x.Spot, x.Strike, x.Years, x.Rate, x.DividendYield) }));
+app.MapPost("/api/quant/capm", (CapmRequest x) => Results.Ok(Capm.Fit(x.AssetReturns, x.MarketReturns, x.AnnualRiskFreeRate)));
+app.MapPost("/api/quant/markowitz", (MarkowitzRequest x) =>
+{
+    var n = x.ExpectedReturns.Length;
+    if (x.Covariance.Length != n || x.Covariance.Any(row => row.Length != n))
+    {
+        return Results.BadRequest("Covariance must be NxN");
+    }
+
+    var matrix = new double[n, n];
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            matrix[i, j] = x.Covariance[i][j];
+        }
+    }
+
+    return Results.Ok(Markowitz.Optimize(x.ExpectedReturns, matrix, x.RiskAversion));
 });
-app.MapPost("/api/quant/event-study",(EventStudyRequest x)=>Results.Ok(EventStudy.Evaluate(x.AssetReturns,x.BenchmarkReturns,x.Alpha,x.Beta)));
-app.MapPost("/api/backtest",(BacktestRequest x)=>{
- IBarStrategy strategy=x.Strategy.ToLowerInvariant() switch {"momentum"=>new MomentumStrategy(x.Fast),"sma"=>new MovingAverageCross(x.Fast,x.Slow),_=>throw new ArgumentException("strategy must be momentum or sma")};
- return Results.Ok(Backtester.Run(x.Bars,strategy,new BacktestSettings(x.InitialCapital,x.CommissionBps,x.SlippageBps),new RiskLimits(x.MaxPositionFraction,x.MaxDrawdownStop)));
+app.MapPost("/api/quant/event-study", (EventStudyRequest x) => Results.Ok(EventStudy.Evaluate(x.AssetReturns, x.BenchmarkReturns, x.Alpha, x.Beta)));
+app.MapPost("/api/backtest", (BacktestRequest x) =>
+{
+    IBarStrategy strategy = x.Strategy.ToLowerInvariant() switch
+    {
+        "momentum" => new MomentumStrategy(x.Fast),
+        "sma" => new MovingAverageCross(x.Fast, x.Slow),
+        _ => throw new ArgumentException("strategy must be momentum or sma")
+    };
+    return Results.Ok(Backtester.Run(x.Bars, strategy, new BacktestSettings(x.InitialCapital, x.CommissionBps, x.SlippageBps), new RiskLimits(x.MaxPositionFraction, x.MaxDrawdownStop)));
 });
 // Agent is disabled unless research is explicitly enabled; no unauthenticated paid trigger.
-app.MapPost("/api/research/run",async(HttpContext context,AutonomousResearchAgent agent,CancellationToken ct)=>{
- if(!settings.Enabled)return Results.Problem("Research is disabled",statusCode:403);
- var admin=Environment.GetEnvironmentVariable("ALGOTRADER_ADMIN_TOKEN");
- if(string.IsNullOrWhiteSpace(admin)||!System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(System.Text.Encoding.UTF8.GetBytes(context.Request.Headers["X-Admin-Token"].ToString().PadRight(128)[..128]),System.Text.Encoding.UTF8.GetBytes(admin.PadRight(128)[..128])))return Results.Unauthorized();
- var topic=context.Request.Query["topic"].ToString();if(string.IsNullOrWhiteSpace(topic)||topic.Length>180)return Results.BadRequest("topic required (max 180 chars)");
- return Results.Ok(await agent.RunAsync(topic,new ResearchAgentPolicy(),ct));
+app.MapPost("/api/research/run", async (HttpContext context, AutonomousResearchAgent agent, CancellationToken ct) =>
+{
+    if (!settings.Enabled)
+    {
+        return Results.Problem("Research is disabled", statusCode: 403);
+    }
+
+    var admin = Environment.GetEnvironmentVariable("ALGOTRADER_ADMIN_TOKEN");
+    if (string.IsNullOrWhiteSpace(admin) || !System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(System.Text.Encoding.UTF8.GetBytes(context.Request.Headers["X-Admin-Token"].ToString().PadRight(128)[..128]), System.Text.Encoding.UTF8.GetBytes(admin.PadRight(128)[..128])))
+    {
+        return Results.Unauthorized();
+    }
+
+    var topic = context.Request.Query["topic"].ToString();
+    if (string.IsNullOrWhiteSpace(topic) || topic.Length > 180)
+    {
+        return Results.BadRequest("topic required (max 180 chars)");
+    }
+
+    return Results.Ok(await agent.RunAsync(topic, new ResearchAgentPolicy(), ct));
 });
-
-app.MapGet("/api/config/limits",async(DocumentFilterOptions cfg,MonthlyDocumentQuota quota,DataHubOptions hub,CancellationToken ct)=>Results.Ok(new {monthlyDocumentLimit=cfg.MaximumDocumentsPerMonth,usedThisMonth=await quota.GetUsedAsync(ct),maxAssets=hub.MaxAssets,assets=hub.StooqSymbols,minimumCharacters=cfg.MinimumCharacters,maximumCharacters=cfg.MaximumCharacters,minimumRelevantTerms=cfg.MinimumRelevantTerms})).AddEndpointFilter(HistoricalWriteAuth);
-app.MapGet("/api/budget",async(IBudgetGuard b,CancellationToken ct)=>Results.Ok(await b.GetStatusAsync(ct)));
-app.MapGet("/api/signals",async(IRepository r,CancellationToken ct)=>Results.Ok(await r.LatestSignalsAsync(30,ct)));
-app.MapGet("/api/documents",async(IRepository r,CancellationToken ct)=>Results.Ok((await r.LatestDocumentsAsync(30,ct)).Select(d=>new{d.Id,d.Title,d.Url,d.Mission,d.FirstSeenAt,d.Sha256})));
-app.MapGet("/",()=>Results.Content("""<!doctype html><html><head><meta charset="utf-8"><title>AlgoTrader Intelligence</title><style>body{font:16px system-ui;max-width:950px;margin:3em auto;padding:1em;background:#111827;color:#f9fafb}a{color:#93c5fd}pre{white-space:pre-wrap;background:#1f2937;padding:1em;border-radius:8px}button{padding:.7em}</style></head><body><h1>AlgoTrader Intelligence</h1><p>Research monitor (read-only)</p><button onclick="refresh()">Refresh</button><h2>Budget (USD)</h2><pre id="budget"></pre><h2>Signals</h2><pre id="signals"></pre><h2>Documents</h2><pre id="documents"></pre><script>async function refresh(){for(const k of ['budget','signals','documents']){try{const r=await fetch('/api/'+k);document.getElementById(k).textContent=JSON.stringify(await r.json(),null,2)}catch(e){document.getElementById(k).textContent=String(e)}}}refresh()</script></body></html>""","text/html"));
+app.MapGet("/api/config/limits", async (DocumentFilterOptions cfg, MonthlyDocumentQuota quota, DataHubOptions hub, CancellationToken ct) => Results.Ok(new { monthlyDocumentLimit = cfg.MaximumDocumentsPerMonth, usedThisMonth = await quota.GetUsedAsync(ct), maxAssets = hub.MaxAssets, assets = hub.StooqSymbols, minimumCharacters = cfg.MinimumCharacters, maximumCharacters = cfg.MaximumCharacters, minimumRelevantTerms = cfg.MinimumRelevantTerms })).AddEndpointFilter(HistoricalWriteAuth);
+app.MapGet("/api/budget", async (IBudgetGuard b, CancellationToken ct) => Results.Ok(await b.GetStatusAsync(ct)));
+app.MapGet("/api/signals", async (IRepository r, CancellationToken ct) => Results.Ok(await r.LatestSignalsAsync(30, ct)));
+app.MapGet("/api/documents", async (IRepository r, CancellationToken ct) => Results.Ok((await r.LatestDocumentsAsync(30, ct)).Select(d => new { d.Id, d.Title, d.Url, d.Mission, d.FirstSeenAt, d.Sha256 })));
+app.MapGet("/", () => Results.Content("""<!doctype html><html><head><meta charset="utf-8"><title>AlgoTrader Intelligence</title><style>body{font:16px system-ui;max-width:950px;margin:3em auto;padding:1em;background:#111827;color:#f9fafb}a{color:#93c5fd}pre{white-space:pre-wrap;background:#1f2937;padding:1em;border-radius:8px}button{padding:.7em}</style></head><body><h1>AlgoTrader Intelligence</h1><p>Research monitor (read-only)</p><button onclick="refresh()">Refresh</button><h2>Budget (USD)</h2><pre id="budget"></pre><h2>Signals</h2><pre id="signals"></pre><h2>Documents</h2><pre id="documents"></pre><script>async function refresh(){for(const k of ['budget','signals','documents']){try{const r=await fetch('/api/'+k);document.getElementById(k).textContent=JSON.stringify(await r.json(),null,2)}catch(e){document.getElementById(k).textContent=String(e)}}}refresh()</script></body></html>""", "text/html"));
 app.Run();
-public sealed class ResearchOptions {
- public string DatabasePath {get;set;}="data/algointelligence.db";
- public string SearchProvider {get;set;}="rss";
- public string OpenAiModel {get;set;}="gpt-4o-mini";
- public decimal InputCostPerMillionUsd {get;set;}=0.15m;
- public decimal OutputCostPerMillionUsd {get;set;}=0.60m;
- public decimal MonthlyBudgetUsd {get;set;}=20m;
- public decimal DailyBudgetUsd {get;set;}=1m;
- public int IntervalMinutes {get;set;}=360;
- public bool Enabled {get;set;}=false;
- public string Query {get;set;}="Federal Reserve monetary policy inflation employment";
-}
-public sealed class ResearchWorker(ResearchPipeline pipeline,IOptions<ResearchOptions> options,ILogger<ResearchWorker> log):BackgroundService {
- protected override async Task ExecuteAsync(CancellationToken ct){var o=options.Value;if(!o.Enabled){log.LogInformation("Research disabled. Set Research__Enabled=true to start.");return;}while(!ct.IsCancellationRequested){try{await pipeline.RunAsync(new ResearchMission("monetary-policy",o.Query,5),ct);}catch(Exception e)when(e is not OperationCanceledException){log.LogError(e,"Research mission failed");}await Task.Delay(TimeSpan.FromMinutes(Math.Max(15,o.IntervalMinutes)),ct);}}
-}
-
-public sealed record OptionRequest(bool IsCall,double Spot,double Strike,double Years,double Rate,double Volatility,double DividendYield=0);
-public sealed record ImpliedVolRequest(bool IsCall,double MarketPrice,double Spot,double Strike,double Years,double Rate,double DividendYield=0);
-public sealed record CapmRequest(double[] AssetReturns,double[] MarketReturns,double AnnualRiskFreeRate);
-public sealed record MarkowitzRequest(double[] ExpectedReturns,double[][] Covariance,double RiskAversion=3);
-public sealed record EventStudyRequest(double[] AssetReturns,double[] BenchmarkReturns,double Alpha=0,double Beta=1);
-public sealed record BacktestRequest(DailyBar[] Bars,string Strategy="sma",int Fast=20,int Slow=50,double InitialCapital=10000,double CommissionBps=5,double SlippageBps=5,double MaxPositionFraction=0.5,double MaxDrawdownStop=0.2);
-
-public sealed record ImpactRequest(HistoricalEvent Event,HistoricalBar[] AssetBars,HistoricalBar[] BenchmarkBars,int[] Horizons,double Alpha=0,double Beta=1);
-public sealed record ForecastRequest(string Symbol,string Category,int HorizonBars,DateTimeOffset AsOf,HistoricalContext Target,EventImpact[] HistoricalImpacts,int MaxAnalogs=20);
-
-public sealed record StrategyEvaluationRequest(StrategySnapshot Snapshot, StrategyEngineSettings Settings);
-public sealed record MultiStrategyBacktestRequest(
-    Dictionary<string, IReadOnlyList<DailyBar>> Market,
-    StrategyEngineSettings StrategySettings,
-    MultiAssetBacktestSettings? BacktestSettings = null,
-    Dictionary<DateTime, IReadOnlyDictionary<string, double>>? EventRiskByDate = null);
-
-public sealed record EventRiskUpdate(double RiskProbability, DateTimeOffset AsOf);
-
-public sealed record RiskRequest(double[] DailyReturns,double Confidence=0.95,double AnnualRiskFreeRate=0);
-public sealed record FactorRequest(double[] AssetReturns,double[][] Factors,double Ridge=1e-8);
-public sealed record ScenarioRequest(double[] Probabilities,double[][] AssetReturns,double[] Weights);
-public sealed record GarchRequest(double[] Residuals,double Omega,double Alpha,double Beta,double? LastVariance=null);
-public sealed record WalkForwardRequest(int Samples,int Train,int Test,int Embargo=0);
-

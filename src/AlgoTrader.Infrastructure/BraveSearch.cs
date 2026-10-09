@@ -9,7 +9,7 @@ using AlgoTrader.Domain;
 namespace AlgoTrader.Infrastructure;
 public sealed class BraveSearch(HttpClient http, string apiKey) : IWebSearch
 {
-    public async Task<IReadOnlyList<WebHit>> SearchAsync(string query, int count, CancellationToken ct)
+    public async Task<IReadOnlyList<WebHit>> SearchAsync(string query, int count, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(apiKey))
         {
@@ -18,9 +18,9 @@ public sealed class BraveSearch(HttpClient http, string apiKey) : IWebSearch
 
         using var req = new HttpRequestMessage(HttpMethod.Get, $"https://api.search.brave.com/res/v1/web/search?q={Uri.EscapeDataString(query)}&count={count}");
         req.Headers.Add("X-Subscription-Token", apiKey);
-        using var resp = await http.SendAsync(req, ct);
+        using var resp = await http.SendAsync(req, cancellationToken);
         resp.EnsureSuccessStatusCode();
-        using var json = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(ct));
+        using var json = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(cancellationToken));
         var list = new List<WebHit>();
         if (json.RootElement.TryGetProperty("web", out var web) && web.TryGetProperty("results", out var results))
         {

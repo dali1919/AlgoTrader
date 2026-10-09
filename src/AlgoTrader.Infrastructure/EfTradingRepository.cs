@@ -8,16 +8,16 @@ namespace AlgoTrader.Infrastructure;
 public sealed class EfTradingRepository(IDbContextFactory<TradingDbContext> factory)
 {
     // Transactional outbox: order intent and event committed together; no external call inside DB transaction.
-    public async Task<bool> InsertOrderIntentAsync(OrderEntity order, string eventJson, CancellationToken ct)
+    public async Task<bool> InsertOrderIntentAsync(OrderEntity order, string eventJson, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(order.ClientOrderId) || order.Quantity <= 0 || string.IsNullOrWhiteSpace(order.Symbol))
         {
             throw new ArgumentException("Invalid order intent");
         }
 
-        await using var db = await factory.CreateDbContextAsync(ct);
-        await using var tx = await db.Database.BeginTransactionAsync(ct);
-        if (await db.Orders.AnyAsync(x => x.ClientOrderId == order.ClientOrderId, ct))
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await using var tx = await db.Database.BeginTransactionAsync(cancellationToken);
+        if (await db.Orders.AnyAsync(x => x.ClientOrderId == order.ClientOrderId, cancellationToken))
         {
             return false;
         }
@@ -26,20 +26,20 @@ public sealed class EfTradingRepository(IDbContextFactory<TradingDbContext> fact
         db.Outbox.Add(new OutboxEntity { EventType = "OrderIntentCreated", JsonPayload = eventJson });
         try
         {
-            await db.SaveChangesAsync(ct);
-            await tx.CommitAsync(ct);
+            await db.SaveChangesAsync(cancellationToken);
+            await tx.CommitAsync(cancellationToken);
             return true;
         }
-        catch (DbUpdateException) when (!ct.IsCancellationRequested)
+        catch (DbUpdateException) when (!cancellationToken.IsCancellationRequested)
         {
-            await tx.RollbackAsync(ct);
+            await tx.RollbackAsync(cancellationToken);
             return false;
         }
     }
 
-    public async Task<IReadOnlyList<OrderEntity>> RecentOrdersAsync(int take, CancellationToken ct)
+    public async Task<IReadOnlyList<OrderEntity>> RecentOrdersAsync(int take, CancellationToken cancellationToken)
     {
-        await using var db = await factory.CreateDbContextAsync(ct);
-        return await db.Orders.AsNoTracking().OrderByDescending(x => x.CreatedUtc).Take(Math.Clamp(take, 1, 500)).ToListAsync(ct);
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        return await db.Orders.AsNoTracking().OrderByDescending(x => x.CreatedUtc).Take(Math.Clamp(take, 1, 500)).ToListAsync(cancellationToken);
     }
 }

@@ -16,12 +16,12 @@ public sealed class RssSearch(HttpClient http) : IWebSearch
         "https://www.federalreserve.gov/feeds/speeches.xml",
         "https://www.federalreserve.gov/feeds/press_monetary.xml"
     };
-    public async Task<IReadOnlyList<WebHit>> SearchAsync(string query, int count, CancellationToken ct)
+    public async Task<IReadOnlyList<WebHit>> SearchAsync(string query, int count, CancellationToken cancellationToken)
     {
         var hits = new List<WebHit>();
         foreach (var feed in _feeds)
         {
-            var xml = await http.GetStringAsync(feed, ct);
+            var xml = await http.GetStringAsync(feed, cancellationToken);
             var doc = XDocument.Parse(xml);
             foreach (var item in doc.Descendants().Where(e => e.Name.LocalName == "item"))
             {

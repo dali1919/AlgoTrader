@@ -22,7 +22,7 @@ public sealed class OpenAiExtractor(HttpClient http, string apiKey, string model
         return Math.Max(0.000001m, ((Encoding.UTF8.GetByteCount(Prompt) + Encoding.UTF8.GetByteCount(doc.Text) + 1024m) * inputPerMillionUsd + MaxOutputTokens * outputPerMillionUsd) / 1_000_000m);
     }
 
-    public async Task<(string Json, decimal ActualCostUsd)> ExtractAsync(SourceDocument doc, CancellationToken ct)
+    public async Task<(string Json, decimal ActualCostUsd)> ExtractAsync(SourceDocument doc, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(apiKey))
         {
@@ -54,9 +54,9 @@ public sealed class OpenAiExtractor(HttpClient http, string apiKey, string model
         using var req = new HttpRequestMessage(HttpMethod.Post, "https://api.openai.com/v1/chat/completions");
         req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", apiKey);
         req.Content = new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json");
-        using var response = await http.SendAsync(req, ct);
+        using var response = await http.SendAsync(req, cancellationToken);
         response.EnsureSuccessStatusCode();
-        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
+        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync(cancellationToken));
         var choice = json.RootElement.GetProperty("choices")[0];
         if (choice.GetProperty("finish_reason").GetString() != "stop")
         {

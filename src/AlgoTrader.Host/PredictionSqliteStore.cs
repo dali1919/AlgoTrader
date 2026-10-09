@@ -5,10 +5,10 @@ using Microsoft.Data.Sqlite;
 namespace AlgoTrader.HostV6;
 public sealed class PredictionSqliteStore(string connection)
 {
-    public async Task InitializeAsync(CancellationToken ct)
+    public async Task InitializeAsync(CancellationToken cancellationToken)
     {
         await using var db = new SqliteConnection(connection);
-        await db.OpenAsync(ct);
+        await db.OpenAsync(cancellationToken);
         await using var cmd = db.CreateCommand();
         cmd.CommandText = """
         CREATE TABLE IF NOT EXISTS ai_training_rows(event_id TEXT PRIMARY KEY,as_of TEXT NOT NULL,outcome_known_at TEXT NOT NULL,category TEXT NOT NULL,features_json TEXT NOT NULL,occurred INTEGER NOT NULL,forward_return REAL NULL,evidence_url TEXT NULL);
@@ -17,10 +17,10 @@ public sealed class PredictionSqliteStore(string connection)
         CREATE INDEX IF NOT EXISTS idx_ai_models_category ON ai_models(category,trained_at);
         CREATE TABLE IF NOT EXISTS ai_forecasts(id TEXT PRIMARY KEY,model_id TEXT NOT NULL,as_of TEXT NOT NULL,forecast_json TEXT NOT NULL,created_at TEXT NOT NULL);
         """;
-        await cmd.ExecuteNonQueryAsync(ct);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 
-    public async Task<int> UpsertRowsAsync(EventFeatureRow[] rows, CancellationToken ct)
+    public async Task<int> UpsertRowsAsync(EventFeatureRow[] rows, CancellationToken cancellationToken)
     {
         if (rows.Length > 5000)
         {
@@ -28,8 +28,8 @@ public sealed class PredictionSqliteStore(string connection)
         }
 
         await using var db = new SqliteConnection(connection);
-        await db.OpenAsync(ct);
-        await using var tx = (SqliteTransaction)await db.BeginTransactionAsync(ct);
+        await db.OpenAsync(cancellationToken);
+        await using var tx = (SqliteTransaction)await db.BeginTransactionAsync(cancellationToken);
         await using var cmd = db.CreateCommand();
         cmd.Transaction = tx;
         cmd.CommandText = """
@@ -60,24 +60,24 @@ public sealed class PredictionSqliteStore(string connection)
             occurred.Value = row.EventOccurred ? 1 : 0;
             ret.Value = row.ForwardAbnormalReturn.HasValue ? row.ForwardAbnormalReturn.Value : DBNull.Value;
             url.Value = (object?)row.EvidenceUrl ?? DBNull.Value;
-            await cmd.ExecuteNonQueryAsync(ct);
+            await cmd.ExecuteNonQueryAsync(cancellationToken);
         }
 
-        await tx.CommitAsync(ct);
+        await tx.CommitAsync(cancellationToken);
         return rows.Length;
     }
 
-    public async Task<EventFeatureRow[]> GetMatureRowsAsync(string category, DateTimeOffset cutoff, CancellationToken ct)
+    public async Task<EventFeatureRow[]> GetMatureRowsAsync(string category, DateTimeOffset cutoff, CancellationToken cancellationToken)
     {
         var result = new List<EventFeatureRow>();
         await using var db = new SqliteConnection(connection);
-        await db.OpenAsync(ct);
+        await db.OpenAsync(cancellationToken);
         await using var cmd = db.CreateCommand();
         cmd.CommandText = "SELECT event_id,as_of,outcome_known_at,category,features_json,occurred,forward_return,evidence_url FROM ai_training_rows WHERE category=$cat AND outcome_known_at<=$cutoff ORDER BY as_of,event_id LIMIT 100000";
         cmd.Parameters.AddWithValue("$cat", category);
         cmd.Parameters.AddWithValue("$cutoff", cutoff.ToString("O"));
-        await using var r = await cmd.ExecuteReaderAsync(ct);
-        while (await r.ReadAsync(ct))
+        await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+        while (await r.ReadAsync(cancellationToken))
         {
             result.Add(new(r.GetString(0), DateTimeOffset.Parse(r.GetString(1)), DateTimeOffset.Parse(r.GetString(2)), r.GetString(3), JsonSerializer.Deserialize<double[]>(r.GetString(4))!, r.GetInt32(5) == 1, r.IsDBNull(6) ? null : r.GetDouble(6), r.IsDBNull(7) ? null : r.GetString(7)));
         }
@@ -85,10 +85,10 @@ public sealed class PredictionSqliteStore(string connection)
         return result.ToArray();
     }
 
-    public async Task SaveModelAsync(ModelArtifact model, CancellationToken ct)
+    public async Task SaveModelAsync(ModelArtifact model, CancellationToken cancellationToken)
     {
         await using var db = new SqliteConnection(connection);
-        await db.OpenAsync(ct);
+        await db.OpenAsync(cancellationToken);
         await using var cmd = db.CreateCommand();
         cmd.CommandText = "INSERT INTO ai_models(id,category,trained_at,cutoff,model_json) VALUES($id,$cat,$trained,$cutoff,$json)";
         cmd.Parameters.AddWithValue("$id", model.Id);
@@ -96,24 +96,24 @@ public sealed class PredictionSqliteStore(string connection)
         cmd.Parameters.AddWithValue("$trained", model.TrainedAt.ToString("O"));
         cmd.Parameters.AddWithValue("$cutoff", model.TrainingCutoff.ToString("O"));
         cmd.Parameters.AddWithValue("$json", JsonSerializer.Serialize(model));
-        await cmd.ExecuteNonQueryAsync(ct);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 
-    public async Task<ModelArtifact?> GetModelAsync(string id, CancellationToken ct)
+    public async Task<ModelArtifact?> GetModelAsync(string id, CancellationToken cancellationToken)
     {
         await using var db = new SqliteConnection(connection);
-        await db.OpenAsync(ct);
+        await db.OpenAsync(cancellationToken);
         await using var cmd = db.CreateCommand();
         cmd.CommandText = "SELECT model_json FROM ai_models WHERE id=$id";
         cmd.Parameters.AddWithValue("$id", id);
-        var json = await cmd.ExecuteScalarAsync(ct) as string;
+        var json = await cmd.ExecuteScalarAsync(cancellationToken) as string;
         return json is null ? null : JsonSerializer.Deserialize<ModelArtifact>(json);
     }
 
-    public async Task SaveForecastAsync(EventProbabilityForecast forecast, CancellationToken ct)
+    public async Task SaveForecastAsync(EventProbabilityForecast forecast, CancellationToken cancellationToken)
     {
         await using var db = new SqliteConnection(connection);
-        await db.OpenAsync(ct);
+        await db.OpenAsync(cancellationToken);
         await using var cmd = db.CreateCommand();
         cmd.CommandText = "INSERT INTO ai_forecasts(id,model_id,as_of,forecast_json,created_at) VALUES($id,$model,$asof,$json,$created)";
         cmd.Parameters.AddWithValue("$id", Guid.NewGuid().ToString("N"));
@@ -121,6 +121,6 @@ public sealed class PredictionSqliteStore(string connection)
         cmd.Parameters.AddWithValue("$asof", forecast.AsOf.ToString("O"));
         cmd.Parameters.AddWithValue("$json", JsonSerializer.Serialize(forecast));
         cmd.Parameters.AddWithValue("$created", DateTimeOffset.UtcNow.ToString("O"));
-        await cmd.ExecuteNonQueryAsync(ct);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 }

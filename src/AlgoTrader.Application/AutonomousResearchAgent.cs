@@ -4,7 +4,7 @@ namespace AlgoTrader.Application;
 // Shares the exact same cache, quotas, evidence sink and retry behavior as scheduled research.
 public sealed class AutonomousResearchAgent(ResearchPipeline pipeline)
 {
-    public async Task<AgentRunReport> RunAsync(string topic, ResearchAgentPolicy policy, CancellationToken ct)
+    public async Task<AgentRunReport> RunAsync(string topic, ResearchAgentPolicy policy, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(topic) || topic.Length > 300 || policy.MaxSearches is < 1 or > 10 || policy.MaxResultsPerSearch is < 1 or > 10 || policy.MaxDocuments is < 1 or > 50)
         {
@@ -25,7 +25,7 @@ public sealed class AutonomousResearchAgent(ResearchPipeline pipeline)
             }
 
             int count = Math.Min(remaining, policy.MaxResultsPerSearch);
-            var report = await pipeline.RunAsync(new(topic, query, count), ct);
+            var report = await pipeline.RunAsync(new(topic, query, count), cancellationToken);
             remaining -= count;
             searches += report.Searches;
             documents += report.Documents;

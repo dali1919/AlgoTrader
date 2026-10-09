@@ -4,10 +4,10 @@ namespace AlgoTrader.HostV6;
 public sealed class MacroVintageStore(string connection)
 {
     // Current FRED snapshots become available on collection, never on the observation date.
-    public async Task<MacroVintage[]> ReadAsync(string series, DateTimeOffset asOf, CancellationToken ct)
+    public async Task<MacroVintage[]> ReadAsync(string series, DateTimeOffset asOf, CancellationToken cancellationToken)
     {
         await using var db = new SqliteConnection(connection);
-        await db.OpenAsync(ct);
+        await db.OpenAsync(cancellationToken);
         await using var cmd = db.CreateCommand();
         cmd.CommandText = """
           WITH eligible AS (SELECT *,ROW_NUMBER() OVER(PARTITION BY series,observation_date ORDER BY available_at DESC) AS rank
@@ -17,8 +17,8 @@ public sealed class MacroVintageStore(string connection)
         cmd.Parameters.AddWithValue("$series", series);
         cmd.Parameters.AddWithValue("$asof", asOf.ToUniversalTime().ToString("O"));
         var rows = new List<MacroVintage>();
-        await using var reader = await cmd.ExecuteReaderAsync(ct);
-        while (await reader.ReadAsync(ct))
+        await using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
         {
             rows.Add(new(reader.GetString(0), DateOnly.ParseExact(reader.GetString(1), "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), reader.GetDouble(2), DateTimeOffset.Parse(reader.GetString(3), System.Globalization.CultureInfo.InvariantCulture), reader.GetString(4)));
         }

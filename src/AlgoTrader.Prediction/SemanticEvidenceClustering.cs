@@ -41,21 +41,21 @@ public static class SemanticEvidenceClustering
 
     public static EvidenceCluster[] Cluster(IEnumerable<ResearchDocument> documents, DateTimeOffset asOf, SemanticEvidenceOptions? options = null)
     {
-        var cfg = options ?? new();
-        if (!double.IsFinite(cfg.SimilarityThreshold) || cfg.Dimensions is < 64 or > 2048 || cfg.MaximumDocuments is < 1 or > 100000 || cfg.SimilarityThreshold is < 0.2 or > 1 || cfg.MinimumIndependentPublishers is < 2 or > 10)
+        var settings = options ?? new();
+        if (!double.IsFinite(settings.SimilarityThreshold) || settings.Dimensions is < 64 or > 2048 || settings.MaximumDocuments is < 1 or > 100000 || settings.SimilarityThreshold is < 0.2 or > 1 || settings.MinimumIndependentPublishers is < 2 or > 10)
         {
             throw new ArgumentOutOfRangeException(nameof(options));
         }
 
-        var docs = documents.Where(d => d.PublishedAt <= asOf && d.FirstSeenAt <= asOf).OrderBy(d => d.FirstSeenAt).ThenBy(d => d.Id, StringComparer.Ordinal).Take(cfg.MaximumDocuments).ToArray();
+        var docs = documents.Where(d => d.PublishedAt <= asOf && d.FirstSeenAt <= asOf).OrderBy(d => d.FirstSeenAt).ThenBy(d => d.Id, StringComparer.Ordinal).Take(settings.MaximumDocuments).ToArray();
         ResearchSignalExtractor.Validate(docs);
         var groups = new List<List<ResearchDocument>>();
         var centroids = new List<double[]>();
         foreach (var doc in docs)
         {
-            var vector = Embed(doc.Text, cfg.Dimensions);
+            var vector = Embed(doc.Text, settings.Dimensions);
             int best = -1;
-            double similarity = cfg.SimilarityThreshold;
+            double similarity = settings.SimilarityThreshold;
             for (int i = 0; i < centroids.Count; i++)
             {
                 var norm = Math.Sqrt(centroids[i].Sum(x => x * x));
@@ -87,7 +87,7 @@ public static class SemanticEvidenceClustering
         return groups.Select(g =>
         {
             var publishers = g.Select(d => d.Publisher.ToLowerInvariant().Trim()).Where(x => x.Length > 0).Distinct().ToArray();
-            return new EvidenceCluster("cluster:" + g[0].Id, g.Select(d => d.Id).ToArray(), publishers, g[0].Text[..Math.Min(g[0].Text.Length, 500)], g.Min(d => d.FirstSeenAt), publishers.Length, publishers.Length >= cfg.MinimumIndependentPublishers, g.Any(d => !d.Verified));
+            return new EvidenceCluster("cluster:" + g[0].Id, g.Select(d => d.Id).ToArray(), publishers, g[0].Text[..Math.Min(g[0].Text.Length, 500)], g.Min(d => d.FirstSeenAt), publishers.Length, publishers.Length >= settings.MinimumIndependentPublishers, g.Any(d => !d.Verified));
         }).ToArray();
     }
 }

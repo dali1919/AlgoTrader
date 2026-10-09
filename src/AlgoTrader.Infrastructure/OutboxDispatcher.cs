@@ -31,12 +31,12 @@ public sealed class OutboxDispatcher(IServiceScopeFactory scopes, ILogger<Outbox
         while (await timer.WaitForNextTickAsync(stoppingToken));
     }
 
-    public async Task<int> DispatchOnceAsync(CancellationToken ct)
+    public async Task<int> DispatchOnceAsync(CancellationToken cancellationToken)
     {
         using var scope = scopes.CreateScope();
         var factory = scope.ServiceProvider.GetRequiredService<IDbContextFactory<TradingDbContext>>();
-        await using var db = await factory.CreateDbContextAsync(ct);
-        var pending = await db.Outbox.Where(x => x.ProcessedUtc == null && x.Attempts < 10).OrderBy(x => x.CreatedUtc).Take(50).ToListAsync(ct);
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        var pending = await db.Outbox.Where(x => x.ProcessedUtc == null && x.Attempts < 10).OrderBy(x => x.CreatedUtc).Take(50).ToListAsync(cancellationToken);
         foreach (var item in pending)
         {
             // At-least-once internal event log. Not a durable external broker acknowledgment.
@@ -45,7 +45,7 @@ public sealed class OutboxDispatcher(IServiceScopeFactory scopes, ILogger<Outbox
             item.ProcessedUtc = DateTime.UtcNow;
         }
 
-        await db.SaveChangesAsync(ct);
+        await db.SaveChangesAsync(cancellationToken);
         return pending.Count;
     }
 }

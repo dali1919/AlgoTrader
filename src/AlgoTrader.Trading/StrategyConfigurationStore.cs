@@ -7,16 +7,16 @@ namespace AlgoTrader.Trading;
 public sealed class StrategyConfigurationStore(string connectionString)
 {
     private SqliteConnection Open() => new(connectionString);
-    public async Task InitializeAsync(CancellationToken ct = default)
+    public async Task InitializeAsync(CancellationToken cancellationToken = default)
     {
         await using var db = Open();
-        await db.OpenAsync(ct);
+        await db.OpenAsync(cancellationToken);
         await using var cmd = db.CreateCommand();
         cmd.CommandText = "CREATE TABLE IF NOT EXISTS strategy_configurations (id TEXT PRIMARY KEY, settings_json TEXT NOT NULL, updated_at TEXT NOT NULL)";
-        await cmd.ExecuteNonQueryAsync(ct);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 
-    public async Task SaveAsync(string id, StrategyEngineSettings settings, CancellationToken ct = default)
+    public async Task SaveAsync(string id, StrategyEngineSettings settings, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(id) || id.Length > 80 || !System.Text.RegularExpressions.Regex.IsMatch(id, "^[a-zA-Z0-9_-]+$"))
         {
@@ -29,24 +29,24 @@ public sealed class StrategyConfigurationStore(string connectionString)
         }
 
         await using var db = Open();
-        await db.OpenAsync(ct);
+        await db.OpenAsync(cancellationToken);
         await using var cmd = db.CreateCommand();
         cmd.CommandText = "INSERT INTO strategy_configurations(id,settings_json,updated_at) VALUES($id,$json,$time) ON CONFLICT(id) DO UPDATE SET settings_json=excluded.settings_json,updated_at=excluded.updated_at";
         cmd.Parameters.AddWithValue("$id", id);
         cmd.Parameters.AddWithValue("$json", JsonSerializer.Serialize(settings));
         cmd.Parameters.AddWithValue("$time", DateTimeOffset.UtcNow.ToString("O"));
-        await cmd.ExecuteNonQueryAsync(ct);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 
-    public async Task<SavedStrategyConfiguration?> LoadAsync(string id, CancellationToken ct = default)
+    public async Task<SavedStrategyConfiguration?> LoadAsync(string id, CancellationToken cancellationToken = default)
     {
         await using var db = Open();
-        await db.OpenAsync(ct);
+        await db.OpenAsync(cancellationToken);
         await using var cmd = db.CreateCommand();
         cmd.CommandText = "SELECT settings_json,updated_at FROM strategy_configurations WHERE id=$id";
         cmd.Parameters.AddWithValue("$id", id);
-        await using var reader = await cmd.ExecuteReaderAsync(ct);
-        if (!await reader.ReadAsync(ct))
+        await using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
+        if (!await reader.ReadAsync(cancellationToken))
         {
             return null;
         }
@@ -54,15 +54,15 @@ public sealed class StrategyConfigurationStore(string connectionString)
         return new(id, JsonSerializer.Deserialize<StrategyEngineSettings>(reader.GetString(0))!, DateTimeOffset.Parse(reader.GetString(1)));
     }
 
-    public async Task<IReadOnlyList<string>> ListAsync(CancellationToken ct = default)
+    public async Task<IReadOnlyList<string>> ListAsync(CancellationToken cancellationToken = default)
     {
         var result = new List<string>();
         await using var db = Open();
-        await db.OpenAsync(ct);
+        await db.OpenAsync(cancellationToken);
         await using var cmd = db.CreateCommand();
         cmd.CommandText = "SELECT id FROM strategy_configurations ORDER BY id";
-        await using var reader = await cmd.ExecuteReaderAsync(ct);
-        while (await reader.ReadAsync(ct))
+        await using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
         {
             result.Add(reader.GetString(0));
         }

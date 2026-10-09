@@ -5,5 +5,5 @@ public sealed class DisabledLiveBroker : ITradingBroker
     public double Cash => 0;
     public IReadOnlyDictionary<string, double> Positions => new Dictionary<string, double>();
 
-    public Task<BrokerFill> SubmitAsync(BrokerOrder order, CancellationToken ct = default) => throw new NotSupportedException("Live trading is disabled: no audited broker integration is configured.");
+    public Task<BrokerFill> SubmitAsync(BrokerOrder order, CancellationToken cancellationToken = default) => throw new NotSupportedException("Live trading is disabled: no audited broker integration is configured.");
 }

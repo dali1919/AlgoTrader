@@ -13,7 +13,7 @@ public static class HistoricalPredictionEngine
 {
     // Ex-post event impact analogues; NOT an estimate of the probability that a future event occurs.
     // All outcome windows must have closed strictly before the requested as-of instant.
-    public static async Task<ScenarioPrediction> PredictAsync(HistoricalSqliteStore store, PredictionRequest request, CancellationToken ct)
+    public static async Task<ScenarioPrediction> PredictAsync(HistoricalSqliteStore store, PredictionRequest request, CancellationToken cancellationToken)
     {
         if (request.HorizonBars < 1 || request.HorizonBars > 60 || request.MinimumSamples < 3 || request.MinimumSamples > 1000)
         {
@@ -26,9 +26,9 @@ public static class HistoricalPredictionEngine
             throw new ArgumentException("Future as-of is not supported");
         }
 
-        var events = (await store.EventsAsync(asOf, ct)).Where(e => e.Category.Equals(request.EventCategory, StringComparison.OrdinalIgnoreCase)).ToArray();
-        var a = await store.BarsAsync(request.Symbol.ToUpperInvariant(), asOf, ct);
-        var b = await store.BarsAsync(request.BenchmarkSymbol.ToUpperInvariant(), asOf, ct);
+        var events = (await store.EventsAsync(asOf, cancellationToken)).Where(e => e.Category.Equals(request.EventCategory, StringComparison.OrdinalIgnoreCase)).ToArray();
+        var a = await store.BarsAsync(request.Symbol.ToUpperInvariant(), asOf, cancellationToken);
+        var b = await store.BarsAsync(request.BenchmarkSymbol.ToUpperInvariant(), asOf, cancellationToken);
         var observations = new List<(string EventId, double Return)>();
         foreach (var ev in events)
         {

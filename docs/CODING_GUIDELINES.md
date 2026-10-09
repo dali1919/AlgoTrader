@@ -6,7 +6,7 @@ Code identifiers, comments, commit messages, pull requests, and new documentatio
 
 ## Refactoring scope
 
-Production types are split into matching files. Nested implementation helpers remain scoped to their owners to avoid increasing the public surface. Control-flow blocks use braces and expanded statements, and private fields follow `_camelCase`. Numerical notation inside quantitative formulas is preserved where renaming would reduce clarity. Existing public identifiers, routes, JSON fields, SQL schemas, package versions, and financial calculations are preserved.
+Production types are split into matching files. The classifier helper is an internal implementation type in its own file. Control-flow blocks use braces and expanded statements, and private fields follow `_camelCase`. Numerical notation inside quantitative formulas is preserved where renaming would reduce clarity. Existing public identifiers, routes, JSON fields, SQL schemas, package versions, and financial calculations are preserved.
 
 The document-analysis coordinator depends on `IExtractionCache` and `IMonthlyDocumentQuota`. SQLite implementations belong to Infrastructure; Application no longer references Microsoft.Data.Sqlite. Dependency injection and the existing cache/quota regression tests use these contracts. This is an incremental cleanup of the existing architecture, not a rewrite of all legacy persistence components.
 

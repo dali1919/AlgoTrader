@@ -5,5 +5,5 @@ public interface IWebSearch
 {
     decimal MaximumCostUsd => 0.01m;
 
-    Task<IReadOnlyList<WebHit>> SearchAsync(string query, int count, CancellationToken ct);
+    Task<IReadOnlyList<WebHit>> SearchAsync(string query, int count, CancellationToken cancellationToken);
 }

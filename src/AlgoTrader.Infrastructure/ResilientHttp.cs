@@ -10,7 +10,7 @@ namespace AlgoTrader.Infrastructure;
 public static class ResilientHttp
 {
     // Retry only safe/idempotent requests. No retry for POST orders or non-idempotent mutations.
-    public static async Task<HttpResponseMessage> GetAsync(HttpClient client, Uri uri, ILogger logger, CancellationToken ct, int maxAttempts = 4)
+    public static async Task<HttpResponseMessage> GetAsync(HttpClient client, Uri uri, ILogger logger, CancellationToken cancellationToken, int maxAttempts = 4)
     {
         if (maxAttempts is < 1 or > 8)
         {
@@ -22,7 +22,7 @@ public static class ResilientHttp
             HttpResponseMessage? response = null;
             try
             {
-                response = await client.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, ct);
+                response = await client.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
                 if (!Transient(response.StatusCode) || attempt == maxAttempts)
                 {
                     return response;
@@ -31,13 +31,13 @@ public static class ResilientHttp
                 var delay = Delay(response.Headers.RetryAfter, attempt);
                 logger.LogWarning("HTTP {Status} from {Host}; retry {Attempt}/{Max} in {DelayMs}ms", (int)response.StatusCode, uri.Host, attempt, maxAttempts, delay.TotalMilliseconds);
                 response.Dispose();
-                await Task.Delay(delay, ct);
+                await Task.Delay(delay, cancellationToken);
             }
-            catch (HttpRequestException ex) when (attempt < maxAttempts && !ct.IsCancellationRequested)
+            catch (HttpRequestException ex) when (attempt < maxAttempts && !cancellationToken.IsCancellationRequested)
             {
                 var delay = Delay(null, attempt);
                 logger.LogWarning(ex, "HTTP transient failure at {Host}; retry {Attempt}", uri.Host, attempt);
-                await Task.Delay(delay, ct);
+                await Task.Delay(delay, cancellationToken);
             }
         }
     }

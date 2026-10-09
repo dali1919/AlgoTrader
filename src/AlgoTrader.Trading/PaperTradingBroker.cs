@@ -28,9 +28,9 @@ public sealed class PaperTradingBroker(double startingCash, Func<string, double>
         }
     }
 
-    public Task<BrokerFill> SubmitAsync(BrokerOrder order, CancellationToken ct = default)
+    public Task<BrokerFill> SubmitAsync(BrokerOrder order, CancellationToken cancellationToken = default)
     {
-        ct.ThrowIfCancellationRequested();
+        cancellationToken.ThrowIfCancellationRequested();
         lock (_gate)
         {
             if (_fills.TryGetValue(order.ClientOrderId, out var previous))

@@ -8,7 +8,7 @@ namespace AlgoTrader.Infrastructure;
 public sealed class AdoMarketBarRepository(string connectionString, ILogger<AdoMarketBarRepository> log)
 {
     // Single writer transaction and prepared parameterized command. SQLite WAL permits concurrent readers.
-    public async Task<int> UpsertAsync(IReadOnlyList<MarketBarInput> bars, CancellationToken ct)
+    public async Task<int> UpsertAsync(IReadOnlyList<MarketBarInput> bars, CancellationToken cancellationToken)
     {
         if (bars.Count > 100_000)
         {
@@ -24,8 +24,8 @@ public sealed class AdoMarketBarRepository(string connectionString, ILogger<AdoM
         }
 
         await using var c = new SqliteConnection(connectionString);
-        await c.OpenAsync(ct);
-        await using var tx = await c.BeginTransactionAsync(ct);
+        await c.OpenAsync(cancellationToken);
+        await using var tx = await c.BeginTransactionAsync(cancellationToken);
         await using var cmd = c.CreateCommand();
         cmd.Transaction = (SqliteTransaction)tx;
         cmd.CommandText = "INSERT INTO MarketBars (Symbol,TimestampUtc,Open,High,Low,Close,Volume) VALUES ($s,$t,$o,$h,$l,$c,$v) ON CONFLICT(Symbol,TimestampUtc) DO UPDATE SET Open=excluded.Open,High=excluded.High,Low=excluded.Low,Close=excluded.Close,Volume=excluded.Volume";
@@ -46,15 +46,15 @@ public sealed class AdoMarketBarRepository(string connectionString, ILogger<AdoM
             pL.Value = b.Low;
             pC.Value = b.Close;
             pV.Value = b.Volume;
-            await cmd.ExecuteNonQueryAsync(ct);
+            await cmd.ExecuteNonQueryAsync(cancellationToken);
         }
 
-        await tx.CommitAsync(ct);
+        await tx.CommitAsync(cancellationToken);
         log.LogInformation("Upserted {BarCount} OHLCV rows", bars.Count);
         return bars.Count;
     }
 
-    public async Task<IReadOnlyList<MarketBarInput>> ReadAsync(string symbol, DateTimeOffset from, DateTimeOffset to, int limit, CancellationToken ct)
+    public async Task<IReadOnlyList<MarketBarInput>> ReadAsync(string symbol, DateTimeOffset from, DateTimeOffset to, int limit, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(symbol) || to < from)
         {
@@ -62,7 +62,7 @@ public sealed class AdoMarketBarRepository(string connectionString, ILogger<AdoM
         }
 
         await using var c = new SqliteConnection(connectionString);
-        await c.OpenAsync(ct);
+        await c.OpenAsync(cancellationToken);
         await using var cmd = c.CreateCommand();
         cmd.CommandText = "SELECT Symbol,TimestampUtc,Open,High,Low,Close,Volume FROM MarketBars WHERE Symbol=$s AND TimestampUtc >= $f AND TimestampUtc <= $t ORDER BY TimestampUtc LIMIT $n";
         cmd.Parameters.AddWithValue("$s", symbol.ToUpperInvariant());
@@ -70,8 +70,8 @@ public sealed class AdoMarketBarRepository(string connectionString, ILogger<AdoM
         cmd.Parameters.AddWithValue("$t", to.ToUniversalTime().ToString("O"));
         cmd.Parameters.AddWithValue("$n", Math.Clamp(limit, 1, 100_000));
         var result = new List<MarketBarInput>();
-        await using var r = await cmd.ExecuteReaderAsync(ct);
-        while (await r.ReadAsync(ct))
+        await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+        while (await r.ReadAsync(cancellationToken))
         {
             result.Add(new(r.GetString(0), DateTimeOffset.Parse(r.GetString(1), CultureInfo.InvariantCulture), r.GetDouble(2), r.GetDouble(3), r.GetDouble(4), r.GetDouble(5), r.GetDouble(6)));
         }

@@ -100,16 +100,16 @@ public static class ResearchSignalExtractor
     };
     public static ResearchSignal[] Extract(IEnumerable<ResearchDocument> documents, DateTimeOffset asOf, SignalVocabulary? options = null)
     {
-        var cfg = options ?? new();
-        if (cfg.MinimumDocuments < 1 || cfg.MaximumFeatures is < 1 or > 128 || cfg.MaximumTermsPerDocument < 1)
+        var settings = options ?? new();
+        if (settings.MinimumDocuments < 1 || settings.MaximumFeatures is < 1 or > 128 || settings.MaximumTermsPerDocument < 1)
         {
             throw new ArgumentOutOfRangeException(nameof(options));
         }
 
         var docs = documents.Where(x => x.PublishedAt <= asOf && x.FirstSeenAt <= asOf && x.Kind != "gdelt-metadata").ToArray();
         Validate(docs);
-        var terms = docs.Select(d => (Document: d, Tokens: Tokens(d.Text).Distinct(StringComparer.Ordinal).Take(cfg.MaximumTermsPerDocument).ToArray())).ToArray();
-        var vocabulary = terms.SelectMany(x => x.Tokens).GroupBy(x => x, StringComparer.Ordinal).Where(g => g.Count() >= cfg.MinimumDocuments && g.Count() < docs.Length * 0.85).OrderByDescending(g => g.Count()).ThenBy(g => g.Key, StringComparer.Ordinal).Take(cfg.MaximumFeatures).Select(g => g.Key).ToHashSet(StringComparer.Ordinal);
+        var terms = docs.Select(d => (Document: d, Tokens: Tokens(d.Text).Distinct(StringComparer.Ordinal).Take(settings.MaximumTermsPerDocument).ToArray())).ToArray();
+        var vocabulary = terms.SelectMany(x => x.Tokens).GroupBy(x => x, StringComparer.Ordinal).Where(g => g.Count() >= settings.MinimumDocuments && g.Count() < docs.Length * 0.85).OrderByDescending(g => g.Count()).ThenBy(g => g.Key, StringComparer.Ordinal).Take(settings.MaximumFeatures).Select(g => g.Key).ToHashSet(StringComparer.Ordinal);
         return Transform(docs, vocabulary.ToArray(), asOf);
     }
 

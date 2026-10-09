@@ -20,14 +20,14 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
         return h == "federalreserve.gov" || h.EndsWith(".federalreserve.gov") || h == "ecb.europa.eu" || h.EndsWith(".ecb.europa.eu") || h == "bls.gov" || h.EndsWith(".bls.gov") || h == "europa.eu" || h.EndsWith(".europa.eu");
     }
 
-    public async Task<string?> FetchTextAsync(string url, CancellationToken ct)
+    public async Task<string?> FetchTextAsync(string url, CancellationToken cancellationToken)
     {
         if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || !Allowed(uri))
         {
             return null;
         }
 
-        using var resp = await http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, ct);
+        using var resp = await http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
         if (!resp.IsSuccessStatusCode)
         {
             return null;
@@ -44,11 +44,11 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
             return null;
         }
 
-        await using var stream = await resp.Content.ReadAsStreamAsync(ct);
+        await using var stream = await resp.Content.ReadAsStreamAsync(cancellationToken);
         using var mem = new MemoryStream();
         var buffer = new byte[8192];
         int read;
-        while ((read = await stream.ReadAsync(buffer, ct)) > 0)
+        while ((read = await stream.ReadAsync(buffer, cancellationToken)) > 0)
         {
             if (mem.Length + read > 1_000_000)
             {

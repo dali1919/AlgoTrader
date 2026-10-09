@@ -13,10 +13,10 @@ public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, His
 {
     private readonly SemaphoreSlim _syncGate = new(1, 1);
     private static readonly CultureInfo _inv = CultureInfo.InvariantCulture;
-    public async Task InitializeAsync(string connection, CancellationToken ct)
+    public async Task InitializeAsync(string connection, CancellationToken cancellationToken)
     {
         await using var db = new SqliteConnection(connection);
-        await db.OpenAsync(ct);
+        await db.OpenAsync(cancellationToken);
         await using var cmd = db.CreateCommand();
         cmd.CommandText = """
         CREATE TABLE IF NOT EXISTS external_news_candidates(id TEXT PRIMARY KEY,title TEXT NOT NULL,url TEXT NOT NULL,source TEXT NOT NULL,published_utc TEXT NOT NULL,first_seen_utc TEXT NOT NULL,search_query TEXT NOT NULL);
@@ -24,12 +24,12 @@ public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, His
         CREATE TABLE IF NOT EXISTS macro_vintages(series TEXT NOT NULL,observation_date TEXT NOT NULL,value REAL NOT NULL,available_at TEXT NOT NULL,source TEXT NOT NULL,PRIMARY KEY(series,observation_date,available_at));
         CREATE INDEX IF NOT EXISTS idx_news_seen ON external_news_candidates(first_seen_utc);
         """;
-        await cmd.ExecuteNonQueryAsync(ct);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 
-    public async Task<DataSyncReport> SynchronizeAsync(string connection, CancellationToken ct)
+    public async Task<DataSyncReport> SynchronizeAsync(string connection, CancellationToken cancellationToken)
     {
-        if (!await _syncGate.WaitAsync(0, ct))
+        if (!await _syncGate.WaitAsync(0, cancellationToken))
         {
             throw new InvalidOperationException("Data synchronization already running");
         }
@@ -48,7 +48,7 @@ public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, His
             {
                 try
                 {
-                    bars += await ImportStooqAsync(symbol, ct);
+                    bars += await ImportStooqAsync(symbol, cancellationToken);
                 }
                 catch (Exception e) when (e is not OperationCanceledException)
                 {
@@ -61,7 +61,7 @@ public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, His
             {
                 try
                 {
-                    macro += await ImportFredAsync(connection, series, ct);
+                    macro += await ImportFredAsync(connection, series, cancellationToken);
                 }
                 catch (Exception e) when (e is not OperationCanceledException)
                 {
@@ -74,7 +74,7 @@ public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, His
             {
                 try
                 {
-                    news += await ImportGdeltAsync(connection, query, ct);
+                    news += await ImportGdeltAsync(connection, query, cancellationToken);
                 }
                 catch (Exception e) when (e is not OperationCanceledException)
                 {
@@ -91,7 +91,7 @@ public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, His
         }
     }
 
-    private async Task<int> ImportStooqAsync(string symbol, CancellationToken ct)
+    private async Task<int> ImportStooqAsync(string symbol, CancellationToken cancellationToken)
     {
         if (!System.Text.RegularExpressions.Regex.IsMatch(symbol, @"^\^?[a-zA-Z0-9.\-]{1,24}$"))
         {
@@ -99,9 +99,9 @@ public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, His
         }
 
         var url = $"https://stooq.com/q/d/l/?s={Uri.EscapeDataString(symbol)}&i=d";
-        using var response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct);
+        using var response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
         response.EnsureSuccessStatusCode();
-        var csv = await response.Content.ReadAsStringAsync(ct);
+        var csv = await response.Content.ReadAsStringAsync(cancellationToken);
         var lines = csv.Split('\n', StringSplitOptions.RemoveEmptyEntries);
         if (lines.Length < 2 || !lines[0].StartsWith("Date,Open,High,Low,Close,Volume", StringComparison.OrdinalIgnoreCase))
         {
@@ -153,18 +153,18 @@ public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, His
 
         foreach (var chunk in parsed.Chunk(2000))
         {
-            await market.UpsertAsync(chunk, ct);
+            await market.UpsertAsync(chunk, cancellationToken);
         }
 
         foreach (var chunk in historicalBars.Chunk(2000))
         {
-            await historical.UpsertBarsAsync(chunk, ct);
+            await historical.UpsertBarsAsync(chunk, cancellationToken);
         }
 
         return parsed.Count;
     }
 
-    private async Task<int> ImportFredAsync(string connection, string series, CancellationToken ct)
+    private async Task<int> ImportFredAsync(string connection, string series, CancellationToken cancellationToken)
     {
         if (!System.Text.RegularExpressions.Regex.IsMatch(series, @"^[A-Z0-9_]{2,32}$"))
         {
@@ -172,9 +172,9 @@ public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, His
         }
 
         var url = $"https://fred.stlouisfed.org/graph/fredgraph.csv?id={Uri.EscapeDataString(series)}";
-        using var response = await http.GetAsync(url, ct);
+        using var response = await http.GetAsync(url, cancellationToken);
         response.EnsureSuccessStatusCode();
-        var csv = await response.Content.ReadAsStringAsync(ct);
+        var csv = await response.Content.ReadAsStringAsync(cancellationToken);
         var lines = csv.Split('\n', StringSplitOptions.RemoveEmptyEntries);
         if (lines.Length == 0 || !lines[0].Contains(series, StringComparison.OrdinalIgnoreCase))
         {
@@ -182,8 +182,8 @@ public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, His
         }
 
         await using var db = new SqliteConnection(connection);
-        await db.OpenAsync(ct);
-        await using var tx = await db.BeginTransactionAsync(ct);
+        await db.OpenAsync(cancellationToken);
+        await using var tx = await db.BeginTransactionAsync(cancellationToken);
         await using var cmd = db.CreateCommand();
         cmd.Transaction = (SqliteTransaction)tx;
         cmd.CommandText = "INSERT INTO macro_vintages(series,observation_date,value,available_at,source) VALUES($s,$d,$v,$a,'FRED-current-snapshot'); INSERT INTO external_macro_observations(series,observation_date,value,ingested_at_utc) VALUES($s,$d,$v,$a) ON CONFLICT(series,observation_date) DO UPDATE SET value=excluded.value,ingested_at_utc=excluded.ingested_at_utc";
@@ -205,15 +205,15 @@ public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, His
             d.Value = date.ToString("yyyy-MM-dd", _inv);
             v.Value = value;
             a.Value = DateTimeOffset.UtcNow.ToString("O");
-            await cmd.ExecuteNonQueryAsync(ct);
+            await cmd.ExecuteNonQueryAsync(cancellationToken);
             count++;
         }
 
-        await tx.CommitAsync(ct);
+        await tx.CommitAsync(cancellationToken);
         return count;
     }
 
-    private async Task<int> ImportGdeltAsync(string connection, string query, CancellationToken ct)
+    private async Task<int> ImportGdeltAsync(string connection, string query, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(query) || query.Length > 100)
         {
@@ -221,25 +221,25 @@ public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, His
         }
 
         var url = $"https://api.gdeltproject.org/api/v2/doc/doc?query={Uri.EscapeDataString(query)}&mode=ArtList&format=json&maxrecords={Math.Clamp(options.MaxNewsPerQuery, 1, 100)}&sort=DateDesc";
-        using var response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct);
+        using var response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
         response.EnsureSuccessStatusCode();
         if (response.Content.Headers.ContentLength is > 2_000_000)
         {
             throw new InvalidDataException("GDELT payload exceeds size cap");
         }
 
-        await using var input = await response.Content.ReadAsStreamAsync(ct);
+        await using var input = await response.Content.ReadAsStreamAsync(cancellationToken);
         using var payload = new MemoryStream();
         var buffer = new byte[8192];
         int read;
-        while ((read = await input.ReadAsync(buffer, ct)) > 0)
+        while ((read = await input.ReadAsync(buffer, cancellationToken)) > 0)
         {
             if (payload.Length + read > 2_000_000)
             {
                 throw new InvalidDataException("GDELT payload exceeds size cap");
             }
 
-            await payload.WriteAsync(buffer.AsMemory(0, read), ct);
+            await payload.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
         }
 
         using var doc = JsonDocument.Parse(payload.ToArray());
@@ -249,8 +249,8 @@ public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, His
         }
 
         await using var db = new SqliteConnection(connection);
-        await db.OpenAsync(ct);
-        await using var tx = await db.BeginTransactionAsync(ct);
+        await db.OpenAsync(cancellationToken);
+        await using var tx = await db.BeginTransactionAsync(cancellationToken);
         await using var cmd = db.CreateCommand();
         cmd.Transaction = (SqliteTransaction)tx;
         cmd.CommandText = "INSERT OR IGNORE INTO external_news_candidates(id,title,url,source,published_utc,first_seen_utc,search_query) VALUES($id,$title,$url,$source,$pub,$seen,$q)";
@@ -285,7 +285,7 @@ public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, His
             pub.Value = timestamp.ToString("O");
             seen.Value = firstSeen.ToString("O");
             q.Value = query;
-            count += await cmd.ExecuteNonQueryAsync(ct);
+            count += await cmd.ExecuteNonQueryAsync(cancellationToken);
             if (!string.IsNullOrWhiteSpace((string)title.Value))
             {
                 await using var snapshot = db.CreateCommand();
@@ -309,11 +309,11 @@ public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, His
                     snapshot.Parameters.AddWithValue(pair.Item1, pair.Item2);
                 }
 
-                await snapshot.ExecuteNonQueryAsync(ct);
+                await snapshot.ExecuteNonQueryAsync(cancellationToken);
             }
         }
 
-        await tx.CommitAsync(ct);
+        await tx.CommitAsync(cancellationToken);
         return count;
     }
 

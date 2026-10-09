@@ -12,7 +12,7 @@ using Microsoft.Extensions.Options;
 
 public sealed class ResearchWorker(ResearchPipeline pipeline, IOptions<ResearchOptions> options, ILogger<ResearchWorker> log) : BackgroundService
 {
-    protected override async Task ExecuteAsync(CancellationToken ct)
+    protected override async Task ExecuteAsync(CancellationToken cancellationToken)
     {
         var o = options.Value;
         if (!o.Enabled)
@@ -21,18 +21,18 @@ public sealed class ResearchWorker(ResearchPipeline pipeline, IOptions<ResearchO
             return;
         }
 
-        while (!ct.IsCancellationRequested)
+        while (!cancellationToken.IsCancellationRequested)
         {
             try
             {
-                await pipeline.RunAsync(new ResearchMission("monetary-policy", o.Query, 5), ct);
+                await pipeline.RunAsync(new ResearchMission("monetary-policy", o.Query, 5), cancellationToken);
             }
             catch (Exception e) when (e is not OperationCanceledException)
             {
                 log.LogError(e, "Research mission failed");
             }
 
-            await Task.Delay(TimeSpan.FromMinutes(Math.Max(15, o.IntervalMinutes)), ct);
+            await Task.Delay(TimeSpan.FromMinutes(Math.Max(15, o.IntervalMinutes)), cancellationToken);
         }
     }
 }

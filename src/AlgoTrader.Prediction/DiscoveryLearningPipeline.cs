@@ -6,8 +6,8 @@ public static class DiscoveryLearningPipeline
 {
     public static DiscoveryLearningReport Run(IEnumerable<MarketObservation> observations, IEnumerable<ResearchDocument> documents, DateTimeOffset cutoff, LearningSettings? options = null)
     {
-        var cfg = options ?? new();
-        if (cfg.MaxAssets is < 1 or > 500 || cfg.PrecursorDays is < 1 or > 365 || cfg.ForecastDays is < 1 or > 90 || cfg.StepDays is < 1 or > 90 || cfg.MinimumTrainingRows < 30 || cfg.EmbargoDays is < 0 or > 365 || cfg.MinimumTestRows < 1 || cfg.MinimumDocumentFrequency < 1 || cfg.MaximumFeatures is < 1 or > 128 || !Enum.IsDefined(cfg.Target) || !Enum.IsDefined(cfg.Features) || !double.IsFinite(cfg.ShockThreshold))
+        var settings = options ?? new();
+        if (settings.MaxAssets is < 1 or > 500 || settings.PrecursorDays is < 1 or > 365 || settings.ForecastDays is < 1 or > 90 || settings.StepDays is < 1 or > 90 || settings.MinimumTrainingRows < 30 || settings.EmbargoDays is < 0 or > 365 || settings.MinimumTestRows < 1 || settings.MinimumDocumentFrequency < 1 || settings.MaximumFeatures is < 1 or > 128 || !Enum.IsDefined(settings.Target) || !Enum.IsDefined(settings.Features) || !double.IsFinite(settings.ShockThreshold))
         {
             throw new ArgumentOutOfRangeException(nameof(options));
         }
@@ -15,11 +15,11 @@ public static class DiscoveryLearningPipeline
         var prices = observations.Where(x => x.At <= cutoff).OrderBy(x => x.Symbol, StringComparer.Ordinal).ThenBy(x => x.At).ToArray();
         var docs = documents.Where(x => x.PublishedAt <= cutoff && x.FirstSeenAt <= cutoff && x.Kind != "gdelt-metadata").ToArray();
         ResearchSignalExtractor.Validate(docs);
-        var discovery = UnsupervisedMarketDiscovery.Analyze(prices, [], cutoff, new DiscoverySettings(cfg.MaxAssets, cfg.Lookback, cfg.MinHistory, cfg.ShockThreshold, cfg.PrecursorDays, cfg.ForecastDays, cfg.EmbargoDays));
-        var exploratory = ResearchSignalExtractor.Extract(docs, cutoff, new(cfg.MinimumDocumentFrequency, cfg.MaximumFeatures));
+        var discovery = UnsupervisedMarketDiscovery.Analyze(prices, [], cutoff, new DiscoverySettings(settings.MaxAssets, settings.Lookback, settings.MinHistory, settings.ShockThreshold, settings.PrecursorDays, settings.ForecastDays, settings.EmbargoDays));
+        var exploratory = ResearchSignalExtractor.Extract(docs, cutoff, new(settings.MinimumDocumentFrequency, settings.MaximumFeatures));
         var cases = discovery.Shocks.Select(shock =>
         {
-            var prior = Relevant(exploratory, shock.Symbol, shock.At.AddTicks(-1), cfg.PrecursorDays).ToArray();
+            var prior = Relevant(exploratory, shock.Symbol, shock.At.AddTicks(-1), settings.PrecursorDays).ToArray();
             return new ResearchCase(shock.Id, shock.Symbol, shock.At, shock.Return, prior.Select(x => x.DocumentId).Distinct().ToArray(), prior.Select(x => x.Feature).Distinct().ToArray());
         }).ToArray();
         var phaseA = new RetrospectiveStudy(discovery, cases, exploratory, exploratory.Select(x => x.Feature).Distinct().ToArray(), ["Exploratory retrospective associations are hypotheses, not causal evidence."]);
@@ -27,17 +27,17 @@ public static class DiscoveryLearningPipeline
         var days = prices.Select(x => x.At).Distinct().Order().ToArray();
         var predictions = Enum.GetValues<FeatureSet>().ToDictionary(x => x, _ => new List<WalkForwardPoint>());
         int models = 0;
-        for (int anchor = cfg.MinimumTrainingRows; anchor < days.Length; anchor += cfg.StepDays)
+        for (int anchor = settings.MinimumTrainingRows; anchor < days.Length; anchor += settings.StepDays)
         {
             var blockAt = days[anchor];
-            if (cfg.FrozenTrainingCutoff.HasValue && blockAt <= cfg.FrozenTrainingCutoff.Value)
+            if (settings.FrozenTrainingCutoff.HasValue && blockAt <= settings.FrozenTrainingCutoff.Value)
             {
                 continue;
             }
 
-            var trainAt = cfg.FrozenTrainingCutoff ?? blockAt;
-            var vocabulary = ResearchSignalExtractor.Extract(docs, trainAt, new(cfg.MinimumDocumentFrequency, cfg.MaximumFeatures)).Select(x => x.Feature).Distinct().Order(StringComparer.Ordinal).ToArray();
-            var testDays = days.Skip(anchor).Take(cfg.StepDays).Where(d => d.AddDays(cfg.ForecastDays) <= cutoff).ToArray();
+            var trainAt = settings.FrozenTrainingCutoff ?? blockAt;
+            var vocabulary = ResearchSignalExtractor.Extract(docs, trainAt, new(settings.MinimumDocumentFrequency, settings.MaximumFeatures)).Select(x => x.Feature).Distinct().Order(StringComparer.Ordinal).ToArray();
+            var testDays = days.Skip(anchor).Take(settings.StepDays).Where(d => d.AddDays(settings.ForecastDays) <= cutoff).ToArray();
             if (testDays.Length == 0)
             {
                 continue;
@@ -46,14 +46,14 @@ public static class DiscoveryLearningPipeline
             // Transform the frozen vocabulary using information available during the test block.
             // Cluster assignment is chronological; each sample filters all source/claim timestamps again.
             var signals = ResearchSignalExtractor.Transform(docs, vocabulary, testDays[^1]);
-            var trainDays = days.Where(d => d.AddDays(cfg.ForecastDays + cfg.EmbargoDays) < trainAt).ToArray();
-            var training = BuildSamples(series, trainDays, signals, vocabulary, cfg, trainAt, true);
-            if (training.Count < cfg.MinimumTrainingRows || training.Count(x => x.ShockWithinHorizon) < 3 || training.Count(x => !x.ShockWithinHorizon) < 3)
+            var trainDays = days.Where(d => d.AddDays(settings.ForecastDays + settings.EmbargoDays) < trainAt).ToArray();
+            var training = BuildSamples(series, trainDays, signals, vocabulary, settings, trainAt, true);
+            if (training.Count < settings.MinimumTrainingRows || training.Count(x => x.ShockWithinHorizon) < 3 || training.Count(x => !x.ShockWithinHorizon) < 3)
             {
                 continue;
             }
 
-            var testing = BuildSamples(series, testDays, signals, vocabulary, cfg, cutoff, false);
+            var testing = BuildSamples(series, testDays, signals, vocabulary, settings, cutoff, false);
             if (testing.Count == 0)
             {
                 continue;
@@ -76,7 +76,7 @@ public static class DiscoveryLearningPipeline
                 foreach (var row in testing)
                 {
                     var p = classifier.Predict(Select(row.Features));
-                    var evidence = Relevant(signals, row.Symbol, row.AsOf, cfg.PrecursorDays).Select(s => s.DocumentId).Distinct().ToArray();
+                    var evidence = Relevant(signals, row.Symbol, row.AsOf, settings.PrecursorDays).Select(s => s.DocumentId).Distinct().ToArray();
                     predictions[mode].Add(new(row.Id, row.Symbol, row.AsOf, trainAt, p, baseline, row.ShockWithinHorizon, row.ForwardLogReturn, impact, evidence, impact.HasValue ? p * impact.Value + (1 - p) * negative.Average() : null));
                 }
             }
@@ -92,15 +92,15 @@ public static class DiscoveryLearningPipeline
             "Modern language models may contain retrospective knowledge; historical text extraction is not proof of predictive skill.",
             "Clusters approximate textual similarity; multiple publishers are not proof of independent sources or truth."
         };
-        var comparisons = predictions.Select(kv => new ModelComparison(kv.Key, Summarize(kv.Value, models, cfg, warnings))).ToArray();
-        var selected = predictions[cfg.Features];
-        return new(phaseA, selected.ToArray(), comparisons.Single(c => c.Features == cfg.Features).Validation, comparisons);
+        var comparisons = predictions.Select(kv => new ModelComparison(kv.Key, Summarize(kv.Value, models, settings, warnings))).ToArray();
+        var selected = predictions[settings.Features];
+        return new(phaseA, selected.ToArray(), comparisons.Single(c => c.Features == settings.Features).Validation, comparisons);
     }
 
-    private static WalkForwardSummary Summarize(List<WalkForwardPoint> rows, int models, LearningSettings cfg, List<string> common)
+    private static WalkForwardSummary Summarize(List<WalkForwardPoint> rows, int models, LearningSettings settings, List<string> common)
     {
         var warnings = common.ToList();
-        if (rows.Count < cfg.MinimumTestRows)
+        if (rows.Count < settings.MinimumTestRows)
         {
             warnings.Add("Insufficient out-of-sample observations; no model promotion permitted.");
         }
@@ -149,7 +149,7 @@ public static class DiscoveryLearningPipeline
         return market.Concat(text).Concat(structured).ToArray();
     }
 
-    private static List<ForwardSample> BuildSamples(Dictionary<string, MarketObservation[]> series, IEnumerable<DateTimeOffset> days, ResearchSignal[] signals, string[] vocabulary, LearningSettings cfg, DateTimeOffset knownAt, bool training)
+    private static List<ForwardSample> BuildSamples(Dictionary<string, MarketObservation[]> series, IEnumerable<DateTimeOffset> days, ResearchSignal[] signals, string[] vocabulary, LearningSettings settings, DateTimeOffset knownAt, bool training)
     {
         var result = new List<ForwardSample>();
         foreach (var day in days)
@@ -157,14 +157,14 @@ public static class DiscoveryLearningPipeline
             foreach (var (symbol, prices) in series)
             {
                 int i = Array.FindLastIndex(prices, x => x.At <= day);
-                if (i < cfg.MinHistory + 1 || i >= prices.Length - 1 || prices[i].At != day)
+                if (i < settings.MinHistory + 1 || i >= prices.Length - 1 || prices[i].At != day)
                 {
                     continue;
                 }
 
-                var maturity = day.AddDays(cfg.ForecastDays);
+                var maturity = day.AddDays(settings.ForecastDays);
                 // Require observed coverage through the full horizon, never label a partial future window.
-                if (maturity > knownAt || prices[^1].At < maturity || (training && maturity.AddDays(cfg.EmbargoDays) >= knownAt))
+                if (maturity > knownAt || prices[^1].At < maturity || (training && maturity.AddDays(settings.EmbargoDays) >= knownAt))
                 {
                     continue;
                 }
@@ -175,7 +175,7 @@ public static class DiscoveryLearningPipeline
                     continue;
                 }
 
-                var past = prices.Skip(Math.Max(0, i - cfg.Lookback)).Take(i - Math.Max(0, i - cfg.Lookback) + 1).ToArray();
+                var past = prices.Skip(Math.Max(0, i - settings.Lookback)).Take(i - Math.Max(0, i - settings.Lookback) + 1).ToArray();
                 var r = past.Zip(past.Skip(1), (a, b) => Math.Log(b.AdjustedClose / a.AdjustedClose)).ToArray();
                 static double Median(double[] x)
                 {
@@ -189,11 +189,11 @@ public static class DiscoveryLearningPipeline
                 for (int j = i + 1; j <= last; j++)
                 {
                     var z = (Math.Log(prices[j].AdjustedClose / prices[j - 1].AdjustedClose) - median) / scale;
-                    if (cfg.Target switch
+                    if (settings.Target switch
                     {
-                        ShockTarget.Downside => z <= -cfg.ShockThreshold,
-                        ShockTarget.Upside => z >= cfg.ShockThreshold,
-                        _ => Math.Abs(z) >= cfg.ShockThreshold
+                        ShockTarget.Downside => z <= -settings.ShockThreshold,
+                        ShockTarget.Upside => z >= settings.ShockThreshold,
+                        _ => Math.Abs(z) >= settings.ShockThreshold
                     })
                     {
                         shock = true;
@@ -201,55 +201,21 @@ public static class DiscoveryLearningPipeline
                     }
                 }
 
-                result.Add(new($"{symbol}:{day:O}", symbol, day, maturity, BuildFeatures(past, signals, vocabulary, symbol, day, cfg.PrecursorDays), shock, Math.Log(prices[last].AdjustedClose / prices[i].AdjustedClose)));
+                result.Add(new($"{symbol}:{day:O}", symbol, day, maturity, BuildFeatures(past, signals, vocabulary, symbol, day, settings.PrecursorDays), shock, Math.Log(prices[last].AdjustedClose / prices[i].AdjustedClose)));
             }
         }
 
         return result;
     }
 
-    private sealed class Classifier
-    {
-        public double[] Weights
-        {
-            get;
-        }
-        public double[] Means
-        {
-            get;
-        }
-        public double[] Scales
-        {
-            get;
-        }
-
-        public Classifier(double[] w, double[] means, double[] scales)
-        {
-            Weights = w;
-            Means = means;
-            Scales = scales;
-        }
-
-        public double Predict(double[] x)
-        {
-            double z = Weights[0];
-            for (int i = 0; i < x.Length; i++)
-            {
-                z += Weights[i + 1] * (x[i] - Means[i]) / Scales[i];
-            }
-
-            return z >= 0 ? 1 / (1 + Math.Exp(-z)) : Math.Exp(z) / (1 + Math.Exp(z));
-        }
-    }
-
-    private static Classifier Fit(List<ForwardSample> samples, int n)
+    private static DiscoveryClassifier Fit(List<ForwardSample> samples, int n)
     {
         var means = Enumerable.Range(0, n).Select(j => samples.Average(x => x.Features[j])).ToArray();
         var scales = Enumerable.Range(0, n).Select(j => Math.Max(1e-6, Math.Sqrt(samples.Average(x => Math.Pow(x.Features[j] - means[j], 2))))).ToArray();
         var weights = new double[n + 1];
         var prevalence = Math.Clamp(samples.Average(x => x.ShockWithinHorizon ? 1.0 : 0.0), 1e-5, 1 - 1e-5);
         weights[0] = Math.Log(prevalence / (1 - prevalence));
-        var model = new Classifier(weights, means, scales);
+        var model = new DiscoveryClassifier(weights, means, scales);
         for (int epoch = 0; epoch < 180; epoch++)
         {
             var gradients = new double[n + 1];

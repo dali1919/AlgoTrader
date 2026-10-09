@@ -81,7 +81,7 @@ public sealed class ResearchArchive(string connection)
         cmd.CommandText=$"""
             WITH docs AS ({union}), eligible AS (
               SELECT *,substr(available_at,1,7) AS month FROM docs
-              WHERE julianday(available_at)>=julianday($from) AND julianday(available_at)<=julianday($to)
+              WHERE available_at>=$from AND available_at<=$to
                 AND kind!='gdelt-metadata' AND source_url LIKE 'https://%'), ranked AS (
               SELECT *,ROW_NUMBER() OVER(PARTITION BY month ORDER BY available_at,id) AS rank FROM eligible)
             SELECT id,source_url,published_at,available_at,text,publisher,kind,symbols_json,claims_json,
@@ -96,7 +96,7 @@ public sealed class ResearchArchive(string connection)
                 JsonSerializer.Deserialize<string[]>(reader.GetString(7)),reader.GetString(6),JsonSerializer.Deserialize<EvidenceClaim[]>(reader.GetString(8))));
             available=reader.GetInt32(9);
         }
-        cmd.CommandText=$"WITH docs AS ({union}) SELECT COUNT(*) FROM docs WHERE kind='gdelt-metadata' AND julianday(available_at) BETWEEN julianday($from) AND julianday($to)";
+        cmd.CommandText=$"WITH docs AS ({union}) SELECT COUNT(*) FROM docs WHERE kind='gdelt-metadata' AND available_at BETWEEN $from AND $to";
         int excluded=Convert.ToInt32(await cmd.ExecuteScalarAsync(ct));
         var months=documents.Select(d=>d.FirstSeenAt.ToUniversalTime().ToString("yyyy-MM")).ToHashSet();var empty=new List<string>();
         for(var m=new DateTime(from.UtcDateTime.Year,from.UtcDateTime.Month,1);m<=to.UtcDateTime;m=m.AddMonths(1))

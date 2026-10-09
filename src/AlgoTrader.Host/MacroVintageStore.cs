@@ -8,8 +8,8 @@ public sealed class MacroVintageStore(string connection)
     {
         await using var db=new SqliteConnection(connection);await db.OpenAsync(ct);
         await using var cmd=db.CreateCommand();cmd.CommandText="""
-          WITH eligible AS (SELECT *,ROW_NUMBER() OVER(PARTITION BY series,observation_date ORDER BY julianday(available_at) DESC) AS rank
-            FROM macro_vintages WHERE series=$series AND julianday(available_at)<=julianday($asof))
+          WITH eligible AS (SELECT *,ROW_NUMBER() OVER(PARTITION BY series,observation_date ORDER BY available_at DESC) AS rank
+            FROM macro_vintages WHERE series=$series AND available_at<=$asof)
           SELECT series,observation_date,value,available_at,source FROM eligible WHERE rank=1 ORDER BY observation_date
           """;
         cmd.Parameters.AddWithValue("$series",series);cmd.Parameters.AddWithValue("$asof",asOf.ToUniversalTime().ToString("O"));

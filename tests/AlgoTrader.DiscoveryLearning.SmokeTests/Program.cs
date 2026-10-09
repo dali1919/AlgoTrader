@@ -27,9 +27,14 @@ if (report.PhaseB.Any(p => p.Probability < 0 || p.Probability > 1)) throw new Ex
 var futureDocs = docs.Append(new ResearchDocument("future", "https://archive.example.org/future",
     start.AddDays(650), start.AddDays(650), "secret signal", "archive.example.org"));
 var futureReport = DiscoveryLearningPipeline.Run(bars, futureDocs, start.AddDays(599), options);
-if (futureReport.Validation.Count != report.Validation.Count) throw new Exception("Future evidence affected the backtest");
+if (!futureReport.PhaseB.Select(p=>p.Probability).SequenceEqual(report.PhaseB.Select(p=>p.Probability))) throw new Exception("Future evidence affected the backtest");
 try {
     DiscoveryLearningPipeline.Run(bars, docs, start.AddDays(599), options with { MaxAssets = 501 });
     throw new Exception("Asset limit failed");
 } catch (ArgumentOutOfRangeException) { }
+if(report.Comparisons?.Length!=3||report.Comparisons.Any(c=>c.Validation.Count!=report.Validation.Count))throw new Exception("Model comparison folds differ");
+var freeze=start.AddDays(400);
+var frozen=DiscoveryLearningPipeline.Run(bars,docs,start.AddDays(599),options with {FrozenTrainingCutoff=freeze});
+if(frozen.PhaseB.Length==0||frozen.PhaseB.Any(p=>p.ModelCutoff!=freeze||p.AsOf<=freeze))throw new Exception("Frozen holdout retrained");
 Console.WriteLine($"Synthetic phase A/B checks passed: {report.PhaseA.Cases.Length} shocks, {report.Validation.Count} holdout predictions.");
+

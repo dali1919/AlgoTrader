@@ -21,7 +21,7 @@ public sealed class DocumentPreFilter(DocumentFilterOptions options)
     private static readonly Regex Html = new(@"<[^>]{1,500}>",RegexOptions.Compiled | RegexOptions.CultureInvariant,TimeSpan.FromSeconds(1));
     public FilterDecision Evaluate(SourceDocument document)
     {
-        if(!Uri.TryCreate(document.Url,UriKind.Absolute,out var uri) || uri.Scheme is not ("https" or "http")) return new(false,"invalid-url",null);
+        if(!Uri.TryCreate(document.Url,UriKind.Absolute,out var uri) || uri.Scheme != "https") return new(false,"invalid-url",null);
         if(options.ExplorationPercent is <0 or >20 || options.MinimumCharacters<1 || options.MaximumCharacters<options.MinimumCharacters || options.MaximumCharacters>100000 || options.MinimumRelevantTerms<0 || options.MinimumRelevantTerms>50)throw new InvalidOperationException("Invalid DocumentFilter settings");
         var cleaned=Whitespace.Replace(Html.Replace(document.Text," ")," ").Trim();
         if(cleaned.Length<options.MinimumCharacters)return new(false,"too-short",null);

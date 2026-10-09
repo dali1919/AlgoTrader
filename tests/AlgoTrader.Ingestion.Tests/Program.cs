@@ -4,6 +4,7 @@ using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using AlgoTrader.Prediction;
 using AlgoTrader.Domain;
+using AlgoTrader.Application;
 using AlgoTrader.HostV6;
 using AlgoTrader.Infrastructure;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -43,6 +44,13 @@ try
     if(first.Imported!=1||second.Imported!=0)throw new Exception("Archive import not idempotent");
     if((await adapter.ReadDocumentsAsync(new(2020,1,2,12,0,0,TimeSpan.Zero),10,CancellationToken.None)).Length!=0)throw new Exception("Archive available too early");
     if((await adapter.ReadDocumentsAsync(new(2020,1,3,2,0,0,TimeSpan.FromHours(2)),10,CancellationToken.None)).Length!=1)throw new Exception("UTC as-of query failed");
+    var budget=new SqliteStore(dbPath);await budget.InitializeAsync(CancellationToken.None);
+    var quota=new MonthlyDocumentQuota("Data Source="+dbPath,new DocumentFilterOptions{MaximumDocumentsPerMonth=1});await quota.InitializeAsync(CancellationToken.None);
+    var fake=new FakeExtractor();var analysis=new DocumentAnalysisService(fake,budget,quota,"Data Source="+dbPath);
+    await analysis.AnalyzeAsync(source,CancellationToken.None);
+    await analysis.AnalyzeAsync(source with {Id="different-id",Url="https://other.example.org"},CancellationToken.None);
+    if(fake.Calls!=1||await quota.GetUsedAsync(CancellationToken.None)!=1)throw new Exception("Cache charged twice for same model/content");
+    if(await analysis.AnalyzeAsync(source with {Text="different text"},CancellationToken.None)!=null)throw new Exception("Monthly quota exceeded");
     var archive=new ResearchArchive("Data Source="+dbPath);await archive.InitializeAsync(CancellationToken.None);
     var at=new DateTimeOffset(2020,1,2,23,0,0,TimeSpan.Zero);
     var snapshot=new DocumentSnapshot("article","https://example.org/article","Rates increased","example.org",at,at,at,"archive-capture");
@@ -69,3 +77,10 @@ sealed class StaticHandler(byte[] payload):HttpMessageHandler
         =>Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK){Content=new ByteArrayContent(payload)});
 }
 
+
+sealed class FakeExtractor:IAiExtractor
+{
+    public int Calls {get;private set;}
+    public Task<(string Json,decimal ActualCostUsd)> ExtractAsync(SourceDocument doc,CancellationToken ct)
+    {Calls++;return Task.FromResult(("{\"observations\":[]}",0.001m));}
+}

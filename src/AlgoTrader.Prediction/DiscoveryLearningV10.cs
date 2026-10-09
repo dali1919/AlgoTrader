@@ -31,7 +31,7 @@ public sealed record LearningSettings(int MaxAssets = 500, int PrecursorDays = 3
     int EmbargoDays = 10, int MinimumDocumentFrequency = 3,
     int MaximumFeatures = 32, int MinimumTestRows = 20,
     double ShockThreshold = 4.0, int Lookback = 90, int MinHistory = 40,
-    ShockTarget Target = ShockTarget.Downside, FeatureSet Features = FeatureSet.Combined);
+    ShockTarget Target = ShockTarget.Downside, FeatureSet Features = FeatureSet.Combined, DateTimeOffset? FrozenTrainingCutoff = null);
 
 
 public enum ShockTarget { Downside, Upside, Either }
@@ -65,7 +65,7 @@ public static class ResearchSignalExtractor
         var docs = documents.Where(d => d.PublishedAt <= asOf && d.FirstSeenAt <= asOf && d.Kind != "gdelt-metadata")
             .OrderBy(d => d.FirstSeenAt).ThenBy(d => d.Id, StringComparer.Ordinal).ToArray();
         Validate(docs);
-        var clusters = SemanticEvidenceClustering.Cluster(docs, asOf);
+        var clusters = SemanticEvidenceClustering.Cluster(docs, asOf,new SemanticEvidenceOptions(MaximumDocuments:100000));
         var clusterById = clusters.SelectMany(c => c.DocumentIds.Select(id => (id, c.Id))).ToDictionary(x => x.id, x => x.Id);
         return docs.SelectMany(d => Tokens(d.Text).Distinct(StringComparer.Ordinal).Where(t => vocabulary.Contains(t, StringComparer.Ordinal))
             .Select(t => new ResearchSignal(d.Id, t, 1, Max(d.PublishedAt, d.FirstSeenAt), d.Url, d.Verified,
@@ -132,7 +132,9 @@ public static class DiscoveryLearningPipeline
         int models=0;
         for(int anchor=cfg.MinimumTrainingRows;anchor<days.Length;anchor+=cfg.StepDays)
         {
-            var trainAt=days[anchor];
+            var blockAt=days[anchor];
+            if(cfg.FrozenTrainingCutoff.HasValue && blockAt<=cfg.FrozenTrainingCutoff.Value)continue;
+            var trainAt=cfg.FrozenTrainingCutoff??blockAt;
             var vocabulary=ResearchSignalExtractor.Extract(docs,trainAt,new(cfg.MinimumDocumentFrequency,cfg.MaximumFeatures))
                 .Select(x=>x.Feature).Distinct().Order(StringComparer.Ordinal).ToArray();
             var testDays=days.Skip(anchor).Take(cfg.StepDays).Where(d=>d.AddDays(cfg.ForecastDays)<=cutoff).ToArray();

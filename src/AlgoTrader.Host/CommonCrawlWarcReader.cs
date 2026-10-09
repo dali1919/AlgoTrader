@@ -7,6 +7,7 @@ using AlgoTrader.Prediction;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
+
 public sealed class CommonCrawlWarcReader(HttpClient http, string connection, ILogger<CommonCrawlWarcReader> logger)
 {
     public async Task<CrawlExtractResult> ImportAsync(CrawlExtractRequest request, CancellationToken cancellationToken)

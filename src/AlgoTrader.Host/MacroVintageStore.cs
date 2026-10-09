@@ -1,6 +1,7 @@
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
+
 public sealed class MacroVintageStore(string connection)
 {
     // Current FRED snapshots become available on collection, never on the observation date.

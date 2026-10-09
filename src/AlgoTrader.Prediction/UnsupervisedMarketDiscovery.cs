@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 
 namespace AlgoTrader.Prediction;
+
 public static class UnsupervisedMarketDiscovery
 {
     public static DiscoveryReport Analyze(IEnumerable<MarketObservation> observations, IEnumerable<DiscoveryEvidenceObservation> evidence, DateTimeOffset trainingCutoff, DiscoverySettings? settings = null)

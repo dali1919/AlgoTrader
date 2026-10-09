@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 
 namespace AlgoTrader.Prediction;
+
 public static class ResearchSignalExtractor
 {
     private static readonly HashSet<string> _stop = new(StringComparer.Ordinal)

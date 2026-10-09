@@ -9,6 +9,7 @@ using AlgoTrader.Infrastructure;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
+
 public sealed class DataHubWorker(ExternalDataHub hub, DataHubOptions options, IConfiguration config, ILogger<DataHubWorker> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)

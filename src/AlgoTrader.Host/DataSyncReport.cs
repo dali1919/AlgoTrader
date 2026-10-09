@@ -9,4 +9,5 @@ using AlgoTrader.Infrastructure;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
+
 public sealed record DataSyncReport(DateTimeOffset StartedAt, DateTimeOffset FinishedAt, int Bars, int MacroObservations, int NewsCandidates, string[] Errors);

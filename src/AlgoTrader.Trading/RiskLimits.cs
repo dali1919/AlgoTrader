@@ -4,6 +4,7 @@ using System.Linq;
 using AlgoTrader.Quant;
 
 namespace AlgoTrader.Trading;
+
 public sealed class RiskLimits(double maxPositionFraction = 0.5, double maxDrawdownStop = 0.2)
 {
     public double MaxPositionFraction { get; } = maxPositionFraction;

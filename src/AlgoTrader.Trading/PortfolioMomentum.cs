@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace AlgoTrader.Trading;
+
 public sealed class PortfolioMomentum(int lookback = 63) : IPortfolioStrategy
 {
     public StrategyMetadata Metadata => new("momentum", "Cross-sectional momentum", "1.0", lookback + 1);

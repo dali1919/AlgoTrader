@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 
 namespace AlgoTrader.Prediction;
+
 public static class DiscoveryLearningPipeline
 {
     public static DiscoveryLearningReport Run(IEnumerable<MarketObservation> observations, IEnumerable<ResearchDocument> documents, DateTimeOffset cutoff, LearningSettings? options = null)

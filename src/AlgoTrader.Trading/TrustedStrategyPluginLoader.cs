@@ -4,6 +4,7 @@ using System.Text.Json;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.Trading;
+
 // Only load locally approved, trusted assemblies. AssemblyLoadContext is NOT a security sandbox.
 public static class TrustedStrategyPluginLoader
 {

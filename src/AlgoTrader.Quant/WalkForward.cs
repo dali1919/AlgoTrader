@@ -1,4 +1,5 @@
 namespace AlgoTrader.Quant;
+
 public static class WalkForward
 {
     public static IReadOnlyList<WalkForwardFold> Generate(int sampleCount, int trainingSize, int testSize, int embargo = 0)

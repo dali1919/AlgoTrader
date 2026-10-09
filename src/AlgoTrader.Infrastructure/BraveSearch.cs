@@ -7,6 +7,7 @@ using AlgoTrader.Application;
 using AlgoTrader.Domain;
 
 namespace AlgoTrader.Infrastructure;
+
 public sealed class BraveSearch(HttpClient http, string apiKey) : IWebSearch
 {
     public async Task<IReadOnlyList<WebHit>> SearchAsync(string query, int count, CancellationToken cancellationToken)

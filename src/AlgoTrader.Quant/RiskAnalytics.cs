@@ -1,4 +1,5 @@
 namespace AlgoTrader.Quant;
+
 public static class RiskAnalytics
 {
     // Positive VaR/CVaR represent losses; empirical lower tail, no normality assumption.

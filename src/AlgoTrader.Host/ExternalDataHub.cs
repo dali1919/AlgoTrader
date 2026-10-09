@@ -9,6 +9,7 @@ using AlgoTrader.Infrastructure;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
+
 public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, HistoricalSqliteStore historical, AdoMarketBarRepository market, ILogger<ExternalDataHub> log)
 {
     private readonly SemaphoreSlim _syncGate = new(1, 1);

@@ -1,6 +1,7 @@
 using AlgoTrader.Domain;
 
 namespace AlgoTrader.Application;
+
 public interface IRepository
 {
     Task<SourceDocument?> FindDocumentAsync(string id, CancellationToken cancellationToken);

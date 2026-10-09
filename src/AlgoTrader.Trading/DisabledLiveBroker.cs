@@ -1,4 +1,5 @@
 namespace AlgoTrader.Trading;
+
 // Live broker intentionally fail-closed until a specific licensed adapter is implemented and audited.
 public sealed class DisabledLiveBroker : ITradingBroker
 {

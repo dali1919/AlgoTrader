@@ -4,6 +4,7 @@ using AlgoTrader.Quant;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HistoricalIntelligence;
+
 public sealed class HistoricalSqliteStore(string connectionString)
 {
     public async Task InitializeAsync(CancellationToken cancellationToken = default)

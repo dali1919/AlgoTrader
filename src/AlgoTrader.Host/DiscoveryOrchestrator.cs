@@ -5,6 +5,7 @@ using AlgoTrader.Prediction;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
+
 public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connection, AlgoTrader.HostV6.DataHubOptions universe)
 {
     public async Task<DiscoveryTrainResponse> RunAsync(DiscoveryTrainRequest request, CancellationToken cancellationToken)

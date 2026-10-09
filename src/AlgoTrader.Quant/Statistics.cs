@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace AlgoTrader.Quant;
+
 public static class Statistics
 {
     public static double Mean(IEnumerable<double> x)

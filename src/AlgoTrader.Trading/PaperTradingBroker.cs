@@ -1,4 +1,5 @@
 namespace AlgoTrader.Trading;
+
 // Deterministic paper broker; quote must be supplied from a trusted, time-appropriate feed.
 public sealed class PaperTradingBroker(double startingCash, Func<string, double> priceSource) : ITradingBroker
 {

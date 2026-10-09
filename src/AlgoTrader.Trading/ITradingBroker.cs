@@ -1,4 +1,5 @@
 namespace AlgoTrader.Trading;
+
 public interface ITradingBroker
 {
     Task<BrokerFill> SubmitAsync(BrokerOrder order, CancellationToken cancellationToken = default);

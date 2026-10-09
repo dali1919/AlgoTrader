@@ -7,6 +7,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
 namespace AlgoTrader.Infrastructure;
+
 public sealed class OutboxDispatcher(IServiceScopeFactory scopes, ILogger<OutboxDispatcher> log) : BackgroundService
 {
     // Default handler records dispatch for internal consumers; replace with broker publisher for distributed deployments.

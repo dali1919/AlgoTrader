@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace AlgoTrader.Trading;
+
 public static class MultiAssetBacktester
 {
     // Aligned daily sessions only; signals at previous CLOSE and fills at next OPEN.

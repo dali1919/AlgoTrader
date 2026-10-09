@@ -4,6 +4,7 @@ using AlgoTrader.Domain;
 using Microsoft.Extensions.Logging;
 
 namespace AlgoTrader.Application;
+
 public sealed class ResearchPipeline(IWebSearch search, IWebDocumentFetcher documentFetcher, DocumentAnalysisService documentAnalysis, IRepository repository, IBudgetGuard budgetGuard, DocumentPreFilter documentFilter, IAnalyzedDocumentSink documentSink, ILogger<ResearchPipeline> logger)
 {
     public async Task<PipelineRunReport> RunAsync(ResearchMission mission, CancellationToken cancellationToken)

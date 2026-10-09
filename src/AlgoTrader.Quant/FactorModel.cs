@@ -1,4 +1,5 @@
 namespace AlgoTrader.Quant;
+
 public static class FactorModel
 {
     // OLS via Gaussian elimination with ridge penalty on slopes; intended for small factor sets.

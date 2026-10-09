@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace AlgoTrader.Quant;
+
 public static class EventStudy
 {
     public static EventStudyResult Evaluate(IReadOnlyList<double> asset, IReadOnlyList<double> benchmark, double alpha = 0, double beta = 1)

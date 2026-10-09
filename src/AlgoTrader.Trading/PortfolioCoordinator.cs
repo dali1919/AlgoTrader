@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace AlgoTrader.Trading;
+
 public sealed class PortfolioCoordinator(StrategyRegistry registry)
 {
     public PortfolioDecision Evaluate(StrategySnapshot snapshot, StrategyEngineSettings settings)

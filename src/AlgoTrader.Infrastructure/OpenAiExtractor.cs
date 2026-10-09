@@ -5,6 +5,7 @@ using AlgoTrader.Application;
 using AlgoTrader.Domain;
 
 namespace AlgoTrader.Infrastructure;
+
 public sealed class OpenAiExtractor(HttpClient http, string apiKey, string model, decimal inputPerMillionUsd, decimal outputPerMillionUsd) : IAiExtractor
 {
     private const int MaxOutputTokens = 800;

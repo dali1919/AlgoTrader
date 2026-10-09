@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace AlgoTrader.Infrastructure;
+
 // EF Core owns transactional metadata and the outbox; ADO.NET owns bulk market time-series.
 public sealed class TradingDbContext(DbContextOptions<TradingDbContext> options) : DbContext(options)
 {

@@ -4,6 +4,7 @@ using System.Linq;
 using AlgoTrader.Quant;
 
 namespace AlgoTrader.Trading;
+
 public static class Backtester
 {
     // Signals are calculated using closes up to t-1, then executed at OPEN of t.

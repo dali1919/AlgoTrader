@@ -1,6 +1,7 @@
 using AlgoTrader.Domain;
 
 namespace AlgoTrader.Application;
+
 public interface IAiExtractor
 {
     string Version => GetType().FullName ?? "unknown";

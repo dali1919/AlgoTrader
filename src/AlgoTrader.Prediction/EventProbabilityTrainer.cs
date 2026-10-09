@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 
 namespace AlgoTrader.Prediction;
+
 public static class EventProbabilityTrainer
 {
     public static ModelArtifact Train(string category, IEnumerable<EventFeatureRow> observations, DateTimeOffset cutoff, TrainingOptions? options = null)

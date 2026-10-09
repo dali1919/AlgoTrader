@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace AlgoTrader.Trading;
+
 public sealed class PortfolioSma(int fast = 20, int slow = 50) : IPortfolioStrategy
 {
     public StrategyMetadata Metadata => new("sma", "SMA trend filter", "1.0", slow);

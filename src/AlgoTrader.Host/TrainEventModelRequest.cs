@@ -3,4 +3,5 @@ using AlgoTrader.Prediction;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
+
 public sealed record TrainEventModelRequest(string Category, DateTimeOffset Cutoff, TrainingOptions? Options);

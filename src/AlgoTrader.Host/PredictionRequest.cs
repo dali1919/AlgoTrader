@@ -9,4 +9,5 @@ using AlgoTrader.Infrastructure;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
+
 public sealed record PredictionRequest(string Symbol, string BenchmarkSymbol, string EventCategory, int HorizonBars = 5, int MinimumSamples = 5, DateTimeOffset? AsOf = null);

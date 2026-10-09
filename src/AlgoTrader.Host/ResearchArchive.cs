@@ -6,6 +6,7 @@ using AlgoTrader.Prediction;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
+
 public sealed class ResearchArchive(string connection)
 {
     public async Task InitializeAsync(CancellationToken cancellationToken)

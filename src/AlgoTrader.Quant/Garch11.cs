@@ -1,4 +1,5 @@
 namespace AlgoTrader.Quant;
+
 public static class Garch11
 {
     // Parameterized GARCH(1,1) forecast. Parameters must be estimated/calibrated out-of-sample.

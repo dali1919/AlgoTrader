@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 using AlgoTrader.Domain;
 
 namespace AlgoTrader.Application;
+
 public sealed class DocumentFilterOptions
 {
     public int ExplorationPercent { get; set; } = 2;

@@ -9,4 +9,5 @@ using AlgoTrader.Infrastructure;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
+
 public sealed record NewsCandidate(string Id, string Title, string Url, string Source, string PublishedUtc, string FirstSeenUtc, string Query);

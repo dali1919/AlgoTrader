@@ -4,6 +4,7 @@ using System.Text.Json;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.Trading;
+
 public sealed class EventDrivenStateMachine(double exitThreshold = 0.7, double reentryThreshold = 0.3, double reentryStep = 0.25)
 {
     public PositionState Advance(string symbol, PositionState? previous, double risk, DateTimeOffset now)

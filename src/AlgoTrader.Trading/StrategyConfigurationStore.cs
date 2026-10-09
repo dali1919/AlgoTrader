@@ -4,6 +4,7 @@ using System.Text.Json;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.Trading;
+
 public sealed class StrategyConfigurationStore(string connectionString)
 {
     private SqliteConnection Open() => new(connectionString);

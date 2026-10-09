@@ -1,6 +1,7 @@
 using AlgoTrader.Domain;
 
 namespace AlgoTrader.Application;
+
 public interface IWebSearch
 {
     decimal MaximumCostUsd => 0.01m;

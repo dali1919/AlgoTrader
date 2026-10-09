@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 using AlgoTrader.Domain;
 
 namespace AlgoTrader.Application;
+
 public sealed class DocumentPreFilter(DocumentFilterOptions options)
 {
     private static readonly Regex _whitespace = new(@"\s+", RegexOptions.Compiled | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));

@@ -1,6 +1,7 @@
 using AlgoTrader.Domain;
 
 namespace AlgoTrader.Application;
+
 // Shares the exact same cache, quotas, evidence sink and retry behavior as scheduled research.
 public sealed class AutonomousResearchAgent(ResearchPipeline pipeline)
 {

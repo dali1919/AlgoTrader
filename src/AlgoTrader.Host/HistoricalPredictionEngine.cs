@@ -9,6 +9,7 @@ using AlgoTrader.Infrastructure;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
+
 public static class HistoricalPredictionEngine
 {
     // Ex-post event impact analogues; NOT an estimate of the probability that a future event occurs.

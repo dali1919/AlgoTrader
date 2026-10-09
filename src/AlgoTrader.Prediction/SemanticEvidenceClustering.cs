@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 
 namespace AlgoTrader.Prediction;
+
 public static class SemanticEvidenceClustering
 {
     // Character n-gram embeddings are a local, deterministic semantic APPROXIMATION,

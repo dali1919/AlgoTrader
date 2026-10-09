@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace AlgoTrader.Infrastructure;
+
 public sealed class AdoMarketBarRepository(string connectionString, ILogger<AdoMarketBarRepository> log)
 {
     // Single writer transaction and prepared parameterized command. SQLite WAL permits concurrent readers.

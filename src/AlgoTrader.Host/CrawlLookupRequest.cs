@@ -8,4 +8,5 @@ using AlgoTrader.Prediction;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
+
 public sealed record CrawlLookupRequest(string Url, int MaxIndexes = 4);

@@ -4,6 +4,7 @@ using System.Linq;
 using AlgoTrader.Quant;
 
 namespace AlgoTrader.Trading;
+
 public sealed class MomentumStrategy(int lookback = 63, double threshold = 0) : IBarStrategy
 {
     public double TargetAllocation(IReadOnlyList<DailyBar> h)

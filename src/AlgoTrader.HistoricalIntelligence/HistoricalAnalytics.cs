@@ -4,6 +4,7 @@ using AlgoTrader.Quant;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HistoricalIntelligence;
+
 public static class HistoricalAnalytics
 {
     // Uses last known bar strictly before information arrival; after-bar offsets are trading bars, not calendar days.

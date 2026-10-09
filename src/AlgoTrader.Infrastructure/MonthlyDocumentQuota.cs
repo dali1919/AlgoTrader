@@ -3,6 +3,7 @@ using Microsoft.Data.Sqlite;
 using AlgoTrader.Application;
 
 namespace AlgoTrader.Infrastructure;
+
 // Atomic reservation across workers and restarts. Counts attempted billable analyses,
 // including failures, to avoid exceeding a configured monthly call ceiling.
 public sealed class MonthlyDocumentQuota(string connectionString, DocumentFilterOptions options) : IMonthlyDocumentQuota

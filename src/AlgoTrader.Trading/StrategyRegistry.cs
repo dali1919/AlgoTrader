@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace AlgoTrader.Trading;
+
 public sealed class StrategyRegistry
 {
     private readonly Dictionary<string, Func<IPortfolioStrategy>> _factories = new(StringComparer.OrdinalIgnoreCase);

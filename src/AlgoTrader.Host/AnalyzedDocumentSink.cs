@@ -6,6 +6,7 @@ using AlgoTrader.Domain;
 using AlgoTrader.Prediction;
 
 namespace AlgoTrader.HostV6;
+
 public sealed class AnalyzedDocumentSink(ResearchArchive archive) : IAnalyzedDocumentSink
 {
     public async Task SaveAsync(SourceDocument document, string modelVersion, string json, CancellationToken cancellationToken)

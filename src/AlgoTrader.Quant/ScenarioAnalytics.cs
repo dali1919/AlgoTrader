@@ -1,4 +1,5 @@
 namespace AlgoTrader.Quant;
+
 public static class ScenarioAnalytics
 {
     public static ScenarioResult Evaluate(double[] probabilities, double[][] assetReturns, double[] portfolioWeights)

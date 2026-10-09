@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace AlgoTrader.Trading;
+
 public sealed class EventDefensiveLong(double exitRisk = 0.70, double reentryRisk = 0.30) : IPortfolioStrategy
 {
     // This is a stateless exposure rule. Risk inputs are externally calibrated probabilities [0,1].

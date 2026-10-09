@@ -5,4 +5,5 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace AlgoTrader.Infrastructure;
+
 public sealed record MarketBarInput(string Symbol, DateTimeOffset TimestampUtc, double Open, double High, double Low, double Close, double Volume);

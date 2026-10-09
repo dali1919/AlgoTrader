@@ -8,6 +8,7 @@ using AlgoTrader.Prediction;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
+
 // GDELT v1 daily export is a bounded, public historical feed. It does not contain article bodies.
 // Its DATEADDED is the earliest defensible availability bound, not the historical event's SQLDATE.
 public sealed class HistoricalDocumentAdapters(HttpClient http, string connection, ILogger<HistoricalDocumentAdapters> logger)

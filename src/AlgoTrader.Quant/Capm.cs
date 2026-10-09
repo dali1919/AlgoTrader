@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace AlgoTrader.Quant;
+
 public static class Capm
 {
     public static CapmResult Fit(IReadOnlyList<double> assetReturns, IReadOnlyList<double> marketReturns, double annualRiskFreeRate, int periodsPerYear = 252)

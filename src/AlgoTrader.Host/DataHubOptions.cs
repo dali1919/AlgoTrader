@@ -9,6 +9,7 @@ using AlgoTrader.Infrastructure;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
+
 public sealed class DataHubOptions
 {
     public bool Enabled { get; set; } = false;

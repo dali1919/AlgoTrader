@@ -6,4 +6,5 @@ using AlgoTrader.Prediction;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
+
 public sealed record ArchiveDataset(ResearchDocument[] Documents, ArchiveCoverage Coverage);

@@ -9,6 +9,7 @@ using AlgoTrader.Infrastructure;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
+
 // GET-only transient retry; bounded attempts, cancellation-aware, no retry of non-idempotent operations.
 public sealed class SafeGetRetryHandler : DelegatingHandler
 {

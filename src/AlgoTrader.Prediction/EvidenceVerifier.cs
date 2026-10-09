@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 
 namespace AlgoTrader.Prediction;
+
 public static class EvidenceVerifier
 {
     public static EvidenceAssessment Assess(string topic, IEnumerable<EvidenceObservation> observations, IReadOnlyDictionary<string, string> sourceDocuments, DateTimeOffset asOf, int minIndependentSources = 2)

@@ -4,6 +4,7 @@ using System.Linq;
 using AlgoTrader.Quant;
 
 namespace AlgoTrader.Trading;
+
 public sealed class MovingAverageCross(int fast = 20, int slow = 50) : IBarStrategy
 {
     public double TargetAllocation(IReadOnlyList<DailyBar> h)

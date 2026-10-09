@@ -7,6 +7,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
 namespace AlgoTrader.Infrastructure;
+
 public static class ResilientHttp
 {
     // Retry only safe/idempotent requests. No retry for POST orders or non-idempotent mutations.

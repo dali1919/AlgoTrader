@@ -7,6 +7,7 @@ using AlgoTrader.Application;
 using AlgoTrader.Domain;
 
 namespace AlgoTrader.Infrastructure;
+
 public sealed class RssSearch(HttpClient http) : IWebSearch
 {
     public decimal MaximumCostUsd => 0m;

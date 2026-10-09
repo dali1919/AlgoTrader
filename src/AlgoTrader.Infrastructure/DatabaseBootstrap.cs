@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 
 namespace AlgoTrader.Infrastructure;
+
 public static class DatabaseBootstrap
 {
     // Baseline bootstrap also repairs databases in which auxiliary tables predate EF tables.

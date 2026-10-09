@@ -1,4 +1,5 @@
 namespace AlgoTrader.Prediction;
+
 // Daily close execution strictly after signal availability. Prices must be in one base currency,
 // adjusted consistently for corporate actions. No index-to-ETF price substitution is inferred.
 public static class ResearchPortfolioBacktester

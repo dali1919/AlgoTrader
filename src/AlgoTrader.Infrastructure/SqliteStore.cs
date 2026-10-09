@@ -3,6 +3,7 @@ using AlgoTrader.Domain;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.Infrastructure;
+
 public sealed class SqliteStore(string path) : IRepository, IBudgetGuard
 {
     readonly string _connectionString = new SqliteConnectionStringBuilder

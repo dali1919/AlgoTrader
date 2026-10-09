@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace AlgoTrader.Infrastructure;
+
 public sealed class OutboxEntity
 {
     public Guid Id { get; set; } = Guid.NewGuid();

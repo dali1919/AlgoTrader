@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace AlgoTrader.Infrastructure;
+
 public sealed class EfTradingRepository(IDbContextFactory<TradingDbContext> factory)
 {
     // Transactional outbox: order intent and event committed together; no external call inside DB transaction.

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace AlgoTrader.Quant;
+
 public static class Markowitz
 {
     // Long-only mean-variance optimization using projected gradient on the probability simplex.

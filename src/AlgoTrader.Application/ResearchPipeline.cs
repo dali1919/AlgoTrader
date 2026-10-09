@@ -2,42 +2,87 @@ using System.Security.Cryptography;
 using System.Text;
 using AlgoTrader.Domain;
 using Microsoft.Extensions.Logging;
+
 namespace AlgoTrader.Application;
-public sealed record PipelineRunReport(int Searches,int Documents,int Extracted,int Skipped);
-public sealed class ResearchPipeline(IWebSearch search,IWebDocumentFetcher fetch,DocumentAnalysisService analysis,IRepository db,
-    IBudgetGuard budget,DocumentPreFilter filter,IAnalyzedDocumentSink sink,ILogger<ResearchPipeline> log)
+
+public sealed class ResearchPipeline(IWebSearch search, IWebDocumentFetcher documentFetcher, DocumentAnalysisService documentAnalysis, IRepository repository, IBudgetGuard budgetGuard, DocumentPreFilter documentFilter, IAnalyzedDocumentSink documentSink, ILogger<ResearchPipeline> logger)
 {
-    public async Task<PipelineRunReport> RunAsync(ResearchMission mission,CancellationToken ct)
+    public async Task<PipelineRunReport> RunAsync(ResearchMission mission, CancellationToken cancellationToken)
     {
-        int documents=0,extracted=0,skipped=0;
-        var cap=search.MaximumCostUsd;
-        var reservation=cap>0?await budget.ReserveAsync("search",cap,ct):null;
-        if(cap>0&&reservation is null)return new(0,0,0,0);
-        IReadOnlyList<WebHit> hits;
-        try {hits=await search.SearchAsync(mission.Query,Math.Clamp(mission.MaxResults,1,10),ct);if(reservation is not null)await budget.SettleAsync(reservation,cap,ct);}
-        catch(Exception ex) when(ex is not OperationCanceledException){log.LogError(ex,"Search failed; reservation retained if applicable");return new(1,0,0,0);}
-        foreach(var hit in hits)
+        int documents = 0;
+        int extracted = 0;
+        int skipped = 0;
+        var maximumSearchCost = search.MaximumCostUsd;
+        var reservation = maximumSearchCost > 0 ? await budgetGuard.ReserveAsync("search", maximumSearchCost, cancellationToken) : null;
+        if (maximumSearchCost > 0 && reservation is null)
         {
-            ct.ThrowIfCancellationRequested();
+            return new(0, 0, 0, 0);
+        }
+
+        IReadOnlyList<WebHit> hits;
+        try
+        {
+            hits = await search.SearchAsync(mission.Query, Math.Clamp(mission.MaxResults, 1, 10), cancellationToken);
+            if (reservation is not null)
+            {
+                await budgetGuard.SettleAsync(reservation, maximumSearchCost, cancellationToken);
+            }
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            logger.LogError(exception, "Search failed; reservation retained if applicable");
+            return new(1, 0, 0, 0);
+        }
+
+        foreach (var hit in hits)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
             try
             {
                 documents++;
-                var content=await fetch.FetchTextAsync(hit.Url,ct);if(string.IsNullOrWhiteSpace(content))continue;
-                var hash=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(content)));
-                var id=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(hit.Url+"|"+hash)));
-                var doc=new SourceDocument(id,mission.Name,hit.Title,hit.Url,content,DateTimeOffset.UtcNow,hash);
-                await db.SaveDocumentAsync(doc,ct);
-                doc=await db.FindDocumentAsync(id,ct)??doc;
-                if(await db.HasSignalAsync(id,analysis.Version,ct)){skipped++;continue;}
-                var decision=filter.Evaluate(doc);if(!decision.Accepted){skipped++;log.LogInformation("Filtered {Id}: {Reason}",id,decision.Reason);continue;}
-                var json=await analysis.AnalyzeAsync(decision.Prepared!,ct);if(json is null)break;
-                await sink.SaveAsync(decision.Prepared!,analysis.Version,json,ct);
-                await db.SaveSignalAsync(new(Guid.NewGuid().ToString("N"),doc.Id,analysis.Version,json,DateTimeOffset.UtcNow),ct);
+                var content = await documentFetcher.FetchTextAsync(hit.Url, cancellationToken);
+                if (string.IsNullOrWhiteSpace(content))
+                {
+                    continue;
+                }
+
+                var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(content)));
+                var id = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(hit.Url + "|" + hash)));
+                var document = new SourceDocument(id, mission.Name, hit.Title, hit.Url, content, DateTimeOffset.UtcNow, hash);
+                await repository.SaveDocumentAsync(document, cancellationToken);
+                document = await repository.FindDocumentAsync(id, cancellationToken) ?? document;
+                if (await repository.HasSignalAsync(id, documentAnalysis.Version, cancellationToken))
+                {
+                    skipped++;
+                    continue;
+                }
+
+                var decision = documentFilter.Evaluate(document);
+                if (!decision.Accepted)
+                {
+                    skipped++;
+                    logger.LogInformation("Filtered {Id}: {Reason}", id, decision.Reason);
+                    continue;
+                }
+
+                var preparedDocument = decision.Prepared ?? throw new InvalidOperationException("An accepted filter decision must contain a prepared document.");
+                var json = await documentAnalysis.AnalyzeAsync(preparedDocument, cancellationToken);
+                if (json is null)
+                {
+                    break;
+                }
+
+                await documentSink.SaveAsync(preparedDocument, documentAnalysis.Version, json, cancellationToken);
+                await repository.SaveSignalAsync(new(Guid.NewGuid().ToString("N"), document.Id, documentAnalysis.Version, json, DateTimeOffset.UtcNow), cancellationToken);
                 extracted++;
-                log.LogInformation("Processed {Url}; filter={Reason}",hit.Url,decision.Reason);
+                logger.LogInformation("Processed {Url}; filter={Reason}", hit.Url, decision.Reason);
             }
-            catch(Exception ex) when(ex is not OperationCanceledException){log.LogWarning(ex,"Document processing failed {Url}; retry remains possible",hit.Url);}
+            catch (Exception exception) when (exception is not OperationCanceledException)
+            {
+                logger.LogWarning(exception, "Document processing failed {Url}; retry remains possible", hit.Url);
+            }
         }
-        return new(1,documents,extracted,skipped);
+
+        return new(1, documents, extracted, skipped);
     }
 }

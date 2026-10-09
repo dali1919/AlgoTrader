@@ -24,9 +24,11 @@ public sealed class PredictionSqliteStore(string connection)
         await using var db = new SqliteConnection(connection); await db.OpenAsync(ct);
         await using var tx = (SqliteTransaction)await db.BeginTransactionAsync(ct);
         await using var cmd = db.CreateCommand(); cmd.Transaction = tx;
-        cmd.CommandText = """INSERT INTO ai_training_rows(event_id,as_of,outcome_known_at,category,features_json,occurred,forward_return,evidence_url)
+        cmd.CommandText = """
+        INSERT INTO ai_training_rows(event_id,as_of,outcome_known_at,category,features_json,occurred,forward_return,evidence_url)
         VALUES($id,$asof,$known,$category,$features,$occurred,$ret,$url)
-        ON CONFLICT(event_id) DO UPDATE SET as_of=excluded.as_of,outcome_known_at=excluded.outcome_known_at,category=excluded.category,features_json=excluded.features_json,occurred=excluded.occurred,forward_return=excluded.forward_return,evidence_url=excluded.evidence_url""";
+        ON CONFLICT(event_id) DO UPDATE SET as_of=excluded.as_of,outcome_known_at=excluded.outcome_known_at,category=excluded.category,features_json=excluded.features_json,occurred=excluded.occurred,forward_return=excluded.forward_return,evidence_url=excluded.evidence_url
+        """;
         var id=cmd.Parameters.Add("$id",SqliteType.Text); var asof=cmd.Parameters.Add("$asof",SqliteType.Text);
         var known=cmd.Parameters.Add("$known",SqliteType.Text);var cat=cmd.Parameters.Add("$category",SqliteType.Text);
         var features=cmd.Parameters.Add("$features",SqliteType.Text);var occurred=cmd.Parameters.Add("$occurred",SqliteType.Integer);

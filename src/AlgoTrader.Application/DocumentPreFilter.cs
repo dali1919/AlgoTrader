@@ -7,6 +7,7 @@ namespace AlgoTrader.Application;
 
 public sealed class DocumentFilterOptions
 {
+    public int ExplorationPercent { get; set; } = 2;
     public int MinimumCharacters { get; set; } = 250;
     public int MaximumCharacters { get; set; } = 12000;
     public int MinimumRelevantTerms { get; set; } = 2;
@@ -21,14 +22,16 @@ public sealed class DocumentPreFilter(DocumentFilterOptions options)
     public FilterDecision Evaluate(SourceDocument document)
     {
         if(!Uri.TryCreate(document.Url,UriKind.Absolute,out var uri) || uri.Scheme is not ("https" or "http")) return new(false,"invalid-url",null);
-        if(options.MinimumCharacters<1 || options.MaximumCharacters<options.MinimumCharacters || options.MaximumCharacters>100000 || options.MinimumRelevantTerms<0 || options.MinimumRelevantTerms>50)throw new InvalidOperationException("Invalid DocumentFilter settings");
+        if(options.ExplorationPercent is <0 or >20 || options.MinimumCharacters<1 || options.MaximumCharacters<options.MinimumCharacters || options.MaximumCharacters>100000 || options.MinimumRelevantTerms<0 || options.MinimumRelevantTerms>50)throw new InvalidOperationException("Invalid DocumentFilter settings");
         var cleaned=Whitespace.Replace(Html.Replace(document.Text," ")," ").Trim();
         if(cleaned.Length<options.MinimumCharacters)return new(false,"too-short",null);
         var normalized=(document.Title+" "+cleaned).ToLowerInvariant();
         int matches=options.RelevantTerms.Where(x=>!string.IsNullOrWhiteSpace(x)).Distinct(StringComparer.OrdinalIgnoreCase).Count(term=>Regex.IsMatch(normalized,@"(?<![\p{L}\p{N}])"+Regex.Escape(term.ToLowerInvariant())+@"(?![\p{L}\p{N}])",RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(150)));
-        if(matches<options.MinimumRelevantTerms)return new(false,"not-financially-relevant",null);
+        var sample=SHA256.HashData(Encoding.UTF8.GetBytes(cleaned))[0]*100/256 < options.ExplorationPercent;
+        if(matches<options.MinimumRelevantTerms&&!sample)return new(false,"not-financially-relevant",null);
         var truncated=cleaned[..Math.Min(cleaned.Length,options.MaximumCharacters)];
         var digest=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(cleaned)));
-        return new(true,"accepted",document with {Text=truncated,Sha256=digest});
+        return new(true,matches<options.MinimumRelevantTerms?"exploration-sample":"accepted",document with {Text=truncated,Sha256=digest});
     }
 }
+

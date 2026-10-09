@@ -34,22 +34,24 @@ public static class SemanticEvidenceClustering
     public static EvidenceCluster[] Cluster(IEnumerable<ResearchDocument> documents,DateTimeOffset asOf,SemanticEvidenceOptions? options=null)
     {
         var cfg=options??new();
-        if(cfg.MaximumDocuments is < 1 or > 100000 || cfg.SimilarityThreshold is < 0.2 or > 1 || cfg.MinimumIndependentPublishers is < 2 or > 10)
+        if(!double.IsFinite(cfg.SimilarityThreshold) || cfg.Dimensions is < 64 or > 2048 || cfg.MaximumDocuments is < 1 or > 100000 || cfg.SimilarityThreshold is < 0.2 or > 1 || cfg.MinimumIndependentPublishers is < 2 or > 10)
             throw new ArgumentOutOfRangeException(nameof(options));
-        var docs=documents.Where(d=>d.PublishedAt<=asOf && d.FirstSeenAt<=asOf).OrderBy(d=>d.FirstSeenAt).ThenBy(d=>d.Id).Take(cfg.MaximumDocuments).ToArray();
+        var docs=documents.Where(d=>d.PublishedAt<=asOf && d.FirstSeenAt<=asOf).OrderBy(d=>d.FirstSeenAt).ThenBy(d=>d.Id,StringComparer.Ordinal).Take(cfg.MaximumDocuments).ToArray();
         ResearchSignalExtractor.Validate(docs);
         var groups=new List<List<ResearchDocument>>();var centroids=new List<double[]>();
         foreach(var doc in docs)
         {
-            var vector=Embed(doc.Text);int best=-1;double similarity=cfg.SimilarityThreshold;
+            var vector=Embed(doc.Text,cfg.Dimensions);int best=-1;double similarity=cfg.SimilarityThreshold;
             for(int i=0;i<centroids.Count;i++)
             {
-                var score=vector.Zip(centroids[i],(a,b)=>a*b).Sum();
+                var norm=Math.Sqrt(centroids[i].Sum(x=>x*x));
+                var score=norm==0?0:vector.Zip(centroids[i],(a,b)=>a*b).Sum()/norm;
                 if(score>similarity){best=i;similarity=score;}
             }
             if(best<0){groups.Add(new(){doc});centroids.Add(vector);}
             else{groups[best].Add(doc);var centroid=centroids[best];for(int j=0;j<centroid.Length;j++)centroid[j]+=vector[j];
-                var norm=Math.Sqrt(centroid.Sum(x=>x*x));if(norm>0)for(int j=0;j<centroid.Length;j++)centroid[j]/=norm;}
+                // Keep vector sums; normalize only for comparisons to avoid recency-biased centroids.
+            }
         }
         return groups.Select(g=>{
             var publishers=g.Select(d=>d.Publisher.ToLowerInvariant().Trim()).Where(x=>x.Length>0).Distinct().ToArray();
@@ -59,3 +61,4 @@ public static class SemanticEvidenceClustering
         }).ToArray();
     }
 }
+

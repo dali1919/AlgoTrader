@@ -1,6 +1,8 @@
 using System.IO.Compression;
 using System.Text;
 using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using AlgoTrader.Prediction;
 using AlgoTrader.Domain;
 using AlgoTrader.HostV6;
 using AlgoTrader.Infrastructure;
@@ -28,12 +30,36 @@ try
     using var client=new HttpClient(new StaticHandler(zipBytes.ToArray()));
     var adapter=new HistoricalDocumentAdapters(client,"Data Source="+dbPath,NullLogger<HistoricalDocumentAdapters>.Instance);
     await adapter.InitializeAsync(CancellationToken.None);
+    // Reproduce auxiliary-tables-before-EF startup and verify repeatability.
+    await using(var context=new TradingDbContext(new DbContextOptionsBuilder<TradingDbContext>().UseSqlite("Data Source="+dbPath).Options))
+    {
+        await DatabaseBootstrap.InitializeAsync(context,CancellationToken.None);
+        await DatabaseBootstrap.InitializeAsync(context,CancellationToken.None);
+        if(await context.Instruments.CountAsync()!=0)throw new Exception("Bootstrap schema missing");
+    }
     var request=new ArchiveImportRequest(new(2020,1,2),new(2020,1,2));
     var first=await adapter.ImportGdeltDailyAsync(request,CancellationToken.None);
     var second=await adapter.ImportGdeltDailyAsync(request,CancellationToken.None);
     if(first.Imported!=1||second.Imported!=0)throw new Exception("Archive import not idempotent");
     if((await adapter.ReadDocumentsAsync(new(2020,1,2,12,0,0,TimeSpan.Zero),10,CancellationToken.None)).Length!=0)throw new Exception("Archive available too early");
     if((await adapter.ReadDocumentsAsync(new(2020,1,3,2,0,0,TimeSpan.FromHours(2)),10,CancellationToken.None)).Length!=1)throw new Exception("UTC as-of query failed");
+    var archive=new ResearchArchive("Data Source="+dbPath);await archive.InitializeAsync(CancellationToken.None);
+    var at=new DateTimeOffset(2020,1,2,23,0,0,TimeSpan.Zero);
+    var snapshot=new DocumentSnapshot("article","https://example.org/article","Rates increased","example.org",at,at,at,"archive-capture");
+    await archive.SaveAsync(snapshot,CancellationToken.None);await archive.SaveAsync(snapshot,CancellationToken.None);
+    try{await archive.SaveAsync(snapshot with {Text="changed"},CancellationToken.None);throw new Exception("Snapshot overwritten");}catch(InvalidOperationException){}
+    var dataset=await archive.ReadWindowAsync(at.AddDays(-1),at.AddDays(1),10,CancellationToken.None);
+    if(dataset.Documents.Length!=1||dataset.Coverage.MetadataExcluded!=1)throw new Exception("Metadata contaminated research corpus");
+    if((await archive.ReadWindowAsync(at.AddDays(-1),at.AddTicks(-1),10,CancellationToken.None)).Documents.Length!=0)throw new Exception("Snapshot leaked before availability");
+    var market=Enumerable.Range(0,30).SelectMany(i=>new[]{new MarketObservation("A",at.AddDays(i),100+i),new MarketObservation("B",at.AddDays(i),200-i)}).ToArray();
+    var forecasts=new[]{new WalkForwardPoint("f","A",at,at,0.9,0.1,false,null,null,[]),new WalkForwardPoint("g","A",at.AddDays(3),at,0.1,0.1,false,null,null,[])};
+    var portfolio=ResearchPortfolioBacktester.Run(market,forecasts);
+    if(portfolio.RiskManaged.Fills.Any(f=>f.At<=at)||!portfolio.RiskManaged.Fills.Any(f=>f.Symbol=="A"&&f.At==at.AddDays(4))||portfolio.RiskManaged.Curve.Any(p=>p.Cash< -1e-6))throw new Exception("Portfolio timing/reentry/cash violation");
+    if(portfolio.BuyAndHold.Costs<=0||portfolio.BuyAndHold.Fills.Length!=2)throw new Exception("Passive costs or initial allocation wrong");
+    var signals=new[]{new ResearchSignal("d","rates",1,at,"https://example.org",false,"cluster",["A"]),new ResearchSignal("future","rates",1,at.AddDays(3),"https://example.org",false)};
+    var a=DiscoveryLearningPipeline.BuildFeatures(market,signals,["rates"],"A",at.AddDays(1));
+    var b=DiscoveryLearningPipeline.BuildFeatures(market,signals,["rates"],"B",at.AddDays(1));
+    if(a[4]!=Math.Log(2)||b[4]!=0||a[0]==b[0])throw new Exception("Asset-specific or point-in-time features wrong");
 }
 finally { Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();File.Delete(dbPath); }
 Console.WriteLine("PASS: AI evidence/completion guards, archive idempotence and UTC availability.");
@@ -42,3 +68,4 @@ sealed class StaticHandler(byte[] payload):HttpMessageHandler
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,CancellationToken ct)
         =>Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK){Content=new ByteArrayContent(payload)});
 }
+

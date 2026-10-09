@@ -35,6 +35,7 @@ public sealed class ExternalDataHub(HttpClient http,DataHubOptions options,Histo
         await using var cmd=db.CreateCommand();cmd.CommandText="""
         CREATE TABLE IF NOT EXISTS external_news_candidates(id TEXT PRIMARY KEY,title TEXT NOT NULL,url TEXT NOT NULL,source TEXT NOT NULL,published_utc TEXT NOT NULL,first_seen_utc TEXT NOT NULL,search_query TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS external_macro_observations(series TEXT NOT NULL,observation_date TEXT NOT NULL,value REAL NOT NULL,ingested_at_utc TEXT NOT NULL,PRIMARY KEY(series,observation_date));
+        CREATE TABLE IF NOT EXISTS macro_vintages(series TEXT NOT NULL,observation_date TEXT NOT NULL,value REAL NOT NULL,available_at TEXT NOT NULL,source TEXT NOT NULL,PRIMARY KEY(series,observation_date,available_at));
         CREATE INDEX IF NOT EXISTS idx_news_seen ON external_news_candidates(first_seen_utc);
         """;await cmd.ExecuteNonQueryAsync(ct);
     }
@@ -75,7 +76,7 @@ public sealed class ExternalDataHub(HttpClient http,DataHubOptions options,Histo
             var cells=line.Trim().Split(',');if(cells.Length<6)continue;
             if(!DateTime.TryParseExact(cells[0],"yyyy-MM-dd",Inv,DateTimeStyles.None,out var day))continue;
             if(!double.TryParse(cells[1],NumberStyles.Float,Inv,out var o)||!double.TryParse(cells[2],NumberStyles.Float,Inv,out var h)||!double.TryParse(cells[3],NumberStyles.Float,Inv,out var l)||!double.TryParse(cells[4],NumberStyles.Float,Inv,out var c)||!double.TryParse(cells[5],NumberStyles.Float,Inv,out var v))continue;
-            if(!double.IsFinite(c)||c<=0||o<=0||h<Math.Max(o,c)||l>Math.Min(o,c)||l<=0||v<0)continue;
+            if(!new[]{o,h,l,c,v}.All(double.IsFinite)||c<=0||o<=0||h<Math.Max(o,c)||l>Math.Min(o,c)||l<=0||v<0)continue;
             // Daily bars are dated by trading session, NOT assumed to be available at midnight.
             var timestamp=new DateTimeOffset(day.Date.AddHours(23),TimeSpan.Zero);
             if(timestamp>DateTimeOffset.UtcNow)continue;
@@ -94,7 +95,7 @@ public sealed class ExternalDataHub(HttpClient http,DataHubOptions options,Histo
         if(lines.Length==0||!lines[0].Contains(series,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Unexpected FRED CSV format");
         await using var db=new SqliteConnection(connection);await db.OpenAsync(ct);await using var tx=await db.BeginTransactionAsync(ct);
         await using var cmd=db.CreateCommand();cmd.Transaction=(SqliteTransaction)tx;
-        cmd.CommandText="INSERT INTO external_macro_observations(series,observation_date,value,ingested_at_utc) VALUES($s,$d,$v,$a) ON CONFLICT(series,observation_date) DO UPDATE SET value=excluded.value,ingested_at_utc=excluded.ingested_at_utc";
+        cmd.CommandText="INSERT INTO macro_vintages(series,observation_date,value,available_at,source) VALUES($s,$d,$v,$a,'FRED-current-snapshot'); INSERT INTO external_macro_observations(series,observation_date,value,ingested_at_utc) VALUES($s,$d,$v,$a) ON CONFLICT(series,observation_date) DO UPDATE SET value=excluded.value,ingested_at_utc=excluded.ingested_at_utc";
         var s=cmd.Parameters.Add("$s",SqliteType.Text);var d=cmd.Parameters.Add("$d",SqliteType.Text);var v=cmd.Parameters.Add("$v",SqliteType.Real);var a=cmd.Parameters.Add("$a",SqliteType.Text);cmd.Prepare();int count=0;
         foreach(var line in lines.Skip(1))
         {
@@ -125,6 +126,15 @@ public sealed class ExternalDataHub(HttpClient http,DataHubOptions options,Histo
             if(!DateTimeOffset.TryParseExact(published,"yyyyMMdd'T'HHmmss'Z'",Inv,DateTimeStyles.AssumeUniversal|DateTimeStyles.AdjustToUniversal,out var timestamp)||timestamp>firstSeen)continue;
             id.Value=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(uri.AbsoluteUri)));title.Value=Get(article,"title")[..Math.Min(Get(article,"title").Length,500)];page.Value=uri.AbsoluteUri;source.Value=Get(article,"domain");pub.Value=timestamp.ToString("O");seen.Value=firstSeen.ToString("O");q.Value=query;
             count+=await cmd.ExecuteNonQueryAsync(ct);
+            if(!string.IsNullOrWhiteSpace((string)title.Value))
+            {
+                await using var snapshot=db.CreateCommand();snapshot.Transaction=(SqliteTransaction)tx;
+                snapshot.CommandText="INSERT OR IGNORE INTO document_snapshots VALUES($id,$url,$text,$publisher,$published,$available,$available,'live-collection',$hash,'[]','[]','news-title')";
+                var content=(string)title.Value;
+                var hash=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(content)));
+                foreach(var pair in new (string,object)[]{("$id","gdelt-title:"+id.Value+":"+hash),("$url",uri.AbsoluteUri),("$text",content),("$publisher",uri.Host),("$published",timestamp.ToString("O")),("$available",firstSeen.ToString("O")),("$hash",hash)})snapshot.Parameters.AddWithValue(pair.Item1,pair.Item2);
+                await snapshot.ExecuteNonQueryAsync(ct);
+            }
         }
         await tx.CommitAsync(ct);return count;
     }
@@ -197,3 +207,4 @@ public sealed class SafeGetRetryHandler:DelegatingHandler
         throw new InvalidOperationException("Retry loop terminated unexpectedly");
     }
 }
+

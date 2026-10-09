@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+.vs/
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+secrets.json

@@ -21,4 +21,4 @@ jobs:
       - run: dotnet run --project tests/AlgoTrader.DiscoveryLearning.SmokeTests/AlgoTrader.DiscoveryLearning.SmokeTests.csproj --configuration Release --no-build
       - run: dotnet run --project tests/AlgoTrader.HistoricalValidation.Tests/AlgoTrader.HistoricalValidation.Tests.csproj --configuration Release --no-build
       - run: dotnet run --project tests/AlgoTrader.Prediction.SmokeTests/AlgoTrader.Prediction.SmokeTests.csproj --configuration Release --no-build
-      - run: dotnet run --project tests/AlgoTrader.Ingestion.Tests --configuration Release --warnaserror
+      - run: dotnet run --project tests/AlgoTrader.Ingestion.Tests --configuration Release --no-build

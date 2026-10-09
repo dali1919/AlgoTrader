@@ -38,6 +38,10 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.DiscoveryLearnin
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.ArchiveIntelligence.SmokeTests", "tests\AlgoTrader.ArchiveIntelligence.SmokeTests\AlgoTrader.ArchiveIntelligence.SmokeTests.csproj", "{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Discovery.SmokeTests", "tests\AlgoTrader.Discovery.SmokeTests\AlgoTrader.Discovery.SmokeTests.csproj", "{38E41A1B-2F68-4498-89D8-815519A59CB1}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Ingestion.Tests", "tests\AlgoTrader.Ingestion.Tests\AlgoTrader.Ingestion.Tests.csproj", "{38E41A1B-2F68-4498-89D8-815519A59CB2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -116,6 +120,14 @@ Global
 		{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{38E41A1B-2F68-4498-89D8-815519A59CB1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{38E41A1B-2F68-4498-89D8-815519A59CB1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{38E41A1B-2F68-4498-89D8-815519A59CB1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{38E41A1B-2F68-4498-89D8-815519A59CB1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{38E41A1B-2F68-4498-89D8-815519A59CB2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{38E41A1B-2F68-4498-89D8-815519A59CB2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{38E41A1B-2F68-4498-89D8-815519A59CB2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{38E41A1B-2F68-4498-89D8-815519A59CB2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

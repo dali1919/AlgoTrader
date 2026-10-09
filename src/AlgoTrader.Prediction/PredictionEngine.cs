@@ -28,7 +28,7 @@ public static class EventProbabilityTrainer
         DateTimeOffset cutoff, TrainingOptions? options = null)
     {
         var opt = options ?? new TrainingOptions();
-        if (opt.Epochs is < 1 or > 10000 || opt.LearningRate is <= 0 or > 1 || opt.L2 < 0 ||
+        if (opt.Epochs is < 1 or > 10000 || opt.LearningRate is <= 0 or > 1 || !double.IsFinite(opt.LearningRate) || !double.IsFinite(opt.L2) || opt.L2 < 0 || !double.IsFinite(opt.ValidationFraction) ||
             opt.ValidationFraction is <= 0 or >= 0.5 || opt.EmbargoDays < 0 || opt.MinimumSamples < 10)
             throw new ArgumentOutOfRangeException(nameof(options));
         var rows = observations.Where(x => x.EventCategory == category && x.AsOf <= cutoff &&
@@ -78,7 +78,7 @@ public static class EventProbabilityTrainer
         var impactMean = impacts.Length > 0 ? impacts.Average() : 0;
         var impactSd = impacts.Length > 1 ? Math.Sqrt(impacts.Sum(x => Math.Pow(x - impactMean, 2)) / (impacts.Length - 1)) : 0;
         var digest = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(string.Join("\n", rows.Select(x =>
-            $"{x.EventId}|{x.AsOf:O}|{x.OutcomeKnownAt:O}|{string.Join(',', x.Features.Select(v => v.ToString("R", CultureInfo.InvariantCulture)))}|{x.EventOccurred}|{x.ForwardAbnormalReturn}")))));
+            $"{x.EventId}|{x.AsOf:O}|{x.OutcomeKnownAt:O}|{string.Join(',', x.Features.Select(v => v.ToString("R", CultureInfo.InvariantCulture)))}|{x.EventOccurred}|{x.ForwardAbnormalReturn?.ToString("R", CultureInfo.InvariantCulture)}")))));
         var status = stats.Brier < stats.BaselineBrier && impacts.Length >= 10 ? "experimental" : "insufficient-evidence";
         return new ModelArtifact(Guid.NewGuid().ToString("N"), category, DateTimeOffset.UtcNow, cutoff, n,
             means, scales, weights, train.Length, validation.Length, stats.Brier, stats.BaselineBrier,
@@ -102,6 +102,7 @@ public static class EventProbabilityTrainer
     public static ValidationReport Evaluate(bool[] outcomes, double[] probabilities, double baseline)
     {
         if (outcomes.Length != probabilities.Length || outcomes.Length == 0 ||
+            !double.IsFinite(baseline) || baseline is < 0 or > 1 ||
             probabilities.Any(p => !double.IsFinite(p) || p < 0 || p > 1)) throw new ArgumentException("Invalid validation inputs");
         var brier = outcomes.Select((y, i) => Math.Pow(probabilities[i] - (y ? 1 : 0), 2)).Average();
         var baseBrier = outcomes.Average(y => Math.Pow(baseline - (y ? 1 : 0), 2));

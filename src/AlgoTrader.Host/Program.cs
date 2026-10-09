@@ -34,6 +34,10 @@ var filterOptions=builder.Configuration.GetSection("DocumentFilter").Get<Documen
 builder.Services.AddSingleton(filterOptions);
 builder.Services.AddSingleton<DocumentPreFilter>();
 builder.Services.AddSingleton(new MonthlyDocumentQuota("Data Source="+settings.DatabasePath,filterOptions));
+builder.Services.AddSingleton(sp=>new DocumentAnalysisService(sp.GetRequiredService<IAiExtractor>(),sp.GetRequiredService<IBudgetGuard>(),sp.GetRequiredService<MonthlyDocumentQuota>(),"Data Source="+settings.DatabasePath));
+builder.Services.AddSingleton(new ResearchArchive(industrialConnection));
+builder.Services.AddSingleton(new MacroVintageStore(industrialConnection));
+builder.Services.AddSingleton<IAnalyzedDocumentSink,AnalyzedDocumentSink>();
 builder.Services.AddSingleton<ResearchPipeline>();builder.Services.AddSingleton<AutonomousResearchAgent>();builder.Services.AddHostedService<ResearchWorker>();
 // V6: public-data adapters are opt-in and read-only. DataHub uses the same transactional OHLCV store.
 var dataHubOptions=builder.Configuration.GetSection("DataHub").Get<DataHubOptions>()??new();
@@ -45,7 +49,7 @@ builder.Services.AddHostedService<DataHubWorker>();
 // Public historical documentary adapters, disabled until an operator explicitly invokes the protected API.
 builder.Services.AddSingleton(sp=>new HistoricalDocumentAdapters(sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"), industrialConnection,sp.GetRequiredService<ILogger<HistoricalDocumentAdapters>>()));
 builder.Services.AddSingleton(sp=>new CommonCrawlWarcReader(sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"),industrialConnection,sp.GetRequiredService<ILogger<CommonCrawlWarcReader>>()));
-builder.Services.AddSingleton(sp=>new DiscoveryOrchestrator(sp.GetRequiredService<HistoricalDocumentAdapters>(),industrialConnection,sp.GetRequiredService<DataHubOptions>()));
+builder.Services.AddSingleton(sp=>new DiscoveryOrchestrator(sp.GetRequiredService<ResearchArchive>(),industrialConnection,sp.GetRequiredService<DataHubOptions>()));
 var historicalDb = new HistoricalSqliteStore("Data Source=" + settings.DatabasePath);
 await historicalDb.InitializeAsync();
 builder.Services.AddSingleton(historicalDb);
@@ -56,7 +60,7 @@ await configStore.InitializeAsync();
 var stateStore = new PositionStateStore("Data Source=" + settings.DatabasePath);
 await stateStore.InitializeAsync();
 var predictionStore = new PredictionSqliteStore(industrialConnection);
-await predictionStore.InitializeAsync(CancellationToken.None);
+
 builder.Services.AddSingleton(predictionStore);
 var app=builder.Build();
 await app.Services.GetRequiredService<MonthlyDocumentQuota>().InitializeAsync(CancellationToken.None);
@@ -65,12 +69,20 @@ await using (var initScope=app.Services.CreateAsyncScope())
 {
     var factory=initScope.ServiceProvider.GetRequiredService<IDbContextFactory<TradingDbContext>>();
     await using var tradingDb=await factory.CreateDbContextAsync();
-    await tradingDb.Database.EnsureCreatedAsync();
+    await DatabaseBootstrap.InitializeAsync(tradingDb, CancellationToken.None);
     await tradingDb.Database.ExecuteSqlRawAsync("PRAGMA journal_mode=WAL;");
     await tradingDb.Database.ExecuteSqlRawAsync("PRAGMA busy_timeout=30000;");
 }
+await predictionStore.InitializeAsync(CancellationToken.None);
 await app.Services.GetRequiredService<ExternalDataHub>().InitializeAsync(dataHubConnection,CancellationToken.None);
 await app.Services.GetRequiredService<HistoricalDocumentAdapters>().InitializeAsync(CancellationToken.None);
+await app.Services.GetRequiredService<ResearchArchive>().InitializeAsync(CancellationToken.None);
+app.MapGet("/api/macro/vintages",async(string series,DateTimeOffset asOf,MacroVintageStore store,CancellationToken ct)=>Results.Ok(await store.ReadAsync(series,asOf,ct))).AddEndpointFilter(HistoricalWriteAuth);
+app.MapPost("/api/discovery/portfolio",(ResearchPortfolioRequest request)=>{
+    if(!request.TradablePricesConfirmed||string.IsNullOrWhiteSpace(request.BaseCurrency)||request.BaseCurrency.Length!=3||request.Market.Length>500000||request.Forecasts.Length>500000)throw new ArgumentException("Confirm tradable, consistently adjusted prices converted into a three-letter base currency");
+    return Results.Ok(ResearchPortfolioBacktester.Run(request.Market,request.Forecasts,request.Settings));
+}).AddEndpointFilter(HistoricalWriteAuth);
+app.MapPost("/api/archive/snapshots",async(DocumentSnapshot snapshot,ResearchArchive archive,CancellationToken ct)=>{await archive.SaveAsync(snapshot,ct);return Results.Ok(new{snapshot.Id});}).AddEndpointFilter(HistoricalWriteAuth);
 app.MapPost("/api/archive/gdelt/daily",async(ArchiveImportRequest request,HistoricalDocumentAdapters adapter,CancellationToken ct)=>Results.Ok(await adapter.ImportGdeltDailyAsync(request,ct))).AddEndpointFilter(HistoricalWriteAuth);
 app.MapPost("/api/archive/commoncrawl/lookup",async(CrawlLookupRequest request,HistoricalDocumentAdapters adapter,CancellationToken ct)=>Results.Ok(await adapter.FindCommonCrawlCapturesAsync(request,ct))).AddEndpointFilter(HistoricalWriteAuth);
 app.MapGet("/api/archive/documents",async(DateTimeOffset? asOf,int? limit,HistoricalDocumentAdapters adapter,CancellationToken ct)=>Results.Ok(await adapter.ReadDocumentsAsync(asOf??DateTimeOffset.UtcNow,limit??500,ct))).AddEndpointFilter(HistoricalWriteAuth);
@@ -265,3 +277,4 @@ public sealed record FactorRequest(double[] AssetReturns,double[][] Factors,doub
 public sealed record ScenarioRequest(double[] Probabilities,double[][] AssetReturns,double[] Weights);
 public sealed record GarchRequest(double[] Residuals,double Omega,double Alpha,double Beta,double? LastVariance=null);
 public sealed record WalkForwardRequest(int Samples,int Train,int Test,int Embargo=0);
+

@@ -1,0 +1,53 @@
+# Recherche reproductible et limites de validation
+
+## Utilisation
+
+Les mutations utilisent `X-Admin-Token` et `ALGOTRADER_ADMIN_TOKEN`. La recherche payante et les synchronisations restent désactivées par défaut. Aucun ordre réel n'est envoyé.
+
+- `POST /api/archive/snapshots` : enregistrer une version documentaire immuable. Fournir `Id`, `SourceUrl` HTTPS, `Text`, `Publisher`, `PublishedAt`, `FirstAvailableAt`, `CollectedAt`, `AvailabilityBasis` (`live-collection`, `archive-capture`, `provider-timestamp`), éventuellement `RelatedSymbols`, `Claims`, `Kind`. Chaque citation d'une claim doit être présente dans le texte. Une nouvelle version exige un nouvel ID.
+- `POST /api/discovery/train-validate` : fournir `Market` (`Symbol`, `At`, `AdjustedClose`), `Cutoff`, `Settings`, `MaximumDocuments`. Réponse : couverture mensuelle, troncature, empreinte SHA256 des entrées et identifiant du rapport. Le rapport conserve les données exactes et paramètres utilisés.
+- `GET /api/discovery/reports/{id}` : enveloppe `Report`, `InputHash`, `Settings`, `Coverage`, `Inputs`. **Évolution du contrat** : le rapport est désormais dans `Report`.
+- `POST /api/discovery/portfolio` : fournir `Market`, `Forecasts` (points `Report.PhaseB`), `BaseCurrency`, `TradablePricesConfirmed=true`, éventuellement `Settings`. Retourne portefeuille avec risque, achat-conservation et momentum, sur les mêmes sessions et avec les mêmes frais.
+- `GET /api/macro/vintages?series=CPIAUCSL&asOf=...` : dernière version connue à la date demandée, jamais la dernière révision connue aujourd'hui. Les vintages collectés commencent à la date du premier lancement de cette version.
+
+Les enums de `LearningSettings` sont des nombres JSON : `Target` 0=Downside, 1=Upside, 2=Either ; `Features` 0=MarketOnly, 1=NewsOnly, 2=Combined. Les trois variantes sont évaluées sur les mêmes folds, quel que soit le choix retourné dans `PhaseB`.
+
+`FrozenTrainingCutoff` permet de figer apprentissage et vocabulaire pour les dates suivantes. Sans ce paramètre, le modèle est réentraîné par fenêtres chronologiques, après maturation des labels et embargo. `StepDays` compte les timestamps observés, tandis que les horizons/embargos sont des jours calendaires. Les actifs doivent utiliser des timestamps quotidiens cohérents pour éviter une fréquence de réentraînement involontaire.
+
+## Correctifs
+
+- Le bootstrap crée les tables EF même si des tables auxiliaires existent déjà ; il préserve les données. Il ne remplace pas des migrations pour de futures modifications de colonnes.
+- Les imports GDELT distinguent les métadonnées d'événements et les titres d'articles. Les métadonnées sont exclues de l'entraînement textuel. Les titres collectés en direct sont disponibles à la collecte, pas rétroactivement à leur date fournisseur. Aucun texte intégral n'est inventé à partir d'un titre.
+- Lecture des archives par fenêtre et échantillonnage réparti par mois, plutôt que les derniers documents seulement. Les mois absents et la troncature sont explicites.
+- Les dates UTC sont comparées sans conversion flottante SQLite, préservant la précision des ticks.
+- Cache des extractions par contenu, modèle et empreinte du prompt ; budget et quota mensuel partagés entre agent et worker. Un échec de coût inconnu garde sa réservation ; le quota compte les tentatives facturables. Plusieurs processus peuvent encore effectuer simultanément la même extraction, mais les réservations de quota sont atomiques.
+- Extraction structurée avec citations exactes, direction, rumeur/démenti ; aucun de ces champs ne prouve la vérité. Un petit échantillon exploratoire configurable peut franchir le filtre lexical. Les décisions de filtrage sont journalisées.
+- Variables marché propres à chaque actif ; documents avec `RelatedSymbols` limités aux actifs indiqués ; documents non tagués considérés globaux. Le code ne devine pas un mapping indice/ETF ni une exposition sectorielle.
+- Vocabulaire appris seulement sur l'entraînement ; nouveaux documents reçus pendant le test ; comptes par cluster pour réduire les doublons. Les centroïdes respectent les dimensions configurées et l'ordre chronologique.
+- Cible baissière par défaut, séparation des hausses ; rendements attendus incluant chocs et absence de choc. Absence de folds = métriques nulles, jamais un succès ou un score artificiel.
+- Portefeuille à trésorerie commune, frais/slippage, hystérésis de sortie/réentrée, exécution à une clôture strictement postérieure au signal. Données réelles négociables dans une seule devise requises ; aucune substitution implicite d'un indice par un ETF.
+
+## Validation et limites restantes
+
+La CI compile toute la solution avec avertissements traités en erreurs, exécute les dix suites existantes enrichies et démarre/redémarre réellement le host avec une base auxiliaire préexistante. Les fixtures sont synthétiques ou locales ; aucun coût OpenAI n'est engagé.
+
+Une CI verte ne valide pas un avantage de trading. Avant toute sélection de modèle :
+
+1. Constituer un corpus historique réel avec preuve de disponibilité et couverture suffisante ; les titres GDELT ne remplacent pas les articles archivés.
+2. Importer des vintages historiques ALFRED ou une autre source point-in-time pour les périodes précédant la collecte. Les anciennes valeurs FRED écrasées ne sont pas récupérables par ce correctif. Les vintages ne sont pas encore des variables du classifieur de découverte.
+3. Valider ajustements, dividendes, radiations, composition historique de l'univers, calendriers et conversions FX. Le backtest utilise des unités fractionnaires et les sessions communes ; il ne simule ni fiscalité, ni liquidité, ni impact dynamique, et ne liquide pas artificiellement la dernière position. `MaximumWeight` borne les nouvelles allocations, pas leur dérive ultérieure.
+4. Fixer les paramètres avant un holdout, puis effectuer un suivi prospectif. Le gel technique de la date d'entraînement n'empêche pas un opérateur de tester plusieurs configurations sur le même holdout. Un registre prospectif signé, l'export du modèle entraîné et la promotion automatique vers production ne font pas partie de cette version.
+5. Estimer l'incertitude par blocs temporels/événements et tenir compte des essais multiples. Les horizons chevauchants et actifs corrélés ne constituent pas des observations indépendantes. Aucun seuil automatique de rentabilité ou intervalle de confiance fallacieux n'est fourni.
+
+Un LLM récent peut connaître l'histoire financière. Les analyses IA effectuées aujourd'hui sont archivées à leur disponibilité actuelle, sans être antidatées. La phase A est exploratoire et ne sert pas de preuve causale. L'IA doit encore battre les baselines sur des données indépendantes, après coûts.
+
+## Synchronisation locale
+
+```bash
+git fetch origin
+git switch --track origin/codex/research-pipeline-v14
+# Si la branche existe déjà : git switch codex/research-pipeline-v14
+git pull --ff-only
+```
+
+Conserver les travaux locaux sur une autre branche personnelle pour éviter les modifications concurrentes sur la branche de la PR. Les commits partagés sur GitHub servent de points de synchronisation. La fusion dans `master` reste une décision de revue.

@@ -17,7 +17,7 @@ public sealed class MomentumStrategy(int lookback=63,double threshold=0):IBarStr
 public sealed class RiskLimits(double maxPositionFraction=0.5,double maxDrawdownStop=0.2){
  public double MaxPositionFraction{get;}=maxPositionFraction;
  public double MaxDrawdownStop{get;}=maxDrawdownStop;
- public double ClampTarget(double requested,double currentDrawdown){if(maxPositionFraction<=0||maxPositionFraction>1||maxDrawdownStop<=0||maxDrawdownStop>1)throw new ArgumentException("Invalid risk limits");return currentDrawdown>=maxDrawdownStop?0:Math.Clamp(requested,0,maxPositionFraction);}
+ public double ClampTarget(double requested,double currentDrawdown){if(MaxPositionFraction<=0||MaxPositionFraction>1||MaxDrawdownStop<=0||MaxDrawdownStop>1)throw new ArgumentException("Invalid risk limits");return currentDrawdown>=MaxDrawdownStop?0:Math.Clamp(requested,0,MaxPositionFraction);}
 }
 public static class Backtester {
  // Signals are calculated using closes up to t-1, then executed at OPEN of t.

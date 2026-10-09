@@ -90,7 +90,7 @@ public static class DiscoveryLearningPipeline
         var prices = observations.Where(x => x.At <= cutoff).ToArray();
         var docs = documents.Where(x => x.PublishedAt <= cutoff && x.FirstSeenAt <= cutoff).ToArray();
         ResearchSignalExtractor.Validate(docs);
-        var discovery = UnsupervisedMarketDiscovery.Analyze(prices, Array.Empty<EvidenceObservation>(), cutoff,
+        var discovery = UnsupervisedMarketDiscovery.Analyze(prices, Array.Empty<DiscoveryEvidenceObservation>(), cutoff,
             new DiscoverySettings(cfg.MaxAssets, cfg.Lookback, cfg.MinHistory, cfg.ShockThreshold,
                 cfg.PrecursorDays, cfg.ForecastDays, cfg.EmbargoDays));
         // Phase A: discover shocks first; mine only evidence published AND first seen before each shock.

@@ -5,7 +5,7 @@ namespace AlgoTrader.Prediction;
 
 // Discovery is label-free: no event names or crisis dates are embedded in this engine.
 public sealed record MarketObservation(string Symbol, DateTimeOffset At, double AdjustedClose);
-public sealed record EvidenceObservation(string Id, DateTimeOffset PublishedAt, DateTimeOffset FirstObservedAt,
+public sealed record DiscoveryEvidenceObservation(string Id, DateTimeOffset PublishedAt, DateTimeOffset FirstObservedAt,
     string SourceUrl, string Feature, double Intensity, string? Text = null);
 public sealed record DiscoveredShock(string Id, string Symbol, DateTimeOffset At, double Return,
     double RobustZ, string Direction);
@@ -21,7 +21,7 @@ public sealed record DiscoverySettings(int MaxAssets = 500, int Lookback = 90, i
 public static class UnsupervisedMarketDiscovery
 {
     public static DiscoveryReport Analyze(IEnumerable<MarketObservation> observations,
-        IEnumerable<EvidenceObservation> evidence, DateTimeOffset trainingCutoff,
+        IEnumerable<DiscoveryEvidenceObservation> evidence, DateTimeOffset trainingCutoff,
         DiscoverySettings? settings = null)
     {
         var cfg = settings ?? new();

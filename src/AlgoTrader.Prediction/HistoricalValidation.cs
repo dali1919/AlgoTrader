@@ -62,7 +62,7 @@ public static class HistoricalValidation
     {
         var opt=options??new();
         if(opt.MaxAssets is < 1 or > 500 || opt.MinTraining<30 || opt.EmbargoDays<0 ||
-            opt.TransactionCostBps<0 || opt.PositionThreshold is < 0 or > 1 || opt.EvaluationDays<7)
+            !double.IsFinite(opt.TransactionCostBps) || opt.TransactionCostBps is < 0 or >= 10000 || !double.IsFinite(opt.PositionThreshold) || opt.PositionThreshold is < 0 or > 1 || opt.EvaluationDays<7)
             throw new ArgumentOutOfRangeException(nameof(options));
         var rows=BuildPointInTimeDecisions(decisions,signals).Where(x=>x.Category==category)
             .OrderBy(x=>x.AsOf).ThenBy(x=>x.Id,StringComparer.Ordinal).ToArray();
@@ -100,25 +100,29 @@ public static class HistoricalValidation
             var symbol=bars.Select(b=>b.Symbol).FirstOrDefault();
             var series=bars.Where(b=>b.Symbol==symbol).ToArray();
             double equity=1,hold=1,peak=1,maxDd=0;int trades=0;bool invested=false;
-            for(int i=0;i<test.Length;i++)
+            // Process each market interval once. Execute the latest observable decision
+            // at the next close, then hold until the next close; never cross the fold boundary.
+            int decisionIndex=0; bool desired=false;
+            for(int bar=0;bar+1<series.Length;bar++)
             {
-                bool next=p[i]>=opt.PositionThreshold;
-                if(next!=invested){equity*=1-opt.TransactionCostBps/10000.0;trades++;invested=next;}
-                var nextBar=Array.FindIndex(series,b=>b.Date>test[i].AsOf);
-                if(nextBar>=0 && nextBar+1<series.Length)
-                {
-                    var ret=series[nextBar+1].AdjustedClose/series[nextBar].AdjustedClose;
-                    if(invested)equity*=ret;
-                    hold*=ret;
-                }
+                if(series[bar].Date<start || series[bar+1].Date>=end)continue;
+                bool hasDecision=false;
+                while(decisionIndex<test.Length && test[decisionIndex].AsOf<series[bar].Date)
+                {desired=p[decisionIndex]>=opt.PositionThreshold;decisionIndex++;hasDecision=true;}
+                if(decisionIndex==0)continue;
+                if(hasDecision && desired!=invested){equity*=1-opt.TransactionCostBps/10000.0;trades++;invested=desired;}
+                var ret=series[bar+1].AdjustedClose/series[bar].AdjustedClose;
+                if(invested)equity*=ret;
+                hold*=ret;
                 peak=Math.Max(peak,equity);maxDd=Math.Max(maxDd,1-equity/peak);
             }
+            if(invested){equity*=1-opt.TransactionCostBps/10000.0;trades++;maxDd=Math.Max(maxDd,1-equity/peak);}
             folds.Add(new(start.AddTicks(-1),start,end,training.Length,test.Length,report.Brier,report.BaselineBrier,
                 report.LogLoss,equity-1,hold-1,maxDd,trades,model.Status));
         }
         if(folds.Count==0)warnings.Add("No eligible out-of-sample folds: insufficient matured historical data");
         warnings.Add("Retrospective case dates are evaluation anchors, not training examples or evidence of predictive skill");
-        warnings.Add("Trading proxy is illustrative; overlapping returns, liquidity, spreads, calendars and execution need dedicated validation");
+        warnings.Add("Trading proxy is illustrative; liquidity, spreads, calendars and execution need dedicated validation");
         return new(category,digest,instruments,rows.Length,folds.ToArray(),warnings.ToArray());
     }
     private static EventFeatureRow ToFeatureRow(HistoricalDecision x)=>new(x.Id,x.AsOf,x.OutcomeKnownAt,x.Category,x.Features,x.Occurred,x.ForwardAbnormalReturn);

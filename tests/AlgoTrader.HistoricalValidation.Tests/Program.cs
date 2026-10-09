@@ -18,3 +18,14 @@ try{HistoricalValidation.Run("armed-conflict",decisions,signals,Enumerable.Range
 catch(InvalidOperationException){}
 Assert(HistoricalValidation.CaseStudies.Length==4,"Missing cases");
 Console.WriteLine($"PASS synthetic-only: folds={report.Folds.Length}, leakage guard, 500 asset cap, cases=4. Not real historical model validation.");
+
+var repeated=decisions.SelectMany(d=>new[]{d,d with {Id=d.Id+"-duplicate"}}).ToArray();
+var repeatedReport=HistoricalValidation.Run("armed-conflict",repeated,signals,prices);
+Assert(repeatedReport.Folds.Length>0,"Missing duplicate timestamp regression folds");
+foreach(var fold in repeatedReport.Folds)
+{
+    // A close-to-close benchmark must never exceed the entire fold's market move.
+    var foldBars=prices.Where(b=>b.Date>=fold.EvaluationStart&&b.Date<fold.EvaluationEnd).ToArray();
+    var upper=foldBars[^1].AdjustedClose/foldBars[0].AdjustedClose-1;
+    Assert(fold.BuyAndHoldReturn<=upper+1e-10,"Market interval counted more than once");
+}

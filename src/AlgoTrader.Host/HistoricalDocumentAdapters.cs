@@ -72,6 +72,7 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
                     cmd.CommandText="INSERT OR IGNORE INTO historical_documents(id,provider,source_url,published_at,first_available_at,discovered_at,text,publisher,verified) VALUES($id,'gdelt-events',$url,$published,$available,$discovered,$text,'GDELT',0)";
                     foreach(var key in new[]{"$id","$url","$published","$available","$discovered","$text"})cmd.Parameters.AddWithValue(key,"");
                     cmd.Prepare();
+                    int dayCount=0;
                     for(int i=0;i<req.MaxRowsPerDay;i++)
                     {
                         var line = await reader.ReadLineAsync(ct); if(line is null)break;
@@ -90,9 +91,9 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
                         cmd.Parameters["$published"].Value=available.ToString("O"); // event date is NOT article publication date
                         cmd.Parameters["$available"].Value=available.ToString("O");cmd.Parameters["$discovered"].Value=DateTimeOffset.UtcNow.ToString("O");
                         cmd.Parameters["$text"].Value=text[..Math.Min(text.Length,4000)];
-                        count+=await cmd.ExecuteNonQueryAsync(ct);
+                        dayCount+=await cmd.ExecuteNonQueryAsync(ct);
                     }
-                    await tx.CommitAsync(ct);
+                    await tx.CommitAsync(ct);count+=dayCount;
                 }
                 catch(OperationCanceledException) when(ct.IsCancellationRequested){throw;}
                 catch(Exception ex){logger.LogWarning(ex,"GDELT daily archive failed {Day}",day);errors.Add($"{day:yyyy-MM-dd}: {ex.Message}");}
@@ -139,7 +140,7 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
     {
         await using var db=new SqliteConnection(connection);await db.OpenAsync(ct);
         await using var cmd=db.CreateCommand();cmd.CommandText="SELECT id,source_url,published_at,first_available_at,text,publisher FROM historical_documents WHERE first_available_at <= $asof ORDER BY first_available_at DESC LIMIT $limit";
-        cmd.Parameters.AddWithValue("$asof",asOf.ToString("O"));cmd.Parameters.AddWithValue("$limit",Math.Clamp(limit,1,10000));
+        cmd.Parameters.AddWithValue("$asof",asOf.ToUniversalTime().ToString("O"));cmd.Parameters.AddWithValue("$limit",Math.Clamp(limit,1,10000));
         var list=new List<ResearchDocument>();await using var r=await cmd.ExecuteReaderAsync(ct);
         while(await r.ReadAsync(ct))list.Add(new(r.GetString(0),r.GetString(1),DateTimeOffset.Parse(r.GetString(2),Inv),DateTimeOffset.Parse(r.GetString(3),Inv),r.GetString(4),r.GetString(5),false));
         return list.ToArray();

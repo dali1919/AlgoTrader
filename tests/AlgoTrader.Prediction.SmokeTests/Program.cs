@@ -17,3 +17,11 @@ var evidence=new[]{new EvidenceObservation("doc1","https://www.federalreserve.go
 var texts=new Dictionary<string,string>{{"doc1","Rates increased"},{"doc2","Rates increased"}};
 if(!EvidenceVerifier.Assess("rates",evidence,texts,start).Verified)throw new Exception("Evidence check failed");
 Console.WriteLine($"PASS: model={model.Id} train={model.TrainSamples} validation={model.ValidationSamples} brier={model.ValidationBrier:F4} high={high.Probability:F3} low={low.Probability:F3}");
+
+foreach(var invalid in new[]{double.NaN,double.PositiveInfinity,-0.1,1.1})
+{
+    try { EventProbabilityTrainer.Evaluate([true],[0.5],invalid);throw new Exception("Invalid baseline accepted"); }
+    catch(ArgumentException) { }
+}
+try { EventProbabilityTrainer.Train("policy",rows,model.TrainingCutoff,new TrainingOptions(LearningRate:double.NaN));throw new Exception("NaN learning rate accepted"); }
+catch(ArgumentOutOfRangeException) { }

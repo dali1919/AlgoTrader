@@ -16,3 +16,9 @@ jobs:
       - run: dotnet run --project tests/AlgoTrader.Strategy.SmokeTests --configuration Release --no-build
       - run: dotnet run --project tests/AlgoTrader.Historical.SmokeTests --configuration Release --no-build
       - run: dotnet run --project tests/AlgoTrader.Industrial.SmokeTests --configuration Release --no-build
+      - run: dotnet run --project tests/AlgoTrader.ArchiveIntelligence.SmokeTests/AlgoTrader.ArchiveIntelligence.SmokeTests.csproj --configuration Release --no-build
+      - run: dotnet run --project tests/AlgoTrader.Discovery.SmokeTests/AlgoTrader.Discovery.SmokeTests.csproj --configuration Release --no-build
+      - run: dotnet run --project tests/AlgoTrader.DiscoveryLearning.SmokeTests/AlgoTrader.DiscoveryLearning.SmokeTests.csproj --configuration Release --no-build
+      - run: dotnet run --project tests/AlgoTrader.HistoricalValidation.Tests/AlgoTrader.HistoricalValidation.Tests.csproj --configuration Release --no-build
+      - run: dotnet run --project tests/AlgoTrader.Prediction.SmokeTests/AlgoTrader.Prediction.SmokeTests.csproj --configuration Release --no-build
+      - run: dotnet run --project tests/AlgoTrader.Ingestion.Tests --configuration Release --no-build

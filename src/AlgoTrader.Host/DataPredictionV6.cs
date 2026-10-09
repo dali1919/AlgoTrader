@@ -63,7 +63,7 @@ public sealed class ExternalDataHub(HttpClient http,DataHubOptions options,Histo
     }
     private async Task<int> ImportStooqAsync(string symbol,CancellationToken ct)
     {
-        if(!System.Text.RegularExpressions.Regex.IsMatch(symbol,@"^[a-zA-Z0-9.\-]{1,24}$"))throw new ArgumentException("Invalid symbol");
+        if(!System.Text.RegularExpressions.Regex.IsMatch(symbol,@"^\^?[a-zA-Z0-9.\-]{1,24}$"))throw new ArgumentException("Invalid symbol");
         var url=$"https://stooq.com/q/d/l/?s={Uri.EscapeDataString(symbol)}&i=d";
         using var response=await http.GetAsync(url,HttpCompletionOption.ResponseHeadersRead,ct);response.EnsureSuccessStatusCode();
         var csv=await response.Content.ReadAsStringAsync(ct);
@@ -107,19 +107,23 @@ public sealed class ExternalDataHub(HttpClient http,DataHubOptions options,Histo
     {
         if(string.IsNullOrWhiteSpace(query)||query.Length>100)throw new ArgumentException("Invalid news query");
         var url=$"https://api.gdeltproject.org/api/v2/doc/doc?query={Uri.EscapeDataString(query)}&mode=ArtList&format=json&maxrecords={Math.Clamp(options.MaxNewsPerQuery,1,100)}&sort=DateDesc";
-        using var response=await http.GetAsync(url,ct);response.EnsureSuccessStatusCode();
-        using var doc=JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
+        using var response=await http.GetAsync(url,HttpCompletionOption.ResponseHeadersRead,ct);response.EnsureSuccessStatusCode();
+        if(response.Content.Headers.ContentLength is > 2_000_000)throw new InvalidDataException("GDELT payload exceeds size cap");
+        await using var input=await response.Content.ReadAsStreamAsync(ct);
+        using var payload=new MemoryStream();var buffer=new byte[8192];int read;
+        while((read=await input.ReadAsync(buffer,ct))>0){if(payload.Length+read>2_000_000)throw new InvalidDataException("GDELT payload exceeds size cap");await payload.WriteAsync(buffer.AsMemory(0,read),ct);}
+        using var doc=JsonDocument.Parse(payload.ToArray());
         if(!doc.RootElement.TryGetProperty("articles",out var articles)||articles.ValueKind!=JsonValueKind.Array)return 0;
         await using var db=new SqliteConnection(connection);await db.OpenAsync(ct);await using var tx=await db.BeginTransactionAsync(ct);
         await using var cmd=db.CreateCommand();cmd.Transaction=(SqliteTransaction)tx;
         cmd.CommandText="INSERT OR IGNORE INTO external_news_candidates(id,title,url,source,published_utc,first_seen_utc,search_query) VALUES($id,$title,$url,$source,$pub,$seen,$q)";
         var id=cmd.Parameters.Add("$id",SqliteType.Text);var title=cmd.Parameters.Add("$title",SqliteType.Text);var page=cmd.Parameters.Add("$url",SqliteType.Text);var source=cmd.Parameters.Add("$source",SqliteType.Text);var pub=cmd.Parameters.Add("$pub",SqliteType.Text);var seen=cmd.Parameters.Add("$seen",SqliteType.Text);var q=cmd.Parameters.Add("$q",SqliteType.Text);cmd.Prepare();int count=0;
-        foreach(var article in articles.EnumerateArray())
+        foreach(var article in articles.EnumerateArray().Take(Math.Clamp(options.MaxNewsPerQuery,1,100)))
         {
             var link=Get(article,"url");if(!Uri.TryCreate(link,UriKind.Absolute,out var uri)||uri.Scheme!="https")continue;
-            var published=Get(article,"seendate");var timestamp=DateTimeOffset.UtcNow;
-            if(DateTimeOffset.TryParseExact(published,"yyyyMMdd'T'HHmmss'Z'",Inv,DateTimeStyles.AssumeUniversal,out var parsed))timestamp=parsed;
-            id.Value=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(uri.AbsoluteUri)));title.Value=Get(article,"title")[..Math.Min(Get(article,"title").Length,500)];page.Value=uri.AbsoluteUri;source.Value=Get(article,"domain");pub.Value=timestamp.ToString("O");seen.Value=DateTimeOffset.UtcNow.ToString("O");q.Value=query;
+            var published=Get(article,"seendate");var firstSeen=DateTimeOffset.UtcNow;
+            if(!DateTimeOffset.TryParseExact(published,"yyyyMMdd'T'HHmmss'Z'",Inv,DateTimeStyles.AssumeUniversal|DateTimeStyles.AdjustToUniversal,out var timestamp)||timestamp>firstSeen)continue;
+            id.Value=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(uri.AbsoluteUri)));title.Value=Get(article,"title")[..Math.Min(Get(article,"title").Length,500)];page.Value=uri.AbsoluteUri;source.Value=Get(article,"domain");pub.Value=timestamp.ToString("O");seen.Value=firstSeen.ToString("O");q.Value=query;
             count+=await cmd.ExecuteNonQueryAsync(ct);
         }
         await tx.CommitAsync(ct);return count;

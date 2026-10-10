@@ -27,7 +27,7 @@ AlgoTrader is a modular quantitative research application. The solution separate
 
 1. The configured asset universe maps stable internal symbols to provider tickers.
 2. The synchronizer checks locally stored coverage and requests missing or stale daily bars.
-3. Twelve Data is the primary source for daily history; Alpaca Basic (IEX) fills remaining gaps. Alpha Vantage remains available for short-window 1-minute or 5-minute intraday checks.
+3. Twelve Data is the primary source for daily history; Alpaca Basic (IEX) fills remaining gaps. Alpha Vantage is available in Benchmark Test for weekly OHLCV checks through its `TIME_SERIES_WEEKLY` endpoint.
 4. Requests are batched and paginated according to provider constraints. Synchronization uses a short overlap and idempotent upserts to repair recent boundaries without reloading complete history.
 5. OHLCV is written to the industrial database; closing prices are also written to the research database for historical analysis.
 

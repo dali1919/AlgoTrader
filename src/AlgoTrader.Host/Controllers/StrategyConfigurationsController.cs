@@ -36,6 +36,9 @@ public sealed class StrategyConfigurationsController(
         }
 
         await configStore.SaveAsync(id, settings, cancellationToken);
-        return Ok(new { id });
+        return Ok(new
+        {
+            id
+        });
     }
 }

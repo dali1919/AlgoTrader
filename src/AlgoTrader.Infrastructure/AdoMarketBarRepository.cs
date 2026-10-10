@@ -22,7 +22,7 @@ public sealed class AdoMarketBarRepository(
 
         foreach (var bar in bars)
         {
-            if (!IsValidBar(bar))
+            if (IsInvalidBar(bar))
             {
                 throw new ArgumentException("Invalid OHLCV bar");
             }
@@ -193,16 +193,16 @@ public sealed class AdoMarketBarRepository(
         return coverage;
     }
 
-    private static bool IsValidBar(MarketBarInput bar)
+    private static bool IsInvalidBar(MarketBarInput bar)
     {
-        return !string.IsNullOrWhiteSpace(bar.Symbol)
-            && bar.Symbol.Length <= 32
-            && bar.Open > 0
-            && bar.High >= Math.Max(bar.Open, bar.Close)
-            && bar.Low <= Math.Min(bar.Open, bar.Close)
-            && bar.Low > 0
-            && bar.Volume >= 0
-            && double.IsFinite(bar.Close)
-            && double.IsFinite(bar.Volume);
+        return string.IsNullOrWhiteSpace(bar.Symbol)
+            || bar.Symbol.Length > 32
+            || bar.Open <= 0
+            || bar.High < Math.Max(bar.Open, bar.Close)
+            || bar.Low > Math.Min(bar.Open, bar.Close)
+            || bar.Low <= 0
+            || bar.Volume < 0
+            || !double.IsFinite(bar.Close)
+            || !double.IsFinite(bar.Volume);
     }
 }

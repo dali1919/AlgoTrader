@@ -13,12 +13,24 @@ public sealed class NewsCandidateStore(string connectionString)
         await using var database = new SqliteConnection(connectionString);
         await database.OpenAsync(cancellationToken);
         await using var command = database.CreateCommand();
-        command.CommandText = "SELECT id,title,url,source,published_utc,first_seen_utc,search_query FROM external_news_candidates ORDER BY first_seen_utc DESC LIMIT $n";
+        command.CommandText = """
+            SELECT
+                id,
+                title,
+                url,
+                source,
+                published_utc,
+                first_seen_utc,
+                search_query
+            FROM external_news_candidates
+            ORDER BY first_seen_utc DESC
+            LIMIT $n;
+            """;
         command.Parameters.AddWithValue("$n", Math.Clamp(requestedLimit, 1, 200));
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         while (await reader.ReadAsync(cancellationToken))
         {
-            results.Add(new(
+            results.Add(new NewsCandidate(
                 reader.GetString(0),
                 reader.GetString(1),
                 reader.GetString(2),

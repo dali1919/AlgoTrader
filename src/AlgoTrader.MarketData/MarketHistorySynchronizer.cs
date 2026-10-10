@@ -13,7 +13,7 @@ public sealed class MarketHistorySynchronizer(
     ILogger<MarketHistorySynchronizer> logger)
 {
     private static readonly TimeSpan FreshnessWindow = TimeSpan.FromDays(4);
-    private static readonly TimeSpan InitialCoverageTolerance = TimeSpan.FromDays(7);
+    private const int InitialCoverageToleranceDays = 7;
     private readonly IMarketHistoryProvider[] _providers = providers.ToArray();
     private readonly SemaphoreSlim _syncGate = new(1, 1);
 
@@ -117,7 +117,7 @@ public sealed class MarketHistorySynchronizer(
             return true;
         }
 
-        if (value.FirstDate.Value > initialHistoryStart + InitialCoverageTolerance)
+        if (value.FirstDate.Value > initialHistoryStart.AddDays(InitialCoverageToleranceDays))
         {
             return true;
         }
@@ -135,7 +135,7 @@ public sealed class MarketHistorySynchronizer(
             return initialHistoryStart;
         }
 
-        if (value.FirstDate.Value > initialHistoryStart + InitialCoverageTolerance)
+        if (value.FirstDate.Value > initialHistoryStart.AddDays(InitialCoverageToleranceDays))
         {
             return initialHistoryStart;
         }

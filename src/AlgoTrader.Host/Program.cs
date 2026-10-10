@@ -103,9 +103,9 @@ internal static class Program
             }).AddHttpMessageHandler(() => new SafeGetRetryHandler());
             builder.Logging.AddFilter("System.Net.Http.HttpClient.data-hub", LogLevel.Warning);
             builder.Services.AddSingleton<IMarketDataProvider>(sp =>
-                new StooqMarketDataProvider(
+                new AlphaVantageMarketDataProvider(
                     sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"),
-                    Environment.GetEnvironmentVariable("STOOQ_API_KEY") ?? string.Empty));
+                    Environment.GetEnvironmentVariable("ALPHAVANTAGE_API_KEY") ?? string.Empty));
             builder.Services.AddSingleton<IMacroDataProvider>(sp =>
                 new FredAlfredMacroDataProvider(
                     sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"),

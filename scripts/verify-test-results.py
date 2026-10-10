@@ -45,4 +45,23 @@ if errors:
     print("\n".join(f"ERROR: {error}" for error in errors), file=sys.stderr)
     raise SystemExit(1)
 
+coverage_reports = list(Path("TestResults/UnitTests").rglob("coverage.cobertura.xml"))
+if len(coverage_reports) != 1:
+    errors.append(f"UnitTests: expected one Cobertura coverage report, found {len(coverage_reports)}")
+else:
+    try:
+        coverage = ET.parse(coverage_reports[0]).getroot()
+        covered = int(coverage.attrib.get("lines-covered", "0"))
+        valid = int(coverage.attrib.get("lines-valid", "0"))
+        if valid <= 0:
+            errors.append("UnitTests: coverage report contains no instrumented lines")
+        else:
+            print("UnitTests line coverage: {}/{} ({:.1%}).".format(covered, valid, covered / valid))
+    except (ET.ParseError, ValueError) as error:
+        errors.append(f"UnitTests: invalid coverage report: {error}")
+
+if errors:
+    print("ERROR: " + "; ".join(errors), file=sys.stderr)
+    raise SystemExit(1)
+
 print(f"Verified {total_tests} NUnit tests across {len(EXPECTED)} test projects.")

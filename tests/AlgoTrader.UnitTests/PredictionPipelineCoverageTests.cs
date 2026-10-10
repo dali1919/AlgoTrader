@@ -197,6 +197,59 @@ public sealed class PredictionPipelineCoverageTests
     }
 
     [Test]
+    public void HistoricalValidationRun_TrainsMaturedFoldsAndSimulatesTheTradingProxy()
+    {
+        var firstAsOf = AsOf.AddDays(-200);
+        var decisions = Enumerable.Range(0, 120)
+            .Select(index =>
+            {
+                var asOf = firstAsOf.AddDays(index);
+                return new HistoricalDecision(
+                    "decision-" + index,
+                    "case-" + index,
+                    "policy",
+                    asOf,
+                    asOf.AddDays(1),
+                    index % 2 == 0,
+                    index % 2 == 0 ? 0.02 : -0.01,
+                    new[] { "risk" },
+                    new[] { index % 2 == 0 ? 1.0 : -1.0 });
+            })
+            .ToArray();
+        var signals = decisions.Select(decision => new HistoricalSignal(
+            "signal-" + decision.Id,
+            decision.CaseId,
+            decision.AsOf,
+            "risk",
+            decision.Features[0],
+            "https://example.org/evidence",
+            decision.AsOf)).ToArray();
+        var prices = Enumerable.Range(0, 180)
+            .Select(index => new HistoricalPrice("AAA", firstAsOf.AddDays(index), 100 + index * 0.1))
+            .ToArray();
+
+        var report = HistoricalValidation.Run(
+            "policy",
+            decisions,
+            signals,
+            prices,
+            new HistoricalValidationOptions(
+                MinTraining: 30,
+                EmbargoDays: 0,
+                TransactionCostBps: 5,
+                PositionThreshold: 0.5,
+                EvaluationDays: 14));
+
+        Assert.That(report.Folds, Is.Not.Empty);
+        Assert.That(report.Folds.All(fold =>
+            fold.TrainingCount >= 30 &&
+            fold.TestCount > 0 &&
+            fold.ModelStatus is "experimental" or "insufficient-evidence"), Is.True);
+        Assert.That(report.Folds.Any(fold => fold.Trades > 0), Is.True);
+        Assert.That(report.Warnings.Any(warning => warning.Contains("Trading proxy", StringComparison.Ordinal)), Is.True);
+    }
+
+    [Test]
     public void HistoricalValidationRun_RejectsDuplicateDecisionIdentifiers()
     {
         var first = Decision("same", "risk", AsOf.AddDays(-2), AsOf.AddDays(-1), new[] { 0.5 });
@@ -228,6 +281,44 @@ public sealed class PredictionPipelineCoverageTests
         };
         Assert.Throws<ArgumentException>(() =>
             HistoricalValidation.Run("policy", new[] { decision }, new[] { signal }, duplicatePrices));
+    }
+
+    [Test]
+    public void Analyze_ComputesExposedAndControlRatesForAvailablePrecursorEvidence()
+    {
+        var observations = Enumerable.Range(0, 70)
+            .Select(index => new MarketObservation("AAA", AsOf.AddDays(index - 69), 100 + index))
+            .ToArray();
+        var publishedAt = AsOf.AddDays(-20);
+        var evidence = new[]
+        {
+            new DiscoveryEvidenceObservation(
+                "alert",
+                publishedAt,
+                publishedAt,
+                "https://example.org/alert",
+                "policy-alert",
+                1)
+        };
+
+        var report = UnsupervisedMarketDiscovery.Analyze(
+            observations,
+            evidence,
+            AsOf,
+            new DiscoverySettings(
+                Lookback: 30,
+                MinHistory: 20,
+                PrecursorDays: 10,
+                ForecastDays: 1,
+                EmbargoDays: 0,
+                MinimumExposure: 1));
+
+        var association = report.Associations.Single(item => item.Feature == "policy-alert");
+        Assert.That(association.Exposed, Is.GreaterThan(0));
+        Assert.That(association.Control, Is.GreaterThan(0));
+        Assert.That(association.ExposedShocks, Is.Zero);
+        Assert.That(association.ControlShocks, Is.Zero);
+        Assert.That(association.SmoothedRiskRatio, Is.GreaterThan(0));
     }
 
     [Test]

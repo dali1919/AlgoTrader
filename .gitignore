@@ -13,3 +13,6 @@ secrets.json
 *.trv
 *.bak
 *.tmp
+
+# Local-only provider credentials
+src/AlgoTrader.Host/appsettings.Local.json

@@ -62,7 +62,7 @@ public sealed class DataHubOptions
         [
             CreateAsset("SPX", "S&P 500 ETF proxy", "United States", "USD", "EquityETFProxy", "SPY"),
             CreateAsset("NDX", "Nasdaq-100 ETF proxy", "United States", "USD", "EquityETFProxy", "QQQ"),
-            CreateAsset("STOXX600", "STOXX Europe 600 ETF proxy", "Europe", "EUR", "EquityETFProxy", "EXSA.DEX"),
+            CreateAsset("STOXX600", "STOXX Europe 600 ETF proxy", "Europe", "USD", "EquityETFProxy", "EXSA.DEX"),
             CreateAsset("NIKKEI225", "Nikkei 225 ETF proxy", "Japan", "USD", "EquityETFProxy", "EWJ"),
             CreateAsset("HSI", "Hang Seng ETF proxy", "Hong Kong", "USD", "EquityETFProxy", "EWH"),
             CreateAsset("UST_SHORT", "U.S. Treasury 1-3 Year ETF", "United States", "USD", "BondETF", "SHY"),

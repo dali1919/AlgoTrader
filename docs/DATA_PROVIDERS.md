@@ -1,42 +1,68 @@
 # Historical Data Providers
 
-## Alpha Vantage market data
+## Provider routing
 
-The default market provider is Alpha Vantage. `appsettings.json` contains a blank `ALPHAVANTAGE_API_KEY` placeholder. Do not put a real credential in that tracked file. For local JSON configuration, create the Git-ignored `src/AlgoTrader.Host/appsettings.Local.json` file with the same root-level key; otherwise set the `ALPHAVANTAGE_API_KEY` environment variable. Environment variables override JSON settings. Never commit a real key.
+| Provider | Use in AlgoTrader | Quota strategy |
+| --- | --- | --- |
+| Twelve Data Basic | Primary daily OHLCV history from `DataHub:InitialHistoryStart` (2019-01-01 by default) | Batches up to 8 symbols in one request; reserves the Basic plan's 8 credits/minute. Credits are still charged per symbol. |
+| Alpaca Basic | Fallback and repair for assets still missing after Twelve Data | Requests only uncovered symbols, batches up to 20, follows `next_page_token`, and explicitly requests the IEX feed. |
+| Alpha Vantage | Short-window intraday probes | Requests recent 1-minute or 5-minute bars for one configured asset; daily backfills use Twelve Data/Alpaca. |
 
-The adapter uses `TIME_SERIES_DAILY` with `outputsize=compact`, which returns the latest 100 daily observations on a free key. Alpha Vantage currently documents a standard free allowance of 25 API requests per day; the adapter spaces request starts by at least 15 seconds. The eight-asset default universe therefore uses eight Alpha Vantage requests per full market sync, and repeated manual/automatic syncs can exhaust the daily quota. It imports raw, as-traded OHLCV values. The adapter does not claim dividend- or split-adjusted total-return prices.
+The local SQLite databases are the cache and the backtest read source. The synchronizer checks each asset's first and last stored dates before calling a vendor. A complete, recent series is skipped; a refresh overlaps a few calendar days and uses idempotent upserts. Concurrent sync requests are gated to avoid duplicate quota use. The first import starts at the configured historical start date.
 
-| Stable symbol | Research exposure | Alpha Vantage symbol | Interpretation |
-| --- | --- | --- | --- |
-| `SPX` | S&P 500 | `SPY` | SPDR S&P 500 ETF proxy |
-| `NDX` | Nasdaq-100 | `QQQ` | Invesco QQQ ETF proxy |
-| `STOXX600` | STOXX Europe 600 | `EXSA.DEX` | Xetra-listed STOXX Europe 600 ETF proxy |
-| `NIKKEI225` | Nikkei 225 | `EWJ` | Japan equity ETF proxy |
-| `HSI` | Hang Seng Index | `EWH` | Hong Kong equity ETF proxy |
-| `UST_SHORT` | U.S. Treasury 1–3 year | `SHY` | Bond ETF |
-| `UST_LONG` | U.S. Treasury 20+ year | `TLT` | Bond ETF |
-| `GOLD` | Gold | `GLD` | Gold ETF |
+Adjusted prices are requested from Twelve Data and Alpaca so fallback bars use the same adjustment intent. Vendors may revise adjusted history after corporate actions. For point-in-time research, preserve raw prices and dated corporate-action data or save provider vintages; one current adjusted download is not a full point-in-time dataset.
 
-The first five instruments are **ETF proxies, not index levels**. They trade in USD, have ETF-specific fees and distributions, and may diverge from their reference indices. Stable internal symbols preserve existing storage and downstream references; use the asset metadata and provider mapping to understand what was actually ingested. The proxy mappings are configurable under `DataHub:Assets`.
+## Configured free-tier test universe
 
-Alpha Vantage documents the exact index-data API as Premium. The free daily equity endpoint supports stocks and ETFs, but provides only the latest 100 observations per request. Therefore the default free setup cannot provide decades of history or the exact index series needed for long-horizon retrospective training and backtests. Use a paid index/full-history entitlement or another licensed source for that research requirement. Do not treat the 100-bar feed as a complete historical backtest dataset.
+| Stable ID | Provider ticker | Exposure |
+| --- | --- | --- |
+| `SPX` | `SPY` | U.S. large-cap equities |
+| `NDX` | `QQQ` | U.S. technology-heavy equities |
+| `STOXX600` | `VGK` | Europe equities |
+| `NIKKEI225` | `EWJ` | Japan equities |
+| `HSI` | `EWH` | Hong Kong equities |
+| `UST_SHORT` | `SHY` | Short U.S. Treasuries |
+| `UST_LONG` | `TLT` | Long U.S. Treasuries |
+| `GOLD` | `GLD` | Gold |
 
-Daily records carry a session date but no precise close-publication timestamp; the adapter assigns 23:00 UTC as a conservative session boundary. Validate regional calendars and timestamps before cross-market event studies. Raw ETF OHLCV should not be treated as a total-return series.
+These are U.S.-listed ETF proxies selected for common provider coverage, not cash index, direct bond, or spot-gold series. They have ETF-specific fees, distributions, and tracking differences. Provider access still depends on each account's entitlement.
 
-## FRED and ALFRED
+## Credentials
 
-Configure macro series under `DataHub:FredSeries`. Set a free FRED API key in the `FRED_API_KEY` environment variable. Credentials belong in environment variables or a secrets manager, never in source-controlled settings. The adapter preserves ALFRED vintage availability; the legacy macro series endpoint should not be used for point-in-time training without vintage handling.
+Set keys in environment variables; do not commit real credentials:
 
-See [Market Data Provider Benchmark](MARKET_DATA_PROVIDER_BENCHMARK.md) for a current comparison of free alternatives.
+| Variable | Provider |
+| --- | --- |
+| `TWELVEDATA_API_KEY` | Daily history primary |
+| `ALPACA_API_KEY_ID`, `ALPACA_API_SECRET_KEY` | Daily history fallback |
+| `ALPHAVANTAGE_API_KEY` | Intraday |
+| `FRED_API_KEY` | FRED macro series |
 
-For example, the local-only JSON file can contain `{ "ALPHAVANTAGE_API_KEY": "your-key" }`.
+The host loads Git-ignored `src/AlgoTrader.Host/appsettings.Local.json` and then environment variables override JSON settings. Tracked `appsettings.json` entries are blank placeholders.
 
-## Adding another provider
+## Initial local import
 
-Market and macro providers have separate interfaces: `IMarketDataProvider` and `IMacroDataProvider`. To add a provider:
+Run the Host API and call the protected endpoint once:
 
-1. Implement the relevant interface and give it a stable provider `Name`.
-2. Register the implementation in dependency injection.
-3. Add a `ProviderSymbols` mapping for each asset that provider covers.
-4. Set `DataHub:MarketDataProvider` or `DataHub:MacroDataProvider` to that name.
-5. Keep stable asset symbols unchanged so stored bars and research references remain consistent.
+```http
+POST /api/data/market/bootstrap
+X-Admin-Token: <ALGOTRADER_ADMIN_TOKEN>
+```
+
+Set `ALGOTRADER_ADMIN_TOKEN` in the Host process. The endpoint is safe to repeat: it checks stored coverage and upserts bars. `POST /api/data/sync` also runs the market, macro, and news synchronization.
+
+## Standalone provider checks
+
+Run `src/AlgoTrader.Benchmark.Api` and open `http://localhost:5081/swagger`. It exposes one MVC controller per provider:
+
+- Twelve Data and Alpaca: daily history for the configured universe; optional `from` and `to` dates.
+- Alpha Vantage: recent intraday bars for one asset; optional `1min` or `5min` interval.
+
+These calls contact the actual provider and consume quota. Keep the benchmark API local.
+
+## References
+
+- [Twelve Data Basic pricing and credits](https://twelvedata.com/pricing)
+- [Twelve Data historical ranges and output limits](https://support.twelvedata.com/en/articles/5214728-getting-historical-data)
+- [Alpaca multi-symbol historical bars](https://docs.alpaca.markets/us/reference/stockbars)
+- [Alpaca market-data plan and feed limits](https://docs.alpaca.markets/us/docs/about-market-data-api)

@@ -4,7 +4,7 @@
 
 | Provider | Role | Request strategy |
 | --- | --- | --- |
-| Twelve Data Basic | Daily history from `DataHub:InitialHistoryStart` (2019-01-01 by default) | Sends configured symbols together, up to eight symbols per request, and enforces at most eight symbol credits in a rolling minute. |
+| Twelve Data Basic | Daily history from `DataHub:InitialHistoryStart` (2015-01-01 by default) | Sends configured symbols together, up to eight symbols per request, and enforces at most eight symbol credits in a rolling minute. |
 | Alpaca Basic | Fallback and repair for symbols still missing after Twelve Data | Requests only the uncovered symbols together, follows `next_page_token`, and uses the Basic `iex` feed. Each page logs Alpaca's `X-Request-ID` for support diagnostics. |
 | Alpha Vantage | Weekly OHLCV checks through Benchmark Test | Uses the free `TIME_SERIES_WEEKLY` endpoint for one configured asset. The endpoint returns weekly open, high, low, close, and volume; it is not part of the daily backfill pipeline. |
 

@@ -125,8 +125,9 @@ public class IngestionSmokeTests
             var pf = ResearchPortfolioBacktester.Run(market, Array.Empty<WalkForwardPoint>());
             Assert.IsNotNull(pf);
 
-            var feature = DiscoveryLearningPipeline.BuildFeatures(market, Array.Empty<ResearchSignal>(), Array.Empty<string>(), "A", at, 30);
+            var feature = DiscoveryLearningPipeline.BuildFeatures(market, Array.Empty<ResearchSignal>(), Array.Empty<string>(), "A", market.Where(x => x.Symbol == "A").Max(x => x.At), 30);
             Assert.That(feature.Length, Is.GreaterThan(0));
+
         }
         finally
         {

@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.0.31903.59
+# Visual Studio Version 18
+VisualStudioVersion = 18.10.12224.181 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Domain", "src\AlgoTrader.Domain\AlgoTrader.Domain.csproj", "{9DC02A7A-4947-55BB-BD5F-2294F2B3C4BB}"
 EndProject
@@ -21,13 +21,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.HistoricalIntell
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Historical.SmokeTests", "tests\AlgoTrader.Historical.SmokeTests\AlgoTrader.Historical.SmokeTests.csproj", "{74CF41AA-66AE-4AB0-A8E1-70BE61D80B31}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Strategy.SmokeTests", "tests\AlgoTrader.Strategy.SmokeTests\AlgoTrader.Strategy.SmokeTests.csproj", "{A45A5F37-22B0-4C5E-9F88-43F4A63A2BA9}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Industrial.SmokeTests", "tests\AlgoTrader.Industrial.SmokeTests\AlgoTrader.Industrial.SmokeTests.csproj", "{3EC87E0D-9916-4283-BDD0-29B248B862DF}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Prediction", "src\AlgoTrader.Prediction\AlgoTrader.Prediction.csproj", "{6BD68FD9-DCA5-4E0F-A1AC-F8FBD321D482}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Prediction.SmokeTests", "tests\AlgoTrader.Prediction.SmokeTests\AlgoTrader.Prediction.SmokeTests.csproj", "{6D493919-DB16-46B9-AAAE-4A7B2AE537BE}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.HistoricalValidation.Tests", "tests\AlgoTrader.HistoricalValidation.Tests\AlgoTrader.HistoricalValidation.Tests.csproj", "{A78141C1-3A9E-4D41-80A2-00A8C813D401}"
 EndProject
@@ -36,8 +32,6 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.DiscoveryRunner", "tools\AlgoTrader.DiscoveryRunner\AlgoTrader.DiscoveryRunner.csproj", "{BE5B22C4-119A-43A1-90E0-10DAED0F04E1}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.DiscoveryLearning.SmokeTests", "tests\AlgoTrader.DiscoveryLearning.SmokeTests\AlgoTrader.DiscoveryLearning.SmokeTests.csproj", "{BE5B22C4-119A-43A1-90E0-10DAED0F04E2}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.ArchiveIntelligence.SmokeTests", "tests\AlgoTrader.ArchiveIntelligence.SmokeTests\AlgoTrader.ArchiveIntelligence.SmokeTests.csproj", "{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Discovery.SmokeTests", "tests\AlgoTrader.Discovery.SmokeTests\AlgoTrader.Discovery.SmokeTests.csproj", "{38E41A1B-2F68-4498-89D8-815519A59CB1}"
 EndProject
@@ -176,18 +170,6 @@ Global
 		{74CF41AA-66AE-4AB0-A8E1-70BE61D80B31}.Release|x64.Build.0 = Release|Any CPU
 		{74CF41AA-66AE-4AB0-A8E1-70BE61D80B31}.Release|x86.ActiveCfg = Release|Any CPU
 		{74CF41AA-66AE-4AB0-A8E1-70BE61D80B31}.Release|x86.Build.0 = Release|Any CPU
-		{A45A5F37-22B0-4C5E-9F88-43F4A63A2BA9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{A45A5F37-22B0-4C5E-9F88-43F4A63A2BA9}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{A45A5F37-22B0-4C5E-9F88-43F4A63A2BA9}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{A45A5F37-22B0-4C5E-9F88-43F4A63A2BA9}.Debug|x64.Build.0 = Debug|Any CPU
-		{A45A5F37-22B0-4C5E-9F88-43F4A63A2BA9}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{A45A5F37-22B0-4C5E-9F88-43F4A63A2BA9}.Debug|x86.Build.0 = Debug|Any CPU
-		{A45A5F37-22B0-4C5E-9F88-43F4A63A2BA9}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{A45A5F37-22B0-4C5E-9F88-43F4A63A2BA9}.Release|Any CPU.Build.0 = Release|Any CPU
-		{A45A5F37-22B0-4C5E-9F88-43F4A63A2BA9}.Release|x64.ActiveCfg = Release|Any CPU
-		{A45A5F37-22B0-4C5E-9F88-43F4A63A2BA9}.Release|x64.Build.0 = Release|Any CPU
-		{A45A5F37-22B0-4C5E-9F88-43F4A63A2BA9}.Release|x86.ActiveCfg = Release|Any CPU
-		{A45A5F37-22B0-4C5E-9F88-43F4A63A2BA9}.Release|x86.Build.0 = Release|Any CPU
 		{3EC87E0D-9916-4283-BDD0-29B248B862DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{3EC87E0D-9916-4283-BDD0-29B248B862DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3EC87E0D-9916-4283-BDD0-29B248B862DF}.Debug|x64.ActiveCfg = Debug|Any CPU
@@ -212,18 +194,6 @@ Global
 		{6BD68FD9-DCA5-4E0F-A1AC-F8FBD321D482}.Release|x64.Build.0 = Release|Any CPU
 		{6BD68FD9-DCA5-4E0F-A1AC-F8FBD321D482}.Release|x86.ActiveCfg = Release|Any CPU
 		{6BD68FD9-DCA5-4E0F-A1AC-F8FBD321D482}.Release|x86.Build.0 = Release|Any CPU
-		{6D493919-DB16-46B9-AAAE-4A7B2AE537BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{6D493919-DB16-46B9-AAAE-4A7B2AE537BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{6D493919-DB16-46B9-AAAE-4A7B2AE537BE}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{6D493919-DB16-46B9-AAAE-4A7B2AE537BE}.Debug|x64.Build.0 = Debug|Any CPU
-		{6D493919-DB16-46B9-AAAE-4A7B2AE537BE}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{6D493919-DB16-46B9-AAAE-4A7B2AE537BE}.Debug|x86.Build.0 = Debug|Any CPU
-		{6D493919-DB16-46B9-AAAE-4A7B2AE537BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{6D493919-DB16-46B9-AAAE-4A7B2AE537BE}.Release|Any CPU.Build.0 = Release|Any CPU
-		{6D493919-DB16-46B9-AAAE-4A7B2AE537BE}.Release|x64.ActiveCfg = Release|Any CPU
-		{6D493919-DB16-46B9-AAAE-4A7B2AE537BE}.Release|x64.Build.0 = Release|Any CPU
-		{6D493919-DB16-46B9-AAAE-4A7B2AE537BE}.Release|x86.ActiveCfg = Release|Any CPU
-		{6D493919-DB16-46B9-AAAE-4A7B2AE537BE}.Release|x86.Build.0 = Release|Any CPU
 		{A78141C1-3A9E-4D41-80A2-00A8C813D401}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{A78141C1-3A9E-4D41-80A2-00A8C813D401}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A78141C1-3A9E-4D41-80A2-00A8C813D401}.Debug|x64.ActiveCfg = Debug|Any CPU
@@ -272,18 +242,6 @@ Global
 		{BE5B22C4-119A-43A1-90E0-10DAED0F04E2}.Release|x64.Build.0 = Release|Any CPU
 		{BE5B22C4-119A-43A1-90E0-10DAED0F04E2}.Release|x86.ActiveCfg = Release|Any CPU
 		{BE5B22C4-119A-43A1-90E0-10DAED0F04E2}.Release|x86.Build.0 = Release|Any CPU
-		{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}.Debug|x64.Build.0 = Debug|Any CPU
-		{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}.Debug|x86.Build.0 = Debug|Any CPU
-		{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}.Release|Any CPU.Build.0 = Release|Any CPU
-		{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}.Release|x64.ActiveCfg = Release|Any CPU
-		{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}.Release|x64.Build.0 = Release|Any CPU
-		{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}.Release|x86.ActiveCfg = Release|Any CPU
-		{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}.Release|x86.Build.0 = Release|Any CPU
 		{38E41A1B-2F68-4498-89D8-815519A59CB1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{38E41A1B-2F68-4498-89D8-815519A59CB1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{38E41A1B-2F68-4498-89D8-815519A59CB1}.Debug|x64.ActiveCfg = Debug|Any CPU
@@ -352,5 +310,8 @@ Global
 		{9F2D510C-75D2-476F-A79D-211E30533CE0} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{92111983-6D85-482B-92B2-6F5D23142ABD} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{14634847-D9B5-4111-8108-2975432D228A} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2358ED2E-B831-4793-A60C-09DB1F3F9B24}
 	EndGlobalSection
 EndGlobal

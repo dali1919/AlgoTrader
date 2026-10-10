@@ -9,6 +9,9 @@ public sealed class AlphaVantageMarketDataProvider(HttpClient http, string apiKe
 {
     private static readonly CultureInfo InvariantCulture = CultureInfo.InvariantCulture;
     private const string DailySeriesProperty = "Time Series (Daily)";
+    private static readonly TimeSpan MinimumRequestInterval = TimeSpan.FromSeconds(15);
+    private readonly SemaphoreSlim requestGate = new(1, 1);
+    private DateTimeOffset lastRequestStartedAt = DateTimeOffset.MinValue;
     private static readonly Regex SupportedSymbol = new(@"^[A-Za-z0-9][A-Za-z0-9.\-]{0,31}$", RegexOptions.Compiled);
 
     public string Name => "AlphaVantage";
@@ -29,9 +32,8 @@ public sealed class AlphaVantageMarketDataProvider(HttpClient http, string apiKe
         }
 
         var query = $"function=TIME_SERIES_DAILY&symbol={Uri.EscapeDataString(providerSymbol)}&outputsize=compact&apikey={Uri.EscapeDataString(apiKey)}";
-        using var response = await http.GetAsync(
+        using var response = await SendDailyRequestAsync(
             new Uri("https://www.alphavantage.co/query?" + query),
-            HttpCompletionOption.ResponseHeadersRead,
             cancellationToken);
         response.EnsureSuccessStatusCode();
 
@@ -53,6 +55,26 @@ public sealed class AlphaVantageMarketDataProvider(HttpClient http, string apiKe
         }
 
         return bars;
+    }
+
+    private async Task<HttpResponseMessage> SendDailyRequestAsync(Uri uri, CancellationToken cancellationToken)
+    {
+        await requestGate.WaitAsync(cancellationToken);
+        try
+        {
+            var delay = MinimumRequestInterval - (DateTimeOffset.UtcNow - lastRequestStartedAt);
+            if (delay > TimeSpan.Zero)
+            {
+                await Task.Delay(delay, cancellationToken);
+            }
+
+            lastRequestStartedAt = DateTimeOffset.UtcNow;
+            return await http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+        }
+        finally
+        {
+            requestGate.Release();
+        }
     }
 
     public static IReadOnlyList<MarketBarInput> ParseDailyJson(

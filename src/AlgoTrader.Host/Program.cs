@@ -235,6 +235,22 @@ internal static class Program
 
                 return Results.Ok(results);
             });
+            // Every API route requires the operator token. Health probes remain available
+            // for orchestrators and load balancers without exposing application data or compute.
+            app.Use(async (context, next) =>
+            {
+                if (context.Request.Path.StartsWithSegments("/api") &&
+                    !ApiRequestAuthorization.IsAuthorized(
+                        Environment.GetEnvironmentVariable("ALGOTRADER_ADMIN_TOKEN"),
+                        context.Request.Headers["X-Admin-Token"].ToString()))
+                {
+                    context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                    context.Response.Headers.WWWAuthenticate = "ApiKey";
+                    return;
+                }
+
+                await next();
+            });
             app.UseExceptionHandler(handler => handler.Run(async context =>
             {
                 var ex = context.Features.Get<IExceptionHandlerFeature>()?.Error;
@@ -247,7 +263,7 @@ internal static class Program
             {
                 var configured = Environment.GetEnvironmentVariable("ALGOTRADER_ADMIN_TOKEN");
                 var received = ctx.HttpContext.Request.Headers["X-Admin-Token"].ToString();
-                if (string.IsNullOrEmpty(configured) || received.Length != configured.Length || !System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(System.Text.Encoding.UTF8.GetBytes(received), System.Text.Encoding.UTF8.GetBytes(configured)))
+                if (!ApiRequestAuthorization.IsAuthorized(configured, received))
                 {
                     return Results.Unauthorized();
                 }

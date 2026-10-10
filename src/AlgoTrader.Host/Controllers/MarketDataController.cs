@@ -37,7 +37,12 @@ public sealed class MarketDataController(
         [FromBody] MarketBarInput[] bars,
         CancellationToken cancellationToken)
     {
-        return Ok(new { inserted = await marketBars.UpsertAsync(bars, cancellationToken) });
+        return Ok(new
+        {
+            inserted = await marketBars.UpsertAsync(
+                bars,
+                cancellationToken)
+        });
     }
 
     [HttpGet("market/bars/{symbol}")]

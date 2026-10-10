@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text;
+using AlgoTrader.Benchmark.Api.Controllers;
 using AlgoTrader.HostV6;
 using AlgoTrader.MarketData;
 using NUnit.Framework;
@@ -8,6 +9,39 @@ namespace AlgoTrader.IntegrationTests;
 
 public sealed class DataProviderTests
 {
+    [TestCase("06-06-2026", 2026, 6, 6)]
+    [TestCase("2026-06-06", 2026, 6, 6)]
+    public void TryParseQueryDate_AcceptsSupportedDateFormats(
+        string value,
+        int year,
+        int month,
+        int day)
+    {
+        var parsed = new DateOnly(year, month, day);
+
+        Assert.That(
+            DateParser.TryParse(value, new DateOnly(2019, 1, 1), out var actual),
+            Is.True);
+        Assert.That(actual, Is.EqualTo(parsed));
+    }
+
+    [Test]
+    public void TryParseQueryDate_UsesDefaultWhenValueIsOmitted()
+    {
+        var defaultDate = new DateOnly(2019, 1, 1);
+
+        Assert.That(DateParser.TryParse(null, defaultDate, out var actual), Is.True);
+        Assert.That(actual, Is.EqualTo(defaultDate));
+    }
+
+    [Test]
+    public void TryParseQueryDate_RejectsInvalidDate()
+    {
+        Assert.That(
+            DateParser.TryParse("31-02-2026", new DateOnly(2019, 1, 1), out _),
+            Is.False);
+    }
+
     [Test]
     public void DefaultUniverse_ContainsConfiguredIndicesAndDiversificationProxies()
     {
@@ -331,6 +365,25 @@ public sealed class DataProviderTests
             {
                 Content = new StringContent(json, Encoding.UTF8, "application/json")
             });
+        }
+    }
+
+    private static class DateParser
+    {
+        public static bool TryParse(string? value, DateOnly defaultValue, out DateOnly date)
+        {
+            return DateParserController.TryParseQueryDate(value, defaultValue, out date);
+        }
+    }
+
+    private sealed class DateParserController : BenchmarkControllerBase
+    {
+        public static bool TryParseQueryDate(
+            string? value,
+            DateOnly defaultValue,
+            out DateOnly date)
+        {
+            return BenchmarkControllerBase.TryParseQueryDate(value, defaultValue, out date);
         }
     }
 

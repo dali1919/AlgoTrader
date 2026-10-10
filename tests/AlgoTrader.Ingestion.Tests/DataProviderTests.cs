@@ -86,7 +86,20 @@ public sealed class DataProviderTests
     [Test]
     public async Task GetDailyBarsAsync_RequestsCompactDailySeriesAndMapsStableSymbol()
     {
-        var handler = new CapturingHandler("""{"Time Series (Daily)":{"2024-01-02":{"1. open":"100","2. high":"105","3. low":"99","4. close":"104","5. volume":"1000"}}}""");
+        var handler = new CapturingHandler(
+            """
+            {
+              "Time Series (Daily)": {
+                "2024-01-02": {
+                  "1. open": "100",
+                  "2. high": "105",
+                  "3. low": "99",
+                  "4. close": "104",
+                  "5. volume": "1000"
+                }
+              }
+            }
+            """);
         using var client = new HttpClient(handler);
         var provider = new AlphaVantageMarketDataProvider(client, "test-key");
 
@@ -155,7 +168,34 @@ public sealed class DataProviderTests
     [Test]
     public void TwelveDataParser_MapsBatchedResponsesToStableSymbols()
     {
-        const string json = """{"SPY":{"values":[{"datetime":"2024-01-02","open":"100","high":"102","low":"99","close":"101","volume":"1000"}]},"QQQ":{"values":[{"datetime":"2024-01-02","open":"200","high":"202","low":"199","close":"201","volume":"2000"}]}}""";
+        const string json = """
+            {
+              "SPY": {
+                "values": [
+                  {
+                    "datetime": "2024-01-02",
+                    "open": "100",
+                    "high": "102",
+                    "low": "99",
+                    "close": "101",
+                    "volume": "1000"
+                  }
+                ]
+              },
+              "QQQ": {
+                "values": [
+                  {
+                    "datetime": "2024-01-02",
+                    "open": "200",
+                    "high": "202",
+                    "low": "199",
+                    "close": "201",
+                    "volume": "2000"
+                  }
+                ]
+              }
+            }
+            """;
         using var document = System.Text.Json.JsonDocument.Parse(json);
         var assets = new[]
         {
@@ -181,7 +221,22 @@ public sealed class DataProviderTests
     [Test]
     public async Task TwelveDataHistoryRequest_UsesBatchedSymbolsAndInclusiveRangeWithoutOutputsize()
     {
-        const string json = """{"SPY":{"values":[{"datetime":"2024-01-02","open":"100","high":"102","low":"99","close":"101","volume":"1000"}]}}""";
+        const string json = """
+            {
+              "SPY": {
+                "values": [
+                  {
+                    "datetime": "2024-01-02",
+                    "open": "100",
+                    "high": "102",
+                    "low": "99",
+                    "close": "101",
+                    "volume": "1000"
+                  }
+                ]
+              }
+            }
+            """;
         var handler = new CapturingHandler(json);
         using var client = new HttpClient(handler);
         var assets = Enumerable.Range(0, 8)
@@ -241,7 +296,19 @@ public sealed class DataProviderTests
     [Test]
     public void AlphaVantageIntradayParser_ParsesLatestBars()
     {
-        const string json = """{"Time Series (5min)":{"2024-01-02 15:00:00":{"1. open":"100","2. high":"102","3. low":"99","4. close":"101","5. volume":"500"}}}""";
+        const string json = """
+            {
+              "Time Series (5min)": {
+                "2024-01-02 15:00:00": {
+                  "1. open": "100",
+                  "2. high": "102",
+                  "3. low": "99",
+                  "4. close": "101",
+                  "5. volume": "500"
+                }
+              }
+            }
+            """;
         using var document = System.Text.Json.JsonDocument.Parse(json);
         var bars = AlphaVantageIntradayProvider.ParseResponse(document.RootElement, "SPX", "5min");
         Assert.That(bars.Single().Close, Is.EqualTo(101));

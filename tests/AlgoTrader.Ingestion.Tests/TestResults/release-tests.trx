@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="05348247-6463-4117-9659-e9c2aab9d279" name="LENOVO@DESKTOP-52JLTUJ 2026-10-10 02:11:58" runUser="DESKTOP-52JLTUJ\LENOVO" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-10T02:11:58.5320261+02:00" queuing="2026-10-10T02:11:58.5320266+02:00" start="2026-10-10T02:11:52.7334131+02:00" finish="2026-10-10T02:11:58.5832117+02:00" />
+  <TestSettings name="default" id="1e7dfcca-a850-46ee-a5dc-c53014c1f15f">
+    <Deployment runDeploymentRoot="LENOVO_DESKTOP-52JLTUJ_2026-10-10_02_11_58" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="16f6bd08-1ca5-4512-83b4-080adcecae66" testId="d6f32d14-4197-c1bf-e737-b61af327b295" testName="Ingestion_InMemoryZipAndQuotaAndArchive" computerName="DESKTOP-52JLTUJ" duration="00:00:02.9173930" startTime="2026-10-10T02:11:55.2083372+02:00" endTime="2026-10-10T02:11:58.1255324+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="16f6bd08-1ca5-4512-83b4-080adcecae66">
+      <Output>
+        <ErrorInfo>
+          <Message>System.ArgumentException : At least two historical prices required</Message>
+          <StackTrace>   at AlgoTrader.Prediction.DiscoveryLearningPipeline.BuildFeatures(MarketObservation[] history, ResearchSignal[] signals, String[] vocabulary, String symbol, DateTimeOffset asOf, Int32 precursorDays) in C:\Users\LENOVO\OneDrive\Documents\AlgoTrader\src\AlgoTrader.Prediction\DiscoveryLearningPipeline.cs:line 125&#xD;
+   at AlgoTrader.Ingestion.Tests.IngestionSmokeTests.Ingestion_InMemoryZipAndQuotaAndArchive() in C:\Users\LENOVO\OneDrive\Documents\AlgoTrader\tests\AlgoTrader.Ingestion.Tests\IngestionSmokeTests.cs:line 128&#xD;
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()&#xD;
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)&#xD;
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)&#xD;
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)&#xD;
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.&lt;&gt;c__DisplayClass4_0.&lt;PerformWork&gt;b__0()&#xD;
+   at NUnit.Framework.Internal.ContextUtils.&lt;&gt;c__DisplayClass1_0`1.&lt;DoIsolated&gt;b__0(Object _)&#xD;
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+   at NUnit.Framework.Internal.ContextUtils.DoIsolated(ContextCallback callback, Object state)&#xD;
+   at NUnit.Framework.Internal.ContextUtils.DoIsolated[T](Func`1 func)&#xD;
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.PerformWork()
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Ingestion_InMemoryZipAndQuotaAndArchive" storage="c:\users\lenovo\onedrive\documents\algotrader\tests\algotrader.ingestion.tests\bin\release\net8.0\algotrader.ingestion.tests.dll" id="d6f32d14-4197-c1bf-e737-b61af327b295">
+      <Execution id="16f6bd08-1ca5-4512-83b4-080adcecae66" />
+      <TestMethod codeBase="C:\Users\LENOVO\OneDrive\Documents\AlgoTrader\tests\AlgoTrader.Ingestion.Tests\bin\Release\net8.0\AlgoTrader.Ingestion.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="AlgoTrader.Ingestion.Tests.IngestionSmokeTests" name="Ingestion_InMemoryZipAndQuotaAndArchive" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="d6f32d14-4197-c1bf-e737-b61af327b295" executionId="16f6bd08-1ca5-4512-83b4-080adcecae66" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 4.5.0.0: Test execution started&#xD;
+Running all tests in C:\Users\LENOVO\OneDrive\Documents\AlgoTrader\tests\AlgoTrader.Ingestion.Tests\bin\Release\net8.0\AlgoTrader.Ingestion.Tests.dll&#xD;
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+NUnit Adapter 4.5.0.0: Test execution complete&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

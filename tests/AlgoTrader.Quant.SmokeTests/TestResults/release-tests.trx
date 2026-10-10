@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="4b558f9a-6a33-4d03-9249-c78645e1a214" name="LENOVO@DESKTOP-52JLTUJ 2026-10-10 02:11:52" runUser="DESKTOP-52JLTUJ\LENOVO" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-10T02:11:52.3555210+02:00" queuing="2026-10-10T02:11:52.3555215+02:00" start="2026-10-10T02:11:50.2539693+02:00" finish="2026-10-10T02:11:52.3568822+02:00" />
+  <TestSettings name="default" id="1e4629d1-7c0c-4f38-b692-1be897198459">
+    <Deployment runDeploymentRoot="LENOVO_DESKTOP-52JLTUJ_2026-10-10_02_11_52" />
+  </TestSettings>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="0" executed="0" passed="0" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 4.5.0.0: Test execution started&#xD;
+Running all tests in C:\Users\LENOVO\OneDrive\Documents\AlgoTrader\tests\AlgoTrader.Quant.SmokeTests\bin\Release\net8.0\AlgoTrader.Quant.SmokeTests.dll&#xD;
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run&#xD;
+NUnit Adapter 4.5.0.0: Test execution complete&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-52JLTUJ" outcome="Warning" timestamp="2026-10-10T02:11:52.0261184+02:00">
+        <Text>No test is available in C:\Users\LENOVO\OneDrive\Documents\AlgoTrader\tests\AlgoTrader.Quant.SmokeTests\bin\Release\net8.0\AlgoTrader.Quant.SmokeTests.dll. Make sure that test discoverer &amp; executors are registered and platform &amp; framework version settings are appropriate and try again.</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

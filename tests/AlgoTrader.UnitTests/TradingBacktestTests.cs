@@ -18,7 +18,7 @@ public sealed class TradingBacktestTests
         Assert.That(report.Trades[0].Date, Is.EqualTo(bars[1].Date));
         Assert.That(report.Trades[0].Price, Is.EqualTo(bars[1].Open));
         Assert.That(report.Trades[0].Side, Is.EqualTo("BUY"));
-        Assert.That(report.EquityCurve, Has.Count.EqualTo(bars.Length));
+        Assert.That(report.EquityCurve, Has.Count.EqualTo(bars.Count));
     }
 
     [Test]

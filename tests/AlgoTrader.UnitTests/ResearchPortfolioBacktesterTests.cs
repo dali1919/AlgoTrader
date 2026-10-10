@@ -26,7 +26,7 @@ public sealed class ResearchPortfolioBacktesterTests
             forecasts,
             new PortfolioSettings(InitialCash: 1000, FeeBps: 0, SlippageBps: 0, MaximumWeight: 1));
 
-        Assert.That(result.RiskManaged.Fills, Has.Count.EqualTo(2));
+        Assert.That(result.RiskManaged.Fills, Has.Length.EqualTo(2));
         Assert.That(result.RiskManaged.Fills[0].At, Is.EqualTo(first));
         Assert.That(result.RiskManaged.Fills[0].Units, Is.GreaterThan(0));
         Assert.That(result.RiskManaged.Fills[1].At, Is.EqualTo(first.AddDays(2)));

@@ -1,3 +1,4 @@
+using System.Globalization;
 using AlgoTrader.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 
@@ -35,6 +36,25 @@ public abstract class BenchmarkControllerBase : ControllerBase
             title: "Provider request failed",
             detail: exception.Message,
             statusCode: StatusCodes.Status502BadGateway);
+    }
+
+    protected static bool TryParseQueryDate(
+        string? value,
+        DateOnly defaultValue,
+        out DateOnly date)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            date = defaultValue;
+            return true;
+        }
+
+        return DateOnly.TryParseExact(
+            value,
+            ["yyyy-MM-dd", "dd-MM-yyyy"],
+            CultureInfo.InvariantCulture,
+            DateTimeStyles.None,
+            out date);
     }
 
     protected static bool IsValidDateRange(DateOnly from, DateOnly to)

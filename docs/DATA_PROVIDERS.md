@@ -4,7 +4,7 @@
 
 The default market provider is Alpha Vantage. Configure the API key through the `ALPHAVANTAGE_API_KEY` environment variable or a local secret store. Never put the key in `appsettings.json` or a committed file.
 
-The adapter uses `TIME_SERIES_DAILY` with `outputsize=compact`, which returns the latest 100 daily observations on a free key. It imports raw, as-traded OHLCV values. The adapter does not claim dividend- or split-adjusted total-return prices.
+The adapter uses `TIME_SERIES_DAILY` with `outputsize=compact`, which returns the latest 100 daily observations on a free key. Alpha Vantage currently documents a standard free allowance of 25 API requests per day; the adapter spaces request starts by at least 15 seconds. The eight-asset default universe therefore uses eight Alpha Vantage requests per full market sync, and repeated manual/automatic syncs can exhaust the daily quota. It imports raw, as-traded OHLCV values. The adapter does not claim dividend- or split-adjusted total-return prices.
 
 | Stable symbol | Research exposure | Alpha Vantage symbol | Interpretation |
 | --- | --- | --- | --- |

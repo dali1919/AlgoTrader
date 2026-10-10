@@ -42,13 +42,13 @@ public sealed class DataHubOptions
     {
         get;
         set;
-    } = ["FEDFUNDS", "CPIAUCSL", "UNRATE"];
+    } = [];
 
     public string[] NewsQueries
     {
         get;
         set;
-    } = ["central bank", "geopolitical conflict"];
+    } = [];
 
     public int MaxNewsPerQuery
     {
@@ -98,6 +98,16 @@ public sealed class DataHubOptions
         if (Assets.Length == 0)
         {
             Assets = CreateDefaultAssets();
+        }
+
+        if (FredSeries.Length == 0)
+        {
+            FredSeries = ["FEDFUNDS", "CPIAUCSL", "UNRATE"];
+        }
+
+        if (NewsQueries.Length == 0)
+        {
+            NewsQueries = ["central bank", "geopolitical conflict"];
         }
     }
 

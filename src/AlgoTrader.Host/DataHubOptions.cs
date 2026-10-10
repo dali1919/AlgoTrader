@@ -24,7 +24,7 @@ public sealed class DataHubOptions
     {
         get;
         set;
-    } = "Stooq";
+    } = "AlphaVantage";
 
     public string MacroDataProvider
     {
@@ -60,14 +60,14 @@ public sealed class DataHubOptions
     {
         return
         [
-            CreateAsset("SPX", "S&P 500", "United States", "USD", "EquityIndex", "^uslc"),
-            CreateAsset("NDX", "Nasdaq-100", "United States", "USD", "EquityIndex", "^ndx"),
-            CreateAsset("STOXX600", "STOXX Europe 600", "Europe", "EUR", "EquityIndex", "^sxxp"),
-            CreateAsset("NIKKEI225", "Nikkei 225", "Japan", "JPY", "EquityIndex", "^nkx"),
-            CreateAsset("HSI", "Hang Seng Index", "Hong Kong", "HKD", "EquityIndex", "^hsi"),
-            CreateAsset("UST_SHORT", "U.S. Treasury 1-3 Year ETF", "United States", "USD", "BondETF", "shy.us"),
-            CreateAsset("UST_LONG", "U.S. Treasury 20+ Year ETF", "United States", "USD", "BondETF", "tlt.us"),
-            CreateAsset("GOLD", "Gold ETF", "United States", "USD", "CommodityETF", "gld.us")
+            CreateAsset("SPX", "S&P 500 ETF proxy", "United States", "USD", "EquityETFProxy", "SPY"),
+            CreateAsset("NDX", "Nasdaq-100 ETF proxy", "United States", "USD", "EquityETFProxy", "QQQ"),
+            CreateAsset("STOXX600", "STOXX Europe 600 ETF proxy", "Europe", "EUR", "EquityETFProxy", "EXSA.DEX"),
+            CreateAsset("NIKKEI225", "Nikkei 225 ETF proxy", "Japan", "USD", "EquityETFProxy", "EWJ"),
+            CreateAsset("HSI", "Hang Seng ETF proxy", "Hong Kong", "USD", "EquityETFProxy", "EWH"),
+            CreateAsset("UST_SHORT", "U.S. Treasury 1-3 Year ETF", "United States", "USD", "BondETF", "SHY"),
+            CreateAsset("UST_LONG", "U.S. Treasury 20+ Year ETF", "United States", "USD", "BondETF", "TLT"),
+            CreateAsset("GOLD", "Gold ETF", "United States", "USD", "CommodityETF", "GLD")
         ];
     }
 
@@ -77,7 +77,7 @@ public sealed class DataHubOptions
         string region,
         string currency,
         string assetClass,
-        string stooqSymbol)
+        string alphaVantageSymbol)
     {
         return new DataHubAssetOptions
         {
@@ -88,7 +88,7 @@ public sealed class DataHubOptions
             AssetClass = assetClass,
             ProviderSymbols = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             {
-                ["Stooq"] = stooqSymbol
+                ["AlphaVantage"] = alphaVantageSymbol
             }
         };
     }

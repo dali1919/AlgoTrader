@@ -16,10 +16,14 @@ Open `http://localhost:5081/swagger`. The launch profile binds to localhost. Kee
 | --- | --- | --- |
 | `GET /api/benchmark-test/twelve-data/history` | Daily history for all configured assets in one or more quota-paced batches | Optional `from` and `to` in `yyyy-MM-dd` (recommended) or `dd-MM-yyyy` format; defaults to 2019-01-01 through yesterday |
 | `GET /api/benchmark-test/alpaca/history` | Daily history for all configured assets, including pagination | Optional `from` and `to` in `yyyy-MM-dd` (recommended) or `dd-MM-yyyy` format; defaults to 2019-01-01 through yesterday |
-| `GET /api/benchmark-test/alpha-vantage/intraday/{assetId}` | Recent intraday bars for one configured asset | `assetId`; optional `interval` (`1min` or `5min`, default `5min`) |
+| `GET /api/benchmark-test/alpha-vantage/weekly/{assetId}` | Weekly OHLCV history for one configured asset | `assetId` |
 
 Use ISO dates for unambiguous requests, for example `?from=2026-06-06&to=2026-08-08`. The `dd-MM-yyyy` form is also accepted.
 
-Responses summarize bar counts, coverage dates, and at most two recent daily bars per asset. Alpha Vantage returns at most 20 of the fetched intraday bars. Provider failures return HTTP 502 with the provider error; an Alpha Vantage entitlement error means that the key does not have access to that intraday endpoint.
+Daily-history responses summarize bar counts and coverage dates with at most two recent bars per asset. Alpha Vantage uses the free `TIME_SERIES_WEEKLY` endpoint, which returns weekly OHLCV for the last trading day of each week; its response includes the latest 20 weekly bars for the selected asset. Provider failures return HTTP 502 with the provider error; an Alpha Vantage provider message is returned as HTTP 502.
 
 The benchmark API shares the `DataHub:Assets` list in its own `appsettings.json`. Keep that list aligned with the Host when changing the configurable universe.
+
+## References
+
+- [Alpha Vantage weekly time series documentation](https://www.alphavantage.co/documentation/#weekly)

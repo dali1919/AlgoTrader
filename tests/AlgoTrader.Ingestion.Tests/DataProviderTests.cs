@@ -1,7 +1,9 @@
 using System.Net;
 using System.Text;
 using AlgoTrader.Benchmark.Api.Controllers;
+using AlgoTrader.HistoricalIntelligence;
 using AlgoTrader.HostV6;
+using AlgoTrader.Infrastructure;
 using AlgoTrader.MarketData;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Logging.Abstractions;

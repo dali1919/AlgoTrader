@@ -8,6 +8,7 @@ using AlgoTrader.Domain;
 using AlgoTrader.HistoricalIntelligence;
 using AlgoTrader.HostV6;
 using AlgoTrader.Infrastructure;
+using AlgoTrader.MarketData;
 using AlgoTrader.Prediction;
 using AlgoTrader.Quant;
 using AlgoTrader.Trading;
@@ -103,6 +104,29 @@ internal static class Program
                 c.DefaultRequestHeaders.UserAgent.ParseAdd("AlgoTrader-DataHub/1.0 (research)");
             }).AddHttpMessageHandler(() => new SafeGetRetryHandler());
             builder.Logging.AddFilter("System.Net.Http.HttpClient.data-hub", LogLevel.Warning);
+            builder.Services.AddHttpClient("market-data", client =>
+            {
+                client.Timeout = TimeSpan.FromMinutes(3);
+                client.DefaultRequestHeaders.UserAgent.ParseAdd("AlgoTrader-MarketData/1.0 (research)");
+            });
+            builder.Services.AddSingleton<IMarketHistoryProvider>(sp =>
+                new TwelveDataMarketHistoryProvider(
+                    sp.GetRequiredService<IHttpClientFactory>().CreateClient("market-data"),
+                    builder.Configuration["TWELVEDATA_API_KEY"] ?? string.Empty));
+            builder.Services.AddSingleton<IMarketHistoryProvider>(sp =>
+                new AlpacaMarketHistoryProvider(
+                    sp.GetRequiredService<IHttpClientFactory>().CreateClient("market-data"),
+                    builder.Configuration["ALPACA_API_KEY_ID"] ?? string.Empty,
+                    builder.Configuration["ALPACA_API_SECRET_KEY"] ?? string.Empty));
+            var marketDataAssets = dataHubOptions.Assets.Select(asset => asset.ToMarketDataAsset()).ToArray();
+            builder.Services.AddSingleton<IReadOnlyList<MarketDataAsset>>(marketDataAssets);
+            builder.Services.AddSingleton(sp => new MarketHistorySynchronizer(
+                sp.GetRequiredService<AdoMarketBarRepository>(),
+                sp.GetRequiredService<HistoricalSqliteStore>(),
+                marketDataAssets,
+                sp.GetServices<IMarketHistoryProvider>(),
+                dataHubOptions.InitialHistoryStart,
+                sp.GetRequiredService<ILogger<MarketHistorySynchronizer>>()));
             builder.Services.AddSingleton<IMarketDataProvider>(sp =>
                 new AlphaVantageMarketDataProvider(
                     sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"),
@@ -114,10 +138,8 @@ internal static class Program
             builder.Services.AddSingleton(sp => new ExternalDataHub(
                 sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"),
                 dataHubOptions,
-                sp.GetServices<IMarketDataProvider>(),
                 sp.GetServices<IMacroDataProvider>(),
-                sp.GetRequiredService<HistoricalSqliteStore>(),
-                sp.GetRequiredService<AdoMarketBarRepository>(),
+                sp.GetRequiredService<MarketHistorySynchronizer>(),
                 sp.GetRequiredService<ILogger<ExternalDataHub>>()));
             builder.Services.AddHostedService<DataHubWorker>();
             // Public historical documentary adapters, disabled until an operator explicitly invokes the protected API.
@@ -235,6 +257,8 @@ internal static class Program
             app.MapGet("/api/ai/models/{id}", async (string id, PredictionSqliteStore store, CancellationToken cancellationToken) => await store.GetModelAsync(id, cancellationToken) is { } model ? Results.Ok(model) : Results.NotFound()).AddEndpointFilter(HistoricalWriteAuth);
             // Manual synchronization requires the same admin token as other write endpoints.
             app.MapPost("/api/data/sync", async (ExternalDataHub hub, CancellationToken cancellationToken) => Results.Ok(await hub.SynchronizeAsync(dataHubConnection, cancellationToken))).AddEndpointFilter(HistoricalWriteAuth);
+            app.MapPost("/api/data/market/bootstrap", async (ExternalDataHub hub, CancellationToken cancellationToken) =>
+                Results.Ok(await hub.BootstrapMarketHistoryAsync(cancellationToken))).AddEndpointFilter(HistoricalWriteAuth);
             app.MapPost("/api/predictions/event-impact", async (PredictionRequest req, HistoricalSqliteStore store, CancellationToken cancellationToken) =>
             {
                 try

@@ -1,0 +1,158 @@
+using AlgoTrader.HistoricalIntelligence;
+using AlgoTrader.Infrastructure;
+using Microsoft.Extensions.Logging;
+
+namespace AlgoTrader.MarketData;
+
+public sealed class MarketHistorySynchronizer(
+    AdoMarketBarRepository marketRepository,
+    HistoricalSqliteStore historicalStore,
+    IReadOnlyList<MarketDataAsset> assets,
+    IEnumerable<IMarketHistoryProvider> providers,
+    DateOnly initialHistoryStart,
+    ILogger<MarketHistorySynchronizer> logger)
+{
+    private static readonly TimeSpan FreshnessWindow = TimeSpan.FromDays(4);
+    private readonly IMarketHistoryProvider[] _providers = providers.ToArray();
+    private readonly SemaphoreSlim _syncGate = new(1, 1);
+
+    public async Task<MarketHistorySyncResult> SynchronizeAsync(CancellationToken cancellationToken)
+    {
+        if (!await _syncGate.WaitAsync(0, cancellationToken))
+        {
+            throw new InvalidOperationException("A market history synchronization is already running.");
+        }
+
+        try
+        {
+            var targetDate = DateOnly.FromDateTime(DateTime.UtcNow.Date.AddDays(-1));
+            var coverage = await marketRepository.GetCoverageAsync(
+                assets.Select(asset => asset.Id).ToArray(),
+                cancellationToken);
+            var pendingAssets = assets
+                .Where(asset => NeedsHistory(asset.Id, coverage, targetDate))
+                .ToList();
+            if (pendingAssets.Count == 0)
+            {
+                return new MarketHistorySyncResult(0, [], []);
+            }
+
+            var providersUsed = new List<string>();
+            var errors = new List<string>();
+            var processedBars = 0;
+            foreach (var provider in _providers)
+            {
+                if (pendingAssets.Count == 0)
+                {
+                    break;
+                }
+
+                var mappedAssets = pendingAssets
+                    .Where(asset => asset.ProviderSymbols.ContainsKey(provider.Name))
+                    .ToArray();
+                if (mappedAssets.Length == 0)
+                {
+                    continue;
+                }
+
+                try
+                {
+                    var earliestRequiredDate = mappedAssets
+                        .Select(asset => GetRequiredStart(asset.Id, coverage))
+                        .Min();
+                    var response = await provider.GetDailyBarsAsync(
+                        new MarketHistoryRequest(mappedAssets, earliestRequiredDate, targetDate),
+                        cancellationToken);
+                    var accepted = response
+                        .Where(bar => mappedAssets.Any(asset =>
+                            string.Equals(asset.Id, bar.Symbol, StringComparison.OrdinalIgnoreCase)))
+                        .ToArray();
+                    if (accepted.Length > 0)
+                    {
+                        await PersistAsync(accepted, cancellationToken);
+                        processedBars += accepted.Length;
+                        providersUsed.Add(provider.Name);
+                    }
+
+                    coverage = await marketRepository.GetCoverageAsync(
+                        assets.Select(asset => asset.Id).ToArray(),
+                        cancellationToken);
+                    pendingAssets.RemoveAll(asset => !NeedsHistory(asset.Id, coverage, targetDate));
+                    if (pendingAssets.Count > 0)
+                    {
+                        errors.Add($"{provider.Name} returned no history for: {string.Join(", ", pendingAssets.Select(asset => asset.Id))}");
+                    }
+                }
+                catch (Exception exception) when (exception is not OperationCanceledException)
+                {
+                    logger.LogWarning(exception, "Historical market sync failed for provider {Provider}", provider.Name);
+                    errors.Add($"{provider.Name}: {exception.Message}");
+                }
+            }
+
+            if (pendingAssets.Count > 0)
+            {
+                errors.Add($"No configured historical provider supplied bars for: {string.Join(", ", pendingAssets.Select(asset => asset.Id))}");
+            }
+
+            return new MarketHistorySyncResult(
+                processedBars,
+                providersUsed.Distinct(StringComparer.OrdinalIgnoreCase).ToArray(),
+                errors.ToArray());
+        }
+        finally
+        {
+            _syncGate.Release();
+        }
+    }
+
+    private bool NeedsHistory(
+        string assetId,
+        IReadOnlyDictionary<string, MarketBarCoverage> coverage,
+        DateOnly targetDate)
+    {
+        if (!coverage.TryGetValue(assetId, out var value) || value.FirstDate is null || value.LastDate is null)
+        {
+            return true;
+        }
+
+        if (value.FirstDate.Value > initialHistoryStart)
+        {
+            return true;
+        }
+
+        var latestUtc = value.LastDate.Value.ToDateTime(TimeOnly.MaxValue, DateTimeKind.Utc);
+        return DateTime.UtcNow - latestUtc > FreshnessWindow && value.LastDate.Value < targetDate;
+    }
+
+    private DateOnly GetRequiredStart(
+        string assetId,
+        IReadOnlyDictionary<string, MarketBarCoverage> coverage)
+    {
+        if (!coverage.TryGetValue(assetId, out var value) || value.FirstDate is null || value.LastDate is null)
+        {
+            return initialHistoryStart;
+        }
+
+        if (value.FirstDate.Value > initialHistoryStart)
+        {
+            return initialHistoryStart;
+        }
+
+        var overlapStart = value.LastDate.Value.AddDays(-5);
+        return overlapStart < initialHistoryStart ? initialHistoryStart : overlapStart;
+    }
+
+    private async Task PersistAsync(
+        IReadOnlyList<MarketBarInput> bars,
+        CancellationToken cancellationToken)
+    {
+        foreach (var batch in bars.Chunk(2_000))
+        {
+            await marketRepository.UpsertAsync(batch, cancellationToken);
+            await historicalStore.UpsertBarsAsync(
+                batch.Select(bar => new HistoricalBar(bar.Symbol, bar.TimestampUtc, bar.Close)),
+                cancellationToken);
+        }
+    }
+}

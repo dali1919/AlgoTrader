@@ -1,0 +1,57 @@
+# Market data providers
+
+## Provider roles
+
+| Provider | Role | Request strategy |
+| --- | --- | --- |
+| Twelve Data Basic | Daily history from `DataHub:InitialHistoryStart` (2019-01-01 by default) | Sends configured symbols together, up to eight symbols per request, and enforces at most eight symbol credits in a rolling minute. |
+| Alpaca Basic | Fallback and repair for symbols still missing after Twelve Data | Requests only the uncovered symbols together, follows `next_page_token`, and uses the Basic `iex` feed. |
+| Alpha Vantage | Short-window intraday checks | Kept out of daily backfills. The adapter requests the latest 100 one-minute or five-minute bars for one asset. Availability depends on the Alpha Vantage key's endpoint entitlement. |
+
+The local database is the cache and the backtest read source. A synchronization skips assets whose history starts on or before the configured start date and whose latest bar is recent. Daily refreshes overlap the last five calendar days; repository upserts make that overlap idempotent. Provider symbol mappings and the asset universe are configured under `DataHub:Assets`.
+
+Daily requests ask both providers for split and dividend adjusted bars to keep the series consistent when Alpaca fills gaps. These vendor adjusted histories are revised retrospectively when corporate actions are applied. For strict point-in-time research, retain raw prices and dated corporate-action records or archive each provider response vintage; a current adjusted download alone is not a complete point-in-time dataset.
+
+Batching reduces HTTP request count. Twelve Data still accounts credits per requested symbol, so expanding the universe increases quota use even when several symbols share a request. The request gate reserves one credit per symbol against the Basic plan's documented eight-credits-per-minute limit; smaller batches can share that minute. The daily cap and provider entitlements can still constrain a large initial backfill.
+
+## Configure credentials
+
+Set these environment variables in the launch profile or shell. Do not commit keys:
+
+| Environment variable | Used by |
+| --- | --- |
+| `TWELVEDATA_API_KEY` | Historical primary |
+| `ALPACA_API_KEY_ID` and `ALPACA_API_SECRET_KEY` | Historical fallback |
+| `ALPHAVANTAGE_API_KEY` | Intraday endpoint |
+
+The tracked `appsettings.json` files keep empty placeholders. Environment variables override those values.
+
+## Initial local load
+
+Run the Host API, then call the protected endpoint once:
+
+```http
+POST /api/data/market/bootstrap
+X-Admin-Token: <ALGOTRADER_ADMIN_TOKEN>
+```
+
+This imports daily market history only. `ALGOTRADER_ADMIN_TOKEN` must be set in the Host process. The endpoint is safe to repeat: it checks stored coverage and upserts bars. `POST /api/data/sync` additionally runs the existing macro and news synchronization.
+
+The market bars are stored in the Host's industrial SQLite database (`data/algtrader-industrial.db` by default). Check `GET /api/market/bars/{symbol}` after the bootstrap. Configured IDs such as `sp500` are the local bar symbols; provider tickers such as `SPY` remain in `ProviderSymbols`.
+
+## Default free-tier test universe
+
+The default configuration uses U.S.-listed ETF proxies so the free U.S. equity feeds can cover equities, non-U.S. regions, U.S. Treasuries, and gold:
+
+| Local ID | ETF | Exposure |
+| --- | --- | --- |
+| `sp500` | SPY | U.S. large-cap equities |
+| `nasdaq100` | QQQ | U.S. technology-heavy equities |
+| `europe` | VGK | Europe equities |
+| `nikkei225` | EWJ | Japan equities |
+| `hangseng` | EWH | Hong Kong equities |
+| `us-treasury-short-etf` | SHY | Short U.S. Treasuries |
+| `us-treasury-long-etf` | TLT | Long U.S. Treasuries |
+| `gold-etf` | GLD | Gold |
+
+These are ETF proxies, not the cash index or direct bond/gold spot series. Their common U.S. listing also keeps the provider symbol mapping compatible across these plans.

@@ -79,4 +79,45 @@ public sealed class AdoMarketBarRepository(string connectionString, ILogger<AdoM
 
         return result;
     }
+
+    public async Task<IReadOnlyDictionary<string, MarketBarCoverage>> GetCoverageAsync(
+        IReadOnlyList<string> symbols,
+        CancellationToken cancellationToken)
+    {
+        if (symbols.Count == 0)
+        {
+            return new Dictionary<string, MarketBarCoverage>(StringComparer.OrdinalIgnoreCase);
+        }
+
+        if (symbols.Any(symbol => string.IsNullOrWhiteSpace(symbol) || symbol.Length > 32))
+        {
+            throw new ArgumentException("Invalid market symbols.", nameof(symbols));
+        }
+
+        await using var connection = new SqliteConnection(connectionString);
+        await connection.OpenAsync(cancellationToken);
+        await using var command = connection.CreateCommand();
+        var parameterNames = symbols.Select((_, index) => "$symbol" + index).ToArray();
+        command.CommandText = $"SELECT Symbol, MIN(substr(TimestampUtc, 1, 10)), MAX(substr(TimestampUtc, 1, 10)) FROM MarketBars WHERE Symbol IN ({string.Join(",", parameterNames)}) GROUP BY Symbol";
+        for (var index = 0; index < symbols.Count; index++)
+        {
+            command.Parameters.AddWithValue(parameterNames[index], symbols[index].ToUpperInvariant());
+        }
+
+        var coverage = new Dictionary<string, MarketBarCoverage>(StringComparer.OrdinalIgnoreCase);
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            var symbol = reader.GetString(0);
+            var firstDate = DateOnly.TryParse(reader.GetString(1), CultureInfo.InvariantCulture, DateTimeStyles.None, out var first)
+                ? first
+                : (DateOnly?)null;
+            var lastDate = DateOnly.TryParse(reader.GetString(2), CultureInfo.InvariantCulture, DateTimeStyles.None, out var last)
+                ? last
+                : (DateOnly?)null;
+            coverage[symbol] = new MarketBarCoverage(symbol, firstDate, lastDate);
+        }
+
+        return coverage;
+    }
 }

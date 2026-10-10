@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text;
 using AlgoTrader.HostV6;
+using AlgoTrader.MarketData;
 using NUnit.Framework;
 
 namespace AlgoTrader.IntegrationTests;
@@ -136,6 +137,53 @@ public sealed class DataProviderTests
         Assert.That(observations[0].AvailableAtUtc,
             Is.EqualTo(new DateTimeOffset(2020, 2, 2, 23, 59, 0, TimeSpan.Zero)));
         Assert.That(observations[1].Value, Is.EqualTo(1.3));
+    }
+
+
+    [Test]
+    public void DefaultUniverse_MapsAllAssetsAcrossHistoricalAndIntradayProviders()
+    {
+        var options = new DataHubOptions();
+        options.Validate();
+        Assert.That(options.Assets.All(asset =>
+            asset.ProviderSymbols.ContainsKey("TwelveData")
+            && asset.ProviderSymbols.ContainsKey("Alpaca")
+            && asset.ProviderSymbols.ContainsKey("AlphaVantage")), Is.True);
+        Assert.That(options.Assets.Single(asset => asset.Symbol == "STOXX600").ProviderSymbols["Alpaca"], Is.EqualTo("VGK"));
+    }
+
+    [Test]
+    public void TwelveDataParser_MapsBatchedResponsesToStableSymbols()
+    {
+        const string json = """{"SPY":{"values":[{"datetime":"2024-01-02","open":"100","high":"102","low":"99","close":"101","volume":"1000"}]},"QQQ":{"values":[{"datetime":"2024-01-02","open":"200","high":"202","low":"199","close":"201","volume":"2000"}]}}""";
+        using var document = System.Text.Json.JsonDocument.Parse(json);
+        var assets = new[]
+        {
+            new MarketDataAsset("SPX", "S&P 500 proxy", "USD", "US", "EquityETFProxy", new Dictionary<string,string> { ["TwelveData"]="SPY" }),
+            new MarketDataAsset("NDX", "Nasdaq proxy", "USD", "US", "EquityETFProxy", new Dictionary<string,string> { ["TwelveData"]="QQQ" })
+        };
+        var bars = TwelveDataMarketHistoryProvider.ParseResponse(document.RootElement, assets, DateTimeOffset.UtcNow);
+        Assert.That(bars.Select(bar => bar.Symbol), Is.EquivalentTo(new[] { "SPX", "NDX" }));
+    }
+
+    [Test]
+    public void AlpacaParser_MapsMultiSymbolBarsToStableSymbols()
+    {
+        const string json = """{"bars":{"SPY":[{"t":"2024-01-02T05:00:00Z","o":100,"h":102,"l":99,"c":101,"v":1000}]}}""";
+        using var document = System.Text.Json.JsonDocument.Parse(json);
+        var bars = AlpacaMarketHistoryProvider.ParseResponse(
+            document.RootElement, new Dictionary<string,string> { ["SPY"]="SPX" });
+        Assert.That(bars.Single().Symbol, Is.EqualTo("SPX"));
+        Assert.That(bars.Single().Close, Is.EqualTo(101));
+    }
+
+    [Test]
+    public void AlphaVantageIntradayParser_ParsesLatestBars()
+    {
+        const string json = """{"Time Series (5min)":{"2024-01-02 15:00:00":{"1. open":"100","2. high":"102","3. low":"99","4. close":"101","5. volume":"500"}}}""";
+        using var document = System.Text.Json.JsonDocument.Parse(json);
+        var bars = AlphaVantageIntradayProvider.ParseResponse(document.RootElement, "SPX", "5min");
+        Assert.That(bars.Single().Close, Is.EqualTo(101));
     }
 
     private sealed class CapturingHandler(string json) : HttpMessageHandler

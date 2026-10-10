@@ -20,11 +20,13 @@ public sealed class DataHubOptions
         set;
     } = 20;
 
+    public DateOnly InitialHistoryStart { get; set; } = new(2019, 1, 1);
+
     public string MarketDataProvider
     {
         get;
         set;
-    } = "AlphaVantage";
+    } = "TwelveData";
 
     public string MacroDataProvider
     {
@@ -62,7 +64,7 @@ public sealed class DataHubOptions
         [
             CreateAsset("SPX", "S&P 500 ETF proxy", "United States", "USD", "EquityETFProxy", "SPY"),
             CreateAsset("NDX", "Nasdaq-100 ETF proxy", "United States", "USD", "EquityETFProxy", "QQQ"),
-            CreateAsset("STOXX600", "STOXX Europe 600 ETF proxy", "Europe", "USD", "EquityETFProxy", "EXSA.DEX"),
+            CreateAsset("STOXX600", "STOXX Europe 600 ETF proxy", "Europe", "USD", "EquityETFProxy", "VGK"),
             CreateAsset("NIKKEI225", "Nikkei 225 ETF proxy", "Japan", "USD", "EquityETFProxy", "EWJ"),
             CreateAsset("HSI", "Hang Seng ETF proxy", "Hong Kong", "USD", "EquityETFProxy", "EWH"),
             CreateAsset("UST_SHORT", "U.S. Treasury 1-3 Year ETF", "United States", "USD", "BondETF", "SHY"),
@@ -88,6 +90,8 @@ public sealed class DataHubOptions
             AssetClass = assetClass,
             ProviderSymbols = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             {
+                ["TwelveData"] = alphaVantageSymbol,
+                ["Alpaca"] = alphaVantageSymbol,
                 ["AlphaVantage"] = alphaVantageSymbol
             }
         };

@@ -1,3 +1,5 @@
+using AlgoTrader.MarketData;
+
 namespace AlgoTrader.HostV6;
 
 public sealed class DataHubAssetOptions
@@ -37,4 +39,8 @@ public sealed class DataHubAssetOptions
         get;
         set;
     } = new(StringComparer.OrdinalIgnoreCase);
+    public MarketDataAsset ToMarketDataAsset()
+    {
+        return new MarketDataAsset(Symbol, Name, Currency, Region, AssetClass, ProviderSymbols);
+    }
 }

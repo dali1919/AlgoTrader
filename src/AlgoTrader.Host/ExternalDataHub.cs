@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Xml.Linq;
 using AlgoTrader.HistoricalIntelligence;
 using AlgoTrader.Infrastructure;
+using AlgoTrader.MarketData;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
@@ -13,14 +14,11 @@ namespace AlgoTrader.HostV6;
 public sealed class ExternalDataHub(
     HttpClient http,
     DataHubOptions options,
-    IEnumerable<IMarketDataProvider> marketDataProviders,
     IEnumerable<IMacroDataProvider> macroDataProviders,
-    HistoricalSqliteStore historical,
-    AdoMarketBarRepository market,
+    MarketHistorySynchronizer marketHistorySynchronizer,
     ILogger<ExternalDataHub> log)
 {
     private readonly SemaphoreSlim _syncGate = new(1, 1);
-    private readonly IMarketDataProvider _marketDataProvider = ResolveProvider(marketDataProviders, options.MarketDataProvider);
     private readonly IMacroDataProvider _macroDataProvider = ResolveProvider(macroDataProviders, options.MacroDataProvider);
     private static readonly CultureInfo _inv = CultureInfo.InvariantCulture;
     public async Task InitializeAsync(string connection, CancellationToken cancellationToken)
@@ -51,31 +49,9 @@ public sealed class ExternalDataHub(
         {
             options.Validate();
 
-            foreach (var asset in options.Assets)
-            {
-                try
-                {
-                    var providerSymbol = GetProviderSymbol(asset, options.MarketDataProvider);
-                    var importedBars = await _marketDataProvider.GetDailyBarsAsync(asset.Symbol, providerSymbol, cancellationToken);
-                    foreach (var chunk in importedBars.Chunk(2000))
-                    {
-                        bars += await market.UpsertAsync(chunk, cancellationToken);
-                    }
-
-                    var historicalBars = importedBars
-                        .Select(bar => new HistoricalBar(bar.Symbol, bar.TimestampUtc, bar.Close))
-                        .ToArray();
-                    foreach (var chunk in historicalBars.Chunk(2000))
-                    {
-                        await historical.UpsertBarsAsync(chunk, cancellationToken);
-                    }
-                }
-                catch (Exception e) when (e is not OperationCanceledException)
-                {
-                    log.LogWarning(e, "Market ingestion failed for {Asset} from {Provider}", asset.Symbol, options.MarketDataProvider);
-                    errors.Add($"{options.MarketDataProvider} {asset.Symbol}: {e.Message}");
-                }
-            }
+            var marketResult = await marketHistorySynchronizer.SynchronizeAsync(cancellationToken);
+            bars = marketResult.ProcessedBars;
+            errors.AddRange(marketResult.Errors);
 
             foreach (var series in options.FredSeries.Take(30))
             {
@@ -110,6 +86,12 @@ public sealed class ExternalDataHub(
         {
             _syncGate.Release();
         }
+    }
+
+    public Task<MarketHistorySyncResult> BootstrapMarketHistoryAsync(CancellationToken cancellationToken)
+    {
+        options.Validate();
+        return marketHistorySynchronizer.SynchronizeAsync(cancellationToken);
     }
 
     private static string GetProviderSymbol(DataHubAssetOptions asset, string providerName)

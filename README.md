@@ -102,7 +102,7 @@ The SQLite budget guard reserves funds atomically with `BEGIN IMMEDIATE` and ret
 New projects: `AlgoTrader.HistoricalIntelligence` and `AlgoTrader.Historical.SmokeTests`.
 
 ### Capabilities
-- Persist verified historical events, daily/intraday closing prices and event contexts in SQLite.
+- Persist verified historical events, daily/weekly closing prices and event contexts in SQLite.
 - Join market observations on **exact matching timestamps**, using the **last price before the information became known**. Compute actual, benchmark and abnormal returns over 1/N **trading bars**.
 - Find nearest historical analogs using normalized macro-context distances and market regimes; normalize similarity weights.
 - Forecast weighted conditional abnormal-return distribution (mean, standard deviation, empirical 5/50/95 percentiles). Requires at least 3 analogs with outcomes.

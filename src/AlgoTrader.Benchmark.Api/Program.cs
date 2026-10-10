@@ -28,7 +28,7 @@ internal static class Program
                 {
                     Title = "Benchmark Test",
                     Version = "v1",
-                    Description = "Read-only direct provider checks for configured daily market history and intraday data."
+                    Description = "Read-only direct provider checks for configured daily history and weekly Alpha Vantage data."
                 }));
 
         builder.Services.AddHttpClient("market-data", client =>
@@ -57,8 +57,8 @@ internal static class Program
                 builder.Configuration["ALPACA_API_KEY_ID"] ?? string.Empty,
                 builder.Configuration["ALPACA_API_SECRET_KEY"] ?? string.Empty));
 
-        builder.Services.AddSingleton<IIntradayMarketDataProvider>(services =>
-            new AlphaVantageIntradayProvider(
+        builder.Services.AddSingleton<IWeeklyMarketDataProvider>(services =>
+            new AlphaVantageWeeklyProvider(
                 services.GetRequiredService<IHttpClientFactory>()
                     .CreateClient("market-data"),
                 builder.Configuration["ALPHAVANTAGE_API_KEY"] ?? string.Empty));

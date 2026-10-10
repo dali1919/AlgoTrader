@@ -5,7 +5,7 @@ public static class RiskAnalytics
     // Positive VaR/CVaR represent losses; empirical lower tail, no normality assumption.
     public static RiskReport Evaluate(IReadOnlyList<double> dailyReturns, double confidence = 0.95, double annualRiskFree = 0)
     {
-        if (dailyReturns.Count < 30 || confidence <= 0 || confidence >= 1 || dailyReturns.Any(x => !double.IsFinite(x) || x <= -1))
+        if (dailyReturns.Count < 30 || !double.IsFinite(confidence) || confidence <= 0 || confidence >= 1 || !double.IsFinite(annualRiskFree) || dailyReturns.Any(x => !double.IsFinite(x) || x <= -1))
         {
             throw new ArgumentException("At least 30 finite daily returns > -100% required");
         }

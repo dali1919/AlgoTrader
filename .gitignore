@@ -7,3 +7,9 @@ data/
 *.db-shm
 .env
 secrets.json
+# Test and editor artifacts
+**/TestResults/
+*.trx
+*.trv
+*.bak
+*.tmp

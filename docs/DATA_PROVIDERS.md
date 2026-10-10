@@ -4,7 +4,7 @@
 
 | Provider | Use in AlgoTrader | Quota strategy |
 | --- | --- | --- |
-| Twelve Data Basic | Primary daily OHLCV history from `DataHub:InitialHistoryStart` (2019-01-01 by default) | Batches up to 8 symbols in one request; reserves the Basic plan's 8 credits/minute. Credits are still charged per symbol. |
+| Twelve Data Basic | Primary daily OHLCV history from `DataHub:InitialHistoryStart` (2015-01-01 by default) | Batches up to 8 symbols in one request; reserves the Basic plan's 8 credits/minute. Credits are still charged per symbol. |
 | Alpaca Basic | Fallback and repair for assets still missing after Twelve Data | Requests only uncovered symbols, batches up to 20, follows `next_page_token`, and explicitly requests the IEX feed. |
 | Alpha Vantage | Weekly OHLCV checks in Benchmark Test | Calls the free `TIME_SERIES_WEEKLY` endpoint for one configured asset; returns weekly bars without requesting premium intraday data. |
 

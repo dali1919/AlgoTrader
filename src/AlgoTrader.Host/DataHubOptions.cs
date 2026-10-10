@@ -2,23 +2,59 @@ namespace AlgoTrader.HostV6;
 
 public sealed class DataHubOptions
 {
-    public bool Enabled { get; set; }
+    public bool Enabled
+    {
+        get;
+        set;
+    }
 
-    public int IntervalMinutes { get; set; } = 1440;
+    public int IntervalMinutes
+    {
+        get;
+        set;
+    } = 1440;
 
-    public int MaxAssets { get; set; } = 20;
+    public int MaxAssets
+    {
+        get;
+        set;
+    } = 20;
 
-    public string MarketDataProvider { get; set; } = "Stooq";
+    public string MarketDataProvider
+    {
+        get;
+        set;
+    } = "Stooq";
 
-    public string MacroDataProvider { get; set; } = "FredAlfred";
+    public string MacroDataProvider
+    {
+        get;
+        set;
+    } = "FredAlfred";
 
-    public DataHubAssetOptions[] Assets { get; set; } = CreateDefaultAssets();
+    public DataHubAssetOptions[] Assets
+    {
+        get;
+        set;
+    } = CreateDefaultAssets();
 
-    public string[] FredSeries { get; set; } = ["FEDFUNDS", "CPIAUCSL", "UNRATE"];
+    public string[] FredSeries
+    {
+        get;
+        set;
+    } = ["FEDFUNDS", "CPIAUCSL", "UNRATE"];
 
-    public string[] NewsQueries { get; set; } = ["central bank", "geopolitical conflict"];
+    public string[] NewsQueries
+    {
+        get;
+        set;
+    } = ["central bank", "geopolitical conflict"];
 
-    public int MaxNewsPerQuery { get; set; } = 25;
+    public int MaxNewsPerQuery
+    {
+        get;
+        set;
+    } = 25;
 
     private static DataHubAssetOptions[] CreateDefaultAssets()
     {

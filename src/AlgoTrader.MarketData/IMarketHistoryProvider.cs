@@ -4,7 +4,10 @@ namespace AlgoTrader.MarketData;
 
 public interface IMarketHistoryProvider
 {
-    string Name { get; }
+    string Name
+    {
+        get;
+    }
 
     Task<IReadOnlyList<MarketBarInput>> GetDailyBarsAsync(
         MarketHistoryRequest request,

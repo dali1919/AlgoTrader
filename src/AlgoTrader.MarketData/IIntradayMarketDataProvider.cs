@@ -4,7 +4,10 @@ namespace AlgoTrader.MarketData;
 
 public interface IIntradayMarketDataProvider
 {
-    string Name { get; }
+    string Name
+    {
+        get;
+    }
 
     Task<IReadOnlyList<MarketBarInput>> GetLatestIntradayBarsAsync(
         MarketDataAsset asset,

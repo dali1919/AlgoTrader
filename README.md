@@ -31,6 +31,8 @@ dotnet run --project src/AlgoTrader.Host
 ```
 Open http://localhost:5080 if configured with the `ASPNETCORE_URLS=http://localhost:5080` environment variable; otherwise use the address printed by ASP.NET Core.
 
+Swagger UI is available at `/swagger` in the Development environment. Select **Authorize**, enter the exact value configured in `ALGOTRADER_ADMIN_TOKEN` (without a `Bearer` prefix), then use **Try it out**. Swagger sends it as `X-Admin-Token`.
+
 **Environment note:** This deliverable was authored in an environment without a .NET SDK; compilation and execution could not be independently verified here. Run the smoke tests and address any SDK/package incompatibilities locally before using it.
 
 ## Modules

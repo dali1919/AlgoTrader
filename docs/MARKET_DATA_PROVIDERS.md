@@ -24,7 +24,7 @@ Set these environment variables in the launch profile or shell. Do not commit ke
 | --- | --- |
 | `TWELVEDATA_API_KEY` | Historical primary |
 | `ALPACA_API_KEY_ID` and `ALPACA_API_SECRET_KEY` | Historical fallback |
-| `ALPHAVANTAGE_API_KEY` | Intraday endpoint |
+| `ALPHAVANTAGE_API_KEY` | Weekly Benchmark endpoint |
 
 The tracked `appsettings.json` files keep empty placeholders. Environment variables override those values.
 

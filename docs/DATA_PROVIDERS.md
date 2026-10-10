@@ -29,7 +29,7 @@ These are U.S.-listed ETF proxies selected for common provider coverage, not cas
 
 ## Credentials
 
-Configure provider credentials locally; never commit real credentials:
+Set the values directly in the `appsettings.json` for the project you run. The Host reads `src/AlgoTrader.Host/appsettings.json`; Benchmark Test reads `src/AlgoTrader.Benchmark.Api/appsettings.json`. Both files expose the provider credential fields below. Environment variables with the same names override JSON values.
 
 | Configuration key | Provider or purpose |
 | --- | --- |
@@ -41,7 +41,7 @@ Configure provider credentials locally; never commit real credentials:
 | `OPENAI_API_KEY` | OpenAI document extraction |
 | `ALGOTRADER_ADMIN_TOKEN` | Host API access via `X-Admin-Token` |
 
-Both projects load a Git-ignored `appsettings.Local.json`; environment variables override its values. Copy the corresponding `appsettings.Local.example.json` to `appsettings.Local.json`, then replace every `REPLACE_WITH_...` value with your own local credentials. The example values are intentionally fake and will not authenticate. Tracked `appsettings.json` files contain empty fields only.
+The Alpaca error `credentials are not configured` means one or both Alpaca values are blank in the effective configuration. Restart the project after editing `appsettings.json`.
 
 ## Initial local import
 

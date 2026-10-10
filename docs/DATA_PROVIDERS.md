@@ -1,28 +1,31 @@
 # Historical Data Providers
 
-## Initial free provider setup
+## Alpha Vantage market data
 
-The initial research universe contains five equity indices plus three diversification proxies: two U.S. Treasury bond ETFs and one gold ETF. All assets are configurable under `DataHub:Assets`; each entry has a stable symbol, name, region, currency, asset class, and provider-specific symbol mapping.
+The default market provider is Alpha Vantage. Configure the API key through the `ALPHAVANTAGE_API_KEY` environment variable or a local secret store. Never put the key in `appsettings.json` or a committed file.
 
-| Stable symbol | Index | Region | Currency | Stooq symbol |
-| --- | --- | --- | --- | --- |
-| `SPX` | S&P 500 | United States | USD | `^spx` |
-| `NDX` | Nasdaq-100 | United States | USD | `^ndx` |
-| `STOXX600` | STOXX Europe 600 | Europe | EUR | `^sxxp` |
-| `NIKKEI225` | Nikkei 225 | Japan | JPY | `^nkx` |
-| `HSI` | Hang Seng Index | Hong Kong | HKD | `^hsi` |
+The adapter uses `TIME_SERIES_DAILY` with `outputsize=compact`, which returns the latest 100 daily observations on a free key. It imports raw, as-traded OHLCV values. The adapter does not claim dividend- or split-adjusted total-return prices.
 
-Stooq symbol coverage can vary. The synchronization report records a provider error when an instrument is unavailable or returns no valid bars. Confirm the five symbol mappings against Stooq before relying on their history. Provider-specific symbols are configuration values; downstream storage uses the stable symbols in the first column.
+| Stable symbol | Research exposure | Alpha Vantage symbol | Interpretation |
+| --- | --- | --- | --- |
+| `SPX` | S&P 500 | `SPY` | SPDR S&P 500 ETF proxy |
+| `NDX` | Nasdaq-100 | `QQQ` | Invesco QQQ ETF proxy |
+| `STOXX600` | STOXX Europe 600 | `EXSA.DEX` | Xetra-listed STOXX Europe 600 ETF proxy |
+| `NIKKEI225` | Nikkei 225 | `EWJ` | Japan equity ETF proxy |
+| `HSI` | Hang Seng Index | `EWH` | Hong Kong equity ETF proxy |
+| `UST_SHORT` | U.S. Treasury 1–3 year | `SHY` | Bond ETF |
+| `UST_LONG` | U.S. Treasury 20+ year | `TLT` | Bond ETF |
+| `GOLD` | Gold | `GLD` | Gold ETF |
 
-The configured bond ETFs (`UST_SHORT`, `UST_LONG`) and gold ETF (`GOLD`) are instrument proxies, not generic bond or commodity spot series. Their Stooq histories must be checked for coverage, distribution treatment, and corporate actions before research use. The current ingestion stores daily OHLCV price bars and does not certify total-return adjustment.
+The first five instruments are **ETF proxies, not index levels**. They trade in USD, have ETF-specific fees and distributions, and may diverge from their reference indices. Stable internal symbols preserve existing storage and downstream references; use the asset metadata and provider mapping to understand what was actually ingested. The proxy mappings are configurable under `DataHub:Assets`.
 
-Daily index bars contain price levels. They are not dividend-reinvested total-return series and should not be described as investable portfolio returns. Stooq supplies a session date without a release timestamp; the adapter stores daily bars at a conservative 23:00 UTC timestamp. Validate session-close assumptions before intraday or cross-market studies.
+Alpha Vantage documents the exact index-data API as Premium. The free daily equity endpoint supports stocks and ETFs, but provides only the latest 100 observations per request. Therefore the default free setup cannot provide decades of history or the exact index series needed for long-horizon retrospective training and backtests. Use a paid index/full-history entitlement or another licensed source for that research requirement. Do not treat the 100-bar feed as a complete historical backtest dataset.
+
+Daily records carry a session date but no precise close-publication timestamp; the adapter assigns 23:00 UTC as a conservative session boundary. Validate regional calendars and timestamps before cross-market event studies. Raw ETF OHLCV should not be treated as a total-return series.
 
 ## FRED and ALFRED
 
-Configure the macro series under `DataHub:FredSeries`. The implementation requests FRED/ALFRED observations including real-time periods so it can preserve revisions. Obtain a free FRED API key and set it as the `FRED_API_KEY` process environment variable. Do not commit API keys.
-
-ALFRED vintage dates have day-level rather than intraday precision. The adapter makes each vintage available from 23:59 UTC on the following calendar day. This conservative convention reduces early-use leakage but is not a substitute for original release timestamps.
+Configure macro series under `DataHub:FredSeries`. Set a free FRED API key in the `FRED_API_KEY` environment variable. Credentials belong in environment variables or a secrets manager, never in source-controlled settings. The adapter preserves ALFRED vintage availability; the legacy macro series endpoint should not be used for point-in-time training without vintage handling.
 
 ## Adding another provider
 
@@ -33,5 +36,3 @@ Market and macro providers have separate interfaces: `IMarketDataProvider` and `
 3. Add a `ProviderSymbols` mapping for each asset that provider covers.
 4. Set `DataHub:MarketDataProvider` or `DataHub:MacroDataProvider` to that name.
 5. Keep stable asset symbols unchanged so stored bars and research references remain consistent.
-
-Provider credentials belong in environment variables or a secrets manager, never in `appsettings.json`.

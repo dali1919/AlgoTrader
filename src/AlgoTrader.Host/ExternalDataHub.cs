@@ -27,11 +27,36 @@ public sealed class ExternalDataHub(
         await db.OpenAsync(cancellationToken);
         await using var cmd = db.CreateCommand();
         cmd.CommandText = """
-        CREATE TABLE IF NOT EXISTS external_news_candidates(id TEXT PRIMARY KEY,title TEXT NOT NULL,url TEXT NOT NULL,source TEXT NOT NULL,published_utc TEXT NOT NULL,first_seen_utc TEXT NOT NULL,search_query TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS external_macro_observations(series TEXT NOT NULL,observation_date TEXT NOT NULL,value REAL NOT NULL,ingested_at_utc TEXT NOT NULL,PRIMARY KEY(series,observation_date));
-        CREATE TABLE IF NOT EXISTS macro_vintages(series TEXT NOT NULL,observation_date TEXT NOT NULL,value REAL NOT NULL,available_at TEXT NOT NULL,source TEXT NOT NULL,PRIMARY KEY(series,observation_date,available_at));
-        CREATE INDEX IF NOT EXISTS idx_news_seen ON external_news_candidates(first_seen_utc);
-        """;
+            CREATE TABLE IF NOT EXISTS external_news_candidates (
+                id TEXT PRIMARY KEY,
+                title TEXT NOT NULL,
+                url TEXT NOT NULL,
+                source TEXT NOT NULL,
+                published_utc TEXT NOT NULL,
+                first_seen_utc TEXT NOT NULL,
+                search_query TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS external_macro_observations (
+                series TEXT NOT NULL,
+                observation_date TEXT NOT NULL,
+                value REAL NOT NULL,
+                ingested_at_utc TEXT NOT NULL,
+                PRIMARY KEY (series, observation_date)
+            );
+
+            CREATE TABLE IF NOT EXISTS macro_vintages (
+                series TEXT NOT NULL,
+                observation_date TEXT NOT NULL,
+                value REAL NOT NULL,
+                available_at TEXT NOT NULL,
+                source TEXT NOT NULL,
+                PRIMARY KEY (series, observation_date, available_at)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_news_seen
+                ON external_news_candidates(first_seen_utc);
+            """;
         await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 
@@ -44,7 +69,9 @@ public sealed class ExternalDataHub(
 
         var start = DateTimeOffset.UtcNow;
         var errors = new List<string>();
-        int bars = 0, macro = 0, news = 0;
+        var bars = 0;
+        var macro = 0;
+        var news = 0;
         try
         {
             options.Validate();
@@ -62,7 +89,11 @@ public sealed class ExternalDataHub(
                 }
                 catch (Exception e) when (e is not OperationCanceledException)
                 {
-                    log.LogWarning("Macro ingestion failed for {Series} from {Provider}: {ErrorType}", series, options.MacroDataProvider, e.GetType().Name);
+                    log.LogWarning(
+                        "Macro ingestion failed for {Series} from {Provider}: {ErrorType}",
+                        series,
+                        options.MacroDataProvider,
+                        e.GetType().Name);
                     errors.Add($"{options.MacroDataProvider} {series}: {e.GetType().Name}");
                 }
             }
@@ -94,7 +125,9 @@ public sealed class ExternalDataHub(
         return marketHistorySynchronizer.SynchronizeAsync(cancellationToken);
     }
 
-    private static string GetProviderSymbol(DataHubAssetOptions asset, string providerName)
+    private static string GetProviderSymbol(
+        DataHubAssetOptions asset,
+        string providerName)
     {
         var mapping = asset.ProviderSymbols.FirstOrDefault(entry =>
             string.Equals(entry.Key, providerName, StringComparison.OrdinalIgnoreCase));
@@ -106,7 +139,9 @@ public sealed class ExternalDataHub(
         return mapping.Value;
     }
 
-    private static TProvider ResolveProvider<TProvider>(IEnumerable<TProvider> providers, string providerName)
+    private static TProvider ResolveProvider<TProvider>(
+        IEnumerable<TProvider> providers,
+        string providerName)
         where TProvider : IDataProvider
     {
         var matches = providers
@@ -163,15 +198,29 @@ public sealed class ExternalDataHub(
         return observations.Count;
     }
 
-    private async Task<int> ImportGdeltAsync(string connection, string query, CancellationToken cancellationToken)
+    private async Task<int> ImportGdeltAsync(
+        string connection,
+        string query,
+        CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(query) || query.Length > 100)
         {
             throw new ArgumentException("Invalid news query");
         }
 
-        var url = $"https://api.gdeltproject.org/api/v2/doc/doc?query={Uri.EscapeDataString(query)}&mode=ArtList&format=json&maxrecords={Math.Clamp(options.MaxNewsPerQuery, 1, 100)}&sort=DateDesc";
-        using var response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+        var requestUrl = string.Join(
+            "&",
+            "https://api.gdeltproject.org/api/v2/doc/doc?query="
+                + Uri.EscapeDataString(query),
+            "mode=ArtList",
+            "format=json",
+            $"maxrecords={Math.Clamp(options.MaxNewsPerQuery, 1, 100)}",
+            "sort=DateDesc");
+
+        using var response = await http.GetAsync(
+            requestUrl,
+            HttpCompletionOption.ResponseHeadersRead,
+            cancellationToken);
         response.EnsureSuccessStatusCode();
         if (response.Content.Headers.ContentLength is > 2_000_000)
         {
@@ -193,7 +242,8 @@ public sealed class ExternalDataHub(
         }
 
         using var doc = JsonDocument.Parse(payload.ToArray());
-        if (!doc.RootElement.TryGetProperty("articles", out var articles) || articles.ValueKind != JsonValueKind.Array)
+        if (!doc.RootElement.TryGetProperty("articles", out var articles)
+            || articles.ValueKind != JsonValueKind.Array)
         {
             return 0;
         }
@@ -203,7 +253,12 @@ public sealed class ExternalDataHub(
         await using var tx = await db.BeginTransactionAsync(cancellationToken);
         await using var cmd = db.CreateCommand();
         cmd.Transaction = (SqliteTransaction)tx;
-        cmd.CommandText = "INSERT OR IGNORE INTO external_news_candidates(id,title,url,source,published_utc,first_seen_utc,search_query) VALUES($id,$title,$url,$source,$pub,$seen,$q)";
+        cmd.CommandText = """
+            INSERT OR IGNORE INTO external_news_candidates (
+                id, title, url, source, published_utc, first_seen_utc, search_query)
+            VALUES (
+                $id, $title, $url, $source, $pub, $seen, $q);
+            """;
         var id = cmd.Parameters.Add("$id", SqliteType.Text);
         var title = cmd.Parameters.Add("$title", SqliteType.Text);
         var page = cmd.Parameters.Add("$url", SqliteType.Text);
@@ -223,13 +278,20 @@ public sealed class ExternalDataHub(
 
             var published = Get(article, "seendate");
             var firstSeen = DateTimeOffset.UtcNow;
-            if (!DateTimeOffset.TryParseExact(published, "yyyyMMdd'T'HHmmss'Z'", _inv, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var timestamp) || timestamp > firstSeen)
+            if (!DateTimeOffset.TryParseExact(
+                    published,
+                    "yyyyMMdd'T'HHmmss'Z'",
+                    _inv,
+                    DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal,
+                    out var timestamp)
+                || timestamp > firstSeen)
             {
                 continue;
             }
 
             id.Value = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(uri.AbsoluteUri)));
-            title.Value = Get(article, "title")[..Math.Min(Get(article, "title").Length, 500)];
+            var articleTitle = Get(article, "title");
+            title.Value = articleTitle[..Math.Min(articleTitle.Length, 500)];
             page.Value = uri.AbsoluteUri;
             source.Value = Get(article, "domain");
             pub.Value = timestamp.ToString("O");
@@ -240,10 +302,15 @@ public sealed class ExternalDataHub(
             {
                 await using var snapshot = db.CreateCommand();
                 snapshot.Transaction = (SqliteTransaction)tx;
-                snapshot.CommandText = "INSERT OR IGNORE INTO document_snapshots VALUES($id,$url,$text,$publisher,$published,$available,$available,'live-collection',$hash,'[]','[]','news-title')";
+                snapshot.CommandText = """
+                    INSERT OR IGNORE INTO document_snapshots
+                    VALUES (
+                        $id, $url, $text, $publisher, $published, $available, $available,
+                        'live-collection', $hash, '[]', '[]', 'news-title');
+                    """;
                 var content = (string)title.Value;
                 var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(content)));
-                foreach (var pair in new (string, object)[]
+                var snapshotParameters = new (string Name, object Value)[]
                 {
                     ("$id", "gdelt-title:" + id.Value + ":" + hash),
                     ("$url", uri.AbsoluteUri),
@@ -252,11 +319,11 @@ public sealed class ExternalDataHub(
                     ("$published", timestamp.ToString("O")),
                     ("$available", firstSeen.ToString("O")),
                     ("$hash", hash)
-                }
+                };
 
-                )
+                foreach (var parameter in snapshotParameters)
                 {
-                    snapshot.Parameters.AddWithValue(pair.Item1, pair.Item2);
+                    snapshot.Parameters.AddWithValue(parameter.Name, parameter.Value);
                 }
 
                 await snapshot.ExecuteNonQueryAsync(cancellationToken);
@@ -267,5 +334,14 @@ public sealed class ExternalDataHub(
         return count;
     }
 
-    private static string Get(JsonElement obj, string key) => obj.TryGetProperty(key, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() ?? "" : "";
+    private static string Get(JsonElement obj, string key)
+    {
+        if (!obj.TryGetProperty(key, out var value)
+            || value.ValueKind != JsonValueKind.String)
+        {
+            return string.Empty;
+        }
+
+        return value.GetString() ?? string.Empty;
+    }
 }

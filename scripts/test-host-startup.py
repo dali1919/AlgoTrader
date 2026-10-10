@@ -1,5 +1,6 @@
 """Offline startup regression, including an existing auxiliary-only database."""
 import json
+from urllib.error import HTTPError
 import os
 import pathlib
 import sqlite3
@@ -16,7 +17,8 @@ with tempfile.TemporaryDirectory() as folder:
         conn.execute("INSERT INTO previous_auxiliary_table VALUES('preserve-me')")
     env = dict(os.environ, Research__DatabasePath=str(pathlib.Path(folder) / 'research.db'),
                Research__Enabled='false', DataHub__Enabled='false', ASPNETCORE_ENVIRONMENT='Development',
-               ASPNETCORE_URLS='http://127.0.0.1:5187')
+               ASPNETCORE_URLS='http://127.0.0.1:5187',
+               ALGOTRADER_ADMIN_TOKEN='test-only-admin-token')
     for attempt in range(2):
         with tempfile.TemporaryFile(mode='w+') as log:
             process = subprocess.Popen(['dotnet', str(root / 'src/AlgoTrader.Host/bin/Release/net8.0/AlgoTrader.Host.dll')], env=env, stdout=log, stderr=log)
@@ -37,11 +39,23 @@ with tempfile.TemporaryDirectory() as folder:
                     raise RuntimeError('Readiness timeout: ' + log.read())
                 assert readiness['status'] == 'Healthy'
                 assert {'budget', 'trading-database'} <= set(readiness['checks'])
-                with urllib.request.urlopen('http://127.0.0.1:5187/api/version', timeout=2) as response:
+                try:
+                    urllib.request.urlopen('http://127.0.0.1:5187/api/version', timeout=2)
+                    raise AssertionError('API route accepted a request without the admin token')
+                except HTTPError as error:
+                    assert error.code == 401
+
+                def authenticated_get(path):
+                    request = urllib.request.Request(
+                        'http://127.0.0.1:5187' + path,
+                        headers={'X-Admin-Token': env['ALGOTRADER_ADMIN_TOKEN']})
+                    return urllib.request.urlopen(request, timeout=2)
+
+                with authenticated_get('/api/version') as response:
                     version = json.loads(response.read())
                 assert version['version'] != 'unknown'
                 assert version['framework'].startswith('.NET')
-                with urllib.request.urlopen('http://127.0.0.1:5187/api/telemetry/research', timeout=2) as response:
+                with authenticated_get('/api/telemetry/research') as response:
                     telemetry = json.loads(response.read())
                 assert telemetry['runs'] == 0
                 with urllib.request.urlopen('http://127.0.0.1:5187/swagger/v1/swagger.json', timeout=5) as response:

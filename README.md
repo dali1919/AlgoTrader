@@ -20,7 +20,7 @@
 - Visual Studio 2022 with .NET 8 SDK, or `dotnet` CLI.
 - NuGet connectivity for `Microsoft.Data.Sqlite` (Infrastructure).
 - No paid APIs required for the numerical modules or smoke tests.
-- Optional `OPENAI_API_KEY` for extraction; optional `BRAVE_API_KEY` for Brave search. Configure `FRED_API_KEY` for FRED/ALFRED, and `STOOQ_API_KEY` if Stooq requires download authorization.
+- Optional `OPENAI_API_KEY` for extraction; optional `BRAVE_API_KEY` for Brave search. Configure `FRED_API_KEY` for FRED/ALFRED, and `ALPHAVANTAGE_API_KEY` for Alpha Vantage daily market data.
 
 ## Build and test
 ```powershell
@@ -144,7 +144,7 @@ Run `dotnet restore AlgoTrader.sln && dotnet build AlgoTrader.sln` on a machine 
 
 ## V6: Market, macro and geopolitical news connectors
 
-See [`docs/DATA_PREDICTION_V6.md`](docs/DATA_PREDICTION_V6.md) for new Stooq daily OHLCV, FRED latest-revision macro series, GDELT news candidate ingestion, automatic opt-in synchronization, and a benchmark-adjusted empirical event-impact prediction endpoint. **This is not a calibrated probability-of-future-event model.** Research/data sync are disabled by default. Do not use for live trades without independent verification and tests.
+See [`docs/DATA_PREDICTION_V6.md`](docs/DATA_PREDICTION_V6.md) for new Alpha Vantage daily OHLCV, FRED latest-revision macro series, GDELT news candidate ingestion, automatic opt-in synchronization, and a benchmark-adjusted empirical event-impact prediction endpoint. **This is not a calibrated probability-of-future-event model.** Research/data sync are disabled by default. Do not use for live trades without independent verification and tests.
 
 
 ## v7 — AI Prediction

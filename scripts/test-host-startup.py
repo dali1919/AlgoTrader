@@ -1,6 +1,6 @@
 """Offline startup regression, including an existing auxiliary-only database."""
 import json
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 import os
 import pathlib
 import sqlite3
@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory() as folder:
                             readiness = json.loads(response.read())
                             if response.status == 200:
                                 break
-                    except (OSError, urllib.error.URLError):
+                    except (OSError, URLError):
                         time.sleep(.2)
                 else:
                     log.seek(0)

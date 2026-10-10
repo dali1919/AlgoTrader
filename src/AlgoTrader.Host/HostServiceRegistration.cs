@@ -34,10 +34,6 @@ internal static class HostServiceRegistration
 
     private static void LoadConfiguration(WebApplicationBuilder builder)
     {
-        builder.Configuration.AddJsonFile(
-            "appsettings.Local.json",
-            optional: true,
-            reloadOnChange: true);
         builder.Configuration.AddEnvironmentVariables();
     }
 

@@ -2,7 +2,7 @@
 
 ## Alpha Vantage market data
 
-The default market provider is Alpha Vantage. Set the blank `ALPHAVANTAGE_API_KEY` entry in `appsettings.json` only for local experiments, or preferably set the `ALPHAVANTAGE_API_KEY` environment variable. The host also loads the Git-ignored `src/AlgoTrader.Host/appsettings.Local.json` file for local-only settings. Never commit a real key.
+The default market provider is Alpha Vantage. `appsettings.json` contains a blank `ALPHAVANTAGE_API_KEY` placeholder. Do not put a real credential in that tracked file. For local JSON configuration, create the Git-ignored `src/AlgoTrader.Host/appsettings.Local.json` file with the same root-level key; otherwise set the `ALPHAVANTAGE_API_KEY` environment variable. Environment variables override JSON settings. Never commit a real key.
 
 The adapter uses `TIME_SERIES_DAILY` with `outputsize=compact`, which returns the latest 100 daily observations on a free key. Alpha Vantage currently documents a standard free allowance of 25 API requests per day; the adapter spaces request starts by at least 15 seconds. The eight-asset default universe therefore uses eight Alpha Vantage requests per full market sync, and repeated manual/automatic syncs can exhaust the daily quota. It imports raw, as-traded OHLCV values. The adapter does not claim dividend- or split-adjusted total-return prices.
 
@@ -28,6 +28,8 @@ Daily records carry a session date but no precise close-publication timestamp; t
 Configure macro series under `DataHub:FredSeries`. Set a free FRED API key in the `FRED_API_KEY` environment variable. Credentials belong in environment variables or a secrets manager, never in source-controlled settings. The adapter preserves ALFRED vintage availability; the legacy macro series endpoint should not be used for point-in-time training without vintage handling.
 
 See [Market Data Provider Benchmark](MARKET_DATA_PROVIDER_BENCHMARK.md) for a current comparison of free alternatives.
+
+For example, the local-only JSON file can contain `{ "ALPHAVANTAGE_API_KEY": "your-key" }`.
 
 ## Adding another provider
 

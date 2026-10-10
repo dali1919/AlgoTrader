@@ -14,7 +14,12 @@ public sealed class AiModelsController(PredictionSqliteStore store) : Controller
         [FromBody] EventFeatureRow[] rows,
         CancellationToken cancellationToken)
     {
-        return Ok(new { upserted = await store.UpsertRowsAsync(rows, cancellationToken) });
+        return Ok(new
+        {
+            upserted = await store.UpsertRowsAsync(
+                rows,
+                cancellationToken)
+        });
     }
 
     [HttpPost("models/train")]

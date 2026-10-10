@@ -14,13 +14,13 @@
 
 # AlgoTrader — Intelligence + Quantitative Research (.NET 8)
 
-**Status: substantial executable research implementation; NOT production-ready and NOT a complete autonomous trading platform.** The repository extends the original prototype with numerical quantitative models, an event study, a long-only historical backtester, risk controls, a bounded web research agent and HTTP endpoints. Live trading, broker execution, options calibration surfaces and production security are **not** implemented. Free-tier market-data adapters are available for daily history and intraday checks. Do not use this code to trade real money.
+**Status: substantial executable research implementation; NOT production-ready and NOT a complete autonomous trading platform.** The repository extends the original prototype with numerical quantitative models, an event study, a long-only historical backtester, risk controls, a bounded web research agent and HTTP endpoints. Live trading, broker execution, options calibration surfaces and production security are **not** implemented. Free-tier market-data adapters are available for daily history and weekly Alpha Vantage checks. Do not use this code to trade real money.
 
 ## Requirements
 - Visual Studio 2022 with .NET 8 SDK, or `dotnet` CLI.
 - NuGet connectivity for `Microsoft.Data.Sqlite` (Infrastructure).
 - No paid APIs required for the numerical modules or smoke tests.
-- Optional `OPENAI_API_KEY` for extraction; optional `BRAVE_API_KEY` for Brave search. Configure `FRED_API_KEY` for FRED, `TWELVEDATA_API_KEY` and Alpaca's `ALPACA_API_KEY_ID`/`ALPACA_API_SECRET_KEY` for daily history, and `ALPHAVANTAGE_API_KEY` for intraday checks.
+- Optional `OPENAI_API_KEY` for extraction; optional `BRAVE_API_KEY` for Brave search. Configure `FRED_API_KEY` for FRED, `TWELVEDATA_API_KEY` and Alpaca's `ALPACA_API_KEY_ID`/`ALPACA_API_SECRET_KEY` for daily history, and `ALPHAVANTAGE_API_KEY` for weekly Alpha Vantage checks.
 
 ## Build and test
 ```powershell

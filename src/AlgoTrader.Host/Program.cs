@@ -12,6 +12,7 @@ using AlgoTrader.Prediction;
 using AlgoTrader.Quant;
 using AlgoTrader.Trading;
 using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Diagnostics.HealthChecks;

@@ -100,7 +100,7 @@ public sealed class DocumentAnalysisServiceTests
         using var cancellation = new CancellationTokenSource();
         cancellation.Cancel();
 
-        Assert.ThrowsAsync<OperationCanceledException>(async () =>
+        Assert.ThrowsAsync<TaskCanceledException>(async () =>
         {
             await system.Service.AnalyzeAsync(Document(), cancellation.Token);
         });

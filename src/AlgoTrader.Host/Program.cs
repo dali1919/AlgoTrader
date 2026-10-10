@@ -1,4 +1,7 @@
 using System;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Text.Json;
 using System.Threading.Tasks;
 using AlgoTrader.Application;
 using AlgoTrader.Domain;
@@ -9,8 +12,11 @@ using AlgoTrader.Prediction;
 using AlgoTrader.Quant;
 using AlgoTrader.Trading;
 using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Microsoft.OpenApi;
 
 namespace AlgoTrader.Host;
 
@@ -32,7 +38,12 @@ internal static class Program
             builder.Services.AddSingleton<EfTradingRepository>();
             builder.Services.AddSingleton(sp => new AdoMarketBarRepository(industrialConnection, sp.GetRequiredService<ILogger<AdoMarketBarRepository>>()));
             builder.Services.AddHostedService<OutboxDispatcher>();
-            builder.Services.AddHealthChecks().AddCheck<TradingDbHealthCheck>("trading-database");
+            builder.Services.AddHealthChecks()
+                .AddCheck<TradingDbHealthCheck>("trading-database")
+                .AddCheck<BudgetHealthCheck>("budget");
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen(options =>
+                options.SwaggerDoc("v1", new OpenApiInfo { Title = "AlgoTrader API", Version = "v1" }));
             builder.Logging.AddJsonConsole(o => o.IncludeScopes = true);
             var db = new SqliteStore(settings.DatabasePath)
             {
@@ -94,6 +105,11 @@ internal static class Program
             var predictionStore = new PredictionSqliteStore(industrialConnection);
             builder.Services.AddSingleton(predictionStore);
             var app = builder.Build();
+            if (app.Environment.IsDevelopment())
+            {
+                app.UseSwagger();
+                app.UseSwaggerUI();
+            }
             await app.Services.GetRequiredService<MonthlyDocumentQuota>().InitializeAsync(CancellationToken.None);
             // The industrial DB is separate from the legacy SQLite schema to prevent EF EnsureCreated conflicts.
             await using (var initScope = app.Services.CreateAsyncScope())
@@ -310,8 +326,41 @@ internal static class Program
             app.MapGet("/api/strategies", () => Results.Ok(strategyRegistry.List()));
             app.MapPost("/api/strategies/evaluate", (StrategyEvaluationRequest x) => Results.Ok(portfolioCoordinator.Evaluate(x.Snapshot, x.Settings)));
             app.MapPost("/api/strategies/backtest", (MultiStrategyBacktestRequest x) => Results.Ok(MultiAssetBacktester.Run(x.Market, portfolioCoordinator, x.StrategySettings, x.BacktestSettings, x.EventRiskByDate)));
+            app.MapGet("/api/version", () =>
+            {
+                var assembly = Assembly.GetEntryAssembly() ?? typeof(Program).Assembly;
+                var version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+                    ?? assembly.GetName().Version?.ToString()
+                    ?? "unknown";
+                return Results.Ok(new
+                {
+                    version,
+                    commit = Environment.GetEnvironmentVariable("GIT_COMMIT"),
+                    framework = RuntimeInformation.FrameworkDescription
+                });
+            });
+            app.MapGet("/api/telemetry/research", () => Results.Ok(ResearchPipelineTelemetry.GetSnapshot()));
             app.MapGet("/health/live", () => Results.Ok(new { status = "alive" }));
-            app.MapHealthChecks("/health/ready");
+            app.MapHealthChecks("/health/ready", new HealthCheckOptions
+            {
+                ResponseWriter = async (context, report) =>
+                {
+                    context.Response.ContentType = "application/json";
+                    var response = new
+                    {
+                        status = report.Status.ToString(),
+                        checks = report.Entries.ToDictionary(
+                            entry => entry.Key,
+                            entry => new
+                            {
+                                status = entry.Value.Status.ToString(),
+                                description = entry.Value.Description,
+                                data = entry.Value.Data
+                            })
+                    };
+                    await JsonSerializer.SerializeAsync(context.Response.Body, response, cancellationToken: context.RequestAborted);
+                }
+            });
             app.MapGet("/health", () => Results.Ok(new { status = "alive", readiness = "/health/ready" }));
             app.MapPost("/api/market/bars/bulk", async (MarketBarInput[] bars, AdoMarketBarRepository repo, CancellationToken cancellationToken) => Results.Ok(new { inserted = await repo.UpsertAsync(bars, cancellationToken) })).AddEndpointFilter(HistoricalWriteAuth);
             app.MapGet("/api/market/bars/{symbol}", async (string symbol, DateTimeOffset from, DateTimeOffset to, int? limit, AdoMarketBarRepository repo, CancellationToken cancellationToken) => Results.Ok(await repo.ReadAsync(symbol, from, to, limit ?? 1000, cancellationToken)));

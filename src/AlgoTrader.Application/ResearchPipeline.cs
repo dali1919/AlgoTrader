@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text;
 using AlgoTrader.Domain;
@@ -9,6 +10,8 @@ public sealed class ResearchPipeline(IWebSearch search, IWebDocumentFetcher docu
 {
     public async Task<PipelineRunReport> RunAsync(ResearchMission mission, CancellationToken cancellationToken)
     {
+        var stopwatch = Stopwatch.StartNew();
+        using var activity = ResearchPipelineTelemetry.ActivitySource.StartActivity("research.pipeline.run");
         int documents = 0;
         int extracted = 0;
         int skipped = 0;
@@ -16,7 +19,10 @@ public sealed class ResearchPipeline(IWebSearch search, IWebDocumentFetcher docu
         var reservation = maximumSearchCost > 0 ? await budgetGuard.ReserveAsync("search", maximumSearchCost, cancellationToken) : null;
         if (maximumSearchCost > 0 && reservation is null)
         {
-            return new(0, 0, 0, 0);
+            var denied = new PipelineRunReport(0, 0, 0, 0);
+            ResearchPipelineTelemetry.RecordCompleted("budget_denied", denied, stopwatch.Elapsed);
+            activity?.SetTag("research.outcome", "budget_denied");
+            return denied;
         }
 
         IReadOnlyList<WebHit> hits;
@@ -31,7 +37,10 @@ public sealed class ResearchPipeline(IWebSearch search, IWebDocumentFetcher docu
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
             logger.LogError(exception, "Search failed; reservation retained if applicable");
-            return new(1, 0, 0, 0);
+            var failed = new PipelineRunReport(1, 0, 0, 0);
+            ResearchPipelineTelemetry.RecordCompleted("search_failed", failed, stopwatch.Elapsed);
+            activity?.SetTag("research.outcome", "search_failed");
+            return failed;
         }
 
         foreach (var hit in hits)
@@ -83,6 +92,11 @@ public sealed class ResearchPipeline(IWebSearch search, IWebDocumentFetcher docu
             }
         }
 
-        return new(1, documents, extracted, skipped);
+        var report = new PipelineRunReport(1, documents, extracted, skipped);
+        ResearchPipelineTelemetry.RecordCompleted("completed", report, stopwatch.Elapsed);
+        activity?.SetTag("research.outcome", "completed");
+        activity?.SetTag("research.documents", documents);
+        activity?.SetTag("research.extracted", extracted);
+        return report;
     }
 }

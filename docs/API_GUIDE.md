@@ -1,0 +1,28 @@
+# AlgoTrader API Guide
+
+The host exposes quantitative research, backtesting, historical data, and operational endpoints. It is a research application; live broker execution is not enabled.
+
+## Local development
+
+Run `dotnet restore AlgoTrader.sln` and `dotnet run --project src/AlgoTrader.Host`. In Development, open `/swagger` for generated API docs or `/swagger/v1/swagger.json` for OpenAPI. Swagger is disabled outside Development.
+
+## Operations
+
+- `GET /health/live` confirms the process is serving requests.
+- `GET /health/ready` checks trading SQLite reachability and research budget. JSON reports degraded at 80% use and unhealthy at exhaustion or invalid limits.
+- `GET /api/version` returns assembly version, optional `GIT_COMMIT`, and runtime framework.
+- `GET /api/telemetry/research` returns process-local run, document, extraction, skip, and duration totals. Totals reset on restart. The AlgoTrader.Research Meter and ActivitySource can be consumed by an OpenTelemetry exporter.
+
+## Quantitative endpoints
+
+`POST /api/quant/black-scholes` accepts JSON such as:
+
+    {"isCall":true,"spot":100,"strike":100,"years":1,"rate":0.05,"volatility":0.2,"dividendYield":0}
+
+`POST /api/backtest` accepts chronological bars, strategy `sma` or `momentum`, initial capital, costs, and risk limits. Signals use prior close and execute at the next bar open. `POST /api/quant/walk-forward` creates chronological folds with an embargo. Historical discovery training is point-in-time filtered; see [Temporal validation ADR](adr/0001-temporal-validation.md).
+
+## Research and access controls
+
+`POST /api/research/run?topic=...` requires `Research:Enabled=true`, `ALGOTRADER_ADMIN_TOKEN`, and a matching `X-Admin-Token` header. Historical writes and model training also require the admin token. Other endpoints are unauthenticated; keep the host on a trusted network.
+
+Optional environment variables: `OPENAI_API_KEY` for paid extraction, `BRAVE_API_KEY` for Brave search, `ALGOTRADER_ADMIN_TOKEN` for operator write actions, and `GIT_COMMIT` for release metadata. See [Operations Guide](OPERATIONS.md) and the [README](../README.md).

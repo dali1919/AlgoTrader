@@ -6,13 +6,15 @@
 | --- | --- | --- |
 | Twelve Data Basic | Daily history from `DataHub:InitialHistoryStart` (2019-01-01 by default) | Sends configured symbols together, up to eight symbols per request, and enforces at most eight symbol credits in a rolling minute. |
 | Alpaca Basic | Fallback and repair for symbols still missing after Twelve Data | Requests only the uncovered symbols together, follows `next_page_token`, and uses the Basic `iex` feed. Each page logs Alpaca's `X-Request-ID` for support diagnostics. |
-| Alpha Vantage | Short-window intraday checks | Kept out of daily backfills. The adapter requests the latest 100 one-minute or five-minute bars for one asset. Availability depends on the Alpha Vantage key's endpoint entitlement. |
+| Alpha Vantage | Weekly OHLCV checks through Benchmark Test | Uses the free `TIME_SERIES_WEEKLY` endpoint for one configured asset. The endpoint returns weekly open, high, low, close, and volume; it is not part of the daily backfill pipeline. |
 
 The local database is the cache and the backtest read source. A synchronization skips assets whose history starts on or before the configured start date and whose latest bar is recent. Daily refreshes overlap the last five calendar days; repository upserts make that overlap idempotent. Provider symbol mappings and the asset universe are configured under `DataHub:Assets`.
 
 Daily requests ask both providers for split and dividend adjusted bars to keep the series consistent when Alpaca fills gaps. Twelve Data historical requests set both `start_date` and `end_date` and omit `outputsize`, so the provider returns the full bounded range; each request supports at most 5,000 points. The configured 2019-onward daily series remains below this ceiling. These vendor adjusted histories are revised retrospectively when corporate actions are applied. For strict point-in-time research, retain raw prices and dated corporate-action records or archive each provider response vintage; a current adjusted download alone is not a complete point-in-time dataset.
 
 Batching reduces HTTP request count. Twelve Data still accounts credits per requested symbol, so expanding the universe increases quota use even when several symbols share a request. The request gate reserves one credit per symbol against the Basic plan's documented eight-credits-per-minute limit; smaller batches can share that minute. Basic also has a documented 800-credit daily cap. The adapter records Twelve Data's `api-credits-used` and `api-credits-left` response headers in structured logs so operators can monitor quota consumption. The provider may still restrict account data entitlements.
+
+The official [Alpha Vantage weekly API](https://www.alphavantage.co/documentation/#weekly) reports one bar for the last trading day of each week. Benchmark Test displays the latest 20 weekly bars.
 
 ## Configure credentials
 

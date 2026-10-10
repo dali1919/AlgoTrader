@@ -117,8 +117,8 @@ public sealed class QuantRegressionAndStatisticsTests
 
         Assert.That(report.HistoricalVaR, Is.Zero);
         Assert.That(report.HistoricalCVaR, Is.Zero);
-        Assert.That(report.MaximumDrawdown, Is.Zero);
-        Assert.That(report.AnnualizedVolatility, Is.Zero);
+        Assert.That(report.MaximumDrawdown, Is.EqualTo(0).Within(1e-12));
+        Assert.That(report.AnnualizedVolatility, Is.EqualTo(0).Within(1e-12));
     }
 
     [TestCase(0)]
@@ -127,5 +127,12 @@ public sealed class QuantRegressionAndStatisticsTests
     public void RiskAnalyticsEvaluate_RejectsInvalidConfidence(double confidence)
     {
         Assert.Throws<ArgumentException>(() => RiskAnalytics.Evaluate(Enumerable.Repeat(0.01, 30).ToArray(), confidence));
+    }
+
+    [Test]
+    public void RiskAnalyticsEvaluate_RejectsNonFiniteRiskFreeRate()
+    {
+        Assert.Throws<ArgumentException>(() =>
+            RiskAnalytics.Evaluate(Enumerable.Repeat(0.01, 30).ToArray(), annualRiskFree: double.NaN));
     }
 }

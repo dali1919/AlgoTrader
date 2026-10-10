@@ -203,8 +203,8 @@ public sealed class PredictionPipelineCoverageTests
         var second = first with { AsOf = first.AsOf.AddTicks(1), OutcomeKnownAt = AsOf };
         var signals = new[]
         {
-            Signal("first", 0.5, AsOf.AddDays(-3), AsOf.AddDays(-3)) with { CaseId = first.CaseId },
-            Signal("second", 0.5, AsOf.AddDays(-3), AsOf.AddDays(-3)) with { CaseId = second.CaseId }
+            Signal("risk", 0.5, AsOf.AddDays(-3), AsOf.AddDays(-3)) with { CaseId = first.CaseId },
+            Signal("risk", 0.5, AsOf.AddDays(-3), AsOf.AddDays(-3)) with { CaseId = second.CaseId }
         };
 
         Assert.Throws<ArgumentException>(() =>

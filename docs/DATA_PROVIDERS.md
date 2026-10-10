@@ -20,7 +20,7 @@ Daily index bars contain price levels. They are not dividend-reinvested total-re
 
 Configure the macro series under `DataHub:FredSeries`. The implementation requests FRED/ALFRED observations including real-time periods so it can preserve revisions. Obtain a free FRED API key and set it as the `FRED_API_KEY` process environment variable. Do not commit API keys.
 
-ALFRED vintage dates have day-level rather than intraday precision. The adapter makes each vintage available from 00:00 UTC on the following calendar day. This conservative convention reduces early-use leakage but is not a substitute for original release timestamps.
+ALFRED vintage dates have day-level rather than intraday precision. The adapter makes each vintage available from 23:59 UTC on the following calendar day. This conservative convention reduces early-use leakage but is not a substitute for original release timestamps.
 
 ## Adding another provider
 

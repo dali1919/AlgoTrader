@@ -86,8 +86,8 @@ public sealed class ExternalDataHub(
                 }
                 catch (Exception e) when (e is not OperationCanceledException)
                 {
-                    log.LogWarning(e, "Macro ingestion failed for {Series} from {Provider}", series, options.MacroDataProvider);
-                    errors.Add($"{options.MacroDataProvider} {series}: {e.Message}");
+                    log.LogWarning("Macro ingestion failed for {Series} from {Provider}: {ErrorType}", series, options.MacroDataProvider, e.GetType().Name);
+                    errors.Add($"{options.MacroDataProvider} {series}: {e.GetType().Name}");
                 }
             }
 

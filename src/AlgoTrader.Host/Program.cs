@@ -87,6 +87,7 @@ internal static class Program
                 c.Timeout = TimeSpan.FromSeconds(45);
                 c.DefaultRequestHeaders.UserAgent.ParseAdd("AlgoTrader-DataHub/1.0 (research)");
             }).AddHttpMessageHandler(() => new SafeGetRetryHandler());
+            builder.Logging.AddFilter("System.Net.Http.HttpClient.data-hub", LogLevel.Warning);
             builder.Services.AddSingleton<IMarketDataProvider>(sp =>
                 new StooqMarketDataProvider(sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub")));
             builder.Services.AddSingleton<IMacroDataProvider>(sp =>

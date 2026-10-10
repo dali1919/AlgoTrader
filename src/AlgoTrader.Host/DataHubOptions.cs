@@ -36,7 +36,7 @@ public sealed class DataHubOptions
     {
         get;
         set;
-    } = CreateDefaultAssets();
+    } = [];
 
     public string[] FredSeries
     {
@@ -93,8 +93,18 @@ public sealed class DataHubOptions
         };
     }
 
+    public void ApplyDefaults()
+    {
+        if (Assets.Length == 0)
+        {
+            Assets = CreateDefaultAssets();
+        }
+    }
+
     public void Validate()
     {
+        ApplyDefaults();
+
         if (MaxAssets is < 1 or > 500 ||
             Assets.Length is < 1 ||
             Assets.Length > MaxAssets ||

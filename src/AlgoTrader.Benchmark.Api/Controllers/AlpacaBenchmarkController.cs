@@ -13,12 +13,18 @@ public sealed class AlpacaBenchmarkController(
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status502BadGateway)]
     public async Task<IActionResult> GetHistory(
-        [FromQuery] DateOnly? from,
-        [FromQuery] DateOnly? to,
+        [FromQuery] string? from,
+        [FromQuery] string? to,
         CancellationToken cancellationToken)
     {
-        var start = from ?? new DateOnly(2019, 1, 1);
-        var end = to ?? DateOnly.FromDateTime(DateTime.UtcNow.Date.AddDays(-1));
+        var defaultStart = new DateOnly(2019, 1, 1);
+        var defaultEnd = DateOnly.FromDateTime(DateTime.UtcNow.Date.AddDays(-1));
+        if (!TryParseQueryDate(from, defaultStart, out var start)
+            || !TryParseQueryDate(to, defaultEnd, out var end))
+        {
+            return BadRequest("Dates must use yyyy-MM-dd or dd-MM-yyyy format.");
+        }
+
         if (!IsValidDateRange(start, end))
         {
             return BadRequest("The date range must be valid and end no later than today.");

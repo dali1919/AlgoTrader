@@ -155,7 +155,7 @@ internal static class HostServiceRegistration
                 StringComparison.OrdinalIgnoreCase)
                     ? new BraveSearch(
                         httpClient,
-                        Environment.GetEnvironmentVariable("BRAVE_API_KEY") ?? string.Empty)
+                        builder.Configuration["BRAVE_API_KEY"] ?? string.Empty)
                     : new RssSearch(httpClient);
         });
 
@@ -174,8 +174,7 @@ internal static class HostServiceRegistration
                 .GetRequiredService<IHttpClientFactory>()
                 .CreateClient("external");
 
-            var apiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-                ?? string.Empty;
+            var apiKey = builder.Configuration["OPENAI_API_KEY"] ?? string.Empty;
 
             return new OpenAiExtractor(
                 httpClient,
@@ -300,7 +299,7 @@ internal static class HostServiceRegistration
             new FredAlfredMacroDataProvider(
                 serviceProvider.GetRequiredService<IHttpClientFactory>()
                     .CreateClient("data-hub"),
-                Environment.GetEnvironmentVariable("FRED_API_KEY") ?? string.Empty));
+                builder.Configuration["FRED_API_KEY"] ?? string.Empty));
 
         builder.Services.AddSingleton(serviceProvider =>
             new ExternalDataHub(

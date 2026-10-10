@@ -73,7 +73,7 @@ internal static class HostApplicationPipeline
         app.Use(async (context, next) =>
         {
             var requestIsApi = context.Request.Path.StartsWithSegments("/api");
-            var adminToken = Environment.GetEnvironmentVariable("ALGOTRADER_ADMIN_TOKEN");
+            var adminToken = app.Configuration["ALGOTRADER_ADMIN_TOKEN"];
             var suppliedToken = context.Request.Headers["X-Admin-Token"].ToString();
 
             if (requestIsApi && !ApiRequestAuthorization.IsAuthorized(adminToken, suppliedToken))

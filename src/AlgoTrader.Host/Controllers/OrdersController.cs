@@ -27,6 +27,9 @@ public sealed class OrdersController(EfTradingRepository repository) : Controlle
             order,
             JsonSerializer.Serialize(order),
             cancellationToken);
-        return Ok(new { created });
+        return Ok(new
+        {
+            created
+        });
     }
 }

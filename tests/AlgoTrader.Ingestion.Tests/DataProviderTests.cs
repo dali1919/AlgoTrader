@@ -3,6 +3,8 @@ using System.Text;
 using AlgoTrader.Benchmark.Api.Controllers;
 using AlgoTrader.HostV6;
 using AlgoTrader.MarketData;
+using Microsoft.Data.Sqlite;
+using Microsoft.Extensions.Logging.Abstractions;
 using NUnit.Framework;
 
 namespace AlgoTrader.IntegrationTests;
@@ -328,6 +330,95 @@ public sealed class DataProviderTests
     }
 
     [Test]
+    public async Task MarketHistorySynchronizer_AcceptsFirstTradingSessionAfterConfiguredStart()
+    {
+        var databasePath = Path.Combine(
+            Path.GetTempPath(),
+            $"algotrader-market-history-{Guid.NewGuid():N}.db");
+        var connectionString = $"Data Source={databasePath}";
+
+        try
+        {
+            await using (var connection = new SqliteConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                await using var command = connection.CreateCommand();
+                command.CommandText = """
+                    CREATE TABLE MarketBars (
+                        Symbol TEXT NOT NULL,
+                        TimestampUtc TEXT NOT NULL,
+                        Open REAL NOT NULL,
+                        High REAL NOT NULL,
+                        Low REAL NOT NULL,
+                        Close REAL NOT NULL,
+                        Volume REAL NOT NULL,
+                        PRIMARY KEY (Symbol, TimestampUtc)
+                    );
+                    """;
+                await command.ExecuteNonQueryAsync();
+            }
+
+            var historyStore = new HistoricalSqliteStore(connectionString);
+            await historyStore.InitializeAsync();
+
+            var asset = new MarketDataAsset(
+                "SPX",
+                "S&P 500 ETF proxy",
+                "USD",
+                "United States",
+                "EquityETFProxy",
+                new Dictionary<string, string>
+                {
+                    ["TwelveData"] = "SPY",
+                    ["Alpaca"] = "SPY"
+                });
+            var primary = new StubMarketHistoryProvider("TwelveData", request =>
+            [
+                Bar("SPX", new DateOnly(2015, 1, 2)),
+                Bar("SPX", request.To)
+            ]);
+            var fallback = new StubMarketHistoryProvider("Alpaca", _ => []);
+
+            var synchronizer = new MarketHistorySynchronizer(
+                new AdoMarketBarRepository(
+                    connectionString,
+                    NullLogger<AdoMarketBarRepository>.Instance),
+                historyStore,
+                [asset],
+                [primary, fallback],
+                new DateOnly(2015, 1, 1),
+                NullLogger<MarketHistorySynchronizer>.Instance);
+
+            var result = await synchronizer.SynchronizeAsync(CancellationToken.None);
+
+            Assert.That(result.ProcessedBars, Is.EqualTo(2));
+            Assert.That(result.ProvidersUsed, Is.EqualTo(new[] { "TwelveData" }));
+            Assert.That(result.Errors, Is.Empty);
+            Assert.That(primary.CallCount, Is.EqualTo(1));
+            Assert.That(fallback.CallCount, Is.Zero);
+        }
+        finally
+        {
+            foreach (var suffix in new[] { string.Empty, "-wal", "-shm" })
+            {
+                var path = databasePath + suffix;
+                if (File.Exists(path))
+                {
+                    File.Delete(path);
+                }
+            }
+        }
+    }
+
+    private static MarketBarInput Bar(string symbol, DateOnly date)
+    {
+        var timestamp = new DateTimeOffset(
+            date.ToDateTime(new TimeOnly(23, 0)),
+            TimeSpan.Zero);
+        return new MarketBarInput(symbol, timestamp, 100, 101, 99, 100, 1_000);
+    }
+
+    [Test]
     public async Task AlphaVantageWeeklyHistory_UsesWeeklyEndpointAndParsesOhlcv()
     {
         const string json = """
@@ -365,6 +456,23 @@ public sealed class DataProviderTests
         Assert.That(bars.Single().Volume, Is.EqualTo(5000));
         Assert.That(bars.Single().TimestampUtc, Is.EqualTo(
             new DateTimeOffset(2024, 1, 5, 23, 0, 0, TimeSpan.Zero)));
+    }
+
+    private sealed class StubMarketHistoryProvider(
+        string name,
+        Func<MarketHistoryRequest, IReadOnlyList<MarketBarInput>> getBars) : IMarketHistoryProvider
+    {
+        public string Name => name;
+
+        public int CallCount { get; private set; }
+
+        public Task<IReadOnlyList<MarketBarInput>> GetDailyBarsAsync(
+            MarketHistoryRequest request,
+            CancellationToken cancellationToken)
+        {
+            CallCount++;
+            return Task.FromResult(getBars(request));
+        }
     }
 
     private sealed class CapturingHandler(string json) : HttpMessageHandler

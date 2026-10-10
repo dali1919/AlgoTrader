@@ -6,7 +6,7 @@ namespace AlgoTrader.IntegrationTests;
 public sealed class DataProviderTests
 {
     [Test]
-    public void DefaultUniverse_ContainsFiveConfiguredIndices()
+    public void DefaultUniverse_ContainsConfiguredIndicesAndDiversificationProxies()
     {
         // Arrange
         var options = new DataHubOptions();
@@ -15,8 +15,18 @@ public sealed class DataProviderTests
         options.Validate();
 
         // Assert
-        Assert.That(options.Assets.Select(asset => asset.Symbol),
+        Assert.That(options.Assets
+                .Where(asset => asset.AssetClass == "EquityIndex")
+                .Select(asset => asset.Symbol),
             Is.EqualTo(new[] { "SPX", "NDX", "STOXX600", "NIKKEI225", "HSI" }));
+        Assert.That(options.Assets
+                .Where(asset => asset.AssetClass == "BondETF")
+                .Select(asset => asset.Symbol),
+            Is.EqualTo(new[] { "UST_SHORT", "UST_LONG" }));
+        Assert.That(options.Assets
+                .Where(asset => asset.AssetClass == "CommodityETF")
+                .Select(asset => asset.Symbol),
+            Is.EqualTo(new[] { "GOLD" }));
     }
 
     [Test]

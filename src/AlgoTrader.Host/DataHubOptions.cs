@@ -64,7 +64,10 @@ public sealed class DataHubOptions
             CreateAsset("NDX", "Nasdaq-100", "United States", "USD", "^ndx"),
             CreateAsset("STOXX600", "STOXX Europe 600", "Europe", "EUR", "^sxxp"),
             CreateAsset("NIKKEI225", "Nikkei 225", "Japan", "JPY", "^nkx"),
-            CreateAsset("HSI", "Hang Seng Index", "Hong Kong", "HKD", "^hsi")
+            CreateAsset("HSI", "Hang Seng Index", "Hong Kong", "HKD", "^hsi"),
+            CreateAsset("UST_SHORT", "U.S. Treasury 1-3 Year ETF", "United States", "USD", "BondETF", "shy.us"),
+            CreateAsset("UST_LONG", "U.S. Treasury 20+ Year ETF", "United States", "USD", "BondETF", "tlt.us"),
+            CreateAsset("GOLD", "Gold ETF", "United States", "USD", "CommodityETF", "gld.us")
         ];
     }
 
@@ -73,6 +76,7 @@ public sealed class DataHubOptions
         string name,
         string region,
         string currency,
+        string assetClass,
         string stooqSymbol)
     {
         return new DataHubAssetOptions
@@ -81,6 +85,7 @@ public sealed class DataHubOptions
             Name = name,
             Region = region,
             Currency = currency,
+            AssetClass = assetClass,
             ProviderSymbols = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             {
                 ["Stooq"] = stooqSymbol
@@ -108,6 +113,7 @@ public sealed class DataHubOptions
             if (string.IsNullOrWhiteSpace(asset.Symbol) ||
                 string.IsNullOrWhiteSpace(asset.Name) ||
                 string.IsNullOrWhiteSpace(asset.Currency) ||
+                string.IsNullOrWhiteSpace(asset.AssetClass) ||
                 asset.Currency.Length != 3 ||
                 !asset.ProviderSymbols.Any(mapping =>
                     string.Equals(mapping.Key, MarketDataProvider, StringComparison.OrdinalIgnoreCase) &&

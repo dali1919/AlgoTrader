@@ -2,7 +2,7 @@
 
 ## Initial free provider setup
 
-The initial research universe contains five equity indices:
+The initial research universe contains five equity indices plus three diversification proxies: two U.S. Treasury bond ETFs and one gold ETF. All assets are configurable under `DataHub:Assets`; each entry has a stable symbol, name, region, currency, asset class, and provider-specific symbol mapping.
 
 | Stable symbol | Index | Region | Currency | Stooq symbol |
 | --- | --- | --- | --- | --- |
@@ -13,6 +13,8 @@ The initial research universe contains five equity indices:
 | `HSI` | Hang Seng Index | Hong Kong | HKD | `^hsi` |
 
 Stooq symbol coverage can vary. The synchronization report records a provider error when an instrument is unavailable or returns no valid bars. Confirm the five symbol mappings against Stooq before relying on their history. Provider-specific symbols are configuration values; downstream storage uses the stable symbols in the first column.
+
+The configured bond ETFs (`UST_SHORT`, `UST_LONG`) and gold ETF (`GOLD`) are instrument proxies, not generic bond or commodity spot series. Their Stooq histories must be checked for coverage, distribution treatment, and corporate actions before research use. The current ingestion stores daily OHLCV price bars and does not certify total-return adjustment.
 
 Daily index bars contain price levels. They are not dividend-reinvested total-return series and should not be described as investable portfolio returns. Stooq supplies a session date without a release timestamp; the adapter stores daily bars at a conservative 23:00 UTC timestamp. Validate session-close assumptions before intraday or cross-market studies.
 

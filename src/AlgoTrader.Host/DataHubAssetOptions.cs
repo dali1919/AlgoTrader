@@ -26,6 +26,12 @@ public sealed class DataHubAssetOptions
         set;
     } = string.Empty;
 
+    public string AssetClass
+    {
+        get;
+        set;
+    } = string.Empty;
+
     public Dictionary<string, string> ProviderSymbols
     {
         get;

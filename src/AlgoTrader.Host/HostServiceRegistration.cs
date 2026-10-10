@@ -25,8 +25,8 @@ internal static class HostServiceRegistration
         var settings = GetResearchSettings(builder);
         var industrialConnection = CreateIndustrialConnection(settings.DatabasePath);
 
-        RegisterPlatformServices(builder, settings, industrialConnection);
-        await RegisterResearchServicesAsync(builder, settings, industrialConnection);
+        await RegisterPlatformServicesAsync(builder, settings, industrialConnection);
+        RegisterResearchServices(builder, settings, industrialConnection);
         RegisterDataHubServices(builder, industrialConnection);
         await RegisterFeatureStoresAsync(builder, settings, industrialConnection);
         RegisterStrategyServices(builder);
@@ -65,7 +65,7 @@ internal static class HostServiceRegistration
         return $"Data Source={industrialPath};Cache=Shared;Default Timeout=30";
     }
 
-    private static void RegisterPlatformServices(
+    private static async Task RegisterPlatformServicesAsync(
         WebApplicationBuilder builder,
         ResearchOptions settings,
         string industrialConnection)
@@ -93,7 +93,7 @@ internal static class HostServiceRegistration
             DailyLimitUsd = settings.DailyBudgetUsd
         };
 
-        database.InitializeAsync(CancellationToken.None).GetAwaiter().GetResult();
+        await database.InitializeAsync(CancellationToken.None);
 
         builder.Services.AddSingleton(database);
         builder.Services.AddSingleton<IRepository>(database);
@@ -132,7 +132,7 @@ internal static class HostServiceRegistration
         });
     }
 
-    private static async Task RegisterResearchServicesAsync(
+    private static void RegisterResearchServices(
         WebApplicationBuilder builder,
         ResearchOptions settings,
         string industrialConnection)
@@ -193,10 +193,8 @@ internal static class HostServiceRegistration
         builder.Services.AddSingleton<DocumentPreFilter>();
 
         var databaseConnection = $"Data Source={settings.DatabasePath}";
-        var documentQuota = new MonthlyDocumentQuota(databaseConnection, filterOptions);
-        await documentQuota.InitializeAsync(CancellationToken.None);
-
-        builder.Services.AddSingleton(documentQuota);
+        builder.Services.AddSingleton(
+            new MonthlyDocumentQuota(databaseConnection, filterOptions));
         builder.Services.AddSingleton<IMonthlyDocumentQuota>(
             serviceProvider => serviceProvider.GetRequiredService<MonthlyDocumentQuota>());
         builder.Services.AddSingleton<IExtractionCache>(

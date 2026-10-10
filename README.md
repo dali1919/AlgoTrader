@@ -36,7 +36,7 @@ Open http://localhost:5080 if configured with the `ASPNETCORE_URLS=http://localh
 ## Modules
 - **Domain**: source documents and observations.
 - **Application**: research pipeline, bounded multi-query agent, budget interfaces.
-- **Infrastructure**: Fed RSS / Brave, guarded HTML fetch, OpenAI extraction, SQLite ledger.
+- **Infrastructure**: Federal Reserve and ECB RSS / Brave, guarded HTML fetch, OpenAI extraction, SQLite ledger.
 - **Quant**: sample covariance, returns, Sharpe, drawdown, CAPM OLS, Black–Scholes European call/put with continuous dividend yield and Greeks, implied volatility via bisection, long-only Markowitz projected-gradient optimization, abnormal-return event study.
 - **Trading**: daily moving-average and momentum strategies, next-open execution backtester with transaction costs, fractional units, cash and position limits, drawdown stop.
 - **Host**: JSON research and quantitative endpoints; every `/api/*` route requires `ALGOTRADER_ADMIN_TOKEN` in the `X-Admin-Token` header. Health probes remain available without a token.

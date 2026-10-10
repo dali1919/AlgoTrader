@@ -18,10 +18,6 @@ internal static class Program
 
     private static void ConfigureServices(WebApplicationBuilder builder)
     {
-        builder.Configuration.AddJsonFile(
-            "appsettings.Local.json",
-            optional: true,
-            reloadOnChange: true);
         builder.Configuration.AddEnvironmentVariables();
         builder.Services.AddControllers();
         builder.Services.AddEndpointsApiExplorer();

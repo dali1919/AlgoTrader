@@ -31,7 +31,7 @@ AlgoTrader is a modular quantitative research application. The solution separate
 4. Requests are batched and paginated according to provider constraints. Synchronization uses a short overlap and idempotent upserts to repair recent boundaries without reloading complete history.
 5. OHLCV is written to the industrial database; closing prices are also written to the research database for historical analysis.
 
-The initial daily import starts at 2019-01-01 by default and is configurable. The protected `POST /api/data/market/bootstrap` route supports repeatable bootstrap. The default universe is eight US-listed ETF proxies, configurable under `DataHub:Assets`: `SPX`→`SPY`, `NDX`→`QQQ`, `STOXX600`→`VGK`, `NIKKEI225`→`EWJ`, `HSI`→`EWH`, `UST_SHORT`→`SHY`, `UST_LONG`→`TLT`, and `GOLD`→`GLD`. These are ETF proxies, not cash indices, spot gold, or direct sovereign-bond prices.
+The initial daily import starts at 2015-01-01 by default and is configurable. The protected `POST /api/data/market/bootstrap` route supports repeatable bootstrap. The default universe is eight US-listed ETF proxies, configurable under `DataHub:Assets`: `SPX`→`SPY`, `NDX`→`QQQ`, `STOXX600`→`VGK`, `NIKKEI225`→`EWJ`, `HSI`→`EWH`, `UST_SHORT`→`SHY`, `UST_LONG`→`TLT`, and `GOLD`→`GLD`. These are ETF proxies, not cash indices, spot gold, or direct sovereign-bond prices.
 
 ### Research and source archives
 

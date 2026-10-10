@@ -60,11 +60,11 @@ public sealed class DataHubOptions
     {
         return
         [
-            CreateAsset("SPX", "S&P 500", "United States", "USD", "^spx"),
-            CreateAsset("NDX", "Nasdaq-100", "United States", "USD", "^ndx"),
-            CreateAsset("STOXX600", "STOXX Europe 600", "Europe", "EUR", "^sxxp"),
-            CreateAsset("NIKKEI225", "Nikkei 225", "Japan", "JPY", "^nkx"),
-            CreateAsset("HSI", "Hang Seng Index", "Hong Kong", "HKD", "^hsi"),
+            CreateAsset("SPX", "S&P 500", "United States", "USD", "EquityIndex", "^spx"),
+            CreateAsset("NDX", "Nasdaq-100", "United States", "USD", "EquityIndex", "^ndx"),
+            CreateAsset("STOXX600", "STOXX Europe 600", "Europe", "EUR", "EquityIndex", "^sxxp"),
+            CreateAsset("NIKKEI225", "Nikkei 225", "Japan", "JPY", "EquityIndex", "^nkx"),
+            CreateAsset("HSI", "Hang Seng Index", "Hong Kong", "HKD", "EquityIndex", "^hsi"),
             CreateAsset("UST_SHORT", "U.S. Treasury 1-3 Year ETF", "United States", "USD", "BondETF", "shy.us"),
             CreateAsset("UST_LONG", "U.S. Treasury 20+ Year ETF", "United States", "USD", "BondETF", "tlt.us"),
             CreateAsset("GOLD", "Gold ETF", "United States", "USD", "CommodityETF", "gld.us")

@@ -4,7 +4,7 @@
 
 ## Run
 
-Set provider keys as environment variables, then run:
+Set provider keys in this project's `appsettings.json` or as environment variables, then run:
 
 ```bash
 dotnet run --project src/AlgoTrader.Benchmark.Api

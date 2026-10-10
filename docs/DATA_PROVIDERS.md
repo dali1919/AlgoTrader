@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Twelve Data Basic | Primary daily OHLCV history from `DataHub:InitialHistoryStart` (2019-01-01 by default) | Batches up to 8 symbols in one request; reserves the Basic plan's 8 credits/minute. Credits are still charged per symbol. |
 | Alpaca Basic | Fallback and repair for assets still missing after Twelve Data | Requests only uncovered symbols, batches up to 20, follows `next_page_token`, and explicitly requests the IEX feed. |
-| Alpha Vantage | Short-window intraday probes | Requests recent 1-minute or 5-minute bars for one configured asset; daily backfills use Twelve Data/Alpaca. |
+| Alpha Vantage | Weekly OHLCV checks in Benchmark Test | Calls the free `TIME_SERIES_WEEKLY` endpoint for one configured asset; returns weekly bars without requesting premium intraday data. |
 
 The local SQLite databases are the cache and the backtest read source. The synchronizer checks each asset's first and last stored dates before calling a vendor. A complete, recent series is skipped; a refresh overlaps a few calendar days and uses idempotent upserts. Concurrent sync requests are gated to avoid duplicate quota use. The first import starts at the configured historical start date.
 
@@ -35,7 +35,7 @@ Set the values directly in the `appsettings.json` for the project you run. The H
 | --- | --- |
 | `TWELVEDATA_API_KEY` | Twelve Data daily history |
 | `ALPACA_API_KEY_ID`, `ALPACA_API_SECRET_KEY` | Alpaca daily-history fallback |
-| `ALPHAVANTAGE_API_KEY` | Alpha Vantage intraday data |
+| `ALPHAVANTAGE_API_KEY` | Alpha Vantage weekly data in Benchmark Test |
 | `FRED_API_KEY` | FRED macro series |
 | `BRAVE_API_KEY` | Brave Search, when `Research:SearchProvider` is `brave` |
 | `OPENAI_API_KEY` | OpenAI document extraction |
@@ -59,7 +59,7 @@ Set `ALGOTRADER_ADMIN_TOKEN` in the Host process. The endpoint is safe to repeat
 Run `src/AlgoTrader.Benchmark.Api` and open `http://localhost:5081/swagger`. It exposes one MVC controller per provider:
 
 - Twelve Data and Alpaca: daily history for the configured universe; optional `from` and `to` dates.
-- Alpha Vantage: recent intraday bars for one asset; optional `1min` or `5min` interval.
+- Alpha Vantage: weekly OHLCV history for one asset; the API returns its weekly series and the Benchmark response shows the latest 20 bars.
 
 These calls contact the actual provider and consume quota. Keep the benchmark API local.
 

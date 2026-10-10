@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Net.Http.Headers;
 using System.Text.Json;
+using Microsoft.Extensions.Logging;
 using AlgoTrader.Infrastructure;
 
 namespace AlgoTrader.MarketData;
@@ -8,7 +9,8 @@ namespace AlgoTrader.MarketData;
 public sealed class AlpacaMarketHistoryProvider(
     HttpClient http,
     string apiKeyId,
-    string apiSecretKey) : IMarketHistoryProvider
+    string apiSecretKey,
+    ILogger<AlpacaMarketHistoryProvider>? logger = null) : IMarketHistoryProvider
 {
     private const int MaximumSymbolsPerRequest = 20;
     private const int PageSize = 10_000;
@@ -57,7 +59,23 @@ public sealed class AlpacaMarketHistoryProvider(
             message.Headers.Add("APCA-API-KEY-ID", apiKeyId);
             message.Headers.Add("APCA-API-SECRET-KEY", apiSecretKey);
             using var response = await http.SendAsync(message, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
-            response.EnsureSuccessStatusCode();
+            var requestId = GetRequestId(response);
+            if (!response.IsSuccessStatusCode)
+            {
+                logger?.LogWarning(
+                    "Alpaca market-data request failed with HTTP {StatusCode}; X-Request-ID {RequestId}",
+                    (int)response.StatusCode,
+                    requestId ?? "unavailable");
+                throw new HttpRequestException(
+                    $"Alpaca market-data request failed with HTTP {(int)response.StatusCode} ({response.StatusCode}); X-Request-ID={requestId ?? "unavailable"}.",
+                    null,
+                    response.StatusCode);
+            }
+
+            logger?.LogInformation(
+                "Alpaca market-data page received for symbols {Symbols}; X-Request-ID {RequestId}",
+                string.Join(",", providerSymbols.Keys),
+                requestId ?? "unavailable");
             await using var body = await response.Content.ReadAsStreamAsync(cancellationToken);
             using var document = await JsonDocument.ParseAsync(body, cancellationToken: cancellationToken);
             output.AddRange(ParseResponse(document.RootElement, providerSymbols));
@@ -109,6 +127,13 @@ public sealed class AlpacaMarketHistoryProvider(
         }
 
         return output;
+    }
+
+    private static string? GetRequestId(HttpResponseMessage response)
+    {
+        return response.Headers.TryGetValues("X-Request-ID", out var values)
+            ? values.FirstOrDefault()
+            : null;
     }
 
     private static Uri BuildUri(string baseUri, IReadOnlyDictionary<string, string> query)

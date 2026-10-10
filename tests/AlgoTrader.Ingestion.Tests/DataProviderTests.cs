@@ -177,6 +177,67 @@ public sealed class DataProviderTests
         Assert.That(bars.Single().Close, Is.EqualTo(101));
     }
 
+
+    [Test]
+    public async Task TwelveDataHistoryRequest_UsesBatchedSymbolsAndInclusiveRangeWithoutOutputsize()
+    {
+        const string json = """{"SPY":{"values":[{"datetime":"2024-01-02","open":"100","high":"102","low":"99","close":"101","volume":"1000"}]}}""";
+        var handler = new CapturingHandler(json);
+        using var client = new HttpClient(handler);
+        var assets = Enumerable.Range(0, 8)
+            .Select(index => new MarketDataAsset(
+                $"asset-{index}",
+                $"Asset {index}",
+                "USD",
+                "US",
+                "EquityETFProxy",
+                new Dictionary<string, string> { ["TwelveData"] = index == 0 ? "SPY" : $"ETF{index}" }))
+            .ToArray();
+        var provider = new TwelveDataMarketHistoryProvider(client, "test-key");
+
+        var bars = await provider.GetDailyBarsAsync(
+            new MarketHistoryRequest(assets, new DateOnly(2019, 1, 1), new DateOnly(2024, 1, 3)),
+            CancellationToken.None);
+
+        Assert.That(handler.RequestUri!.Host, Is.EqualTo("api.twelvedata.com"));
+        Assert.That(handler.RequestUri.AbsolutePath, Is.EqualTo("/time_series"));
+        Assert.That(handler.RequestUri.Query, Does.Contain("symbol=SPY%2CETF1"));
+        Assert.That(handler.RequestUri.Query, Does.Contain("start_date=2019-01-01"));
+        Assert.That(handler.RequestUri.Query, Does.Contain("end_date=2024-01-03"));
+        Assert.That(handler.RequestUri.Query, Does.Contain("interval=1day"));
+        Assert.That(handler.RequestUri.Query, Does.Not.Contain("outputsize="));
+        Assert.That(bars.Single().Symbol, Is.EqualTo("asset-0"));
+    }
+
+    [Test]
+    public async Task AlpacaHistoryRequest_UsesStockBarsEndpointIexFeedAndPaginationFields()
+    {
+        const string json = """{"bars":{"SPY":[{"t":"2024-01-02T05:00:00Z","o":100,"h":102,"l":99,"c":101,"v":1000}]}}""";
+        var handler = new CapturingHandler(json);
+        using var client = new HttpClient(handler);
+        var asset = new MarketDataAsset(
+            "SPX",
+            "S&P 500 proxy",
+            "USD",
+            "US",
+            "EquityETFProxy",
+            new Dictionary<string, string> { ["Alpaca"] = "SPY" });
+        var provider = new AlpacaMarketHistoryProvider(client, "key-id", "secret");
+
+        var bars = await provider.GetDailyBarsAsync(
+            new MarketHistoryRequest([asset], new DateOnly(2024, 1, 1), new DateOnly(2024, 1, 3)),
+            CancellationToken.None);
+
+        Assert.That(handler.RequestUri!.Host, Is.EqualTo("data.alpaca.markets"));
+        Assert.That(handler.RequestUri.AbsolutePath, Is.EqualTo("/v2/stocks/bars"));
+        Assert.That(handler.RequestUri.Query, Does.Contain("timeframe=1Day"));
+        Assert.That(handler.RequestUri.Query, Does.Contain("feed=iex"));
+        Assert.That(handler.RequestUri.Query, Does.Contain("adjustment=all"));
+        Assert.That(handler.ApiKeyHeader, Is.EqualTo("key-id"));
+        Assert.That(handler.SecretKeyHeader, Is.EqualTo("secret"));
+        Assert.That(bars.Single().Symbol, Is.EqualTo("SPX"));
+    }
+
     [Test]
     public void AlphaVantageIntradayParser_ParsesLatestBars()
     {
@@ -190,9 +251,15 @@ public sealed class DataProviderTests
     {
         public Uri? RequestUri { get; private set; }
 
+        public string? ApiKeyHeader { get; private set; }
+
+        public string? SecretKeyHeader { get; private set; }
+
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             RequestUri = request.RequestUri;
+            ApiKeyHeader = request.Headers.TryGetValues("APCA-API-KEY-ID", out var keyValues) ? keyValues.Single() : null;
+            SecretKeyHeader = request.Headers.TryGetValues("APCA-API-SECRET-KEY", out var secretValues) ? secretValues.Single() : null;
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
             {
                 Content = new StringContent(json, Encoding.UTF8, "application/json")

@@ -112,12 +112,14 @@ internal static class Program
             builder.Services.AddSingleton<IMarketHistoryProvider>(sp =>
                 new TwelveDataMarketHistoryProvider(
                     sp.GetRequiredService<IHttpClientFactory>().CreateClient("market-data"),
-                    builder.Configuration["TWELVEDATA_API_KEY"] ?? string.Empty));
+                    builder.Configuration["TWELVEDATA_API_KEY"] ?? string.Empty,
+                    sp.GetRequiredService<ILogger<TwelveDataMarketHistoryProvider>>()));
             builder.Services.AddSingleton<IMarketHistoryProvider>(sp =>
                 new AlpacaMarketHistoryProvider(
                     sp.GetRequiredService<IHttpClientFactory>().CreateClient("market-data"),
                     builder.Configuration["ALPACA_API_KEY_ID"] ?? string.Empty,
-                    builder.Configuration["ALPACA_API_SECRET_KEY"] ?? string.Empty));
+                    builder.Configuration["ALPACA_API_SECRET_KEY"] ?? string.Empty,
+                    sp.GetRequiredService<ILogger<AlpacaMarketHistoryProvider>>()));
             var marketDataAssets = dataHubOptions.Assets.Select(asset => asset.ToMarketDataAsset()).ToArray();
             builder.Services.AddSingleton<IReadOnlyList<MarketDataAsset>>(marketDataAssets);
             builder.Services.AddSingleton(sp => new MarketHistorySynchronizer(

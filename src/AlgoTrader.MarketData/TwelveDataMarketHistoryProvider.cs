@@ -1,10 +1,11 @@
 using System.Globalization;
 using System.Text.Json;
 using AlgoTrader.Infrastructure;
+using Microsoft.Extensions.Logging;
 
 namespace AlgoTrader.MarketData;
 
-public sealed class TwelveDataMarketHistoryProvider(HttpClient http, string apiKey) : IMarketHistoryProvider
+public sealed class TwelveDataMarketHistoryProvider(HttpClient http, string apiKey, ILogger<TwelveDataMarketHistoryProvider>? logger = null) : IMarketHistoryProvider
 {
     // The Basic plan allows 8 credits per minute; one daily series consumes one credit.
     private const int MaximumSymbolsPerRequest = 8;
@@ -42,7 +43,27 @@ public sealed class TwelveDataMarketHistoryProvider(HttpClient http, string apiK
             };
             var uri = BuildUri("https://api.twelvedata.com/time_series", query);
             using var response = await http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
-            response.EnsureSuccessStatusCode();
+            var creditsUsed = GetHeader(response, "api-credits-used");
+            var creditsLeft = GetHeader(response, "api-credits-left");
+            if (!response.IsSuccessStatusCode)
+            {
+                logger?.LogWarning(
+                    "Twelve Data request for {Symbols} failed with HTTP {StatusCode}; credits used {CreditsUsed}, credits left {CreditsLeft}",
+                    string.Join(",", symbols),
+                    (int)response.StatusCode,
+                    creditsUsed ?? "unknown",
+                    creditsLeft ?? "unknown");
+                throw new HttpRequestException(
+                    $"Twelve Data request failed with HTTP {(int)response.StatusCode} ({response.StatusCode}); credits used={creditsUsed ?? "unknown"}, credits left={creditsLeft ?? "unknown"}.",
+                    null,
+                    response.StatusCode);
+            }
+
+            logger?.LogInformation(
+                "Twelve Data history batch completed for {Symbols}; credits used {CreditsUsed}, credits left {CreditsLeft}",
+                string.Join(",", symbols),
+                creditsUsed ?? "unknown",
+                creditsLeft ?? "unknown");
             await using var body = await response.Content.ReadAsStreamAsync(cancellationToken);
             using var document = await JsonDocument.ParseAsync(body, cancellationToken: cancellationToken);
             results.AddRange(ParseResponse(document.RootElement, chunk, DateTimeOffset.UtcNow));
@@ -164,6 +185,13 @@ public sealed class TwelveDataMarketHistoryProvider(HttpClient http, string apiK
         {
             _quotaGate.Release();
         }
+    }
+
+    private static string? GetHeader(HttpResponseMessage response, string name)
+    {
+        return response.Headers.TryGetValues(name, out var values)
+            ? values.FirstOrDefault()
+            : null;
     }
 
     private static Uri BuildUri(string baseUri, IReadOnlyDictionary<string, string> query)

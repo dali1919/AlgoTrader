@@ -5,14 +5,14 @@
 | Provider | Role | Request strategy |
 | --- | --- | --- |
 | Twelve Data Basic | Daily history from `DataHub:InitialHistoryStart` (2019-01-01 by default) | Sends configured symbols together, up to eight symbols per request, and enforces at most eight symbol credits in a rolling minute. |
-| Alpaca Basic | Fallback and repair for symbols still missing after Twelve Data | Requests only the uncovered symbols together, follows `next_page_token`, and uses the Basic `iex` feed. |
+| Alpaca Basic | Fallback and repair for symbols still missing after Twelve Data | Requests only the uncovered symbols together, follows `next_page_token`, and uses the Basic `iex` feed. Each page logs Alpaca's `X-Request-ID` for support diagnostics. |
 | Alpha Vantage | Short-window intraday checks | Kept out of daily backfills. The adapter requests the latest 100 one-minute or five-minute bars for one asset. Availability depends on the Alpha Vantage key's endpoint entitlement. |
 
 The local database is the cache and the backtest read source. A synchronization skips assets whose history starts on or before the configured start date and whose latest bar is recent. Daily refreshes overlap the last five calendar days; repository upserts make that overlap idempotent. Provider symbol mappings and the asset universe are configured under `DataHub:Assets`.
 
-Daily requests ask both providers for split and dividend adjusted bars to keep the series consistent when Alpaca fills gaps. These vendor adjusted histories are revised retrospectively when corporate actions are applied. For strict point-in-time research, retain raw prices and dated corporate-action records or archive each provider response vintage; a current adjusted download alone is not a complete point-in-time dataset.
+Daily requests ask both providers for split and dividend adjusted bars to keep the series consistent when Alpaca fills gaps. Twelve Data historical requests set both `start_date` and `end_date` and omit `outputsize`, so the provider returns the full bounded range; each request supports at most 5,000 points. The configured 2019-onward daily series remains below this ceiling. These vendor adjusted histories are revised retrospectively when corporate actions are applied. For strict point-in-time research, retain raw prices and dated corporate-action records or archive each provider response vintage; a current adjusted download alone is not a complete point-in-time dataset.
 
-Batching reduces HTTP request count. Twelve Data still accounts credits per requested symbol, so expanding the universe increases quota use even when several symbols share a request. The request gate reserves one credit per symbol against the Basic plan's documented eight-credits-per-minute limit; smaller batches can share that minute. The daily cap and provider entitlements can still constrain a large initial backfill.
+Batching reduces HTTP request count. Twelve Data still accounts credits per requested symbol, so expanding the universe increases quota use even when several symbols share a request. The request gate reserves one credit per symbol against the Basic plan's documented eight-credits-per-minute limit; smaller batches can share that minute. Basic also has a documented 800-credit daily cap. The adapter records Twelve Data's `api-credits-used` and `api-credits-left` response headers in structured logs so operators can monitor quota consumption. The provider may still restrict account data entitlements.
 
 ## Configure credentials
 
@@ -55,3 +55,12 @@ The default configuration uses U.S.-listed ETF proxies so the free U.S. equity f
 | `gold-etf` | GLD | Gold |
 
 These are ETF proxies, not the cash index or direct bond/gold spot series. Their common U.S. listing also keeps the provider symbol mapping compatible across these plans.
+
+## Provider documentation
+
+- [Twelve Data getting started](https://support.twelvedata.com/en/collections/2999506-getting-started)
+- [Twelve Data batched requests](https://support.twelvedata.com/en/articles/5203360-batch-api-requests)
+- [Twelve Data historical ranges and 5,000-point limit](https://support.twelvedata.com/en/articles/5214728-getting-historical-data)
+- [Twelve Data credits and Basic daily quota](https://support.twelvedata.com/en/articles/5615854-credits)
+- [Alpaca market data getting started](https://docs.alpaca.markets/us/docs/getting-started-with-alpaca-market-data)
+- [Alpaca historical stock bars API](https://docs.alpaca.markets/us/reference/stockbars)

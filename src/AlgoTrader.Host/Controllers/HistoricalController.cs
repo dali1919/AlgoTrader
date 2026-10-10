@@ -14,8 +14,13 @@ public sealed class HistoricalController(HistoricalSqliteStore store) : Controll
         [FromBody] HistoricalEvent historicalEvent,
         CancellationToken cancellationToken)
     {
-        await store.UpsertEventAsync(historicalEvent, cancellationToken);
-        return Ok(new { historicalEvent.Id });
+        await store.UpsertEventAsync(
+            historicalEvent,
+            cancellationToken);
+        return Ok(new
+        {
+            historicalEvent.Id
+        });
     }
 
     [HttpPost("bars")]
@@ -28,8 +33,13 @@ public sealed class HistoricalController(HistoricalSqliteStore store) : Controll
             return BadRequest("Max 100000 bars");
         }
 
-        await store.UpsertBarsAsync(bars, cancellationToken);
-        return Ok(new { count = bars.Length });
+        await store.UpsertBarsAsync(
+            bars,
+            cancellationToken);
+        return Ok(new
+        {
+            count = bars.Length
+        });
     }
 
     [HttpPost("contexts")]
@@ -37,8 +47,13 @@ public sealed class HistoricalController(HistoricalSqliteStore store) : Controll
         [FromBody] HistoricalContext historicalContext,
         CancellationToken cancellationToken)
     {
-        await store.UpsertContextAsync(historicalContext, cancellationToken);
-        return Ok(new { historicalContext.EventId });
+        await store.UpsertContextAsync(
+            historicalContext,
+            cancellationToken);
+        return Ok(new
+        {
+            historicalContext.EventId
+        });
     }
 
     [HttpGet("events")]

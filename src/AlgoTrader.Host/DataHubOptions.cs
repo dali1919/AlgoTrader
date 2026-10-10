@@ -12,13 +12,45 @@ public sealed class DataHubOptions
 
     public string MacroDataProvider { get; set; } = "FredAlfred";
 
-    public DataHubAssetOptions[] Assets { get; set; } = [];
+    public DataHubAssetOptions[] Assets { get; set; } = CreateDefaultAssets();
 
     public string[] FredSeries { get; set; } = ["FEDFUNDS", "CPIAUCSL", "UNRATE"];
 
     public string[] NewsQueries { get; set; } = ["central bank", "geopolitical conflict"];
 
     public int MaxNewsPerQuery { get; set; } = 25;
+
+    private static DataHubAssetOptions[] CreateDefaultAssets()
+    {
+        return
+        [
+            CreateAsset("SPX", "S&P 500", "United States", "USD", "^spx"),
+            CreateAsset("NDX", "Nasdaq-100", "United States", "USD", "^ndx"),
+            CreateAsset("STOXX600", "STOXX Europe 600", "Europe", "EUR", "^sxxp"),
+            CreateAsset("NIKKEI225", "Nikkei 225", "Japan", "JPY", "^nkx"),
+            CreateAsset("HSI", "Hang Seng Index", "Hong Kong", "HKD", "^hsi")
+        ];
+    }
+
+    private static DataHubAssetOptions CreateAsset(
+        string symbol,
+        string name,
+        string region,
+        string currency,
+        string stooqSymbol)
+    {
+        return new DataHubAssetOptions
+        {
+            Symbol = symbol,
+            Name = name,
+            Region = region,
+            Currency = currency,
+            ProviderSymbols = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                ["Stooq"] = stooqSymbol
+            }
+        };
+    }
 
     public void Validate()
     {

@@ -9,17 +9,7 @@ public sealed class DataProviderTests
     public void DefaultUniverse_ContainsFiveConfiguredIndices()
     {
         // Arrange
-        var options = new DataHubOptions
-        {
-            Assets =
-            [
-                Asset("SPX", "^spx"),
-                Asset("NDX", "^ndx"),
-                Asset("STOXX600", "^sxxp"),
-                Asset("NIKKEI225", "^nkx"),
-                Asset("HSI", "^hsi")
-            ]
-        };
+        var options = new DataHubOptions();
 
         // Act
         options.Validate();
@@ -94,7 +84,7 @@ public sealed class DataProviderTests
         Assert.That(observations, Has.Count.EqualTo(2));
         Assert.That(observations[0].Value, Is.EqualTo(1.2));
         Assert.That(observations[0].AvailableAtUtc,
-            Is.EqualTo(new DateTimeOffset(2020, 2, 2, 0, 0, 0, TimeSpan.Zero)));
+            Is.EqualTo(new DateTimeOffset(2020, 2, 2, 23, 59, 0, TimeSpan.Zero)));
         Assert.That(observations[1].Value, Is.EqualTo(1.3));
     }
 

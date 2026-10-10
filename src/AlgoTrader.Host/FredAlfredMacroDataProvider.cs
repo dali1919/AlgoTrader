@@ -57,7 +57,7 @@ public sealed class FredAlfredMacroDataProvider(HttpClient http, string apiKey) 
 
             // ALFRED reports the vintage date without an intraday release time.
             // Applying it from the following UTC day avoids using a revision too early.
-            var availableAt = new DateTimeOffset(vintageDate.AddDays(1).ToDateTime(TimeOnly.MinValue), TimeSpan.Zero);
+            var availableAt = new DateTimeOffset(vintageDate.AddDays(1).ToDateTime(new TimeOnly(23, 59)), TimeSpan.Zero);
             parsed.Add(new MacroDataObservation(
                 series,
                 observationDate,

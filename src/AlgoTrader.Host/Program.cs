@@ -89,9 +89,9 @@ internal static class Program
             }).AddHttpMessageHandler(() => new SafeGetRetryHandler());
             builder.Services.AddSingleton<IMarketDataProvider>(sp =>
                 new StooqMarketDataProvider(sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub")));
-            builder.Services.AddSingleton<IMacroDataProvider>(_ =>
+            builder.Services.AddSingleton<IMacroDataProvider>(sp =>
                 new FredAlfredMacroDataProvider(
-                    _.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"),
+                    sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"),
                     Environment.GetEnvironmentVariable("FRED_API_KEY") ?? string.Empty));
             builder.Services.AddSingleton(sp => new ExternalDataHub(
                 sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"),
@@ -456,7 +456,7 @@ internal static class Program
 
                 return Results.Ok(await agent.RunAsync(topic, new ResearchAgentPolicy(), cancellationToken));
             });
-            app.MapGet("/api/config/limits", async (DocumentFilterOptions cfg, MonthlyDocumentQuota quota, DataHubOptions hub, CancellationToken cancellationToken) => Results.Ok(new { monthlyDocumentLimit = cfg.MaximumDocumentsPerMonth, usedThisMonth = await quota.GetUsedAsync(cancellationToken), maxAssets = hub.MaxAssets, assets = hub.StooqSymbols, minimumCharacters = cfg.MinimumCharacters, maximumCharacters = cfg.MaximumCharacters, minimumRelevantTerms = cfg.MinimumRelevantTerms })).AddEndpointFilter(HistoricalWriteAuth);
+            app.MapGet("/api/config/limits", async (DocumentFilterOptions cfg, MonthlyDocumentQuota quota, DataHubOptions hub, CancellationToken cancellationToken) => Results.Ok(new { monthlyDocumentLimit = cfg.MaximumDocumentsPerMonth, usedThisMonth = await quota.GetUsedAsync(cancellationToken), maxAssets = hub.MaxAssets, assets = hub.Assets, minimumCharacters = cfg.MinimumCharacters, maximumCharacters = cfg.MaximumCharacters, minimumRelevantTerms = cfg.MinimumRelevantTerms })).AddEndpointFilter(HistoricalWriteAuth);
             app.MapGet("/api/budget", async (IBudgetGuard b, CancellationToken cancellationToken) => Results.Ok(await b.GetStatusAsync(cancellationToken)));
             app.MapGet("/api/signals", async (IRepository r, CancellationToken cancellationToken) => Results.Ok(await r.LatestSignalsAsync(30, cancellationToken)));
             app.MapGet("/api/documents", async (IRepository r, CancellationToken cancellationToken) => Results.Ok((await r.LatestDocumentsAsync(30, cancellationToken)).Select(d => new { d.Id, d.Title, d.Url, d.Mission, d.FirstSeenAt, d.Sha256 })));

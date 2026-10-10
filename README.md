@@ -20,7 +20,7 @@
 - Visual Studio 2022 with .NET 8 SDK, or `dotnet` CLI.
 - NuGet connectivity for `Microsoft.Data.Sqlite` (Infrastructure).
 - No paid APIs required for the numerical modules or smoke tests.
-- Optional `OPENAI_API_KEY` for extraction; optional `BRAVE_API_KEY` for Brave search.
+- Optional `OPENAI_API_KEY` for extraction; optional `BRAVE_API_KEY` for Brave search. Configure `FRED_API_KEY` for FRED/ALFRED, and `STOOQ_API_KEY` if Stooq requires download authorization.
 
 ## Build and test
 ```powershell

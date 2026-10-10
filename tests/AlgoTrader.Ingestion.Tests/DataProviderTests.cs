@@ -332,7 +332,7 @@ public sealed class DataProviderTests
     }
 
     [Test]
-    public async Task MarketHistorySynchronizer_AcceptsFirstTradingSessionAfterConfiguredStart()
+    public async Task MarketHistorySynchronizer_AcceptsTradingDayCoverageAndNormalizesSameDayBars()
     {
         var databasePath = Path.Combine(
             Path.GetTempPath(),
@@ -377,14 +377,16 @@ public sealed class DataProviderTests
             var primary = new StubMarketHistoryProvider("TwelveData", request =>
             [
                 Bar("SPX", new DateOnly(2015, 1, 2)),
-                Bar("SPX", request.To)
+                BarAt("SPX", request.To, new TimeOnly(4, 0)),
+                BarAt("SPX", request.To, new TimeOnly(23, 0))
             ]);
             var fallback = new StubMarketHistoryProvider("Alpaca", _ => []);
+            var repository = new AdoMarketBarRepository(
+                connectionString,
+                NullLogger<AdoMarketBarRepository>.Instance);
 
             var synchronizer = new MarketHistorySynchronizer(
-                new AdoMarketBarRepository(
-                    connectionString,
-                    NullLogger<AdoMarketBarRepository>.Instance),
+                repository,
                 historyStore,
                 [asset],
                 [primary, fallback],
@@ -392,12 +394,20 @@ public sealed class DataProviderTests
                 NullLogger<MarketHistorySynchronizer>.Instance);
 
             var result = await synchronizer.SynchronizeAsync(CancellationToken.None);
+            var storedBars = await repository.ReadAsync(
+                "SPX",
+                new DateTimeOffset(2015, 1, 1, 0, 0, 0, TimeSpan.Zero),
+                DateTimeOffset.UtcNow.Date,
+                100,
+                CancellationToken.None);
 
-            Assert.That(result.ProcessedBars, Is.EqualTo(2));
+            Assert.That(result.ProcessedBars, Is.EqualTo(3));
             Assert.That(result.ProvidersUsed, Is.EqualTo(new[] { "TwelveData" }));
             Assert.That(result.Errors, Is.Empty);
             Assert.That(primary.CallCount, Is.EqualTo(1));
             Assert.That(fallback.CallCount, Is.Zero);
+            Assert.That(storedBars, Has.Count.EqualTo(2));
+            Assert.That(storedBars.Select(bar => bar.TimestampUtc.Date).Distinct(), Has.Count.EqualTo(2));
         }
         finally
         {
@@ -414,9 +424,12 @@ public sealed class DataProviderTests
 
     private static MarketBarInput Bar(string symbol, DateOnly date)
     {
-        var timestamp = new DateTimeOffset(
-            date.ToDateTime(new TimeOnly(23, 0)),
-            TimeSpan.Zero);
+        return BarAt(symbol, date, new TimeOnly(23, 0));
+    }
+
+    private static MarketBarInput BarAt(string symbol, DateOnly date, TimeOnly time)
+    {
+        var timestamp = new DateTimeOffset(date.ToDateTime(time), TimeSpan.Zero);
         return new MarketBarInput(symbol, timestamp, 100, 101, 99, 100, 1_000);
     }
 

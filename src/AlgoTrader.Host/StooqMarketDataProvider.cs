@@ -4,7 +4,7 @@ using AlgoTrader.Infrastructure;
 
 namespace AlgoTrader.HostV6;
 
-public sealed class StooqMarketDataProvider(HttpClient http) : IMarketDataProvider
+public sealed class StooqMarketDataProvider(HttpClient http, string apiKey = "") : IMarketDataProvider
 {
     private static readonly CultureInfo InvariantCulture = CultureInfo.InvariantCulture;
 
@@ -21,6 +21,11 @@ public sealed class StooqMarketDataProvider(HttpClient http) : IMarketDataProvid
         }
 
         var url = $"https://stooq.com/q/d/l/?s={Uri.EscapeDataString(providerSymbol)}&i=d";
+        if (!string.IsNullOrWhiteSpace(apiKey))
+        {
+            url += $"&apikey={Uri.EscapeDataString(apiKey)}";
+        }
+
         using var response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
         response.EnsureSuccessStatusCode();
         var csv = await response.Content.ReadAsStringAsync(cancellationToken);
@@ -42,7 +47,8 @@ public sealed class StooqMarketDataProvider(HttpClient http) : IMarketDataProvid
         if (lines.Length < 2 ||
             !lines[0].StartsWith("Date,Open,High,Low,Close,Volume", StringComparison.OrdinalIgnoreCase))
         {
-            throw new InvalidDataException("Unexpected Stooq CSV format or unsupported symbol");
+            throw new InvalidDataException(
+                "Stooq did not return the expected daily OHLCV CSV. The symbol may be unsupported, or the download may require an API key or browser verification.");
         }
 
         var bars = new List<MarketBarInput>();

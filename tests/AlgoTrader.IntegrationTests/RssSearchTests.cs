@@ -49,7 +49,7 @@ public sealed class RssSearchTests
             var uri = request.RequestUri ?? throw new InvalidOperationException("Request URI is missing");
             RequestedUris.Add(uri);
             var host = uri.Host;
-            var xml = $"<rss version=\"2.0\"><channel><item><title>{host}</title><link>https://{host}/entry</link><description>Central bank update</description></item></channel></rss>";
+            var xml = $"<rss version=\"2.0\"><channel><item><title>{host}</title><link>https://{host}/entry?feed={Uri.EscapeDataString(uri.AbsolutePath)}</link><description>Central bank update</description></item></channel></rss>";
             var response = new HttpResponseMessage(HttpStatusCode.OK)
             {
                 Content = new StringContent(xml, Encoding.UTF8, "application/rss+xml")

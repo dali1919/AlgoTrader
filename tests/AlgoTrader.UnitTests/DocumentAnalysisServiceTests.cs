@@ -73,7 +73,7 @@ public sealed class DocumentAnalysisServiceTests
     }
 
     [Test]
-    public void AnalyzeAsync_UnknownCostExtractionFailure_LeavesReservationUnsettledAndReleasesGate()
+    public async Task AnalyzeAsync_UnknownCostExtractionFailure_LeavesReservationUnsettledAndReleasesGate()
     {
         var system = CreateSystem();
         system.Extractor.Setup(extractor => extractor.ExtractAsync(

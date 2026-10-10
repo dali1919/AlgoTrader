@@ -188,7 +188,7 @@ public sealed class DataProviderTests
 
 
     [Test]
-    public void DefaultUniverse_MapsAllAssetsAcrossHistoricalAndIntradayProviders()
+    public void DefaultUniverse_MapsAllAssetsAcrossHistoricalAndWeeklyProviders()
     {
         var options = new DataHubOptions();
         options.Validate();

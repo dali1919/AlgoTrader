@@ -16,12 +16,6 @@ public class IndustrialSmokeTests
     [Test]
     public async Task IndustrialSmoke_BasicChecks()
     {
-        static void Check(bool ok, string name)
-        {
-            if (!ok)
-                throw new Exception("FAIL: " + name);
-        }
-
         var returns = Enumerable.Range(0, 252).Select(i => 0.001 + 0.01 * Math.Sin(i * .27)).ToArray();
         var risk = RiskAnalytics.Evaluate(returns);
         Assert.IsTrue(risk.Observations == 252 && risk.HistoricalVaR >= 0 && risk.HistoricalCVaR >= risk.HistoricalVaR);

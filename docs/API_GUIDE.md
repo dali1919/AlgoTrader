@@ -23,6 +23,8 @@ Run `dotnet restore AlgoTrader.sln` and `dotnet run --project src/AlgoTrader.Hos
 
 ## Research and access controls
 
-`POST /api/research/run?topic=...` requires `Research:Enabled=true`, `ALGOTRADER_ADMIN_TOKEN`, and a matching `X-Admin-Token` header. Historical writes and model training also require the admin token. Other endpoints are unauthenticated; keep the host on a trusted network.
+The RSS provider reads Federal Reserve feeds and the ECB press feed. A query scoped with `site:ecb.europa.eu` or `site:federalreserve.gov` selects that institution's feed; a general query samples all configured feeds. RSS is a bounded feed reader, not a semantic web search engine.
 
-Optional environment variables: `OPENAI_API_KEY` for paid extraction, `BRAVE_API_KEY` for Brave search, `ALGOTRADER_ADMIN_TOKEN` for operator write actions, and `GIT_COMMIT` for release metadata. See [Operations Guide](OPERATIONS.md) and the [README](../README.md).
+Every `/api/*` endpoint requires `ALGOTRADER_ADMIN_TOKEN` in the `X-Admin-Token` header. `/health/live` and `/health/ready` remain available without authentication for monitoring. `POST /api/research/run?topic=...` additionally requires `Research:Enabled=true`. Set a strong token through the process environment or a secrets manager; do not expose it in source control or logs. The shared token is suitable for a trusted internal deployment behind HTTPS, not a substitute for user-level identity, RBAC, or network controls.
+
+Optional environment variables: `OPENAI_API_KEY` for paid extraction, `BRAVE_API_KEY` for Brave search, `ALGOTRADER_ADMIN_TOKEN` for all API routes, and `GIT_COMMIT` for release metadata. See [Operations Guide](OPERATIONS.md) and the [README](../README.md).

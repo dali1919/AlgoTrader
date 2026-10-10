@@ -36,10 +36,10 @@ Open http://localhost:5080 if configured with the `ASPNETCORE_URLS=http://localh
 ## Modules
 - **Domain**: source documents and observations.
 - **Application**: research pipeline, bounded multi-query agent, budget interfaces.
-- **Infrastructure**: Fed RSS / Brave, guarded HTML fetch, OpenAI extraction, SQLite ledger.
+- **Infrastructure**: Federal Reserve and ECB RSS / Brave, guarded HTML fetch, OpenAI extraction, SQLite ledger.
 - **Quant**: sample covariance, returns, Sharpe, drawdown, CAPM OLS, Black–Scholes European call/put with continuous dividend yield and Greeks, implied volatility via bisection, long-only Markowitz projected-gradient optimization, abnormal-return event study.
 - **Trading**: daily moving-average and momentum strategies, next-open execution backtester with transaction costs, fractional units, cash and position limits, drawdown stop.
-- **Host**: read-only monitor plus JSON numerical endpoints and an admin-protected on-demand research endpoint.
+- **Host**: JSON research and quantitative endpoints; every `/api/*` route requires `ALGOTRADER_ADMIN_TOKEN` in the `X-Admin-Token` header. Health probes remain available without a token.
 - **Quant.SmokeTests**: executable numerical reference checks, no external testing dependencies.
 
 ## API examples
@@ -66,7 +66,7 @@ Open http://localhost:5080 if configured with the `ASPNETCORE_URLS=http://localh
 
 `POST /api/backtest`: provide a chronological `bars` array of `{date,open,high,low,close,volume}`, `strategy` = `sma` or `momentum`, plus optional settings. For `momentum`, `fast` is the lookback length. The signal is based only on **previous day's close** and fills at the next bar's open.
 
-`POST /api/research/run?topic=monetary%20policy`: requires `Research__Enabled=true`, `ALGOTRADER_ADMIN_TOKEN` and `X-Admin-Token` header. Do **not** expose the host publicly: the other endpoints are not authenticated. This endpoint is intentionally not accessible without explicit activation.
+`POST /api/research/run?topic=monetary%20policy`: requires `Research__Enabled=true` and the `X-Admin-Token` header matching `ALGOTRADER_ADMIN_TOKEN`. All `/api/*` routes require this token; `/health/live` and `/health/ready` remain public for monitoring. Research is intentionally disabled until explicitly activated.
 
 ## Research limits and provenance
 - The agent performs at most 3 query variants and 10 new documents per run, with no broker execution.
@@ -118,7 +118,7 @@ New projects: `AlgoTrader.HistoricalIntelligence` and `AlgoTrader.Historical.Smo
 `POST /api/historical/forecast`: provide `symbol`, `category`, `horizonBars`, `asOf`, `target` (macro context), `historicalImpacts` (previously computed outcome labels) and optional `maxAnalogs`. **Do not include outcomes after `asOf`**.
 
 ### Limitations / required next steps
-This extension implements actual temporal joining, event studies, SQLite persistence, nearest-analog matching and scenario distribution calculations. It does **not** yet automatically download decades of verified market quotes, reconstruct historical consensus/vintages, estimate calibrated future-event probabilities, or independently establish trading alpha. Caller must provide legally sourced and adjusted prices, correct market calendars, vetted event timestamps and as-of-safe macro features. The endpoint accepts precomputed outcomes, so production code must add an explicit label-availability timestamp and enforce as-of constraints server-side to eliminate leakage. API historical read endpoints are unauthenticated and should be restricted before public deployment. These are research tools, not trading advice or a production trading system.
+This extension implements actual temporal joining, event studies, SQLite persistence, nearest-analog matching and scenario distribution calculations. It does **not** yet automatically download decades of verified market quotes, reconstruct historical consensus/vintages, estimate calibrated future-event probabilities, or independently establish trading alpha. Caller must provide legally sourced and adjusted prices, correct market calendars, vetted event timestamps and as-of-safe macro features. The endpoint accepts precomputed outcomes, so production code must add an explicit label-availability timestamp and enforce as-of constraints server-side to eliminate leakage. Every `/api/*` route now requires the operator token; health probes remain unauthenticated. These are research tools, not trading advice or a production trading system.
 
 Run `dotnet run --project tests/AlgoTrader.Historical.SmokeTests` after restoring packages. Compilation was not run in the generation environment.
 

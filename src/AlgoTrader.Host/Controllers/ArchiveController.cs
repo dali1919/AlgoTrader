@@ -17,8 +17,13 @@ public sealed class ArchiveController(
         [FromBody] DocumentSnapshot snapshot,
         CancellationToken cancellationToken)
     {
-        await archive.SaveAsync(snapshot, cancellationToken);
-        return Ok(new { snapshot.Id });
+        await archive.SaveAsync(
+            snapshot,
+            cancellationToken);
+        return Ok(new
+        {
+            snapshot.Id
+        });
     }
 
     [HttpPost("gdelt/daily")]

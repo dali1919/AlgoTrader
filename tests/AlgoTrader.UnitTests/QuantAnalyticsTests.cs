@@ -141,6 +141,6 @@ public sealed class QuantAnalyticsTests
         Assert.That(folds, Has.Count.EqualTo(6));
         Assert.That(folds[0].TrainEnd, Is.EqualTo(30));
         Assert.That(folds[0].TestStart, Is.EqualTo(35));
-        Assert.That(folds[1].TestStartInclusive, Is.EqualTo(45));
+        Assert.That(folds[1].TestStart, Is.EqualTo(45));
     }
 }

@@ -44,7 +44,7 @@ public sealed class TradingBacktestTests
             bars,
             new RecordingStrategy(0.5),
             new BacktestSettings(1000, 0, 0),
-            new RiskLimits(maxPositionFraction: 0.5, maxDrawdownStop: 0.1));
+            new RiskLimits(maxPositionFraction: 0.5, maxDrawdownStop: 0.09));
 
         Assert.That(report.Trades.Select(x => x.Side), Is.EqualTo(new[] { "BUY", "SELL" }));
         Assert.That(report.Trades[1].Date, Is.EqualTo(bars[2].Date));

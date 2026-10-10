@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="9b7309a2-48ee-4114-a85a-97c7d0ef00b7" name="LENOVO@DESKTOP-52JLTUJ 2026-10-10 01:43:50" runUser="DESKTOP-52JLTUJ\LENOVO" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-10T01:43:50.6459795+02:00" queuing="2026-10-10T01:43:50.6459803+02:00" start="2026-10-10T01:43:48.2251644+02:00" finish="2026-10-10T01:43:50.6616138+02:00" />
+  <TestSettings name="default" id="37bba0c6-3424-45ff-8099-3212f05e9428">
+    <Deployment runDeploymentRoot="LENOVO_DESKTOP-52JLTUJ_2026-10-10_01_43_50" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="b6295f2e-f1d8-4924-a4c8-7a8c7adbca5b" testId="2438db2a-58d7-5f14-c97d-febd8c14521f" testName="ExtractAsync_InvalidEvidence_ThrowsInvalidDataException" computerName="DESKTOP-52JLTUJ" duration="00:00:00.2277430" startTime="2026-10-10T01:43:50.0371321+02:00" endTime="2026-10-10T01:43:50.2647706+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b6295f2e-f1d8-4924-a4c8-7a8c7adbca5b" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="ExtractAsync_InvalidEvidence_ThrowsInvalidDataException" storage="c:\users\lenovo\onedrive\documents\algotrader\tests\algotrader.unittests\bin\debug\net8.0\algotrader.unittests.dll" id="2438db2a-58d7-5f14-c97d-febd8c14521f">
+      <Execution id="b6295f2e-f1d8-4924-a4c8-7a8c7adbca5b" />
+      <TestMethod codeBase="C:\Users\LENOVO\OneDrive\Documents\AlgoTrader\tests\AlgoTrader.UnitTests\bin\Debug\net8.0\AlgoTrader.UnitTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="AlgoTrader.UnitTests.OpenAiExtractorTests" name="ExtractAsync_InvalidEvidence_ThrowsInvalidDataException" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="2438db2a-58d7-5f14-c97d-febd8c14521f" executionId="b6295f2e-f1d8-4924-a4c8-7a8c7adbca5b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 4.5.0.0: Test execution started&#xD;
+Running all tests in C:\Users\LENOVO\OneDrive\Documents\AlgoTrader\tests\AlgoTrader.UnitTests\bin\Debug\net8.0\AlgoTrader.UnitTests.dll&#xD;
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+NUnit Adapter 4.5.0.0: Test execution complete&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

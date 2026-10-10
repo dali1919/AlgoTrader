@@ -1,0 +1,33 @@
+﻿using System;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using AlgoTrader.Bootstrapper;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Configuration.AddEnvironmentVariables();
+
+// Register core + infrastructure services via the new Bootstrapper project.
+builder.Services.AddAlgoTraderCoreServices(builder.Configuration);
+
+// Presentation-layer registrations (example: presenters) should be done here:
+// builder.Services.AddScoped<ICreateUserBoundary<IResult>, CreateUserPresenter>();
+
+var app = builder.Build();
+
+// Run synchronous/async initialization that cannot be done inside DI registration.
+await app.Services.GetRequiredService<MonthlyDocumentQuota>().InitializeAsync(CancellationToken.None);
+
+// Database bootstrap that needs a DbContextFactory
+await using (var initScope = app.Services.CreateAsyncScope())
+{
+    var factory = initScope.ServiceProvider.GetRequiredService<IDbContextFactory<TradingDbContext>>();
+    await using var tradingDb = await factory.CreateDbContextAsync();
+    await DatabaseBootstrap.InitializeAsync(tradingDb, CancellationToken.None);
+}
+
+// Map endpoints, health checks, etc.
+app.MapHealthChecks(""/health"");
+
+app.Run();

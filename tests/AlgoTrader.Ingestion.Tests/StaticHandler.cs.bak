@@ -1,0 +1,22 @@
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace AlgoTrader.Ingestion.Tests;
+
+internal sealed class StaticHandler : HttpMessageHandler
+{
+    private readonly byte[] _payload;
+
+    public StaticHandler(byte[] payload) => _payload = payload;
+
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+    {
+        var resp = new HttpResponseMessage(System.Net.HttpStatusCode.OK)
+        {
+            Content = new ByteArrayContent(_payload)
+        };
+
+        return Task.FromResult(resp);
+    }
+}

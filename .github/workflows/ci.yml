@@ -22,6 +22,8 @@ jobs:
       - run: dotnet run --project tests/AlgoTrader.HistoricalValidation.Tests/AlgoTrader.HistoricalValidation.Tests.csproj --configuration Release --no-build
       - run: dotnet run --project tests/AlgoTrader.Prediction.SmokeTests/AlgoTrader.Prediction.SmokeTests.csproj --configuration Release --no-build
       - run: dotnet run --project tests/AlgoTrader.Ingestion.Tests --configuration Release --no-build
+      - run: dotnet test tests/AlgoTrader.UnitTests/AlgoTrader.UnitTests.csproj --configuration Release --no-build
+      - run: dotnet test tests/AlgoTrader.IntegrationTests/AlgoTrader.IntegrationTests.csproj --configuration Release --no-build
 
       - name: Verify actual host startup and restart offline
         run: python3 scripts/test-host-startup.py

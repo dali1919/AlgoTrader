@@ -60,7 +60,7 @@ public sealed class DataHubOptions
     {
         return
         [
-            CreateAsset("SPX", "S&P 500", "United States", "USD", "EquityIndex", "^spx"),
+            CreateAsset("SPX", "S&P 500", "United States", "USD", "EquityIndex", "^uslc"),
             CreateAsset("NDX", "Nasdaq-100", "United States", "USD", "EquityIndex", "^ndx"),
             CreateAsset("STOXX600", "STOXX Europe 600", "Europe", "EUR", "EquityIndex", "^sxxp"),
             CreateAsset("NIKKEI225", "Nikkei 225", "Japan", "JPY", "EquityIndex", "^nkx"),

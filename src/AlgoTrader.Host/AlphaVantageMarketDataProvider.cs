@@ -10,8 +10,8 @@ public sealed class AlphaVantageMarketDataProvider(HttpClient http, string apiKe
     private static readonly CultureInfo InvariantCulture = CultureInfo.InvariantCulture;
     private const string DailySeriesProperty = "Time Series (Daily)";
     private static readonly TimeSpan MinimumRequestInterval = TimeSpan.FromSeconds(15);
-    private readonly SemaphoreSlim requestGate = new(1, 1);
-    private DateTimeOffset lastRequestStartedAt = DateTimeOffset.MinValue;
+    private readonly SemaphoreSlim _requestGate = new(1, 1);
+    private DateTimeOffset _lastRequestStartedAt = DateTimeOffset.MinValue;
     private static readonly Regex SupportedSymbol = new(@"^[A-Za-z0-9][A-Za-z0-9.\-]{0,31}$", RegexOptions.Compiled);
 
     public string Name => "AlphaVantage";
@@ -59,21 +59,21 @@ public sealed class AlphaVantageMarketDataProvider(HttpClient http, string apiKe
 
     private async Task<HttpResponseMessage> SendDailyRequestAsync(Uri uri, CancellationToken cancellationToken)
     {
-        await requestGate.WaitAsync(cancellationToken);
+        await _requestGate.WaitAsync(cancellationToken);
         try
         {
-            var delay = MinimumRequestInterval - (DateTimeOffset.UtcNow - lastRequestStartedAt);
+            var delay = MinimumRequestInterval - (DateTimeOffset.UtcNow - _lastRequestStartedAt);
             if (delay > TimeSpan.Zero)
             {
                 await Task.Delay(delay, cancellationToken);
             }
 
-            lastRequestStartedAt = DateTimeOffset.UtcNow;
+            _lastRequestStartedAt = DateTimeOffset.UtcNow;
             return await http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
         }
         finally
         {
-            requestGate.Release();
+            _requestGate.Release();
         }
     }
 

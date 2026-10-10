@@ -20,7 +20,7 @@ public sealed class DataHubOptions
         set;
     } = 20;
 
-    public DateOnly InitialHistoryStart { get; set; } = new(2019, 1, 1);
+    public DateOnly InitialHistoryStart { get; set; } = new(2015, 1, 1);
 
     public string MarketDataProvider
     {

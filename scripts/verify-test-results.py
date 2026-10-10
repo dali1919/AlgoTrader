@@ -46,18 +46,32 @@ if errors:
     raise SystemExit(1)
 
 coverage_reports = list(Path("TestResults/UnitTests").rglob("coverage.cobertura.xml"))
-if len(coverage_reports) != 1:
-    errors.append(f"UnitTests: expected one Cobertura coverage report, found {len(coverage_reports)}")
+if not coverage_reports:
+    errors.append("UnitTests: no Cobertura coverage report was produced")
 else:
     try:
-        coverage = ET.parse(coverage_reports[0]).getroot()
-        covered = int(coverage.attrib.get("lines-covered", "0"))
-        valid = int(coverage.attrib.get("lines-valid", "0"))
-        if valid <= 0:
-            errors.append("UnitTests: coverage report contains no instrumented lines")
+        line_hits = {}
+        for report in coverage_reports:
+            root = ET.parse(report).getroot()
+            for source_class in root.iter():
+                if local_name(source_class.tag) != "class":
+                    continue
+                filename = source_class.attrib.get("filename", "")
+                for line in source_class.iter():
+                    if local_name(line.tag) != "line":
+                        continue
+                    key = (filename, line.attrib.get("number", ""))
+                    hits = int(line.attrib.get("hits", "0"))
+                    line_hits[key] = max(line_hits.get(key, 0), hits)
+
+        if not line_hits:
+            errors.append("UnitTests: coverage reports contain no instrumented lines")
         else:
-            print("UnitTests line coverage: {}/{} ({:.1%}).".format(covered, valid, covered / valid))
-    except (ET.ParseError, ValueError) as error:
+            covered = sum(hits > 0 for hits in line_hits.values())
+            valid = len(line_hits)
+            print("UnitTests line coverage: {}/{} ({:.1%}) across {} report(s).".format(
+                covered, valid, covered / valid, len(coverage_reports)))
+    except (ET.ParseError, ValueError, OSError) as error:
         errors.append(f"UnitTests: invalid coverage report: {error}")
 
 if errors:

@@ -314,10 +314,10 @@ public sealed class PredictionPipelineCoverageTests
                 MinimumExposure: 1));
 
         var association = report.Associations.Single(item => item.Feature == "policy-alert");
-        Assert.That(association.Exposed, Is.GreaterThan(0));
-        Assert.That(association.Control, Is.GreaterThan(0));
+        Assert.That(association.ExposedWindows, Is.GreaterThan(0));
+        Assert.That(association.UnexposedWindows, Is.GreaterThan(0));
         Assert.That(association.ExposedShocks, Is.Zero);
-        Assert.That(association.ControlShocks, Is.Zero);
+        Assert.That(association.UnexposedShocks, Is.Zero);
         Assert.That(association.SmoothedRiskRatio, Is.GreaterThan(0));
     }
 

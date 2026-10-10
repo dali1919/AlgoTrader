@@ -16,7 +16,7 @@ public sealed class QuantRegressionAndStatisticsTests
         Assert.That(result.Beta, Is.EqualTo(1.5).Within(1e-12));
         Assert.That(result.Alpha, Is.EqualTo(0.001).Within(1e-12));
         Assert.That(result.RSquared, Is.EqualTo(1).Within(1e-12));
-        Assert.That(result.ExpectedReturn, Is.EqualTo(0.04 + 1.5 * (market.Average() * 252 - 0.04)).Within(1e-12));
+        Assert.That(result.ExpectedAnnualReturn, Is.EqualTo(0.04 + 1.5 * (market.Average() * 252 - 0.04)).Within(1e-12));
     }
 
     [Test]

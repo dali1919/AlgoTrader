@@ -9,7 +9,9 @@ public sealed class BudgetHealthCheck(IBudgetGuard budgetGuard) : IHealthCheck
     {
         var status = await budgetGuard.GetStatusAsync(cancellationToken);
         if (status.MonthlyLimitUsd <= 0 || status.DailyLimitUsd <= 0)
+        {
             return HealthCheckResult.Unhealthy("Budget limits must be greater than zero.");
+        }
 
         var monthlyUsed = status.SpentMonthUsd + status.ReservedMonthUsd;
         var dailyUsed = status.SpentDayUsd + status.ReservedDayUsd;
@@ -26,9 +28,14 @@ public sealed class BudgetHealthCheck(IBudgetGuard budgetGuard) : IHealthCheck
         };
 
         if (monthlyPercent >= 100m || dailyPercent >= 100m)
+        {
             return HealthCheckResult.Unhealthy("Research budget is exhausted.", data: data);
+        }
+
         if (monthlyPercent >= 80m || dailyPercent >= 80m)
+        {
             return HealthCheckResult.Degraded("Research budget is at least 80% used.", data: data);
+        }
         return HealthCheckResult.Healthy("Research budget is available.", data);
     }
 }

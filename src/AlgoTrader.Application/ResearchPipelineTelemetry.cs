@@ -12,7 +12,11 @@ public static class ResearchPipelineTelemetry
     private static readonly Counter<long> Extracted = Meter.CreateCounter<long>("algotrader.research.documents.extracted");
     private static readonly Counter<long> Skipped = Meter.CreateCounter<long>("algotrader.research.documents.skipped");
     private static readonly Histogram<double> Duration = Meter.CreateHistogram<double>("algotrader.research.pipeline.duration", "ms");
-    private static long _runs, _documents, _extracted, _skipped, _durationTicks;
+    private static long _runs;
+    private static long _documents;
+    private static long _extracted;
+    private static long _skipped;
+    private static long _durationTicks;
 
     public static ActivitySource ActivitySource { get; } = new("AlgoTrader.Research");
 
@@ -38,5 +42,3 @@ public static class ResearchPipelineTelemetry
         Interlocked.Read(ref _skipped),
         TimeSpan.FromTicks(Interlocked.Read(ref _durationTicks)).TotalMilliseconds);
 }
-
-public sealed record ResearchPipelineTelemetrySnapshot(long Runs, long DocumentsProcessed, long DocumentsExtracted, long DocumentsSkipped, double TotalDurationMilliseconds);

@@ -310,6 +310,54 @@ public sealed class PredictionPipelineCoverageTests
     }
 
     [Test]
+    public void DiscoveryLearningRun_FitsWalkForwardModelsOnMaturedSyntheticObservations()
+    {
+        var observations = new List<MarketObservation>();
+        double price = 100;
+        for (int index = 0; index < 300; index++)
+        {
+            if (index > 0)
+            {
+                var dailyReturn = index % 10 == 0 ? -0.10 : 0.001;
+                price *= Math.Exp(dailyReturn);
+            }
+
+            observations.Add(new MarketObservation("AAA", AsOf.AddDays(index - 299), price));
+        }
+
+        var documents = new[]
+        {
+            Document("a", "Inflation pressure increases", "publisher-a", AsOf.AddDays(-290)),
+            Document("b", "Inflation pressure persists", "publisher-b", AsOf.AddDays(-280)),
+            Document("c", "Inflation pressure spreads", "publisher-c", AsOf.AddDays(-270)),
+            Document("d", "Earnings outlook improves", "publisher-d", AsOf.AddDays(-260))
+        };
+        var settings = new LearningSettings(
+            PrecursorDays: 30,
+            ForecastDays: 3,
+            StepDays: 20,
+            MinimumTrainingRows: 30,
+            EmbargoDays: 0,
+            MinimumDocumentFrequency: 3,
+            MaximumFeatures: 8,
+            MinimumTestRows: 5,
+            ShockThreshold: 4,
+            Lookback: 30,
+            MinHistory: 20);
+
+        var report = DiscoveryLearningPipeline.Run(observations, documents, AsOf, settings);
+
+        Assert.That(report.PhaseB, Is.Not.Empty);
+        Assert.That(report.Validation.TrainedModels, Is.GreaterThan(0));
+        Assert.That(report.Comparisons, Has.Length.EqualTo(Enum.GetValues<FeatureSet>().Length));
+        Assert.That(report.Comparisons!.All(comparison => comparison.Validation.Count > 0), Is.True);
+        Assert.That(report.PhaseB.All(point =>
+            point.Probability is >= 0 and <= 1 &&
+            point.AsOf <= AsOf &&
+            point.ModelCutoff <= point.AsOf), Is.True);
+    }
+
+    [Test]
     public void DiscoveryLearningRun_RejectsInvalidSettingsAndMissingMarketHistory()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>

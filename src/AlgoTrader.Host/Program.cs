@@ -27,6 +27,7 @@ internal static class Program
         try
         {
             var builder = WebApplication.CreateBuilder(args);
+            builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: true);
             builder.Configuration.AddEnvironmentVariables();
             builder.Services.Configure<ResearchOptions>(builder.Configuration.GetSection("Research"));
             var settings = builder.Configuration.GetSection("Research").Get<ResearchOptions>() ?? new();
@@ -105,7 +106,7 @@ internal static class Program
             builder.Services.AddSingleton<IMarketDataProvider>(sp =>
                 new AlphaVantageMarketDataProvider(
                     sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"),
-                    Environment.GetEnvironmentVariable("ALPHAVANTAGE_API_KEY") ?? string.Empty));
+                    builder.Configuration["ALPHAVANTAGE_API_KEY"] ?? string.Empty));
             builder.Services.AddSingleton<IMacroDataProvider>(sp =>
                 new FredAlfredMacroDataProvider(
                     sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"),

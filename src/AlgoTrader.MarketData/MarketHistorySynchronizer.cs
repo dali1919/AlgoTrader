@@ -150,10 +150,22 @@ public sealed class MarketHistorySynchronizer(
     {
         foreach (var batch in bars.Chunk(2_000))
         {
-            await marketRepository.UpsertAsync(batch, cancellationToken);
+            var dailyBars = batch
+                .Select(NormalizeDailyBarTimestamp)
+                .ToArray();
+            await marketRepository.UpsertAsync(dailyBars, cancellationToken);
             await historicalStore.UpsertBarsAsync(
-                batch.Select(bar => new HistoricalBar(bar.Symbol, bar.TimestampUtc, bar.Close)),
+                dailyBars.Select(bar => new HistoricalBar(bar.Symbol, bar.TimestampUtc, bar.Close)),
                 cancellationToken);
         }
+    }
+
+    private static MarketBarInput NormalizeDailyBarTimestamp(MarketBarInput bar)
+    {
+        var sessionDate = DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime);
+        var canonicalTimestamp = new DateTimeOffset(
+            sessionDate.ToDateTime(TimeOnly.MaxValue),
+            TimeSpan.Zero);
+        return bar with { TimestampUtc = canonicalTimestamp };
     }
 }

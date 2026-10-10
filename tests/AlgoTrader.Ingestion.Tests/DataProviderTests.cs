@@ -328,24 +328,43 @@ public sealed class DataProviderTests
     }
 
     [Test]
-    public void AlphaVantageIntradayParser_ParsesLatestBars()
+    public async Task AlphaVantageWeeklyHistory_UsesWeeklyEndpointAndParsesOhlcv()
     {
         const string json = """
             {
-              "Time Series (5min)": {
-                "2024-01-02 15:00:00": {
+              "Weekly Time Series": {
+                "2024-01-05": {
                   "1. open": "100",
                   "2. high": "102",
                   "3. low": "99",
                   "4. close": "101",
-                  "5. volume": "500"
+                  "5. volume": "5000"
                 }
               }
             }
             """;
-        using var document = System.Text.Json.JsonDocument.Parse(json);
-        var bars = AlphaVantageIntradayProvider.ParseResponse(document.RootElement, "SPX", "5min");
+        var handler = new CapturingHandler(json);
+        using var client = new HttpClient(handler);
+        var provider = new AlphaVantageWeeklyProvider(client, "test-key");
+        var asset = new MarketDataAsset(
+            "SPX",
+            "S&P 500 proxy",
+            "USD",
+            "US",
+            "EquityETFProxy",
+            new Dictionary<string, string> { ["AlphaVantage"] = "SPY" });
+
+        var bars = await provider.GetWeeklyBarsAsync(asset, CancellationToken.None);
+
+        Assert.That(handler.RequestUri!.Host, Is.EqualTo("www.alphavantage.co"));
+        Assert.That(handler.RequestUri.Query, Does.Contain("function=TIME_SERIES_WEEKLY"));
+        Assert.That(handler.RequestUri.Query, Does.Contain("symbol=SPY"));
+        Assert.That(handler.RequestUri.Query, Does.Not.Contain("interval="));
+        Assert.That(bars.Single().Symbol, Is.EqualTo("SPX"));
         Assert.That(bars.Single().Close, Is.EqualTo(101));
+        Assert.That(bars.Single().Volume, Is.EqualTo(5000));
+        Assert.That(bars.Single().TimestampUtc, Is.EqualTo(
+            new DateTimeOffset(2024, 1, 5, 23, 0, 0, TimeSpan.Zero)));
     }
 
     private sealed class CapturingHandler(string json) : HttpMessageHandler

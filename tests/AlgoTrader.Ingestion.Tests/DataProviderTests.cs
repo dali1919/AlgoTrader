@@ -368,22 +368,11 @@ public sealed class DataProviderTests
         }
     }
 
-    private static class DateParser
+    private sealed class DateParser : BenchmarkControllerBase
     {
         public static bool TryParse(string? value, DateOnly defaultValue, out DateOnly date)
         {
-            return DateParserController.TryParseQueryDate(value, defaultValue, out date);
-        }
-    }
-
-    private sealed class DateParserController : BenchmarkControllerBase
-    {
-        public static bool TryParseQueryDate(
-            string? value,
-            DateOnly defaultValue,
-            out DateOnly date)
-        {
-            return BenchmarkControllerBase.TryParseQueryDate(value, defaultValue, out date);
+            return TryParseQueryDate(value, defaultValue, out date);
         }
     }
 

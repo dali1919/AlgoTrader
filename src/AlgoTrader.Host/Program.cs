@@ -87,7 +87,20 @@ internal static class Program
                 c.Timeout = TimeSpan.FromSeconds(45);
                 c.DefaultRequestHeaders.UserAgent.ParseAdd("AlgoTrader-DataHub/1.0 (research)");
             }).AddHttpMessageHandler(() => new SafeGetRetryHandler());
-            builder.Services.AddSingleton(sp => new ExternalDataHub(sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"), dataHubOptions, sp.GetRequiredService<HistoricalSqliteStore>(), sp.GetRequiredService<AdoMarketBarRepository>(), sp.GetRequiredService<ILogger<ExternalDataHub>>()));
+            builder.Services.AddSingleton<IMarketDataProvider>(sp =>
+                new StooqMarketDataProvider(sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub")));
+            builder.Services.AddSingleton<IMacroDataProvider>(_ =>
+                new FredAlfredMacroDataProvider(
+                    _.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"),
+                    Environment.GetEnvironmentVariable("FRED_API_KEY") ?? string.Empty));
+            builder.Services.AddSingleton(sp => new ExternalDataHub(
+                sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"),
+                dataHubOptions,
+                sp.GetServices<IMarketDataProvider>(),
+                sp.GetServices<IMacroDataProvider>(),
+                sp.GetRequiredService<HistoricalSqliteStore>(),
+                sp.GetRequiredService<AdoMarketBarRepository>(),
+                sp.GetRequiredService<ILogger<ExternalDataHub>>()));
             builder.Services.AddHostedService<DataHubWorker>();
             // Public historical documentary adapters, disabled until an operator explicitly invokes the protected API.
             builder.Services.AddSingleton(sp => new HistoricalDocumentAdapters(sp.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"), industrialConnection, sp.GetRequiredService<ILogger<HistoricalDocumentAdapters>>()));

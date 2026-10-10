@@ -10,9 +10,18 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
 
-public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, HistoricalSqliteStore historical, AdoMarketBarRepository market, ILogger<ExternalDataHub> log)
+public sealed class ExternalDataHub(
+    HttpClient http,
+    DataHubOptions options,
+    IEnumerable<IMarketDataProvider> marketDataProviders,
+    IEnumerable<IMacroDataProvider> macroDataProviders,
+    HistoricalSqliteStore historical,
+    AdoMarketBarRepository market,
+    ILogger<ExternalDataHub> log)
 {
     private readonly SemaphoreSlim _syncGate = new(1, 1);
+    private readonly IMarketDataProvider _marketDataProvider = ResolveProvider(marketDataProviders, options.MarketDataProvider);
+    private readonly IMacroDataProvider _macroDataProvider = ResolveProvider(macroDataProviders, options.MacroDataProvider);
     private static readonly CultureInfo _inv = CultureInfo.InvariantCulture;
     public async Task InitializeAsync(string connection, CancellationToken cancellationToken)
     {
@@ -40,21 +49,31 @@ public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, His
         int bars = 0, macro = 0, news = 0;
         try
         {
-            if (options.MaxAssets is < 1 or > 500 || options.StooqSymbols.Length > options.MaxAssets || options.StooqSymbols.Distinct(StringComparer.OrdinalIgnoreCase).Count() != options.StooqSymbols.Length)
-            {
-                throw new InvalidOperationException("Invalid asset universe or MaxAssets");
-            }
+            options.Validate();
 
-            foreach (var symbol in options.StooqSymbols)
+            foreach (var asset in options.Assets)
             {
                 try
                 {
-                    bars += await ImportStooqAsync(symbol, cancellationToken);
+                    var providerSymbol = GetProviderSymbol(asset, options.MarketDataProvider);
+                    var importedBars = await _marketDataProvider.GetDailyBarsAsync(asset.Symbol, providerSymbol, cancellationToken);
+                    foreach (var chunk in importedBars.Chunk(2000))
+                    {
+                        bars += await market.UpsertAsync(chunk, cancellationToken);
+                    }
+
+                    var historicalBars = importedBars
+                        .Select(bar => new HistoricalBar(bar.Symbol, bar.TimestampUtc, bar.Close))
+                        .ToArray();
+                    foreach (var chunk in historicalBars.Chunk(2000))
+                    {
+                        await historical.UpsertBarsAsync(chunk, cancellationToken);
+                    }
                 }
                 catch (Exception e) when (e is not OperationCanceledException)
                 {
-                    log.LogWarning(e, "Market ingestion failed for {Symbol}", symbol);
-                    errors.Add($"Stooq {symbol}: {e.Message}");
+                    log.LogWarning(e, "Market ingestion failed for {Asset} from {Provider}", asset.Symbol, options.MarketDataProvider);
+                    errors.Add($"{options.MarketDataProvider} {asset.Symbol}: {e.Message}");
                 }
             }
 
@@ -62,12 +81,13 @@ public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, His
             {
                 try
                 {
-                    macro += await ImportFredAsync(connection, series, cancellationToken);
+                    var observations = await _macroDataProvider.GetObservationsAsync(series, cancellationToken);
+                    macro += await PersistMacroObservationsAsync(connection, observations, cancellationToken);
                 }
                 catch (Exception e) when (e is not OperationCanceledException)
                 {
-                    log.LogWarning(e, "Macro ingestion failed for {Series}", series);
-                    errors.Add($"FRED {series}: {e.Message}");
+                    log.LogWarning(e, "Macro ingestion failed for {Series} from {Provider}", series, options.MacroDataProvider);
+                    errors.Add($"{options.MacroDataProvider} {series}: {e.Message}");
                 }
             }
 
@@ -92,126 +112,73 @@ public sealed class ExternalDataHub(HttpClient http, DataHubOptions options, His
         }
     }
 
-    private async Task<int> ImportStooqAsync(string symbol, CancellationToken cancellationToken)
+    private static string GetProviderSymbol(DataHubAssetOptions asset, string providerName)
     {
-        if (!System.Text.RegularExpressions.Regex.IsMatch(symbol, @"^\^?[a-zA-Z0-9.\-]{1,24}$"))
+        var mapping = asset.ProviderSymbols.FirstOrDefault(entry =>
+            string.Equals(entry.Key, providerName, StringComparison.OrdinalIgnoreCase));
+        if (string.IsNullOrWhiteSpace(mapping.Value))
         {
-            throw new ArgumentException("Invalid symbol");
+            throw new InvalidOperationException($"No symbol mapping is configured for provider {providerName}");
         }
 
-        var url = $"https://stooq.com/q/d/l/?s={Uri.EscapeDataString(symbol)}&i=d";
-        using var response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
-        response.EnsureSuccessStatusCode();
-        var csv = await response.Content.ReadAsStringAsync(cancellationToken);
-        var lines = csv.Split('\n', StringSplitOptions.RemoveEmptyEntries);
-        if (lines.Length < 2 || !lines[0].StartsWith("Date,Open,High,Low,Close,Volume", StringComparison.OrdinalIgnoreCase))
-        {
-            throw new InvalidDataException("Unexpected Stooq CSV format");
-        }
-
-        var parsed = new List<MarketBarInput>();
-        var historicalBars = new List<HistoricalBar>();
-        foreach (var line in lines.Skip(1))
-        {
-            var cells = line.Trim().Split(',');
-            if (cells.Length < 6)
-            {
-                continue;
-            }
-
-            if (!DateTime.TryParseExact(cells[0], "yyyy-MM-dd", _inv, DateTimeStyles.None, out var day))
-            {
-                continue;
-            }
-
-            if (!double.TryParse(cells[1], NumberStyles.Float, _inv, out var o) || !double.TryParse(cells[2], NumberStyles.Float, _inv, out var h) || !double.TryParse(cells[3], NumberStyles.Float, _inv, out var l) || !double.TryParse(cells[4], NumberStyles.Float, _inv, out var c) || !double.TryParse(cells[5], NumberStyles.Float, _inv, out var v))
-            {
-                continue;
-            }
-
-            if (!new[]
-            {
-                o,
-                h,
-                l,
-                c,
-                v
-            }.All(double.IsFinite) || c <= 0 || o <= 0 || h < Math.Max(o, c) || l > Math.Min(o, c) || l <= 0 || v < 0)
-            {
-                continue;
-            }
-
-            // Daily bars are dated by trading session, NOT assumed to be available at midnight.
-            var timestamp = new DateTimeOffset(day.Date.AddHours(23), TimeSpan.Zero);
-            if (timestamp > DateTimeOffset.UtcNow)
-            {
-                continue;
-            }
-
-            parsed.Add(new(symbol.ToUpperInvariant(), timestamp, o, h, l, c, v));
-            historicalBars.Add(new(symbol.ToUpperInvariant(), timestamp, c));
-        }
-
-        foreach (var chunk in parsed.Chunk(2000))
-        {
-            await market.UpsertAsync(chunk, cancellationToken);
-        }
-
-        foreach (var chunk in historicalBars.Chunk(2000))
-        {
-            await historical.UpsertBarsAsync(chunk, cancellationToken);
-        }
-
-        return parsed.Count;
+        return mapping.Value;
     }
 
-    private async Task<int> ImportFredAsync(string connection, string series, CancellationToken cancellationToken)
+    private static TProvider ResolveProvider<TProvider>(IEnumerable<TProvider> providers, string providerName)
+        where TProvider : IDataProvider
     {
-        if (!System.Text.RegularExpressions.Regex.IsMatch(series, @"^[A-Z0-9_]{2,32}$"))
+        var matches = providers
+            .Where(provider => string.Equals(provider.Name, providerName, StringComparison.OrdinalIgnoreCase))
+            .ToArray();
+        return matches.Length switch
         {
-            throw new ArgumentException("Invalid series");
-        }
+            1 => matches[0],
+            0 => throw new InvalidOperationException($"No data provider named {providerName} is registered"),
+            _ => throw new InvalidOperationException($"More than one data provider named {providerName} is registered")
+        };
+    }
 
-        var url = $"https://fred.stlouisfed.org/graph/fredgraph.csv?id={Uri.EscapeDataString(series)}";
-        using var response = await http.GetAsync(url, cancellationToken);
-        response.EnsureSuccessStatusCode();
-        var csv = await response.Content.ReadAsStringAsync(cancellationToken);
-        var lines = csv.Split('\n', StringSplitOptions.RemoveEmptyEntries);
-        if (lines.Length == 0 || !lines[0].Contains(series, StringComparison.OrdinalIgnoreCase))
-        {
-            throw new InvalidDataException("Unexpected FRED CSV format");
-        }
-
+    private static async Task<int> PersistMacroObservationsAsync(
+        string connection,
+        IReadOnlyList<MacroDataObservation> observations,
+        CancellationToken cancellationToken)
+    {
         await using var db = new SqliteConnection(connection);
         await db.OpenAsync(cancellationToken);
-        await using var tx = await db.BeginTransactionAsync(cancellationToken);
-        await using var cmd = db.CreateCommand();
-        cmd.Transaction = (SqliteTransaction)tx;
-        cmd.CommandText = "INSERT INTO macro_vintages(series,observation_date,value,available_at,source) VALUES($s,$d,$v,$a,'FRED-current-snapshot'); INSERT INTO external_macro_observations(series,observation_date,value,ingested_at_utc) VALUES($s,$d,$v,$a) ON CONFLICT(series,observation_date) DO UPDATE SET value=excluded.value,ingested_at_utc=excluded.ingested_at_utc";
-        var s = cmd.Parameters.Add("$s", SqliteType.Text);
-        var d = cmd.Parameters.Add("$d", SqliteType.Text);
-        var v = cmd.Parameters.Add("$v", SqliteType.Real);
-        var a = cmd.Parameters.Add("$a", SqliteType.Text);
-        cmd.Prepare();
-        int count = 0;
-        foreach (var line in lines.Skip(1))
-        {
-            var cells = line.Trim().Split(',');
-            if (cells.Length != 2 || !DateOnly.TryParseExact(cells[0], "yyyy-MM-dd", _inv, DateTimeStyles.None, out var date) || !double.TryParse(cells[1], NumberStyles.Float, _inv, out var value) || !double.IsFinite(value))
-            {
-                continue;
-            }
+        await using var transaction = await db.BeginTransactionAsync(cancellationToken);
+        await using var command = db.CreateCommand();
+        command.Transaction = (SqliteTransaction)transaction;
+        command.CommandText = """
+            INSERT OR IGNORE INTO macro_vintages(series, observation_date, value, available_at, source)
+            VALUES($series, $date, $value, $available, $source);
+            INSERT INTO external_macro_observations(series, observation_date, value, ingested_at_utc)
+            VALUES($series, $date, $value, $ingested)
+            ON CONFLICT(series, observation_date) DO UPDATE SET
+                value = excluded.value,
+                ingested_at_utc = excluded.ingested_at_utc;
+            """;
+        var seriesParameter = command.Parameters.Add("$series", SqliteType.Text);
+        var dateParameter = command.Parameters.Add("$date", SqliteType.Text);
+        var valueParameter = command.Parameters.Add("$value", SqliteType.Real);
+        var availableParameter = command.Parameters.Add("$available", SqliteType.Text);
+        var sourceParameter = command.Parameters.Add("$source", SqliteType.Text);
+        var ingestedParameter = command.Parameters.Add("$ingested", SqliteType.Text);
+        var ingestedAt = DateTimeOffset.UtcNow.ToString("O", _inv);
+        command.Prepare();
 
-            s.Value = series;
-            d.Value = date.ToString("yyyy-MM-dd", _inv);
-            v.Value = value;
-            a.Value = DateTimeOffset.UtcNow.ToString("O");
-            await cmd.ExecuteNonQueryAsync(cancellationToken);
-            count++;
+        foreach (var observation in observations)
+        {
+            seriesParameter.Value = observation.Series;
+            dateParameter.Value = observation.ObservationDate.ToString("yyyy-MM-dd", _inv);
+            valueParameter.Value = observation.Value;
+            availableParameter.Value = observation.AvailableAtUtc.ToString("O", _inv);
+            sourceParameter.Value = observation.Source;
+            ingestedParameter.Value = ingestedAt;
+            await command.ExecuteNonQueryAsync(cancellationToken);
         }
 
-        await tx.CommitAsync(cancellationToken);
-        return count;
+        await transaction.CommitAsync(cancellationToken);
+        return observations.Count;
     }
 
     private async Task<int> ImportGdeltAsync(string connection, string query, CancellationToken cancellationToken)

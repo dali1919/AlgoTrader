@@ -15,8 +15,8 @@
 3. Set a strong `ALGOTRADER_ADMIN_TOKEN` in environment variables.
 4. In `src/AlgoTrader.Host/appsettings.json`, configure `DataHub:StooqSymbols`, `DataHub:FredSeries`, `DataHub:NewsQueries`. `DataHub:Enabled` defaults to **false**.
 5. `dotnet run --project src/AlgoTrader.Host`
-6. Trigger `POST http://localhost:5080/api/data/sync` with `X-Admin-Token` header. This performs external HTTP requests; there are no API keys for these three public endpoints, but provider restrictions may apply.
-7. Read `GET /api/data/news?limit=20`, `GET /api/market/bars/SPY.US?from=2020-01-01T00:00:00Z&to=2026-01-01T00:00:00Z`.
+6. All `/api/*` routes require `X-Admin-Token` matching `ALGOTRADER_ADMIN_TOKEN`. Trigger `POST http://localhost:5080/api/data/sync` with that header. This performs external HTTP requests; there are no API keys for these three public endpoints, but provider restrictions may apply.
+7. Read `GET /api/data/news?limit=20` and `GET /api/market/bars/SPY.US?from=2020-01-01T00:00:00Z&to=2026-01-01T00:00:00Z` with the same header. `/health/live` and `/health/ready` remain available without authentication.
 8. Populate historical event records with independently verified occurrence and **first-known** timestamps, and sufficiently long benchmark bars. Then request:
 
 ```json

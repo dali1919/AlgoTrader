@@ -31,4 +31,10 @@
     <ProjectReference Include="..\..\src\AlgoTrader.Infrastructure\AlgoTrader.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AlgoTrader.Quant\AlgoTrader.Quant.csproj" />
+    <ProjectReference Include="..\..\src\AlgoTrader.Trading\AlgoTrader.Trading.csproj" />
+    <ProjectReference Include="..\..\src\AlgoTrader.HistoricalIntelligence\AlgoTrader.HistoricalIntelligence.csproj" />
+  </ItemGroup>
+
 </Project>

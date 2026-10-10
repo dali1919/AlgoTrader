@@ -94,6 +94,7 @@ internal static class Program
             builder.Services.AddHostedService<ResearchWorker>();
             // V6: public-data adapters are opt-in and read-only. DataHub uses the same transactional OHLCV store.
             var dataHubOptions = builder.Configuration.GetSection("DataHub").Get<DataHubOptions>() ?? new();
+            dataHubOptions.ApplyDefaults();
             builder.Services.AddSingleton(dataHubOptions);
             builder.Services.AddHttpClient("data-hub", c =>
             {

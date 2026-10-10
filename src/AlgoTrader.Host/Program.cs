@@ -43,7 +43,20 @@ internal static class Program
                 .AddCheck<BudgetHealthCheck>("budget");
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen(options =>
-                options.SwaggerDoc("v1", new OpenApiInfo { Title = "AlgoTrader API", Version = "v1" }));
+            {
+                options.SwaggerDoc("v1", new OpenApiInfo { Title = "AlgoTrader API", Version = "v1" });
+                options.AddSecurityDefinition("AdminToken", new OpenApiSecurityScheme
+                {
+                    Description = "Admin API key. Enter the value of ALGOTRADER_ADMIN_TOKEN without a Bearer prefix.",
+                    Name = "X-Admin-Token",
+                    In = ParameterLocation.Header,
+                    Type = SecuritySchemeType.ApiKey
+                });
+                options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+                {
+                    [new OpenApiSecuritySchemeReference("AdminToken", document)] = []
+                });
+            });
             builder.Logging.AddJsonConsole(o => o.IncludeScopes = true);
             var db = new SqliteStore(settings.DatabasePath)
             {

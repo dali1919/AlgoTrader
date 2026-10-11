@@ -18,7 +18,7 @@ public sealed class FedRssDocumentSynchronizer(
     ILogger<FedRssDocumentSynchronizer> log)
 {
     private const int MaximumFeedBytes = 2_000_000;
-    private const string ExtractorVersion = "fed-rss-v2";
+    private const string ExtractorVersion = "fed-rss-v3";
     private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
     private readonly SemaphoreSlim _syncGate = new(1, 1);
 
@@ -165,14 +165,26 @@ public sealed class FedRssDocumentSynchronizer(
 
         if (fetch.NotModified && existing is not null)
         {
-            await UpdateFetchMetadataAsync(
+            var documentType = GetDocumentType(item, isAsset: false, assetLabel: null);
+            var repairedText = CleanFedText(existing.Text, item.Title);
+            var repaired = await PersistDocumentAsync(
                 existing.Id,
+                item.SourceUrl,
+                item.Title,
+                item.PublishedAt,
+                repairedText,
+                documentType,
+                existing.ExtractionStatus,
+                parentDocumentId: null,
                 fetch.EntityTag ?? existing.EntityTag,
                 fetch.LastModified ?? existing.LastModified,
-                DateTimeOffset.UtcNow,
+                fetchedAt,
                 cancellationToken);
 
-            unchangedDocuments++;
+            refreshedDocuments += repaired.Changed ? 1 : 0;
+            unchangedDocuments += repaired.Changed ? 0 : 1;
+            partialDocuments += existing.ExtractionStatus is "partial" or "landing_page_only" ? 1 : 0;
+            failedDocuments += existing.ExtractionStatus == "failed" ? 1 : 0;
             foreach (var link in await ReadStoredAssetsAsync(existing.Id, cancellationToken))
             {
                 var assetResult = await ProcessAssetAsync(item, existing.Id, link, cancellationToken);
@@ -297,8 +309,19 @@ public sealed class FedRssDocumentSynchronizer(
 
         if (fetch.NotModified && existing is not null)
         {
-            await UpdateFetchMetadataAsync(
+            var title = string.IsNullOrWhiteSpace(link.Label)
+                ? $"{parent.Title} — {assetType}"
+                : $"{parent.Title} — {link.Label}";
+            var cleanedText = CleanFedText(existing.Text, title);
+            var repaired = await PersistDocumentAsync(
                 existing.Id,
+                link.Url,
+                title,
+                parent.PublishedAt,
+                cleanedText,
+                assetType,
+                existing.ExtractionStatus,
+                parentId,
                 fetch.EntityTag ?? existing.EntityTag,
                 fetch.LastModified ?? existing.LastModified,
                 fetchedAt,
@@ -307,11 +330,19 @@ public sealed class FedRssDocumentSynchronizer(
                 parentId,
                 link,
                 assetType,
-                "complete",
-                existing.ContentHash,
+                existing.ExtractionStatus,
+                repaired.ContentHash,
                 fetchedAt,
                 cancellationToken);
-            return new(0, 0, 1, 0, 0, 0, 0, errors);
+            return new(
+                0,
+                repaired.Changed ? 1 : 0,
+                repaired.Changed ? 0 : 1,
+                1,
+                existing.ExtractionStatus is "partial" or "failed" ? 1 : 0,
+                existing.ExtractionStatus == "failed" ? 1 : 0,
+                0,
+                errors);
         }
 
         var hasText = fetch.Success && !string.IsNullOrWhiteSpace(fetch.Text);
@@ -503,7 +534,8 @@ public sealed class FedRssDocumentSynchronizer(
         await db.OpenAsync(cancellationToken);
         await using var command = db.CreateCommand();
         command.CommandText = """
-            SELECT id, text, content_hash, etag, last_modified
+            SELECT id, text, content_hash, etag, last_modified,
+                   extraction_status, document_type, parent_document_id
             FROM historical_documents
             WHERE provider = 'fed-rss' AND source_url = $url
             LIMIT 1;
@@ -520,7 +552,10 @@ public sealed class FedRssDocumentSynchronizer(
             reader.GetString(1),
             reader.GetString(2),
             reader.IsDBNull(3) ? null : reader.GetString(3),
-            reader.IsDBNull(4) ? null : ParseTimestamp(reader.GetString(4)));
+            reader.IsDBNull(4) ? null : ParseTimestamp(reader.GetString(4)),
+            reader.IsDBNull(5) ? "partial" : reader.GetString(5),
+            reader.IsDBNull(6) ? "announcement" : reader.GetString(6),
+            reader.IsDBNull(7) ? null : reader.GetString(7));
     }
 
     private async Task<IReadOnlyList<WebDocumentLink>> ReadStoredAssetsAsync(
@@ -574,7 +609,13 @@ public sealed class FedRssDocumentSynchronizer(
         var existing = await FindExistingAsync(db, transaction, sourceUrl, cancellationToken);
         var documentId = existing?.Id ?? id;
         var inserted = existing is null;
-        var changed = inserted || !string.Equals(existing!.ContentHash, hash, StringComparison.Ordinal);
+        var contentChanged = inserted
+            || !string.Equals(existing!.ContentHash, hash, StringComparison.Ordinal);
+        var metadataChanged = !inserted
+            && (existing!.ExtractionStatus != status
+                || existing.DocumentType != documentType
+                || !string.Equals(existing.ParentDocumentId, parentDocumentId, StringComparison.Ordinal));
+        var changed = contentChanged || metadataChanged;
 
         await using (var command = db.CreateCommand())
         {
@@ -617,7 +658,7 @@ public sealed class FedRssDocumentSynchronizer(
             await command.ExecuteNonQueryAsync(cancellationToken);
         }
 
-        if (changed)
+        if (contentChanged)
         {
             await using var version = db.CreateCommand();
             version.Transaction = transaction;
@@ -648,7 +689,8 @@ public sealed class FedRssDocumentSynchronizer(
         await using var command = db.CreateCommand();
         command.Transaction = transaction;
         command.CommandText = """
-            SELECT id, text, content_hash, etag, last_modified
+            SELECT id, text, content_hash, etag, last_modified,
+                   extraction_status, document_type, parent_document_id
             FROM historical_documents
             WHERE provider = 'fed-rss' AND source_url = $url
             LIMIT 1;
@@ -665,7 +707,10 @@ public sealed class FedRssDocumentSynchronizer(
             reader.GetString(1),
             reader.GetString(2),
             reader.IsDBNull(3) ? null : reader.GetString(3),
-            reader.IsDBNull(4) ? null : ParseTimestamp(reader.GetString(4)));
+            reader.IsDBNull(4) ? null : ParseTimestamp(reader.GetString(4)),
+            reader.IsDBNull(5) ? "partial" : reader.GetString(5),
+            reader.IsDBNull(6) ? "announcement" : reader.GetString(6),
+            reader.IsDBNull(7) ? null : reader.GetString(7));
     }
 
     private async Task PersistAssetLinkAsync(
@@ -819,6 +864,11 @@ public sealed class FedRssDocumentSynchronizer(
         string? assetLabel)
     {
         var value = $"{assetLabel} {item.Title} {item.SourceUrl}".ToLowerInvariant();
+        if (!isAsset && item.SourceUrl.Contains("/newsevents/speech/", StringComparison.OrdinalIgnoreCase))
+        {
+            return "speech";
+        }
+
         if (value.Contains("projection", StringComparison.Ordinal))
         {
             return "projections";
@@ -827,11 +877,6 @@ public sealed class FedRssDocumentSynchronizer(
         if (value.Contains("minutes", StringComparison.Ordinal))
         {
             return "minutes";
-        }
-
-        if (!isAsset && item.SourceUrl.Contains("/speech/", StringComparison.OrdinalIgnoreCase))
-        {
-            return "speech";
         }
 
         if (value.Contains("statement", StringComparison.Ordinal))
@@ -853,7 +898,7 @@ public sealed class FedRssDocumentSynchronizer(
     private static string CleanFedText(string value, string title)
     {
         const string javascriptNotice = "Please enable JavaScript if it is disabled in your browser or access the information through the links provided below.";
-        var text = value;
+        var text = value.Replace("\uFEFF", string.Empty, StringComparison.Ordinal);
         var noticeIndex = text.IndexOf(javascriptNotice, StringComparison.OrdinalIgnoreCase);
         if (noticeIndex >= 0)
         {
@@ -868,11 +913,71 @@ public sealed class FedRssDocumentSynchronizer(
             .Replace("\r", string.Empty, StringComparison.Ordinal)
             .Split('\n', StringSplitOptions.RemoveEmptyEntries)
             .Select(line => string.Join(' ', line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)))
-            .Where(line => line.Length > 0)
-            .Where(line => !string.Equals(line, "Share", StringComparison.OrdinalIgnoreCase))
-            .Where(line => !line.StartsWith("For media inquiries", StringComparison.OrdinalIgnoreCase));
+            .Where(line => line.Length > 0);
+        var cleanedLines = new List<string>();
+        var skipLastUpdateValue = false;
+        foreach (var line in lines)
+        {
+            if (skipLastUpdateValue)
+            {
+                skipLastUpdateValue = false;
+                continue;
+            }
 
-        return string.Join("\n", lines);
+            if (IsFedBoilerplateLine(line))
+            {
+                skipLastUpdateValue = string.Equals(line, "Last Update:", StringComparison.OrdinalIgnoreCase);
+                continue;
+            }
+
+            cleanedLines.Add(line);
+        }
+
+        return string.Join("\n", cleanedLines).Trim();
+    }
+
+    private static bool IsFedBoilerplateLine(string line)
+    {
+        return line.Equals("Skip to main content", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("An official website of the United States Government", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Official websites use .gov", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("A .gov website belongs to an official government organization in the United States.", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Secure .gov websites use HTTPS", StringComparison.OrdinalIgnoreCase)
+            || line.StartsWith("A lock ( Lock Locked padlock icon )", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Back to Home", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Board of Governors of the Federal Reserve System", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Stay Connected", StringComparison.OrdinalIgnoreCase)
+            || line.StartsWith("Federal Reserve Facebook Page", StringComparison.OrdinalIgnoreCase)
+            || line.StartsWith("Federal Reserve Instagram Page", StringComparison.OrdinalIgnoreCase)
+            || line.StartsWith("Federal Reserve YouTube Page", StringComparison.OrdinalIgnoreCase)
+            || line.StartsWith("Federal Reserve Flickr Page", StringComparison.OrdinalIgnoreCase)
+            || line.StartsWith("Federal Reserve LinkedIn Page", StringComparison.OrdinalIgnoreCase)
+            || line.StartsWith("Federal Reserve Threads Page", StringComparison.OrdinalIgnoreCase)
+            || line.StartsWith("Federal Reserve X Page", StringComparison.OrdinalIgnoreCase)
+            || line.StartsWith("Federal Reserve Bluesky Page", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Subscribe to RSS", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Subscribe to Email", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Recent Postings", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Calendar", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Publications", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Site Map", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("A-Z index", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Careers", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("FAQs", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Videos", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Contact", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Search", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Advanced", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Toggle Dropdown Menu", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Sections", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Search Submit Button", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Home", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Monetary Policy", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Meeting calendars and information", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Back to Top", StringComparison.OrdinalIgnoreCase)
+            || line.StartsWith("Last Update:", StringComparison.OrdinalIgnoreCase)
+            || line.StartsWith("For media inquiries", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Share", StringComparison.OrdinalIgnoreCase);
     }
 
     private static string StripMarkup(string value)
@@ -928,7 +1033,10 @@ public sealed class FedRssDocumentSynchronizer(
         string Text,
         string ContentHash,
         string? EntityTag,
-        DateTimeOffset? LastModified);
+        DateTimeOffset? LastModified,
+        string ExtractionStatus,
+        string DocumentType,
+        string? ParentDocumentId);
 
     private sealed record PersistResult(string Id, bool Inserted, bool Changed, string ContentHash);
 

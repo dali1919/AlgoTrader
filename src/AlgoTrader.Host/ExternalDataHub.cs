@@ -100,7 +100,7 @@ public sealed class ExternalDataHub(
             try
             {
                 var fedResult = await fedRssSynchronizer.SynchronizeAsync(cancellationToken);
-                fedDocuments = fedResult.NewDocuments;
+                fedDocuments = fedResult.NewDocuments + fedResult.RefreshedDocuments;
                 errors.AddRange(fedResult.Errors);
             }
             catch (Exception exception) when (exception is not OperationCanceledException)

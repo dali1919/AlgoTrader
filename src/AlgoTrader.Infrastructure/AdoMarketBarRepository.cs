@@ -10,8 +10,23 @@ public sealed class AdoMarketBarRepository(
     ILogger<AdoMarketBarRepository> log)
 {
     // Single writer transaction and prepared parameterized command. SQLite WAL permits concurrent readers.
-    public async Task<int> UpsertAsync(
+    public Task<int> UpsertAsync(
         IReadOnlyList<MarketBarInput> bars,
+        CancellationToken cancellationToken)
+    {
+        return WriteBarsAsync(bars, insertOnly: false, cancellationToken);
+    }
+
+    public Task<int> InsertMissingAsync(
+        IReadOnlyList<MarketBarInput> bars,
+        CancellationToken cancellationToken)
+    {
+        return WriteBarsAsync(bars, insertOnly: true, cancellationToken);
+    }
+
+    private async Task<int> WriteBarsAsync(
+        IReadOnlyList<MarketBarInput> bars,
+        bool insertOnly,
         CancellationToken cancellationToken)
     {
         if (bars.Count > 100_000)
@@ -33,19 +48,27 @@ public sealed class AdoMarketBarRepository(
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         command.Transaction = (SqliteTransaction)transaction;
-        command.CommandText = """
-            INSERT INTO MarketBars (
-                Symbol, TimestampUtc, Open, High, Low, Close, Volume, Provider)
-            VALUES (
-                $symbol, $timestamp, $open, $high, $low, $close, $volume, $provider)
-            ON CONFLICT(Symbol, TimestampUtc) DO UPDATE SET
-                Open = excluded.Open,
-                High = excluded.High,
-                Low = excluded.Low,
-                Close = excluded.Close,
-                Volume = excluded.Volume,
-                Provider = excluded.Provider;
-            """;
+        command.CommandText = insertOnly
+            ? """
+                INSERT INTO MarketBars (
+                    Symbol, TimestampUtc, Open, High, Low, Close, Volume, Provider)
+                VALUES (
+                    $symbol, $timestamp, $open, $high, $low, $close, $volume, $provider)
+                ON CONFLICT(Symbol, TimestampUtc) DO NOTHING;
+                """
+            : """
+                INSERT INTO MarketBars (
+                    Symbol, TimestampUtc, Open, High, Low, Close, Volume, Provider)
+                VALUES (
+                    $symbol, $timestamp, $open, $high, $low, $close, $volume, $provider)
+                ON CONFLICT(Symbol, TimestampUtc) DO UPDATE SET
+                    Open = excluded.Open,
+                    High = excluded.High,
+                    Low = excluded.Low,
+                    Close = excluded.Close,
+                    Volume = excluded.Volume,
+                    Provider = excluded.Provider;
+                """;
 
         var symbolParameter = command.Parameters.Add("$symbol", SqliteType.Text);
         var timestampParameter = command.Parameters.Add("$timestamp", SqliteType.Text);
@@ -57,6 +80,7 @@ public sealed class AdoMarketBarRepository(
         var providerParameter = command.Parameters.Add("$provider", SqliteType.Text);
 
         command.Prepare();
+        var affectedRows = 0;
 
         foreach (var bar in bars)
         {
@@ -71,12 +95,15 @@ public sealed class AdoMarketBarRepository(
             volumeParameter.Value = bar.Volume;
             providerParameter.Value = NormalizeProvider(bar.Provider);
 
-            await command.ExecuteNonQueryAsync(cancellationToken);
+            affectedRows += await command.ExecuteNonQueryAsync(cancellationToken);
         }
 
         await transaction.CommitAsync(cancellationToken);
-        log.LogInformation("Upserted {BarCount} OHLCV rows", bars.Count);
-        return bars.Count;
+        log.LogInformation(
+            "Processed {BarCount} OHLCV rows; {AffectedRows} rows affected",
+            bars.Count,
+            affectedRows);
+        return affectedRows;
     }
 
     public async Task<int> DeleteAllAsync(CancellationToken cancellationToken)
@@ -140,6 +167,71 @@ public sealed class AdoMarketBarRepository(
         }
 
         return results;
+    }
+
+    public async Task<IReadOnlyDictionary<string, HashSet<DateOnly>>> GetSessionDatesAsync(
+        IReadOnlyList<string> symbols,
+        DateOnly from,
+        DateOnly to,
+        CancellationToken cancellationToken)
+    {
+        var sessions = symbols.ToDictionary(
+            symbol => symbol.ToUpperInvariant(),
+            _ => new HashSet<DateOnly>(),
+            StringComparer.OrdinalIgnoreCase);
+        if (symbols.Count == 0 || to < from)
+        {
+            return sessions;
+        }
+
+        if (symbols.Any(symbol => string.IsNullOrWhiteSpace(symbol) || symbol.Length > 32))
+        {
+            throw new ArgumentException("Invalid market symbols.", nameof(symbols));
+        }
+
+        await using var connection = new SqliteConnection(connectionString);
+        await connection.OpenAsync(cancellationToken);
+
+        await using var command = connection.CreateCommand();
+        var parameterNames = symbols
+            .Select((_, index) => "$symbol" + index)
+            .ToArray();
+        var symbolParameters = string.Join(", ", parameterNames);
+
+        command.CommandText = $"""
+            SELECT DISTINCT Symbol, substr(TimestampUtc, 1, 10)
+            FROM MarketBars
+            WHERE Symbol IN ({symbolParameters})
+                AND substr(TimestampUtc, 1, 10) >= $from
+                AND substr(TimestampUtc, 1, 10) <= $to
+            ORDER BY Symbol, substr(TimestampUtc, 1, 10);
+            """;
+        command.Parameters.AddWithValue("$from", from.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+        command.Parameters.AddWithValue("$to", to.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+
+        for (var index = 0; index < symbols.Count; index++)
+        {
+            command.Parameters.AddWithValue(
+                parameterNames[index],
+                symbols[index].ToUpperInvariant());
+        }
+
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            var symbol = reader.GetString(0);
+            if (DateOnly.TryParse(
+                reader.GetString(1),
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.None,
+                out var sessionDate)
+                && sessions.TryGetValue(symbol, out var dates))
+            {
+                dates.Add(sessionDate);
+            }
+        }
+
+        return sessions;
     }
 
     public async Task<IReadOnlyDictionary<string, MarketBarCoverage>> GetCoverageAsync(

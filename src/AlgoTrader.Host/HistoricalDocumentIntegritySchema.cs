@@ -2,7 +2,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
 
-internal static class HistoricalDocumentIntegritySchema
+public static class HistoricalDocumentIntegritySchema
 {
     private static readonly (string Name, string Definition)[] AdditionalColumns =
     [

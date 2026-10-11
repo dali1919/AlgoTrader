@@ -934,7 +934,8 @@ public sealed class FedRssDocumentSynchronizer(
             cleanedLines.Add(line);
         }
 
-        return string.Join("\n", cleanedLines).Trim().Trim('\uFEFF').Trim();
+        var cleanedText = string.Join("\n", cleanedLines);
+        return string.Concat(cleanedText.Where(character => character != (char)0xFEFF)).Trim();
     }
 
     private static bool IsFedBoilerplateLine(string line)

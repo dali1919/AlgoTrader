@@ -67,6 +67,7 @@ public sealed class MarketHistorySynchronizer(
                     var accepted = response
                         .Where(bar => mappedAssets.Any(asset =>
                             string.Equals(asset.Id, bar.Symbol, StringComparison.OrdinalIgnoreCase)))
+                        .Select(bar => bar with { Provider = provider.Name })
                         .ToArray();
                     if (accepted.Length > 0)
                     {
@@ -144,6 +145,25 @@ public sealed class MarketHistorySynchronizer(
         return overlapStart < initialHistoryStart ? initialHistoryStart : overlapStart;
     }
 
+    public async Task<MarketHistoryClearResult> ClearAsync(CancellationToken cancellationToken)
+    {
+        if (!await _syncGate.WaitAsync(0, cancellationToken))
+        {
+            throw new InvalidOperationException("A market history synchronization or cleanup is already running.");
+        }
+
+        try
+        {
+            var marketBarsDeleted = await marketRepository.DeleteAllAsync(cancellationToken);
+            var historicalBarsDeleted = await historicalStore.DeleteAllBarsAsync(cancellationToken);
+            return new MarketHistoryClearResult(marketBarsDeleted, historicalBarsDeleted);
+        }
+        finally
+        {
+            _syncGate.Release();
+        }
+    }
+
     private async Task PersistAsync(
         IReadOnlyList<MarketBarInput> bars,
         CancellationToken cancellationToken)
@@ -155,7 +175,7 @@ public sealed class MarketHistorySynchronizer(
                 .ToArray();
             await marketRepository.UpsertAsync(dailyBars, cancellationToken);
             await historicalStore.UpsertBarsAsync(
-                dailyBars.Select(bar => new HistoricalBar(bar.Symbol, bar.TimestampUtc, bar.Close)),
+                dailyBars.Select(bar => new HistoricalBar(bar.Symbol, bar.TimestampUtc, bar.Close, bar.Provider)),
                 cancellationToken);
         }
     }

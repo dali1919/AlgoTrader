@@ -153,6 +153,7 @@ public sealed class FedRssDocumentSynchronizer(
         var linkedDocuments = 0;
         var partialDocuments = 0;
         var failedDocuments = 0;
+        var skippedItems = 0;
         var id = CreateDocumentId(item.SourceUrl);
         var existing = await FindExistingAsync(item.SourceUrl, cancellationToken);
 
@@ -231,7 +232,6 @@ public sealed class FedRssDocumentSynchronizer(
         var assetCandidates = GetPrimaryAssetLinks(fetch.Links, documentType);
         if (isLandingAnnouncement && assetCandidates.Count == 0)
         {
-            partialDocuments++;
             await UpdateExtractionStatusAsync(
                 existing?.Id ?? id,
                 "landing_page_only",

@@ -596,7 +596,7 @@ public sealed class FedRssDocumentSynchronizer(
         DateTimeOffset retrievedAt,
         CancellationToken cancellationToken)
     {
-        text = text.Replace("\uFEFF", string.Empty, StringComparison.Ordinal);
+        text = string.Concat(text.Where(character => character != (char)0xFEFF));
         var hash = ComputeHash(text);
         await using var db = new SqliteConnection(connection);
         await db.OpenAsync(cancellationToken);
@@ -899,7 +899,7 @@ public sealed class FedRssDocumentSynchronizer(
     private static string CleanFedText(string value, string title)
     {
         const string javascriptNotice = "Please enable JavaScript if it is disabled in your browser or access the information through the links provided below.";
-        var text = value.Replace("\uFEFF", string.Empty, StringComparison.Ordinal);
+        var text = string.Concat(value.Where(character => character != (char)0xFEFF));
         var noticeIndex = text.IndexOf(javascriptNotice, StringComparison.OrdinalIgnoreCase);
         if (noticeIndex >= 0)
         {

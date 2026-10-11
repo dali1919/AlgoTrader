@@ -1,12 +1,17 @@
 using System.Net;
+using System.Net.Http.Headers;
 using System.Text.RegularExpressions;
 using AlgoTrader.Application;
+using UglyToad.PdfPig;
 
 namespace AlgoTrader.Infrastructure;
 
 public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
 {
-    private const int MaximumResponseBytes = 1_000_000;
+    private const int MaximumHtmlResponseBytes = 1_000_000;
+    private const int MaximumPdfResponseBytes = 20_000_000;
+    private const int MaximumPdfPages = 500;
+
     private static readonly Regex NonContentBlocks = new(
         @"(?is)<!--.*?-->|<(script|style|nav|footer|header|aside|noscript|button)\b[^>]*>.*?</\1\s*>",
         RegexOptions.Compiled | RegexOptions.CultureInvariant,
@@ -21,6 +26,14 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
         TimeSpan.FromSeconds(2));
     private static readonly Regex Whitespace = new(
         @"[ \t]+",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant,
+        TimeSpan.FromSeconds(2));
+    private static readonly Regex Anchor = new(
+        @"(?is)<a\b(?<attrs>[^>]*)>(?<label>.*?)</a\s*>",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant,
+        TimeSpan.FromSeconds(2));
+    private static readonly Regex Href = new(
+        @"(?is)\bhref\s*=\s*(?:""(?<double>[^""]*)""|'(?<single>[^']*)'|(?<bare>[^\s>]+))",
         RegexOptions.Compiled | RegexOptions.CultureInvariant,
         TimeSpan.FromSeconds(2));
 
@@ -44,27 +57,64 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
 
     public async Task<string?> FetchTextAsync(string url, CancellationToken cancellationToken)
     {
+        var result = await FetchDocumentAsync(url, null, null, cancellationToken);
+        return result.Success && !result.NotModified ? result.Text : null;
+    }
+
+    public async Task<WebDocumentFetchResult> FetchDocumentAsync(
+        string url,
+        string? entityTag,
+        DateTimeOffset? lastModified,
+        CancellationToken cancellationToken)
+    {
         if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || !Allowed(uri))
         {
-            return null;
+            return Failure("DisallowedUrl");
         }
 
-        using var response = await http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+        using var request = new HttpRequestMessage(HttpMethod.Get, uri);
+        if (EntityTagHeaderValue.TryParse(entityTag, out var parsedEntityTag))
+        {
+            request.Headers.IfNoneMatch.Add(parsedEntityTag);
+        }
+
+        if (lastModified is not null)
+        {
+            request.Headers.IfModifiedSince = lastModified;
+        }
+
+        using var response = await http.SendAsync(
+            request,
+            HttpCompletionOption.ResponseHeadersRead,
+            cancellationToken);
+
+        var responseEntityTag = response.Headers.ETag?.ToString();
+        var responseLastModified = response.Content.Headers.LastModified;
+        var mediaType = response.Content.Headers.ContentType?.MediaType?.ToLowerInvariant();
+
+        if (response.StatusCode == HttpStatusCode.NotModified)
+        {
+            return new(
+                true, true, null, Array.Empty<WebDocumentLink>(),
+                responseEntityTag ?? entityTag,
+                responseLastModified ?? lastModified,
+                mediaType, false, null);
+        }
+
         if (!response.IsSuccessStatusCode)
         {
-            return null;
+            return new(
+                false, false, null, Array.Empty<WebDocumentLink>(),
+                responseEntityTag, responseLastModified, mediaType, false,
+                $"Http{(int)response.StatusCode}");
         }
 
-        var mediaType = response.Content.Headers.ContentType?.MediaType ?? string.Empty;
-        if (!mediaType.Contains("html", StringComparison.OrdinalIgnoreCase)
-            && !mediaType.Contains("text", StringComparison.OrdinalIgnoreCase))
+        var isPdf = string.Equals(mediaType, "application/pdf", StringComparison.OrdinalIgnoreCase)
+            || uri.AbsolutePath.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase);
+        var maximumBytes = isPdf ? MaximumPdfResponseBytes : MaximumHtmlResponseBytes;
+        if (response.Content.Headers.ContentLength is > MaximumPdfResponseBytes)
         {
-            return null;
-        }
-
-        if (response.Content.Headers.ContentLength is > MaximumResponseBytes)
-        {
-            return null;
+            return Failure("ResponseTooLarge", responseEntityTag, responseLastModified, mediaType);
         }
 
         await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
@@ -73,31 +123,132 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
         int read;
         while ((read = await stream.ReadAsync(buffer, cancellationToken)) > 0)
         {
-            if (memory.Length + read > MaximumResponseBytes)
+            if (memory.Length + read > maximumBytes)
             {
-                return null;
+                return Failure("ResponseTooLarge", responseEntityTag, responseLastModified, mediaType);
             }
 
             await memory.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
         }
 
-        var html = System.Text.Encoding.UTF8.GetString(memory.ToArray());
+        var bytes = memory.ToArray();
+        if (isPdf)
+        {
+            return ExtractPdf(bytes, responseEntityTag, responseLastModified, mediaType);
+        }
+
+        if (mediaType is not null
+            && !mediaType.Contains("html", StringComparison.OrdinalIgnoreCase)
+            && !mediaType.StartsWith("text/", StringComparison.OrdinalIgnoreCase))
+        {
+            return Failure("UnsupportedMediaType", responseEntityTag, responseLastModified, mediaType);
+        }
+
+        var html = System.Text.Encoding.UTF8.GetString(bytes);
         html = NonContentBlocks.Replace(html, " ");
 
+        var links = Array.Empty<WebDocumentLink>();
         if (IsFederalReserveHost(uri))
         {
-            html = ExtractFederalReserveArticle(html) ?? html;
+            var article = ExtractFederalReserveArticle(html);
+            if (article is not null)
+            {
+                html = article;
+                links = ExtractLinks(article, uri);
+            }
         }
 
         html = ParagraphBreaks.Replace(html, "\n");
         html = Tags.Replace(html, " ");
         html = WebUtility.HtmlDecode(html);
 
-        return string.Join(
+        var text = string.Join(
             "\n",
             html.Split('\n', StringSplitOptions.RemoveEmptyEntries)
                 .Select(line => Whitespace.Replace(line, " ").Trim())
                 .Where(line => line.Length > 0));
+
+        return new(
+            true, false, text, links, responseEntityTag, responseLastModified,
+            mediaType ?? "text/html", string.IsNullOrWhiteSpace(text), null);
+    }
+
+    private static WebDocumentFetchResult ExtractPdf(
+        byte[] bytes,
+        string? entityTag,
+        DateTimeOffset? lastModified,
+        string? mediaType)
+    {
+        try
+        {
+            using var document = PdfDocument.Open(bytes);
+            var isPartial = document.NumberOfPages > MaximumPdfPages;
+            var text = string.Join(
+                "\n",
+                document.GetPages()
+                    .Take(MaximumPdfPages)
+                    .Select(page => page.Text.Trim())
+                    .Where(page => page.Length > 0));
+
+            return new(
+                true, false, text, Array.Empty<WebDocumentLink>(),
+                entityTag, lastModified, mediaType ?? "application/pdf",
+                isPartial || string.IsNullOrWhiteSpace(text),
+                string.IsNullOrWhiteSpace(text) ? "NoExtractablePdfText" : null);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            return Failure(
+                $"PdfParse:{exception.GetType().Name}",
+                entityTag,
+                lastModified,
+                mediaType ?? "application/pdf");
+        }
+    }
+
+    private static WebDocumentLink[] ExtractLinks(string html, Uri baseUri)
+    {
+        var links = new List<WebDocumentLink>();
+        foreach (Match anchor in Anchor.Matches(html))
+        {
+            var href = Href.Match(anchor.Groups["attrs"].Value);
+            if (!href.Success)
+            {
+                continue;
+            }
+
+            var rawUrl = href.Groups["double"].Success
+                ? href.Groups["double"].Value
+                : href.Groups["single"].Success
+                    ? href.Groups["single"].Value
+                    : href.Groups["bare"].Value;
+            var decodedUrl = WebUtility.HtmlDecode(rawUrl);
+            if (!Uri.TryCreate(baseUri, decodedUrl, out var linkUri) || !Allowed(linkUri))
+            {
+                continue;
+            }
+
+            var label = WebUtility.HtmlDecode(Tags.Replace(anchor.Groups["label"].Value, " "))
+                .Replace("\u00a0", " ", StringComparison.Ordinal)
+                .Trim();
+            links.Add(new(linkUri.AbsoluteUri, label));
+        }
+
+        return links
+            .DistinctBy(link => link.Url, StringComparer.OrdinalIgnoreCase)
+            .Take(50)
+            .ToArray();
+    }
+
+    private static WebDocumentFetchResult Failure(
+        string error,
+        string? entityTag = null,
+        DateTimeOffset? lastModified = null,
+        string? mediaType = null)
+    {
+        return new(
+            false, false, null, Array.Empty<WebDocumentLink>(),
+            entityTag, lastModified, mediaType, false, error);
     }
 
     private static bool IsFederalReserveHost(Uri uri)

@@ -183,7 +183,7 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
                 Assert.That(minutesReader.GetString(0), Does.Not.Contain("Skip to main content"));
                 Assert.That(minutesReader.GetString(0), Does.Not.Contain("\uFEFF"));
                 Assert.That(minutesReader.GetString(1), Is.EqualTo(
-                    Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(minutesReader.GetString(0)))));
+                    Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(minutesReader.GetString(0))))));
             }
 
             // Simulate the defects in the previous export. The next 304 must repair
@@ -237,7 +237,7 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
                 Assert.That(reader.GetString(0), Is.EqualTo("speech"));
                 Assert.That(reader.GetString(1), Does.Not.Contain("Skip to main content"));
                 Assert.That(reader.GetString(2), Is.EqualTo(
-                    Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(reader.GetString(1)))));
+                    Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(reader.GetString(1))))));
             }
 
             var third = await synchronizer.SynchronizeAsync(CancellationToken.None);

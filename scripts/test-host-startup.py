@@ -58,6 +58,11 @@ with tempfile.TemporaryDirectory() as folder:
                 with authenticated_get('/api/telemetry/research') as response:
                     telemetry = json.loads(response.read())
                 assert telemetry['runs'] == 0
+                with authenticated_get('/api/strategies') as response:
+                    strategies = json.loads(response.read())
+                assert isinstance(strategies, list)
+                with authenticated_get('/api/market/bars/SPX?from=2020-01-01T00%3A00%3A00Z&to=2020-01-03T00%3A00%3A00Z') as response:
+                    assert response.status == 200
                 with urllib.request.urlopen('http://127.0.0.1:5187/swagger/v1/swagger.json', timeout=5) as response:
                     openapi = json.loads(response.read())
                 assert openapi['openapi'].startswith('3.')

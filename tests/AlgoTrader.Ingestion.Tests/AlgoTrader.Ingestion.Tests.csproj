@@ -7,6 +7,8 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/AlgoTrader.Host/AlgoTrader.Host.csproj" />
+    <ProjectReference Include="../../src/AlgoTrader.MarketData/AlgoTrader.MarketData.csproj" />
+    <ProjectReference Include="../../src/AlgoTrader.Benchmark.Api/AlgoTrader.Benchmark.Api.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="NUnit" Version="3.13.3" />

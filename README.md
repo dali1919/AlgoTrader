@@ -14,13 +14,13 @@
 
 # AlgoTrader — Intelligence + Quantitative Research (.NET 8)
 
-**Status: substantial executable research implementation; NOT production-ready and NOT a complete autonomous trading platform.** The repository extends the original prototype with numerical quantitative models, an event study, a long-only historical backtester, risk controls, a bounded web research agent and HTTP endpoints. Live trading, broker integrations, options calibration surfaces, data vendor connectors and production security are **not** implemented. Do not use this code to trade real money.
+**Status: substantial executable research implementation; NOT production-ready and NOT a complete autonomous trading platform.** The repository extends the original prototype with numerical quantitative models, an event study, a long-only historical backtester, risk controls, a bounded web research agent and HTTP endpoints. Live trading, broker execution, options calibration surfaces and production security are **not** implemented. Free-tier market-data adapters are available for daily history and weekly Alpha Vantage checks. Do not use this code to trade real money.
 
 ## Requirements
 - Visual Studio 2022 with .NET 8 SDK, or `dotnet` CLI.
 - NuGet connectivity for `Microsoft.Data.Sqlite` (Infrastructure).
 - No paid APIs required for the numerical modules or smoke tests.
-- Optional `OPENAI_API_KEY` for extraction; optional `BRAVE_API_KEY` for Brave search.
+- Optional `OPENAI_API_KEY` for extraction; optional `BRAVE_API_KEY` for Brave search. Configure `FRED_API_KEY` for FRED, `TWELVEDATA_API_KEY` and Alpaca's `ALPACA_API_KEY_ID`/`ALPACA_API_SECRET_KEY` for daily history, and `ALPHAVANTAGE_API_KEY` for weekly Alpha Vantage checks.
 
 ## Build and test
 ```powershell
@@ -30,6 +30,8 @@ dotnet run --project tests/AlgoTrader.Quant.SmokeTests
 dotnet run --project src/AlgoTrader.Host
 ```
 Open http://localhost:5080 if configured with the `ASPNETCORE_URLS=http://localhost:5080` environment variable; otherwise use the address printed by ASP.NET Core.
+
+Swagger UI is available at `/swagger` in the Development environment. Select **Authorize**, enter the exact value configured in `ALGOTRADER_ADMIN_TOKEN` (without a `Bearer` prefix), then use **Try it out**. Swagger sends it as `X-Admin-Token`.
 
 **Environment note:** This deliverable was authored in an environment without a .NET SDK; compilation and execution could not be independently verified here. Run the smoke tests and address any SDK/package incompatibilities locally before using it.
 
@@ -100,7 +102,7 @@ The SQLite budget guard reserves funds atomically with `BEGIN IMMEDIATE` and ret
 New projects: `AlgoTrader.HistoricalIntelligence` and `AlgoTrader.Historical.SmokeTests`.
 
 ### Capabilities
-- Persist verified historical events, daily/intraday closing prices and event contexts in SQLite.
+- Persist verified historical events, daily/weekly closing prices and event contexts in SQLite.
 - Join market observations on **exact matching timestamps**, using the **last price before the information became known**. Compute actual, benchmark and abnormal returns over 1/N **trading bars**.
 - Find nearest historical analogs using normalized macro-context distances and market regimes; normalize similarity weights.
 - Forecast weighted conditional abnormal-return distribution (mean, standard deviation, empirical 5/50/95 percentiles). Requires at least 3 analogs with outcomes.
@@ -142,7 +144,7 @@ Run `dotnet restore AlgoTrader.sln && dotnet build AlgoTrader.sln` on a machine 
 
 ## V6: Market, macro and geopolitical news connectors
 
-See [`docs/DATA_PREDICTION_V6.md`](docs/DATA_PREDICTION_V6.md) for new Stooq daily OHLCV, FRED latest-revision macro series, GDELT news candidate ingestion, automatic opt-in synchronization, and a benchmark-adjusted empirical event-impact prediction endpoint. **This is not a calibrated probability-of-future-event model.** Research/data sync are disabled by default. Do not use for live trades without independent verification and tests.
+See [`docs/DATA_PREDICTION_V6.md`](docs/DATA_PREDICTION_V6.md) for new Alpha Vantage daily OHLCV, FRED latest-revision macro series, GDELT news candidate ingestion, automatic opt-in synchronization, and a benchmark-adjusted empirical event-impact prediction endpoint. **This is not a calibrated probability-of-future-event model.** Research/data sync are disabled by default. Do not use for live trades without independent verification and tests.
 
 
 ## v7 — AI Prediction

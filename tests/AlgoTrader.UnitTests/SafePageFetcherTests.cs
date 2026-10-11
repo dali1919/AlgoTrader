@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text;
+using System.Net.Http.Headers;
 using AlgoTrader.Infrastructure;
 using NUnit.Framework;
 
@@ -49,6 +50,82 @@ public sealed class SafePageFetcherTests
         Assert.That(text, Does.Not.Contain("Stay Connected"));
         Assert.That(text, Does.Not.Contain("Submit Search Button"));
         Assert.That(text, Does.Not.Contain("Federal Reserve social links"));
+    }
+
+
+    [Test]
+    public async Task FetchDocumentAsync_ExtractsPrimaryLinksAndHttpValidators()
+    {
+        const string html = """
+            <html><body>
+              <div id="article">
+                <h1>FOMC minutes</h1>
+                <a href="/monetarypolicy/fomcminutes.htm">HTML</a>
+                <a href="/monetarypolicy/files/fomcminutes.pdf">PDF</a>
+                <a href="https://example.invalid/private.pdf">External PDF</a>
+              </div>
+            </body></html>
+            """;
+        var handler = new ResponseHandler(_ =>
+        {
+            var response = new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(html, Encoding.UTF8, "text/html")
+            };
+            response.Headers.ETag = new EntityTagHeaderValue("\"fed-v1\"");
+            response.Content.Headers.LastModified = new DateTimeOffset(2026, 10, 11, 12, 0, 0, TimeSpan.Zero);
+            return response;
+        });
+        var fetcher = new SafePageFetcher(new HttpClient(handler));
+
+        var result = await fetcher.FetchDocumentAsync(
+            "https://www.federalreserve.gov/monetarypolicy/announcement.htm",
+            null,
+            null,
+            CancellationToken.None);
+
+        Assert.That(result.Success, Is.True);
+        Assert.That(result.Text, Does.Contain("FOMC minutes"));
+        Assert.That(result.Links, Has.Count.EqualTo(2));
+        Assert.That(result.Links.Select(link => link.Label), Is.EquivalentTo(new[] { "HTML", "PDF" }));
+        Assert.That(result.EntityTag, Is.EqualTo("\"fed-v1\""));
+    }
+
+    [Test]
+    public async Task FetchDocumentAsync_NotModifiedSendsCachedValidators()
+    {
+        var handler = new ResponseHandler(request =>
+        {
+            Assert.That(request.Headers.IfNoneMatch, Has.Count.EqualTo(1));
+            Assert.That(request.Headers.IfNoneMatch.Single().Tag, Is.EqualTo("\"fed-v1\""));
+            Assert.That(request.Headers.IfModifiedSince, Is.Not.Null);
+            return new HttpResponseMessage(HttpStatusCode.NotModified)
+            {
+                Content = new StringContent(string.Empty)
+            };
+        });
+        var fetcher = new SafePageFetcher(new HttpClient(handler));
+
+        var result = await fetcher.FetchDocumentAsync(
+            "https://www.federalreserve.gov/monetarypolicy/announcement.htm",
+            "\"fed-v1\"",
+            new DateTimeOffset(2026, 10, 10, 12, 0, 0, TimeSpan.Zero),
+            CancellationToken.None);
+
+        Assert.That(result.Success, Is.True);
+        Assert.That(result.NotModified, Is.True);
+        Assert.That(result.Text, Is.Null);
+    }
+
+    private sealed class ResponseHandler(
+        Func<HttpRequestMessage, HttpResponseMessage> responseFactory) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request,
+            CancellationToken cancellationToken)
+        {
+            return Task.FromResult(responseFactory(request));
+        }
     }
 
     private sealed class StubHttpMessageHandler(string responseBody) : HttpMessageHandler

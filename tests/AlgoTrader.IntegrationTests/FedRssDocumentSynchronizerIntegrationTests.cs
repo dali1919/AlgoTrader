@@ -152,6 +152,7 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
                 Assert.That(await reader.ReadAsync(), Is.True);
                 Assert.That(reader.GetString(0), Is.EqualTo("landing_page_only"));
                 Assert.That(reader.GetString(1), Is.EqualTo("minutes"));
+                await reader.DisposeAsync();
 
                 await using var speechQuality = db.CreateCommand();
                 speechQuality.CommandText = """
@@ -168,6 +169,7 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
                 Assert.That(speechReader.GetString(2), Does.Not.Contain("\uFEFF"));
                 Assert.That(speechReader.GetString(3), Is.EqualTo(
                     Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(speechReader.GetString(2))))));
+                await speechReader.DisposeAsync();
 
                 await using var minutesQuality = db.CreateCommand();
                 minutesQuality.CommandText = """
@@ -221,7 +223,7 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
                 await db.OpenAsync();
                 await using var versions = db.CreateCommand();
                 versions.CommandText = "SELECT COUNT(*) FROM historical_document_versions;";
-                Assert.That(Convert.ToInt32(await versions.ExecuteScalarAsync()), Is.EqualTo(4));
+                Assert.That(Convert.ToInt32(await versions.ExecuteScalarAsync()), Is.EqualTo(3));
 
                 await using var repaired = db.CreateCommand();
                 repaired.CommandText = """

@@ -10,7 +10,7 @@
 
 Daily market bar rows include a `Provider` source column in both `MarketBars` and `historical_bars`. Existing rows receive `Unknown` during the schema upgrade; newly imported rows record `TwelveData` or `Alpaca`.
 
-The local database is the cache and the backtest read source. A synchronization skips assets whose history starts on or before the configured start date and whose latest bar is recent. Daily refreshes overlap the last five calendar days; repository upserts make that overlap idempotent. Provider symbol mappings and the asset universe are configured under `DataHub:Assets`.
+The local database is the cache and the backtest read source. Before calling a provider, bootstrap reads the stored session dates for the configured symbols in the requested history range. It skips the provider call when every asset already has the sessions present in the local data; if there is a missing session, it requests from the earliest gap (with a five-day overlap for recent repairs). Existing rows are left untouched and only missing keys are inserted. The response distinguishes `processedBars` from `newlyAddedRows` in `MarketBars` and `newlyAddedHistoricalRows` in `historical_bars`; repeating a complete bootstrap returns zero new rows. Provider symbol mappings and the asset universe are configured under `DataHub:Assets`.
 
 Daily requests ask both providers for split and dividend adjusted bars to keep the series consistent when Alpaca fills gaps. Twelve Data historical requests set both `start_date` and `end_date` and omit `outputsize`, so the provider returns the full bounded range; each request supports at most 5,000 points. The configured 2015-onward daily series remains below this ceiling. These vendor adjusted histories are revised retrospectively when corporate actions are applied. For strict point-in-time research, retain raw prices and dated corporate-action records or archive each provider response vintage; a current adjusted download alone is not a complete point-in-time dataset.
 
@@ -39,7 +39,7 @@ POST /api/data/market/bootstrap
 X-Admin-Token: <ALGOTRADER_ADMIN_TOKEN>
 ```
 
-This imports daily market history only. `ALGOTRADER_ADMIN_TOKEN` must be set in the Host process. The endpoint is safe to repeat: it checks stored coverage and upserts bars.
+This imports daily market history only. `ALGOTRADER_ADMIN_TOKEN` must be set in the Host process. The endpoint is safe to repeat: it checks stored session dates before provider calls, inserts only missing rows, and reports the actual new row counts.
 
 To delete every imported daily market bar from both market-data stores, call the protected endpoint:
 

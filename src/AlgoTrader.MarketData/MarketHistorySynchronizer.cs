@@ -170,7 +170,7 @@ public sealed class MarketHistorySynchronizer(
 
         var assetSessions = sessionDates.TryGetValue(assetId, out var dates)
             ? dates
-            : [];
+            : new HashSet<DateOnly>();
         if (expectedSessions.Any(session =>
                 session >= initialHistoryStart
                 && session <= targetDate
@@ -208,7 +208,7 @@ public sealed class MarketHistorySynchronizer(
 
         var assetSessions = sessionDates.TryGetValue(assetId, out var dates)
             ? dates
-            : [];
+            : new HashSet<DateOnly>();
         var firstMissingSession = expectedSessions.FirstOrDefault(session =>
             session >= initialHistoryStart
             && session <= targetDate
@@ -231,7 +231,7 @@ public sealed class MarketHistorySynchronizer(
             .SelectMany(dates => dates)
             .Where(date => date >= from && date <= to)
             .Distinct()
-            .Order()
+            .OrderBy(date => date)
             .ToArray();
     }
 

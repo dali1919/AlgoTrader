@@ -173,8 +173,22 @@ public sealed class FedRssDocumentSynchronizer(
                 cancellationToken);
 
             unchangedDocuments++;
+            foreach (var link in await ReadStoredAssetsAsync(existing.Id, cancellationToken))
+            {
+                var assetResult = await ProcessAssetAsync(item, existing.Id, link, cancellationToken);
+                newDocuments += assetResult.NewDocuments;
+                refreshedDocuments += assetResult.RefreshedDocuments;
+                unchangedDocuments += assetResult.UnchangedDocuments;
+                linkedDocuments += assetResult.LinkedDocuments;
+                partialDocuments += assetResult.PartialDocuments;
+                failedDocuments += assetResult.FailedDocuments;
+                skippedItems += assetResult.SkippedItems;
+                errors.AddRange(assetResult.Errors);
+            }
+
             return new(
-                0, 0, unchangedDocuments, 0, 0, 0, 0, errors);
+                newDocuments, refreshedDocuments, unchangedDocuments, linkedDocuments,
+                partialDocuments, failedDocuments, skippedItems, errors);
         }
 
         var fetchedAt = DateTimeOffset.UtcNow;
@@ -504,6 +518,30 @@ public sealed class FedRssDocumentSynchronizer(
             reader.GetString(2),
             reader.IsDBNull(3) ? null : reader.GetString(3),
             reader.IsDBNull(4) ? null : ParseTimestamp(reader.GetString(4)));
+    }
+
+    private async Task<IReadOnlyList<WebDocumentLink>> ReadStoredAssetsAsync(
+        string parentId,
+        CancellationToken cancellationToken)
+    {
+        await using var db = new SqliteConnection(connection);
+        await db.OpenAsync(cancellationToken);
+        await using var command = db.CreateCommand();
+        command.CommandText = """
+            SELECT asset_url, asset_label
+            FROM historical_document_assets
+            WHERE parent_document_id = $parent
+            ORDER BY asset_url;
+            """;
+        command.Parameters.AddWithValue("$parent", parentId);
+        var links = new List<WebDocumentLink>();
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            links.Add(new(reader.GetString(0), reader.GetString(1)));
+        }
+
+        return links;
     }
 
     private async Task<PersistResult> PersistDocumentAsync(

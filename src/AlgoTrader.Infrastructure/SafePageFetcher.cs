@@ -3,6 +3,7 @@ using System.Net.Http.Headers;
 using System.Text.RegularExpressions;
 using AlgoTrader.Application;
 using UglyToad.PdfPig;
+using UglyToad.PdfPig.DocumentLayoutAnalysis.TextExtractor;
 
 namespace AlgoTrader.Infrastructure;
 
@@ -187,7 +188,7 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
                 "\n",
                 document.GetPages()
                     .Take(MaximumPdfPages)
-                    .Select(page => page.Text.Trim())
+                    .Select(page => ContentOrderTextExtractor.GetText(page).Trim())
                     .Where(page => page.Length > 0));
 
             return new(

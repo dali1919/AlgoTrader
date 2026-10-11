@@ -17,7 +17,6 @@ public sealed class FedRssDocumentSynchronizer(
     ILogger<FedRssDocumentSynchronizer> log)
 {
     private const int MaximumFeedBytes = 2_000_000;
-    private const int MaximumDocumentCharacters = 12_000;
     private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
     private readonly SemaphoreSlim _syncGate = new(1, 1);
 
@@ -32,6 +31,7 @@ public sealed class FedRssDocumentSynchronizer(
         var discoveredItems = 0;
         var newDocuments = 0;
         var skippedItems = 0;
+        var refreshedDocuments = 0;
         var errors = new List<string>();
 
         try
@@ -58,7 +58,8 @@ public sealed class FedRssDocumentSynchronizer(
                         }
 
                         var id = CreateDocumentId(normalized);
-                        if (await ExistsAsync(id, cancellationToken))
+                        var existing = await FindExistingAsync(id, normalized.SourceUrl, cancellationToken);
+                        if (existing is not null && !NeedsRefresh(existing.Text))
                         {
                             continue;
                         }
@@ -70,7 +71,19 @@ public sealed class FedRssDocumentSynchronizer(
                             continue;
                         }
 
-                        newDocuments += await PersistAsync(id, normalized, documentText, cancellationToken);
+                        var persisted = await PersistAsync(
+                            existing?.Id ?? id,
+                            normalized,
+                            documentText,
+                            cancellationToken);
+                        if (existing is null)
+                        {
+                            newDocuments += persisted;
+                        }
+                        else
+                        {
+                            refreshedDocuments += persisted;
+                        }
                     }
                 }
                 catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -84,12 +97,21 @@ public sealed class FedRssDocumentSynchronizer(
                 }
             }
 
+            log.LogInformation(
+                "Fed RSS sync finished. Feeds={Feeds}, Discovered={Discovered}, Inserted={Inserted}, Refreshed={Refreshed}, Skipped={Skipped}",
+                options.FedRssFeeds.Length,
+                discoveredItems,
+                newDocuments,
+                refreshedDocuments,
+                skippedItems);
+
             return new FedRssSyncReport(
                 startedAt,
                 DateTimeOffset.UtcNow,
                 options.FedRssFeeds.Length,
                 discoveredItems,
                 newDocuments,
+                refreshedDocuments,
                 skippedItems,
                 errors.ToArray());
         }
@@ -227,19 +249,58 @@ public sealed class FedRssDocumentSynchronizer(
             ? $"{item.Title}. {item.Description}".Trim()
             : pageText.Trim();
 
-        return text.Length > MaximumDocumentCharacters
-            ? text[..MaximumDocumentCharacters]
-            : text;
+        return CleanFedText(text, item.Title);
     }
 
-    private async Task<bool> ExistsAsync(string id, CancellationToken cancellationToken)
+    private async Task<ExistingDocument?> FindExistingAsync(
+        string id,
+        string sourceUrl,
+        CancellationToken cancellationToken)
     {
         await using var db = new SqliteConnection(connection);
         await db.OpenAsync(cancellationToken);
         await using var command = db.CreateCommand();
-        command.CommandText = "SELECT 1 FROM historical_documents WHERE id = $id LIMIT 1";
+        command.CommandText = """
+            SELECT id, text
+            FROM historical_documents
+            WHERE id = $id OR (provider = 'fed-rss' AND source_url = $url)
+            ORDER BY CASE WHEN id = $id THEN 0 ELSE 1 END
+            LIMIT 1
+            """;
         command.Parameters.AddWithValue("$id", id);
-        return await command.ExecuteScalarAsync(cancellationToken) is not null;
+        command.Parameters.AddWithValue("$url", sourceUrl);
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        return await reader.ReadAsync(cancellationToken)
+            ? new ExistingDocument(reader.GetString(0), reader.GetString(1))
+            : null;
+    }
+
+    private static bool NeedsRefresh(string text)
+    {
+        return text.Length == 11_999
+            || text.Contains("Skip to main content", StringComparison.OrdinalIgnoreCase)
+            || text.Contains("Stay Connected", StringComparison.OrdinalIgnoreCase)
+            || text.Contains("Submit Search Button", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static string CleanFedText(string value, string title)
+    {
+        const string javascriptNotice = "Please enable JavaScript if it is disabled in your browser or access the information through the links provided below.";
+        var text = value;
+        var noticeIndex = text.IndexOf(javascriptNotice, StringComparison.OrdinalIgnoreCase);
+        if (noticeIndex >= 0)
+        {
+            text = $"{title}\n{text[(noticeIndex + javascriptNotice.Length)..]}";
+        }
+
+        text = text.Replace("Share --> --> --> --> --> -->", " ", StringComparison.OrdinalIgnoreCase)
+            .Replace("-->", " ", StringComparison.Ordinal)
+            .Replace("Watch Live", " ", StringComparison.OrdinalIgnoreCase);
+        return string.Join(
+            "\n",
+            text.Split('\n', StringSplitOptions.RemoveEmptyEntries)
+                .Select(line => string.Join(' ', line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)))
+                .Where(line => line.Length > 0));
     }
 
     private async Task<int> PersistAsync(
@@ -253,12 +314,13 @@ public sealed class FedRssDocumentSynchronizer(
         await db.OpenAsync(cancellationToken);
         await using var command = db.CreateCommand();
         command.CommandText = """
-            INSERT OR IGNORE INTO historical_documents(
+            INSERT INTO historical_documents(
                 id, provider, source_url, published_at, first_available_at,
                 discovered_at, text, publisher, verified)
             VALUES(
                 $id, 'fed-rss', $url, $published, $available,
-                $discovered, $text, 'Board of Governors of the Federal Reserve System', 0);
+                $discovered, $text, 'Board of Governors of the Federal Reserve System', 0)
+            ON CONFLICT(id) DO UPDATE SET text = excluded.text;
             """;
         command.Parameters.AddWithValue("$id", id);
         command.Parameters.AddWithValue("$url", item.SourceUrl);
@@ -271,13 +333,7 @@ public sealed class FedRssDocumentSynchronizer(
 
     private static string CreateDocumentId(NormalizedItem item)
     {
-        var identity = string.Join(
-            "\n",
-            item.SourceUrl,
-            item.PublishedAt.ToUniversalTime().ToString("O", Invariant),
-            item.Title,
-            item.Description);
-        var digest = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(identity)));
+        var digest = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(item.SourceUrl)));
         return "fed-rss:" + digest;
     }
 
@@ -307,6 +363,8 @@ public sealed class FedRssDocumentSynchronizer(
         return string.Join(' ', text.ToString().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
     }
 
+    private sealed record ExistingDocument(string Id, string Text);
+
     private sealed record RssItem(string Title, string Link, string Description, string Published);
 
     private sealed record NormalizedItem(
@@ -322,5 +380,6 @@ public sealed record FedRssSyncReport(
     int FeedsChecked,
     int DiscoveredItems,
     int NewDocuments,
+    int RefreshedDocuments,
     int SkippedItems,
     string[] Errors);

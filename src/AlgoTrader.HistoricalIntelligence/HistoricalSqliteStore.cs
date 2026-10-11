@@ -71,29 +71,68 @@ CREATE INDEX IF NOT EXISTS idx_events_known ON historical_events(first_known_at)
         await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 
-    public async Task UpsertBarsAsync(IEnumerable<HistoricalBar> bars, CancellationToken cancellationToken = default)
+    public Task UpsertBarsAsync(
+        IEnumerable<HistoricalBar> bars,
+        CancellationToken cancellationToken = default)
     {
+        return PersistBarsAsync(bars, insertOnly: false, cancellationToken);
+    }
+
+    public Task<int> InsertMissingBarsAsync(
+        IEnumerable<HistoricalBar> bars,
+        CancellationToken cancellationToken = default)
+    {
+        return PersistBarsAsync(bars, insertOnly: true, cancellationToken);
+    }
+
+    private async Task<int> PersistBarsAsync(
+        IEnumerable<HistoricalBar> bars,
+        bool insertOnly,
+        CancellationToken cancellationToken)
+    {
+        var barList = bars.ToArray();
         await using var db = new SqliteConnection(connectionString);
         await db.OpenAsync(cancellationToken);
         await using var tx = await db.BeginTransactionAsync(cancellationToken);
-        foreach (var bar in bars)
+        await using var cmd = db.CreateCommand();
+        cmd.Transaction = (SqliteTransaction)tx;
+        cmd.CommandText = insertOnly
+            ? """
+                INSERT INTO historical_bars(symbol, ts, close, provider)
+                VALUES($symbol, $timestamp, $close, $provider)
+                ON CONFLICT(symbol, ts) DO NOTHING;
+                """
+            : """
+                INSERT INTO historical_bars(symbol, ts, close, provider)
+                VALUES($symbol, $timestamp, $close, $provider)
+                ON CONFLICT(symbol, ts) DO UPDATE SET
+                    close = excluded.close,
+                    provider = excluded.provider;
+                """;
+
+        var symbolParameter = cmd.Parameters.Add("$symbol", SqliteType.Text);
+        var timestampParameter = cmd.Parameters.Add("$timestamp", SqliteType.Text);
+        var closeParameter = cmd.Parameters.Add("$close", SqliteType.Real);
+        var providerParameter = cmd.Parameters.Add("$provider", SqliteType.Text);
+        cmd.Prepare();
+
+        var affectedRows = 0;
+        foreach (var bar in barList)
         {
             if (bar.Close <= 0 || !double.IsFinite(bar.Close))
             {
                 throw new ArgumentException("Invalid price");
             }
 
-            var cmd = db.CreateCommand();
-            cmd.Transaction = (SqliteTransaction)tx;
-            cmd.CommandText = "INSERT INTO historical_bars(symbol,ts,close,provider) VALUES($s,$t,$c,$provider) ON CONFLICT(symbol,ts) DO UPDATE SET close=excluded.close,provider=excluded.provider";
-            cmd.Parameters.AddWithValue("$s", bar.Symbol);
-            cmd.Parameters.AddWithValue("$t", bar.Timestamp.ToString("O"));
-            cmd.Parameters.AddWithValue("$c", bar.Close);
-            cmd.Parameters.AddWithValue("$provider", NormalizeProvider(bar.Provider));
-            await cmd.ExecuteNonQueryAsync(cancellationToken);
+            symbolParameter.Value = bar.Symbol;
+            timestampParameter.Value = bar.Timestamp.ToString("O", CultureInfo.InvariantCulture);
+            closeParameter.Value = bar.Close;
+            providerParameter.Value = NormalizeProvider(bar.Provider);
+            affectedRows += await cmd.ExecuteNonQueryAsync(cancellationToken);
         }
 
         await tx.CommitAsync(cancellationToken);
+        return affectedRows;
     }
 
     public async Task<int> DeleteAllBarsAsync(CancellationToken cancellationToken = default)

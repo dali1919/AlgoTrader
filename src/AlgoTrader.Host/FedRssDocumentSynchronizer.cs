@@ -596,6 +596,7 @@ public sealed class FedRssDocumentSynchronizer(
         DateTimeOffset retrievedAt,
         CancellationToken cancellationToken)
     {
+        text = text.Replace("\uFEFF", string.Empty, StringComparison.Ordinal);
         var hash = ComputeHash(text);
         await using var db = new SqliteConnection(connection);
         await db.OpenAsync(cancellationToken);

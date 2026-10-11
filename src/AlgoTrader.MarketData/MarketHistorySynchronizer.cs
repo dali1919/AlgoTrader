@@ -175,7 +175,11 @@ public sealed class MarketHistorySynchronizer(
                 .ToArray();
             await marketRepository.UpsertAsync(dailyBars, cancellationToken);
             await historicalStore.UpsertBarsAsync(
-                dailyBars.Select(bar => new HistoricalBar(bar.Symbol, bar.TimestampUtc, bar.Close, bar.Provider)),
+                dailyBars.Select(bar => new HistoricalBar(
+                    bar.Symbol,
+                    bar.TimestampUtc,
+                    bar.Close,
+                    bar.Provider)),
                 cancellationToken);
         }
     }

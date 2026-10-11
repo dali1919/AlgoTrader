@@ -162,10 +162,11 @@ public sealed class FedRssDocumentSynchronizer(
             existing?.EntityTag,
             existing?.LastModified,
             cancellationToken);
+        var fetchedAt = DateTimeOffset.UtcNow;
 
         if (fetch.NotModified && existing is not null)
         {
-            var documentType = GetDocumentType(item, isAsset: false, assetLabel: null);
+            var repairedDocumentType = GetDocumentType(item, isAsset: false, assetLabel: null);
             var repairedText = CleanFedText(existing.Text, item.Title);
             var repaired = await PersistDocumentAsync(
                 existing.Id,
@@ -173,7 +174,7 @@ public sealed class FedRssDocumentSynchronizer(
                 item.Title,
                 item.PublishedAt,
                 repairedText,
-                documentType,
+                repairedDocumentType,
                 existing.ExtractionStatus,
                 parentDocumentId: null,
                 fetch.EntityTag ?? existing.EntityTag,
@@ -203,7 +204,6 @@ public sealed class FedRssDocumentSynchronizer(
                 partialDocuments, failedDocuments, skippedItems, errors);
         }
 
-        var fetchedAt = DateTimeOffset.UtcNow;
         var sourceText = fetch.Success && !fetch.NotModified
             ? fetch.Text
             : null;
@@ -309,14 +309,14 @@ public sealed class FedRssDocumentSynchronizer(
 
         if (fetch.NotModified && existing is not null)
         {
-            var title = string.IsNullOrWhiteSpace(link.Label)
+            var repairTitle = string.IsNullOrWhiteSpace(link.Label)
                 ? $"{parent.Title} — {assetType}"
                 : $"{parent.Title} — {link.Label}";
-            var cleanedText = CleanFedText(existing.Text, title);
+            var cleanedText = CleanFedText(existing.Text, repairTitle);
             var repaired = await PersistDocumentAsync(
                 existing.Id,
                 link.Url,
-                title,
+                repairTitle,
                 parent.PublishedAt,
                 cleanedText,
                 assetType,

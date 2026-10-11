@@ -201,9 +201,13 @@ public sealed class FedRssDocumentSynchronizer(
             : BuildRssFallback(item);
 
         var documentType = GetDocumentType(item, isAsset: false, assetLabel: null);
-        var isLandingAnnouncement = documentType is "minutes" or "projections";
+        var assetCandidates = fetch.Success
+            ? GetPrimaryAssetLinks(fetch.Links, documentType)
+            : Array.Empty<WebDocumentLink>();
+        var isExpectedLandingPage = documentType is "minutes" or "projections"
+            && (assetCandidates.Count > 0 || text.Length < 5_000);
         var pageStatus = fetch.Success && !fetch.IsPartial && hasPageText
-            ? isLandingAnnouncement ? "landing_page_only" : "complete"
+            ? isExpectedLandingPage ? "landing_page_only" : "complete"
             : "partial";
 
         var persist = await PersistDocumentAsync(
@@ -215,8 +219,8 @@ public sealed class FedRssDocumentSynchronizer(
             documentType,
             pageStatus,
             parentDocumentId: null,
-            fetch.EntityTag,
-            fetch.LastModified,
+            fetch.Success ? fetch.EntityTag : null,
+            fetch.Success ? fetch.LastModified : null,
             fetchedAt,
             cancellationToken);
 
@@ -243,8 +247,7 @@ public sealed class FedRssDocumentSynchronizer(
                 partialDocuments, failedDocuments, 0, errors);
         }
 
-        var assetCandidates = GetPrimaryAssetLinks(fetch.Links, documentType);
-        if (isLandingAnnouncement && assetCandidates.Count == 0)
+        if (isExpectedLandingPage && assetCandidates.Count == 0)
         {
             await UpdateExtractionStatusAsync(
                 existing?.Id ?? id,

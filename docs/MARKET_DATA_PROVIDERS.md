@@ -8,6 +8,8 @@
 | Alpaca Basic | Fallback and repair for symbols still missing after Twelve Data | Requests only the uncovered symbols together, follows `next_page_token`, and uses the Basic `iex` feed. Each page logs Alpaca's `X-Request-ID` for support diagnostics. |
 | Alpha Vantage | Weekly OHLCV checks through Benchmark Test | Uses the free `TIME_SERIES_WEEKLY` endpoint for one configured asset. The endpoint returns weekly open, high, low, close, and volume; it is not part of the daily backfill pipeline. |
 
+Daily market bar rows include a `Provider` source column in both `MarketBars` and `historical_bars`. Existing rows receive `Unknown` during the schema upgrade; newly imported rows record `TwelveData` or `Alpaca`.
+
 The local database is the cache and the backtest read source. A synchronization skips assets whose history starts on or before the configured start date and whose latest bar is recent. Daily refreshes overlap the last five calendar days; repository upserts make that overlap idempotent. Provider symbol mappings and the asset universe are configured under `DataHub:Assets`.
 
 Daily requests ask both providers for split and dividend adjusted bars to keep the series consistent when Alpaca fills gaps. Twelve Data historical requests set both `start_date` and `end_date` and omit `outputsize`, so the provider returns the full bounded range; each request supports at most 5,000 points. The configured 2015-onward daily series remains below this ceiling. These vendor adjusted histories are revised retrospectively when corporate actions are applied. For strict point-in-time research, retain raw prices and dated corporate-action records or archive each provider response vintage; a current adjusted download alone is not a complete point-in-time dataset.
@@ -37,7 +39,16 @@ POST /api/data/market/bootstrap
 X-Admin-Token: <ALGOTRADER_ADMIN_TOKEN>
 ```
 
-This imports daily market history only. `ALGOTRADER_ADMIN_TOKEN` must be set in the Host process. The endpoint is safe to repeat: it checks stored coverage and upserts bars. `POST /api/data/sync` additionally runs the existing macro and news synchronization.
+This imports daily market history only. `ALGOTRADER_ADMIN_TOKEN` must be set in the Host process. The endpoint is safe to repeat: it checks stored coverage and upserts bars.
+
+To delete every imported daily market bar from both market-data stores, call the protected endpoint:
+
+```http
+DELETE /api/data/market/history
+X-Admin-Token: <ALGOTRADER_ADMIN_TOKEN>
+```
+
+It returns the deleted row count from `MarketBars` and `historical_bars`. The endpoint runs `DELETE FROM MarketBars;` and `DELETE FROM historical_bars;` against their respective SQLite connections. It keeps the tables, indexes, and unrelated data intact. Run bootstrap again to reimport history. `POST /api/data/sync` additionally runs the existing macro and news synchronization.
 
 The market bars are stored in the Host's industrial SQLite database (`data/algtrader-industrial.db` by default). Check `GET /api/market/bars/{symbol}` after the bootstrap. Configured IDs such as `sp500` are the local bar symbols; provider tickers such as `SPY` remain in `ProviderSymbols`.
 

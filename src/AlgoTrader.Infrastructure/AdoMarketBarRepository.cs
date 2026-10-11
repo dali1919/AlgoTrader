@@ -1,7 +1,6 @@
 using System.Data;
 using System.Globalization;
 using Microsoft.Data.Sqlite;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace AlgoTrader.Infrastructure;
@@ -36,15 +35,16 @@ public sealed class AdoMarketBarRepository(
         command.Transaction = (SqliteTransaction)transaction;
         command.CommandText = """
             INSERT INTO MarketBars (
-                Symbol, TimestampUtc, Open, High, Low, Close, Volume)
+                Symbol, TimestampUtc, Open, High, Low, Close, Volume, Provider)
             VALUES (
-                $symbol, $timestamp, $open, $high, $low, $close, $volume)
+                $symbol, $timestamp, $open, $high, $low, $close, $volume, $provider)
             ON CONFLICT(Symbol, TimestampUtc) DO UPDATE SET
                 Open = excluded.Open,
                 High = excluded.High,
                 Low = excluded.Low,
                 Close = excluded.Close,
-                Volume = excluded.Volume;
+                Volume = excluded.Volume,
+                Provider = excluded.Provider;
             """;
 
         var symbolParameter = command.Parameters.Add("$symbol", SqliteType.Text);
@@ -54,6 +54,7 @@ public sealed class AdoMarketBarRepository(
         var lowParameter = command.Parameters.Add("$low", SqliteType.Real);
         var closeParameter = command.Parameters.Add("$close", SqliteType.Real);
         var volumeParameter = command.Parameters.Add("$volume", SqliteType.Real);
+        var providerParameter = command.Parameters.Add("$provider", SqliteType.Text);
 
         command.Prepare();
 
@@ -68,6 +69,7 @@ public sealed class AdoMarketBarRepository(
             lowParameter.Value = bar.Low;
             closeParameter.Value = bar.Close;
             volumeParameter.Value = bar.Volume;
+            providerParameter.Value = NormalizeProvider(bar.Provider);
 
             await command.ExecuteNonQueryAsync(cancellationToken);
         }
@@ -75,6 +77,21 @@ public sealed class AdoMarketBarRepository(
         await transaction.CommitAsync(cancellationToken);
         log.LogInformation("Upserted {BarCount} OHLCV rows", bars.Count);
         return bars.Count;
+    }
+
+    public async Task<int> DeleteAllAsync(CancellationToken cancellationToken)
+    {
+        await using var connection = new SqliteConnection(connectionString);
+        await connection.OpenAsync(cancellationToken);
+
+        await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
+        await using var command = connection.CreateCommand();
+        command.Transaction = (SqliteTransaction)transaction;
+        command.CommandText = "DELETE FROM MarketBars;";
+
+        var deletedRows = await command.ExecuteNonQueryAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+        return deletedRows;
     }
 
     public async Task<IReadOnlyList<MarketBarInput>> ReadAsync(
@@ -94,7 +111,7 @@ public sealed class AdoMarketBarRepository(
 
         await using var command = connection.CreateCommand();
         command.CommandText = """
-            SELECT Symbol, TimestampUtc, Open, High, Low, Close, Volume
+            SELECT Symbol, TimestampUtc, Open, High, Low, Close, Volume, Provider
             FROM MarketBars
             WHERE Symbol = $symbol
                 AND TimestampUtc >= $from
@@ -118,7 +135,8 @@ public sealed class AdoMarketBarRepository(
                 reader.GetDouble(3),
                 reader.GetDouble(4),
                 reader.GetDouble(5),
-                reader.GetDouble(6)));
+                reader.GetDouble(6),
+                reader.GetString(7)));
         }
 
         return results;
@@ -193,10 +211,19 @@ public sealed class AdoMarketBarRepository(
         return coverage;
     }
 
+    private static string NormalizeProvider(string? provider)
+    {
+        return string.IsNullOrWhiteSpace(provider)
+            ? "Unknown"
+            : provider.Trim();
+    }
+
     private static bool IsInvalidBar(MarketBarInput bar)
     {
         return string.IsNullOrWhiteSpace(bar.Symbol)
             || bar.Symbol.Length > 32
+            || string.IsNullOrWhiteSpace(bar.Provider)
+            || bar.Provider.Length > 64
             || bar.Open <= 0
             || bar.High < Math.Max(bar.Open, bar.Close)
             || bar.Low > Math.Min(bar.Open, bar.Close)

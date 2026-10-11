@@ -298,12 +298,22 @@ internal static class HostServiceRegistration
                 builder.Configuration["FRED_API_KEY"] ?? string.Empty));
 
         builder.Services.AddSingleton(serviceProvider =>
+            new FedRssDocumentSynchronizer(
+                serviceProvider.GetRequiredService<IHttpClientFactory>()
+                    .CreateClient("data-hub"),
+                serviceProvider.GetRequiredService<IWebDocumentFetcher>(),
+                industrialConnection,
+                dataHubOptions,
+                serviceProvider.GetRequiredService<ILogger<FedRssDocumentSynchronizer>>()));
+
+        builder.Services.AddSingleton(serviceProvider =>
             new ExternalDataHub(
                 serviceProvider.GetRequiredService<IHttpClientFactory>()
                     .CreateClient("data-hub"),
                 dataHubOptions,
                 serviceProvider.GetServices<IMacroDataProvider>(),
                 serviceProvider.GetRequiredService<MarketHistorySynchronizer>(),
+                serviceProvider.GetRequiredService<FedRssDocumentSynchronizer>(),
                 serviceProvider.GetRequiredService<ILogger<ExternalDataHub>>()));
 
         builder.Services.AddHostedService<DataHubWorker>();

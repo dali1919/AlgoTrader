@@ -155,7 +155,7 @@ internal static class HostServiceRegistration
                     : new RssSearch(httpClient);
         });
 
-        builder.Services.AddSingleton<IWebDocumentFetcher>(serviceProvider =>
+        builder.Services.AddSingleton<SafePageFetcher>(serviceProvider =>
         {
             var httpClient = serviceProvider
                 .GetRequiredService<IHttpClientFactory>()
@@ -163,6 +163,8 @@ internal static class HostServiceRegistration
 
             return new SafePageFetcher(httpClient);
         });
+        builder.Services.AddSingleton<IWebDocumentFetcher>(
+            serviceProvider => serviceProvider.GetRequiredService<SafePageFetcher>());
 
         builder.Services.AddSingleton<IAiExtractor>(serviceProvider =>
         {

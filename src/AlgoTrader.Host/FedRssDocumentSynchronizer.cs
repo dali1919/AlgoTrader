@@ -214,8 +214,7 @@ public sealed class FedRssDocumentSynchronizer(
             sourceUri.AbsoluteUri,
             item.Title,
             description,
-            publishedAt,
-            now);
+            publishedAt);
         return true;
     }
 

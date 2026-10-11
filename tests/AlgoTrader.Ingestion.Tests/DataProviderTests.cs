@@ -444,6 +444,108 @@ public sealed class DataProviderTests
         }
     }
 
+    [Test]
+    public async Task MarketHistorySynchronizer_DoesNotRefetchExistingCoverageAcrossDifferentMarketCalendars()
+    {
+        var databasePath = Path.Combine(
+            Path.GetTempPath(),
+            $"algotrader-market-coverage-{Guid.NewGuid():N}.db");
+        var connectionString = $"Data Source={databasePath}";
+
+        try
+        {
+            await using (var connection = new SqliteConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                await using var command = connection.CreateCommand();
+                command.CommandText = """
+                    CREATE TABLE MarketBars (
+                        Symbol TEXT NOT NULL,
+                        TimestampUtc TEXT NOT NULL,
+                        Open REAL NOT NULL,
+                        High REAL NOT NULL,
+                        Low REAL NOT NULL,
+                        Close REAL NOT NULL,
+                        Volume REAL NOT NULL,
+                        Provider TEXT NOT NULL DEFAULT 'Unknown',
+                        PRIMARY KEY (Symbol, TimestampUtc)
+                    );
+                    """;
+                await command.ExecuteNonQueryAsync();
+            }
+
+            var historyStore = new HistoricalSqliteStore(connectionString);
+            await historyStore.InitializeAsync();
+            var repository = new AdoMarketBarRepository(
+                connectionString,
+                NullLogger<AdoMarketBarRepository>.Instance);
+            var targetDate = DateOnly.FromDateTime(DateTime.UtcNow.Date.AddDays(-1));
+            var storedBars = new[]
+            {
+                Bar("ASIA", new DateOnly(2019, 1, 2)) with { Provider = "TwelveData" },
+                Bar("ASIA", targetDate) with { Provider = "TwelveData" },
+                Bar("US", new DateOnly(2020, 1, 2)) with { Provider = "TwelveData" },
+                Bar("US", new DateOnly(2020, 1, 3)) with { Provider = "TwelveData" },
+                Bar("US", targetDate) with { Provider = "TwelveData" }
+            };
+            await repository.UpsertAsync(storedBars, CancellationToken.None);
+
+            var assets = new[]
+            {
+                new MarketDataAsset(
+                    "ASIA",
+                    "Asian market",
+                    "JPY",
+                    "Asia",
+                    "EquityETFProxy",
+                    new Dictionary<string, string>
+                    {
+                        ["TwelveData"] = "ASIA",
+                        ["Alpaca"] = "ASIA"
+                    }),
+                new MarketDataAsset(
+                    "US",
+                    "US market",
+                    "USD",
+                    "United States",
+                    "EquityETFProxy",
+                    new Dictionary<string, string>
+                    {
+                        ["TwelveData"] = "US",
+                        ["Alpaca"] = "US"
+                    })
+            };
+            var primary = new StubMarketHistoryProvider("TwelveData", _ => []);
+            var fallback = new StubMarketHistoryProvider("Alpaca", _ => []);
+            var synchronizer = new MarketHistorySynchronizer(
+                repository,
+                historyStore,
+                assets,
+                [primary, fallback],
+                new DateOnly(2015, 1, 1),
+                NullLogger<MarketHistorySynchronizer>.Instance);
+
+            var result = await synchronizer.SynchronizeAsync(CancellationToken.None);
+
+            Assert.That(result.ProcessedBars, Is.Zero);
+            Assert.That(result.NewlyAddedRows, Is.Zero);
+            Assert.That(result.Errors, Is.Empty);
+            Assert.That(primary.CallCount, Is.Zero);
+            Assert.That(fallback.CallCount, Is.Zero);
+        }
+        finally
+        {
+            foreach (var suffix in new[] { string.Empty, "-wal", "-shm" })
+            {
+                var path = databasePath + suffix;
+                if (File.Exists(path))
+                {
+                    File.Delete(path);
+                }
+            }
+        }
+    }
+
     private static MarketBarInput Bar(string symbol, DateOnly date)
     {
         return BarAt(symbol, date, new TimeOnly(23, 0));

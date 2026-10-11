@@ -195,6 +195,9 @@ public sealed class MarketHistorySynchronizer(
         var canonicalTimestamp = new DateTimeOffset(
             sessionDate.ToDateTime(TimeOnly.MaxValue),
             TimeSpan.Zero);
-        return bar with { TimestampUtc = canonicalTimestamp };
+        return bar with
+        {
+            TimestampUtc = canonicalTimestamp
+        };
     }
 }

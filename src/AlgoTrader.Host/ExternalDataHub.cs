@@ -80,23 +80,7 @@ public sealed class ExternalDataHub(
             bars = marketResult.ProcessedBars;
             errors.AddRange(marketResult.Errors);
 
-            foreach (var series in options.FredSeries.Take(30))
-            {
-                try
-                {
-                    var observations = await _macroDataProvider.GetObservationsAsync(series, cancellationToken);
-                    macro += await PersistMacroObservationsAsync(connection, observations, cancellationToken);
-                }
-                catch (Exception e) when (e is not OperationCanceledException)
-                {
-                    log.LogWarning(
-                        "Macro ingestion failed for {Series} from {Provider}: {ErrorType}",
-                        series,
-                        options.MacroDataProvider,
-                        e.GetType().Name);
-                    errors.Add($"{options.MacroDataProvider} {series}: {e.GetType().Name}");
-                }
-            }
+            macro = await SynchronizeMacroSeriesAsync(connection, errors, cancellationToken);
 
             foreach (var query in options.NewsQueries.Take(10))
             {
@@ -112,6 +96,39 @@ public sealed class ExternalDataHub(
             }
 
             return new(start, DateTimeOffset.UtcNow, bars, macro, news, errors.ToArray());
+        }
+        finally
+        {
+            _syncGate.Release();
+        }
+    }
+
+    public async Task<MacroDataSyncReport> SynchronizeMacroAsync(
+        string connection,
+        CancellationToken cancellationToken)
+    {
+        if (!await _syncGate.WaitAsync(0, cancellationToken))
+        {
+            throw new InvalidOperationException("Data synchronization already running");
+        }
+
+        var startedAt = DateTimeOffset.UtcNow;
+        var errors = new List<string>();
+        var newVintageRows = 0;
+
+        try
+        {
+            options.Validate();
+            newVintageRows = await SynchronizeMacroSeriesAsync(
+                connection,
+                errors,
+                cancellationToken);
+
+            return new MacroDataSyncReport(
+                startedAt,
+                DateTimeOffset.UtcNow,
+                newVintageRows,
+                errors.ToArray());
         }
         finally
         {
@@ -155,6 +172,39 @@ public sealed class ExternalDataHub(
         };
     }
 
+    private async Task<int> SynchronizeMacroSeriesAsync(
+        string connection,
+        List<string> errors,
+        CancellationToken cancellationToken)
+    {
+        var newVintageRows = 0;
+
+        foreach (var series in options.FredSeries.Take(30))
+        {
+            try
+            {
+                var observations = await _macroDataProvider.GetObservationsAsync(
+                    series,
+                    cancellationToken);
+                newVintageRows += await PersistMacroObservationsAsync(
+                    connection,
+                    observations,
+                    cancellationToken);
+            }
+            catch (Exception exception) when (exception is not OperationCanceledException)
+            {
+                log.LogWarning(
+                    "Macro ingestion failed for {Series} from {Provider}: {ErrorType}",
+                    series,
+                    options.MacroDataProvider,
+                    exception.GetType().Name);
+                errors.Add($"{options.MacroDataProvider} {series}: {exception.GetType().Name}");
+            }
+        }
+
+        return newVintageRows;
+    }
+
     private static async Task<int> PersistMacroObservationsAsync(
         string connection,
         IReadOnlyList<MacroDataObservation> observations,
@@ -163,39 +213,58 @@ public sealed class ExternalDataHub(
         await using var db = new SqliteConnection(connection);
         await db.OpenAsync(cancellationToken);
         await using var transaction = await db.BeginTransactionAsync(cancellationToken);
-        await using var command = db.CreateCommand();
-        command.Transaction = (SqliteTransaction)transaction;
-        command.CommandText = """
+
+        await using var vintageCommand = db.CreateCommand();
+        vintageCommand.Transaction = (SqliteTransaction)transaction;
+        vintageCommand.CommandText = """
             INSERT OR IGNORE INTO macro_vintages(series, observation_date, value, available_at, source)
             VALUES($series, $date, $value, $available, $source);
+            """;
+
+        await using var currentCommand = db.CreateCommand();
+        currentCommand.Transaction = (SqliteTransaction)transaction;
+        currentCommand.CommandText = """
             INSERT INTO external_macro_observations(series, observation_date, value, ingested_at_utc)
             VALUES($series, $date, $value, $ingested)
             ON CONFLICT(series, observation_date) DO UPDATE SET
                 value = excluded.value,
                 ingested_at_utc = excluded.ingested_at_utc;
             """;
-        var seriesParameter = command.Parameters.Add("$series", SqliteType.Text);
-        var dateParameter = command.Parameters.Add("$date", SqliteType.Text);
-        var valueParameter = command.Parameters.Add("$value", SqliteType.Real);
-        var availableParameter = command.Parameters.Add("$available", SqliteType.Text);
-        var sourceParameter = command.Parameters.Add("$source", SqliteType.Text);
-        var ingestedParameter = command.Parameters.Add("$ingested", SqliteType.Text);
+
+        var seriesParameter = vintageCommand.Parameters.Add("$series", SqliteType.Text);
+        var dateParameter = vintageCommand.Parameters.Add("$date", SqliteType.Text);
+        var valueParameter = vintageCommand.Parameters.Add("$value", SqliteType.Real);
+        var availableParameter = vintageCommand.Parameters.Add("$available", SqliteType.Text);
+        var sourceParameter = vintageCommand.Parameters.Add("$source", SqliteType.Text);
+
+        var currentSeriesParameter = currentCommand.Parameters.Add("$series", SqliteType.Text);
+        var currentDateParameter = currentCommand.Parameters.Add("$date", SqliteType.Text);
+        var currentValueParameter = currentCommand.Parameters.Add("$value", SqliteType.Real);
+        var ingestedParameter = currentCommand.Parameters.Add("$ingested", SqliteType.Text);
+
         var ingestedAt = DateTimeOffset.UtcNow.ToString("O", _inv);
-        command.Prepare();
+        var newVintageRows = 0;
 
         foreach (var observation in observations)
         {
+            var observationDate = observation.ObservationDate.ToString("yyyy-MM-dd", _inv);
+
             seriesParameter.Value = observation.Series;
-            dateParameter.Value = observation.ObservationDate.ToString("yyyy-MM-dd", _inv);
+            dateParameter.Value = observationDate;
             valueParameter.Value = observation.Value;
             availableParameter.Value = observation.AvailableAtUtc.ToString("O", _inv);
             sourceParameter.Value = observation.Source;
+            newVintageRows += await vintageCommand.ExecuteNonQueryAsync(cancellationToken);
+
+            currentSeriesParameter.Value = observation.Series;
+            currentDateParameter.Value = observationDate;
+            currentValueParameter.Value = observation.Value;
             ingestedParameter.Value = ingestedAt;
-            await command.ExecuteNonQueryAsync(cancellationToken);
+            await currentCommand.ExecuteNonQueryAsync(cancellationToken);
         }
 
         await transaction.CommitAsync(cancellationToken);
-        return observations.Count;
+        return newVintageRows;
     }
 
     private async Task<int> ImportGdeltAsync(

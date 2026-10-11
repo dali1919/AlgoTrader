@@ -410,6 +410,15 @@ public sealed class DataProviderTests
             Assert.That(storedBars, Has.Count.EqualTo(2));
             Assert.That(storedBars.Select(bar => bar.TimestampUtc.Date).Distinct().ToArray(), Has.Length.EqualTo(2));
             Assert.That(storedBars.All(bar => bar.Provider == "TwelveData"), Is.True);
+            Assert.That(result.NewlyAddedRows, Is.EqualTo(2));
+            Assert.That(result.NewlyAddedHistoricalRows, Is.EqualTo(2));
+
+            var repeatedResult = await synchronizer.SynchronizeAsync(CancellationToken.None);
+            Assert.That(repeatedResult.ProcessedBars, Is.Zero);
+            Assert.That(repeatedResult.NewlyAddedRows, Is.Zero);
+            Assert.That(repeatedResult.NewlyAddedHistoricalRows, Is.Zero);
+            Assert.That(primary.CallCount, Is.EqualTo(1));
+            Assert.That(fallback.CallCount, Is.Zero);
 
             var clearResult = await synchronizer.ClearAsync(CancellationToken.None);
             Assert.That(clearResult.MarketBarsDeleted, Is.EqualTo(2));

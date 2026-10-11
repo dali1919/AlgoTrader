@@ -408,7 +408,7 @@ public sealed class DataProviderTests
             Assert.That(primary.CallCount, Is.EqualTo(1));
             Assert.That(fallback.CallCount, Is.Zero);
             Assert.That(storedBars, Has.Count.EqualTo(2));
-            Assert.That(storedBars.Select(bar => bar.TimestampUtc.Date).Distinct(), Has.Count.EqualTo(2));
+            Assert.That(storedBars.Select(bar => bar.TimestampUtc.Date).Distinct().ToArray(), Has.Length.EqualTo(2));
             Assert.That(storedBars.All(bar => bar.Provider == "TwelveData"), Is.True);
 
             var clearResult = await synchronizer.ClearAsync(CancellationToken.None);

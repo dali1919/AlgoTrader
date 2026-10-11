@@ -1,5 +1,6 @@
 using AlgoTrader.HostV6;
 using AlgoTrader.Infrastructure;
+using AlgoTrader.MarketData;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AlgoTrader.Host.Controllers;
@@ -10,7 +11,8 @@ public sealed class MarketDataController(
     ExternalDataHub hub,
     DataHubConnection connection,
     NewsCandidateStore newsStore,
-    AdoMarketBarRepository marketBars) : ControllerBase
+    AdoMarketBarRepository marketBars,
+    MarketHistorySynchronizer marketHistory) : ControllerBase
 {
     [HttpPost("data/sync")]
     public async Task<IActionResult> SynchronizeAsync(CancellationToken cancellationToken)
@@ -22,6 +24,12 @@ public sealed class MarketDataController(
     public async Task<IActionResult> BootstrapMarketHistoryAsync(CancellationToken cancellationToken)
     {
         return Ok(await hub.BootstrapMarketHistoryAsync(cancellationToken));
+    }
+
+    [HttpDelete("data/market/history")]
+    public async Task<IActionResult> ClearMarketHistoryAsync(CancellationToken cancellationToken)
+    {
+        return Ok(await marketHistory.ClearAsync(cancellationToken));
     }
 
     [HttpGet("data/news")]

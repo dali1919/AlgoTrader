@@ -354,6 +354,7 @@ public sealed class DataProviderTests
                         Low REAL NOT NULL,
                         Close REAL NOT NULL,
                         Volume REAL NOT NULL,
+                        Provider TEXT NOT NULL DEFAULT 'Unknown',
                         PRIMARY KEY (Symbol, TimestampUtc)
                     );
                     """;
@@ -408,6 +409,18 @@ public sealed class DataProviderTests
             Assert.That(fallback.CallCount, Is.Zero);
             Assert.That(storedBars, Has.Count.EqualTo(2));
             Assert.That(storedBars.Select(bar => bar.TimestampUtc.Date).Distinct(), Has.Count.EqualTo(2));
+            Assert.That(storedBars.All(bar => bar.Provider == "TwelveData"), Is.True);
+
+            var clearResult = await synchronizer.ClearAsync(CancellationToken.None);
+            Assert.That(clearResult.MarketBarsDeleted, Is.EqualTo(2));
+            Assert.That(clearResult.HistoricalBarsDeleted, Is.EqualTo(2));
+            Assert.That(await repository.ReadAsync(
+                "SPX",
+                new DateTimeOffset(2015, 1, 1, 0, 0, 0, TimeSpan.Zero),
+                DateTimeOffset.UtcNow,
+                100,
+                CancellationToken.None), Is.Empty);
+            Assert.That(await historyStore.BarsAsync("SPX", DateTimeOffset.UtcNow, CancellationToken.None), Is.Empty);
         }
         finally
         {

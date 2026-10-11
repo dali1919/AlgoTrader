@@ -27,20 +27,34 @@ public sealed class MarketHistorySynchronizer(
         try
         {
             var targetDate = DateOnly.FromDateTime(DateTime.UtcNow.Date.AddDays(-1));
-            var coverage = await marketRepository.GetCoverageAsync(
-                assets.Select(asset => asset.Id).ToArray(),
+            var symbolIds = assets.Select(asset => asset.Id).ToArray();
+            var coverage = await marketRepository.GetCoverageAsync(symbolIds, cancellationToken);
+            var sessionDates = await marketRepository.GetSessionDatesAsync(
+                symbolIds,
+                initialHistoryStart,
+                targetDate,
                 cancellationToken);
+            var expectedSessions = GetExpectedSessions(sessionDates, initialHistoryStart, targetDate);
             var pendingAssets = assets
-                .Where(asset => NeedsHistory(asset.Id, coverage, targetDate))
+                .Where(asset => NeedsHistory(
+                    asset.Id,
+                    coverage,
+                    sessionDates,
+                    expectedSessions,
+                    targetDate))
                 .ToList();
+
             if (pendingAssets.Count == 0)
             {
-                return new MarketHistorySyncResult(0, [], []);
+                return new MarketHistorySyncResult(0, 0, 0, [], []);
             }
 
             var providersUsed = new List<string>();
             var errors = new List<string>();
             var processedBars = 0;
+            var newlyAddedRows = 0;
+            var newlyAddedHistoricalRows = 0;
+
             foreach (var provider in _providers)
             {
                 if (pendingAssets.Count == 0)
@@ -59,7 +73,12 @@ public sealed class MarketHistorySynchronizer(
                 try
                 {
                     var earliestRequiredDate = mappedAssets
-                        .Select(asset => GetRequiredStart(asset.Id, coverage))
+                        .Select(asset => GetRequiredStart(
+                            asset.Id,
+                            coverage,
+                            sessionDates,
+                            expectedSessions,
+                            targetDate))
                         .Min();
                     var response = await provider.GetDailyBarsAsync(
                         new MarketHistoryRequest(mappedAssets, earliestRequiredDate, targetDate),
@@ -69,36 +88,58 @@ public sealed class MarketHistorySynchronizer(
                             string.Equals(asset.Id, bar.Symbol, StringComparison.OrdinalIgnoreCase)))
                         .Select(bar => bar with { Provider = provider.Name })
                         .ToArray();
+
                     if (accepted.Length > 0)
                     {
-                        await PersistAsync(accepted, cancellationToken);
+                        var persisted = await PersistMissingAsync(accepted, cancellationToken);
                         processedBars += accepted.Length;
+                        newlyAddedRows += persisted.MarketRows;
+                        newlyAddedHistoricalRows += persisted.HistoricalRows;
                         providersUsed.Add(provider.Name);
                     }
 
-                    coverage = await marketRepository.GetCoverageAsync(
-                        assets.Select(asset => asset.Id).ToArray(),
+                    coverage = await marketRepository.GetCoverageAsync(symbolIds, cancellationToken);
+                    sessionDates = await marketRepository.GetSessionDatesAsync(
+                        symbolIds,
+                        initialHistoryStart,
+                        targetDate,
                         cancellationToken);
-                    pendingAssets.RemoveAll(asset => !NeedsHistory(asset.Id, coverage, targetDate));
+                    expectedSessions = GetExpectedSessions(sessionDates, initialHistoryStart, targetDate);
+
+                    pendingAssets.RemoveAll(asset => !NeedsHistory(
+                        asset.Id,
+                        coverage,
+                        sessionDates,
+                        expectedSessions,
+                        targetDate));
                     if (pendingAssets.Count > 0)
                     {
-                        errors.Add($"{provider.Name} returned no history for: {string.Join(", ", pendingAssets.Select(asset => asset.Id))}");
+                        errors.Add(
+                            $"{provider.Name} returned no complete history for: " +
+                            string.Join(", ", pendingAssets.Select(asset => asset.Id)));
                     }
                 }
                 catch (Exception exception) when (exception is not OperationCanceledException)
                 {
-                    logger.LogWarning(exception, "Historical market sync failed for provider {Provider}", provider.Name);
+                    logger.LogWarning(
+                        exception,
+                        "Historical market sync failed for provider {Provider}",
+                        provider.Name);
                     errors.Add($"{provider.Name}: {exception.Message}");
                 }
             }
 
             if (pendingAssets.Count > 0)
             {
-                errors.Add($"No configured historical provider supplied bars for: {string.Join(", ", pendingAssets.Select(asset => asset.Id))}");
+                errors.Add(
+                    "No configured historical provider supplied complete bars for: " +
+                    string.Join(", ", pendingAssets.Select(asset => asset.Id)));
             }
 
             return new MarketHistorySyncResult(
                 processedBars,
+                newlyAddedRows,
+                newlyAddedHistoricalRows,
                 providersUsed.Distinct(StringComparer.OrdinalIgnoreCase).ToArray(),
                 errors.ToArray());
         }
@@ -111,14 +152,37 @@ public sealed class MarketHistorySynchronizer(
     private bool NeedsHistory(
         string assetId,
         IReadOnlyDictionary<string, MarketBarCoverage> coverage,
+        IReadOnlyDictionary<string, HashSet<DateOnly>> sessionDates,
+        IReadOnlyList<DateOnly> expectedSessions,
         DateOnly targetDate)
     {
-        if (!coverage.TryGetValue(assetId, out var value) || value.FirstDate is null || value.LastDate is null)
+        if (!coverage.TryGetValue(assetId, out var value)
+            || value.FirstDate is null
+            || value.LastDate is null)
         {
             return true;
         }
 
         if (value.FirstDate.Value > initialHistoryStart.AddDays(InitialCoverageToleranceDays))
+        {
+            return true;
+        }
+
+        var assetSessions = sessionDates.TryGetValue(assetId, out var dates)
+            ? dates
+            : [];
+        if (expectedSessions.Any(session =>
+                session >= initialHistoryStart
+                && session <= targetDate
+                && !assetSessions.Contains(session)))
+        {
+            return true;
+        }
+
+        var latestExpectedSession = expectedSessions.Count == 0
+            ? (DateOnly?)null
+            : expectedSessions[^1];
+        if (latestExpectedSession is not null && value.LastDate.Value < latestExpectedSession.Value)
         {
             return true;
         }
@@ -129,20 +193,46 @@ public sealed class MarketHistorySynchronizer(
 
     private DateOnly GetRequiredStart(
         string assetId,
-        IReadOnlyDictionary<string, MarketBarCoverage> coverage)
+        IReadOnlyDictionary<string, MarketBarCoverage> coverage,
+        IReadOnlyDictionary<string, HashSet<DateOnly>> sessionDates,
+        IReadOnlyList<DateOnly> expectedSessions,
+        DateOnly targetDate)
     {
-        if (!coverage.TryGetValue(assetId, out var value) || value.FirstDate is null || value.LastDate is null)
+        if (!coverage.TryGetValue(assetId, out var value)
+            || value.FirstDate is null
+            || value.LastDate is null
+            || value.FirstDate.Value > initialHistoryStart.AddDays(InitialCoverageToleranceDays))
         {
             return initialHistoryStart;
         }
 
-        if (value.FirstDate.Value > initialHistoryStart.AddDays(InitialCoverageToleranceDays))
+        var assetSessions = sessionDates.TryGetValue(assetId, out var dates)
+            ? dates
+            : [];
+        var firstMissingSession = expectedSessions.FirstOrDefault(session =>
+            session >= initialHistoryStart
+            && session <= targetDate
+            && !assetSessions.Contains(session));
+        if (firstMissingSession != default)
         {
-            return initialHistoryStart;
+            return firstMissingSession;
         }
 
         var overlapStart = value.LastDate.Value.AddDays(-5);
         return overlapStart < initialHistoryStart ? initialHistoryStart : overlapStart;
+    }
+
+    private static DateOnly[] GetExpectedSessions(
+        IReadOnlyDictionary<string, HashSet<DateOnly>> sessionDates,
+        DateOnly from,
+        DateOnly to)
+    {
+        return sessionDates.Values
+            .SelectMany(dates => dates)
+            .Where(date => date >= from && date <= to)
+            .Distinct()
+            .Order()
+            .ToArray();
     }
 
     public async Task<MarketHistoryClearResult> ClearAsync(CancellationToken cancellationToken)
@@ -164,20 +254,25 @@ public sealed class MarketHistorySynchronizer(
         }
     }
 
-    private async Task PersistAsync(
+    private async Task<(int MarketRows, int HistoricalRows)> PersistMissingAsync(
         IReadOnlyList<MarketBarInput> bars,
         CancellationToken cancellationToken)
     {
+        var marketRows = 0;
+        var historicalRows = 0;
+
         foreach (var batch in bars.Chunk(2_000))
         {
             var dailyBars = batch
                 .Select(NormalizeDailyBarTimestamp)
                 .ToArray();
-            await marketRepository.UpsertAsync(dailyBars, cancellationToken);
-            await historicalStore.UpsertBarsAsync(
+            marketRows += await marketRepository.InsertMissingAsync(dailyBars, cancellationToken);
+            historicalRows += await historicalStore.InsertMissingBarsAsync(
                 dailyBars.Select(ToHistoricalBar),
                 cancellationToken);
         }
+
+        return (marketRows, historicalRows);
     }
 
     private static HistoricalBar ToHistoricalBar(MarketBarInput bar)

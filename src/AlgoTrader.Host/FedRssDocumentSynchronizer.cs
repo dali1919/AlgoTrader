@@ -977,7 +977,8 @@ public sealed class FedRssDocumentSynchronizer(
             || line.Equals("Back to Top", StringComparison.OrdinalIgnoreCase)
             || line.StartsWith("Last Update:", StringComparison.OrdinalIgnoreCase)
             || line.StartsWith("For media inquiries", StringComparison.OrdinalIgnoreCase)
-            || line.Equals("Share", StringComparison.OrdinalIgnoreCase);
+            || line.Equals("Share", StringComparison.OrdinalIgnoreCase)
+            || line.Equals("Media Inquiries", StringComparison.OrdinalIgnoreCase);
     }
 
     private static string StripMarkup(string value)

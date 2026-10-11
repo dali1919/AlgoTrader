@@ -166,7 +166,7 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
                 Assert.That(speechReader.GetString(0), Is.EqualTo("complete"));
                 Assert.That(speechReader.GetString(1), Is.EqualTo("speech"));
                 Assert.That(speechReader.GetString(2), Does.Not.Contain("Skip to main content"));
-                Assert.That(speechReader.GetString(2), Does.Not.Contain("\uFEFF"));
+                Assert.That(speechReader.GetString(2).IndexOf((char)0xFEFF), Is.EqualTo(-1));
                 Assert.That(speechReader.GetString(3), Is.EqualTo(
                     Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(speechReader.GetString(2))))));
                 await speechReader.DisposeAsync();
@@ -181,7 +181,7 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
                 await using var minutesReader = await minutesQuality.ExecuteReaderAsync();
                 Assert.That(await minutesReader.ReadAsync(), Is.True);
                 Assert.That(minutesReader.GetString(0), Does.Not.Contain("Skip to main content"));
-                Assert.That(minutesReader.GetString(0), Does.Not.Contain("\uFEFF"));
+                Assert.That(minutesReader.GetString(0).IndexOf((char)0xFEFF), Is.EqualTo(-1));
                 Assert.That(minutesReader.GetString(1), Is.EqualTo(
                     Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(minutesReader.GetString(0))))));
             }

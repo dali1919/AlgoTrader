@@ -8,11 +8,11 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
 {
     private const int MaximumResponseBytes = 1_000_000;
     private static readonly Regex NonContentBlocks = new(
-        @"(?is)<!--.*?-->|<(script|style|nav|footer|header|aside|noscript|button)\\b[^>]*>.*?</\\1\\s*>",
+        @"(?is)<!--.*?-->|<(script|style|nav|footer|header|aside|noscript|button)\b[^>]*>.*?</\1\s*>",
         RegexOptions.Compiled | RegexOptions.CultureInvariant,
         TimeSpan.FromSeconds(2));
     private static readonly Regex ParagraphBreaks = new(
-        @"(?is)<\\s*(?:br|/p|/h[1-6]|/li|/div|/section|/tr)\\b[^>]*>",
+        @"(?is)<\s*(?:br|/p|/h[1-6]|/li|/div|/section|/tr)\b[^>]*>",
         RegexOptions.Compiled | RegexOptions.CultureInvariant,
         TimeSpan.FromSeconds(2));
     private static readonly Regex Tags = new(
@@ -20,7 +20,7 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
         RegexOptions.Compiled | RegexOptions.CultureInvariant,
         TimeSpan.FromSeconds(2));
     private static readonly Regex Whitespace = new(
-        @"[ \\t]+",
+        @"[ \t]+",
         RegexOptions.Compiled | RegexOptions.CultureInvariant,
         TimeSpan.FromSeconds(2));
 
@@ -89,13 +89,13 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
             html = ExtractFederalReserveArticle(html) ?? html;
         }
 
-        html = ParagraphBreaks.Replace(html, "\\n");
+        html = ParagraphBreaks.Replace(html, "\n");
         html = Tags.Replace(html, " ");
         html = WebUtility.HtmlDecode(html);
 
         return string.Join(
-            "\\n",
-            html.Split('\\n', StringSplitOptions.RemoveEmptyEntries)
+            "\n",
+            html.Split('\n', StringSplitOptions.RemoveEmptyEntries)
                 .Select(line => Whitespace.Replace(line, " ").Trim())
                 .Where(line => line.Length > 0));
     }
@@ -121,7 +121,7 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
         var escapedId = Regex.Escape(id);
         var openingTag = Regex.Match(
             html,
-            $@"<{escapedTag}\\b(?=[^>]*\\bid\\s*=\\s*[""']{escapedId}[""'])[^>]*>",
+            $@"<{escapedTag}\b(?=[^>]*\bid\s*=\s*[""']{escapedId}[""'])[^>]*>",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant,
             TimeSpan.FromSeconds(2));
 
@@ -134,7 +134,7 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
     {
         var openingTag = Regex.Match(
             html,
-            $@"<{Regex.Escape(tagName)}\\b[^>]*>",
+            $@"<{Regex.Escape(tagName)}\b[^>]*>",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant,
             TimeSpan.FromSeconds(2));
 
@@ -146,7 +146,7 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
     private static string? ExtractBalancedElementContent(string html, string tagName, Match openingTag)
     {
         var tokenRegex = new Regex(
-            $@"</?{Regex.Escape(tagName)}\\b[^>]*>",
+            $@"</?{Regex.Escape(tagName)}\b[^>]*>",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant,
             TimeSpan.FromSeconds(2));
         var depth = 1;
@@ -162,7 +162,7 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
                     return html[contentStart..token.Index];
                 }
             }
-            else if (!Regex.IsMatch(token.Value, @"/\\s*>$", RegexOptions.CultureInvariant))
+            else if (!Regex.IsMatch(token.Value, @"/\s*>$", RegexOptions.CultureInvariant))
             {
                 depth++;
             }

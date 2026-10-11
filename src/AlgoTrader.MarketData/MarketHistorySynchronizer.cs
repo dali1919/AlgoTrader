@@ -13,7 +13,6 @@ public sealed class MarketHistorySynchronizer(
     ILogger<MarketHistorySynchronizer> logger)
 {
     private static readonly TimeSpan FreshnessWindow = TimeSpan.FromDays(4);
-    private const int InitialCoverageToleranceDays = 7;
     private readonly IMarketHistoryProvider[] _providers = providers.ToArray();
     private readonly SemaphoreSlim _syncGate = new(1, 1);
 
@@ -29,19 +28,8 @@ public sealed class MarketHistorySynchronizer(
             var targetDate = DateOnly.FromDateTime(DateTime.UtcNow.Date.AddDays(-1));
             var symbolIds = assets.Select(asset => asset.Id).ToArray();
             var coverage = await marketRepository.GetCoverageAsync(symbolIds, cancellationToken);
-            var sessionDates = await marketRepository.GetSessionDatesAsync(
-                symbolIds,
-                initialHistoryStart,
-                targetDate,
-                cancellationToken);
-            var expectedSessions = GetExpectedSessions(sessionDates, initialHistoryStart, targetDate);
             var pendingAssets = assets
-                .Where(asset => NeedsHistory(
-                    asset.Id,
-                    coverage,
-                    sessionDates,
-                    expectedSessions,
-                    targetDate))
+                .Where(asset => NeedsHistory(asset.Id, coverage, targetDate))
                 .ToList();
 
             if (pendingAssets.Count == 0)
@@ -73,12 +61,7 @@ public sealed class MarketHistorySynchronizer(
                 try
                 {
                     var earliestRequiredDate = mappedAssets
-                        .Select(asset => GetRequiredStart(
-                            asset.Id,
-                            coverage,
-                            sessionDates,
-                            expectedSessions,
-                            targetDate))
+                        .Select(asset => GetRequiredStart(asset.Id, coverage))
                         .Min();
                     var response = await provider.GetDailyBarsAsync(
                         new MarketHistoryRequest(mappedAssets, earliestRequiredDate, targetDate),
@@ -99,19 +82,7 @@ public sealed class MarketHistorySynchronizer(
                     }
 
                     coverage = await marketRepository.GetCoverageAsync(symbolIds, cancellationToken);
-                    sessionDates = await marketRepository.GetSessionDatesAsync(
-                        symbolIds,
-                        initialHistoryStart,
-                        targetDate,
-                        cancellationToken);
-                    expectedSessions = GetExpectedSessions(sessionDates, initialHistoryStart, targetDate);
-
-                    pendingAssets.RemoveAll(asset => !NeedsHistory(
-                        asset.Id,
-                        coverage,
-                        sessionDates,
-                        expectedSessions,
-                        targetDate));
+                    pendingAssets.RemoveAll(asset => !NeedsHistory(asset.Id, coverage, targetDate));
                     if (pendingAssets.Count > 0)
                     {
                         errors.Add(
@@ -152,8 +123,6 @@ public sealed class MarketHistorySynchronizer(
     private bool NeedsHistory(
         string assetId,
         IReadOnlyDictionary<string, MarketBarCoverage> coverage,
-        IReadOnlyDictionary<string, HashSet<DateOnly>> sessionDates,
-        IReadOnlyList<DateOnly> expectedSessions,
         DateOnly targetDate)
     {
         if (!coverage.TryGetValue(assetId, out var value)
@@ -163,76 +132,25 @@ public sealed class MarketHistorySynchronizer(
             return true;
         }
 
-        if (value.FirstDate.Value > initialHistoryStart.AddDays(InitialCoverageToleranceDays))
-        {
-            return true;
-        }
-
-        var assetSessions = sessionDates.TryGetValue(assetId, out var dates)
-            ? dates
-            : new HashSet<DateOnly>();
-        if (expectedSessions.Any(session =>
-                session >= initialHistoryStart
-                && session <= targetDate
-                && !assetSessions.Contains(session)))
-        {
-            return true;
-        }
-
-        var latestExpectedSession = expectedSessions.Count == 0
-            ? (DateOnly?)null
-            : expectedSessions[^1];
-        if (latestExpectedSession is not null && value.LastDate.Value < latestExpectedSession.Value)
-        {
-            return true;
-        }
-
+        // Keep the configured initial date for empty databases, but do not repeatedly
+        // request history before an asset's available/listed period once rows exist.
         var latestUtc = value.LastDate.Value.ToDateTime(TimeOnly.MaxValue, DateTimeKind.Utc);
         return DateTime.UtcNow - latestUtc > FreshnessWindow && value.LastDate.Value < targetDate;
     }
 
     private DateOnly GetRequiredStart(
         string assetId,
-        IReadOnlyDictionary<string, MarketBarCoverage> coverage,
-        IReadOnlyDictionary<string, HashSet<DateOnly>> sessionDates,
-        IReadOnlyList<DateOnly> expectedSessions,
-        DateOnly targetDate)
+        IReadOnlyDictionary<string, MarketBarCoverage> coverage)
     {
         if (!coverage.TryGetValue(assetId, out var value)
             || value.FirstDate is null
-            || value.LastDate is null
-            || value.FirstDate.Value > initialHistoryStart.AddDays(InitialCoverageToleranceDays))
+            || value.LastDate is null)
         {
             return initialHistoryStart;
         }
 
-        var assetSessions = sessionDates.TryGetValue(assetId, out var dates)
-            ? dates
-            : new HashSet<DateOnly>();
-        var firstMissingSession = expectedSessions.FirstOrDefault(session =>
-            session >= initialHistoryStart
-            && session <= targetDate
-            && !assetSessions.Contains(session));
-        if (firstMissingSession != default)
-        {
-            return firstMissingSession;
-        }
-
         var overlapStart = value.LastDate.Value.AddDays(-5);
         return overlapStart < initialHistoryStart ? initialHistoryStart : overlapStart;
-    }
-
-    private static DateOnly[] GetExpectedSessions(
-        IReadOnlyDictionary<string, HashSet<DateOnly>> sessionDates,
-        DateOnly from,
-        DateOnly to)
-    {
-        return sessionDates.Values
-            .SelectMany(dates => dates)
-            .Where(date => date >= from && date <= to)
-            .Distinct()
-            .OrderBy(date => date)
-            .ToArray();
     }
 
     public async Task<MarketHistoryClearResult> ClearAsync(CancellationToken cancellationToken)

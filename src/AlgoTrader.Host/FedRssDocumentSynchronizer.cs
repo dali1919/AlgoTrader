@@ -572,7 +572,7 @@ public sealed class FedRssDocumentSynchronizer(
             command.Parameters.AddWithValue("$retrieved", retrievedAt.ToString("O", Invariant));
             command.Parameters.AddWithValue("$parent", (object?)parentDocumentId ?? DBNull.Value);
             command.Parameters.AddWithValue("$etag", (object?)entityTag ?? DBNull.Value);
-            command.Parameters.AddWithValue("$modified", lastModified?.ToString("O", Invariant) ?? (object)DBNull.Value);
+            command.Parameters.AddWithValue("$modified", (object?)lastModified?.ToString("O", Invariant) ?? DBNull.Value);
             await command.ExecuteNonQueryAsync(cancellationToken);
         }
 
@@ -639,6 +639,12 @@ public sealed class FedRssDocumentSynchronizer(
         var id = CreateDocumentId(link.Url);
         await using var db = new SqliteConnection(connection);
         await db.OpenAsync(cancellationToken);
+        await using (var pragma = db.CreateCommand())
+        {
+            pragma.CommandText = "PRAGMA foreign_keys=ON;";
+            await pragma.ExecuteNonQueryAsync(cancellationToken);
+        }
+
         await using var command = db.CreateCommand();
         command.CommandText = """
             INSERT INTO historical_document_assets(
@@ -683,7 +689,7 @@ public sealed class FedRssDocumentSynchronizer(
             """;
         command.Parameters.AddWithValue("$id", id);
         command.Parameters.AddWithValue("$etag", (object?)entityTag ?? DBNull.Value);
-        command.Parameters.AddWithValue("$modified", lastModified?.ToString("O", Invariant) ?? (object)DBNull.Value);
+        command.Parameters.AddWithValue("$modified", (object?)lastModified?.ToString("O", Invariant) ?? DBNull.Value);
         command.Parameters.AddWithValue("$retrieved", checkedAt.ToString("O", Invariant));
         await command.ExecuteNonQueryAsync(cancellationToken);
     }

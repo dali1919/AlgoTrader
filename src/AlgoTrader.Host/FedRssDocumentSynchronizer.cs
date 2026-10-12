@@ -251,7 +251,15 @@ public sealed class FedRssDocumentSynchronizer(
                     }
 
                     var archiveReleaseDate = GetArchivePublicationDate(page.Text, title);
-                    var urlPublicationDate = GetPublicationDateFromUrl(canonicalUrl);
+                    if (IsBeigeBookMonthUrl(canonicalUrl)
+                        && archiveReleaseDate is { } beigeArchiveDate
+                        && !IsBeigeBookDateInIssueMonth(canonicalUrl, beigeArchiveDate))
+                    {
+                        archiveReleaseDate = null;
+                    }
+
+                    var urlPublicationDate = GetPublicationDateFromUrl(canonicalUrl)
+                        ?? GetBeigeBookIssueMonthDate(canonicalUrl);
                     var preferArchiveReleaseDate = IsArchiveReleaseDatePreferred(canonicalUrl);
                     var publishedAt = (preferArchiveReleaseDate
                             ? archiveReleaseDate ?? urlPublicationDate
@@ -442,6 +450,33 @@ public sealed class FedRssDocumentSynchronizer(
             path,
             @"/beigebook(?:19|20)\d{4}\.htm$",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    }
+
+    private static DateTimeOffset? GetBeigeBookIssueMonthDate(string url)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri))
+        {
+            return null;
+        }
+
+        var match = Regex.Match(
+            uri.AbsolutePath,
+            @"/beigebook(?<year>(?:19|20)\\d{2})(?<month>\\d{2})\\.htm$",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        return match.Success
+            && int.TryParse(match.Groups["year"].Value, Invariant, out var year)
+            && int.TryParse(match.Groups["month"].Value, Invariant, out var month)
+            && month is >= 1 and <= 12
+            ? new DateTimeOffset(year, month, 1, 0, 0, 0, TimeSpan.Zero)
+            : null;
+    }
+
+    private static bool IsBeigeBookDateInIssueMonth(string url, DateTimeOffset date)
+    {
+        var issueMonth = GetBeigeBookIssueMonthDate(url);
+        return issueMonth is not null
+            && issueMonth.Value.Year == date.Year
+            && issueMonth.Value.Month == date.Month;
     }
 
     private static DateTimeOffset? GetBeigeBookPublicationDate(string text)

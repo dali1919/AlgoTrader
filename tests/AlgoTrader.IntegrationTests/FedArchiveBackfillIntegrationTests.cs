@@ -208,6 +208,7 @@ public sealed class FedArchiveBackfillIntegrationTests
         const string fomcYear = "https://www.federalreserve.gov/monetarypolicy/fomchistorical2020.htm";
         const string fomcFile = "https://www.federalreserve.gov/monetarypolicy/files/FOMC20200429material.pdf";
         const string beigeBook = "https://www.federalreserve.gov/monetarypolicy/beigebook202001.htm";
+        const string misdatedBeigeBook = "https://www.federalreserve.gov/monetarypolicy/beigebook202003.htm";
         var databasePath = Path.Combine(Path.GetTempPath(), $"fed-release-dates-{Guid.NewGuid():N}.db");
         var connection = $"Data Source={databasePath};Foreign Keys=True";
         var documents = new Dictionary<string, WebDocumentFetchResult>(StringComparer.OrdinalIgnoreCase)
@@ -224,15 +225,20 @@ public sealed class FedArchiveBackfillIntegrationTests
                 FOMC meeting materials
                 Released January 14, 2020
                 January 2020 Beige Book
+                Released January 6, 2021
+                March 2020 Beige Book
                 """,
                 [
                     new WebDocumentLink(fomcFile, "FOMC meeting materials"),
-                    new WebDocumentLink(beigeBook, "January 2020 Beige Book")
+                    new WebDocumentLink(beigeBook, "January 2020 Beige Book"),
+                    new WebDocumentLink(misdatedBeigeBook, "March 2020 Beige Book")
                 ],
                 null, null, "text/html", false, null),
             [fomcFile] = new(true, false, "April FOMC meeting materials.",
                 Array.Empty<WebDocumentLink>(), null, null, "application/pdf", false, null),
             [beigeBook] = new(true, false, "Beige Book - January 15, 2020\nNational Summary.",
+                Array.Empty<WebDocumentLink>(), null, null, "text/html", false, null),
+            [misdatedBeigeBook] = new(true, false, "National Summary\nThis report was prepared in February 2020.",
                 Array.Empty<WebDocumentLink>(), null, null, "text/html", false, null)
         };
 
@@ -255,8 +261,8 @@ public sealed class FedArchiveBackfillIntegrationTests
 
             var result = await synchronizer.BackfillArchivesAsync(2020, CancellationToken.None);
 
-            Assert.That(result.DiscoveredItems, Is.EqualTo(2));
-            Assert.That(result.NewDocuments, Is.EqualTo(2));
+            Assert.That(result.DiscoveredItems, Is.EqualTo(3));
+            Assert.That(result.NewDocuments, Is.EqualTo(3));
             Assert.That(result.Errors, Is.Empty);
 
             await using var db = new SqliteConnection(connection);
@@ -264,7 +270,8 @@ public sealed class FedArchiveBackfillIntegrationTests
             foreach (var (url, expectedDate) in new[]
             {
                 (fomcFile, "2020-05-21"),
-                (beigeBook, "2020-01-15")
+                (beigeBook, "2020-01-15"),
+                (misdatedBeigeBook, "2020-03-01")
             })
             {
                 await using var command = db.CreateCommand();

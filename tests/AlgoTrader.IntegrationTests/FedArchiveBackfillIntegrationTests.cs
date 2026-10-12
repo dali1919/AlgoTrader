@@ -165,6 +165,7 @@ public sealed class FedArchiveBackfillIntegrationTests
         const string speechIndex = "https://www.federalreserve.gov/newsevents/speeches-testimony.htm";
         const string fomcIndex = "https://www.federalreserve.gov/monetarypolicy/fomc_historical_year.htm";
         const string fomcYear = "https://www.federalreserve.gov/monetarypolicy/fomchistorical2020.htm";
+        const string fomcMemos = "https://www.federalreserve.gov/monetarypolicy/2020-fomc-memos.htm";
         const string minutes = "https://www.federalreserve.gov/monetarypolicy/fomcminutes20200129.htm";
         var databasePath = Path.Combine(Path.GetTempPath(), $"fed-fomc-backfill-{Guid.NewGuid():N}.db");
         var connection = $"Data Source={databasePath};Foreign Keys=True";
@@ -173,11 +174,19 @@ public sealed class FedArchiveBackfillIntegrationTests
             [pressIndex] = "<html><body><h1>Press Releases</h1></body></html>",
             [speechIndex] = "<html><body><h1>Speeches and Testimony</h1></body></html>",
             [fomcIndex] = """
-                <html><body><a href="/monetarypolicy/fomchistorical2020.htm">2020</a></body></html>
+                <html><body>
+                  <a href="/monetarypolicy/fomchistorical2020.htm">2020 meetings</a>
+                  <a href="/monetarypolicy/2020-fomc-memos.htm">FOMC memoranda</a>
+                </body></html>
                 """,
             [fomcYear] = """
                 <html><body>
                   <p>Released February 19, 2020</p>
+                  <a href="/monetarypolicy/fomcminutes20200129.htm">Minutes of the January 28-29, 2020 FOMC meeting</a>
+                </body></html>
+                """,
+            [fomcMemos] = """
+                <html><body><h1>2020 FOMC memoranda archive</h1>
                   <a href="/monetarypolicy/fomcminutes20200129.htm">Minutes of the January 28-29, 2020 FOMC meeting</a>
                 </body></html>
                 """,
@@ -220,7 +229,7 @@ public sealed class FedArchiveBackfillIntegrationTests
 
             var result = await synchronizer.BackfillArchivesAsync(1996, CancellationToken.None);
 
-            Assert.That(result.ArchiveIndexesChecked, Is.EqualTo(4));
+            Assert.That(result.ArchiveIndexesChecked, Is.EqualTo(5));
             Assert.That(result.DiscoveredItems, Is.EqualTo(1));
             Assert.That(result.NewDocuments, Is.EqualTo(1));
             Assert.That(result.Errors, Is.Empty);
@@ -229,7 +238,7 @@ public sealed class FedArchiveBackfillIntegrationTests
             await db.OpenAsync();
             await using var document = db.CreateCommand();
             document.CommandText = """
-                SELECT text, published_at
+                SELECT text, published_at, first_available_at
                 FROM historical_documents
                 WHERE provider = 'fed-rss';
                 """;
@@ -237,6 +246,17 @@ public sealed class FedArchiveBackfillIntegrationTests
             Assert.That(await reader.ReadAsync(), Is.True);
             Assert.That(reader.GetString(0), Does.Contain("Minutes of the January 28-29, 2020 FOMC meeting"));
             Assert.That(reader.GetString(1), Does.StartWith("2020-02-19"));
+            Assert.That(reader.GetString(2), Does.StartWith("2020-02-19"));
+
+            await reader.CloseAsync();
+            await using var archiveCheck = db.CreateCommand();
+            archiveCheck.CommandText = """
+                SELECT COUNT(*) FROM historical_documents
+                WHERE provider = 'fed-rss'
+                  AND source_url = $url;
+                """;
+            archiveCheck.Parameters.AddWithValue("$url", fomcMemos);
+            Assert.That(Convert.ToInt32(await archiveCheck.ExecuteScalarAsync()), Is.Zero);
         }
         finally
         {

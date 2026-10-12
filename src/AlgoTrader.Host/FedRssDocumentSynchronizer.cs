@@ -147,11 +147,11 @@ public sealed class FedRssDocumentSynchronizer(
         CancellationToken cancellationToken)
     {
         var currentYear = DateTimeOffset.UtcNow.Year;
-        if (startYear is < 1996 || startYear > currentYear)
+        if (startYear is < 1936 || startYear > currentYear)
         {
             throw new ArgumentOutOfRangeException(
                 nameof(startYear),
-                $"The archive start year must be between 1996 and {currentYear}.");
+                $"The archive start year must be between 1936 and {currentYear}.");
         }
 
         if (!await _syncGate.WaitAsync(0, cancellationToken))
@@ -178,6 +178,7 @@ public sealed class FedRssDocumentSynchronizer(
             var pendingIndexes = new Queue<string>();
             pendingIndexes.Enqueue("https://www.federalreserve.gov/newsevents/pressreleases.htm");
             pendingIndexes.Enqueue("https://www.federalreserve.gov/newsevents/speeches-testimony.htm");
+            pendingIndexes.Enqueue("https://www.federalreserve.gov/monetarypolicy/fomc_historical_year.htm");
             var visitedIndexes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
             while (pendingIndexes.Count > 0 && visitedIndexes.Count < 500)
@@ -344,6 +345,8 @@ public sealed class FedRssDocumentSynchronizer(
             || path.EndsWith("/press-release-archive.htm", StringComparison.OrdinalIgnoreCase)
             || path.EndsWith("/speeches-archive.htm", StringComparison.OrdinalIgnoreCase)
             || path.EndsWith("/testimony-archive.htm", StringComparison.OrdinalIgnoreCase)
+            || path.EndsWith("/fomc_historical_year.htm", StringComparison.OrdinalIgnoreCase)
+            || Regex.IsMatch(path, @"/fomchistorical(?:19|20)\\d{2}\\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
             || Regex.IsMatch(path, @"/(?:19|20)\d{2}-press\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
             || Regex.IsMatch(path, @"/(?:19|20)\d{2}-speeches\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
             || Regex.IsMatch(path, @"/(?:19|20)\d{2}-testimony\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
@@ -366,7 +369,8 @@ public sealed class FedRssDocumentSynchronizer(
             || uri.Scheme != Uri.UriSchemeHttps
             || !(string.Equals(uri.Host, "federalreserve.gov", StringComparison.OrdinalIgnoreCase)
                 || uri.Host.EndsWith(".federalreserve.gov", StringComparison.OrdinalIgnoreCase))
-            || !uri.AbsolutePath.EndsWith(".htm", StringComparison.OrdinalIgnoreCase))
+            || !(uri.AbsolutePath.EndsWith(".htm", StringComparison.OrdinalIgnoreCase)
+                || uri.AbsolutePath.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase)))
         {
             return false;
         }
@@ -377,6 +381,8 @@ public sealed class FedRssDocumentSynchronizer(
             || Regex.IsMatch(path, @"/(?:19|20)\d{2}(?:speech|testimony)\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
             || path.EndsWith("/pressreleases.htm", StringComparison.OrdinalIgnoreCase)
             || path.EndsWith("/speeches-testimony.htm", StringComparison.OrdinalIgnoreCase)
+            || path.EndsWith("/fomc_historical_year.htm", StringComparison.OrdinalIgnoreCase)
+            || Regex.IsMatch(path, @"/fomchistorical(?:19|20)\\d{2}\\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
             || path.EndsWith("-archive.htm", StringComparison.OrdinalIgnoreCase))
         {
             return false;
@@ -386,7 +392,8 @@ public sealed class FedRssDocumentSynchronizer(
             || path.Contains("/newsevents/speech/", StringComparison.OrdinalIgnoreCase)
             || path.Contains("/newsevents/testimony/", StringComparison.OrdinalIgnoreCase)
             || path.Contains("/newsevents/press/", StringComparison.OrdinalIgnoreCase)
-            || path.Contains("/boarddocs/speeches/", StringComparison.OrdinalIgnoreCase);
+            || path.Contains("/boarddocs/speeches/", StringComparison.OrdinalIgnoreCase)
+            || path.Contains("/monetarypolicy/", StringComparison.OrdinalIgnoreCase);
     }
 
     private static int TryGetYearFromUrl(string url, int fallbackYear)

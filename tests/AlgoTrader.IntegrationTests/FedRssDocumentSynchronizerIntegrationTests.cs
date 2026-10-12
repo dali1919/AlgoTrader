@@ -207,6 +207,17 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
                 corrupt.Parameters.AddWithValue("$hash", legacySpeechHash);
                 corrupt.Parameters.AddWithValue("$url", speechUrl);
                 Assert.That(await corrupt.ExecuteNonQueryAsync(), Is.EqualTo(1));
+
+                await using var landingPageOnlyAsset = db.CreateCommand();
+                landingPageOnlyAsset.CommandText = """
+                    UPDATE historical_documents
+                    SET extraction_status = 'landing_page_only'
+                    WHERE source_url = $url;
+                    """;
+                landingPageOnlyAsset.Parameters.AddWithValue("$url", minutesUrl);
+                Assert.That(
+                    await landingPageOnlyAsset.ExecuteNonQueryAsync(),
+                    Is.EqualTo(1));
             }
 
             var second = await synchronizer.SynchronizeAsync(CancellationToken.None);
@@ -224,6 +235,15 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
                 await using var versions = db.CreateCommand();
                 versions.CommandText = "SELECT COUNT(*) FROM historical_document_versions;";
                 Assert.That(Convert.ToInt32(await versions.ExecuteScalarAsync()), Is.EqualTo(3));
+
+                await using var assetStatus = db.CreateCommand();
+                assetStatus.CommandText = """
+                    SELECT extraction_status
+                    FROM historical_document_assets
+                    WHERE asset_url = $url;
+                    """;
+                assetStatus.Parameters.AddWithValue("$url", minutesUrl);
+                Assert.That(await assetStatus.ExecuteScalarAsync(), Is.EqualTo("partial"));
 
                 await using var repaired = db.CreateCommand();
                 repaired.CommandText = """

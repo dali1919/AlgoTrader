@@ -451,11 +451,11 @@ public sealed class FedRssDocumentSynchronizer(
             match = Regex.Match(url, @"(?<!\d)((?:19|20)\d{2})(\d{2})(?!\d)", RegexOptions.CultureInvariant);
             if (match.Success
                 && int.TryParse(match.Groups[1].Value, Invariant, out var monthYear)
-                && int.TryParse(match.Groups[2].Value, Invariant, out var month))
+                && int.TryParse(match.Groups[2].Value, Invariant, out var monthOnly))
             {
                 try
                 {
-                    return new DateTimeOffset(monthYear, month, 1, 0, 0, 0, TimeSpan.Zero);
+                    return new DateTimeOffset(monthYear, monthOnly, 1, 0, 0, 0, TimeSpan.Zero);
                 }
                 catch (ArgumentOutOfRangeException)
                 {
@@ -1039,7 +1039,8 @@ public sealed class FedRssDocumentSynchronizer(
         command.Transaction = transaction;
         command.CommandText = """
             SELECT id, text, content_hash, etag, last_modified,
-                   extraction_status, document_type, parent_document_id
+                   extraction_status, document_type, parent_document_id,
+                   published_at, first_available_at, extractor_version
             FROM historical_documents
             WHERE provider = 'fed-rss' AND source_url = $url
             LIMIT 1;
@@ -1059,7 +1060,10 @@ public sealed class FedRssDocumentSynchronizer(
             reader.IsDBNull(4) ? null : ParseTimestamp(reader.GetString(4)),
             reader.IsDBNull(5) ? "partial" : reader.GetString(5),
             reader.IsDBNull(6) ? "announcement" : reader.GetString(6),
-            reader.IsDBNull(7) ? null : reader.GetString(7));
+            reader.IsDBNull(7) ? null : reader.GetString(7),
+            reader.GetString(8),
+            reader.GetString(9),
+            reader.GetString(10));
     }
 
     private async Task PersistAssetLinkAsync(

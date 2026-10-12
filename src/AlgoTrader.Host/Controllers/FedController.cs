@@ -15,7 +15,7 @@ public sealed class FedController(FedRssDocumentSynchronizer synchronizer) : Con
 
     [HttpPost("backfill")]
     public async Task<IActionResult> BackfillAsync(
-        [FromQuery] int startYear = 1996,
+        [FromQuery] int startYear = 1936,
         CancellationToken cancellationToken = default)
     {
         return Ok(await synchronizer.BackfillArchivesAsync(startYear, cancellationToken));

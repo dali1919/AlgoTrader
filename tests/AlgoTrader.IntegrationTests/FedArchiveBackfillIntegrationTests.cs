@@ -210,26 +210,26 @@ public sealed class FedArchiveBackfillIntegrationTests
         const string beigeBook = "https://www.federalreserve.gov/monetarypolicy/beigebook202001.htm";
         var databasePath = Path.Combine(Path.GetTempPath(), $"fed-release-dates-{Guid.NewGuid():N}.db");
         var connection = $"Data Source={databasePath};Foreign Keys=True";
-        var pages = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-        {
-            [pressIndex] = "<html><body><h1>Press Releases</h1></body></html>",
-            [speechIndex] = "<html><body><h1>Speeches and Testimony</h1></body></html>",
-            [fomcIndex] = """
-                <html><body>
-                  <a href="/monetarypolicy/fomchistorical2020.htm">2020 meetings</a>
-                </body></html>
-                """,
-            [fomcYear] = """
-                <html><body><div id="article">
-                  <p>Released May 21, 2020</p>
-                  <a href="/monetarypolicy/files/FOMC20200429material.pdf">FOMC meeting materials</a>
-                  <p>Released January 15, 2020</p>
-                  <a href="/monetarypolicy/beigebook202001.htm">January 2020 Beige Book</a>
-                </div></body></html>
-                """
-        };
         var documents = new Dictionary<string, WebDocumentFetchResult>(StringComparer.OrdinalIgnoreCase)
         {
+            [pressIndex] = new(true, false, "Press Releases",
+                Array.Empty<WebDocumentLink>(), null, null, "text/html", false, null),
+            [speechIndex] = new(true, false, "Speeches and Testimony",
+                Array.Empty<WebDocumentLink>(), null, null, "text/html", false, null),
+            [fomcIndex] = new(true, false, "FOMC Historical Materials",
+                [new WebDocumentLink(fomcYear, "2020 meetings")],
+                null, null, "text/html", false, null),
+            [fomcYear] = new(true, false, """
+                Released May 21, 2020
+                FOMC meeting materials
+                Released January 15, 2020
+                January 2020 Beige Book
+                """,
+                [
+                    new WebDocumentLink(fomcFile, "FOMC meeting materials"),
+                    new WebDocumentLink(beigeBook, "January 2020 Beige Book")
+                ],
+                null, null, "text/html", false, null),
             [fomcFile] = new(true, false, "April FOMC meeting materials.",
                 Array.Empty<WebDocumentLink>(), null, null, "application/pdf", false, null),
             [beigeBook] = new(true, false, "January 2020 Beige Book.",

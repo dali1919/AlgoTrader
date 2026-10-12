@@ -346,7 +346,7 @@ public sealed class FedRssDocumentSynchronizer(
             || path.EndsWith("/speeches-archive.htm", StringComparison.OrdinalIgnoreCase)
             || path.EndsWith("/testimony-archive.htm", StringComparison.OrdinalIgnoreCase)
             || path.EndsWith("/fomc_historical_year.htm", StringComparison.OrdinalIgnoreCase)
-            || Regex.IsMatch(path, @"/fomchistorical(?:19|20)\\d{2}\\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
+            || Regex.IsMatch(path, @"/fomchistorical(?:19|20)\d{2}\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
             || Regex.IsMatch(path, @"/(?:19|20)\d{2}-press\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
             || Regex.IsMatch(path, @"/(?:19|20)\d{2}-speeches\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
             || Regex.IsMatch(path, @"/(?:19|20)\d{2}-testimony\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
@@ -382,7 +382,7 @@ public sealed class FedRssDocumentSynchronizer(
             || path.EndsWith("/pressreleases.htm", StringComparison.OrdinalIgnoreCase)
             || path.EndsWith("/speeches-testimony.htm", StringComparison.OrdinalIgnoreCase)
             || path.EndsWith("/fomc_historical_year.htm", StringComparison.OrdinalIgnoreCase)
-            || Regex.IsMatch(path, @"/fomchistorical(?:19|20)\\d{2}\\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
+            || Regex.IsMatch(path, @"/fomchistorical(?:19|20)\d{2}\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
             || path.EndsWith("-archive.htm", StringComparison.OrdinalIgnoreCase))
         {
             return false;

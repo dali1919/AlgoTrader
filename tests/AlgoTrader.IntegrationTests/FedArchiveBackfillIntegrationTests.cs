@@ -1,0 +1,172 @@
+using System.Net;
+using System.Text;
+using AlgoTrader.HostV6;
+using AlgoTrader.Infrastructure;
+using Microsoft.Data.Sqlite;
+using Microsoft.Extensions.Logging.Abstractions;
+using NUnit.Framework;
+
+namespace AlgoTrader.IntegrationTests;
+
+public sealed class FedArchiveBackfillIntegrationTests
+{
+    [Test]
+    public async Task BackfillArchivesAsync_ImportsAnnualArchivesAndIsIdempotent()
+    {
+        var year = DateTimeOffset.UtcNow.Year;
+        var pressIndex = "https://www.federalreserve.gov/newsevents/pressreleases.htm";
+        var speechIndex = "https://www.federalreserve.gov/newsevents/speeches-testimony.htm";
+        var pressYear = $"https://www.federalreserve.gov/newsevents/pressreleases/{year}-press.htm";
+        var speechYear = $"https://www.federalreserve.gov/newsevents/{year}-speeches.htm";
+        var pressDocument = $"https://www.federalreserve.gov/newsevents/pressreleases/monetary{year}0617a.htm";
+        var speechDocument = $"https://www.federalreserve.gov/newsevents/speech/waller{year}0611a.htm";
+        var databasePath = Path.Combine(Path.GetTempPath(), $"fed-backfill-{Guid.NewGuid():N}.db");
+        var connection = $"Data Source={databasePath};Foreign Keys=True";
+
+        var pages = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            [pressIndex] = $"""
+                <html><body><div id="article">
+                  <h1>Press Releases</h1>
+                  <a href="/newsevents/pressreleases/{year}-press.htm">{year}</a>
+                </div></body></html>
+                """,
+            [speechIndex] = $"""
+                <html><body><div id="article">
+                  <h1>Speeches and Testimony</h1>
+                  <a href="/newsevents/{year}-speeches.htm">{year}</a>
+                </div></body></html>
+                """,
+            [pressYear] = $"""
+                <html><body><div id="article">
+                  <h1>{year} Press Releases</h1>
+                  <p>June 17, {year}</p>
+                  <a href="/newsevents/pressreleases/monetary{year}0617a.htm">Federal Reserve issues policy statement</a>
+                </div></body></html>
+                """,
+            [speechYear] = $"""
+                <html><body><div id="article">
+                  <h1>{year} Speeches</h1>
+                  <p>6/11/{year}</p>
+                  <a href="/newsevents/speech/waller{year}0611a.htm">Speech on monetary policy</a>
+                </div></body></html>
+                """,
+            [pressDocument] = """
+                <html><body><div id="article">
+                  <h1>Federal Reserve issues policy statement</h1>
+                  <p>The Committee discussed monetary policy, inflation, employment, and financial conditions.</p>
+                </div></body></html>
+                """,
+            [speechDocument] = """
+                <html><body><div id="article">
+                  <h1>Speech on monetary policy</h1>
+                  <p>The Governor discussed inflation, employment, interest rates, and economic conditions.</p>
+                </div></body></html>
+                """
+        };
+
+        try
+        {
+            using var client = new HttpClient(new StubHandler());
+            var adapters = new HistoricalDocumentAdapters(
+                client,
+                connection,
+                NullLogger<HistoricalDocumentAdapters>.Instance);
+            await adapters.InitializeAsync(CancellationToken.None);
+            await HistoricalDocumentIntegritySchema.InitializeAsync(
+                connection,
+                CancellationToken.None);
+
+            using var pageClient = new HttpClient(new StubHandler(request =>
+            {
+                var url = request.RequestUri!.AbsoluteUri;
+                if (!pages.TryGetValue(url, out var body))
+                {
+                    throw new InvalidOperationException($"Unexpected Fed archive URL: {url}");
+                }
+
+                return new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(body, Encoding.UTF8, "text/html")
+                };
+            }));
+            var synchronizer = new FedRssDocumentSynchronizer(
+                client,
+                new SafePageFetcher(pageClient),
+                connection,
+                new DataHubOptions(),
+                NullLogger<FedRssDocumentSynchronizer>.Instance);
+
+            var first = await synchronizer.BackfillArchivesAsync(year, CancellationToken.None);
+
+            Assert.That(first.ArchiveIndexesChecked, Is.EqualTo(4));
+            Assert.That(first.DiscoveredItems, Is.EqualTo(2));
+            Assert.That(first.NewDocuments, Is.EqualTo(2));
+            Assert.That(first.Errors, Is.Empty);
+
+            await using (var db = new SqliteConnection(connection))
+            {
+                await db.OpenAsync();
+                await using var documents = db.CreateCommand();
+                documents.CommandText = """
+                    SELECT COUNT(*)
+                    FROM historical_documents
+                    WHERE provider = 'fed-rss';
+                    """;
+                Assert.That(Convert.ToInt32(await documents.ExecuteScalarAsync()), Is.EqualTo(2));
+
+                await using var versions = db.CreateCommand();
+                versions.CommandText = "SELECT COUNT(*) FROM historical_document_versions;";
+                Assert.That(Convert.ToInt32(await versions.ExecuteScalarAsync()), Is.EqualTo(2));
+
+                await using var dates = db.CreateCommand();
+                dates.CommandText = """
+                    SELECT COUNT(*)
+                    FROM historical_documents
+                    WHERE provider = 'fed-rss'
+                      AND published_at LIKE $year || '%';
+                    """;
+                dates.Parameters.AddWithValue("$year", year.ToString());
+                Assert.That(Convert.ToInt32(await dates.ExecuteScalarAsync()), Is.EqualTo(2));
+            }
+
+            var second = await synchronizer.BackfillArchivesAsync(year, CancellationToken.None);
+
+            Assert.That(second.NewDocuments, Is.Zero);
+            Assert.That(second.UnchangedDocuments, Is.EqualTo(2));
+            Assert.That(second.Errors, Is.Empty);
+
+            await using (var db = new SqliteConnection(connection))
+            {
+                await db.OpenAsync();
+                await using var versions = db.CreateCommand();
+                versions.CommandText = "SELECT COUNT(*) FROM historical_document_versions;";
+                Assert.That(Convert.ToInt32(await versions.ExecuteScalarAsync()), Is.EqualTo(2));
+            }
+        }
+        finally
+        {
+            foreach (var file in new[] { databasePath, databasePath + "-wal", databasePath + "-shm" })
+            {
+                if (File.Exists(file))
+                {
+                    File.Delete(file);
+                }
+            }
+        }
+    }
+
+    private sealed class StubHandler(
+        Func<HttpRequestMessage, HttpResponseMessage>? responseFactory = null) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request,
+            CancellationToken cancellationToken)
+        {
+            return Task.FromResult(responseFactory?.Invoke(request) ?? new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("<rss/>", Encoding.UTF8, "application/xml")
+            });
+        }
+    }
+}

@@ -54,6 +54,25 @@ public sealed class SafePageFetcherTests
 
 
     [Test]
+    public async Task FetchDocumentAsync_FederalReserveArchivePage_ExtractsMoreThanFiftyLinks()
+    {
+        var links = string.Concat(Enumerable.Range(0, 75)
+            .Select(index => $"<a href=\"/newsevents/pressreleases/other{index}.htm\">Release {index}</a>"));
+        var html = $"<html><body><div id=\"article\"><h1>Archive</h1>{links}</div></body></html>";
+        using var client = new HttpClient(new StubHttpMessageHandler(html));
+        var fetcher = new SafePageFetcher(client);
+
+        var result = await fetcher.FetchDocumentAsync(
+            "https://www.federalreserve.gov/newsevents/pressreleases/2026-press.htm",
+            null,
+            null,
+            CancellationToken.None);
+
+        Assert.That(result.Success, Is.True);
+        Assert.That(result.Links, Has.Count.EqualTo(75));
+    }
+
+    [Test]
     public async Task FetchDocumentAsync_ExtractsPrimaryLinksAndHttpValidators()
     {
         const string html = """

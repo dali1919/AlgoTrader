@@ -16,6 +16,163 @@ public static class HistoricalDocumentIntegritySchema
         ("last_modified", "TEXT NULL")
     ];
 
+    private static async Task NormalizeFragmentUrlsAsync(
+        SqliteConnection db,
+        SqliteTransaction transaction,
+        CancellationToken cancellationToken)
+    {
+        var documents = new List<(string Id, string Url)>();
+        await using (var inspect = db.CreateCommand())
+        {
+            inspect.Transaction = transaction;
+            inspect.CommandText = """
+                SELECT id, source_url
+                FROM historical_documents
+                WHERE provider = 'fed-rss' AND instr(source_url, '#') > 0;
+                """;
+            await using var reader = await inspect.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                documents.Add((reader.GetString(0), reader.GetString(1)));
+            }
+        }
+
+        foreach (var (legacyId, legacyUrl) in documents)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (!Uri.TryCreate(legacyUrl, UriKind.Absolute, out var uri))
+            {
+                continue;
+            }
+
+            var canonicalUrl = new UriBuilder(uri) { Fragment = string.Empty }.Uri.AbsoluteUri;
+            if (string.Equals(canonicalUrl, legacyUrl, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            string? canonicalId;
+            await using (var find = db.CreateCommand())
+            {
+                find.Transaction = transaction;
+                find.CommandText = """
+                    SELECT id FROM historical_documents
+                    WHERE provider = 'fed-rss' AND source_url = $url LIMIT 1;
+                    """;
+                find.Parameters.AddWithValue("$url", canonicalUrl);
+                canonicalId = await find.ExecuteScalarAsync(cancellationToken) as string;
+            }
+
+            if (canonicalId is null)
+            {
+                await using var normalize = db.CreateCommand();
+                normalize.Transaction = transaction;
+                normalize.CommandText = """
+                    UPDATE historical_documents SET source_url = $canonical
+                    WHERE id = $id;
+                    """;
+                normalize.Parameters.AddWithValue("$canonical", canonicalUrl);
+                normalize.Parameters.AddWithValue("$id", legacyId);
+                await normalize.ExecuteNonQueryAsync(cancellationToken);
+            }
+            else
+            {
+                await using var merge = db.CreateCommand();
+                merge.Transaction = transaction;
+                merge.CommandText = """
+                    INSERT OR IGNORE INTO historical_document_versions(
+                        document_id, content_hash, captured_at, extractor_version,
+                        extraction_status, text)
+                    SELECT $canonical, content_hash, captured_at, extractor_version,
+                           extraction_status, text
+                    FROM historical_document_versions WHERE document_id = $legacy;
+
+                    UPDATE historical_documents
+                    SET parent_document_id = $canonical
+                    WHERE parent_document_id = $legacy;
+
+                    UPDATE historical_documents
+                    SET parent_document_id = COALESCE(parent_document_id, (
+                        SELECT parent_document_id FROM historical_documents WHERE id = $legacy))
+                    WHERE id = $canonical;
+
+                    INSERT OR IGNORE INTO historical_document_assets(
+                        id, parent_document_id, asset_url, asset_label, asset_type,
+                        extraction_status, content_hash, discovered_at, retrieved_at)
+                    SELECT id, $canonical, asset_url, asset_label, asset_type,
+                           extraction_status, content_hash, discovered_at, retrieved_at
+                    FROM historical_document_assets WHERE parent_document_id = $legacy;
+
+                    DELETE FROM historical_document_assets WHERE parent_document_id = $legacy;
+
+                    UPDATE historical_document_ingestion_errors
+                    SET source_url = $canonical
+                    WHERE provider = 'fed-rss' AND source_url = $legacy;
+
+                    DELETE FROM historical_documents WHERE id = $legacy;
+                    """;
+                merge.Parameters.AddWithValue("$canonical", canonicalId);
+                merge.Parameters.AddWithValue("$legacy", legacyId);
+                await merge.ExecuteNonQueryAsync(cancellationToken);
+            }
+
+            await using var errors = db.CreateCommand();
+            errors.Transaction = transaction;
+            errors.CommandText = """
+                UPDATE historical_document_ingestion_errors
+                SET source_url = $canonical
+                WHERE provider = 'fed-rss' AND source_url = $legacy;
+                """;
+            errors.Parameters.AddWithValue("$canonical", canonicalUrl);
+            errors.Parameters.AddWithValue("$legacy", legacyUrl);
+            await errors.ExecuteNonQueryAsync(cancellationToken);
+        }
+
+        var assets = new List<(string Id, string ParentId, string Url)>();
+        await using (var inspect = db.CreateCommand())
+        {
+            inspect.Transaction = transaction;
+            inspect.CommandText = """
+                SELECT id, parent_document_id, asset_url
+                FROM historical_document_assets
+                WHERE instr(asset_url, '#') > 0;
+                """;
+            await using var reader = await inspect.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                assets.Add((reader.GetString(0), reader.GetString(1), reader.GetString(2)));
+            }
+        }
+
+        foreach (var (id, parentId, assetUrl) in assets)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (!Uri.TryCreate(assetUrl, UriKind.Absolute, out var uri))
+            {
+                continue;
+            }
+
+            var canonicalUrl = new UriBuilder(uri) { Fragment = string.Empty }.Uri.AbsoluteUri;
+            await using var normalize = db.CreateCommand();
+            normalize.Transaction = transaction;
+            normalize.CommandText = """
+                DELETE FROM historical_document_assets
+                WHERE id = $id AND EXISTS (
+                    SELECT 1 FROM historical_document_assets
+                    WHERE parent_document_id = $parent
+                      AND asset_url = $canonical
+                      AND id <> $id);
+                UPDATE historical_document_assets
+                SET asset_url = $canonical
+                WHERE id = $id;
+                """;
+            normalize.Parameters.AddWithValue("$id", id);
+            normalize.Parameters.AddWithValue("$parent", parentId);
+            normalize.Parameters.AddWithValue("$canonical", canonicalUrl);
+            await normalize.ExecuteNonQueryAsync(cancellationToken);
+        }
+    }
+
     public static async Task InitializeAsync(string connection, CancellationToken cancellationToken)
     {
         await using var db = new SqliteConnection(connection);
@@ -131,6 +288,7 @@ public static class HistoricalDocumentIntegritySchema
             await schema.ExecuteNonQueryAsync(cancellationToken);
         }
 
+        await NormalizeFragmentUrlsAsync(db, transaction, cancellationToken);
         await transaction.CommitAsync(cancellationToken);
     }
 }

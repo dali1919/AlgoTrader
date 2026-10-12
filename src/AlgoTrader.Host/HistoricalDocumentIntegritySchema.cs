@@ -236,10 +236,6 @@ public static class HistoricalDocumentIntegritySchema
         {
             schema.Transaction = transaction;
             schema.CommandText = """
-                CREATE UNIQUE INDEX IF NOT EXISTS ux_historical_documents_fed_url
-                    ON historical_documents(source_url)
-                    WHERE provider = 'fed-rss';
-
                 CREATE INDEX IF NOT EXISTS ix_historical_documents_status
                     ON historical_documents(provider, extraction_status);
 
@@ -292,6 +288,18 @@ public static class HistoricalDocumentIntegritySchema
         }
 
         await NormalizeFragmentUrlsAsync(db, transaction, cancellationToken);
+
+        await using (var uniqueIndex = db.CreateCommand())
+        {
+            uniqueIndex.Transaction = transaction;
+            uniqueIndex.CommandText = """
+                CREATE UNIQUE INDEX IF NOT EXISTS ux_historical_documents_fed_url
+                    ON historical_documents(source_url)
+                    WHERE provider = 'fed-rss';
+                """;
+            await uniqueIndex.ExecuteNonQueryAsync(cancellationToken);
+        }
+
         await transaction.CommitAsync(cancellationToken);
     }
 }

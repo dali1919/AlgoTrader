@@ -153,21 +153,24 @@ public static class HistoricalDocumentIntegritySchema
             }
 
             var canonicalUrl = new UriBuilder(uri) { Fragment = string.Empty }.Uri.AbsoluteUri;
+            await using var findCanonical = db.CreateCommand();
+            findCanonical.Transaction = transaction;
+            findCanonical.CommandText = """
+                SELECT COUNT(*) FROM historical_document_assets
+                WHERE parent_document_id = $parent AND asset_url = $canonical AND id <> $id;
+                """;
+            findCanonical.Parameters.AddWithValue("$id", id);
+            findCanonical.Parameters.AddWithValue("$parent", parentId);
+            findCanonical.Parameters.AddWithValue("$canonical", canonicalUrl);
+            var canonicalExists = Convert.ToInt32(
+                await findCanonical.ExecuteScalarAsync(cancellationToken)) > 0;
+
             await using var normalize = db.CreateCommand();
             normalize.Transaction = transaction;
-            normalize.CommandText = """
-                DELETE FROM historical_document_assets
-                WHERE id = $id AND EXISTS (
-                    SELECT 1 FROM historical_document_assets
-                    WHERE parent_document_id = $parent
-                      AND asset_url = $canonical
-                      AND id <> $id);
-                UPDATE historical_document_assets
-                SET asset_url = $canonical
-                WHERE id = $id;
-                """;
+            normalize.CommandText = canonicalExists
+                ? "DELETE FROM historical_document_assets WHERE id = $id;"
+                : "UPDATE historical_document_assets SET asset_url = $canonical WHERE id = $id;";
             normalize.Parameters.AddWithValue("$id", id);
-            normalize.Parameters.AddWithValue("$parent", parentId);
             normalize.Parameters.AddWithValue("$canonical", canonicalUrl);
             await normalize.ExecuteNonQueryAsync(cancellationToken);
         }

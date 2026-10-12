@@ -440,7 +440,7 @@ public sealed class FedRssDocumentSynchronizer(
         // These URLs encode the issue month, not the Beige Book's public release day.
         return Regex.IsMatch(
             path,
-            @"/beigebook(?:19|20)\\d{4}\\.htm$",
+            @"/beigebook(?:19|20)\d{4}\.htm$",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     }
 
@@ -449,7 +449,7 @@ public sealed class FedRssDocumentSynchronizer(
         var titleAndLead = text[..Math.Min(text.Length, 500)];
         var match = Regex.Match(
             titleAndLead,
-            @"\\bBeige\\s+Book\\s*[-–—:]?\\s*(?<date>(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4})\\b",
+            @"\bBeige\s+Book\s*[-–—:]?\s*(?<date>(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4})\b",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant,
             TimeSpan.FromSeconds(1));
         return match.Success

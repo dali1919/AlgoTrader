@@ -55,10 +55,11 @@ public static class HistoricalDocumentIntegritySchema
             await using var insert = db.CreateCommand();
             insert.Transaction = transaction;
             insert.CommandText = """
-                INSERT OR IGNORE INTO historical_document_assets(
+                INSERT INTO historical_document_assets(
                     id, parent_document_id, asset_url, asset_label, asset_type,
                     extraction_status, content_hash, discovered_at, retrieved_at)
-                VALUES($id, $parent, $url, $label, $type, $status, $hash, $discovered, $retrieved);
+                VALUES($id, $parent, $url, $label, $type, $status, $hash, $discovered, $retrieved)
+                ON CONFLICT(parent_document_id, asset_url) DO NOTHING;
                 """;
             insert.Parameters.AddWithValue("$id", asset.Id);
             insert.Parameters.AddWithValue("$parent", canonicalId);

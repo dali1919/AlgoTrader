@@ -216,6 +216,26 @@ public sealed class SafePageFetcherTests
     }
 
     [Test]
+    public async Task FetchDocumentAsync_MalformedPdfReturnsStructuredFailure()
+    {
+        var handler = new ResponseHandler(_ => new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new ByteArrayContent(Encoding.ASCII.GetBytes("%PDF-1.7\\nmalformed")),
+            Headers = { ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/pdf") }
+        });
+        var fetcher = new SafePageFetcher(new HttpClient(handler));
+
+        var result = await fetcher.FetchDocumentAsync(
+            "https://www.federalreserve.gov/monetarypolicy/files/broken.pdf",
+            null,
+            null,
+            CancellationToken.None);
+
+        Assert.That(result.Success, Is.False);
+        Assert.That(result.Error, Does.StartWith("PdfParse:"));
+    }
+
+    [Test]
     public async Task FetchDocumentAsync_AcceptsHtmlLargerThanLegacyLimit()
     {
         var html = $"<html><body><main><p>{new string('x', 1_100_000)}</p></main></body></html>";

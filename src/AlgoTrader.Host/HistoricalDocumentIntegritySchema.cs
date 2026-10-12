@@ -16,6 +16,69 @@ public static class HistoricalDocumentIntegritySchema
         ("last_modified", "TEXT NULL")
     ];
 
+    private static async Task MergeAssetsAsync(
+        SqliteConnection db,
+        SqliteTransaction transaction,
+        string legacyId,
+        string canonicalId,
+        CancellationToken cancellationToken)
+    {
+        var assets = new List<(string Id, string Url, string Label, string Type, string Status,
+            string Hash, string DiscoveredAt, string? RetrievedAt)>();
+        await using (var inspect = db.CreateCommand())
+        {
+            inspect.Transaction = transaction;
+            inspect.CommandText = """
+                SELECT id, asset_url, asset_label, asset_type, extraction_status,
+                       content_hash, discovered_at, retrieved_at
+                FROM historical_document_assets
+                WHERE parent_document_id = $legacy;
+                """;
+            inspect.Parameters.AddWithValue("$legacy", legacyId);
+            await using var reader = await inspect.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                assets.Add((
+                    reader.GetString(0),
+                    reader.GetString(1),
+                    reader.GetString(2),
+                    reader.GetString(3),
+                    reader.GetString(4),
+                    reader.GetString(5),
+                    reader.GetString(6),
+                    reader.IsDBNull(7) ? null : reader.GetString(7)));
+            }
+        }
+
+        foreach (var asset in assets)
+        {
+            await using var insert = db.CreateCommand();
+            insert.Transaction = transaction;
+            insert.CommandText = """
+                INSERT OR IGNORE INTO historical_document_assets(
+                    id, parent_document_id, asset_url, asset_label, asset_type,
+                    extraction_status, content_hash, discovered_at, retrieved_at)
+                VALUES($id, $parent, $url, $label, $type, $status, $hash, $discovered, $retrieved);
+                """;
+            insert.Parameters.AddWithValue("$id", asset.Id);
+            insert.Parameters.AddWithValue("$parent", canonicalId);
+            insert.Parameters.AddWithValue("$url", asset.Url);
+            insert.Parameters.AddWithValue("$label", asset.Label);
+            insert.Parameters.AddWithValue("$type", asset.Type);
+            insert.Parameters.AddWithValue("$status", asset.Status);
+            insert.Parameters.AddWithValue("$hash", asset.Hash);
+            insert.Parameters.AddWithValue("$discovered", asset.DiscoveredAt);
+            insert.Parameters.AddWithValue("$retrieved", (object?)asset.RetrievedAt ?? DBNull.Value);
+            await insert.ExecuteNonQueryAsync(cancellationToken);
+        }
+
+        await using var delete = db.CreateCommand();
+        delete.Transaction = transaction;
+        delete.CommandText = "DELETE FROM historical_document_assets WHERE parent_document_id = $legacy;";
+        delete.Parameters.AddWithValue("$legacy", legacyId);
+        await delete.ExecuteNonQueryAsync(cancellationToken);
+    }
+
     private static async Task NormalizeFragmentUrlsAsync(
         SqliteConnection db,
         SqliteTransaction transaction,
@@ -77,6 +140,8 @@ public static class HistoricalDocumentIntegritySchema
             }
             else
             {
+                await MergeAssetsAsync(db, transaction, legacyId, canonicalId, cancellationToken);
+
                 await using var merge = db.CreateCommand();
                 merge.Transaction = transaction;
                 merge.CommandText = """
@@ -95,15 +160,6 @@ public static class HistoricalDocumentIntegritySchema
                     SET parent_document_id = COALESCE(parent_document_id, (
                         SELECT parent_document_id FROM historical_documents WHERE id = $legacy))
                     WHERE id = $canonical;
-
-                    INSERT OR IGNORE INTO historical_document_assets(
-                        id, parent_document_id, asset_url, asset_label, asset_type,
-                        extraction_status, content_hash, discovered_at, retrieved_at)
-                    SELECT id, $canonical, asset_url, asset_label, asset_type,
-                           extraction_status, content_hash, discovered_at, retrieved_at
-                    FROM historical_document_assets WHERE parent_document_id = $legacy;
-
-                    DELETE FROM historical_document_assets WHERE parent_document_id = $legacy;
 
                     UPDATE historical_document_ingestion_errors
                     SET source_url = $canonical

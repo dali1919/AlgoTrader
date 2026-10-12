@@ -212,18 +212,37 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
         {
             using var document = PdfDocument.Open(bytes);
             var isPartial = document.NumberOfPages > MaximumPdfPages;
-            var text = string.Join(
-                "\n",
-                document.GetPages()
-                    .Take(MaximumPdfPages)
-                    .Select(page => ContentOrderTextExtractor.GetText(page).Trim())
-                    .Where(page => page.Length > 0));
+            var extractedPages = new List<string>();
+            var pageErrors = new List<string>();
+
+            foreach (var page in document.GetPages().Take(MaximumPdfPages))
+            {
+                try
+                {
+                    var pageText = ContentOrderTextExtractor.GetText(page).Trim();
+                    if (pageText.Length > 0)
+                    {
+                        extractedPages.Add(pageText);
+                    }
+                }
+                catch (Exception exception) when (exception is not OperationCanceledException)
+                {
+                    pageErrors.Add(exception.GetType().Name);
+                }
+            }
+
+            var text = string.Join("\n", extractedPages);
+            var hasText = !string.IsNullOrWhiteSpace(text);
+            var isPartialExtraction = isPartial || pageErrors.Count > 0 || !hasText;
+            var error = pageErrors.Count > 0
+                ? $"PdfPageParse:{string.Join(",", pageErrors.Distinct(StringComparer.Ordinal))}"
+                : hasText ? null : "NoExtractablePdfText";
 
             return new(
-                true, false, text, Array.Empty<WebDocumentLink>(),
+                hasText, false, hasText ? text : null, Array.Empty<WebDocumentLink>(),
                 entityTag, lastModified, mediaType ?? "application/pdf",
-                isPartial || string.IsNullOrWhiteSpace(text),
-                string.IsNullOrWhiteSpace(text) ? "NoExtractablePdfText" : null);
+                isPartialExtraction,
+                error);
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {

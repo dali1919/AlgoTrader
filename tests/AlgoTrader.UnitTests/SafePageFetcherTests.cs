@@ -73,6 +73,34 @@ public sealed class SafePageFetcherTests
     }
 
     [Test]
+    public async Task FetchDocumentAsync_FederalReserveArchiveWithoutArticleContainer_ExtractsLinks()
+    {
+        const string html = """
+            <html><body>
+              <main>
+                <h1>FOMC historical materials</h1>
+                <a href="/monetarypolicy/fomchistorical2020.htm">2020</a>
+                <a href="/monetarypolicy/fomcminutes20200129.htm">Minutes (Released February 19, 2020)</a>
+              </main>
+            </body></html>
+            """;
+        var fetcher = new SafePageFetcher(new HttpClient(new StubHttpMessageHandler(html)));
+
+        var result = await fetcher.FetchDocumentAsync(
+            "https://www.federalreserve.gov/monetarypolicy/fomc_historical_year.htm",
+            null,
+            null,
+            CancellationToken.None);
+
+        Assert.That(result.Success, Is.True);
+        Assert.That(result.Links.Select(link => link.Url), Is.EquivalentTo(new[]
+        {
+            "https://www.federalreserve.gov/monetarypolicy/fomchistorical2020.htm",
+            "https://www.federalreserve.gov/monetarypolicy/fomcminutes20200129.htm"
+        }));
+    }
+
+    [Test]
     public async Task FetchDocumentAsync_ExtractsPrimaryLinksAndHttpValidators()
     {
         const string html = """

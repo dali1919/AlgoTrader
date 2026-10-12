@@ -162,7 +162,7 @@ public sealed class HistoricalDocumentIntegritySchemaTests
                          'complete', 'asset-hash', '2026-10-12T00:00:00Z', '2026-10-12T00:00:00Z'),
                         ('asset-fragment', 'doc-fragment', $asset || '#mainNav', 'Table', 'minutes',
                          'complete', 'asset-hash', '2026-10-12T00:00:00Z', '2026-10-12T00:00:00Z'),
-                        ('asset-fragment-unique', 'doc-fragment', $asset || '/extra.pdf#content',
+                        ('asset-fragment-unique', 'doc-fragment', 'https://www.federalreserve.gov/monetarypolicy/files/extra.pdf#content',
                          'Extra', 'minutes', 'complete', 'extra-hash',
                          '2026-10-12T00:00:00Z', '2026-10-12T00:00:00Z');
 
@@ -218,10 +218,12 @@ public sealed class HistoricalDocumentIntegritySchemaTests
                 uniqueAsset.CommandText = """
                     SELECT COUNT(*) FROM historical_document_assets
                     WHERE parent_document_id = 'doc-base'
-                      AND asset_url = $url || '/extra.pdf';
+                      AND asset_url = 'https://www.federalreserve.gov/monetarypolicy/files/extra.pdf';
                     """;
                 uniqueAsset.Parameters.AddWithValue("$url", canonicalAsset);
-                Assert.That(Convert.ToInt32(await uniqueAsset.ExecuteScalarAsync()), Is.EqualTo(1));
+                var extraAssetCount = Convert.ToInt32(await uniqueAsset.ExecuteScalarAsync());
+                Assert.That(extraAssetCount, Is.EqualTo(1),
+                    "Unique fragment asset should be retained and canonicalized after migration.");
 
                 await using var errors = db.CreateCommand();
                 errors.CommandText = """

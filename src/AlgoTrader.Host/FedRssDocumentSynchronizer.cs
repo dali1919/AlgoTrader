@@ -426,12 +426,40 @@ public sealed class FedRssDocumentSynchronizer(
         var path = uri.AbsolutePath;
         return path.Contains("/fomcminutes", StringComparison.OrdinalIgnoreCase)
             || path.Contains("/monetarypolicy/files/", StringComparison.OrdinalIgnoreCase)
-            // Beige Book URLs that contain only year and month encode the issue month,
-            // not its public release day.
-            || Regex.IsMatch(
-                path,
-                @"/beigebook(?:19|20)\d{4}\.htm$",
-                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            || IsBeigeBookMonthPath(path);
+    }
+
+    private static bool IsBeigeBookMonthUrl(string url)
+    {
+        return Uri.TryCreate(url, UriKind.Absolute, out var uri)
+            && IsBeigeBookMonthPath(uri.AbsolutePath);
+    }
+
+    private static bool IsBeigeBookMonthPath(string path)
+    {
+        // These URLs encode the issue month, not the Beige Book's public release day.
+        return Regex.IsMatch(
+            path,
+            @"/beigebook(?:19|20)\\d{4}\\.htm$",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    }
+
+    private static DateTimeOffset? GetBeigeBookPublicationDate(string text)
+    {
+        var titleAndLead = text[..Math.Min(text.Length, 500)];
+        var match = Regex.Match(
+            titleAndLead,
+            @"\\bBeige\\s+Book\\s*[-–—:]?\\s*(?<date>(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4})\\b",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant,
+            TimeSpan.FromSeconds(1));
+        return match.Success
+            && DateTimeOffset.TryParse(
+                match.Groups["date"].Value,
+                Invariant,
+                DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal,
+                out var publishedAt)
+            ? publishedAt
+            : null;
     }
 
     private static DateTimeOffset? GetArchivePublicationDate(string pageText, string title)
@@ -510,6 +538,15 @@ public sealed class FedRssDocumentSynchronizer(
             existing?.LastModified,
             cancellationToken);
         var fetchedAt = DateTimeOffset.UtcNow;
+        var publishedAt = item.PublishedAt;
+        var availableDocumentText = fetch.NotModified && existing is not null
+            ? existing.Text
+            : fetch.Text;
+        if (IsBeigeBookMonthUrl(item.SourceUrl)
+            && !string.IsNullOrWhiteSpace(availableDocumentText))
+        {
+            publishedAt = GetBeigeBookPublicationDate(availableDocumentText) ?? publishedAt;
+        }
 
         if (fetch.NotModified && existing is not null)
         {
@@ -519,7 +556,7 @@ public sealed class FedRssDocumentSynchronizer(
                 existing.Id,
                 item.SourceUrl,
                 item.Title,
-                item.PublishedAt,
+                publishedAt,
                 repairedText,
                 repairedDocumentType,
                 existing.ExtractionStatus,
@@ -573,7 +610,7 @@ public sealed class FedRssDocumentSynchronizer(
             existing?.Id ?? id,
             item.SourceUrl,
             item.Title,
-            item.PublishedAt,
+            publishedAt,
             text,
             documentType,
             pageStatus,

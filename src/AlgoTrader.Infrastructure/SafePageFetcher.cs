@@ -9,7 +9,7 @@ namespace AlgoTrader.Infrastructure;
 
 public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
 {
-    private const int MaximumHtmlResponseBytes = 1_000_000;
+    private const int MaximumHtmlResponseBytes = 10_000_000;
     private const int MaximumPdfResponseBytes = 20_000_000;
     private const int MaximumPdfPages = 500;
 
@@ -73,21 +73,49 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
             return Failure("DisallowedUrl");
         }
 
-        using var request = new HttpRequestMessage(HttpMethod.Get, uri);
-        if (EntityTagHeaderValue.TryParse(entityTag, out var parsedEntityTag))
+        HttpResponseMessage response;
+        var responseUri = uri;
+        for (var redirectCount = 0; ; redirectCount++)
         {
-            request.Headers.IfNoneMatch.Add(parsedEntityTag);
+            using var request = new HttpRequestMessage(HttpMethod.Get, responseUri);
+            if (EntityTagHeaderValue.TryParse(entityTag, out var parsedEntityTag))
+            {
+                request.Headers.IfNoneMatch.Add(parsedEntityTag);
+            }
+
+            if (lastModified is not null)
+            {
+                request.Headers.IfModifiedSince = lastModified;
+            }
+
+            response = await http.SendAsync(
+                request,
+                HttpCompletionOption.ResponseHeadersRead,
+                cancellationToken);
+
+            var isRedirect = response.StatusCode is HttpStatusCode.Moved
+                or HttpStatusCode.Redirect
+                or HttpStatusCode.RedirectMethod
+                or HttpStatusCode.TemporaryRedirect
+                or HttpStatusCode.PermanentRedirect;
+            if (!isRedirect || response.Headers.Location is null)
+            {
+                break;
+            }
+
+            if (redirectCount >= 5
+                || !Uri.TryCreate(responseUri, response.Headers.Location, out var redirectUri)
+                || !Allowed(redirectUri))
+            {
+                response.Dispose();
+                return Failure(redirectCount >= 5 ? "TooManyRedirects" : "DisallowedRedirect");
+            }
+
+            response.Dispose();
+            responseUri = redirectUri;
         }
 
-        if (lastModified is not null)
-        {
-            request.Headers.IfModifiedSince = lastModified;
-        }
-
-        using var response = await http.SendAsync(
-            request,
-            HttpCompletionOption.ResponseHeadersRead,
-            cancellationToken);
+        using (response)
 
         var responseEntityTag = response.Headers.ETag?.ToString();
         var responseLastModified = response.Content.Headers.LastModified;
@@ -113,7 +141,8 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
         var isPdf = string.Equals(mediaType, "application/pdf", StringComparison.OrdinalIgnoreCase)
             || uri.AbsolutePath.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase);
         var maximumBytes = isPdf ? MaximumPdfResponseBytes : MaximumHtmlResponseBytes;
-        if (response.Content.Headers.ContentLength is > MaximumPdfResponseBytes)
+        if (response.Content.Headers.ContentLength is long contentLength
+            && contentLength > maximumBytes)
         {
             return Failure("ResponseTooLarge", responseEntityTag, responseLastModified, mediaType);
         }
@@ -232,6 +261,7 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
             var label = WebUtility.HtmlDecode(Tags.Replace(anchor.Groups["label"].Value, " "))
                 .Replace("\u00a0", " ", StringComparison.Ordinal)
                 .Trim();
+            linkUri = new UriBuilder(linkUri) { Fragment = string.Empty }.Uri;
             links.Add(new(linkUri.AbsoluteUri, label));
         }
 

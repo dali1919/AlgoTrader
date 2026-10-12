@@ -200,6 +200,98 @@ public sealed class FedArchiveBackfillIntegrationTests
     }
 
     [Test]
+    public async Task BackfillArchivesAsync_PrefersExplicitReleaseDatesForFomcFilesAndBeigeBook()
+    {
+        const string pressIndex = "https://www.federalreserve.gov/newsevents/pressreleases.htm";
+        const string speechIndex = "https://www.federalreserve.gov/newsevents/speeches-testimony.htm";
+        const string fomcIndex = "https://www.federalreserve.gov/monetarypolicy/fomc_historical_year.htm";
+        const string fomcYear = "https://www.federalreserve.gov/monetarypolicy/fomchistorical2020.htm";
+        const string fomcFile = "https://www.federalreserve.gov/monetarypolicy/files/FOMC20200429material.pdf";
+        const string beigeBook = "https://www.federalreserve.gov/monetarypolicy/beigebook202001.htm";
+        var databasePath = Path.Combine(Path.GetTempPath(), $"fed-release-dates-{Guid.NewGuid():N}.db");
+        var connection = $"Data Source={databasePath};Foreign Keys=True";
+        var pages = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            [pressIndex] = "<html><body><h1>Press Releases</h1></body></html>",
+            [speechIndex] = "<html><body><h1>Speeches and Testimony</h1></body></html>",
+            [fomcIndex] = """
+                <html><body>
+                  <a href="/monetarypolicy/fomchistorical2020.htm">2020 meetings</a>
+                </body></html>
+                """,
+            [fomcYear] = """
+                <html><body><div id="article">
+                  <p>Released May 21, 2020</p>
+                  <a href="/monetarypolicy/files/FOMC20200429material.pdf">FOMC meeting materials</a>
+                  <p>Released January 15, 2020</p>
+                  <a href="/monetarypolicy/beigebook202001.htm">January 2020 Beige Book</a>
+                </div></body></html>
+                """
+        };
+        var documents = new Dictionary<string, WebDocumentFetchResult>(StringComparer.OrdinalIgnoreCase)
+        {
+            [fomcFile] = new(true, false, "April FOMC meeting materials.",
+                Array.Empty<WebDocumentLink>(), null, null, "application/pdf", false, null),
+            [beigeBook] = new(true, false, "January 2020 Beige Book.",
+                Array.Empty<WebDocumentLink>(), null, null, "text/html", false, null)
+        };
+
+        try
+        {
+            using var client = new HttpClient(new StubHandler());
+            var adapters = new HistoricalDocumentAdapters(
+                client,
+                connection,
+                NullLogger<HistoricalDocumentAdapters>.Instance);
+            await adapters.InitializeAsync(CancellationToken.None);
+            await HistoricalDocumentIntegritySchema.InitializeAsync(connection, CancellationToken.None);
+
+            var synchronizer = new FedRssDocumentSynchronizer(
+                client,
+                new StubDocumentFetcher(documents),
+                connection,
+                new DataHubOptions(),
+                NullLogger<FedRssDocumentSynchronizer>.Instance);
+
+            var result = await synchronizer.BackfillArchivesAsync(2020, CancellationToken.None);
+
+            Assert.That(result.DiscoveredItems, Is.EqualTo(2));
+            Assert.That(result.NewDocuments, Is.EqualTo(2));
+            Assert.That(result.Errors, Is.Empty);
+
+            await using var db = new SqliteConnection(connection);
+            await db.OpenAsync();
+            foreach (var (url, expectedDate) in new[]
+            {
+                (fomcFile, "2020-05-21"),
+                (beigeBook, "2020-01-15")
+            })
+            {
+                await using var command = db.CreateCommand();
+                command.CommandText = """
+                    SELECT published_at
+                    FROM historical_documents
+                    WHERE provider = 'fed-rss' AND source_url = $url;
+                    """;
+                command.Parameters.AddWithValue("$url", url);
+                Assert.That(
+                    await command.ExecuteScalarAsync() as string,
+                    Does.StartWith(expectedDate));
+            }
+        }
+        finally
+        {
+            foreach (var file in new[] { databasePath, databasePath + "-wal", databasePath + "-shm" })
+            {
+                if (File.Exists(file))
+                {
+                    File.Delete(file);
+                }
+            }
+        }
+    }
+
+    [Test]
     public async Task BackfillArchivesAsync_ImportsFomcMinutesWithReleaseDate()
     {
         const string pressIndex = "https://www.federalreserve.gov/newsevents/pressreleases.htm";

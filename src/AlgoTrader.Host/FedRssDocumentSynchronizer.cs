@@ -285,7 +285,7 @@ public sealed class FedRssDocumentSynchronizer(
                 catch (Exception exception)
                 {
                     failedDocuments++;
-                    errors.Add($"{item.SourceUrl}: {exception.GetType().Name}");
+                    errors.Add($"{item.SourceUrl}: {exception.GetType().Name}: {exception.Message}");
                     await RecordErrorAsync(
                         item.SourceUrl,
                         "archive-document",
@@ -1075,7 +1075,9 @@ public sealed class FedRssDocumentSynchronizer(
         DateTimeOffset retrievedAt,
         CancellationToken cancellationToken)
     {
-        var id = CreateDocumentId(link.Url);
+        // The asset table stores parent-to-asset relationships. The same asset URL may be
+        // linked by multiple Fed pages, so its relation key must include both dimensions.
+        var id = CreateDocumentId($"{parentId}\\n{link.Url}");
         await using var db = new SqliteConnection(connection);
         await db.OpenAsync(cancellationToken);
         await using (var pragma = db.CreateCommand())

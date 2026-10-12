@@ -119,6 +119,18 @@ public sealed class HistoricalDocumentIntegritySchemaTests
                 connection,
                 NullLogger<HistoricalDocumentAdapters>.Instance);
             await adapters.InitializeAsync(CancellationToken.None);
+            await using (var verifySeed = new SqliteConnection(connection))
+            {
+                await verifySeed.OpenAsync();
+                await using var assetsSeeded = verifySeed.CreateCommand();
+                assetsSeeded.CommandText = """
+                    SELECT COUNT(*) FROM historical_document_assets
+                    WHERE parent_document_id = 'doc-fragment';
+                    """;
+                Assert.That(Convert.ToInt32(await assetsSeeded.ExecuteScalarAsync()), Is.EqualTo(2),
+                    "Both fragment assets must be present before running the migration.");
+            }
+
             await HistoricalDocumentIntegritySchema.InitializeAsync(connection, CancellationToken.None);
 
             await using (var db = new SqliteConnection(connection))

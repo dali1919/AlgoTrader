@@ -101,7 +101,7 @@ public sealed class FedArchiveBackfillIntegrationTests
 
             var first = await synchronizer.BackfillArchivesAsync(year, CancellationToken.None);
 
-            Assert.That(first.ArchiveIndexesChecked, Is.EqualTo(4));
+            Assert.That(first.ArchiveIndexesChecked, Is.EqualTo(5));
             Assert.That(first.DiscoveredItems, Is.EqualTo(2));
             Assert.That(first.NewDocuments, Is.EqualTo(2));
             Assert.That(first.Errors, Is.Empty);

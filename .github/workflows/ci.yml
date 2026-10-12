@@ -12,18 +12,20 @@ jobs:
           dotnet-version: '8.0.x'
       - run: dotnet restore AlgoTrader.sln
       - run: dotnet build AlgoTrader.sln --configuration Release --no-restore --warnaserror
-      - run: dotnet run --project tests/AlgoTrader.Quant.SmokeTests/AlgoTrader.Quant.SmokeTests.csproj --configuration Release --no-build
-      - run: dotnet run --project tests/AlgoTrader.Strategy.SmokeTests/AlgoTrader.Strategy.SmokeTests.csproj --configuration Release --no-build
-      - run: dotnet run --project tests/AlgoTrader.Historical.SmokeTests/AlgoTrader.Historical.SmokeTests.csproj --configuration Release --no-build
-      - run: dotnet test tests/AlgoTrader.Industrial.SmokeTests/AlgoTrader.Industrial.SmokeTests.csproj --configuration Release --no-build --results-directory TestResults/Industrial.SmokeTests --logger "trx;LogFileName=Industrial.SmokeTests.trx"
-      - run: dotnet run --project tests/AlgoTrader.ArchiveIntelligence.SmokeTests/AlgoTrader.ArchiveIntelligence.SmokeTests.csproj --configuration Release --no-build
-      - run: dotnet test tests/AlgoTrader.Discovery.SmokeTests/AlgoTrader.Discovery.SmokeTests.csproj --configuration Release --no-build --results-directory TestResults/Discovery.SmokeTests --logger "trx;LogFileName=Discovery.SmokeTests.trx"
-      - run: dotnet test tests/AlgoTrader.DiscoveryLearning.SmokeTests/AlgoTrader.DiscoveryLearning.SmokeTests.csproj --configuration Release --no-build --results-directory TestResults/DiscoveryLearning.SmokeTests --logger "trx;LogFileName=DiscoveryLearning.SmokeTests.trx"
-      - run: dotnet test tests/AlgoTrader.HistoricalValidation.Tests/AlgoTrader.HistoricalValidation.Tests.csproj --configuration Release --no-build --results-directory TestResults/HistoricalValidation.Tests --logger "trx;LogFileName=HistoricalValidation.Tests.trx"
-      - run: dotnet run --project tests/AlgoTrader.Prediction.SmokeTests/AlgoTrader.Prediction.SmokeTests.csproj --configuration Release --no-build
-      - run: dotnet test tests/AlgoTrader.Ingestion.Tests/AlgoTrader.Ingestion.Tests.csproj --configuration Release --no-build --results-directory TestResults/Ingestion.Tests --logger "trx;LogFileName=Ingestion.Tests.trx"
-      - run: dotnet test tests/AlgoTrader.UnitTests/AlgoTrader.UnitTests.csproj --configuration Release --no-build --results-directory TestResults/UnitTests --logger "trx;LogFileName=UnitTests.trx" --collect:"XPlat Code Coverage"
-      - run: dotnet test tests/AlgoTrader.IntegrationTests/AlgoTrader.IntegrationTests.csproj --configuration Release --no-build --results-directory TestResults/IntegrationTests --logger "trx;LogFileName=IntegrationTests.trx"
+      - run: dotnet run --project tests/Unit/AlgoTrader.Quant.SmokeTests/AlgoTrader.Quant.SmokeTests.csproj --configuration Release --no-build
+      - run: dotnet run --project tests/Unit/AlgoTrader.Strategy.SmokeTests/AlgoTrader.Strategy.SmokeTests.csproj --configuration Release --no-build
+      - run: dotnet run --project tests/Unit/AlgoTrader.Historical.SmokeTests/AlgoTrader.Historical.SmokeTests.csproj --configuration Release --no-build
+      - run: dotnet test tests/Unit/AlgoTrader.Industrial.SmokeTests/AlgoTrader.Industrial.SmokeTests.csproj --configuration Release --no-build --results-directory TestResults/Industrial.SmokeTests --logger "trx;LogFileName=Industrial.SmokeTests.trx"
+      - run: dotnet run --project tests/Integration/AlgoTrader.ArchiveIntelligence.SmokeTests/AlgoTrader.ArchiveIntelligence.SmokeTests.csproj --configuration Release --no-build
+      - run: dotnet test tests/Unit/AlgoTrader.Discovery.SmokeTests/AlgoTrader.Discovery.SmokeTests.csproj --configuration Release --no-build --results-directory TestResults/Discovery.SmokeTests --logger "trx;LogFileName=Discovery.SmokeTests.trx"
+      - run: dotnet test tests/Unit/AlgoTrader.DiscoveryLearning.SmokeTests/AlgoTrader.DiscoveryLearning.SmokeTests.csproj --configuration Release --no-build --results-directory TestResults/DiscoveryLearning.SmokeTests --logger "trx;LogFileName=DiscoveryLearning.SmokeTests.trx"
+      - run: dotnet test tests/Unit/AlgoTrader.HistoricalValidation.Tests/AlgoTrader.HistoricalValidation.Tests.csproj --configuration Release --no-build --results-directory TestResults/HistoricalValidation.Tests --logger "trx;LogFileName=HistoricalValidation.Tests.trx"
+      - run: dotnet run --project tests/Unit/AlgoTrader.Prediction.SmokeTests/AlgoTrader.Prediction.SmokeTests.csproj --configuration Release --no-build
+      - run: dotnet test tests/Integration/AlgoTrader.Ingestion.Tests/AlgoTrader.Ingestion.Tests.csproj --configuration Release --no-build --results-directory TestResults/Ingestion.Tests --logger "trx;LogFileName=Ingestion.Tests.trx"
+      - run: dotnet test tests/Unit/AlgoTrader.UnitTests/AlgoTrader.UnitTests.csproj --configuration Release --no-build --results-directory TestResults/UnitTests --logger "trx;LogFileName=UnitTests.trx" --collect:"XPlat Code Coverage"
+      - run: dotnet test tests/Unit/AlgoTrader.DocumentProcessing.Tests/AlgoTrader.DocumentProcessing.Tests.csproj --configuration Release --no-build
+      - run: dotnet test tests/Unit/AlgoTrader.ArchitectureTests/AlgoTrader.ArchitectureTests.csproj --configuration Release --no-build
+      - run: dotnet test tests/Integration/AlgoTrader.IntegrationTests/AlgoTrader.IntegrationTests.csproj --configuration Release --no-build --results-directory TestResults/IntegrationTests --logger "trx;LogFileName=IntegrationTests.trx"
 
       - name: Verify NUnit test discovery
         run: python3 scripts/verify-test-results.py

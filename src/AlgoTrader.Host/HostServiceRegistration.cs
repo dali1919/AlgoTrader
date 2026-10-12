@@ -308,6 +308,9 @@ internal static class HostServiceRegistration
                 dataHubOptions,
                 serviceProvider.GetRequiredService<ILogger<FedRssDocumentSynchronizer>>()));
 
+        builder.Services.AddSingleton<IFedRssDocumentSynchronizer>(serviceProvider =>
+            serviceProvider.GetRequiredService<FedRssDocumentSynchronizer>());
+
         builder.Services.AddSingleton(serviceProvider =>
             new ExternalDataHub(
                 serviceProvider.GetRequiredService<IHttpClientFactory>()
@@ -315,7 +318,7 @@ internal static class HostServiceRegistration
                 dataHubOptions,
                 serviceProvider.GetServices<IMacroDataProvider>(),
                 serviceProvider.GetRequiredService<MarketHistorySynchronizer>(),
-                serviceProvider.GetRequiredService<FedRssDocumentSynchronizer>(),
+                serviceProvider.GetRequiredService<IFedRssDocumentSynchronizer>(),
                 serviceProvider.GetRequiredService<ILogger<ExternalDataHub>>()));
 
         builder.Services.AddHostedService<DataHubWorker>();

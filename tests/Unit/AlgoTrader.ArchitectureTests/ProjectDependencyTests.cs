@@ -1,0 +1,64 @@
+using System.Xml.Linq;
+using NUnit.Framework;
+
+namespace AlgoTrader.ArchitectureTests;
+
+public sealed class ProjectDependencyTests
+{
+    private static readonly string RepositoryRoot = FindRepositoryRoot();
+
+    [Test]
+    public void Domain_DoesNotDependOnOuterLayers()
+    {
+        var references = GetProjectReferences("src/AlgoTrader.Domain/AlgoTrader.Domain.csproj");
+
+        Assert.That(references, Is.Empty);
+    }
+
+    [Test]
+    public void Application_DoesNotDependOnInfrastructureOrHost()
+    {
+        var references = GetProjectReferences("src/AlgoTrader.Application/AlgoTrader.Application.csproj");
+
+        Assert.That(references, Does.Contain("../AlgoTrader.Domain/AlgoTrader.Domain.csproj"));
+        Assert.That(references, Does.Contain("../AlgoTrader.DocumentProcessing/AlgoTrader.DocumentProcessing.csproj"));
+        Assert.That(references, Does.Not.Contain("../AlgoTrader.Infrastructure/AlgoTrader.Infrastructure.csproj"));
+        Assert.That(references, Does.Not.Contain("../AlgoTrader.Host/AlgoTrader.Host.csproj"));
+    }
+
+    [Test]
+    public void Infrastructure_DoesNotDependOnHost()
+    {
+        var references = GetProjectReferences("src/AlgoTrader.Infrastructure/AlgoTrader.Infrastructure.csproj");
+
+        Assert.That(references, Does.Not.Contain("../AlgoTrader.Host/AlgoTrader.Host.csproj"));
+    }
+
+    private static string[] GetProjectReferences(string relativePath)
+    {
+        var projectPath = Path.Combine(RepositoryRoot, relativePath);
+        var project = XDocument.Load(projectPath);
+
+        return project
+            .Descendants("ProjectReference")
+            .Select(reference => (string?)reference.Attribute("Include"))
+            .Where(include => include is not null)
+            .Select(include => include!.Replace('\\', '/'))
+            .ToArray();
+    }
+
+    private static string FindRepositoryRoot()
+    {
+        for (var directory = new DirectoryInfo(AppContext.BaseDirectory);
+             directory is not null;
+             directory = directory.Parent)
+        {
+            if (File.Exists(Path.Combine(directory.FullName, "AlgoTrader.sln")))
+            {
+                return directory.FullName;
+            }
+        }
+
+        throw new DirectoryNotFoundException("Could not locate AlgoTrader.sln from the test assembly.");
+    }
+}

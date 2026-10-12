@@ -1,11 +1,10 @@
 using System.Globalization;
 using System.Net;
-using System.Security.Cryptography;
-using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 using AlgoTrader.Application;
+using AlgoTrader.DocumentProcessing;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
@@ -15,7 +14,7 @@ public sealed class FedRssDocumentSynchronizer(
     IWebDocumentFetcher documentFetcher,
     string connection,
     DataHubOptions options,
-    ILogger<FedRssDocumentSynchronizer> log)
+    ILogger<FedRssDocumentSynchronizer> log) : IFedRssDocumentSynchronizer
 {
     private const int MaximumFeedBytes = 2_000_000;
     private const string ExtractorVersion = "fed-rss-v3";
@@ -940,7 +939,7 @@ public sealed class FedRssDocumentSynchronizer(
         normalized = new(
             canonicalUri.AbsoluteUri,
             item.Title.Trim(),
-            StripMarkup(item.Description),
+            HtmlTextExtractor.ExtractText(item.Description),
             publishedAt.ToUniversalTime());
         return true;
     }
@@ -1428,35 +1427,9 @@ public sealed class FedRssDocumentSynchronizer(
             || line.Equals("Media Inquiries", StringComparison.OrdinalIgnoreCase);
     }
 
-    private static string StripMarkup(string value)
+        private static string ComputeHash(string text)
     {
-        var decoded = WebUtility.HtmlDecode(value);
-        var text = new StringBuilder(decoded.Length);
-        var insideTag = false;
-
-        foreach (var character in decoded)
-        {
-            if (character == '<')
-            {
-                insideTag = true;
-                text.Append(' ');
-            }
-            else if (character == '>')
-            {
-                insideTag = false;
-            }
-            else if (!insideTag)
-            {
-                text.Append(character);
-            }
-        }
-
-        return string.Join(' ', text.ToString().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
-    }
-
-    private static string ComputeHash(string text)
-    {
-        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)));
+        return ContentFingerprint.ComputeSha256Hex(text);
     }
 
     private static string CreateDocumentId(string sourceUrl)
@@ -1510,31 +1483,3 @@ public sealed class FedRssDocumentSynchronizer(
         DateTimeOffset PublishedAt);
 }
 
-public sealed record FedArchiveBackfillReport(
-    DateTimeOffset StartedAt,
-    DateTimeOffset FinishedAt,
-    int StartYear,
-    int ArchiveIndexesChecked,
-    int DiscoveredItems,
-    int NewDocuments,
-    int RefreshedDocuments,
-    int UnchangedDocuments,
-    int LinkedDocuments,
-    int PartialDocuments,
-    int FailedDocuments,
-    int SkippedItems,
-    string[] Errors);
-
-public sealed record FedRssSyncReport(
-    DateTimeOffset StartedAt,
-    DateTimeOffset FinishedAt,
-    int FeedsChecked,
-    int DiscoveredItems,
-    int NewDocuments,
-    int RefreshedDocuments,
-    int SkippedItems,
-    string[] Errors,
-    int UnchangedDocuments = 0,
-    int LinkedDocuments = 0,
-    int PartialDocuments = 0,
-    int FailedDocuments = 0);

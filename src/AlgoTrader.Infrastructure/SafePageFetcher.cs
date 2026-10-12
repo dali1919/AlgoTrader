@@ -115,8 +115,7 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
             responseUri = redirectUri;
         }
 
-        using (response)
-
+        using var responseToDispose = response;
         var responseEntityTag = response.Headers.ETag?.ToString();
         var responseLastModified = response.Content.Headers.LastModified;
         var mediaType = response.Content.Headers.ContentType?.MediaType?.ToLowerInvariant();

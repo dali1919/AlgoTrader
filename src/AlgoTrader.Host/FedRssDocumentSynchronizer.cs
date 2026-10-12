@@ -252,10 +252,8 @@ public sealed class FedRssDocumentSynchronizer(
 
                     var archiveReleaseDate = GetArchivePublicationDate(page.Text, title);
                     var urlPublicationDate = GetPublicationDateFromUrl(canonicalUrl);
-                    var isFomcMinutes = canonicalUrl.Contains(
-                        "/fomcminutes",
-                        StringComparison.OrdinalIgnoreCase);
-                    var publishedAt = (isFomcMinutes
+                    var preferArchiveReleaseDate = IsArchiveReleaseDatePreferred(canonicalUrl);
+                    var publishedAt = (preferArchiveReleaseDate
                             ? archiveReleaseDate ?? urlPublicationDate
                             : urlPublicationDate ?? archiveReleaseDate)
                         ?? new DateTimeOffset(year, 1, 1, 0, 0, 0, TimeSpan.Zero);
@@ -418,6 +416,24 @@ public sealed class FedRssDocumentSynchronizer(
             : fallbackYear;
     }
 
+    private static bool IsArchiveReleaseDatePreferred(string url)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri))
+        {
+            return false;
+        }
+
+        var path = uri.AbsolutePath;
+        return path.Contains("/fomcminutes", StringComparison.OrdinalIgnoreCase)
+            || path.Contains("/monetarypolicy/files/", StringComparison.OrdinalIgnoreCase)
+            // Beige Book URLs that contain only year and month encode the issue month,
+            // not its public release day.
+            || Regex.IsMatch(
+                path,
+                @"/beigebook(?:19|20)\d{4}\.htm$",
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    }
+
     private static DateTimeOffset? GetArchivePublicationDate(string pageText, string title)
     {
         var titleIndex = pageText.LastIndexOf(title, StringComparison.OrdinalIgnoreCase);
@@ -451,24 +467,10 @@ public sealed class FedRssDocumentSynchronizer(
 
     private static DateTimeOffset? GetPublicationDateFromUrl(string url)
     {
-        var match = Regex.Match(url, @"(?<!\d)((?:19|20)\d{2})(\d{2})(\d{2})(?!\d)", RegexOptions.CultureInvariant);
-        if (!match.Success)
-        {
-            match = Regex.Match(url, @"(?<!\d)((?:19|20)\d{2})(\d{2})(?!\d)", RegexOptions.CultureInvariant);
-            if (match.Success
-                && int.TryParse(match.Groups[1].Value, Invariant, out var monthYear)
-                && int.TryParse(match.Groups[2].Value, Invariant, out var monthOnly))
-            {
-                try
-                {
-                    return new DateTimeOffset(monthYear, monthOnly, 1, 0, 0, 0, TimeSpan.Zero);
-                }
-                catch (ArgumentOutOfRangeException)
-                {
-                    return null;
-                }
-            }
-        }
+        var match = Regex.Match(
+            url,
+            @"(?<!\d)((?:19|20)\d{2})(\d{2})(\d{2})(?!\d)",
+            RegexOptions.CultureInvariant);
         if (!match.Success
             || !int.TryParse(match.Groups[1].Value, Invariant, out var year)
             || !int.TryParse(match.Groups[2].Value, Invariant, out var month)

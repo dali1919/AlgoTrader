@@ -108,7 +108,8 @@ public sealed class SafePageFetcherTests
               <div id="article">
                 <h1>FOMC minutes</h1>
                 <a href="/monetarypolicy/fomcminutes.htm">HTML</a>
-                <a href="/monetarypolicy/files/fomcminutes.pdf">PDF</a>
+                <a href="/monetarypolicy/files/fomcminutes.pdf#mainNav">PDF</a>
+                <a href="/monetarypolicy/files/fomcminutes.pdf#content">PDF duplicate</a>
                 <a href="https://example.invalid/private.pdf">External PDF</a>
               </div>
             </body></html>
@@ -135,6 +136,8 @@ public sealed class SafePageFetcherTests
         Assert.That(result.Text, Does.Contain("FOMC minutes"));
         Assert.That(result.Links, Has.Count.EqualTo(2));
         Assert.That(result.Links.Select(link => link.Label), Is.EquivalentTo(new[] { "HTML", "PDF" }));
+        Assert.That(result.Links.Single(link => link.Label == "PDF").Url,
+            Is.EqualTo("https://www.federalreserve.gov/monetarypolicy/files/fomcminutes.pdf"));
         Assert.That(result.EntityTag, Is.EqualTo("\"fed-v1\""));
     }
 
@@ -162,6 +165,67 @@ public sealed class SafePageFetcherTests
         Assert.That(result.Success, Is.True);
         Assert.That(result.NotModified, Is.True);
         Assert.That(result.Text, Is.Null);
+    }
+
+    [Test]
+    public async Task FetchDocumentAsync_FollowsSafeRedirects()
+    {
+        var requests = new List<string>();
+        var handler = new ResponseHandler(request =>
+        {
+            requests.Add(request.RequestUri!.AbsoluteUri);
+            return requests.Count == 1
+                ? new HttpResponseMessage(HttpStatusCode.Found)
+                {
+                    Headers = { Location = new Uri("/new.htm", UriKind.Relative) }
+                }
+                : new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent("<html><body><main>Redirected Fed article</main></body></html>",
+                        Encoding.UTF8, "text/html")
+                };
+        });
+        var fetcher = new SafePageFetcher(new HttpClient(handler));
+
+        var result = await fetcher.FetchDocumentAsync(
+            "https://www.federalreserve.gov/old.htm", null, null, CancellationToken.None);
+
+        Assert.That(result.Success, Is.True);
+        Assert.That(result.Text, Does.Contain("Redirected Fed article"));
+        Assert.That(requests, Is.EqualTo(new[]
+        {
+            "https://www.federalreserve.gov/old.htm",
+            "https://www.federalreserve.gov/new.htm"
+        }));
+    }
+
+    [Test]
+    public async Task FetchDocumentAsync_RejectsRedirectOutsideAllowedHosts()
+    {
+        var fetcher = new SafePageFetcher(new HttpClient(new ResponseHandler(_ =>
+            new HttpResponseMessage(HttpStatusCode.Redirect)
+            {
+                Headers = { Location = new Uri("https://example.invalid/collect") }
+            })));
+
+        var result = await fetcher.FetchDocumentAsync(
+            "https://www.federalreserve.gov/old.htm", null, null, CancellationToken.None);
+
+        Assert.That(result.Success, Is.False);
+        Assert.That(result.Error, Is.EqualTo("DisallowedRedirect"));
+    }
+
+    [Test]
+    public async Task FetchDocumentAsync_AcceptsHtmlLargerThanLegacyLimit()
+    {
+        var html = $"<html><body><main><p>{new string('x', 1_100_000)}</p></main></body></html>";
+        var fetcher = new SafePageFetcher(new HttpClient(new StubHttpMessageHandler(html)));
+
+        var result = await fetcher.FetchDocumentAsync(
+            "https://www.federalreserve.gov/large.htm", null, null, CancellationToken.None);
+
+        Assert.That(result.Success, Is.True);
+        Assert.That(result.Text, Has.Length.EqualTo(1_100_000));
     }
 
     private sealed class ResponseHandler(

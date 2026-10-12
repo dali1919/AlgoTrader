@@ -218,6 +218,19 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
             links = ExtractLinks(article ?? html, uri);
             if (article is not null)
             {
+                if (Regex.IsMatch(
+                    uri.AbsolutePath,
+                    @"/beigebook(?:19|20)\d{4}\.htm$",
+                    RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
+                {
+                    var heading = ExtractFirstElement(html, "h1");
+                    if (heading is not null
+                        && !article.Contains(heading, StringComparison.OrdinalIgnoreCase))
+                    {
+                        article = $"{heading}\n{article}";
+                    }
+                }
+
                 html = article;
             }
         }

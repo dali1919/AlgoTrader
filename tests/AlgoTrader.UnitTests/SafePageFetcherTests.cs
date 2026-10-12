@@ -54,6 +54,34 @@ public sealed class SafePageFetcherTests
 
 
     [Test]
+    public async Task FetchDocumentAsync_BeigeBook_PreservesPublicationDateHeadingOutsideArticle()
+    {
+        const string heading = "Beige Book - January 18, 2017";
+        const string html = """
+            <html><body>
+              <main>
+                <h1>Beige Book - January 18, 2017</h1>
+                <div id="article">
+                  <h2>National Summary</h2>
+                  <p>Economic activity continued to expand at a modest pace.</p>
+                </div>
+              </main>
+            </body></html>
+            """;
+        var fetcher = new SafePageFetcher(new HttpClient(new StubHttpMessageHandler(html)));
+
+        var result = await fetcher.FetchDocumentAsync(
+            "https://www.federalreserve.gov/monetarypolicy/beigebook201701.htm",
+            null,
+            null,
+            CancellationToken.None);
+
+        Assert.That(result.Success, Is.True);
+        Assert.That(result.Text, Does.StartWith(heading));
+        Assert.That(result.Text, Does.Contain("National Summary"));
+    }
+
+    [Test]
     public async Task FetchDocumentAsync_FederalReserveArchivePage_ExtractsMoreThanFiftyLinks()
     {
         var links = string.Concat(Enumerable.Range(0, 75)

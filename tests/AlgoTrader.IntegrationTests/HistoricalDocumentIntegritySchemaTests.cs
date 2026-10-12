@@ -222,8 +222,14 @@ public sealed class HistoricalDocumentIntegritySchemaTests
                     """;
                 uniqueAsset.Parameters.AddWithValue("$url", canonicalAsset);
                 var extraAssetCount = Convert.ToInt32(await uniqueAsset.ExecuteScalarAsync());
+                await using var assetDiagnostics = db.CreateCommand();
+                assetDiagnostics.CommandText = """
+                    SELECT group_concat(parent_document_id || '|' || asset_url || '|' || id, ';')
+                    FROM historical_document_assets;
+                    """;
+                var actualAssets = await assetDiagnostics.ExecuteScalarAsync() as string ?? "(none)";
                 Assert.That(extraAssetCount, Is.EqualTo(1),
-                    "Unique fragment asset should be retained and canonicalized after migration.");
+                    $"Unique fragment asset should be retained and canonicalized after migration. Actual assets: {actualAssets}");
 
                 await using var errors = db.CreateCommand();
                 errors.CommandText = """

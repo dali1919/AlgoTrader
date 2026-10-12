@@ -139,7 +139,7 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
         }
 
         var isPdf = string.Equals(mediaType, "application/pdf", StringComparison.OrdinalIgnoreCase)
-            || uri.AbsolutePath.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase);
+            || responseUri.AbsolutePath.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase);
         var maximumBytes = isPdf ? MaximumPdfResponseBytes : MaximumHtmlResponseBytes;
         if (response.Content.Headers.ContentLength is long contentLength
             && contentLength > maximumBytes)
@@ -178,7 +178,7 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
         html = NonContentBlocks.Replace(html, " ");
 
         var links = Array.Empty<WebDocumentLink>();
-        if (IsFederalReserveHost(uri))
+        if (IsFederalReserveHost(responseUri))
         {
             var article = ExtractFederalReserveArticle(html);
             links = ExtractLinks(article ?? html, uri);

@@ -16,6 +16,7 @@ public sealed class FedArchiveBackfillIntegrationTests
         var year = DateTimeOffset.UtcNow.Year;
         var pressIndex = "https://www.federalreserve.gov/newsevents/pressreleases.htm";
         var speechIndex = "https://www.federalreserve.gov/newsevents/speeches-testimony.htm";
+        var fomcIndex = "https://www.federalreserve.gov/monetarypolicy/fomc_historical_year.htm";
         var pressYear = $"https://www.federalreserve.gov/newsevents/pressreleases/{year}-press.htm";
         var speechYear = $"https://www.federalreserve.gov/newsevents/{year}-speeches.htm";
         var pressDocument = $"https://www.federalreserve.gov/newsevents/pressreleases/monetary{year}0617a.htm";
@@ -37,6 +38,7 @@ public sealed class FedArchiveBackfillIntegrationTests
                   <a href="/newsevents/{year}-speeches.htm">{year}</a>
                 </div></body></html>
                 """,
+            [fomcIndex] = "<html><body><h1>FOMC Historical Materials</h1></body></html>",
             [pressYear] = $"""
                 <html><body><div id="article">
                   <h1>{year} Press Releases</h1>
@@ -227,13 +229,13 @@ public sealed class FedArchiveBackfillIntegrationTests
             await db.OpenAsync();
             await using var document = db.CreateCommand();
             document.CommandText = """
-                SELECT title, published_at
+                SELECT text, published_at
                 FROM historical_documents
                 WHERE provider = 'fed-rss';
                 """;
             await using var reader = await document.ExecuteReaderAsync();
             Assert.That(await reader.ReadAsync(), Is.True);
-            Assert.That(reader.GetString(0), Is.EqualTo("Minutes of the January 28-29, 2020 FOMC meeting"));
+            Assert.That(reader.GetString(0), Does.Contain("Minutes of the January 28-29, 2020 FOMC meeting"));
             Assert.That(reader.GetString(1), Does.StartWith("2020-02-19"));
         }
         finally

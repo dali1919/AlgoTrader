@@ -200,6 +200,37 @@ public sealed class SafePageFetcherTests
     }
 
     [Test]
+    public async Task FetchDocumentAsync_UpgradesLegacyFedHttpRedirectToHttps()
+    {
+        var requests = new List<string>();
+        var handler = new ResponseHandler(request =>
+        {
+            requests.Add(request.RequestUri!.AbsoluteUri);
+            return requests.Count == 1
+                ? new HttpResponseMessage(HttpStatusCode.Found)
+                {
+                    Headers = { Location = new Uri("http://www.federalreserve.gov/legacy.htm") }
+                }
+                : new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent("<html><body><main>Legacy Fed page</main></body></html>",
+                        Encoding.UTF8, "text/html")
+                };
+        });
+        var fetcher = new SafePageFetcher(new HttpClient(handler));
+
+        var result = await fetcher.FetchDocumentAsync(
+            "https://www.federalreserve.gov/old.htm", null, null, CancellationToken.None);
+
+        Assert.That(result.Success, Is.True);
+        Assert.That(requests, Is.EqualTo(new[]
+        {
+            "https://www.federalreserve.gov/old.htm",
+            "https://www.federalreserve.gov/legacy.htm"
+        }));
+    }
+
+    [Test]
     public async Task FetchDocumentAsync_RejectsRedirectOutsideAllowedHosts()
     {
         var fetcher = new SafePageFetcher(new HttpClient(new ResponseHandler(_ =>

@@ -232,7 +232,7 @@ public sealed class FedArchiveBackfillIntegrationTests
                 null, null, "text/html", false, null),
             [fomcFile] = new(true, false, "April FOMC meeting materials.",
                 Array.Empty<WebDocumentLink>(), null, null, "application/pdf", false, null),
-            [beigeBook] = new(true, false, "January 2020 Beige Book.",
+            [beigeBook] = new(true, false, "Beige Book - January 15, 2020\\nNational Summary.",
                 Array.Empty<WebDocumentLink>(), null, null, "text/html", false, null)
         };
 

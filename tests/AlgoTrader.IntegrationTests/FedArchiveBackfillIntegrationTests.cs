@@ -132,10 +132,25 @@ public sealed class FedArchiveBackfillIntegrationTests
                 Assert.That(Convert.ToInt32(await dates.ExecuteScalarAsync()), Is.EqualTo(2));
             }
 
+            // Repair timestamps written by the previous importer version, which used
+            // ingestion time as first_available_at instead of the source publication date.
+            await using (var db = new SqliteConnection(connection))
+            {
+                await db.OpenAsync();
+                await using var corrupt = db.CreateCommand();
+                corrupt.CommandText = """
+                    UPDATE historical_documents
+                    SET first_available_at = discovered_at
+                    WHERE provider = 'fed-rss';
+                    """;
+                Assert.That(await corrupt.ExecuteNonQueryAsync(), Is.EqualTo(2));
+            }
+
             var second = await synchronizer.BackfillArchivesAsync(year, CancellationToken.None);
 
             Assert.That(second.NewDocuments, Is.Zero);
-            Assert.That(second.UnchangedDocuments, Is.EqualTo(2));
+            Assert.That(second.RefreshedDocuments, Is.EqualTo(2));
+            Assert.That(second.UnchangedDocuments, Is.Zero);
             Assert.That(second.Errors, Is.Empty);
 
             await using (var db = new SqliteConnection(connection))
@@ -144,7 +159,20 @@ public sealed class FedArchiveBackfillIntegrationTests
                 await using var versions = db.CreateCommand();
                 versions.CommandText = "SELECT COUNT(*) FROM historical_document_versions;";
                 Assert.That(Convert.ToInt32(await versions.ExecuteScalarAsync()), Is.EqualTo(2));
+
+                await using var timestamps = db.CreateCommand();
+                timestamps.CommandText = """
+                    SELECT COUNT(*)
+                    FROM historical_documents
+                    WHERE provider = 'fed-rss'
+                      AND first_available_at <> published_at;
+                    """;
+                Assert.That(Convert.ToInt32(await timestamps.ExecuteScalarAsync()), Is.Zero);
             }
+
+            var third = await synchronizer.BackfillArchivesAsync(year, CancellationToken.None);
+            Assert.That(third.RefreshedDocuments, Is.Zero);
+            Assert.That(third.UnchangedDocuments, Is.EqualTo(2));
         }
         finally
         {

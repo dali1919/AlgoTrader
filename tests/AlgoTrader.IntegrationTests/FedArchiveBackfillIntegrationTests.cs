@@ -44,6 +44,7 @@ public sealed class FedArchiveBackfillIntegrationTests
                 <html><body><div id="article">
                   <h1>{year} Press Releases</h1>
                   <p>June 17, {year}</p>
+                  <p>January 28, {year}</p>
                   <a href="/newsevents/pressreleases/monetary{year}0617a.htm">Federal Reserve issues policy statement</a>
                 </div></body></html>
                 """,
@@ -131,6 +132,17 @@ public sealed class FedArchiveBackfillIntegrationTests
                     """;
                 dates.Parameters.AddWithValue("$year", year.ToString());
                 Assert.That(Convert.ToInt32(await dates.ExecuteScalarAsync()), Is.EqualTo(2));
+
+                await using var pressDate = db.CreateCommand();
+                pressDate.CommandText = """
+                    SELECT published_at
+                    FROM historical_documents
+                    WHERE provider = 'fed-rss' AND source_url = $url;
+                    """;
+                pressDate.Parameters.AddWithValue("$url", pressDocument);
+                Assert.That(
+                    await pressDate.ExecuteScalarAsync() as string,
+                    Does.StartWith($"{year}-06-17"));
             }
 
             // Repair timestamps written by the previous importer version, which used

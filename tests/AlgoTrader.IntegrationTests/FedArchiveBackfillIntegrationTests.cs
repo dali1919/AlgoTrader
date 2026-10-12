@@ -1,3 +1,4 @@
+using AlgoTrader.Application;
 using System.Net;
 using System.Text;
 using AlgoTrader.HostV6;
@@ -295,6 +296,110 @@ public sealed class FedArchiveBackfillIntegrationTests
                     File.Delete(file);
                 }
             }
+        }
+    }
+
+    [Test]
+    public async Task SynchronizeAsync_SharedAssetCanBeLinkedFromMultipleMinutes()
+    {
+        const string feed = "https://www.federalreserve.gov/feeds/press_monetary.xml";
+        const string firstMinutes = "https://www.federalreserve.gov/monetarypolicy/fomcminutes20200129.htm";
+        const string secondMinutes = "https://www.federalreserve.gov/monetarypolicy/fomcminutes20200315.htm";
+        const string sharedAsset = "https://www.federalreserve.gov/monetarypolicy/files/shared-minutes.pdf";
+        var databasePath = Path.Combine(Path.GetTempPath(), $"fed-shared-asset-{Guid.NewGuid():N}.db");
+        var connection = $"Data Source={databasePath};Foreign Keys=True";
+        var feedXml = $"""
+            <rss><channel>
+              <item><title>Minutes of the January 2020 FOMC meeting</title><link>{firstMinutes}</link><pubDate>Wed, 19 Feb 2020 00:00:00 GMT</pubDate></item>
+              <item><title>Minutes of the March 2020 FOMC meeting</title><link>{secondMinutes}</link><pubDate>Wed, 08 Apr 2020 00:00:00 GMT</pubDate></item>
+            </channel></rss>
+            """;
+        var sharedLink = new[] { new WebDocumentLink(sharedAsset, "Minutes PDF") };
+        var fetchResults = new Dictionary<string, WebDocumentFetchResult>(StringComparer.OrdinalIgnoreCase)
+        {
+            [firstMinutes] = new(true, false, "January meeting minutes text.", sharedLink,
+                null, null, "text/html", false, null),
+            [secondMinutes] = new(true, false, "March meeting minutes text.", sharedLink,
+                null, null, "text/html", false, null),
+            [sharedAsset] = new(true, false, "Shared attached minutes PDF text.",
+                Array.Empty<WebDocumentLink>(), null, null, "application/pdf", false, null)
+        };
+
+        try
+        {
+            using var http = new HttpClient(new StubHandler(_ => new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(feedXml, Encoding.UTF8, "application/xml")
+            }));
+            var adapters = new HistoricalDocumentAdapters(
+                http, connection, NullLogger<HistoricalDocumentAdapters>.Instance);
+            await adapters.InitializeAsync(CancellationToken.None);
+            await HistoricalDocumentIntegritySchema.InitializeAsync(connection, CancellationToken.None);
+
+            var options = new DataHubOptions
+            {
+                FedRssFeeds = [feed],
+                MaxFedRssItemsPerFeed = 10
+            };
+            var synchronizer = new FedRssDocumentSynchronizer(
+                http,
+                new StubDocumentFetcher(fetchResults),
+                connection,
+                options,
+                NullLogger<FedRssDocumentSynchronizer>.Instance);
+
+            var result = await synchronizer.SynchronizeAsync(CancellationToken.None);
+
+            Assert.That(result.FailedDocuments, Is.Zero, string.Join(Environment.NewLine, result.Errors));
+            Assert.That(result.LinkedDocuments, Is.EqualTo(2));
+            await using var db = new SqliteConnection(connection);
+            await db.OpenAsync();
+            await using var relations = db.CreateCommand();
+            relations.CommandText = """
+                SELECT COUNT(*), COUNT(DISTINCT parent_document_id)
+                FROM historical_document_assets
+                WHERE asset_url = $url;
+                """;
+            relations.Parameters.AddWithValue("$url", sharedAsset);
+            await using var reader = await relations.ExecuteReaderAsync();
+            Assert.That(await reader.ReadAsync(), Is.True);
+            Assert.That(reader.GetInt32(0), Is.EqualTo(2));
+            Assert.That(reader.GetInt32(1), Is.EqualTo(2));
+        }
+        finally
+        {
+            foreach (var file in new[] { databasePath, databasePath + "-wal", databasePath + "-shm" })
+            {
+                if (File.Exists(file))
+                {
+                    File.Delete(file);
+                }
+            }
+        }
+    }
+
+    private sealed class StubDocumentFetcher(
+        IReadOnlyDictionary<string, WebDocumentFetchResult> responses) : IWebDocumentFetcher
+    {
+        public Task<string?> FetchTextAsync(string url, CancellationToken cancellationToken)
+        {
+            return Task.FromResult(
+                responses.TryGetValue(url, out var response) && response.Success
+                    ? response.Text
+                    : null);
+        }
+
+        public Task<WebDocumentFetchResult> FetchDocumentAsync(
+            string url,
+            string? entityTag,
+            DateTimeOffset? lastModified,
+            CancellationToken cancellationToken)
+        {
+            return Task.FromResult(responses.TryGetValue(url, out var response)
+                ? response
+                : new WebDocumentFetchResult(
+                    false, false, null, Array.Empty<WebDocumentLink>(),
+                    null, null, null, false, "UnexpectedUrl"));
         }
     }
 

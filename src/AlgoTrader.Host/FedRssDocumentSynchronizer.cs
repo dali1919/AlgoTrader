@@ -142,6 +142,317 @@ public sealed class FedRssDocumentSynchronizer(
         }
     }
 
+    public async Task<FedArchiveBackfillReport> BackfillArchivesAsync(
+        int startYear,
+        CancellationToken cancellationToken)
+    {
+        var currentYear = DateTimeOffset.UtcNow.Year;
+        if (startYear is < 1996 || startYear > currentYear)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(startYear),
+                $"The archive start year must be between 1996 and {currentYear}.");
+        }
+
+        if (!await _syncGate.WaitAsync(0, cancellationToken))
+        {
+            throw new InvalidOperationException("Fed document synchronization already running");
+        }
+
+        var startedAt = DateTimeOffset.UtcNow;
+        var discovered = new Dictionary<string, NormalizedItem>(StringComparer.OrdinalIgnoreCase);
+        var errors = new List<string>();
+        var checkedIndexes = 0;
+        var newDocuments = 0;
+        var refreshedDocuments = 0;
+        var unchangedDocuments = 0;
+        var linkedDocuments = 0;
+        var partialDocuments = 0;
+        var failedDocuments = 0;
+        var skippedItems = 0;
+
+        try
+        {
+            options.Validate();
+
+            var pendingIndexes = new Queue<string>();
+            pendingIndexes.Enqueue("https://www.federalreserve.gov/newsevents/pressreleases.htm");
+            pendingIndexes.Enqueue("https://www.federalreserve.gov/newsevents/speeches-testimony.htm");
+            var visitedIndexes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            while (pendingIndexes.Count > 0 && visitedIndexes.Count < 500)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                var indexUrl = pendingIndexes.Dequeue();
+                if (!visitedIndexes.Add(indexUrl))
+                {
+                    continue;
+                }
+
+                WebDocumentFetchResult page;
+                try
+                {
+                    page = await documentFetcher.FetchDocumentAsync(
+                        indexUrl,
+                        null,
+                        null,
+                        cancellationToken);
+                    checkedIndexes++;
+                }
+                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                {
+                    throw;
+                }
+                catch (Exception exception)
+                {
+                    errors.Add($"{indexUrl}: {exception.GetType().Name}");
+                    await RecordErrorAsync(indexUrl, "archive-index", exception, cancellationToken);
+                    continue;
+                }
+
+                if (!page.Success || string.IsNullOrWhiteSpace(page.Text))
+                {
+                    var error = page.Error ?? "NoArchiveIndexContent";
+                    errors.Add($"{indexUrl}: {error}");
+                    await RecordErrorAsync(indexUrl, "archive-index", error, cancellationToken);
+                    continue;
+                }
+
+                foreach (var link in page.Links)
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                    var canonicalUrl = CanonicalizeArchiveUrl(link.Url);
+                    if (IsFedArchiveIndex(canonicalUrl, startYear, currentYear))
+                    {
+                        if (!visitedIndexes.Contains(canonicalUrl))
+                        {
+                            pendingIndexes.Enqueue(canonicalUrl);
+                        }
+
+                        continue;
+                    }
+
+                    if (!IsFedArchiveArticle(canonicalUrl))
+                    {
+                        continue;
+                    }
+
+                    var year = TryGetYearFromUrl(canonicalUrl, currentYear);
+                    if (year < startYear || year > currentYear)
+                    {
+                        continue;
+                    }
+
+                    var title = WebUtility.HtmlDecode(link.Label).Trim();
+                    if (title.Length == 0)
+                    {
+                        title = Path.GetFileNameWithoutExtension(new Uri(canonicalUrl).AbsolutePath);
+                    }
+
+                    var publishedAt = GetArchivePublicationDate(page.Text, title)
+                        ?? GetPublicationDateFromUrl(canonicalUrl)
+                        ?? new DateTimeOffset(year, 1, 1, 0, 0, 0, TimeSpan.Zero);
+                    var item = new NormalizedItem(
+                        canonicalUrl,
+                        title,
+                        string.Empty,
+                        publishedAt);
+
+                    discovered.TryAdd(canonicalUrl, item);
+                }
+            }
+
+            foreach (var item in discovered.Values.OrderBy(item => item.PublishedAt))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                try
+                {
+                    var result = await ProcessItemAsync(item, cancellationToken);
+                    newDocuments += result.NewDocuments;
+                    refreshedDocuments += result.RefreshedDocuments;
+                    unchangedDocuments += result.UnchangedDocuments;
+                    linkedDocuments += result.LinkedDocuments;
+                    partialDocuments += result.PartialDocuments;
+                    failedDocuments += result.FailedDocuments;
+                    skippedItems += result.SkippedItems;
+                    errors.AddRange(result.Errors);
+                }
+                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                {
+                    throw;
+                }
+                catch (Exception exception)
+                {
+                    failedDocuments++;
+                    errors.Add($"{item.SourceUrl}: {exception.GetType().Name}");
+                    await RecordErrorAsync(
+                        item.SourceUrl,
+                        "archive-document",
+                        exception,
+                        cancellationToken);
+                    log.LogWarning(
+                        exception,
+                        "Fed archive document processing failed for {SourceUrl}",
+                        item.SourceUrl);
+                }
+            }
+
+            return new FedArchiveBackfillReport(
+                startedAt,
+                DateTimeOffset.UtcNow,
+                startYear,
+                checkedIndexes,
+                discovered.Count,
+                newDocuments,
+                refreshedDocuments,
+                unchangedDocuments,
+                linkedDocuments,
+                partialDocuments,
+                failedDocuments,
+                skippedItems,
+                errors.ToArray());
+        }
+        finally
+        {
+            _syncGate.Release();
+        }
+    }
+
+    private static string CanonicalizeArchiveUrl(string value)
+    {
+        if (!Uri.TryCreate(value, UriKind.Absolute, out var uri))
+        {
+            return string.Empty;
+        }
+
+        return new UriBuilder(uri) { Fragment = string.Empty }.Uri.AbsoluteUri;
+    }
+
+    private static bool IsFedArchiveIndex(string url, int startYear, int currentYear)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)
+            || uri.Scheme != Uri.UriSchemeHttps
+            || !(string.Equals(uri.Host, "federalreserve.gov", StringComparison.OrdinalIgnoreCase)
+                || uri.Host.EndsWith(".federalreserve.gov", StringComparison.OrdinalIgnoreCase)))
+        {
+            return false;
+        }
+
+        var path = uri.AbsolutePath;
+        var isKnownIndex = path.EndsWith("/pressreleases.htm", StringComparison.OrdinalIgnoreCase)
+            || path.EndsWith("/speeches-testimony.htm", StringComparison.OrdinalIgnoreCase)
+            || path.EndsWith("/press-release-archive.htm", StringComparison.OrdinalIgnoreCase)
+            || path.EndsWith("/speeches-archive.htm", StringComparison.OrdinalIgnoreCase)
+            || path.EndsWith("/testimony-archive.htm", StringComparison.OrdinalIgnoreCase)
+            || Regex.IsMatch(path, @"/(?:19|20)\d{2}-press\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
+            || Regex.IsMatch(path, @"/(?:19|20)\d{2}-speeches\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
+            || Regex.IsMatch(path, @"/(?:19|20)\d{2}-testimony\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
+            || Regex.IsMatch(path, @"/press/all/(?:19|20)\d{2}all\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
+            || Regex.IsMatch(path, @"/speech/(?:19|20)\d{2}speech\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
+            || Regex.IsMatch(path, @"/testimony/(?:19|20)\d{2}testimony\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        if (!isKnownIndex)
+        {
+            return false;
+        }
+
+        var year = TryGetYearFromUrl(url, currentYear);
+        return year == currentYear || year == currentYear + 1 || year >= startYear;
+    }
+
+    private static bool IsFedArchiveArticle(string url)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)
+            || uri.Scheme != Uri.UriSchemeHttps
+            || !(string.Equals(uri.Host, "federalreserve.gov", StringComparison.OrdinalIgnoreCase)
+                || uri.Host.EndsWith(".federalreserve.gov", StringComparison.OrdinalIgnoreCase))
+            || !uri.AbsolutePath.EndsWith(".htm", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        var path = uri.AbsolutePath;
+        if (Regex.IsMatch(path, @"/(?:19|20)\d{2}-(?:press|speeches|testimony)\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
+            || Regex.IsMatch(path, @"/(?:19|20)\d{2}all\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
+            || Regex.IsMatch(path, @"/(?:19|20)\d{2}(?:speech|testimony)\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
+            || path.EndsWith("/pressreleases.htm", StringComparison.OrdinalIgnoreCase)
+            || path.EndsWith("/speeches-testimony.htm", StringComparison.OrdinalIgnoreCase)
+            || path.EndsWith("-archive.htm", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        return path.Contains("/newsevents/pressreleases/", StringComparison.OrdinalIgnoreCase)
+            || path.Contains("/newsevents/speech/", StringComparison.OrdinalIgnoreCase)
+            || path.Contains("/newsevents/testimony/", StringComparison.OrdinalIgnoreCase)
+            || path.Contains("/newsevents/press/", StringComparison.OrdinalIgnoreCase)
+            || path.Contains("/boarddocs/speeches/", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static int TryGetYearFromUrl(string url, int fallbackYear)
+    {
+        var match = Regex.Match(
+            url,
+            @"(?<!\d)(?:19|20)\d{2}(?!\d)",
+            RegexOptions.CultureInvariant,
+            TimeSpan.FromSeconds(1));
+        return match.Success && int.TryParse(match.Value, Invariant, out var year)
+            ? year
+            : fallbackYear;
+    }
+
+    private static DateTimeOffset? GetArchivePublicationDate(string pageText, string title)
+    {
+        var titleIndex = pageText.LastIndexOf(title, StringComparison.OrdinalIgnoreCase);
+        if (titleIndex <= 0)
+        {
+            return null;
+        }
+
+        var precedingText = pageText[..titleIndex];
+        precedingText = precedingText[^Math.Min(precedingText.Length, 180)..];
+        var matches = Regex.Matches(
+            precedingText,
+            @"\b\d{1,2}/\d{1,2}/\d{4}\b|\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}\b",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant,
+            TimeSpan.FromSeconds(1));
+
+        for (var index = matches.Count - 1; index >= 0; index--)
+        {
+            if (DateTimeOffset.TryParse(
+                matches[index].Value,
+                Invariant,
+                DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal,
+                out var publishedAt))
+            {
+                return publishedAt;
+            }
+        }
+
+        return null;
+    }
+
+    private static DateTimeOffset? GetPublicationDateFromUrl(string url)
+    {
+        var match = Regex.Match(url, @"(?<!\d)((?:19|20)\d{2})(\d{2})(\d{2})(?!\d)", RegexOptions.CultureInvariant);
+        if (!match.Success
+            || !int.TryParse(match.Groups[1].Value, Invariant, out var year)
+            || !int.TryParse(match.Groups[2].Value, Invariant, out var month)
+            || !int.TryParse(match.Groups[3].Value, Invariant, out var day))
+        {
+            return null;
+        }
+
+        try
+        {
+            return new DateTimeOffset(year, month, day, 0, 0, 0, TimeSpan.Zero);
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            return null;
+        }
+    }
+
     private async Task<ItemSyncResult> ProcessItemAsync(
         NormalizedItem item,
         CancellationToken cancellationToken)
@@ -1061,6 +1372,21 @@ public sealed class FedRssDocumentSynchronizer(
         string Description,
         DateTimeOffset PublishedAt);
 }
+
+public sealed record FedArchiveBackfillReport(
+    DateTimeOffset StartedAt,
+    DateTimeOffset FinishedAt,
+    int StartYear,
+    int ArchiveIndexesChecked,
+    int DiscoveredItems,
+    int NewDocuments,
+    int RefreshedDocuments,
+    int UnchangedDocuments,
+    int LinkedDocuments,
+    int PartialDocuments,
+    int FailedDocuments,
+    int SkippedItems,
+    string[] Errors);
 
 public sealed record FedRssSyncReport(
     DateTimeOffset StartedAt,

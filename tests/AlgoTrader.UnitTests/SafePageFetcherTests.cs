@@ -218,10 +218,12 @@ public sealed class SafePageFetcherTests
     [Test]
     public async Task FetchDocumentAsync_MalformedPdfReturnsStructuredFailure()
     {
-        var handler = new ResponseHandler(_ => new HttpResponseMessage(HttpStatusCode.OK)
+        var handler = new ResponseHandler(_ =>
         {
-            Content = new ByteArrayContent(Encoding.ASCII.GetBytes("%PDF-1.7\\nmalformed")),
-            Headers = { ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/pdf") }
+            var content = new ByteArrayContent(Encoding.ASCII.GetBytes("%PDF-1.7\\nmalformed"));
+            content.Headers.ContentType =
+                new System.Net.Http.Headers.MediaTypeHeaderValue("application/pdf");
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = content };
         });
         var fetcher = new SafePageFetcher(new HttpClient(handler));
 

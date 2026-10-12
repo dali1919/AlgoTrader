@@ -250,8 +250,14 @@ public sealed class FedRssDocumentSynchronizer(
                         title = Path.GetFileNameWithoutExtension(new Uri(canonicalUrl).AbsolutePath);
                     }
 
-                    var publishedAt = GetArchivePublicationDate(page.Text, title)
-                        ?? GetPublicationDateFromUrl(canonicalUrl)
+                    var archiveReleaseDate = GetArchivePublicationDate(page.Text, title);
+                    var urlPublicationDate = GetPublicationDateFromUrl(canonicalUrl);
+                    var isFomcMinutes = canonicalUrl.Contains(
+                        "/fomcminutes",
+                        StringComparison.OrdinalIgnoreCase);
+                    var publishedAt = (isFomcMinutes
+                            ? archiveReleaseDate ?? urlPublicationDate
+                            : urlPublicationDate ?? archiveReleaseDate)
                         ?? new DateTimeOffset(year, 1, 1, 0, 0, 0, TimeSpan.Zero);
                     var item = new NormalizedItem(
                         canonicalUrl,
@@ -424,14 +430,14 @@ public sealed class FedRssDocumentSynchronizer(
         precedingText = precedingText[^Math.Min(precedingText.Length, 180)..];
         var matches = Regex.Matches(
             precedingText,
-            @"\b\d{1,2}/\d{1,2}/\d{4}\b|\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}\b",
+            @"\b(?:released|release\s+date)\s*:?[ \t]*(?<date>\d{1,2}/\d{1,2}/\d{4}|(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4})\b",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant,
             TimeSpan.FromSeconds(1));
 
         for (var index = matches.Count - 1; index >= 0; index--)
         {
             if (DateTimeOffset.TryParse(
-                matches[index].Value,
+                matches[index].Groups["date"].Value,
                 Invariant,
                 DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal,
                 out var publishedAt))
@@ -1075,6 +1081,17 @@ public sealed class FedRssDocumentSynchronizer(
         DateTimeOffset retrievedAt,
         CancellationToken cancellationToken)
     {
+        // Asset relationship status has a narrower domain than document extraction status.
+        // A landing-page-only document is an incomplete asset extraction, so persist it as partial.
+        var assetStatus = status switch
+        {
+            "pending" => "pending",
+            "complete" => "complete",
+            "partial" or "landing_page_only" => "partial",
+            "failed" => "failed",
+            _ => "partial"
+        };
+
         // The asset table stores parent-to-asset relationships. The same asset URL may be
         // linked by multiple Fed pages, so its relation key must include both dimensions.
         var id = CreateDocumentId($"{parentId}\\n{link.Url}");
@@ -1104,7 +1121,7 @@ public sealed class FedRssDocumentSynchronizer(
         command.Parameters.AddWithValue("$url", link.Url);
         command.Parameters.AddWithValue("$label", link.Label);
         command.Parameters.AddWithValue("$type", assetType);
-        command.Parameters.AddWithValue("$status", status);
+        command.Parameters.AddWithValue("$status", assetStatus);
         command.Parameters.AddWithValue("$hash", contentHash);
         command.Parameters.AddWithValue("$discovered", retrievedAt.ToString("O", Invariant));
         command.Parameters.AddWithValue("$retrieved", retrievedAt.ToString("O", Invariant));

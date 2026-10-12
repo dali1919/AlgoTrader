@@ -1427,7 +1427,7 @@ public sealed class FedRssDocumentSynchronizer(
             || line.Equals("Media Inquiries", StringComparison.OrdinalIgnoreCase);
     }
 
-        private static string ComputeHash(string text)
+    private static string ComputeHash(string text)
     {
         return ContentFingerprint.ComputeSha256Hex(text);
     }
@@ -1482,4 +1482,3 @@ public sealed class FedRssDocumentSynchronizer(
         string Description,
         DateTimeOffset PublishedAt);
 }
-

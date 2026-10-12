@@ -348,6 +348,8 @@ public sealed class FedRssDocumentSynchronizer(
             || path.EndsWith("/fomc_historical_year.htm", StringComparison.OrdinalIgnoreCase)
             || Regex.IsMatch(path, @"/fomchistorical(?:19|20)\d{2}\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
             || Regex.IsMatch(path, @"/(?:19|20)\d{2}-press\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
+            || Regex.IsMatch(path, @"/(?:19|20)\d{2}-press-fomc\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
+            || Regex.IsMatch(path, @"/(?:19|20)\d{2}-fomc-memos\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
             || Regex.IsMatch(path, @"/(?:19|20)\d{2}-speeches\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
             || Regex.IsMatch(path, @"/(?:19|20)\d{2}-testimony\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
             || Regex.IsMatch(path, @"/press/all/(?:19|20)\d{2}all\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
@@ -378,6 +380,8 @@ public sealed class FedRssDocumentSynchronizer(
         var path = uri.AbsolutePath;
         if (Regex.IsMatch(path, @"/(?:19|20)\d{2}-(?:press|speeches|testimony)\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
             || Regex.IsMatch(path, @"/(?:19|20)\d{2}all\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
+            || Regex.IsMatch(path, @"/(?:19|20)\d{2}-press-fomc\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
+            || Regex.IsMatch(path, @"/(?:19|20)\d{2}-fomc-memos\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
             || Regex.IsMatch(path, @"/(?:19|20)\d{2}(?:speech|testimony)\.htm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
             || path.EndsWith("/pressreleases.htm", StringComparison.OrdinalIgnoreCase)
             || path.EndsWith("/speeches-testimony.htm", StringComparison.OrdinalIgnoreCase)
@@ -400,10 +404,10 @@ public sealed class FedRssDocumentSynchronizer(
     {
         var match = Regex.Match(
             url,
-            @"(?<!\d)(?:19|20)\d{2}(?!\d)",
+            @"(?<!\d)((?:19|20)\d{2})(?:\d{2}(?:\d{2})?)?(?!\d)",
             RegexOptions.CultureInvariant,
             TimeSpan.FromSeconds(1));
-        return match.Success && int.TryParse(match.Value, Invariant, out var year)
+        return match.Success && int.TryParse(match.Groups[1].Value, Invariant, out var year)
             ? year
             : fallbackYear;
     }
@@ -442,6 +446,23 @@ public sealed class FedRssDocumentSynchronizer(
     private static DateTimeOffset? GetPublicationDateFromUrl(string url)
     {
         var match = Regex.Match(url, @"(?<!\d)((?:19|20)\d{2})(\d{2})(\d{2})(?!\d)", RegexOptions.CultureInvariant);
+        if (!match.Success)
+        {
+            match = Regex.Match(url, @"(?<!\d)((?:19|20)\d{2})(\d{2})(?!\d)", RegexOptions.CultureInvariant);
+            if (match.Success
+                && int.TryParse(match.Groups[1].Value, Invariant, out var monthYear)
+                && int.TryParse(match.Groups[2].Value, Invariant, out var month))
+            {
+                try
+                {
+                    return new DateTimeOffset(monthYear, month, 1, 0, 0, 0, TimeSpan.Zero);
+                }
+                catch (ArgumentOutOfRangeException)
+                {
+                    return null;
+                }
+            }
+        }
         if (!match.Success
             || !int.TryParse(match.Groups[1].Value, Invariant, out var year)
             || !int.TryParse(match.Groups[2].Value, Invariant, out var month)
@@ -950,20 +971,22 @@ public sealed class FedRssDocumentSynchronizer(
                     $discovered, $text, 'Board of Governors of the Federal Reserve System', 0,
                     $hash, $status, $type, $extractor, $retrieved, $parent, $etag, $modified)
                 ON CONFLICT(id) DO UPDATE SET
+                    published_at = excluded.published_at,
+                    first_available_at = excluded.first_available_at,
                     text = excluded.text,
                     content_hash = excluded.content_hash,
                     extraction_status = excluded.extraction_status,
                     document_type = excluded.document_type,
                     extractor_version = excluded.extractor_version,
                     retrieved_at = excluded.retrieved_at,
-                    parent_document_id = excluded.parent_document_id,
+                    parent_document_id = COALESCE(excluded.parent_document_id, historical_documents.parent_document_id),
                     etag = excluded.etag,
                     last_modified = excluded.last_modified;
                 """;
             command.Parameters.AddWithValue("$id", documentId);
             command.Parameters.AddWithValue("$url", sourceUrl);
             command.Parameters.AddWithValue("$published", publishedAt.ToString("O", Invariant));
-            command.Parameters.AddWithValue("$available", retrievedAt.ToString("O", Invariant));
+            command.Parameters.AddWithValue("$available", publishedAt.ToString("O", Invariant));
             command.Parameters.AddWithValue("$discovered", retrievedAt.ToString("O", Invariant));
             command.Parameters.AddWithValue("$text", text);
             command.Parameters.AddWithValue("$hash", hash);

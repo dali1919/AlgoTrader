@@ -38,14 +38,14 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
         RegexOptions.Compiled | RegexOptions.CultureInvariant,
         TimeSpan.FromSeconds(2));
 
-    private static bool Allowed(Uri uri)
+    private static bool IsAllowedHost(Uri uri)
     {
-        if (uri.Scheme != Uri.UriSchemeHttps || uri.Port != 443 || !string.IsNullOrEmpty(uri.UserInfo))
+        if (!string.IsNullOrEmpty(uri.UserInfo))
         {
             return false;
         }
 
-        var host = uri.DnsSafeHost.ToLowerInvariant();
+        var host = uri.DnsSafeHost.TrimEnd('.').ToLowerInvariant();
         return host == "federalreserve.gov"
             || host.EndsWith(".federalreserve.gov", StringComparison.Ordinal)
             || host == "ecb.europa.eu"
@@ -54,6 +54,42 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
             || host.EndsWith(".bls.gov", StringComparison.Ordinal)
             || host == "europa.eu"
             || host.EndsWith(".europa.eu", StringComparison.Ordinal);
+    }
+
+    private static bool Allowed(Uri uri)
+    {
+        return uri.Scheme == Uri.UriSchemeHttps
+            && uri.Port == 443
+            && IsAllowedHost(uri);
+    }
+
+    private static bool TryNormalizeRedirect(Uri baseUri, Uri? location, out Uri redirectUri)
+    {
+        redirectUri = baseUri;
+        if (location is null || !Uri.TryCreate(baseUri, location, out var target) || !IsAllowedHost(target))
+        {
+            return false;
+        }
+
+        // A small set of older Fed archive links redirects to HTTP. Never make a clear-text
+        // request: upgrade same-host/default-port HTTP redirects before following them.
+        if (target.Scheme == Uri.UriSchemeHttp && target.Port == 80)
+        {
+            target = new UriBuilder(target)
+            {
+                Scheme = Uri.UriSchemeHttps,
+                Port = 443,
+                Host = target.DnsSafeHost.TrimEnd('.')
+            }.Uri;
+        }
+
+        if (!Allowed(target))
+        {
+            return false;
+        }
+
+        redirectUri = target;
+        return true;
     }
 
     public async Task<string?> FetchTextAsync(string url, CancellationToken cancellationToken)
@@ -104,8 +140,7 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
             }
 
             if (redirectCount >= 5
-                || !Uri.TryCreate(responseUri, response.Headers.Location, out var redirectUri)
-                || !Allowed(redirectUri))
+                || !TryNormalizeRedirect(responseUri, response.Headers.Location, out var redirectUri))
             {
                 response.Dispose();
                 return Failure(redirectCount >= 5 ? "TooManyRedirects" : "DisallowedRedirect");

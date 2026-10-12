@@ -156,6 +156,98 @@ public sealed class FedArchiveBackfillIntegrationTests
         }
     }
 
+    [Test]
+    public async Task BackfillArchivesAsync_ImportsFomcMinutesWithReleaseDate()
+    {
+        const string pressIndex = "https://www.federalreserve.gov/newsevents/pressreleases.htm";
+        const string speechIndex = "https://www.federalreserve.gov/newsevents/speeches-testimony.htm";
+        const string fomcIndex = "https://www.federalreserve.gov/monetarypolicy/fomc_historical_year.htm";
+        const string fomcYear = "https://www.federalreserve.gov/monetarypolicy/fomchistorical2020.htm";
+        const string minutes = "https://www.federalreserve.gov/monetarypolicy/fomcminutes20200129.htm";
+        var databasePath = Path.Combine(Path.GetTempPath(), $"fed-fomc-backfill-{Guid.NewGuid():N}.db");
+        var connection = $"Data Source={databasePath};Foreign Keys=True";
+        var pages = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            [pressIndex] = "<html><body><h1>Press Releases</h1></body></html>",
+            [speechIndex] = "<html><body><h1>Speeches and Testimony</h1></body></html>",
+            [fomcIndex] = """
+                <html><body><a href="/monetarypolicy/fomchistorical2020.htm">2020</a></body></html>
+                """,
+            [fomcYear] = """
+                <html><body>
+                  <p>Released February 19, 2020</p>
+                  <a href="/monetarypolicy/fomcminutes20200129.htm">Minutes of the January 28-29, 2020 FOMC meeting</a>
+                </body></html>
+                """,
+            [minutes] = """
+                <html><body><div id="article">
+                  <h1>Minutes of the January 28-29, 2020 FOMC meeting</h1>
+                  <p>Participants discussed economic conditions, inflation, employment, and policy rates.</p>
+                </div></body></html>
+                """
+        };
+
+        try
+        {
+            using var client = new HttpClient(new StubHandler());
+            var adapters = new HistoricalDocumentAdapters(
+                client,
+                connection,
+                NullLogger<HistoricalDocumentAdapters>.Instance);
+            await adapters.InitializeAsync(CancellationToken.None);
+            await HistoricalDocumentIntegritySchema.InitializeAsync(connection, CancellationToken.None);
+
+            using var pageClient = new HttpClient(new StubHandler(request =>
+            {
+                if (!pages.TryGetValue(request.RequestUri!.AbsoluteUri, out var body))
+                {
+                    throw new InvalidOperationException($"Unexpected Fed archive URL: {request.RequestUri}");
+                }
+
+                return new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(body, Encoding.UTF8, "text/html")
+                };
+            }));
+            var synchronizer = new FedRssDocumentSynchronizer(
+                client,
+                new SafePageFetcher(pageClient),
+                connection,
+                new DataHubOptions(),
+                NullLogger<FedRssDocumentSynchronizer>.Instance);
+
+            var result = await synchronizer.BackfillArchivesAsync(1996, CancellationToken.None);
+
+            Assert.That(result.ArchiveIndexesChecked, Is.EqualTo(4));
+            Assert.That(result.DiscoveredItems, Is.EqualTo(1));
+            Assert.That(result.NewDocuments, Is.EqualTo(1));
+            Assert.That(result.Errors, Is.Empty);
+
+            await using var db = new SqliteConnection(connection);
+            await db.OpenAsync();
+            await using var document = db.CreateCommand();
+            document.CommandText = """
+                SELECT title, published_at
+                FROM historical_documents
+                WHERE provider = 'fed-rss';
+                """;
+            await using var reader = await document.ExecuteReaderAsync();
+            Assert.That(await reader.ReadAsync(), Is.True);
+            Assert.That(reader.GetString(0), Is.EqualTo("Minutes of the January 28-29, 2020 FOMC meeting"));
+            Assert.That(reader.GetString(1), Does.StartWith("2020-02-19"));
+        }
+        finally
+        {
+            foreach (var file in new[] { databasePath, databasePath + "-wal", databasePath + "-shm" })
+            {
+                if (File.Exists(file))
+                {
+                    File.Delete(file);
+                }
+            }
+        }
+    }
+
     private sealed class StubHandler(
         Func<HttpRequestMessage, HttpResponseMessage>? responseFactory = null) : HttpMessageHandler
     {

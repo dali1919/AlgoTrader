@@ -152,10 +152,10 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
         if (IsFederalReserveHost(uri))
         {
             var article = ExtractFederalReserveArticle(html);
+            links = ExtractLinks(article ?? html, uri);
             if (article is not null)
             {
                 html = article;
-                links = ExtractLinks(article, uri);
             }
         }
 
@@ -237,7 +237,7 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
 
         return links
             .DistinctBy(link => link.Url, StringComparer.OrdinalIgnoreCase)
-            .Take(50)
+            .Take(5_000)
             .ToArray();
     }
 

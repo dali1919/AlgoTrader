@@ -874,7 +874,8 @@ public sealed class FedRssDocumentSynchronizer(
         await using var command = db.CreateCommand();
         command.CommandText = """
             SELECT id, text, content_hash, etag, last_modified,
-                   extraction_status, document_type, parent_document_id
+                   extraction_status, document_type, parent_document_id,
+                   published_at, first_available_at, extractor_version
             FROM historical_documents
             WHERE provider = 'fed-rss' AND source_url = $url
             LIMIT 1;
@@ -894,7 +895,10 @@ public sealed class FedRssDocumentSynchronizer(
             reader.IsDBNull(4) ? null : ParseTimestamp(reader.GetString(4)),
             reader.IsDBNull(5) ? "partial" : reader.GetString(5),
             reader.IsDBNull(6) ? "announcement" : reader.GetString(6),
-            reader.IsDBNull(7) ? null : reader.GetString(7));
+            reader.IsDBNull(7) ? null : reader.GetString(7),
+            reader.GetString(8),
+            reader.GetString(9),
+            reader.GetString(10));
     }
 
     private async Task<IReadOnlyList<WebDocumentLink>> ReadStoredAssetsAsync(
@@ -954,7 +958,10 @@ public sealed class FedRssDocumentSynchronizer(
         var metadataChanged = !inserted
             && (existing!.ExtractionStatus != status
                 || existing.DocumentType != documentType
-                || !string.Equals(existing.ParentDocumentId, parentDocumentId, StringComparison.Ordinal));
+                || !string.Equals(existing.ParentDocumentId, parentDocumentId, StringComparison.Ordinal)
+                || !string.Equals(existing.PublishedAt, publishedAt.ToString("O", Invariant), StringComparison.Ordinal)
+                || !string.Equals(existing.FirstAvailableAt, publishedAt.ToString("O", Invariant), StringComparison.Ordinal)
+                || !string.Equals(existing.ExtractorVersion, ExtractorVersion, StringComparison.Ordinal));
         var changed = contentChanged || metadataChanged;
 
         await using (var command = db.CreateCommand())
@@ -1380,7 +1387,10 @@ public sealed class FedRssDocumentSynchronizer(
         DateTimeOffset? LastModified,
         string ExtractionStatus,
         string DocumentType,
-        string? ParentDocumentId);
+        string? ParentDocumentId,
+        string PublishedAt,
+        string FirstAvailableAt,
+        string ExtractorVersion);
 
     private sealed record PersistResult(string Id, bool Inserted, bool Changed, string ContentHash);
 

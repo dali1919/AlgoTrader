@@ -23,14 +23,12 @@ public static class HistoricalDocumentIntegritySchema
         string canonicalId,
         CancellationToken cancellationToken)
     {
-        var assets = new List<(string Id, string Url, string Label, string Type, string Status,
-            string Hash, string DiscoveredAt, string? RetrievedAt)>();
+        var assets = new List<(string Id, string Url)>();
         await using (var inspect = db.CreateCommand())
         {
             inspect.Transaction = transaction;
             inspect.CommandText = """
-                SELECT id, asset_url, asset_label, asset_type, extraction_status,
-                       content_hash, discovered_at, retrieved_at
+                SELECT id, asset_url
                 FROM historical_document_assets
                 WHERE parent_document_id = $legacy;
                 """;
@@ -38,46 +36,32 @@ public static class HistoricalDocumentIntegritySchema
             await using var reader = await inspect.ExecuteReaderAsync(cancellationToken);
             while (await reader.ReadAsync(cancellationToken))
             {
-                assets.Add((
-                    reader.GetString(0),
-                    reader.GetString(1),
-                    reader.GetString(2),
-                    reader.GetString(3),
-                    reader.GetString(4),
-                    reader.GetString(5),
-                    reader.GetString(6),
-                    reader.IsDBNull(7) ? null : reader.GetString(7)));
+                assets.Add((reader.GetString(0), reader.GetString(1)));
             }
         }
 
-        foreach (var asset in assets)
+        foreach (var (id, url) in assets)
         {
-            await using var insert = db.CreateCommand();
-            insert.Transaction = transaction;
-            insert.CommandText = """
-                INSERT INTO historical_document_assets(
-                    id, parent_document_id, asset_url, asset_label, asset_type,
-                    extraction_status, content_hash, discovered_at, retrieved_at)
-                VALUES($id, $parent, $url, $label, $type, $status, $hash, $discovered, $retrieved)
-                ON CONFLICT(parent_document_id, asset_url) DO NOTHING;
+            await using var findDuplicate = db.CreateCommand();
+            findDuplicate.Transaction = transaction;
+            findDuplicate.CommandText = """
+                SELECT 1 FROM historical_document_assets
+                WHERE parent_document_id = $canonical AND asset_url = $url
+                LIMIT 1;
                 """;
-            insert.Parameters.AddWithValue("$id", asset.Id);
-            insert.Parameters.AddWithValue("$parent", canonicalId);
-            insert.Parameters.AddWithValue("$url", asset.Url);
-            insert.Parameters.AddWithValue("$label", asset.Label);
-            insert.Parameters.AddWithValue("$type", asset.Type);
-            insert.Parameters.AddWithValue("$status", asset.Status);
-            insert.Parameters.AddWithValue("$hash", asset.Hash);
-            insert.Parameters.AddWithValue("$discovered", asset.DiscoveredAt);
-            insert.Parameters.AddWithValue("$retrieved", (object?)asset.RetrievedAt ?? DBNull.Value);
-            await insert.ExecuteNonQueryAsync(cancellationToken);
-        }
+            findDuplicate.Parameters.AddWithValue("$canonical", canonicalId);
+            findDuplicate.Parameters.AddWithValue("$url", url);
+            var duplicateExists = await findDuplicate.ExecuteScalarAsync(cancellationToken) is not null;
 
-        await using var delete = db.CreateCommand();
-        delete.Transaction = transaction;
-        delete.CommandText = "DELETE FROM historical_document_assets WHERE parent_document_id = $legacy;";
-        delete.Parameters.AddWithValue("$legacy", legacyId);
-        await delete.ExecuteNonQueryAsync(cancellationToken);
+            await using var moveOrDelete = db.CreateCommand();
+            moveOrDelete.Transaction = transaction;
+            moveOrDelete.CommandText = duplicateExists
+                ? "DELETE FROM historical_document_assets WHERE id = $id;"
+                : "UPDATE historical_document_assets SET parent_document_id = $canonical WHERE id = $id;";
+            moveOrDelete.Parameters.AddWithValue("$id", id);
+            moveOrDelete.Parameters.AddWithValue("$canonical", canonicalId);
+            await moveOrDelete.ExecuteNonQueryAsync(cancellationToken);
+        }
     }
 
     private static async Task NormalizeFragmentUrlsAsync(

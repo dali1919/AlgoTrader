@@ -161,10 +161,6 @@ public static class HistoricalDocumentIntegritySchema
                         SELECT parent_document_id FROM historical_documents WHERE id = $legacy))
                     WHERE id = $canonical;
 
-                    UPDATE historical_document_ingestion_errors
-                    SET source_url = $canonical
-                    WHERE provider = 'fed-rss' AND source_url = $legacy;
-
                     DELETE FROM historical_documents WHERE id = $legacy;
                     """;
                 merge.Parameters.AddWithValue("$canonical", canonicalId);

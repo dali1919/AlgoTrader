@@ -28,6 +28,9 @@ internal static class HostApplicationInitializer
 
         var documentAdapters = services.GetRequiredService<HistoricalDocumentAdapters>();
         await documentAdapters.InitializeAsync(CancellationToken.None);
+        await HistoricalDocumentIntegritySchema.InitializeAsync(
+            dataHubConnection.Value,
+            CancellationToken.None);
 
         var researchArchive = services.GetRequiredService<ResearchArchive>();
         await researchArchive.InitializeAsync(CancellationToken.None);

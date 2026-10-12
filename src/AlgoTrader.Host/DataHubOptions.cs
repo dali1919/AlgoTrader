@@ -46,6 +46,18 @@ public sealed class DataHubOptions
         set;
     } = [];
 
+    public string[] FedRssFeeds
+    {
+        get;
+        set;
+    } = [];
+
+    public int MaxFedRssItemsPerFeed
+    {
+        get;
+        set;
+    } = 25;
+
     public string[] NewsQueries
     {
         get;
@@ -109,10 +121,28 @@ public sealed class DataHubOptions
             FredSeries = ["FEDFUNDS", "CPIAUCSL", "UNRATE"];
         }
 
+        if (FedRssFeeds.Length == 0)
+        {
+            FedRssFeeds =
+            [
+                "https://www.federalreserve.gov/feeds/press_monetary.xml",
+                "https://www.federalreserve.gov/feeds/speeches.xml"
+            ];
+        }
+
         if (NewsQueries.Length == 0)
         {
             NewsQueries = ["central bank", "geopolitical conflict"];
         }
+    }
+
+    private static bool IsAllowedFedRssFeed(string value)
+    {
+        return Uri.TryCreate(value, UriKind.Absolute, out var uri)
+            && uri.Scheme == Uri.UriSchemeHttps
+            && string.Equals(uri.Host, "www.federalreserve.gov", StringComparison.OrdinalIgnoreCase)
+            && uri.AbsolutePath.StartsWith("/feeds/", StringComparison.OrdinalIgnoreCase)
+            && uri.AbsolutePath.EndsWith(".xml", StringComparison.OrdinalIgnoreCase);
     }
 
     public void Validate()
@@ -130,6 +160,13 @@ public sealed class DataHubOptions
         if (string.IsNullOrWhiteSpace(MarketDataProvider) || string.IsNullOrWhiteSpace(MacroDataProvider))
         {
             throw new InvalidOperationException("MarketDataProvider and MacroDataProvider must be configured");
+        }
+
+        if (FedRssFeeds.Length is < 1 or > 10
+            || MaxFedRssItemsPerFeed is < 1 or > 100
+            || FedRssFeeds.Any(feed => !IsAllowedFedRssFeed(feed)))
+        {
+            throw new InvalidOperationException("Invalid Federal Reserve RSS feed configuration");
         }
 
         foreach (var asset in Assets)

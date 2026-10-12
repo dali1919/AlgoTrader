@@ -16,6 +16,7 @@ public sealed class ExternalDataHub(
     DataHubOptions options,
     IEnumerable<IMacroDataProvider> macroDataProviders,
     MarketHistorySynchronizer marketHistorySynchronizer,
+    FedRssDocumentSynchronizer fedRssSynchronizer,
     ILogger<ExternalDataHub> log)
 {
     private readonly SemaphoreSlim _syncGate = new(1, 1);
@@ -72,6 +73,7 @@ public sealed class ExternalDataHub(
         var bars = 0;
         var macro = 0;
         var news = 0;
+        var fedDocuments = 0;
         try
         {
             options.Validate();
@@ -95,7 +97,19 @@ public sealed class ExternalDataHub(
                 }
             }
 
-            return new(start, DateTimeOffset.UtcNow, bars, macro, news, errors.ToArray());
+            try
+            {
+                var fedResult = await fedRssSynchronizer.SynchronizeAsync(cancellationToken);
+                fedDocuments = fedResult.NewDocuments + fedResult.RefreshedDocuments;
+                errors.AddRange(fedResult.Errors);
+            }
+            catch (Exception exception) when (exception is not OperationCanceledException)
+            {
+                log.LogWarning(exception, "Fed RSS synchronization failed");
+                errors.Add($"Fed RSS: {exception.GetType().Name}");
+            }
+
+            return new(start, DateTimeOffset.UtcNow, bars, macro, news, errors.ToArray(), fedDocuments);
         }
         finally
         {

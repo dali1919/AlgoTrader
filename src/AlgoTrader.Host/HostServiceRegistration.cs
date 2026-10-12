@@ -155,7 +155,7 @@ internal static class HostServiceRegistration
                     : new RssSearch(httpClient);
         });
 
-        builder.Services.AddSingleton<IWebDocumentFetcher>(serviceProvider =>
+        builder.Services.AddSingleton<SafePageFetcher>(serviceProvider =>
         {
             var httpClient = serviceProvider
                 .GetRequiredService<IHttpClientFactory>()
@@ -163,6 +163,8 @@ internal static class HostServiceRegistration
 
             return new SafePageFetcher(httpClient);
         });
+        builder.Services.AddSingleton<IWebDocumentFetcher>(
+            serviceProvider => serviceProvider.GetRequiredService<SafePageFetcher>());
 
         builder.Services.AddSingleton<IAiExtractor>(serviceProvider =>
         {
@@ -298,12 +300,22 @@ internal static class HostServiceRegistration
                 builder.Configuration["FRED_API_KEY"] ?? string.Empty));
 
         builder.Services.AddSingleton(serviceProvider =>
+            new FedRssDocumentSynchronizer(
+                serviceProvider.GetRequiredService<IHttpClientFactory>()
+                    .CreateClient("data-hub"),
+                serviceProvider.GetRequiredService<IWebDocumentFetcher>(),
+                industrialConnection,
+                dataHubOptions,
+                serviceProvider.GetRequiredService<ILogger<FedRssDocumentSynchronizer>>()));
+
+        builder.Services.AddSingleton(serviceProvider =>
             new ExternalDataHub(
                 serviceProvider.GetRequiredService<IHttpClientFactory>()
                     .CreateClient("data-hub"),
                 dataHubOptions,
                 serviceProvider.GetServices<IMacroDataProvider>(),
                 serviceProvider.GetRequiredService<MarketHistorySynchronizer>(),
+                serviceProvider.GetRequiredService<FedRssDocumentSynchronizer>(),
                 serviceProvider.GetRequiredService<ILogger<ExternalDataHub>>()));
 
         builder.Services.AddHostedService<DataHubWorker>();

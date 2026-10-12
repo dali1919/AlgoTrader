@@ -461,7 +461,7 @@ public sealed class FedRssDocumentSynchronizer(
 
         var match = Regex.Match(
             uri.AbsolutePath,
-            @"/beigebook(?<year>(?:19|20)\\d{2})(?<month>\\d{2})\\.htm$",
+            @"/beigebook(?<year>(?:19|20)\d{2})(?<month>\d{2})\.htm$",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         return match.Success
             && int.TryParse(match.Groups["year"].Value, Invariant, out var year)

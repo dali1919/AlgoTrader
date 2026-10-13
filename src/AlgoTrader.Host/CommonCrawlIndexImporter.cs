@@ -80,7 +80,6 @@ public sealed class CommonCrawlIndexImporter(HttpClient http, string connection)
         var parent = (await _ingestion.GetItemAsync(input.ItemId, cancellationToken))!;
         using var settings = JsonDocument.Parse(parent.PayloadJson);
         var crawl = settings.RootElement.GetProperty("Crawl").GetString() ?? "";
-        var target = settings.RootElement.GetProperty("Target").GetString() ?? "";
         var captures = new List<CrawlCapture>();
         var lines = Encoding.UTF8.GetString(input.Capture.RawBytes!).Split('\n', StringSplitOptions.RemoveEmptyEntries);
         foreach (var line in lines.Take(100))
@@ -103,10 +102,11 @@ public sealed class CommonCrawlIndexImporter(HttpClient http, string connection)
                 if (!DateTimeOffset.TryParseExact(Get("timestamp"), "yyyyMMddHHmmss", CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var captured)
                     || captured > DateTimeOffset.UtcNow || !long.TryParse(Get("offset"), out var offset)
                     || !long.TryParse(Get("length"), out var length) || length is < 1 or > 8_000_000 || offset < 0
-                    || offset > long.MaxValue - length || Get("url") != target || Get("status") != "200")
+                    || offset > long.MaxValue - length || Get("status") != "200")
                 {
                     throw new InvalidDataException("InvalidCaptureMetadata");
                 }
+                // CDX searches use canonical keys; retain the actual indexed URL, not the lookup spelling.
                 capture = new(Get("url"), captured, crawl, Get("digest"), Get("filename"), offset, length);
                 CommonCrawlWarcReader.ValidateCapture(capture);
             }

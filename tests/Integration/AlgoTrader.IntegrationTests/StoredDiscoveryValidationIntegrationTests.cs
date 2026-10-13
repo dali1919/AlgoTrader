@@ -67,6 +67,13 @@ public sealed class StoredDiscoveryValidationIntegrationTests
         Assert.That(result.Warnings, Does.Contain(
             "No peer symbol shares this calendar; internal missing sessions cannot be verified."));
         Assert.That(await runner.GetReportAsync(result.RunId, CancellationToken.None), Is.Not.Null);
+        var controller = new DiscoveryController(runner);
+        Assert.That(
+            await controller.GetReportAsync(result.RunId, CancellationToken.None),
+            Is.TypeOf<ContentResult>());
+        Assert.That(
+            await controller.GetReportAsync("missing-run", CancellationToken.None),
+            Is.TypeOf<NotFoundResult>());
     }
 
     [Test]

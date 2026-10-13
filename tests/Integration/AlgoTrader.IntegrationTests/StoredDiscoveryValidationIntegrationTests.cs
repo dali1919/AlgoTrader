@@ -1,4 +1,5 @@
 using AlgoTrader.HostV6;
+using AlgoTrader.Domain;
 using AlgoTrader.Host.Controllers;
 using Microsoft.AspNetCore.Mvc;
 using AlgoTrader.Infrastructure;
@@ -195,12 +196,26 @@ public sealed class StoredDiscoveryValidationIntegrationTests
             new MarketDataAsset(symbol, symbol, "USD", "US", "ETF", new Dictionary<string, string>(), "US_ETF"))
             .ToArray();
         var universe = new DataHubOptions { MaxAssets = 2 };
+        var calendarStore = new SqliteTradingCalendarStore(database.ConnectionString);
+        await calendarStore.InitializeAsync(CancellationToken.None);
+        var calendarEnd = DateOnly.FromDateTime(cutoff.UtcDateTime);
+        var days = Enumerable.Range(0, calendarEnd.DayNumber - start.DayNumber + 1).Select(offset =>
+        {
+            var day = start.AddDays(offset);
+            return day.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday
+                ? new CalendarDay(day, null, null, "Fixture weekend")
+                : new CalendarDay(day, new DateTimeOffset(day.ToDateTime(new TimeOnly(0, 0)), TimeSpan.Zero),
+                    new DateTimeOffset(day.ToDateTime(new TimeOnly(17, 0)), TimeSpan.Zero));
+        }).ToArray();
+        await calendarStore.SaveAsync(new TradingCalendarSnapshot("fixture-calendar", "US_ETF", "UTC",
+            "Independent integration fixture schedule", start, calendarEnd, days), CancellationToken.None);
         var runner = new DiscoveryOrchestrator(
             archive,
             database.ConnectionString,
             universe,
             repository,
-            assets);
+            assets,
+            calendarStore: calendarStore);
 
         var action = await new DiscoveryController(runner).RunFromStoredDataAsync(
             new StoredDiscoveryTrainRequest(symbols, DateOnly.FromDateTime(sessions[0]), cutoff),
@@ -220,5 +235,6 @@ public sealed class StoredDiscoveryValidationIntegrationTests
         Assert.That(report.RootElement.GetProperty("InputHash").GetString(), Is.EqualTo(result.InputHash));
         Assert.That(report.RootElement.GetProperty("MarketCoverage").GetArrayLength(), Is.EqualTo(2));
         Assert.That(report.RootElement.GetProperty("Inputs").GetProperty("Market").GetArrayLength(), Is.EqualTo(bars.Length));
+        Assert.That(report.RootElement.GetProperty("CalendarVersionIds")[0].GetString(), Is.EqualTo("fixture-calendar"));
     }
 }

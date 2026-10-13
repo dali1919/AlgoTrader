@@ -10,6 +10,11 @@ public sealed class AdoMarketBarRepository(
     ILogger<AdoMarketBarRepository> log)
 {
     // Single writer transaction and prepared parameterized command. SQLite WAL permits concurrent readers.
+    public Task<MarketBarRevision[]> ReadRevisionsAsync(string symbol, DateTimeOffset knownBy, CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
+    }
+
     public Task<int> UpsertAsync(
         IReadOnlyList<MarketBarInput> bars,
         CancellationToken cancellationToken)

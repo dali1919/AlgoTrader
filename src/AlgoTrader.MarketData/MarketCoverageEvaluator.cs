@@ -84,16 +84,16 @@ public static class MarketCoverageEvaluator
                 warnings.Add("Peer observations do not establish an independent exchange session calendar.");
             }
 
-            if (expectedSessions.Length == 0)
+            if (expectedSessions.Length == 0 && !hasReferenceCalendar)
             {
                 warnings.Add("No observed calendar sessions are available in the requested range.");
             }
 
-            if (boundary?.FirstDate is null)
+            if (boundary?.FirstDate is null && (!hasReferenceCalendar || expectedSessions.Length > 0))
             {
                 warnings.Add("No market bars are stored for this symbol.");
             }
-            else if (expectedSessions.Length > 0 &&
+            else if (!hasReferenceCalendar && expectedSessions.Length > 0 &&
                 expectedSessions[0].DayNumber - expectedFrom.DayNumber > MaximumInitialHistoryDelayDays)
             {
                 warnings.Add("Stored history begins more than seven calendar days after the requested start.");

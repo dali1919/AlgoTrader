@@ -37,9 +37,32 @@ public sealed class AiModelsController(PredictionSqliteStore store, ITrainingDat
 
         try
         {
-            _ = datasets;
-            var rows = await store.GetMatureRowsAsync(request.Category, request.Cutoff, cancellationToken);
-            var model = EventProbabilityTrainer.Train(request.Category, rows, request.Cutoff, request.Options);
+            ModelArtifact model;
+            if (request.DatasetVersionId is not null)
+            {
+                if (datasets is null)
+                {
+                    throw new InvalidOperationException("Versioned training dataset storage is unavailable.");
+                }
+
+                var snapshot = await datasets.GetAsync(request.DatasetVersionId, cancellationToken);
+                if (snapshot is null)
+                {
+                    return NotFound();
+                }
+
+                if (snapshot.Category != request.Category)
+                {
+                    return BadRequest("Dataset category does not match the training request.");
+                }
+
+                model = DatasetEventModelTrainer.Train(snapshot, request.Cutoff, request.Options);
+            }
+            else
+            {
+                var rows = await store.GetMatureRowsAsync(request.Category, request.Cutoff, cancellationToken);
+                model = EventProbabilityTrainer.Train(request.Category, rows, request.Cutoff, request.Options);
+            }
             await store.SaveModelAsync(model, cancellationToken);
             return Ok(model);
         }
@@ -66,6 +89,11 @@ public sealed class AiModelsController(PredictionSqliteStore store, ITrainingDat
 
         try
         {
+            if (model.DatasetManifest is { } manifest && request.FeatureSchemaId != manifest.FeatureSchemaId)
+            {
+                return BadRequest("Feature schema ID does not match the model dataset schema.");
+            }
+
             var forecast = EventProbabilityTrainer.Forecast(model, request.AsOf, request.Features);
             await store.SaveForecastAsync(forecast, cancellationToken);
             return Ok(forecast);

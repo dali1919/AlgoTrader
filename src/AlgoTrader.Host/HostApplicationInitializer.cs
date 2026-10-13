@@ -28,6 +28,7 @@ internal static class HostApplicationInitializer
         var predictionStore = services.GetRequiredService<PredictionSqliteStore>();
 
         await predictionStore.InitializeAsync(CancellationToken.None);
+        await services.GetRequiredService<ITrainingDatasetStore>().InitializeAsync(CancellationToken.None);
 
         var dataHub = services.GetRequiredService<ExternalDataHub>();
         await dataHub.InitializeAsync(dataHubConnection.Value, CancellationToken.None);

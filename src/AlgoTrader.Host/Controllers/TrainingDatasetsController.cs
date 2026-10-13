@@ -9,10 +9,27 @@ namespace AlgoTrader.Host.Controllers;
 public sealed class TrainingDatasetsController(ITrainingDatasetStore store) : ControllerBase
 {
     [HttpPost]
-    public Task<IActionResult> SaveAsync([FromBody] TrainingDatasetSnapshot snapshot, CancellationToken cancellationToken) =>
-        throw new NotImplementedException(store.ToString());
+    public async Task<IActionResult> SaveAsync([FromBody] TrainingDatasetSnapshot snapshot, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await store.SaveAsync(snapshot, cancellationToken);
+            return Ok(new { snapshot.Id });
+        }
+        catch (ArgumentException exception)
+        {
+            return BadRequest(exception.Message);
+        }
+        catch (InvalidOperationException exception)
+        {
+            return Problem(exception.Message, statusCode: 422);
+        }
+    }
 
     [HttpGet("{id}")]
-    public Task<IActionResult> GetAsync(string id, CancellationToken cancellationToken) =>
-        throw new NotImplementedException();
+    public async Task<IActionResult> GetAsync(string id, CancellationToken cancellationToken)
+    {
+        var snapshot = await store.GetAsync(id, cancellationToken);
+        return snapshot is null ? NotFound() : Ok(snapshot);
+    }
 }

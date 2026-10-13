@@ -1,4 +1,5 @@
 using AlgoTrader.HistoricalIntelligence;
+using AlgoTrader.Infrastructure;
 using AlgoTrader.MarketData;
 using AlgoTrader.Testing;
 using Microsoft.Data.Sqlite;

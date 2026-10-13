@@ -70,6 +70,12 @@ public sealed class DataHubAssetOptions
             AssetClass,
             ProviderSymbols,
             TradingCalendarId,
-            HistoryAvailableFrom);
+            HistoryAvailableFrom,
+            Instrument,
+            IsProxy,
+            ProxyRationale,
+            EffectiveProviderMappings,
+            CatalogValidFrom,
+            CatalogValidTo);
     }
 }

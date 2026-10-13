@@ -277,6 +277,8 @@ internal static class HostServiceRegistration
             .ToArray();
 
         builder.Services.AddSingleton<IReadOnlyList<MarketDataAsset>>(marketDataAssets);
+        builder.Services.AddSingleton(InstrumentCatalogFactory.Create(marketDataAssets, dataHubOptions.InitialHistoryStart));
+        builder.Services.AddSingleton<IInstrumentCatalogStore>(new SqliteInstrumentCatalogStore(industrialConnection));
         builder.Services.AddSingleton(serviceProvider =>
             new MarketHistorySynchronizer(
                 serviceProvider.GetRequiredService<AdoMarketBarRepository>(),

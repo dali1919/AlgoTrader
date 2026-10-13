@@ -1,5 +1,7 @@
 using System;
 using AlgoTrader.Application;
+using AlgoTrader.Application.Ports;
+using AlgoTrader.Domain;
 using AlgoTrader.HostV6;
 using AlgoTrader.Infrastructure;
 using AlgoTrader.Prediction;
@@ -17,6 +19,9 @@ internal static class HostApplicationInitializer
         await documentQuota.InitializeAsync(CancellationToken.None);
 
         await InitializeTradingDatabaseAsync(services);
+        var catalogStore = services.GetRequiredService<IInstrumentCatalogStore>();
+        await catalogStore.InitializeAsync(CancellationToken.None);
+        await catalogStore.SaveAsync(services.GetRequiredService<InstrumentCatalogSnapshot>(), CancellationToken.None);
 
         var dataHubConnection = services.GetRequiredService<DataHubConnection>();
         var predictionStore = services.GetRequiredService<PredictionSqliteStore>();
@@ -50,3 +55,4 @@ internal static class HostApplicationInitializer
         await database.Database.ExecuteSqlRawAsync("PRAGMA busy_timeout=30000;");
     }
 }
+

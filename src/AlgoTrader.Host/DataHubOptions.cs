@@ -1,3 +1,5 @@
+using AlgoTrader.Domain;
+
 namespace AlgoTrader.HostV6;
 
 public sealed class DataHubOptions
@@ -101,6 +103,10 @@ public sealed class DataHubOptions
             Currency = currency,
             AssetClass = assetClass,
             TradingCalendarId = "US_ETF",
+            Instrument = new InstrumentDefinition("US-ETF-" + alphaVantageSymbol, alphaVantageSymbol,
+                alphaVantageSymbol + " observation instrument", currency, "US_LISTED", "America/New_York", "ETF", "US_ETF"),
+            IsProxy = true,
+            ProxyRationale = "Configured ETF approximation; exact benchmark equivalence is not asserted.",
             ProviderSymbols = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             {
                 ["TwelveData"] = alphaVantageSymbol,
@@ -184,6 +190,9 @@ public sealed class DataHubOptions
                 throw new InvalidOperationException($"Invalid asset configuration for {asset.Symbol}");
             }
         }
+
+        _ = AlgoTrader.MarketData.InstrumentCatalogFactory.Create(
+            Assets.Select(asset => asset.ToMarketDataAsset()).ToArray(), InitialHistoryStart);
 
         if (FredSeries.Length > 30 || FredSeries.Any(series =>
                 string.IsNullOrWhiteSpace(series) ||

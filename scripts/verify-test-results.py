@@ -127,7 +127,10 @@ else:
 
                 covered_changed = 0
                 instrumented_changed = 0
+                changed_by_file = {}
                 for path, numbers in changed_lines.items():
+                    file_covered = 0
+                    file_instrumented = 0
                     for number in numbers:
                         hits = line_hits.get((path, str(number)))
                         if hits is None:
@@ -139,7 +142,12 @@ else:
                                 continue
                             hits = max(suffix_matches)
                         instrumented_changed += 1
-                        covered_changed += hits > 0
+                        file_instrumented += 1
+                        if hits > 0:
+                            covered_changed += 1
+                            file_covered += 1
+                    if file_instrumented:
+                        changed_by_file[path] = (file_covered, file_instrumented)
 
                 if instrumented_changed == 0:
                     errors.append("Coverage: no changed C# source lines were instrumented")
@@ -147,6 +155,9 @@ else:
                     changed_coverage = covered_changed / instrumented_changed
                     print("Changed C# line coverage: {}/{} ({:.1%}); required: 80.0%.".format(
                         covered_changed, instrumented_changed, changed_coverage))
+                    for path, (file_covered, file_instrumented) in sorted(changed_by_file.items()):
+                        print("  {}: {}/{} ({:.1%})".format(
+                            path, file_covered, file_instrumented, file_covered / file_instrumented))
                     if changed_coverage < 0.80:
                         errors.append("Coverage: changed C# source line coverage is below 80.0%")
     except (ET.ParseError, ValueError, OSError) as error:

@@ -13,7 +13,11 @@ public sealed record WebDocumentFetchResult(
     DateTimeOffset? LastModified,
     string? MediaType,
     bool IsPartial,
-    string? Error);
+    string? Error,
+    byte[]? RawBytes = null,
+    string? ResponseUrl = null,
+    int? HttpStatus = null,
+    bool RawComplete = false);
 
 public interface IWebDocumentFetcher
 {
@@ -38,3 +42,4 @@ public interface IWebDocumentFetcher
             text is null ? "FetchFailed" : null);
     }
 }
+

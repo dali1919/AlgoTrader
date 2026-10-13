@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from coverage_report import merge_production_coverage, file_coverage
 
 EXPECTED = {
     "Industrial.SmokeTests": Path("TestResults/Industrial.SmokeTests/Industrial.SmokeTests.trx"),
@@ -54,19 +55,7 @@ if not coverage_reports:
     errors.append("Coverage: no Cobertura reports were produced")
 else:
     try:
-        line_hits = {}
-        for report in coverage_reports:
-            root = ET.parse(report).getroot()
-            for source_class in root.iter():
-                if local_name(source_class.tag) != "class":
-                    continue
-                filename = source_class.attrib.get("filename", "")
-                for line in source_class.iter():
-                    if local_name(line.tag) != "line":
-                        continue
-                    key = (filename, line.attrib.get("number", ""))
-                    hits = int(line.attrib.get("hits", "0"))
-                    line_hits[key] = max(line_hits.get(key, 0), hits)
+        line_hits = merge_production_coverage(coverage_reports, Path.cwd())
 
         if not line_hits:
             errors.append("Coverage: reports contain no instrumented lines")
@@ -76,6 +65,14 @@ else:
             coverage = covered / valid
             print("Solution line coverage: {}/{} ({:.1%}) across {} report(s).".format(
                 covered, valid, coverage, len(coverage_reports)))
+            if coverage < 0.80:
+                errors.append("Coverage: production C# line coverage is below 80.0%")
+            print("Largest remaining coverage gaps:")
+            for path, (file_covered, file_total) in sorted(
+                    file_coverage(line_hits).items(), key=lambda item: item[1][1] - item[1][0],
+                    reverse=True)[:20]:
+                print("  {}: {}/{} ({:.1%})".format(path, file_covered, file_total,
+                                                   file_covered / file_total))
             project_lines = {}
             for filename, line_number in line_hits:
                 normalized = filename.replace(chr(92), "/")
@@ -168,3 +165,4 @@ if errors:
     raise SystemExit(1)
 
 print(f"Verified {total_tests} NUnit tests across {len(EXPECTED)} test projects.")
+

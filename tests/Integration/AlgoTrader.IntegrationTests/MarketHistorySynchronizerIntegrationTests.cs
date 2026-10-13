@@ -70,7 +70,7 @@ public sealed class MarketHistorySynchronizerIntegrationTests
             CancellationToken.None);
         var historicalBars = await historyStore.BarsAsync(
             "SPX",
-            new DateTimeOffset(targetDate.ToDateTime(TimeOnly.MaxValue), TimeSpan.Zero),
+            new DateTimeOffset(targetDate.AddDays(1).ToDateTime(TimeOnly.MinValue), TimeSpan.Zero),
             CancellationToken.None);
 
         Assert.That(primary.CallCount, Is.EqualTo(1));
@@ -109,3 +109,4 @@ public sealed class MarketHistorySynchronizerIntegrationTests
         }
     }
 }
+

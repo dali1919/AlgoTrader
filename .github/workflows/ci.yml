@@ -13,6 +13,8 @@ jobs:
         with:
           dotnet-version: '8.0.x'
       - run: dotnet restore AlgoTrader.sln
+      - name: Verify coverage aggregation
+        run: python3 -m unittest discover -s scripts/tests -v
       - run: dotnet build AlgoTrader.sln --configuration Release --no-restore --warnaserror
       - run: dotnet build AlgoTrader.sln --configuration Debug --no-restore --warnaserror
       - run: dotnet run --project tests/Unit/AlgoTrader.Quant.SmokeTests/AlgoTrader.Quant.SmokeTests.csproj --configuration Release --no-build
@@ -44,3 +46,4 @@ jobs:
           path: TestResults/**/coverage.cobertura.xml
           if-no-files-found: error
           retention-days: 14
+

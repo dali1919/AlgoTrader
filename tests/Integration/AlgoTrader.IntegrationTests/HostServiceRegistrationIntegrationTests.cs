@@ -30,6 +30,13 @@ public sealed class HostServiceRegistrationIntegrationTests
         await registrationTask;
 
         await using var app = builder.Build();
+        var initializerType = typeof(DiscoveryController).Assembly.GetType(
+            "AlgoTrader.Host.HostApplicationInitializer",
+            throwOnError: true)!;
+        var initialize = initializerType.GetMethod("InitializeAsync")
+            ?? throw new AssertionException("Host initializer was not found.");
+        await (Task)(initialize.Invoke(null, [app])
+            ?? throw new AssertionException("Host initializer did not return a task."));
         var orchestrator = app.Services.GetRequiredService<DiscoveryOrchestrator>();
 
         Assert.That(orchestrator, Is.Not.Null);
@@ -37,3 +44,4 @@ public sealed class HostServiceRegistrationIntegrationTests
         Assert.That(File.Exists(Path.Combine(Path.GetDirectoryName(database.DatabasePath)!, "algtrader-industrial.db")), Is.True);
     }
 }
+

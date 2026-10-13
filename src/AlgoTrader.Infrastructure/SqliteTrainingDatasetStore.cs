@@ -13,6 +13,9 @@ public sealed class SqliteTrainingDatasetStore(string connectionString) : ITrain
         await new SqliteInstrumentCatalogStore(connectionString).InitializeAsync(cancellationToken);
         await SqliteDataModelMigration.ApplyAsync(connectionString, "training-datasets", 1,
             TrainingDatasetSql.SchemaSql, cancellationToken);
+        await new SqliteEventEvidenceStore(connectionString).InitializeAsync(cancellationToken);
+        await SqliteDataModelMigration.ApplyAsync(connectionString, "training-datasets", 2,
+            TrainingEvidenceSql.SchemaSql, cancellationToken);
     }
 
     public async Task SaveAsync(TrainingDatasetSnapshot snapshot, CancellationToken cancellationToken)
@@ -22,9 +25,12 @@ public sealed class SqliteTrainingDatasetStore(string connectionString) : ITrain
         var options = new SqliteConnectionStringBuilder(connectionString) { ForeignKeys = true };
         await using var db = new SqliteConnection(options.ToString());
         await db.OpenAsync(cancellationToken);
+        HistoricalDocumentResearchSql.RegisterTimestampFunctions(db);
         await using var transaction = (SqliteTransaction)await db.BeginTransactionAsync(cancellationToken);
         await using var command = db.CreateCommand();
         command.Transaction = transaction;
+        await VerifyEvidenceAsync(command, canonical, cancellationToken);
+        command.Parameters.Clear();
         command.Parameters.AddWithValue("$count", canonical.FeatureSchema.FeatureNames.Length);
         await InsertImmutableAsync(command, TrainingDatasetSql.InsertSchemaSql, TrainingDatasetSql.ReadSchemaSql,
             canonical.FeatureSchema.Id, JsonSerializer.Serialize(canonical.FeatureSchema), cancellationToken);
@@ -52,6 +58,14 @@ public sealed class SqliteTrainingDatasetStore(string connectionString) : ITrain
         if (inserted)
         {
             await InsertObservationsAsync(command, canonical, cancellationToken);
+            if (canonical.EvidenceLinks is not null)
+            {
+                command.Parameters.Clear();
+                command.CommandText = TrainingEvidenceSql.InsertSql;
+                command.Parameters.AddWithValue("$dataset", canonical.Id);
+                command.Parameters.AddWithValue("$links", JsonSerializer.Serialize(canonical.EvidenceLinks));
+                await command.ExecuteNonQueryAsync(cancellationToken);
+            }
         }
 
         await transaction.CommitAsync(cancellationToken);
@@ -79,6 +93,30 @@ public sealed class SqliteTrainingDatasetStore(string connectionString) : ITrain
         var snapshot = JsonSerializer.Deserialize<TrainingDatasetSnapshot>(json)
             ?? throw new InvalidDataException("Training dataset is empty.");
         return TrainingDatasetIntegrity.Canonicalize(snapshot);
+    }
+
+    private static async Task VerifyEvidenceAsync(SqliteCommand command, TrainingDatasetSnapshot snapshot,
+        CancellationToken cancellationToken)
+    {
+        var validations = snapshot.EvidenceLinks?.Select(link => link.Validation).DistinctBy(item => item.Id)
+            ?? Enumerable.Empty<EventEvidenceValidation>();
+        foreach (var validation in validations)
+        {
+            command.Parameters.Clear();
+            command.CommandText = EventEvidenceSql.ReadSql;
+            command.Parameters.AddWithValue("$id", validation.Id);
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+            if (!await reader.ReadAsync(cancellationToken))
+            {
+                throw new ArgumentException("Dataset evidence validation version is not registered.");
+            }
+
+            var stored = SqliteEventEvidenceStore.Decode(reader.GetString(0), reader.GetString(1));
+            if (JsonSerializer.Serialize(stored) != JsonSerializer.Serialize(validation))
+            {
+                throw new ArgumentException("Dataset evidence does not match its registered validation version.");
+            }
+        }
     }
 
     private static async Task<bool> InsertImmutableAsync(SqliteCommand command, string insertSql, string readSql,

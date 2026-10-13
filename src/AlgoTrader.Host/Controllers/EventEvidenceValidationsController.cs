@@ -9,9 +9,26 @@ namespace AlgoTrader.Host.Controllers;
 public sealed class EventEvidenceValidationsController(IEventEvidenceStore store) : ControllerBase
 {
     [HttpPost]
-    public Task<IActionResult> SaveAsync([FromBody] EventValidationRequest request, CancellationToken cancellationToken) =>
-        throw new NotImplementedException(store.ToString());
+    public async Task<IActionResult> SaveAsync([FromBody] EventValidationRequest request, CancellationToken cancellationToken)
+    {
+        try
+        {
+            return Ok(await store.SaveAsync(request, cancellationToken));
+        }
+        catch (ArgumentException exception)
+        {
+            return BadRequest(exception.Message);
+        }
+        catch (InvalidOperationException exception)
+        {
+            return Problem(exception.Message, statusCode: 422);
+        }
+    }
 
     [HttpGet("{id}")]
-    public Task<IActionResult> GetAsync(string id, CancellationToken cancellationToken) => throw new NotImplementedException();
+    public async Task<IActionResult> GetAsync(string id, CancellationToken cancellationToken)
+    {
+        var validation = await store.GetAsync(id, cancellationToken);
+        return validation is null ? NotFound() : Ok(validation);
+    }
 }

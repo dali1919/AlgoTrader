@@ -377,6 +377,7 @@ internal static class HostServiceRegistration
         var predictionStore = new PredictionSqliteStore(industrialConnection);
         builder.Services.AddSingleton(predictionStore);
         builder.Services.AddSingleton<ITrainingDatasetStore>(new SqliteTrainingDatasetStore(industrialConnection));
+        builder.Services.AddSingleton<IEventEvidenceStore>(new SqliteEventEvidenceStore(industrialConnection));
     }
 
     private static IHistoricalStore CreateHistoricalStore(

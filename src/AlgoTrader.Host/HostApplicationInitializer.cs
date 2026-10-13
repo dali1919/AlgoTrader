@@ -41,6 +41,7 @@ internal static class HostApplicationInitializer
 
         var researchArchive = services.GetRequiredService<ResearchArchive>();
         await researchArchive.InitializeAsync(CancellationToken.None);
+        await services.GetRequiredService<IEventEvidenceStore>().InitializeAsync(CancellationToken.None);
     }
 
     private static async Task InitializeTradingDatabaseAsync(IServiceProvider services)

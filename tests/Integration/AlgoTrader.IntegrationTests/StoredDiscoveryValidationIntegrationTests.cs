@@ -15,6 +15,45 @@ namespace AlgoTrader.IntegrationTests;
 public sealed class StoredDiscoveryValidationIntegrationTests
 {
     [Test]
+    public async Task RunFromStoredDataAsync_LowercaseConfiguredIdentityMatchesNormalizedSqliteSymbols()
+    {
+        await using var database = SqliteTestDatabase.Create("StoredDiscoveryIdentityCase");
+        await using (var db = new TradingDbContext(new DbContextOptionsBuilder<TradingDbContext>().UseSqlite(database.ConnectionString).Options))
+        {
+            await DatabaseBootstrap.InitializeAsync(db, CancellationToken.None);
+        }
+
+        using var http = new HttpClient();
+        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance)
+            .InitializeAsync(CancellationToken.None);
+        var archive = new ResearchArchive(database.ConnectionString);
+        await archive.InitializeAsync(CancellationToken.None);
+        var start = new DateOnly(2025, 1, 6);
+        var repository = new AdoMarketBarRepository(database.ConnectionString, NullLogger<AdoMarketBarRepository>.Instance);
+        var days = Enumerable.Range(0, 3).Select(offset =>
+        {
+            var day = start.AddDays(offset);
+            return new CalendarDay(day, new DateTimeOffset(day.ToDateTime(new TimeOnly(9, 0)), TimeSpan.Zero),
+                new DateTimeOffset(day.ToDateTime(new TimeOnly(17, 0)), TimeSpan.Zero));
+        }).ToArray();
+        await repository.UpsertAsync(days.Select(day => new MarketBarInput("index", day.CloseUtc!.Value,
+            100, 100, 100, 100, 1000, "Fixture")).ToArray(), CancellationToken.None);
+        var calendars = new SqliteTradingCalendarStore(database.ConnectionString);
+        await calendars.InitializeAsync(CancellationToken.None);
+        await calendars.SaveAsync(new TradingCalendarSnapshot("lowercase-fixture", "TEST", "UTC", "Independent fixture",
+            start, start.AddDays(2), days), CancellationToken.None);
+        var asset = new MarketDataAsset("index", "Research exposure", "USD", "US", "ETF", new Dictionary<string, string>(), "TEST");
+        var runner = new DiscoveryOrchestrator(archive, database.ConnectionString, new DataHubOptions { MaxAssets = 1 },
+            repository, [asset], calendarStore: calendars);
+
+        var result = await new DiscoveryController(runner).RunFromStoredDataAsync(new StoredDiscoveryTrainRequest(
+            ["INDEX"], start, new DateTimeOffset(start.AddDays(3).ToDateTime(TimeOnly.MinValue), TimeSpan.Zero)), CancellationToken.None);
+
+        Assert.That(result, Is.TypeOf<OkObjectResult>());
+        Assert.That(((DiscoveryTrainResponse)((OkObjectResult)result).Value!).MarketCoverage!.Single().IsComplete, Is.True);
+    }
+
+    [Test]
     public async Task RunFromStoredDataAsync_ExplicitExploratoryOptInPersistsUnverifiableCoverage()
     {
         await using var database = SqliteTestDatabase.Create("ExploratoryDiscoveryCoverage");

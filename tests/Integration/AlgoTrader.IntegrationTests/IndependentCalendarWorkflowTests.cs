@@ -103,6 +103,19 @@ public sealed class IndependentCalendarWorkflowTests
         Assert.That(await controller.SaveAsync(Snapshot() with { Source = "Changed" }, CancellationToken.None), Is.TypeOf<UnprocessableEntityObjectResult>());
     }
 
+    [Test]
+    public void Evaluate_DeclaredClosedWindowIsCompleteWithoutFalseMissingDataWarnings()
+    {
+        var result = MarketCoverageEvaluator.Evaluate([Asset("A")], new Dictionary<string, HashSet<DateOnly>>(),
+            new Dictionary<string, MarketBarCoverage>(), Start, Start.AddDays(2),
+            new Dictionary<string, HashSet<DateOnly>> { ["TEST"] = [] });
+
+        Assert.That(result.Single().HasReferenceCalendar, Is.True);
+        Assert.That(result.Single().IsComplete, Is.True);
+        Assert.That(result.Single().CoverageRatio, Is.EqualTo(1));
+        Assert.That(result.Single().Warnings, Is.Empty);
+    }
+
     private static MarketDataAsset Asset(string symbol) =>
         new(symbol, symbol, "USD", "US", "ETF", new Dictionary<string, string>(), "TEST");
 

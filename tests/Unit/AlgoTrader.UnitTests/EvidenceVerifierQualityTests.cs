@@ -33,7 +33,7 @@ public sealed class EvidenceVerifierQualityTests
         Assert.That(assessment.Verified, Is.False);
         Assert.That(assessment.IndependentSources, Is.EqualTo(2));
         Assert.That(assessment.HasPrimarySource, Is.True);
-        Assert.That(assessment.DocumentIds, Is.EquivalentTo(new[] { "doc-a", "doc-b" }));
+        Assert.That(assessment.EvidenceIds, Is.EquivalentTo(new[] { "doc-a", "doc-b" }));
         Assert.That(assessment.Warnings, Does.Contain("Some evidence quotes could not be verified"));
     }
 

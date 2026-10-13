@@ -176,7 +176,7 @@ public sealed class PredictionModelTests
         Assert.That(forecast.Warnings, Does.Contain("Forecast is experimental; not a trading instruction"));
         if (model.PositiveImpactSamples < 10)
         {
-            Assert.That(forecast.ExpectedImpact, Is.Null);
+            Assert.That(forecast.ExpectedAbnormalReturnIfEvent, Is.Null);
         }
         if (model.PositiveImpactSamples < 30)
         {

@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 
 namespace AlgoTrader.Domain;
@@ -113,7 +114,7 @@ public static class EventEvidenceIntegrity
         !string.IsNullOrWhiteSpace(value) && value.Length <= maximum && value == value.Trim() && !value.Any(char.IsControl);
     private static bool ValidProse(string? value, int maximum) => !string.IsNullOrWhiteSpace(value) && value.Length <= maximum;
 
-    private static void Require(bool condition, string message)
+    private static void Require([DoesNotReturnIf(false)] bool condition, string message)
     {
         if (!condition)
         {

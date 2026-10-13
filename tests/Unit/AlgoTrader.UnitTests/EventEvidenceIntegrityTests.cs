@@ -58,10 +58,10 @@ public sealed class EventEvidenceIntegrityTests
             "missing-feature" => dataset with { EvidenceLinks = [links[1]] },
             "missing-label" => dataset with { EvidenceLinks = [links[0]] },
             "future-feature" => dataset with { EvidenceLinks = [links[0] with { Validation = Validation() with { Evidence = [Evidence("article") with { AvailableAt = First.AddDays(1) }] } }, links[1]] },
-            "future-validation" => dataset with { EvidenceLinks = [links[0], links[1] with { Validation = Validation() with { RecordedAt = First.AddDays(3) } }] },
+            "future-validation" => dataset with { EvidenceLinks = links.Select(link => link with { Validation = Validation() with { RecordedAt = First.AddDays(3) } }).ToArray() },
             "wrong-event" => dataset with { EvidenceLinks = [links[0] with { EventId = "other" }, links[1]] },
             "wrong-category" => dataset with { EvidenceLinks = [links[0], links[1] with { Validation = Validation() with { Category = "other" } }] },
-            "wrong-outcome" => dataset with { EvidenceLinks = [links[0], links[1] with { Validation = Validation() with { Occurred = false } }] },
+            "wrong-outcome" => dataset with { EvidenceLinks = links.Select(link => link with { Validation = Validation() with { Occurred = false } }).ToArray() },
             _ => dataset with { EvidenceLinks = [links[0] with { DocumentVersionId = "missing" }, links[1]] }
         };
 
@@ -89,7 +89,7 @@ public sealed class EventEvidenceIntegrityTests
 
         var original = DatasetEventModelTrainer.Train(snapshot, First.AddDays(110), new(Epochs: 20, EmbargoDays: 0));
         var replay = DatasetEventModelTrainer.Train(snapshot with { EvidenceLinks = links.Reverse().ToArray() }, First.AddDays(110), new(Epochs: 20, EmbargoDays: 0));
-        var revised = DatasetEventModelTrainer.Train(snapshot with { Id = "new", EvidenceLinks = links.Select(link => link with { Validation = link.Validation with { Rationale = "Revised assessment" } }).ToArray() },
+        var revised = DatasetEventModelTrainer.Train(snapshot with { Id = "new", EvidenceLinks = links.Select(link => link with { Validation = link.Validation with { Id = "new-" + link.Validation.Id, Rationale = "Revised assessment" } }).ToArray() },
             First.AddDays(110), new(Epochs: 20, EmbargoDays: 0));
 
         Assert.That(original.DatasetManifest!.EvidenceValidationIds, Has.Length.EqualTo(100));

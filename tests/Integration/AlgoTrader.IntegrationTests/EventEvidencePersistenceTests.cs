@@ -67,15 +67,25 @@ public sealed class EventEvidencePersistenceTests
     [TestCase("excerpt")]
     [TestCase("future")]
     [TestCase("metadata")]
+    [TestCase("tampered")]
     [TestCase("missing")]
     [TestCase("future-review")]
     public async Task SaveAsync_UnprovenOrUnavailableEvidence_RejectsValidation(string defect)
     {
         var request = Request();
+        if (defect == "tampered")
+        {
+            await using var db = await _database.OpenConnectionAsync();
+            await using var command = db.CreateCommand();
+            command.CommandText = "UPDATE document_snapshots SET text='Changed statement' WHERE id='article';";
+            await command.ExecuteNonQueryAsync();
+            request = request with { Evidence = [new("article", ContentFingerprint.ComputeSha256Hex("Changed statement"), "Changed statement")] };
+        }
         request = defect switch
         {
             "hash" => request with { Evidence = [request.Evidence[0] with { ExpectedContentHash = new('B', 64) }] },
             "excerpt" => request with { Evidence = [request.Evidence[0] with { Excerpt = "Not present in the source" }] },
+            "tampered" => request,
             "future-review" => request with { ReviewedAt = _clock.Now.AddTicks(1) },
             _ => request with { Evidence = [request.Evidence[0] with { DocumentVersionId = defect }] }
         };
@@ -127,12 +137,13 @@ public sealed class EventEvidencePersistenceTests
             INSERT INTO historical_documents(id,provider,source_url,published_at,first_available_at,discovered_at,text,publisher,extraction_status,retrieved_at)
             VALUES('fed','fed-rss','https://example.org/fed',$published,$published,$corrected,'Corrected future statement','Fed','complete',$corrected);
             INSERT INTO historical_document_versions(document_id,content_hash,captured_at,extractor_version,extraction_status,text)
-            VALUES('fed','old',$captured,'fixture','complete',$text);
+            VALUES('fed',$hash,$captured,'fixture','complete',$text);
             """;
         command.Parameters.AddWithValue("$published", First.ToString("O"));
         command.Parameters.AddWithValue("$captured", First.AddDays(1).ToString("O"));
         command.Parameters.AddWithValue("$corrected", First.AddDays(5).ToString("O"));
         command.Parameters.AddWithValue("$text", Text);
+        command.Parameters.AddWithValue("$hash", ContentFingerprint.ComputeSha256Hex(Text));
         await command.ExecuteNonQueryAsync();
         command.CommandText = "SELECT id FROM historical_document_versions WHERE document_id='fed';";
         var version = Convert.ToInt64(await command.ExecuteScalarAsync());

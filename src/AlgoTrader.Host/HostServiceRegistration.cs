@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using AlgoTrader.Application;
+using AlgoTrader.Application.Ports;
 using AlgoTrader.Domain;
 using AlgoTrader.HistoricalIntelligence;
 using AlgoTrader.HostV6;
@@ -281,7 +282,7 @@ internal static class HostServiceRegistration
         builder.Services.AddSingleton(serviceProvider =>
             new MarketHistorySynchronizer(
                 serviceProvider.GetRequiredService<AdoMarketBarRepository>(),
-                serviceProvider.GetRequiredService<HistoricalSqliteStore>(),
+                serviceProvider.GetRequiredService<IHistoricalStore>(),
                 marketDataAssets,
                 serviceProvider.GetServices<IMarketHistoryProvider>(),
                 dataHubOptions.InitialHistoryStart,
@@ -308,6 +309,9 @@ internal static class HostServiceRegistration
                 dataHubOptions,
                 serviceProvider.GetRequiredService<ILogger<FedRssDocumentSynchronizer>>()));
 
+        builder.Services.AddSingleton<IFedRssDocumentSynchronizer>(serviceProvider =>
+            serviceProvider.GetRequiredService<FedRssDocumentSynchronizer>());
+
         builder.Services.AddSingleton(serviceProvider =>
             new ExternalDataHub(
                 serviceProvider.GetRequiredService<IHttpClientFactory>()
@@ -315,7 +319,7 @@ internal static class HostServiceRegistration
                 dataHubOptions,
                 serviceProvider.GetServices<IMacroDataProvider>(),
                 serviceProvider.GetRequiredService<MarketHistorySynchronizer>(),
-                serviceProvider.GetRequiredService<FedRssDocumentSynchronizer>(),
+                serviceProvider.GetRequiredService<IFedRssDocumentSynchronizer>(),
                 serviceProvider.GetRequiredService<ILogger<ExternalDataHub>>()));
 
         builder.Services.AddHostedService<DataHubWorker>();
@@ -348,9 +352,9 @@ internal static class HostServiceRegistration
     {
         var databaseConnection = $"Data Source={settings.DatabasePath}";
 
-        var historicalStore = new HistoricalSqliteStore(databaseConnection);
+        var historicalStore = CreateHistoricalStore(builder.Configuration, databaseConnection);
         await historicalStore.InitializeAsync();
-        builder.Services.AddSingleton(historicalStore);
+        builder.Services.AddSingleton<IHistoricalStore>(historicalStore);
 
         builder.Configuration["DataHub:ConnectionString"] = industrialConnection;
         builder.Services.AddSingleton(new DataHubConnection(industrialConnection));
@@ -366,6 +370,20 @@ internal static class HostServiceRegistration
 
         var predictionStore = new PredictionSqliteStore(industrialConnection);
         builder.Services.AddSingleton(predictionStore);
+    }
+
+    private static IHistoricalStore CreateHistoricalStore(
+        IConfiguration configuration,
+        string connectionString)
+    {
+        var provider = configuration["HistoricalStorage:Provider"] ?? "Sqlite";
+
+        return provider.ToUpperInvariant() switch
+        {
+            "SQLITE" => new SqliteHistoricalStore(connectionString),
+            _ => throw new InvalidOperationException(
+                $"Historical storage provider '{provider}' is not registered.")
+        };
     }
 
     private static void RegisterStrategyServices(WebApplicationBuilder builder)

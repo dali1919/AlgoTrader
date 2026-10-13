@@ -1,3 +1,4 @@
+using AlgoTrader.Application.Ports;
 using AlgoTrader.HistoricalIntelligence;
 using AlgoTrader.Infrastructure;
 using Microsoft.Extensions.Logging;
@@ -6,7 +7,7 @@ namespace AlgoTrader.MarketData;
 
 public sealed class MarketHistorySynchronizer(
     AdoMarketBarRepository marketRepository,
-    HistoricalSqliteStore historicalStore,
+    IHistoricalStore historicalStore,
     IReadOnlyList<MarketDataAsset> assets,
     IEnumerable<IMarketHistoryProvider> providers,
     DateOnly initialHistoryStart,

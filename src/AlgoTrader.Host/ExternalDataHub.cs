@@ -4,6 +4,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Xml.Linq;
+using AlgoTrader.Application;
 using AlgoTrader.HistoricalIntelligence;
 using AlgoTrader.Infrastructure;
 using AlgoTrader.MarketData;
@@ -16,7 +17,7 @@ public sealed class ExternalDataHub(
     DataHubOptions options,
     IEnumerable<IMacroDataProvider> macroDataProviders,
     MarketHistorySynchronizer marketHistorySynchronizer,
-    FedRssDocumentSynchronizer fedRssSynchronizer,
+    IFedRssDocumentSynchronizer fedRssSynchronizer,
     ILogger<ExternalDataHub> log)
 {
     private readonly SemaphoreSlim _syncGate = new(1, 1);

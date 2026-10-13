@@ -1,14 +1,11 @@
-using System.Security.Cryptography;
-using System.Text;
 using System.Text.RegularExpressions;
+using AlgoTrader.DocumentProcessing;
 using AlgoTrader.Domain;
 
 namespace AlgoTrader.Application;
 
 public sealed class DocumentPreFilter(DocumentFilterOptions options)
 {
-    private static readonly Regex _whitespace = new(@"\s+", RegexOptions.Compiled | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
-    private static readonly Regex _html = new(@"<[^>]{1,500}>", RegexOptions.Compiled | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
     public FilterDecision Evaluate(SourceDocument document)
     {
         if (!Uri.TryCreate(document.Url, UriKind.Absolute, out var uri) || uri.Scheme != "https")
@@ -21,7 +18,7 @@ public sealed class DocumentPreFilter(DocumentFilterOptions options)
             throw new InvalidOperationException("Invalid DocumentFilter settings");
         }
 
-        var cleaned = _whitespace.Replace(_html.Replace(document.Text, " "), " ").Trim();
+        var cleaned = HtmlTextExtractor.ExtractText(document.Text);
         if (cleaned.Length < options.MinimumCharacters)
         {
             return new(false, "too-short", null);
@@ -29,14 +26,14 @@ public sealed class DocumentPreFilter(DocumentFilterOptions options)
 
         var normalized = (document.Title + " " + cleaned).ToLowerInvariant();
         int matches = options.RelevantTerms.Where(x => !string.IsNullOrWhiteSpace(x)).Distinct(StringComparer.OrdinalIgnoreCase).Count(term => Regex.IsMatch(normalized, @"(?<![\p{L}\p{N}])" + Regex.Escape(term.ToLowerInvariant()) + @"(?![\p{L}\p{N}])", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(150)));
-        var sample = SHA256.HashData(Encoding.UTF8.GetBytes(cleaned))[0] * 100 / 256 < options.ExplorationPercent;
+        var sample = ContentFingerprint.GetBucket(cleaned, 100) < options.ExplorationPercent;
         if (matches < options.MinimumRelevantTerms && !sample)
         {
             return new(false, "not-financially-relevant", null);
         }
 
         var truncated = cleaned[..Math.Min(cleaned.Length, options.MaximumCharacters)];
-        var digest = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(cleaned)));
+        var digest = ContentFingerprint.ComputeSha256Hex(cleaned);
         return new(true, matches < options.MinimumRelevantTerms ? "exploration-sample" : "accepted", document with
         {
             Text = truncated,

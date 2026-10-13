@@ -1,7 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
 using AlgoTrader.Quant;
-using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HistoricalIntelligence;
 

@@ -1,11 +1,11 @@
-using AlgoTrader.HostV6;
+using AlgoTrader.Application;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AlgoTrader.Host.Controllers;
 
 [ApiController]
 [Route("api/fed")]
-public sealed class FedController(FedRssDocumentSynchronizer synchronizer) : ControllerBase
+public sealed class FedController(IFedRssDocumentSynchronizer synchronizer) : ControllerBase
 {
     [HttpPost("sync")]
     public async Task<IActionResult> SynchronizeAsync(CancellationToken cancellationToken)

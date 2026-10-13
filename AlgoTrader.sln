@@ -15,27 +15,27 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Quant", "src\Alg
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Trading", "src\AlgoTrader.Trading\AlgoTrader.Trading.csproj", "{5E934601-1459-4F04-B5EF-3506361391DC}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Quant.SmokeTests", "tests\AlgoTrader.Quant.SmokeTests\AlgoTrader.Quant.SmokeTests.csproj", "{DA2A074B-DD64-4A47-B682-4386FF716F35}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Quant.SmokeTests", "tests\Unit\AlgoTrader.Quant.SmokeTests\AlgoTrader.Quant.SmokeTests.csproj", "{DA2A074B-DD64-4A47-B682-4386FF716F35}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.HistoricalIntelligence", "src\AlgoTrader.HistoricalIntelligence\AlgoTrader.HistoricalIntelligence.csproj", "{9A237B51-7490-4E28-954D-C31083D1F962}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Historical.SmokeTests", "tests\AlgoTrader.Historical.SmokeTests\AlgoTrader.Historical.SmokeTests.csproj", "{74CF41AA-66AE-4AB0-A8E1-70BE61D80B31}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Historical.SmokeTests", "tests\Unit\AlgoTrader.Historical.SmokeTests\AlgoTrader.Historical.SmokeTests.csproj", "{74CF41AA-66AE-4AB0-A8E1-70BE61D80B31}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Industrial.SmokeTests", "tests\AlgoTrader.Industrial.SmokeTests\AlgoTrader.Industrial.SmokeTests.csproj", "{3EC87E0D-9916-4283-BDD0-29B248B862DF}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Industrial.SmokeTests", "tests\Unit\AlgoTrader.Industrial.SmokeTests\AlgoTrader.Industrial.SmokeTests.csproj", "{3EC87E0D-9916-4283-BDD0-29B248B862DF}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Prediction", "src\AlgoTrader.Prediction\AlgoTrader.Prediction.csproj", "{6BD68FD9-DCA5-4E0F-A1AC-F8FBD321D482}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.HistoricalValidation.Tests", "tests\AlgoTrader.HistoricalValidation.Tests\AlgoTrader.HistoricalValidation.Tests.csproj", "{A78141C1-3A9E-4D41-80A2-00A8C813D401}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.HistoricalValidation.Tests", "tests\Unit\AlgoTrader.HistoricalValidation.Tests\AlgoTrader.HistoricalValidation.Tests.csproj", "{A78141C1-3A9E-4D41-80A2-00A8C813D401}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.ValidationRunner", "tools\AlgoTrader.ValidationRunner\AlgoTrader.ValidationRunner.csproj", "{A78141C1-3A9E-4D41-80A2-00A8C813D402}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.DiscoveryRunner", "tools\AlgoTrader.DiscoveryRunner\AlgoTrader.DiscoveryRunner.csproj", "{BE5B22C4-119A-43A1-90E0-10DAED0F04E1}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.DiscoveryLearning.SmokeTests", "tests\AlgoTrader.DiscoveryLearning.SmokeTests\AlgoTrader.DiscoveryLearning.SmokeTests.csproj", "{BE5B22C4-119A-43A1-90E0-10DAED0F04E2}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.DiscoveryLearning.SmokeTests", "tests\Unit\AlgoTrader.DiscoveryLearning.SmokeTests\AlgoTrader.DiscoveryLearning.SmokeTests.csproj", "{BE5B22C4-119A-43A1-90E0-10DAED0F04E2}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Discovery.SmokeTests", "tests\AlgoTrader.Discovery.SmokeTests\AlgoTrader.Discovery.SmokeTests.csproj", "{38E41A1B-2F68-4498-89D8-815519A59CB1}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Discovery.SmokeTests", "tests\Unit\AlgoTrader.Discovery.SmokeTests\AlgoTrader.Discovery.SmokeTests.csproj", "{38E41A1B-2F68-4498-89D8-815519A59CB1}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Ingestion.Tests", "tests\AlgoTrader.Ingestion.Tests\AlgoTrader.Ingestion.Tests.csproj", "{38E41A1B-2F68-4498-89D8-815519A59CB2}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Ingestion.Tests", "tests\Integration\AlgoTrader.Ingestion.Tests\AlgoTrader.Ingestion.Tests.csproj", "{38E41A1B-2F68-4498-89D8-815519A59CB2}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{6B06AC93-2A34-47BB-B0DE-6D50C10572F3}"
 	ProjectSection(SolutionItems) = preProject
@@ -46,21 +46,33 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlgoTrader.Testing", "tests\AlgoTrader.Testing\AlgoTrader.Testing.csproj", "{9F2D510C-75D2-476F-A79D-211E30533CE0}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlgoTrader.Testing", "tests\Shared\AlgoTrader.Testing\AlgoTrader.Testing.csproj", "{9F2D510C-75D2-476F-A79D-211E30533CE0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlgoTrader.UnitTests", "tests\AlgoTrader.UnitTests\AlgoTrader.UnitTests.csproj", "{92111983-6D85-482B-92B2-6F5D23142ABD}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlgoTrader.UnitTests", "tests\Unit\AlgoTrader.UnitTests\AlgoTrader.UnitTests.csproj", "{92111983-6D85-482B-92B2-6F5D23142ABD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlgoTrader.IntegrationTests", "tests\AlgoTrader.IntegrationTests\AlgoTrader.IntegrationTests.csproj", "{14634847-D9B5-4111-8108-2975432D228A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlgoTrader.IntegrationTests", "tests\Integration\AlgoTrader.IntegrationTests\AlgoTrader.IntegrationTests.csproj", "{14634847-D9B5-4111-8108-2975432D228A}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Strategy.SmokeTests", "tests\AlgoTrader.Strategy.SmokeTests\AlgoTrader.Strategy.SmokeTests.csproj", "{A45A5F37-22B0-4C5E-9F88-43F4A63A2BA9}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Strategy.SmokeTests", "tests\Unit\AlgoTrader.Strategy.SmokeTests\AlgoTrader.Strategy.SmokeTests.csproj", "{A45A5F37-22B0-4C5E-9F88-43F4A63A2BA9}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.ArchiveIntelligence.SmokeTests", "tests\AlgoTrader.ArchiveIntelligence.SmokeTests\AlgoTrader.ArchiveIntelligence.SmokeTests.csproj", "{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.ArchiveIntelligence.SmokeTests", "tests\Integration\AlgoTrader.ArchiveIntelligence.SmokeTests\AlgoTrader.ArchiveIntelligence.SmokeTests.csproj", "{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Prediction.SmokeTests", "tests\AlgoTrader.Prediction.SmokeTests\AlgoTrader.Prediction.SmokeTests.csproj", "{6D493919-DB16-46B9-AAAE-4A7B2AE537BE}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Prediction.SmokeTests", "tests\Unit\AlgoTrader.Prediction.SmokeTests\AlgoTrader.Prediction.SmokeTests.csproj", "{6D493919-DB16-46B9-AAAE-4A7B2AE537BE}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.MarketData", "src\AlgoTrader.MarketData\AlgoTrader.MarketData.csproj", "{93029D4B-D715-4818-9E19-93B6F4A34101}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Benchmark.Api", "src\AlgoTrader.Benchmark.Api\AlgoTrader.Benchmark.Api.csproj", "{F147919B-2B6D-47F1-B85B-8BC1AFEC2E21}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.DocumentProcessing", "src\AlgoTrader.DocumentProcessing\AlgoTrader.DocumentProcessing.csproj", "{496B22EB-D769-4BF4-B8AB-99A918B2CF11}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.DocumentProcessing.Tests", "tests\Unit\AlgoTrader.DocumentProcessing.Tests\AlgoTrader.DocumentProcessing.Tests.csproj", "{496B22EB-D769-4BF4-B8AB-99A918B2CF12}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.ArchitectureTests", "tests\Unit\AlgoTrader.ArchitectureTests\AlgoTrader.ArchitectureTests.csproj", "{496B22EB-D769-4BF4-B8AB-99A918B2CF13}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Unit Tests", "Unit Tests", "{496B22EB-D769-4BF4-B8AB-99A918B2CF14}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Integration Tests", "Integration Tests", "{496B22EB-D769-4BF4-B8AB-99A918B2CF15}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared Test Utilities", "Shared Test Utilities", "{496B22EB-D769-4BF4-B8AB-99A918B2CF16}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -332,14 +344,65 @@ Global
 		{F147919B-2B6D-47F1-B85B-8BC1AFEC2E21}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F147919B-2B6D-47F1-B85B-8BC1AFEC2E21}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F147919B-2B6D-47F1-B85B-8BC1AFEC2E21}.Release|Any CPU.Build.0 = Release|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF11}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF11}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF11}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF11}.Debug|x64.Build.0 = Debug|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF11}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF11}.Debug|x86.Build.0 = Debug|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF11}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF11}.Release|Any CPU.Build.0 = Release|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF11}.Release|x64.ActiveCfg = Release|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF11}.Release|x64.Build.0 = Release|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF11}.Release|x86.ActiveCfg = Release|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF11}.Release|x86.Build.0 = Release|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF12}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF12}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF12}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF12}.Debug|x64.Build.0 = Debug|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF12}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF12}.Debug|x86.Build.0 = Debug|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF12}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF12}.Release|Any CPU.Build.0 = Release|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF12}.Release|x64.ActiveCfg = Release|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF12}.Release|x64.Build.0 = Release|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF12}.Release|x86.ActiveCfg = Release|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF12}.Release|x86.Build.0 = Release|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF13}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF13}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF13}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF13}.Debug|x64.Build.0 = Debug|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF13}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF13}.Debug|x86.Build.0 = Debug|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF13}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF13}.Release|Any CPU.Build.0 = Release|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF13}.Release|x64.ActiveCfg = Release|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF13}.Release|x64.Build.0 = Release|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF13}.Release|x86.ActiveCfg = Release|Any CPU
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF13}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{9F2D510C-75D2-476F-A79D-211E30533CE0} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
-		{92111983-6D85-482B-92B2-6F5D23142ABD} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
-		{14634847-D9B5-4111-8108-2975432D228A} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF14} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF15} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF16} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{DA2A074B-DD64-4A47-B682-4386FF716F35} = {496B22EB-D769-4BF4-B8AB-99A918B2CF14}
+		{74CF41AA-66AE-4AB0-A8E1-70BE61D80B31} = {496B22EB-D769-4BF4-B8AB-99A918B2CF14}
+		{3EC87E0D-9916-4283-BDD0-29B248B862DF} = {496B22EB-D769-4BF4-B8AB-99A918B2CF14}
+		{A78141C1-3A9E-4D41-80A2-00A8C813D401} = {496B22EB-D769-4BF4-B8AB-99A918B2CF14}
+		{BE5B22C4-119A-43A1-90E0-10DAED0F04E2} = {496B22EB-D769-4BF4-B8AB-99A918B2CF14}
+		{38E41A1B-2F68-4498-89D8-815519A59CB1} = {496B22EB-D769-4BF4-B8AB-99A918B2CF14}
+		{38E41A1B-2F68-4498-89D8-815519A59CB2} = {496B22EB-D769-4BF4-B8AB-99A918B2CF15}
+		{9F2D510C-75D2-476F-A79D-211E30533CE0} = {496B22EB-D769-4BF4-B8AB-99A918B2CF16}
+		{92111983-6D85-482B-92B2-6F5D23142ABD} = {496B22EB-D769-4BF4-B8AB-99A918B2CF14}
+		{14634847-D9B5-4111-8108-2975432D228A} = {496B22EB-D769-4BF4-B8AB-99A918B2CF15}
+		{A45A5F37-22B0-4C5E-9F88-43F4A63A2BA9} = {496B22EB-D769-4BF4-B8AB-99A918B2CF14}
+		{9219AE32-21C3-4728-AE8B-E7A0AF80E0F8} = {496B22EB-D769-4BF4-B8AB-99A918B2CF15}
+		{6D493919-DB16-46B9-AAAE-4A7B2AE537BE} = {496B22EB-D769-4BF4-B8AB-99A918B2CF14}
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF12} = {496B22EB-D769-4BF4-B8AB-99A918B2CF14}
+		{496B22EB-D769-4BF4-B8AB-99A918B2CF13} = {496B22EB-D769-4BF4-B8AB-99A918B2CF14}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {2358ED2E-B831-4793-A60C-09DB1F3F9B24}

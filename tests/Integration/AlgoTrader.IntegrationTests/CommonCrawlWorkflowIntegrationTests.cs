@@ -112,6 +112,12 @@ public sealed class CommonCrawlWorkflowIntegrationTests
         Assert.That(result.Imported, Is.Zero);
         Assert.That(result.Errors, Has.Length.EqualTo(1));
         Assert.That(await adapters.ReadDocumentsAsync(DateTimeOffset.UtcNow, 10, CancellationToken.None), Is.Empty);
+        await using var db = await database.OpenConnectionAsync();
+        await using var command = db.CreateCommand();
+        command.CommandText = "SELECT COUNT(*) FROM document_ingestion_outcomes WHERE status='quarantined'";
+        Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(1));
+        command.CommandText = "SELECT COUNT(*) FROM document_fetch_captures";
+        Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(1));
     }
 
     [Test]

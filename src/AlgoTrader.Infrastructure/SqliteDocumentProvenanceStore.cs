@@ -9,8 +9,11 @@ namespace AlgoTrader.Infrastructure;
 
 public sealed class SqliteDocumentProvenanceStore(string connectionString) : IDocumentProvenanceStore
 {
-    public Task InitializeAsync(CancellationToken cancellationToken) =>
-        SqliteDataModelMigration.ApplyAsync(connectionString, "document-provenance", 1, DocumentProvenanceSql.SchemaSql, cancellationToken);
+    public async Task InitializeAsync(CancellationToken cancellationToken)
+    {
+        await SqliteDataModelMigration.ApplyAsync(connectionString, "document-provenance", 1, DocumentProvenanceSql.SchemaSql, cancellationToken);
+        await new SqliteDocumentIngestionStore(connectionString).InitializeAsync(cancellationToken);
+    }
 
     public async Task<string> BeginAttemptAsync(string sourceUrl, string extractorVersion, DateTimeOffset startedAt, CancellationToken cancellationToken)
     {

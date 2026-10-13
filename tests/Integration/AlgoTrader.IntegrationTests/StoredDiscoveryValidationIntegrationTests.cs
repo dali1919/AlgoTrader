@@ -30,18 +30,18 @@ public sealed class StoredDiscoveryValidationIntegrationTests
         await archive.InitializeAsync(CancellationToken.None);
         var start = new DateOnly(2025, 1, 6);
         var repository = new AdoMarketBarRepository(database.ConnectionString, NullLogger<AdoMarketBarRepository>.Instance);
-        var days = Enumerable.Range(0, 4).Select(offset =>
+        var days = Enumerable.Range(0, 3).Select(offset =>
         {
             var day = start.AddDays(offset);
             return new CalendarDay(day, new DateTimeOffset(day.ToDateTime(new TimeOnly(9, 0)), TimeSpan.Zero),
                 new DateTimeOffset(day.ToDateTime(new TimeOnly(17, 0)), TimeSpan.Zero));
         }).ToArray();
-        await repository.UpsertAsync(days.Take(3).Select(day => new MarketBarInput("index", day.CloseUtc!.Value,
+        await repository.UpsertAsync(days.Select(day => new MarketBarInput("index", day.CloseUtc!.Value,
             100, 100, 100, 100, 1000, "Fixture")).ToArray(), CancellationToken.None);
         var calendars = new SqliteTradingCalendarStore(database.ConnectionString);
         await calendars.InitializeAsync(CancellationToken.None);
         await calendars.SaveAsync(new TradingCalendarSnapshot("lowercase-fixture", "TEST", "UTC", "Independent fixture",
-            start, start.AddDays(3), days), CancellationToken.None);
+            start, start.AddDays(2), days), CancellationToken.None);
         var asset = new MarketDataAsset("index", "Research exposure", "USD", "US", "ETF", new Dictionary<string, string>(), "TEST");
         var runner = new DiscoveryOrchestrator(archive, database.ConnectionString, new DataHubOptions { MaxAssets = 1 },
             repository, [asset], calendarStore: calendars);
@@ -183,7 +183,8 @@ public sealed class StoredDiscoveryValidationIntegrationTests
             await DatabaseBootstrap.InitializeAsync(db, CancellationToken.None);
         }
 
-        var cutoff = DateTimeOffset.UtcNow.AddMinutes(-1);
+        // Keep the cutoff before the fixture's current-day close: the bars stop yesterday.
+        var cutoff = new DateTimeOffset(2025, 1, 1, 12, 0, 0, TimeSpan.Zero);
         var start = DateOnly.FromDateTime(cutoff.UtcDateTime).AddDays(-180);
         var sessions = Enumerable.Range(0, 180)
             .Select(start.AddDays)

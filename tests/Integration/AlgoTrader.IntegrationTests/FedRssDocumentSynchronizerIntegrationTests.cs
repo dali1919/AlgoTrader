@@ -121,6 +121,16 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
             Assert.That(first.NewDocuments, Is.EqualTo(3));
             Assert.That(first.LinkedDocuments, Is.EqualTo(1));
             Assert.That(first.Errors, Is.Empty);
+            var ingestion = new SqliteDocumentIngestionStore(connection);
+            await using (var journalDb = new SqliteConnection(connection))
+            {
+                await journalDb.OpenAsync();
+                await using var journal = journalDb.CreateCommand();
+                journal.CommandText = "SELECT COUNT(*) FROM document_ingestion_runs WHERE provider='fed'";
+                Assert.That(Convert.ToInt64(await journal.ExecuteScalarAsync()), Is.EqualTo(1));
+                journal.CommandText = "SELECT COUNT(*) FROM document_ingestion_outputs";
+                Assert.That(Convert.ToInt64(await journal.ExecuteScalarAsync()), Is.EqualTo(3));
+            }
 
             await using (var db = new SqliteConnection(connection))
             {

@@ -9,13 +9,13 @@ public static class DocumentVersionWriter
     public static async Task<long> AppendAsync(SqliteConnection db, SqliteTransaction transaction, string documentId,
         string sourceUrl, DateTimeOffset publishedAt, DateTimeOffset capturedAt, string text, string documentType,
         string status, string extractorVersion, string captureId, string attemptId, string availabilityBasis, string publicationBasis, string? publicationCaptureId,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken, string provider = "fed-rss", string publisher = "Board of Governors of the Federal Reserve System")
     {
-        const string publisher = "Board of Governors of the Federal Reserve System";
         var hash = ContentFingerprint.ComputeSha256Hex(text);
         var identity = ContentFingerprint.ComputeSha256Hex(JsonSerializer.Serialize(new
         {
             sourceUrl,
+            provider,
             publisher,
             PublishedAt = publishedAt.ToUniversalTime(),
             hash,
@@ -52,6 +52,7 @@ public static class DocumentVersionWriter
         command.Parameters.AddWithValue("$text", text);
         command.Parameters.AddWithValue("$url", sourceUrl);
         command.Parameters.AddWithValue("$publisher", publisher);
+        command.Parameters.AddWithValue("$provider", provider);
         command.Parameters.AddWithValue("$published", publishedAt.ToUniversalTime().ToString("O"));
         command.Parameters.AddWithValue("$available", availableAt.ToUniversalTime().ToString("O"));
         command.Parameters.AddWithValue("$basis", availabilityBasis);

@@ -94,7 +94,7 @@ internal static class DocumentProvenanceSql
         INSERT INTO document_extraction_versions(document_id,content_hash,captured_at,extractor_version,extraction_status,text,
             provider,source_url,publisher,published_at,first_available_at,availability_basis,document_type,version_identity,
             capture_id,attempt_id,input_version_id,publication_basis,publication_capture_id)
-        VALUES($document,$hash,$captured,$extractor,$status,$text,'fed-rss',$url,$publisher,$published,$available,$basis,$type,$identity,$capture,$attempt,$input,$publication_basis,$publication_capture);
+        VALUES($document,$hash,$captured,$extractor,$status,$text,$provider,$url,$publisher,$published,$available,$basis,$type,$identity,$capture,$attempt,$input,$publication_basis,$publication_capture);
         SELECT last_insert_rowid();
         """;
 }

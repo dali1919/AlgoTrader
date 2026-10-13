@@ -12,6 +12,7 @@ EXPECTED = {
     "Discovery.SmokeTests": Path("TestResults/Discovery.SmokeTests/Discovery.SmokeTests.trx"),
     "DiscoveryLearning.SmokeTests": Path("TestResults/DiscoveryLearning.SmokeTests/DiscoveryLearning.SmokeTests.trx"),
     "HistoricalValidation.Tests": Path("TestResults/HistoricalValidation.Tests/HistoricalValidation.Tests.trx"),
+    "DocumentProcessing.Tests": Path("TestResults/DocumentProcessing.Tests/DocumentProcessing.Tests.trx"),
     "Ingestion.Tests": Path("TestResults/Ingestion.Tests/Ingestion.Tests.trx"),
     "UnitTests": Path("TestResults/UnitTests/UnitTests.trx"),
     "IntegrationTests": Path("TestResults/IntegrationTests/IntegrationTests.trx"),

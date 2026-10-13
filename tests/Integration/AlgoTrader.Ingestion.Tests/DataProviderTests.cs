@@ -13,6 +13,20 @@ namespace AlgoTrader.IntegrationTests;
 
 public sealed class DataProviderTests
 {
+    private const string CreateMarketBarsTableSql = """
+        CREATE TABLE MarketBars (
+            Symbol TEXT NOT NULL,
+            TimestampUtc TEXT NOT NULL,
+            Open REAL NOT NULL,
+            High REAL NOT NULL,
+            Low REAL NOT NULL,
+            Close REAL NOT NULL,
+            Volume REAL NOT NULL,
+            Provider TEXT NOT NULL DEFAULT 'Unknown',
+            PRIMARY KEY (Symbol, TimestampUtc)
+        );
+        """;
+
     [TestCase("06-06-2026", 2026, 6, 6)]
     [TestCase("2026-06-06", 2026, 6, 6)]
     public void TryParseQueryDate_AcceptsSupportedDateFormats(
@@ -345,23 +359,11 @@ public sealed class DataProviderTests
             {
                 await connection.OpenAsync();
                 await using var command = connection.CreateCommand();
-                command.CommandText = """
-                    CREATE TABLE MarketBars (
-                        Symbol TEXT NOT NULL,
-                        TimestampUtc TEXT NOT NULL,
-                        Open REAL NOT NULL,
-                        High REAL NOT NULL,
-                        Low REAL NOT NULL,
-                        Close REAL NOT NULL,
-                        Volume REAL NOT NULL,
-                        Provider TEXT NOT NULL DEFAULT 'Unknown',
-                        PRIMARY KEY (Symbol, TimestampUtc)
-                    );
-                    """;
+                command.CommandText = CreateMarketBarsTableSql;
                 await command.ExecuteNonQueryAsync();
             }
 
-            var historyStore = new HistoricalSqliteStore(connectionString);
+            var historyStore = new SqliteHistoricalStore(connectionString);
             await historyStore.InitializeAsync();
 
             var asset = new MarketDataAsset(
@@ -474,7 +476,7 @@ public sealed class DataProviderTests
                 await command.ExecuteNonQueryAsync();
             }
 
-            var historyStore = new HistoricalSqliteStore(connectionString);
+            var historyStore = new SqliteHistoricalStore(connectionString);
             await historyStore.InitializeAsync();
             var repository = new AdoMarketBarRepository(
                 connectionString,

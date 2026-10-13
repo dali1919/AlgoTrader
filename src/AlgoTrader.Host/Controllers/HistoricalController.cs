@@ -1,3 +1,4 @@
+using AlgoTrader.Application.Ports;
 using AlgoTrader.HistoricalIntelligence;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,7 +8,7 @@ namespace AlgoTrader.Host.Controllers;
 
 [ApiController]
 [Route("api/historical")]
-public sealed class HistoricalController(HistoricalSqliteStore store) : ControllerBase
+public sealed class HistoricalController(IHistoricalStore store) : ControllerBase
 {
     [HttpPost("events")]
     public async Task<IActionResult> UpsertEventAsync(

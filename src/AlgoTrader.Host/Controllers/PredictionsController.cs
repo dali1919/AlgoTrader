@@ -1,3 +1,4 @@
+using AlgoTrader.Application.Ports;
 using AlgoTrader.HistoricalIntelligence;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,7 +8,7 @@ namespace AlgoTrader.Host.Controllers;
 
 [ApiController]
 [Route("api/predictions")]
-public sealed class PredictionsController(HistoricalSqliteStore store) : ControllerBase
+public sealed class PredictionsController(IHistoricalStore store) : ControllerBase
 {
     [HttpPost("event-impact")]
     public async Task<IActionResult> PredictEventImpactAsync(

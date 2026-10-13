@@ -4,6 +4,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Xml.Linq;
+using AlgoTrader.Application.Ports;
 using AlgoTrader.HistoricalIntelligence;
 using AlgoTrader.Infrastructure;
 using Microsoft.Data.Sqlite;
@@ -14,7 +15,7 @@ public static class HistoricalPredictionEngine
 {
     // Ex-post event impact analogues; NOT an estimate of the probability that a future event occurs.
     // All outcome windows must have closed strictly before the requested as-of instant.
-    public static async Task<ScenarioPrediction> PredictAsync(HistoricalSqliteStore store, PredictionRequest request, CancellationToken cancellationToken)
+    public static async Task<ScenarioPrediction> PredictAsync(IHistoricalStore store, PredictionRequest request, CancellationToken cancellationToken)
     {
         if (request.HorizonBars < 1 || request.HorizonBars > 60 || request.MinimumSamples < 3 || request.MinimumSamples > 1000)
         {

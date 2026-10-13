@@ -321,7 +321,11 @@ public sealed class AdoMarketBarRepository(
             || bar.Low > Math.Min(bar.Open, bar.Close)
             || bar.Low <= 0
             || bar.Volume < 0
+            || !double.IsFinite(bar.Open)
+            || !double.IsFinite(bar.High)
+            || !double.IsFinite(bar.Low)
             || !double.IsFinite(bar.Close)
             || !double.IsFinite(bar.Volume);
     }
 }
+

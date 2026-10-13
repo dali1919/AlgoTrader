@@ -13,4 +13,5 @@ public sealed record MarketAssetCoverage(
     DateOnly[] MissingSessions,
     bool HasReferenceCalendar,
     bool IsComplete,
-    string[] Warnings);
+    string[] Warnings,
+    DateOnly[]? UnexpectedSessions = null);

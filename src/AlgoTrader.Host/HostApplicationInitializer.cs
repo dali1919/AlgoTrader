@@ -22,6 +22,7 @@ internal static class HostApplicationInitializer
         var catalogStore = services.GetRequiredService<IInstrumentCatalogStore>();
         await catalogStore.InitializeAsync(CancellationToken.None);
         await catalogStore.SaveAsync(services.GetRequiredService<InstrumentCatalogSnapshot>(), CancellationToken.None);
+        await services.GetRequiredService<ITradingCalendarStore>().InitializeAsync(CancellationToken.None);
 
         var dataHubConnection = services.GetRequiredService<DataHubConnection>();
         var predictionStore = services.GetRequiredService<PredictionSqliteStore>();

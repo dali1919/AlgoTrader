@@ -1,6 +1,8 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using AlgoTrader.Application.Ports;
+using AlgoTrader.Domain;
 using AlgoTrader.Prediction;
 using AlgoTrader.MarketData;
 using AlgoTrader.Infrastructure;
@@ -8,12 +10,15 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
 
-public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connection, AlgoTrader.HostV6.DataHubOptions universe, AdoMarketBarRepository marketRepository, IReadOnlyList<MarketDataAsset> assets)
+public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connection, AlgoTrader.HostV6.DataHubOptions universe, AdoMarketBarRepository marketRepository, IReadOnlyList<MarketDataAsset> assets,
+    InstrumentCatalogSnapshot? catalog = null, ITradingCalendarStore? calendarStore = null)
 {
     public async Task<DiscoveryTrainResponse> RunFromStoredDataAsync(
         StoredDiscoveryTrainRequest request,
         CancellationToken cancellationToken)
     {
+        _ = catalog;
+        _ = calendarStore;
         if (request.From >= DateOnly.FromDateTime(request.Cutoff.UtcDateTime)
             || request.Cutoff > DateTimeOffset.UtcNow
             || request.Symbols.Length is < 1 or > 500

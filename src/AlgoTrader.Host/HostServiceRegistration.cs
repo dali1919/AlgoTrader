@@ -279,6 +279,7 @@ internal static class HostServiceRegistration
         builder.Services.AddSingleton<IReadOnlyList<MarketDataAsset>>(marketDataAssets);
         builder.Services.AddSingleton(InstrumentCatalogFactory.Create(marketDataAssets, dataHubOptions.InitialHistoryStart));
         builder.Services.AddSingleton<IInstrumentCatalogStore>(new SqliteInstrumentCatalogStore(industrialConnection));
+        builder.Services.AddSingleton<ITradingCalendarStore>(new SqliteTradingCalendarStore(industrialConnection));
         builder.Services.AddSingleton(serviceProvider =>
             new MarketHistorySynchronizer(
                 serviceProvider.GetRequiredService<AdoMarketBarRepository>(),
@@ -286,7 +287,8 @@ internal static class HostServiceRegistration
                 marketDataAssets,
                 serviceProvider.GetServices<IMarketHistoryProvider>(),
                 dataHubOptions.InitialHistoryStart,
-                serviceProvider.GetRequiredService<ILogger<MarketHistorySynchronizer>>()));
+                serviceProvider.GetRequiredService<ILogger<MarketHistorySynchronizer>>(),
+                serviceProvider.GetRequiredService<InstrumentCatalogSnapshot>()));
 
         builder.Services.AddSingleton<IMarketDataProvider>(serviceProvider =>
             new AlphaVantageMarketDataProvider(
@@ -344,7 +346,9 @@ internal static class HostServiceRegistration
                 industrialConnection,
                 serviceProvider.GetRequiredService<DataHubOptions>(),
                 serviceProvider.GetRequiredService<AdoMarketBarRepository>(),
-                serviceProvider.GetRequiredService<IReadOnlyList<MarketDataAsset>>()));
+                serviceProvider.GetRequiredService<IReadOnlyList<MarketDataAsset>>(),
+                serviceProvider.GetRequiredService<InstrumentCatalogSnapshot>(),
+                serviceProvider.GetRequiredService<ITradingCalendarStore>()));
     }
 
     private static async Task RegisterFeatureStoresAsync(

@@ -17,6 +17,35 @@ namespace AlgoTrader.IntegrationTests;
 
 public sealed class CommonCrawlWorkflowIntegrationTests
 {
+    [TestCase("target")]
+    [TestCase("date")]
+    [TestCase("missing")]
+    public async Task ImportAsync_WarcIdentityDoesNotMatchIndex_QuarantinesWithoutMisattributingTheDocument(string failure)
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(CommonCrawlWorkflowIntegrationTests));
+        var handler = new Mock<HttpMessageHandler>();
+        var target = failure == "target" ? "https://other.example.org/unrelated" : CaptureUrl;
+        var date = failure == "date" ? "2021-01-02T00:00:00Z" : "2020-01-02T00:00:00Z";
+        var headers = failure == "missing" ? "" : $"WARC-Target-URI: {target}\r\nWARC-Date: {date}\r\n";
+        var bytes = CompressHtml("<p>" + new string('x', 150) + "</p>", headers);
+        SetResponse(handler, bytes, bytes.Length, HttpStatusCode.PartialContent);
+        using var http = new HttpClient(handler.Object);
+        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        await adapter.InitializeAsync(CancellationToken.None);
+        await InsertCaptureAsync(database, bytes.Length);
+        var reader = new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance);
+
+        var result = await reader.ImportAsync(new(), CancellationToken.None);
+
+        Assert.That(result.Imported, Is.Zero);
+        Assert.That(result.Errors, Has.Length.EqualTo(1));
+        var store = new SqliteDocumentIngestionStore(database.ConnectionString);
+        Assert.That((await store.GetRunAsync(result.RunId!, CancellationToken.None))!.Quarantined, Is.EqualTo(1));
+        Assert.That(await adapter.ReadDocumentsAsync(DateTimeOffset.UtcNow, 10, CancellationToken.None), Is.Empty);
+        var item = (await store.ReadItemsAsync(result.RunId!, true, 10, CancellationToken.None)).Single();
+        Assert.That((await new SqliteDocumentProvenanceStore(database.ConnectionString).GetCaptureAsync(item.CaptureId!, CancellationToken.None))!.RawBytes, Is.EqualTo(bytes));
+    }
+
     [Test]
     public async Task ImportAsync_OutputFailure_RollsBackProjectionAndVersionThenReplaysRetainedCaptureOffline()
     {
@@ -196,9 +225,10 @@ public sealed class CommonCrawlWorkflowIntegrationTests
         Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => reader.ImportAsync(new CrawlExtractRequest(MaxCaptures: 0), CancellationToken.None));
     }
 
-    private static byte[] CompressHtml(string html)
+    private static byte[] CompressHtml(string html, string? warcHeaders = null)
     {
-        var raw = Encoding.UTF8.GetBytes("WARC/1.0\r\nWARC-Type: response\r\n\r\n"
+        warcHeaders ??= $"WARC-Target-URI: {CaptureUrl}\r\nWARC-Date: 2020-01-02T00:00:00Z\r\n";
+        var raw = Encoding.UTF8.GetBytes("WARC/1.0\r\nWARC-Type: response\r\n" + warcHeaders + "\r\n"
             + "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n" + html);
         using var output = new MemoryStream();
         using (var gzip = new GZipStream(output, CompressionMode.Compress, leaveOpen: true))

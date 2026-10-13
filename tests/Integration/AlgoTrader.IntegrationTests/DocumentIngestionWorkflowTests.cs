@@ -16,6 +16,27 @@ namespace AlgoTrader.IntegrationTests;
 public sealed class DocumentIngestionWorkflowTests
 {
     [Test]
+    public async Task ImportGdeltDailyAsync_ConflictingLegacyIdentity_QuarantinesRatherThanLinkingToDifferentContent()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionWorkflowTests));
+        var handler = new ResponseHandler(CreateArchive(1, "Original actor"));
+        using var http = new HttpClient(handler);
+        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        await adapter.InitializeAsync(CancellationToken.None);
+        await adapter.ImportGdeltDailyAsync(new(new(2020, 1, 2), new(2020, 1, 2)), CancellationToken.None);
+        handler.Payload = CreateArchive(1, "Changed actor");
+
+        var conflicting = await adapter.ImportGdeltDailyAsync(new(new(2020, 1, 2), new(2020, 1, 2)), CancellationToken.None);
+
+        Assert.That(conflicting.Imported, Is.Zero);
+        Assert.That(conflicting.Skipped, Is.EqualTo(1));
+        var store = new SqliteDocumentIngestionStore(database.ConnectionString);
+        var issues = await store.ReadItemsAsync(conflicting.RunId!, true, 10, CancellationToken.None);
+        Assert.That(issues.Single().Reason, Is.EqualTo("ConflictingStoredDocument"));
+        Assert.That((await adapter.ReadDocumentsAsync(DateTimeOffset.UtcNow, 10, CancellationToken.None)).Single().Text, Does.Contain("Original actor"));
+    }
+
+    [Test]
     public async Task CompleteInTransactionAsync_QuarantinedItem_RejectsOutputPublication()
     {
         await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionWorkflowTests));
@@ -77,7 +98,7 @@ public sealed class DocumentIngestionWorkflowTests
         Assert.That(await controller.ReplayAsync(new(original.Id, "replay-full", MaxRows: 10), CancellationToken.None), Is.TypeOf<OkObjectResult>());
     }
 
-    private static byte[] CreateArchive(int rows)
+    private static byte[] CreateArchive(int rows, string actor = "")
     {
         using var output = new MemoryStream();
         using (var zip = new ZipArchive(output, ZipArchiveMode.Create, true))
@@ -88,6 +109,7 @@ public sealed class DocumentIngestionWorkflowTests
                 var columns = Enumerable.Repeat("", 61).ToArray();
                 columns[0] = "replay-event-" + i;
                 columns[1] = "20200101";
+                columns[6] = actor;
                 columns[59] = "20200102";
                 columns[60] = "https://example.org/article/" + i;
                 writer.WriteLine(string.Join('\t', columns));
@@ -166,11 +188,12 @@ public sealed class DocumentIngestionWorkflowTests
     private sealed class ResponseHandler(byte[] bytes) : HttpMessageHandler
     {
         public int Requests { get; private set; }
+        public byte[] Payload { get; set; } = bytes;
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             Requests++;
-            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(bytes) });
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(Payload) });
         }
     }
 }

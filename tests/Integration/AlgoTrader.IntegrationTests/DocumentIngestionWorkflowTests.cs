@@ -16,6 +16,38 @@ namespace AlgoTrader.IntegrationTests;
 public sealed class DocumentIngestionWorkflowTests
 {
     [Test]
+    public async Task ReplayAsync_InterruptedCapturedInputAfterRestart_PreservesOriginalPendingStateAndRecoversOffline()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionWorkflowTests));
+        var handler = new ResponseHandler(CreateArchive(1));
+        using var http = new HttpClient(handler);
+        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        await adapter.InitializeAsync(CancellationToken.None);
+        var store = new SqliteDocumentIngestionStore(database.ConnectionString);
+        var provenance = new SqliteDocumentProvenanceStore(database.ConnectionString);
+        const string source = "https://data.gdeltproject.org/events/20200102.export.CSV.zip";
+        var run = await store.BeginRunAsync("gdelt", "daily", "{}", CancellationToken.None);
+        var attempt = await provenance.BeginAttemptAsync(source, "fixture-interrupted", DateTimeOffset.UtcNow, CancellationToken.None);
+        var item = await store.BeginItemAsync(run, "gdelt-archive", source, "{}", CancellationToken.None, id: attempt);
+        await provenance.SaveCaptureAsync(new("interrupted-capture", source, source, DateTimeOffset.UtcNow, 200,
+            "application/zip", null, null, handler.Payload, true, null), CancellationToken.None);
+        await store.AttachCaptureAsync(item, "interrupted-capture", CancellationToken.None);
+        await new SqliteDocumentProvenanceStore(database.ConnectionString).InitializeAsync(CancellationToken.None);
+
+        var replayed = await new DocumentIngestionReplayService(database.ConnectionString, adapter,
+            new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance))
+            .ReplayAsync(new(item, "restart-recovery"), CancellationToken.None);
+
+        Assert.That(replayed.FinishedAt, Is.Not.Null);
+        Assert.That(replayed.Pending, Is.Zero);
+        Assert.That((await store.GetRunAsync(run, CancellationToken.None))!.FinishedAt, Is.Null);
+        Assert.That((await store.GetItemAsync(item, CancellationToken.None))!.Status, Is.EqualTo("pending"));
+        Assert.That((await store.ReadItemsAsync(replayed.Id, false, 10, CancellationToken.None)).Single(i => i.Kind == "gdelt-archive").ParentItemId, Is.EqualTo(item));
+        Assert.That(handler.Requests, Is.Zero);
+        Assert.That(await ScalarAsync(database, "SELECT COUNT(*) FROM historical_documents"), Is.EqualTo(1));
+    }
+
+    [Test]
     public async Task ImportGdeltDailyAsync_ConflictingLegacyIdentity_QuarantinesRatherThanLinkingToDifferentContent()
     {
         await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionWorkflowTests));

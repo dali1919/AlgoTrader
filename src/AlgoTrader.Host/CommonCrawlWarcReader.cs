@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO.Compression;
 using System.Net;
 using System.Text;
@@ -60,11 +61,11 @@ public sealed class CommonCrawlWarcReader(HttpClient http, string connection, IL
                 {
                     var itemId = await _ingestion.BeginItemAsync(runId, "cc-invalid-capture", "https://data.commoncrawl.org/",
                         JsonSerializer.Serialize(capture), cancellationToken);
-                    await _ingestion.CompleteItemAsync(itemId, "quarantined", exception.GetType().Name, cancellationToken);
+                    await _ingestion.CompleteItemAsync(itemId, "quarantined", HistoricalDocumentAdapters.GetRejectionReason(exception), cancellationToken);
                 }
                 else
                 {
-                    await _adapter.RejectAsync(input, exception.GetType().Name, cancellationToken);
+                    await _adapter.RejectAsync(input, HistoricalDocumentAdapters.GetRejectionReason(exception), cancellationToken);
                 }
                 logger.LogWarning(exception, "WARC extraction failed for {Url}", capture.Url);
                 errors.Add(capture.Url + ": " + exception.GetType().Name);
@@ -99,7 +100,9 @@ public sealed class CommonCrawlWarcReader(HttpClient http, string connection, IL
             }
             await expanded.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
         }
-        var text = ExtractReadableText(ParseHtmlPayload(expanded.ToArray()), maxTextCharacters);
+        var expandedBytes = expanded.ToArray();
+        ValidateWarcIdentity(expandedBytes, capture);
+        var text = ExtractReadableText(ParseHtmlPayload(expandedBytes), maxTextCharacters);
         if (text.Length < 80)
         {
             await _adapter.CompleteAsync(input, "quarantined", "InsufficientReadableText", cancellationToken);
@@ -120,6 +123,28 @@ public sealed class CommonCrawlWarcReader(HttpClient http, string connection, IL
             || uri.UserInfo.Length != 0 || capture.CapturedAt > DateTimeOffset.UtcNow)
         {
             throw new InvalidDataException("Invalid WARC range, path or metadata");
+        }
+    }
+
+    private static void ValidateWarcIdentity(byte[] raw, CrawlCapture capture)
+    {
+        var prefix = Encoding.UTF8.GetString(raw, 0, Math.Min(raw.Length, 20000));
+        var end = prefix.IndexOf("\r\n\r\n", StringComparison.Ordinal);
+        if (end < 0)
+        {
+            throw new InvalidDataException("Missing bounded WARC headers");
+        }
+        var headers = prefix[..end];
+        var targets = Regex.Matches(headers, @"(?im)^WARC-Target-URI:[ \t]*([^\r\n]+)", RegexOptions.None, TimeSpan.FromSeconds(2));
+        var dates = Regex.Matches(headers, @"(?im)^WARC-Date:[ \t]*([^\r\n]+)", RegexOptions.None, TimeSpan.FromSeconds(2));
+        if (targets.Count != 1 || dates.Count != 1
+            || !Uri.TryCreate(targets[0].Groups[1].Value.Trim(), UriKind.Absolute, out var target)
+            || target.AbsoluteUri != new Uri(capture.Url).AbsoluteUri
+            || !DateTimeOffset.TryParse(dates[0].Groups[1].Value.Trim(), CultureInfo.InvariantCulture,
+                DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var recordedAt)
+            || recordedAt.UtcTicks / TimeSpan.TicksPerSecond != capture.CapturedAt.UtcTicks / TimeSpan.TicksPerSecond)
+        {
+            throw new InvalidDataException("WARC target/date does not match the selected index capture");
         }
     }
 

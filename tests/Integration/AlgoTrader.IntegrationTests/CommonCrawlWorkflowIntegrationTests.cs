@@ -43,6 +43,7 @@ public sealed class CommonCrawlWorkflowIntegrationTests
         Assert.That((await store.GetRunAsync(result.RunId!, CancellationToken.None))!.Quarantined, Is.EqualTo(1));
         Assert.That(await adapter.ReadDocumentsAsync(DateTimeOffset.UtcNow, 10, CancellationToken.None), Is.Empty);
         var item = (await store.ReadItemsAsync(result.RunId!, true, 10, CancellationToken.None)).Single();
+        Assert.That(item.Reason, Does.Contain("WARC"));
         Assert.That((await new SqliteDocumentProvenanceStore(database.ConnectionString).GetCaptureAsync(item.CaptureId!, CancellationToken.None))!.RawBytes, Is.EqualTo(bytes));
     }
 

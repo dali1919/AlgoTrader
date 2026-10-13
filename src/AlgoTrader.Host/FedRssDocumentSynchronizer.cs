@@ -85,7 +85,12 @@ public sealed class FedRssDocumentSynchronizer(
                     {
                         skippedItems++;
                         var rejectedId = await _ingestion.BeginItemAsync(_runId, "fed-discovery", feed,
-                            JsonSerializer.Serialize(new { item.Link, item.Published, item.CaptureId }), cancellationToken);
+                            JsonSerializer.Serialize(new
+                            {
+                                item.Link,
+                                item.Published,
+                                item.CaptureId
+                            }), cancellationToken);
                         if (item.CaptureId is not null)
                         {
                             await _ingestion.AttachCaptureAsync(rejectedId, item.CaptureId, cancellationToken);
@@ -196,7 +201,10 @@ public sealed class FedRssDocumentSynchronizer(
         {
             options.Validate();
             await _provenance.InitializeAsync(cancellationToken);
-            _runId = await _ingestion.BeginRunAsync("fed", "backfill", JsonSerializer.Serialize(new { StartYear = startYear }), cancellationToken);
+            _runId = await _ingestion.BeginRunAsync("fed", "backfill", JsonSerializer.Serialize(new
+            {
+                StartYear = startYear
+            }), cancellationToken);
 
             var pendingIndexes = new Queue<string>();
             pendingIndexes.Enqueue("https://www.federalreserve.gov/newsevents/pressreleases.htm");
@@ -584,7 +592,10 @@ public sealed class FedRssDocumentSynchronizer(
         var attemptId = await _provenance.BeginAttemptAsync(sourceUrl, extractor, DateTimeOffset.UtcNow, cancellationToken);
         await _ingestion.BeginItemAsync(_runId ?? throw new InvalidOperationException("No active ingestion run"),
             extractor.EndsWith(":rss", StringComparison.Ordinal) ? "fed-rss" : "fed-fetch", sourceUrl,
-            JsonSerializer.Serialize(new { Extractor = extractor }), cancellationToken, id: attemptId);
+            JsonSerializer.Serialize(new
+            {
+                Extractor = extractor
+            }), cancellationToken, id: attemptId);
         return attemptId;
     }
 

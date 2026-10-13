@@ -44,14 +44,18 @@ public sealed class CommonCrawlIndexImporter(HttpClient http, string connection)
                 }
                 var url = endpoint.AbsoluteUri + "?url=" + Uri.EscapeDataString(target.AbsoluteUri) + "&output=json&filter=status:200";
                 var input = await _fetcher.FetchAsync(runId, "cc-index", url,
-                    JsonSerializer.Serialize(new { Crawl = name.GetString(), Target = target.AbsoluteUri }), ExtractorVersion, cancellationToken);
+                    JsonSerializer.Serialize(new
+                    {
+                        Crawl = name.GetString(),
+                        Target = target.AbsoluteUri
+                    }), ExtractorVersion, cancellationToken);
                 try
                 {
                     captures.AddRange(await ProcessAsync(input, cancellationToken));
                 }
                 catch (Exception exception) when (exception is not OperationCanceledException)
                 {
-                    await _adapter.RejectAsync(input, exception.GetType().Name, cancellationToken);
+                    await _adapter.RejectAsync(input, HistoricalDocumentAdapters.GetRejectionReason(exception), cancellationToken);
                 }
             }
             await _adapter.CompleteAsync(collection, "accepted", null, cancellationToken);
@@ -60,7 +64,7 @@ public sealed class CommonCrawlIndexImporter(HttpClient http, string connection)
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
-            await _adapter.RejectAsync(collection, exception.GetType().Name, cancellationToken);
+            await _adapter.RejectAsync(collection, HistoricalDocumentAdapters.GetRejectionReason(exception), cancellationToken);
             throw;
         }
     }
@@ -86,7 +90,10 @@ public sealed class CommonCrawlIndexImporter(HttpClient http, string connection)
                 throw new InvalidDataException("Index row exceeds limit");
             }
             var rowId = await _ingestion.BeginItemAsync(parent.RunId, "cc-index-row", input.Capture.SourceUrl,
-                JsonSerializer.Serialize(new { RawLine = line }), cancellationToken, input.ItemId);
+                JsonSerializer.Serialize(new
+                {
+                    RawLine = line
+                }), cancellationToken, input.ItemId);
             await _ingestion.AttachCaptureAsync(rowId, input.Capture.Id, cancellationToken);
             CrawlCapture capture;
             try
@@ -105,7 +112,7 @@ public sealed class CommonCrawlIndexImporter(HttpClient http, string connection)
             }
             catch (Exception exception) when (exception is JsonException or InvalidDataException)
             {
-                await _ingestion.CompleteItemAsync(rowId, "quarantined", exception.GetType().Name, cancellationToken);
+                await _ingestion.CompleteItemAsync(rowId, "quarantined", HistoricalDocumentAdapters.GetRejectionReason(exception), cancellationToken);
                 continue;
             }
             await using var db = new SqliteConnection(new SqliteConnectionStringBuilder(connection) { ForeignKeys = true }.ToString());

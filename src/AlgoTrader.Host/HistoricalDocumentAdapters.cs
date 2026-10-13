@@ -69,7 +69,7 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
                 }
                 catch (Exception exception) when (exception is not OperationCanceledException)
                 {
-                    await RejectAsync(input, exception.GetType().Name, cancellationToken);
+                    await RejectAsync(input, GetRejectionReason(exception), cancellationToken);
                     logger.LogWarning(exception, "GDELT daily archive failed {Day}", day);
                     errors.Add($"{day:yyyy-MM-dd}: {exception.GetType().Name}");
                 }
@@ -107,7 +107,11 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
                 throw new InvalidDataException("GDELT row exceeds character limit");
             }
             var rowItem = await _ingestion.BeginItemAsync(runId, "gdelt-row", input.Capture.SourceUrl,
-                JsonSerializer.Serialize(new { Ordinal = ordinal, RawLine = line }), cancellationToken, input.ItemId);
+                JsonSerializer.Serialize(new
+                {
+                    Ordinal = ordinal,
+                    RawLine = line
+                }), cancellationToken, input.ItemId);
             await _ingestion.AttachCaptureAsync(rowItem, input.Capture.Id, cancellationToken);
             var columns = line.Split('\t');
             if (columns.Length < 61 || string.IsNullOrWhiteSpace(columns[0])
@@ -125,7 +129,10 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
             var text = $"actor1:{columns[6]} actor2:{columns[16]} event_code:{columns[26]} goldstein:{columns[30]} mentions:{columns[31]} tone:{columns[34]}";
             try
             {
-                imported += await projection.SaveAsync(input with { ItemId = rowItem }, columns[0], "gdelt-events",
+                imported += await projection.SaveAsync(input with
+                {
+                    ItemId = rowItem
+                }, columns[0], "gdelt-events",
                     source.AbsoluteUri, availableAt, text[..Math.Min(text.Length, 4000)], "GDELT", GdeltExtractor, false, cancellationToken);
             }
             catch (InvalidDataException exception)
@@ -155,6 +162,12 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
 
     internal Task RejectAsync(DocumentArchiveInput input, string reason, CancellationToken cancellationToken) =>
         CompleteAsync(input, "quarantined", reason, cancellationToken);
+
+    internal static string GetRejectionReason(Exception exception)
+    {
+        var reason = exception is InvalidDataException ? exception.Message : exception.GetType().Name;
+        return reason[..Math.Min(reason.Length, 4000)];
+    }
 
     internal static void RequireComplete(DocumentArchiveInput input)
     {

@@ -34,12 +34,16 @@ public sealed class DocumentIngestionReplayService(string connection, Historical
             throw new InvalidOperationException("No complete successful raw input is available; fetch a new source capture.");
         }
         var runId = "replay-" + ContentFingerprint.ComputeSha256Hex(request.ReplayKey);
-        var settings = JsonSerializer.Serialize(new { Request = request, Extractor = original.Kind switch
+        var settings = JsonSerializer.Serialize(new
         {
-            "gdelt-archive" => HistoricalDocumentAdapters.GdeltExtractor,
-            "cc-warc" => CommonCrawlWarcReader.ExtractorVersion,
-            _ => CommonCrawlIndexImporter.ExtractorVersion
-        }});
+            Request = request,
+            Extractor = original.Kind switch
+            {
+                "gdelt-archive" => HistoricalDocumentAdapters.GdeltExtractor,
+                "cc-warc" => CommonCrawlWarcReader.ExtractorVersion,
+                _ => CommonCrawlIndexImporter.ExtractorVersion
+            }
+        });
         await ingestion.BeginRunAsync("document-replay", "raw-replay", settings, cancellationToken, runId);
         var run = (await ingestion.GetRunAsync(runId, cancellationToken))!;
         if (run.FinishedAt.HasValue)
@@ -74,7 +78,7 @@ public sealed class DocumentIngestionReplayService(string connection, Historical
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
-            await adapter.RejectAsync(input, exception.GetType().Name, cancellationToken);
+            await adapter.RejectAsync(input, HistoricalDocumentAdapters.GetRejectionReason(exception), cancellationToken);
         }
         await ingestion.FinishRunAsync(runId, cancellationToken);
         return (await ingestion.GetRunAsync(runId, cancellationToken))!;

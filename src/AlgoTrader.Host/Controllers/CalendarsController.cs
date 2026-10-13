@@ -14,15 +14,25 @@ public sealed class CalendarsController(ITradingCalendarStore store) : Controlle
         try
         {
             await store.SaveAsync(snapshot, cancellationToken);
-            return Ok(new { snapshot.Id, snapshot.CalendarId });
+            return Ok(new
+            {
+                snapshot.Id,
+                snapshot.CalendarId
+            });
         }
         catch (ArgumentException exception)
         {
-            return BadRequest(new { error = exception.Message });
+            return BadRequest(new
+            {
+                error = exception.Message
+            });
         }
         catch (InvalidOperationException exception)
         {
-            return UnprocessableEntity(new { error = exception.Message });
+            return UnprocessableEntity(new
+            {
+                error = exception.Message
+            });
         }
     }
 
@@ -31,7 +41,10 @@ public sealed class CalendarsController(ITradingCalendarStore store) : Controlle
     {
         if (from > to)
         {
-            return BadRequest(new { error = "Invalid calendar window." });
+            return BadRequest(new
+            {
+                error = "Invalid calendar window."
+            });
         }
 
         var snapshot = await store.GetCoveringAsync(calendarId, from, to, cancellationToken);

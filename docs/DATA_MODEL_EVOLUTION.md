@@ -26,3 +26,22 @@ A publication date is not proof that today's retrieved content existed at that d
 Legacy rows are retained. Their capture timestamps provide conservative availability; malformed or absent timestamps must never be guessed. Incomplete extractions do not become research evidence. Versions remain identifiable in stored inputs and input hashes so walk-forward folds can filter availability independently.
 
 This first increment does not claim to complete the remaining instrument, market, training and ingestion migrations.
+
+## Delivered catalog, calendar and price foundations
+
+- Domain records distinguish stable instrument identity, research assets, explicit proxy bindings, dated provider mappings and universe membership. Effective periods use inclusive starts and exclusive ends. Ambiguous overlaps, reused provider symbols, missing references, invalid currencies/time zones and unjustified proxies are rejected.
+- Immutable catalog snapshots have deterministic configuration IDs and are retained in SQLite with relational projections and foreign keys. The default ETF observations are explicitly modeled as approximations; exact index tracking is not asserted. Legacy configurations remain supported with an explicitly unverified identity.
+- Historical requests are partitioned when aliases, bindings or membership change. New imported observations retain stable instrument ID, actual requested provider symbol and catalog version in the revision journal.
+- Research inputs and input hashes include the catalog and the immutable reference calendars used. Changing the catalog changes the input hash without overwriting prior reports.
+- `POST /api/calendars/snapshots` accepts a complete declared calendar: every date must be represented as a session or a closure with a reason. Sessions include UTC opening/closing times, including half days, and must belong to the declared local date. `GET /api/calendars/{calendarId}?from=YYYY-MM-DD&to=YYYY-MM-DD` returns a covering version. Same-day sessions are supported; overnight session calendars require a subsequent extension.
+- Two peer series with the same missing date no longer establish a verified reference calendar. Strict stored research requires a separately supplied covering calendar. The explicit `AllowIncompleteCoverage` option remains available for exploration. No exchange holiday calendar is synthesized or claimed as authoritative from observed prices.
+- Price corrections, provider disagreements and reversions are appended to `market_bar_revisions` with capture ticks and checksums. Identical consecutive observations are not duplicated. The journal and canonical OHLCV writes share a transaction; conflicting same-key batches and nonfinite OHLCV are rejected before data writes. Explicit market purge clears the journal with the canonical projection.
+- New schema components use transactional migrations with component/version/checksum records. Replays are idempotent; changing an applied script is rejected; failed scripts roll back their schema and ledger changes.
+
+## Compatibility and remaining work
+
+Existing `Instruments`, `MarketBars` and close-only historical tables retain their existing keys. Existing data is not silently reidentified, and historical capture timestamps are not invented. The revision journal records new writes; it does not reconstruct unavailable old provider revisions. Adjustment metadata defaults to `Unspecified`, and the canonical writer remains daily-only.
+
+The legacy close-only copy is still separately written; replacing it with a rebuildable projection remains outstanding. A capture timestamp is not proof that a historical adjusted price was available at its bar date. Strict vintage-based price selection and explicit reconstruction/replay policies still need the next validation increment.
+
+Feature-schema/label separation, event/evidence validation lineage, cross-provider ingestion/quarantine, macro-series metadata, remaining storage ports and comprehensive legacy migrations are not claimed as complete by this increment.

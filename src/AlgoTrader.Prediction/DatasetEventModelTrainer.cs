@@ -29,7 +29,9 @@ public static class DatasetEventModelTrainer
         var contentHash = Hash(JsonSerializer.Serialize(canonical));
         var manifest = new ModelDatasetManifest(canonical.Id, contentHash, canonical.FeatureSchema.Id,
             canonical.OutcomeDefinition.Id, canonical.CatalogVersionId, canonical.InstrumentId,
-            canonical.OutcomeDefinition.HorizonDays);
+            canonical.OutcomeDefinition.HorizonDays,
+            canonical.EvidenceLinks?.Select(link => link.Validation.Id).Distinct(StringComparer.Ordinal)
+                .OrderBy(id => id, StringComparer.Ordinal).ToArray());
         return model with
         {
             DatasetManifest = manifest,

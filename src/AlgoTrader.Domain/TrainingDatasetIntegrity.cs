@@ -44,6 +44,7 @@ public static class TrainingDatasetIntegrity
 
         return snapshot with
         {
+            EvidenceLinks = snapshot.EvidenceLinks is null ? null : EventEvidenceIntegrity.ValidateLinks(snapshot),
             FeatureSchema = schema with
             {
                 FeatureNames = schema.FeatureNames!.ToArray()

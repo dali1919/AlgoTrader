@@ -1,0 +1,146 @@
+using AlgoTrader.HostV6;
+using AlgoTrader.Testing;
+using Microsoft.Extensions.Logging.Abstractions;
+
+namespace AlgoTrader.IntegrationTests;
+
+public sealed class ResearchDocumentTemporalIntegrityTests
+{
+    private const string JanuaryStart = "2025-01-01T00:00:00+00:00";
+    private const string FirstCapture = "2025-01-10T00:00:00+00:00";
+    private const string CorrectionCapture = "2025-02-10T00:00:00+00:00";
+    private SqliteTestDatabase _database = null!;
+    private ResearchArchive _archive = null!;
+
+    [SetUp]
+    public async Task SetUpAsync()
+    {
+        _database = SqliteTestDatabase.Create(nameof(ResearchDocumentTemporalIntegrityTests));
+        using var http = new HttpClient();
+        await new HistoricalDocumentAdapters(http, _database.ConnectionString,
+            NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await HistoricalDocumentIntegritySchema.InitializeAsync(_database.ConnectionString, CancellationToken.None);
+        _archive = new ResearchArchive(_database.ConnectionString);
+        await _archive.InitializeAsync(CancellationToken.None);
+    }
+
+    [TearDown]
+    public async Task TearDownAsync() => await _database.DisposeAsync();
+
+    [Test]
+    public async Task ReadWindowAsync_CorrectionAfterCutoffReturnsOriginalVersion()
+    {
+        await SeedDocumentAsync(CorrectionCapture);
+        await SeedVersionAsync("original-hash", FirstCapture, "Original inflation statement", "complete");
+        await SeedVersionAsync("corrected-hash", CorrectionCapture, "Corrected future inflation statement", "complete");
+
+        var result = await ReadAsync("2025-01-20T00:00:00+00:00");
+
+        Assert.That(result.Documents, Has.Length.EqualTo(1));
+        Assert.That(result.Documents[0].Text, Is.EqualTo("Original inflation statement"));
+        Assert.That(result.Documents[0].FirstSeenAt, Is.EqualTo(DateTimeOffset.Parse(FirstCapture)));
+    }
+
+    [Test]
+    public async Task ReadWindowAsync_BeforeFirstCaptureDoesNotBackdateModernText()
+    {
+        await SeedDocumentAsync(CorrectionCapture);
+        await SeedVersionAsync("original-hash", FirstCapture, "Original inflation statement", "complete");
+
+        var result = await ReadAsync("2025-01-09T23:59:59+00:00");
+
+        Assert.That(result.Documents, Is.Empty);
+        Assert.That(result.Coverage.Available, Is.Zero);
+    }
+
+    [Test]
+    public async Task ReadWindowAsync_AfterCorrectionRetainsVersionsForFoldLocalAvailability()
+    {
+        await SeedDocumentAsync(CorrectionCapture);
+        await SeedVersionAsync("original-hash", FirstCapture, "Original inflation statement", "complete");
+        await SeedVersionAsync("corrected-hash", CorrectionCapture, "Corrected future inflation statement", "complete");
+
+        var result = await ReadAsync("2025-02-20T00:00:00+00:00");
+
+        Assert.That(result.Documents, Has.Length.EqualTo(2));
+        Assert.That(result.Documents.Select(document => document.Id).Distinct(), Has.Count.EqualTo(2));
+        Assert.That(result.Documents.Select(document => document.Text),
+            Is.EqualTo(new[] { "Original inflation statement", "Corrected future inflation statement" }));
+    }
+
+    [TestCase("partial")]
+    [TestCase("failed")]
+    [TestCase("landing_page_only")]
+    public async Task ReadWindowAsync_IncompleteExtractionDoesNotBecomeResearchEvidence(string status)
+    {
+        await SeedDocumentAsync(CorrectionCapture);
+        await SeedVersionAsync("bad-hash", FirstCapture, "Truncated inflation statement", status);
+
+        var result = await ReadAsync("2025-02-20T00:00:00+00:00");
+
+        Assert.That(result.Documents, Is.Empty);
+    }
+
+    [Test]
+    public async Task ReadWindowAsync_OffsetCaptureUsesInstantAndIncludesExactBoundary()
+    {
+        const string capture = "2025-01-10T01:00:00+02:00";
+        await SeedDocumentAsync(CorrectionCapture);
+        await SeedVersionAsync("offset-hash", capture, "Original inflation statement", "complete");
+
+        var before = await ReadAsync("2025-01-09T22:59:59+00:00");
+        var boundary = await ReadAsync("2025-01-09T23:00:00+00:00");
+
+        Assert.That(before.Documents, Is.Empty);
+        Assert.That(boundary.Documents, Has.Length.EqualTo(1));
+        Assert.That(boundary.Documents[0].FirstSeenAt, Is.EqualTo(DateTimeOffset.Parse(capture)));
+    }
+
+    [Test]
+    public async Task ReadWindowAsync_LegacyDocumentWithoutVersionUsesCollectionBound()
+    {
+        await SeedDocumentAsync(CorrectionCapture);
+
+        var before = await ReadAsync("2025-01-20T00:00:00+00:00");
+        var after = await ReadAsync("2025-02-20T00:00:00+00:00");
+
+        Assert.That(before.Documents, Is.Empty);
+        Assert.That(after.Documents, Has.Length.EqualTo(1));
+        Assert.That(after.Documents[0].FirstSeenAt, Is.EqualTo(DateTimeOffset.Parse(CorrectionCapture)));
+    }
+
+    private Task<ArchiveDataset> ReadAsync(string cutoff) =>
+        _archive.ReadWindowAsync(DateTimeOffset.Parse(JanuaryStart), DateTimeOffset.Parse(cutoff), 100, CancellationToken.None);
+
+    private async Task SeedDocumentAsync(string collectedAt)
+    {
+        await using var db = await _database.OpenConnectionAsync();
+        await using var command = db.CreateCommand();
+        command.CommandText = """
+            INSERT INTO historical_documents(
+                id, provider, source_url, published_at, first_available_at, discovered_at,
+                text, publisher, extraction_status, retrieved_at)
+            VALUES('fed-document', 'fed-rss', 'https://example.org/fed', $published, $published,
+                $collected, 'Current corrected inflation statement', 'Federal Reserve', 'complete', $collected);
+            """;
+        command.Parameters.AddWithValue("$published", JanuaryStart);
+        command.Parameters.AddWithValue("$collected", collectedAt);
+        await command.ExecuteNonQueryAsync();
+    }
+
+    private async Task SeedVersionAsync(string hash, string capturedAt, string text, string status)
+    {
+        await using var db = await _database.OpenConnectionAsync();
+        await using var command = db.CreateCommand();
+        command.CommandText = """
+            INSERT INTO historical_document_versions(
+                document_id, content_hash, captured_at, extractor_version, extraction_status, text)
+            VALUES('fed-document', $hash, $captured, 'integration-fixture', $status, $text);
+            """;
+        command.Parameters.AddWithValue("$hash", hash);
+        command.Parameters.AddWithValue("$captured", capturedAt);
+        command.Parameters.AddWithValue("$status", status);
+        command.Parameters.AddWithValue("$text", text);
+        await command.ExecuteNonQueryAsync();
+    }
+}

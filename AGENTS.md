@@ -66,6 +66,9 @@
 - Never log secrets or sensitive data.
 
 ## Tests and verification
+- Apply TDD to every behavior change: write a meaningful failing test first, verify the failure, implement the smallest correction, then refactor with the tests passing. Record the red and green checks in the PR.
+- Maintain at least 80% global production C# line coverage and 80% changed-source line coverage. Keep both CI gates blocking; do not narrow the denominator, exclude production projects, or weaken assertions to meet the thresholds.
+- Prioritize financial boundary cases, point-in-time availability, data quality and integrity, and end-to-end workflows using real isolated test databases. Mock external network services, not database IO.
 - Use NUnit and the existing testing tools.
 - Name tests MethodName_Scenario_ExpectedResult.
 - Organize tests into Arrange / Act / Assert sections separated by blank lines.
@@ -73,3 +76,4 @@
 - From the appropriate directory, run dotnet build for the solution and dotnet test for the affected test projects.
 - Use explicit solution or project paths when multiple solutions or projects exist.
 - Never report a check as successful unless it was actually run.
+

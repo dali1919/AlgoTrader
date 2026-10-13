@@ -83,7 +83,7 @@ public sealed class MarketCoverageEvaluatorTests
 
         Assert.That(result.Select(item => item.Symbol), Is.EqualTo(new[] { "EURO", "QQQ", "SPY" }));
         var spy = result.Single(item => item.Symbol == "SPY");
-        Assert.That(spy.ExpectedFrom, Is.EqualTo(new DateOnly(2026, 10, 4)));
+        Assert.That(spy.RequestedFrom, Is.EqualTo(new DateOnly(2026, 10, 4)));
         Assert.That(spy.ExpectedSessions, Is.EqualTo(1));
         Assert.That(spy.IsComplete, Is.True);
         Assert.That(result.Single(item => item.Symbol == "EURO").HasReferenceCalendar, Is.False);

@@ -13,7 +13,7 @@ public sealed class HostServiceRegistrationIntegrationTests
     [Test]
     public async Task RegisterAsync_ResolvesStoredDiscoveryWorkflowFromConfiguredSqliteServices()
     {
-        await using var database = SqliteTestDatabase.Create("HostServiceRegistration");
+        await using var database = SqliteTestDatabase.Create($"HostServiceRegistration/{Guid.NewGuid():N}");
         var builder = WebApplication.CreateBuilder();
         builder.Configuration["Research:DatabasePath"] = database.DatabasePath;
 

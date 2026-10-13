@@ -48,14 +48,19 @@ public sealed class PredictionSqliteStore(string connection)
         var url = cmd.Parameters.Add("$url", SqliteType.Text);
         foreach (var row in rows)
         {
-            if (string.IsNullOrWhiteSpace(row.EventId) || row.EventId.Length > 150 || row.EventCategory.Length > 100 || row.Features.Length is < 1 or > 128 || row.Features.Any(v => !double.IsFinite(v)) || row.OutcomeKnownAt < row.AsOf)
+            if (string.IsNullOrWhiteSpace(row.EventId) || row.EventId.Length > 150 ||
+                string.IsNullOrWhiteSpace(row.EventCategory) || row.EventCategory.Length > 100 ||
+                row.Features is null || row.Features.Length is < 1 or > 128 ||
+                row.Features.Any(value => !double.IsFinite(value)) ||
+                row.ForwardAbnormalReturn is { } forwardReturn && !double.IsFinite(forwardReturn) ||
+                row.OutcomeKnownAt < row.AsOf)
             {
                 throw new ArgumentException("Invalid training row");
             }
 
             id.Value = row.EventId;
-            asof.Value = row.AsOf.ToString("O");
-            known.Value = row.OutcomeKnownAt.ToString("O");
+            asof.Value = row.AsOf.ToUniversalTime().ToString("O");
+            known.Value = row.OutcomeKnownAt.ToUniversalTime().ToString("O");
             cat.Value = row.EventCategory;
             features.Value = JsonSerializer.Serialize(row.Features);
             occurred.Value = row.EventOccurred ? 1 : 0;
@@ -76,7 +81,7 @@ public sealed class PredictionSqliteStore(string connection)
         await using var cmd = db.CreateCommand();
         cmd.CommandText = "SELECT event_id,as_of,outcome_known_at,category,features_json,occurred,forward_return,evidence_url FROM ai_training_rows WHERE category=$cat AND outcome_known_at<=$cutoff ORDER BY as_of,event_id LIMIT 100000";
         cmd.Parameters.AddWithValue("$cat", category);
-        cmd.Parameters.AddWithValue("$cutoff", cutoff.ToString("O"));
+        cmd.Parameters.AddWithValue("$cutoff", cutoff.ToUniversalTime().ToString("O"));
         await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
         while (await r.ReadAsync(cancellationToken))
         {
@@ -125,3 +130,4 @@ public sealed class PredictionSqliteStore(string connection)
         await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 }
+

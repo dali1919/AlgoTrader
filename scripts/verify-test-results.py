@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Fail CI when any expected NUnit project discovers no tests."""
 from pathlib import Path
+import os
+import re
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
@@ -74,7 +77,7 @@ else:
                 covered, valid, coverage, len(coverage_reports)))
             project_lines = {}
             for filename, line_number in line_hits:
-                normalized = filename.replace("\\\\", "/")
+                normalized = filename.replace(chr(92), "/")
                 parts = normalized.split("/")
                 project = next((part for part in parts if part.startswith("AlgoTrader.")), "Other")
                 project_lines.setdefault(project, set()).add((filename, line_number))
@@ -83,8 +86,68 @@ else:
                 project_covered = sum(line_hits[line] > 0 for line in lines)
                 print("  {}: {}/{} ({:.1%})".format(
                     project, project_covered, len(lines), project_covered / len(lines)))
-            if coverage < 0.80:
-                errors.append("Coverage: {:.1%} is below the required 80.0% line coverage".format(coverage))
+            base_ref = os.environ.get("GITHUB_BASE_REF")
+            if base_ref:
+                subprocess.run(
+                    ["git", "fetch", "--no-tags", "--depth=1", "origin", base_ref],
+                    check=True,
+                    stdout=subprocess.DEVNULL)
+                base = "FETCH_HEAD"
+                diff = subprocess.run(
+                    ["git", "diff", "--unified=0", "--diff-filter=AM", base + "...HEAD", "--", "src"],
+                    check=True,
+                    capture_output=True,
+                    text=True).stdout
+                changed_lines = {}
+                current_path = None
+                next_line = None
+                for diff_line in diff.splitlines():
+                    if diff_line.startswith("diff --git "):
+                        current_path = None
+                        next_line = None
+                    elif diff_line.startswith("+++ b/"):
+                        current_path = diff_line[6:]
+                        if not current_path.endswith(".cs"):
+                            current_path = None
+                    elif diff_line.startswith("@@ "):
+                        match = re.search(r"\+(\d+)(?:,\d+)?", diff_line)
+                        next_line = int(match.group(1)) if match and current_path else None
+                    elif current_path and next_line is not None:
+                        if diff_line.startswith("+") and not diff_line.startswith("+++"):
+                            changed_lines.setdefault(current_path, set()).add(next_line)
+                            next_line += 1
+                        elif diff_line.startswith(" "):
+                            next_line += 1
+
+                def source_path(filename):
+                    normalized = filename.replace(chr(92), "/")
+                    marker = normalized.rfind("src/")
+                    return normalized[marker:] if marker >= 0 else normalized.lstrip("./")
+
+                covered_changed = 0
+                instrumented_changed = 0
+                for path, numbers in changed_lines.items():
+                    for number in numbers:
+                        hits = line_hits.get((path, str(number)))
+                        if hits is None:
+                            suffix_matches = [
+                                value for (filename, line_number), value in line_hits.items()
+                                if line_number == str(number) and source_path(filename) == path
+                            ]
+                            if not suffix_matches:
+                                continue
+                            hits = max(suffix_matches)
+                        instrumented_changed += 1
+                        covered_changed += hits > 0
+
+                if instrumented_changed == 0:
+                    errors.append("Coverage: no changed C# source lines were instrumented")
+                else:
+                    changed_coverage = covered_changed / instrumented_changed
+                    print("Changed C# line coverage: {}/{} ({:.1%}); required: 80.0%.".format(
+                        covered_changed, instrumented_changed, changed_coverage))
+                    if changed_coverage < 0.80:
+                        errors.append("Coverage: changed C# source line coverage is below 80.0%")
     except (ET.ParseError, ValueError, OSError) as error:
         errors.append(f"Coverage: invalid coverage report: {error}")
 

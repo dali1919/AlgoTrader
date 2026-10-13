@@ -1,4 +1,6 @@
 using AlgoTrader.HostV6;
+using AlgoTrader.Host.Controllers;
+using Microsoft.AspNetCore.Mvc;
 using AlgoTrader.Infrastructure;
 using AlgoTrader.MarketData;
 using AlgoTrader.Testing;
@@ -11,6 +13,117 @@ namespace AlgoTrader.IntegrationTests;
 
 public sealed class StoredDiscoveryValidationIntegrationTests
 {
+    [Test]
+    public async Task RunFromStoredDataAsync_ExplicitExploratoryOptInPersistsUnverifiableCoverage()
+    {
+        await using var database = SqliteTestDatabase.Create("ExploratoryDiscoveryCoverage");
+        var dbOptions = new DbContextOptionsBuilder<TradingDbContext>()
+            .UseSqlite(database.ConnectionString)
+            .Options;
+        await using (var db = new TradingDbContext(dbOptions))
+        {
+            await DatabaseBootstrap.InitializeAsync(db, CancellationToken.None);
+        }
+
+        var cutoff = DateTimeOffset.UtcNow.AddMinutes(-1);
+        var symbol = "SPX";
+        var observedAt = new DateTimeOffset(
+            DateOnly.FromDateTime(cutoff.UtcDateTime).AddDays(-2).ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc),
+            TimeSpan.Zero);
+        var repository = new AdoMarketBarRepository(
+            database.ConnectionString,
+            NullLogger<AdoMarketBarRepository>.Instance);
+        await repository.InsertMissingAsync(
+            [new MarketBarInput(symbol, observedAt, 100, 100, 100, 100, 1000, "IntegrationFixture")],
+            CancellationToken.None);
+
+        var adapters = new HistoricalDocumentAdapters(
+            new HttpClient(),
+            database.ConnectionString,
+            NullLogger<HistoricalDocumentAdapters>.Instance);
+        await adapters.InitializeAsync(CancellationToken.None);
+        var archive = new ResearchArchive(database.ConnectionString);
+        await archive.InitializeAsync(CancellationToken.None);
+        var asset = new MarketDataAsset(
+            symbol, "S&P 500 proxy", "USD", "US", "ETF", new Dictionary<string, string>(), "US_ETF");
+        var runner = new DiscoveryOrchestrator(
+            archive,
+            database.ConnectionString,
+            new DataHubOptions { MaxAssets = 1 },
+            repository,
+            [asset]);
+
+        var action = await new DiscoveryController(runner).RunFromStoredDataAsync(
+            new StoredDiscoveryTrainRequest(
+                [symbol],
+                DateOnly.FromDateTime(cutoff.UtcDateTime).AddDays(-10),
+                cutoff,
+                AllowIncompleteCoverage: true),
+            CancellationToken.None);
+
+        Assert.That(action, Is.TypeOf<OkObjectResult>());
+        var result = (DiscoveryTrainResponse)((OkObjectResult)action).Value!;
+        Assert.That(result.MarketCoverage!.Single().HasReferenceCalendar, Is.False);
+        Assert.That(result.Warnings, Does.Contain(
+            "No peer symbol shares this calendar; internal missing sessions cannot be verified."));
+        Assert.That(await runner.GetReportAsync(result.RunId, CancellationToken.None), Is.Not.Null);
+    }
+
+    [Test]
+    public async Task RunFromStoredDataAsync_MapsInvalidRequestToBadRequest()
+    {
+        var runner = new DiscoveryOrchestrator(
+            new ResearchArchive("Data Source=:memory:"),
+            "Data Source=:memory:",
+            new DataHubOptions(),
+            new AdoMarketBarRepository("Data Source=:memory:", NullLogger<AdoMarketBarRepository>.Instance),
+            Array.Empty<MarketDataAsset>());
+        var cutoff = DateTimeOffset.UtcNow.AddMinutes(-1);
+
+        var action = await new DiscoveryController(runner).RunFromStoredDataAsync(
+            new StoredDiscoveryTrainRequest([], DateOnly.FromDateTime(cutoff.UtcDateTime).AddDays(-2), cutoff),
+            CancellationToken.None);
+
+        Assert.That(action, Is.TypeOf<BadRequestObjectResult>());
+    }
+
+    [Test]
+    public async Task RunFromStoredDataAsync_RejectsUnverifiableCoverageUnlessExplicitlyAllowed()
+    {
+        await using var database = SqliteTestDatabase.Create("UnverifiableDiscoveryCoverage");
+        var dbOptions = new DbContextOptionsBuilder<TradingDbContext>()
+            .UseSqlite(database.ConnectionString)
+            .Options;
+        await using (var db = new TradingDbContext(dbOptions))
+        {
+            await DatabaseBootstrap.InitializeAsync(db, CancellationToken.None);
+        }
+
+        var asset = new MarketDataAsset(
+            "SPX",
+            "S&P 500 proxy",
+            "USD",
+            "US",
+            "ETF",
+            new Dictionary<string, string>(),
+            "US_ETF");
+        var runner = new DiscoveryOrchestrator(
+            new ResearchArchive(database.ConnectionString),
+            database.ConnectionString,
+            new DataHubOptions { MaxAssets = 1 },
+            new AdoMarketBarRepository(database.ConnectionString, NullLogger<AdoMarketBarRepository>.Instance),
+            new[] { asset });
+        var cutoff = DateTimeOffset.UtcNow.AddMinutes(-1);
+        var action = await new DiscoveryController(runner).RunFromStoredDataAsync(
+            new StoredDiscoveryTrainRequest(
+                ["SPX"],
+                DateOnly.FromDateTime(cutoff.UtcDateTime).AddDays(-10),
+                cutoff),
+            CancellationToken.None);
+
+        Assert.That(action, Is.TypeOf<UnprocessableEntityObjectResult>());
+    }
+
     [Test]
     public async Task RunFromStoredDataAsync_ReadsSqliteInputsAndPersistsReproducibleValidation()
     {
@@ -82,9 +195,11 @@ public sealed class StoredDiscoveryValidationIntegrationTests
             repository,
             assets);
 
-        var result = await runner.RunFromStoredDataAsync(
+        var action = await new DiscoveryController(runner).RunFromStoredDataAsync(
             new StoredDiscoveryTrainRequest(symbols, DateOnly.FromDateTime(sessions[0]), cutoff),
             CancellationToken.None);
+        Assert.That(action, Is.TypeOf<OkObjectResult>());
+        var result = (DiscoveryTrainResponse)((OkObjectResult)action).Value!;
         var persisted = await runner.GetReportAsync(result.RunId, CancellationToken.None);
 
         Assert.That(result.Documents, Is.EqualTo(1));

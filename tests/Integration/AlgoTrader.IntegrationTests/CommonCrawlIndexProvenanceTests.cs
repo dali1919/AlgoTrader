@@ -1,4 +1,3 @@
-using System.Net;
 using System.Text;
 using System.Text.Json;
 using AlgoTrader.HostV6;
@@ -21,7 +20,7 @@ public sealed class CommonCrawlIndexProvenanceTests
             url = "https://example.org/policy", timestamp = "20200102000000", status = "200",
             offset = "100", length = "500", digest = "digest", filename = "crawl-data/CC-MAIN-2020/policy.warc.gz"
         });
-        using var http = new HttpClient(new IndexHandler(row + "\nnot-json\n", missing));
+        using var http = new HttpClient(new CommonCrawlIndexResponseHandler(row + "\nnot-json\n", missing));
         var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
 
@@ -57,7 +56,7 @@ public sealed class CommonCrawlIndexProvenanceTests
     public async Task FetchAsync_PartialAndTransportFailure_RetainsEvidenceWithoutInventingCompleteBytes()
     {
         await using var database = SqliteTestDatabase.Create(nameof(CommonCrawlIndexProvenanceTests));
-        using var http = new HttpClient(new IndexHandler("partial", false));
+        using var http = new HttpClient(new CommonCrawlIndexResponseHandler("partial", false));
         var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
         var store = new SqliteDocumentIngestionStore(database.ConnectionString);
@@ -74,20 +73,4 @@ public sealed class CommonCrawlIndexProvenanceTests
         Assert.That((await store.GetRunAsync(runId, CancellationToken.None))!.Pending, Is.EqualTo(2));
     }
 
-    private sealed class IndexHandler(string rows, bool missing) : HttpMessageHandler
-    {
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
-        {
-            var path = request.RequestUri!.AbsolutePath;
-            if (path == "/fail")
-            {
-                throw new HttpRequestException("Fixture transport failure");
-            }
-            var status = path == "/partial" ? HttpStatusCode.PartialContent : missing && path != "/collinfo.json" ? HttpStatusCode.NotFound : HttpStatusCode.OK;
-            var body = path == "/collinfo.json"
-                ? "[{\"id\":\"CC-MAIN-2020\",\"cdx-api\":\"https://index.commoncrawl.org/CC-MAIN-2020-index\"},{\"id\":\"unsafe\",\"cdx-api\":\"https://example.org/index\"}]"
-                : rows;
-            return Task.FromResult(new HttpResponseMessage(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") });
-        }
-    }
 }

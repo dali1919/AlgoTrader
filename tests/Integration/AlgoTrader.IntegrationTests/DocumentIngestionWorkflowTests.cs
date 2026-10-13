@@ -1,5 +1,4 @@
 using System.IO.Compression;
-using System.Net;
 using System.Text;
 using AlgoTrader.HostV6;
 using AlgoTrader.Domain;
@@ -19,7 +18,7 @@ public sealed class DocumentIngestionWorkflowTests
     public async Task ReplayAsync_InterruptedCapturedInputAfterRestart_PreservesOriginalPendingStateAndRecoversOffline()
     {
         await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionWorkflowTests));
-        var handler = new ResponseHandler(CreateArchive(1));
+        var handler = new DocumentIngestionResponseHandler(CreateArchive(1));
         using var http = new HttpClient(handler);
         var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
@@ -51,7 +50,7 @@ public sealed class DocumentIngestionWorkflowTests
     public async Task ImportGdeltDailyAsync_ConflictingLegacyIdentity_QuarantinesRatherThanLinkingToDifferentContent()
     {
         await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionWorkflowTests));
-        var handler = new ResponseHandler(CreateArchive(1, "Original actor"));
+        var handler = new DocumentIngestionResponseHandler(CreateArchive(1, "Original actor"));
         using var http = new HttpClient(handler);
         var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
@@ -72,7 +71,7 @@ public sealed class DocumentIngestionWorkflowTests
     public async Task CompleteInTransactionAsync_QuarantinedItem_RejectsOutputPublication()
     {
         await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionWorkflowTests));
-        using var http = new HttpClient(new ResponseHandler(CreateArchive(1)));
+        using var http = new HttpClient(new DocumentIngestionResponseHandler(CreateArchive(1)));
         var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
         var store = new SqliteDocumentIngestionStore(database.ConnectionString);
@@ -92,7 +91,7 @@ public sealed class DocumentIngestionWorkflowTests
     public async Task ReplayAsync_CappedArchiveAfterRestart_UsesStoredBytesAndIsIdempotent()
     {
         await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionWorkflowTests));
-        var handler = new ResponseHandler(CreateArchive(2));
+        var handler = new DocumentIngestionResponseHandler(CreateArchive(2));
         using var http = new HttpClient(handler);
         var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
@@ -167,7 +166,7 @@ public sealed class DocumentIngestionWorkflowTests
             writer.WriteLine("invalid raw row");
         }
         var bytes = buffer.ToArray();
-        using var http = new HttpClient(new ResponseHandler(bytes));
+        using var http = new HttpClient(new DocumentIngestionResponseHandler(bytes));
         var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString,
             NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
@@ -189,7 +188,7 @@ public sealed class DocumentIngestionWorkflowTests
     public async Task ImportGdeltDailyAsync_InvalidArchive_RetainsRawCaptureAndFailedOutcome()
     {
         await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionWorkflowTests));
-        using var http = new HttpClient(new ResponseHandler(Encoding.UTF8.GetBytes("not a ZIP")));
+        using var http = new HttpClient(new DocumentIngestionResponseHandler(Encoding.UTF8.GetBytes("not a ZIP")));
         var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString,
             NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
@@ -217,15 +216,4 @@ public sealed class DocumentIngestionWorkflowTests
         return Convert.ToInt64(await command.ExecuteScalarAsync());
     }
 
-    private sealed class ResponseHandler(byte[] bytes) : HttpMessageHandler
-    {
-        public int Requests { get; private set; }
-        public byte[] Payload { get; set; } = bytes;
-
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
-        {
-            Requests++;
-            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(Payload) });
-        }
-    }
 }

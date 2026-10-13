@@ -2,13 +2,74 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using AlgoTrader.Prediction;
+using AlgoTrader.MarketData;
+using AlgoTrader.Infrastructure;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
 
-public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connection, AlgoTrader.HostV6.DataHubOptions universe)
+public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connection, AlgoTrader.HostV6.DataHubOptions universe, AdoMarketBarRepository marketRepository, IReadOnlyList<MarketDataAsset> assets)
 {
-    public async Task<DiscoveryTrainResponse> RunAsync(DiscoveryTrainRequest request, CancellationToken cancellationToken)
+    public async Task<DiscoveryTrainResponse> RunFromStoredDataAsync(
+        StoredDiscoveryTrainRequest request,
+        CancellationToken cancellationToken)
+    {
+        if (request.From >= DateOnly.FromDateTime(request.Cutoff.UtcDateTime)
+            || request.Cutoff > DateTimeOffset.UtcNow
+            || request.Symbols.Length is < 1 or > 500
+            || request.Symbols.Distinct(StringComparer.OrdinalIgnoreCase).Count() != request.Symbols.Length)
+        {
+            throw new ArgumentException("Invalid stored-data validation window or symbol list.");
+        }
+
+        var configured = assets.ToDictionary(asset => asset.Id, StringComparer.OrdinalIgnoreCase);
+        if (request.Symbols.Any(symbol => !configured.ContainsKey(symbol)))
+        {
+            throw new ArgumentException("All symbols must belong to the configured market universe.");
+        }
+
+        var symbols = request.Symbols.Select(symbol => configured[symbol].Id).ToArray();
+        var market = new List<MarketObservation>();
+        foreach (var symbol in symbols)
+        {
+            var bars = await marketRepository.ReadAsync(
+                symbol,
+                request.From.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc),
+                request.Cutoff,
+                100_000,
+                cancellationToken);
+            market.AddRange(bars.Select(bar => new MarketObservation(
+                bar.Symbol,
+                bar.TimestampUtc,
+                bar.Close)));
+        }
+
+        var boundaries = await marketRepository.GetCoverageAsync(symbols, cancellationToken);
+        var endDate = DateOnly.FromDateTime(request.Cutoff.UtcDateTime);
+        var sessions = await marketRepository.GetSessionDatesAsync(
+            symbols,
+            request.From,
+            endDate,
+            cancellationToken);
+        var coverage = MarketCoverageEvaluator.Evaluate(
+            symbols.Select(symbol => configured[symbol]).ToArray(),
+            sessions,
+            boundaries,
+            request.From,
+            endDate);
+        if (!request.AllowIncompleteCoverage && coverage.Any(item => !item.IsComplete || !item.HasReferenceCalendar))
+        {
+            throw new InvalidOperationException(
+                "Stored market data is incomplete or cannot be verified. Set AllowIncompleteCoverage only for exploratory runs.");
+        }
+
+        return await RunAsync(
+            new DiscoveryTrainRequest(market.ToArray(), request.Cutoff, request.Settings, request.MaximumDocuments),
+            cancellationToken,
+            coverage);
+    }
+
+    public async Task<DiscoveryTrainResponse> RunAsync(DiscoveryTrainRequest request, CancellationToken cancellationToken, MarketAssetCoverage[]? marketCoverage = null)
     {
         if (request.Cutoff > DateTimeOffset.UtcNow || request.MaximumDocuments is < 1 or > 10000 || request.Market.Length is < 1 or > 500000 || request.Market.Select(x => x.Symbol).Distinct(StringComparer.OrdinalIgnoreCase).Count() > universe.MaxAssets)
         {
@@ -55,12 +116,16 @@ public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connec
                 InputHash = inputHash,
                 Settings = effectiveSettings,
                 Coverage = dataset.Coverage,
+                MarketCoverage = marketCoverage,
                 Inputs = JsonSerializer.Deserialize<JsonElement>(inputJson)
             }));
             await cmd.ExecuteNonQueryAsync(cancellationToken);
         }
 
-        return new(runId, docs.Length, clusters.Length, clusters.Count(c => c.Corroborated), report.PhaseA.Discovery.Shocks.Length, report.PhaseB.Length, report.Validation, new[] { "Corroboration means multiple publisher labels, not factual verification.", "Historical GDELT metadata is not original article text; snapshot timestamps are conservative.", "Model quality and trading profitability require independent real-data validation.", dataset.Coverage.Truncated ? "Document cap reached: stratified monthly sample; not complete coverage." : "All eligible documents in the requested window selected." }, dataset.Coverage, inputHash);
+        var warnings = new[] { "Corroboration means multiple publisher labels, not factual verification.", "Historical GDELT metadata is not original article text; snapshot timestamps are conservative.", "Model quality and trading profitability require independent real-data validation.", dataset.Coverage.Truncated ? "Document cap reached: stratified monthly sample; not complete coverage." : "All eligible documents in the requested window selected." }
+            .Concat(marketCoverage?.SelectMany(item => item.Warnings).Distinct(StringComparer.Ordinal) ?? Enumerable.Empty<string>())
+            .ToArray();
+        return new(runId, docs.Length, clusters.Length, clusters.Count(c => c.Corroborated), report.PhaseA.Discovery.Shocks.Length, report.PhaseB.Length, report.Validation, warnings, dataset.Coverage, inputHash, marketCoverage);
     }
 
     public async Task<string?> GetReportAsync(string id, CancellationToken cancellationToken)

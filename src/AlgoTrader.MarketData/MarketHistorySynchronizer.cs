@@ -28,14 +28,16 @@ public sealed class MarketHistorySynchronizer(
         {
             var targetDate = DateOnly.FromDateTime(DateTime.UtcNow.Date.AddDays(-1));
             var symbolIds = assets.Select(asset => asset.Id).ToArray();
-            var coverage = await marketRepository.GetCoverageAsync(symbolIds, cancellationToken);
+            var coverageState = await ReadCoverageAsync(targetDate, cancellationToken);
+            var coverage = coverageState.Boundaries;
+            var coverageReport = coverageState.Coverage;
             var pendingAssets = assets
-                .Where(asset => NeedsHistory(asset.Id, coverage, targetDate))
+                .Where(asset => NeedsHistory(asset.Id, coverage, coverageReport, targetDate))
                 .ToList();
 
             if (pendingAssets.Count == 0)
             {
-                return new MarketHistorySyncResult(0, 0, 0, [], []);
+                return new MarketHistorySyncResult(0, 0, 0, [], [], coverageReport);
             }
 
             var providersUsed = new List<string>();
@@ -62,7 +64,7 @@ public sealed class MarketHistorySynchronizer(
                 try
                 {
                     var earliestRequiredDate = mappedAssets
-                        .Select(asset => GetRequiredStart(asset.Id, coverage))
+                        .Select(asset => GetRequiredStart(asset, coverage, coverageReport))
                         .Min();
                     var response = await provider.GetDailyBarsAsync(
                         new MarketHistoryRequest(mappedAssets, earliestRequiredDate, targetDate),
@@ -82,8 +84,11 @@ public sealed class MarketHistorySynchronizer(
                         providersUsed.Add(provider.Name);
                     }
 
-                    coverage = await marketRepository.GetCoverageAsync(symbolIds, cancellationToken);
-                    pendingAssets.RemoveAll(asset => !NeedsHistory(asset.Id, coverage, targetDate));
+                    coverageState = await ReadCoverageAsync(targetDate, cancellationToken);
+                    coverage = coverageState.Boundaries;
+                    coverageReport = coverageState.Coverage;
+                    pendingAssets.RemoveAll(asset =>
+                        !NeedsHistory(asset.Id, coverage, coverageReport, targetDate));
                     if (pendingAssets.Count > 0)
                     {
                         errors.Add(
@@ -108,12 +113,16 @@ public sealed class MarketHistorySynchronizer(
                     string.Join(", ", pendingAssets.Select(asset => asset.Id)));
             }
 
+            coverageState = await ReadCoverageAsync(targetDate, cancellationToken);
+            coverageReport = coverageState.Coverage;
+
             return new MarketHistorySyncResult(
                 processedBars,
                 newlyAddedRows,
                 newlyAddedHistoricalRows,
                 providersUsed.Distinct(StringComparer.OrdinalIgnoreCase).ToArray(),
-                errors.ToArray());
+                errors.ToArray(),
+                coverageReport);
         }
         finally
         {
@@ -121,37 +130,79 @@ public sealed class MarketHistorySynchronizer(
         }
     }
 
+    private async Task<(
+        IReadOnlyDictionary<string, MarketBarCoverage> Boundaries,
+        MarketAssetCoverage[] Coverage)> ReadCoverageAsync(
+        DateOnly targetDate,
+        CancellationToken cancellationToken)
+    {
+        var symbols = assets.Select(asset => asset.Id).ToArray();
+        var boundaries = await marketRepository.GetCoverageAsync(symbols, cancellationToken);
+        var sessionDates = await marketRepository.GetSessionDatesAsync(
+            symbols,
+            initialHistoryStart,
+            targetDate,
+            cancellationToken);
+        var coverage = MarketCoverageEvaluator.Evaluate(
+            assets,
+            sessionDates,
+            boundaries,
+            initialHistoryStart,
+            targetDate);
+
+        return (boundaries, coverage);
+    }
+
     private bool NeedsHistory(
         string assetId,
-        IReadOnlyDictionary<string, MarketBarCoverage> coverage,
+        IReadOnlyDictionary<string, MarketBarCoverage> boundaries,
+        IReadOnlyList<MarketAssetCoverage> coverage,
         DateOnly targetDate)
     {
-        if (!coverage.TryGetValue(assetId, out var value)
+        if (!boundaries.TryGetValue(assetId, out var value)
             || value.FirstDate is null
             || value.LastDate is null)
         {
             return true;
         }
 
-        // Keep the configured initial date for empty databases, but do not repeatedly
-        // request history before an asset's available/listed period once rows exist.
+        var assetCoverage = coverage.FirstOrDefault(item =>
+            string.Equals(item.Symbol, assetId, StringComparison.OrdinalIgnoreCase));
+        if (assetCoverage is null || !assetCoverage.IsComplete)
+        {
+            return true;
+        }
+
         var latestUtc = value.LastDate.Value.ToDateTime(TimeOnly.MaxValue, DateTimeKind.Utc);
         return DateTime.UtcNow - latestUtc > FreshnessWindow && value.LastDate.Value < targetDate;
     }
 
     private DateOnly GetRequiredStart(
-        string assetId,
-        IReadOnlyDictionary<string, MarketBarCoverage> coverage)
+        MarketDataAsset asset,
+        IReadOnlyDictionary<string, MarketBarCoverage> boundaries,
+        IReadOnlyList<MarketAssetCoverage> coverage)
     {
-        if (!coverage.TryGetValue(assetId, out var value)
-            || value.FirstDate is null
-            || value.LastDate is null)
+        var assetCoverage = coverage.FirstOrDefault(item =>
+            string.Equals(item.Symbol, asset.Id, StringComparison.OrdinalIgnoreCase));
+        if (assetCoverage is not null && assetCoverage.MissingSessions.Length > 0)
         {
-            return initialHistoryStart;
+            return assetCoverage.MissingSessions[0];
+        }
+
+        var requestedStart = asset.HistoryAvailableFrom is { } historyStart &&
+            historyStart > initialHistoryStart
+                ? historyStart
+                : initialHistoryStart;
+        if (assetCoverage is { IsComplete: false } ||
+            !boundaries.TryGetValue(asset.Id, out var value) ||
+            value.FirstDate is null ||
+            value.LastDate is null)
+        {
+            return requestedStart;
         }
 
         var overlapStart = value.LastDate.Value.AddDays(-5);
-        return overlapStart < initialHistoryStart ? initialHistoryStart : overlapStart;
+        return overlapStart < requestedStart ? requestedStart : overlapStart;
     }
 
     public async Task<MarketHistoryClearResult> ClearAsync(CancellationToken cancellationToken)

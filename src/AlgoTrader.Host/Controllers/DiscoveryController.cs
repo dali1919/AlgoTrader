@@ -17,6 +17,25 @@ public sealed class DiscoveryController(DiscoveryOrchestrator runner) : Controll
         return Ok(await runner.RunAsync(request, cancellationToken));
     }
 
+    [HttpPost("run-stored")]
+    public async Task<IActionResult> RunFromStoredDataAsync(
+        [FromBody] StoredDiscoveryTrainRequest request,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            return Ok(await runner.RunFromStoredDataAsync(request, cancellationToken));
+        }
+        catch (ArgumentException exception)
+        {
+            return BadRequest(new { error = exception.Message });
+        }
+        catch (InvalidOperationException exception)
+        {
+            return UnprocessableEntity(new { error = exception.Message });
+        }
+    }
+
     [HttpGet("reports/{id}")]
     public async Task<IActionResult> GetReportAsync(string id, CancellationToken cancellationToken)
     {

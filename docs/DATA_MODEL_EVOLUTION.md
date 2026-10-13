@@ -44,7 +44,7 @@ Existing `Instruments`, `MarketBars` and close-only historical tables retain the
 
 The legacy close-only copy is still separately written; replacing it with a rebuildable projection remains outstanding. A capture timestamp is not proof that a historical adjusted price was available at its bar date. Strict vintage-based price selection and explicit reconstruction/replay policies still need the next validation increment.
 
-Legacy training-row migration, automated feature extraction and numerical outcome provenance, cross-provider ingestion/quarantine, macro-series metadata, remaining storage ports and comprehensive legacy migrations remain outstanding. Versioned datasets and documentary validation lineage are described below.
+Legacy training-row migration, automated feature extraction and numerical outcome provenance, market/macro ingestion journals, macro-series metadata, remaining storage ports and comprehensive legacy migrations remain outstanding. Versioned datasets and documentary validation lineage are described below; documentary ingestion now has its own additive journal.
 
 ## Versioned training datasets
 
@@ -72,6 +72,30 @@ New Fed extraction states are stored in `document_extraction_versions`, with the
 
 `document_raw_blobs` deduplicates bounded exact response bytes by SHA-256. `document_fetch_captures` preserves each fetch separately, including HTTP/media/cache metadata, recording time and whether the received bytes represent a complete response. PDF parsing failures retain their bytes; truncated/206 responses stay partial; 304 responses do not invent a body. Custom text-only fetchers are marked as lacking raw bytes. Fed RSS, archive indexes, articles and attachments are tracked; versions link to the capture that supplied their publication input and identify dates reported by feeds, extracted from content or inferred from archives/URLs.
 
-`document_extraction_attempts` records a durable start; `document_attempt_results` records its immutable outcome and optional output version. Version/current-projection/result writes share a transaction. Captures are retained independently when extraction/persistence fails. Interrupted attempts without a result remain visible for diagnosis; automated recovery and the cross-provider run/quarantine framework are still separate work. Cached text reprocessing has explicit provenance and a preceding new extraction-version link when available; absent legacy raw inputs remain absent.
+`document_extraction_attempts` records a durable start; `document_attempt_results` records its immutable outcome and optional output version. Version/current-projection/result writes share a transaction. Captures are retained independently when extraction/persistence fails. Interrupted attempts without a result remain visible for diagnosis; automatic recovery is not enabled. Cached text reprocessing has explicit provenance and a preceding new extraction-version link when available; absent legacy raw inputs remain absent.
 
-This increment integrates the Fed workflow. Common Crawl/GDELT provenance adapters, automated cross-provider ingestion recovery, authenticated publication evidence, explicit historical reconstruction/replay policies and strict price vintage selection remain outstanding. A migrated metadata snapshot is not proof of the original publication metadata at the old capture time.
+Fed, Common Crawl and GDELT documentary adapters now retain bounded raw inputs and ingestion outcomes. Automated recovery, authenticated publication evidence, strict historical reconstruction policies and strict price vintage selection remain outstanding. A migrated metadata snapshot is not proof of the original publication metadata at the old capture time.
+
+## Documentary ingestion, quarantine and explicit replay
+
+The additive `document-ingestion` component links immutable runs, input items, fetch captures, item outcomes and accepted document/version outputs. Runs preserve provider, operation, settings and recording times. A run without a finish record is unfinished, not silently successful. Items without an outcome remain pending across restarts. Completed runs reject new items; incomplete runs cannot be marked complete. Quarantine is an immutable outcome with a reason, not deletion of the original input. Reprocessing creates another run/item with a foreign-key link to the original item.
+
+Fed RSS and archive backfills expose `RunId` in their reports. RSS, index, article and attachment extraction attempts belong to the run. Failed, partial and landing-page extractions retain their versions and capture links but are not accepted research outputs. Publication metadata remains version-local. Existing data, IDs, component checksums and legacy payloads are not rewritten by the new migrations, and unavailable legacy captures are never invented.
+
+GDELT archives are captured before ZIP/row parsing; valid metadata rows have transactional projection/output/outcome checkpoints, while invalid rows retain their ordinal, raw line and containing capture with a quarantine reason. GDELT remains event metadata, not full article text. `DATEADDED` is bounded at the end of its UTC day; the event date is not substituted for a publication date. Conflicting pre-existing IDs are quarantined rather than silently linked to different content. Hitting `MaxRowsPerDay` creates a `capped` outcome; it does not pretend the archive was exhaustively imported.
+
+Common Crawl retains the collection catalog, CDX index responses and the exact compressed WARC range used for extraction. Invalid index descriptors/rows, unsafe paths, incorrect ranges, corrupt gzip and insufficient text have explicit outcomes. WARC extraction versions freeze the source URL, publisher, text and extractor independently of the legacy projection. Blob deduplication never collapses distinct fetches. Historical archive reconstruction is labeled `archive-capture-reconstruction` / `archive-capture-not-publication`: an index capture timestamp is not authenticated publication evidence, nor proof that the current extractor/output existed at that time. A valid WARC range can be HTTP 206 and still be a complete *requested range*, unlike an unexpected partial page response.
+
+Transport/storage bounds remain explicit: document blobs are limited to 20 MB, WARC ranges to 8 MB and expanded WARC to 12 MB. GDELT's compressed ingestion bound is now 20 MB rather than the older 35 MB; larger responses are rejected with incomplete-body provenance, not silently truncated into accepted input. Large-scale streaming/object storage and configurable retention are future extensions.
+
+Operational endpoints:
+
+- `GET /api/document-ingestion/runs?limit=20`
+- `GET /api/document-ingestion/runs/{id}`
+- `GET /api/document-ingestion/runs/{id}/items?issuesOnly=true&limit=100&offset=0`
+- `GET /api/document-ingestion/items/{id}/raw` returns checksummed stored bytes, including diagnostic partial inputs when present.
+- `POST /api/document-ingestion/replay` accepts `ItemId`, `ReplayKey`, `MaxRows` and `MaxTextCharacters`.
+
+Offline replay supports GDELT archives, Common Crawl CDX indexes and WARC ranges. A row-level quarantine resolves to its containing archive/index. The original capture and outcome are retained; a repeated successful replay key returns the same finished run, and using the key with different inputs is rejected. Interrupted replay keys require a new explicit key. Missing, partial or unsuccessful transport inputs require a fresh capture. Unsupported collection-discovery and standalone Fed inputs are rejected rather than guessed: use the existing lookup/sync/backfill operations to rediscover/refetch those contexts. No automatic retries, scheduler or in-place quarantine edits are introduced.
+
+Acceptance checks use isolated SQLite databases and mocked external HTTP: legacy preservation, immutable/FK boundaries, pending-run restart, capped replay, invalid payloads, conflicting identities, output-write rollback and offline recovery. Production databases are not migrated or deployed by CI. SEC/DILA corporate-financial feeders remain a separate planned increment.

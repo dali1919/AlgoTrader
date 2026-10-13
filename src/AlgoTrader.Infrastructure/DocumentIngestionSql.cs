@@ -47,4 +47,19 @@ internal static class DocumentIngestionSql
         FROM document_ingestion_items i LEFT JOIN document_ingestion_captures c ON c.item_id=i.id
         LEFT JOIN document_ingestion_outcomes o ON o.item_id=i.id
         """;
+
+    internal const string SealOutputsSql = """
+        CREATE TRIGGER reject_quarantined_output BEFORE INSERT ON document_ingestion_outputs
+        WHEN EXISTS(SELECT 1 FROM document_ingestion_outcomes o WHERE o.item_id=NEW.item_id AND o.status!='accepted')
+        BEGIN SELECT RAISE(ABORT,'Quarantined items cannot publish outputs'); END;
+        CREATE TRIGGER sealed_ingestion_output BEFORE INSERT ON document_ingestion_outputs
+        WHEN EXISTS(SELECT 1 FROM document_ingestion_outcomes o WHERE o.item_id=NEW.item_id)
+            AND NOT EXISTS(SELECT 1 FROM document_ingestion_outputs z WHERE z.item_id=NEW.item_id
+                AND z.document_id=NEW.document_id AND z.version_id IS NEW.version_id)
+        BEGIN SELECT RAISE(ABORT,'Completed output lineage is sealed'); END;
+        CREATE TRIGGER valid_ingestion_version BEFORE INSERT ON document_ingestion_outputs
+        WHEN NEW.version_id IS NOT NULL AND NOT EXISTS(SELECT 1 FROM document_extraction_versions v
+            WHERE v.id=NEW.version_id AND v.document_id=NEW.document_id AND v.extraction_status='complete')
+        BEGIN SELECT RAISE(ABORT,'Output must reference the matching complete version'); END;
+        """;
 }

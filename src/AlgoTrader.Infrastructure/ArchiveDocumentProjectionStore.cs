@@ -25,6 +25,17 @@ public sealed class ArchiveDocumentProjectionStore(string connectionString)
         command.Parameters.AddWithValue("$text", text);
         command.Parameters.AddWithValue("$publisher", publisher);
         var inserted = await command.ExecuteNonQueryAsync(cancellationToken);
+        if (inserted == 0 && !versioned)
+        {
+            command.CommandText = """
+                SELECT COUNT(*) FROM historical_documents WHERE id=$id AND provider=$provider AND source_url=$url
+                    AND published_at=$at AND first_available_at=$at AND text=$text AND publisher=$publisher;
+                """;
+            if (Convert.ToInt64(await command.ExecuteScalarAsync(cancellationToken)) != 1)
+            {
+                throw new InvalidDataException("ConflictingStoredDocument");
+            }
+        }
         long? versionId = null;
         if (versioned)
         {

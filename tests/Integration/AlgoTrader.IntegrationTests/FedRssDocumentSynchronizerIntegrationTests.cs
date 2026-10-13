@@ -128,7 +128,9 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
                 journal.CommandText = "SELECT COUNT(*) FROM document_ingestion_runs WHERE provider='fed'";
                 Assert.That(Convert.ToInt64(await journal.ExecuteScalarAsync()), Is.EqualTo(1));
                 journal.CommandText = "SELECT COUNT(*) FROM document_ingestion_outputs";
-                Assert.That(Convert.ToInt64(await journal.ExecuteScalarAsync()), Is.EqualTo(3));
+                Assert.That(Convert.ToInt64(await journal.ExecuteScalarAsync()), Is.EqualTo(2));
+                journal.CommandText = "SELECT COUNT(*) FROM document_ingestion_outcomes o JOIN document_attempt_results r ON r.attempt_id=o.item_id WHERE o.status='quarantined' AND r.version_id IS NOT NULL";
+                Assert.That(Convert.ToInt64(await journal.ExecuteScalarAsync()), Is.EqualTo(1), "The landing-page version remains retained, not published as accepted output");
             }
 
             await using (var db = new SqliteConnection(connection))

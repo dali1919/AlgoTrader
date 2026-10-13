@@ -18,6 +18,18 @@ public sealed class DocumentIngestionPersistenceTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionPersistenceTests));
         using var http = new HttpClient();
+        await using (var legacyDb = await database.OpenConnectionAsync())
+        {
+            await using var seed = legacyDb.CreateCommand();
+            seed.CommandText = """
+                CREATE TABLE historical_documents(id TEXT PRIMARY KEY,provider TEXT NOT NULL,source_url TEXT NOT NULL,
+                    published_at TEXT NOT NULL,first_available_at TEXT NOT NULL,discovered_at TEXT NOT NULL,
+                    text TEXT NOT NULL,publisher TEXT NOT NULL,verified INTEGER NOT NULL DEFAULT 0);
+                INSERT INTO historical_documents VALUES('legacy-42','fixture','https://example.org/legacy',
+                    '2020-01-01T00:00:00+00:00','2020-01-01T00:00:00+00:00','2020-01-01T00:00:00+00:00','Legacy payload','Fixture',0);
+                """;
+            await seed.ExecuteNonQueryAsync();
+        }
         await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var store = new SqliteDocumentIngestionStore(database.ConnectionString);
         var run = await store.BeginRunAsync("fixture", "import", "{}", CancellationToken.None, "stable-run");
@@ -36,6 +48,12 @@ public sealed class DocumentIngestionPersistenceTests
         Assert.ThrowsAsync<SqliteException>(() => restarted.FinishRunAsync(run, CancellationToken.None));
         Assert.That(await restarted.BeginRunAsync("fixture", "import", "{}", CancellationToken.None, "stable-run"), Is.EqualTo(run));
         Assert.ThrowsAsync<InvalidOperationException>(() => restarted.BeginRunAsync("fixture", "import", "{\"changed\":true}", CancellationToken.None, "stable-run"));
+        await using var preservedDb = await database.OpenConnectionAsync();
+        await using var inspect = preservedDb.CreateCommand();
+        inspect.CommandText = "SELECT text FROM historical_documents WHERE id='legacy-42'";
+        Assert.That(await inspect.ExecuteScalarAsync(), Is.EqualTo("Legacy payload"));
+        inspect.CommandText = "PRAGMA foreign_key_check";
+        Assert.That(await inspect.ExecuteScalarAsync(), Is.Null);
     }
 
     [Test]
@@ -73,6 +91,27 @@ public sealed class DocumentIngestionPersistenceTests
             command.CommandText = "DELETE FROM document_ingestion_" + table;
             Assert.ThrowsAsync<SqliteException>(async () => await command.ExecuteNonQueryAsync());
         }
+        command.CommandText = "SELECT version FROM data_model_migrations WHERE component='document-ingestion' ORDER BY version";
+        var versions = new List<int>();
+        await using (var reader = await command.ExecuteReaderAsync())
+        {
+            while (await reader.ReadAsync())
+            {
+                versions.Add(reader.GetInt32(0));
+            }
+        }
+        Assert.That(versions, Is.EqualTo(new[] { 1, 2 }));
+        // Simulate the additive version-one component in an isolated database, then upgrade.
+        command.CommandText = """
+            DROP TRIGGER reject_quarantined_output;
+            DROP TRIGGER sealed_ingestion_output;
+            DROP TRIGGER valid_ingestion_version;
+            DELETE FROM data_model_migrations WHERE component='document-ingestion' AND version=2;
+            """;
+        await command.ExecuteNonQueryAsync();
+        await new SqliteDocumentIngestionStore(database.ConnectionString).InitializeAsync(CancellationToken.None);
+        Assert.That((await store.GetItemAsync(item, CancellationToken.None))!.CaptureId, Is.EqualTo("capture"));
+        Assert.That((await store.GetRunAsync(run, CancellationToken.None))!.FinishedAt, Is.Not.Null);
     }
 
     [Test]

@@ -198,10 +198,10 @@ public sealed class SqliteDocumentProvenanceStore(string connectionString) : IDo
                     extractionStatus = reader.GetString(1);
                 }
             }
+            var accepted = extractionStatus is "complete" or "not_modified";
             await SqliteDocumentIngestionStore.CompleteInTransactionAsync(db, transaction, result.AttemptId,
-                extractionStatus is "complete" or "not_modified" ? "accepted" : "quarantined",
-                extractionStatus is "complete" or "not_modified" ? null : result.Error ?? "ExtractionStatus:" + extractionStatus,
-                cancellationToken, documentId, result.VersionId);
+                accepted ? "accepted" : "quarantined", accepted ? null : result.Error ?? "ExtractionStatus:" + extractionStatus,
+                cancellationToken, accepted ? documentId : null, accepted && documentId is not null ? result.VersionId : null);
         }
     }
 

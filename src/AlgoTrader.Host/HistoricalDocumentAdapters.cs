@@ -123,8 +123,16 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
             // Day-granularity DATEADDED is conservatively bounded at the end of that day.
             var availableAt = new DateTimeOffset(added.Date.AddDays(1).AddTicks(-1), TimeSpan.Zero);
             var text = $"actor1:{columns[6]} actor2:{columns[16]} event_code:{columns[26]} goldstein:{columns[30]} mentions:{columns[31]} tone:{columns[34]}";
-            imported += await projection.SaveAsync(input with { ItemId = rowItem }, columns[0], "gdelt-events",
-                source.AbsoluteUri, availableAt, text[..Math.Min(text.Length, 4000)], "GDELT", GdeltExtractor, false, cancellationToken);
+            try
+            {
+                imported += await projection.SaveAsync(input with { ItemId = rowItem }, columns[0], "gdelt-events",
+                    source.AbsoluteUri, availableAt, text[..Math.Min(text.Length, 4000)], "GDELT", GdeltExtractor, false, cancellationToken);
+            }
+            catch (InvalidDataException exception)
+            {
+                skipped++;
+                await _ingestion.CompleteItemAsync(rowItem, "quarantined", exception.Message, cancellationToken);
+            }
         }
         var capped = ordinal == maximumRows && await reader.ReadLineAsync(cancellationToken) is not null;
         await CompleteAsync(input, capped ? "capped" : "accepted", capped ? "MaxRowsReached" : null, cancellationToken);

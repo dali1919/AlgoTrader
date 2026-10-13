@@ -1,3 +1,4 @@
+using AlgoTrader.Application.Ports;
 using AlgoTrader.Prediction;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,7 +8,7 @@ namespace AlgoTrader.Host.Controllers;
 
 [ApiController]
 [Route("api/ai")]
-public sealed class AiModelsController(PredictionSqliteStore store) : ControllerBase
+public sealed class AiModelsController(PredictionSqliteStore store, ITrainingDatasetStore? datasets = null) : ControllerBase
 {
     [HttpPost("training-rows")]
     public async Task<IActionResult> UpsertTrainingRowsAsync(
@@ -36,6 +37,7 @@ public sealed class AiModelsController(PredictionSqliteStore store) : Controller
 
         try
         {
+            _ = datasets;
             var rows = await store.GetMatureRowsAsync(request.Category, request.Cutoff, cancellationToken);
             var model = EventProbabilityTrainer.Train(request.Category, rows, request.Cutoff, request.Options);
             await store.SaveModelAsync(model, cancellationToken);
@@ -85,3 +87,4 @@ public sealed class AiModelsController(PredictionSqliteStore store) : Controller
         return model is null ? NotFound() : Ok(model);
     }
 }
+

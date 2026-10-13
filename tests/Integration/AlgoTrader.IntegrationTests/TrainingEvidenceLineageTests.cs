@@ -112,6 +112,38 @@ public sealed class TrainingEvidenceLineageTests
         Assert.That(reloaded.DatasetManifest.ContentHash, Is.EqualTo(ContentFingerprint.ComputeSha256Hex(JsonSerializer.Serialize(await _datasets.GetAsync("dataset", CancellationToken.None)))));
     }
 
+    [Test]
+    public async Task InitializeAsync_ExistingVersionOneDataset_PreservesHashesAndIdempotentReplay()
+    {
+        var validation = await SaveValidationAsync("event", First.AddDays(2));
+        var legacy = Dataset(validation) with { Id = "legacy-upgrade", EvidenceLinks = null };
+        await _datasets.SaveAsync(legacy, CancellationToken.None);
+        await using var db = await _database.OpenConnectionAsync();
+        await using var command = db.CreateCommand();
+        command.CommandText = "SELECT content_hash FROM training_dataset_versions WHERE id='legacy-upgrade';";
+        var originalHash = (string)(await command.ExecuteScalarAsync())!;
+        // Leave the exact version-one schema/data/ledger, as created before this increment.
+        command.CommandText = """
+            DROP TABLE training_evidence_links;
+            DROP TABLE event_validation_evidence;
+            DROP TABLE event_evidence_validations;
+            DELETE FROM data_model_migrations WHERE component='event-evidence'
+                OR (component='training-datasets' AND version=2);
+            """;
+        await command.ExecuteNonQueryAsync();
+        var restarted = new SqliteTrainingDatasetStore(_database.ConnectionString);
+
+        await restarted.InitializeAsync(CancellationToken.None);
+        await restarted.SaveAsync(legacy, CancellationToken.None);
+        var loaded = await restarted.GetAsync(legacy.Id, CancellationToken.None);
+
+        Assert.That(loaded!.EvidenceLinks, Is.Null);
+        command.CommandText = "SELECT content_hash FROM training_dataset_versions WHERE id='legacy-upgrade';";
+        Assert.That(await command.ExecuteScalarAsync(), Is.EqualTo(originalHash));
+        command.CommandText = "SELECT COUNT(*) FROM data_model_migrations WHERE component='training-datasets';";
+        Assert.That(Convert.ToInt32(await command.ExecuteScalarAsync()), Is.EqualTo(2));
+    }
+
     private async Task<EventEvidenceValidation> SaveValidationAsync(string eventId, DateTimeOffset reviewedAt)
     {
         _clock.Now = reviewedAt;

@@ -103,3 +103,10 @@ Acceptance checks use isolated SQLite databases and mocked external HTTP: legacy
 Before attributing a WARC body to an indexed document, extraction requires one `WARC-Target-URI` and one `WARC-Date`, matching the selected URL and UTC capture second. Missing or conflicting identity headers are quarantined with the compressed bytes retained; matching headers are not an authenticated publication signature. An interrupted captured input can be explicitly replayed offline after restart while its original pending state remains unchanged for audit.
 
 CDX queries use canonical index keys, so returned capture URLs need not have the same spelling as the lookup URL. The actual indexed URL is preserved and later checked against the WARC, rather than substituted with the search input. See the [official Common Crawl CDXJ examples](https://www.commoncrawl.org/cdxj-index).
+
+
+## GDELT daily archive format and recovery
+
+The `/events/YYYYMMDD.export.CSV.zip` Daily Updates endpoint uses the 58-column GDELT 1.0 layout. `DATEADDED` and `SOURCEURL` are zero-based columns 56 and 57. The daily parser rejects unsupported column counts instead of interpreting a GDELT 2.0 layout; event `SQLDATE` can precede `DATEADDED`, and date-only availability retains the conservative end-of-day bound. See the [official GDELT data format codebook](https://data.gdeltproject.org/documentation/GDELT-Data_Format_Codebook.pdf).
+
+Extractor `gdelt-v1-journal-v2` corrects the previous 61-column mismatch. Captured ZIPs and original `InvalidGdeltRow` outcomes remain immutable. After updating the host, replay the original archive item (or its rejected row) with a new replay key to recover offline. Repeat the same key and parameters to retrieve the completed replay without duplicate documents or network access. Existing synthetic fixtures now use 58 fields; real rejected acceptance rows also cover URL/metadata positions, exact availability boundaries, malformed dates/URLs, unsupported field counts and recovery of the prior quarantined archive.

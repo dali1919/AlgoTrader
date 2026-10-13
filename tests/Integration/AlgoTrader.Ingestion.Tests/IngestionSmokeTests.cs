@@ -50,11 +50,11 @@ public class IngestionSmokeTests
             }
         }
 
-        var columns = Enumerable.Repeat("", 61).ToArray();
+        var columns = Enumerable.Repeat("", 58).ToArray();
         columns[0] = "123";
         columns[1] = "20200101";
-        columns[59] = "20200102";
-        columns[60] = "https://example.org/article";
+        columns[56] = "20200102";
+        columns[57] = "https://example.org/article";
 
         using var zipBytes = new MemoryStream();
         using (var zip = new ZipArchive(zipBytes, ZipArchiveMode.Create, true))

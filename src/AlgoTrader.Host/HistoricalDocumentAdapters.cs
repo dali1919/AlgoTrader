@@ -11,7 +11,7 @@ namespace AlgoTrader.HostV6;
 
 public sealed class HistoricalDocumentAdapters(HttpClient http, string connection, ILogger<HistoricalDocumentAdapters> logger)
 {
-    internal const string GdeltExtractor = "gdelt-v1-journal-v1";
+    internal const string GdeltExtractor = "gdelt-v1-journal-v2";
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly SqliteDocumentIngestionStore _ingestion = new(connection);
     private readonly DocumentArchiveFetcher _fetcher = new(http, connection);
@@ -114,10 +114,11 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
                 }), cancellationToken, input.ItemId);
             await _ingestion.AttachCaptureAsync(rowItem, input.Capture.Id, cancellationToken);
             var columns = line.Split('\t');
-            if (columns.Length < 61 || string.IsNullOrWhiteSpace(columns[0])
-                || !DateTime.TryParseExact(columns[59], "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var added)
+            // Daily Updates use the 58-field GDELT 1.0 layout, not the 61-field GDELT 2.0 layout.
+            if (columns.Length != 58 || string.IsNullOrWhiteSpace(columns[0])
+                || !DateTime.TryParseExact(columns[56], "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var added)
                 || !DateTime.TryParseExact(columns[1], "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var eventDay)
-                || !Uri.TryCreate(columns[60], UriKind.Absolute, out var source) || source.Scheme is not ("https" or "http")
+                || !Uri.TryCreate(columns[57], UriKind.Absolute, out var source) || source.Scheme is not ("https" or "http")
                 || source.UserInfo.Length != 0 || eventDay.Date > added.Date)
             {
                 skipped++;

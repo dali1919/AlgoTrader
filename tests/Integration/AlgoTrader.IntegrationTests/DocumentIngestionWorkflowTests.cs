@@ -137,12 +137,12 @@ public sealed class DocumentIngestionWorkflowTests
             using var writer = new StreamWriter(zip.CreateEntry("events.CSV").Open(), Encoding.UTF8);
             for (var i = 0; i < rows; i++)
             {
-                var columns = Enumerable.Repeat("", 61).ToArray();
+                var columns = Enumerable.Repeat("", 58).ToArray();
                 columns[0] = "replay-event-" + i;
                 columns[1] = "20200101";
                 columns[6] = actor;
-                columns[59] = "20200102";
-                columns[60] = "https://example.org/article/" + i;
+                columns[56] = "20200102";
+                columns[57] = "https://example.org/article/" + i;
                 writer.WriteLine(string.Join('\t', columns));
             }
         }
@@ -153,11 +153,11 @@ public sealed class DocumentIngestionWorkflowTests
     public async Task ImportGdeltDailyAsync_InvalidRow_ArchivesBytesAndQuarantinesWithoutSilentLoss()
     {
         await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionWorkflowTests));
-        var columns = Enumerable.Repeat("", 61).ToArray();
+        var columns = Enumerable.Repeat("", 58).ToArray();
         columns[0] = "journal-event";
         columns[1] = "20200101";
-        columns[59] = "20200102";
-        columns[60] = "https://example.org/article";
+        columns[56] = "20200102";
+        columns[57] = "https://example.org/article";
         using var buffer = new MemoryStream();
         using (var zip = new ZipArchive(buffer, ZipArchiveMode.Create, true))
         {

@@ -45,9 +45,9 @@ if errors:
     print("\n".join(f"ERROR: {error}" for error in errors), file=sys.stderr)
     raise SystemExit(1)
 
-coverage_reports = list(Path("TestResults/UnitTests").rglob("coverage.cobertura.xml"))
+coverage_reports = list(Path("TestResults").rglob("coverage.cobertura.xml"))
 if not coverage_reports:
-    errors.append("UnitTests: no Cobertura coverage report was produced")
+    errors.append("Coverage: no Cobertura reports were produced")
 else:
     try:
         line_hits = {}
@@ -65,14 +65,28 @@ else:
                     line_hits[key] = max(line_hits.get(key, 0), hits)
 
         if not line_hits:
-            errors.append("UnitTests: coverage reports contain no instrumented lines")
+            errors.append("Coverage: reports contain no instrumented lines")
         else:
             covered = sum(hits > 0 for hits in line_hits.values())
             valid = len(line_hits)
-            print("UnitTests line coverage: {}/{} ({:.1%}) across {} report(s).".format(
-                covered, valid, covered / valid, len(coverage_reports)))
+            coverage = covered / valid
+            print("Solution line coverage: {}/{} ({:.1%}) across {} report(s).".format(
+                covered, valid, coverage, len(coverage_reports)))
+            project_lines = {}
+            for filename, line_number in line_hits:
+                normalized = filename.replace("\\\\", "/")
+                parts = normalized.split("/")
+                project = next((part for part in parts if part.startswith("AlgoTrader.")), "Other")
+                project_lines.setdefault(project, set()).add((filename, line_number))
+            for project in sorted(project_lines):
+                lines = project_lines[project]
+                project_covered = sum(line_hits[line] > 0 for line in lines)
+                print("  {}: {}/{} ({:.1%})".format(
+                    project, project_covered, len(lines), project_covered / len(lines)))
+            if coverage < 0.80:
+                errors.append("Coverage: {:.1%} is below the required 80.0% line coverage".format(coverage))
     except (ET.ParseError, ValueError, OSError) as error:
-        errors.append(f"UnitTests: invalid coverage report: {error}")
+        errors.append(f"Coverage: invalid coverage report: {error}")
 
 if errors:
     print("ERROR: " + "; ".join(errors), file=sys.stderr)

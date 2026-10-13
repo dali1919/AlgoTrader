@@ -1,6 +1,7 @@
 using AlgoTrader.Domain;
 using AlgoTrader.Infrastructure;
 using AlgoTrader.Testing;
+using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.IntegrationTests;
 
@@ -71,6 +72,73 @@ public sealed class InstrumentCatalogPersistenceTests
         Assert.CatchAsync<OperationCanceledException>(() => store.SaveAsync(snapshot, cancellation.Token));
 
         Assert.That(await store.GetAsync(snapshot.Id, CancellationToken.None), Is.Null);
+    }
+
+    [Test]
+    public async Task SaveAsync_DatabaseFailureRollsBackRootAndAllRelations()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(InstrumentCatalogPersistenceTests));
+        var store = new SqliteInstrumentCatalogStore(database.ConnectionString);
+        await store.InitializeAsync(CancellationToken.None);
+        await using (var db = await database.OpenConnectionAsync())
+        {
+            await using var command = db.CreateCommand();
+            command.CommandText = """
+                CREATE TRIGGER reject_catalog_mapping BEFORE INSERT ON catalog_provider_mappings
+                BEGIN SELECT RAISE(ABORT, 'Injected write failure'); END;
+                """;
+            await command.ExecuteNonQueryAsync();
+        }
+
+        Assert.ThrowsAsync<SqliteException>(() => store.SaveAsync(Snapshot(), CancellationToken.None));
+
+        Assert.That(await store.GetAsync("catalog-1", CancellationToken.None), Is.Null);
+        await using var verify = await database.OpenConnectionAsync();
+        await using var count = verify.CreateCommand();
+        count.CommandText = "SELECT COUNT(*) FROM catalog_instruments;";
+        Assert.That(Convert.ToInt32(await count.ExecuteScalarAsync()), Is.Zero);
+    }
+
+    [Test]
+    public async Task SaveAsync_RelationalConstraintsRejectOrphansOverlapsAndVersionMutation()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(InstrumentCatalogPersistenceTests));
+        var store = new SqliteInstrumentCatalogStore(database.ConnectionString);
+        await store.InitializeAsync(CancellationToken.None);
+        await store.SaveAsync(Snapshot(), CancellationToken.None);
+        await using var db = await database.OpenConnectionAsync();
+        await using var command = db.CreateCommand();
+        command.CommandText = """
+            INSERT INTO catalog_provider_mappings VALUES('catalog-1','missing','Other','ORPHAN','2025-01-01',NULL);
+            """;
+
+        Assert.ThrowsAsync<SqliteException>(async () => await command.ExecuteNonQueryAsync());
+        command.CommandText = """
+            INSERT INTO catalog_provider_mappings VALUES('catalog-1','instrument-1','provider','OVERLAP','2025-01-01',NULL);
+            """;
+        Assert.ThrowsAsync<SqliteException>(async () => await command.ExecuteNonQueryAsync());
+        command.CommandText = "UPDATE instrument_catalog_versions SET content_hash='changed' WHERE id='catalog-1';";
+        Assert.ThrowsAsync<SqliteException>(async () => await command.ExecuteNonQueryAsync());
+    }
+
+    [Test]
+    public async Task GetAsync_CorruptedHashRejectsUnreliableCatalog()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(InstrumentCatalogPersistenceTests));
+        var store = new SqliteInstrumentCatalogStore(database.ConnectionString);
+        await store.InitializeAsync(CancellationToken.None);
+        await store.SaveAsync(Snapshot(), CancellationToken.None);
+        await using (var db = await database.OpenConnectionAsync())
+        {
+            await using var command = db.CreateCommand();
+            command.CommandText = """
+                DROP TRIGGER immutable_instrument_catalog;
+                UPDATE instrument_catalog_versions SET content_hash='corrupted' WHERE id='catalog-1';
+                """;
+            await command.ExecuteNonQueryAsync();
+        }
+
+        Assert.ThrowsAsync<InvalidDataException>(() => store.GetAsync("catalog-1", CancellationToken.None));
     }
 
     private static InstrumentCatalogSnapshot Snapshot() => new("catalog-1",

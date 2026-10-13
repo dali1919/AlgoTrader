@@ -282,7 +282,7 @@ internal static class HostServiceRegistration
         builder.Services.AddSingleton(serviceProvider =>
             new MarketHistorySynchronizer(
                 serviceProvider.GetRequiredService<AdoMarketBarRepository>(),
-                serviceProvider.GetRequiredService<IHistoricalStore>,
+                serviceProvider.GetRequiredService<IHistoricalStore>(),
                 marketDataAssets,
                 serviceProvider.GetServices<IMarketHistoryProvider>(),
                 dataHubOptions.InitialHistoryStart,

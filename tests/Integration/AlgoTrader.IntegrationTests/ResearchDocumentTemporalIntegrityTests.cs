@@ -123,8 +123,8 @@ public sealed class ResearchDocumentTemporalIntegrityTests
             VALUES('fed-document', 'fed-rss', 'https://example.org/fed', $published, $published,
                 $collected, 'Current corrected inflation statement', 'Federal Reserve', 'complete', $collected);
             """;
-        command.Parameters.AddWithValue("$published", JanuaryStart);
-        command.Parameters.AddWithValue("$collected", collectedAt);
+        command.Parameters.AddWithValue("$published", DateTimeOffset.Parse(JanuaryStart).ToString("O"));
+        command.Parameters.AddWithValue("$collected", DateTimeOffset.Parse(collectedAt).ToString("O"));
         await command.ExecuteNonQueryAsync();
     }
 
@@ -138,7 +138,7 @@ public sealed class ResearchDocumentTemporalIntegrityTests
             VALUES('fed-document', $hash, $captured, 'integration-fixture', $status, $text);
             """;
         command.Parameters.AddWithValue("$hash", hash);
-        command.Parameters.AddWithValue("$captured", capturedAt);
+        command.Parameters.AddWithValue("$captured", DateTimeOffset.Parse(capturedAt).ToString("O"));
         command.Parameters.AddWithValue("$status", status);
         command.Parameters.AddWithValue("$text", text);
         await command.ExecuteNonQueryAsync();

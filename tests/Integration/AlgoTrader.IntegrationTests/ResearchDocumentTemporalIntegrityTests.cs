@@ -109,6 +109,90 @@ public sealed class ResearchDocumentTemporalIntegrityTests
         Assert.That(after.Documents[0].FirstSeenAt, Is.EqualTo(DateTimeOffset.Parse(CorrectionCapture)));
     }
 
+    [Test]
+    public async Task ReadDocumentsAsync_ArchiveEndpointDoesNotBypassVersionCutoff()
+    {
+        await SeedDocumentAsync(CorrectionCapture);
+        await SeedVersionAsync("original-hash", FirstCapture, "Original inflation statement", "complete");
+        await SeedVersionAsync("corrected-hash", CorrectionCapture, "Corrected future inflation statement", "complete");
+        using var http = new HttpClient();
+        var adapters = new HistoricalDocumentAdapters(http, _database.ConnectionString,
+            NullLogger<HistoricalDocumentAdapters>.Instance);
+
+        var documents = await adapters.ReadDocumentsAsync(DateTimeOffset.Parse("2025-01-20T00:00:00+00:00"),
+            100, CancellationToken.None);
+
+        Assert.That(documents, Has.Length.EqualTo(1));
+        Assert.That(documents[0].Text, Is.EqualTo("Original inflation statement"));
+    }
+
+    [Test]
+    public async Task ReadWindowAsync_SnapshotAtExactTickDoesNotLeakOneTickEarlier()
+    {
+        var available = DateTimeOffset.Parse(FirstCapture).AddTicks(1);
+        await _archive.SaveAsync(new DocumentSnapshot("snapshot", "https://example.org/snapshot",
+            "Captured inflation statement", "example.org", available.AddDays(-1), available, available,
+            "archive-capture"), CancellationToken.None);
+
+        var before = await _archive.ReadWindowAsync(available.AddDays(-2), available.AddTicks(-1), 10, CancellationToken.None);
+        var boundary = await _archive.ReadWindowAsync(available.AddDays(-2), available, 10, CancellationToken.None);
+
+        Assert.That(before.Documents, Is.Empty);
+        Assert.That(boundary.Documents, Has.Length.EqualTo(1));
+        Assert.That(boundary.Documents[0].FirstSeenAt, Is.EqualTo(available));
+    }
+
+    [TestCase("not-a-date")]
+    [TestCase("")]
+    public async Task ReadWindowAsync_UnprovenCaptureIsExcludedRatherThanBackdated(string capture)
+    {
+        await SeedDocumentAsync(CorrectionCapture);
+        await using (var db = await _database.OpenConnectionAsync())
+        {
+            await using var command = db.CreateCommand();
+            command.CommandText = """
+                INSERT INTO historical_document_versions(
+                    document_id, content_hash, captured_at, extractor_version, extraction_status, text)
+                VALUES('fed-document', 'invalid-date', $captured, 'integration-fixture', 'complete', 'Inflation statement');
+                """;
+            command.Parameters.AddWithValue("$captured", capture);
+            await command.ExecuteNonQueryAsync();
+        }
+
+        var result = await ReadAsync("2025-02-20T00:00:00+00:00");
+
+        Assert.That(result.Documents, Is.Empty);
+    }
+
+    [Test]
+    public async Task InitializeAsync_RepeatedUpgradePreservesVersionEvidence()
+    {
+        await SeedDocumentAsync(CorrectionCapture);
+        await SeedVersionAsync("original-hash", FirstCapture, "Original inflation statement", "complete");
+
+        await HistoricalDocumentIntegritySchema.InitializeAsync(_database.ConnectionString, CancellationToken.None);
+        await HistoricalDocumentIntegritySchema.InitializeAsync(_database.ConnectionString, CancellationToken.None);
+        var result = await ReadAsync("2025-01-20T00:00:00+00:00");
+
+        Assert.That(result.Documents, Has.Length.EqualTo(1));
+        Assert.That(result.Documents[0].Text, Is.EqualTo("Original inflation statement"));
+    }
+
+    [Test]
+    public async Task ReadWindowAsync_VersionCapturedBeforePublicationCannotBeUsedBeforePublication()
+    {
+        await SeedDocumentAsync(CorrectionCapture);
+        await SeedVersionAsync("early-hash", "2024-12-31T23:00:00+00:00", "Inflation statement", "complete");
+
+        var before = await _archive.ReadWindowAsync(DateTimeOffset.Parse(JanuaryStart).AddDays(-1),
+            DateTimeOffset.Parse(JanuaryStart).AddTicks(-1), 10, CancellationToken.None);
+        var boundary = await ReadAsync(JanuaryStart);
+
+        Assert.That(before.Documents, Is.Empty);
+        Assert.That(boundary.Documents, Has.Length.EqualTo(1));
+        Assert.That(boundary.Documents[0].FirstSeenAt, Is.EqualTo(DateTimeOffset.Parse(JanuaryStart)));
+    }
+
     private Task<ArchiveDataset> ReadAsync(string cutoff) =>
         _archive.ReadWindowAsync(DateTimeOffset.Parse(JanuaryStart), DateTimeOffset.Parse(cutoff), 100, CancellationToken.None);
 

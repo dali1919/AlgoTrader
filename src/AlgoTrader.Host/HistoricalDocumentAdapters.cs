@@ -4,6 +4,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using AlgoTrader.Infrastructure;
 using AlgoTrader.Prediction;
 using Microsoft.Data.Sqlite;
 
@@ -33,6 +34,7 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
               length INTEGER NOT NULL, PRIMARY KEY(url,crawl,captured_at,digest));
             """;
         await cmd.ExecuteNonQueryAsync(cancellationToken);
+        await HistoricalDocumentIntegritySchema.InitializeAsync(connection, cancellationToken);
     }
 
     public async Task<ArchiveImportResult> ImportGdeltDailyAsync(ArchiveImportRequest req, CancellationToken cancellationToken)
@@ -268,8 +270,9 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
         await using var db = new SqliteConnection(connection);
         await db.OpenAsync(cancellationToken);
         await using var cmd = db.CreateCommand();
-        cmd.CommandText = "SELECT id,source_url,published_at,first_available_at,text,publisher FROM historical_documents WHERE first_available_at <= $asof ORDER BY first_available_at DESC LIMIT $limit";
-        cmd.Parameters.AddWithValue("$asof", asOf.ToUniversalTime().ToString("O"));
+        HistoricalDocumentResearchSql.RegisterTimestampFunctions(db);
+        cmd.CommandText = HistoricalDocumentResearchSql.ReadHistoricalDocumentsSql;
+        cmd.Parameters.AddWithValue("$asof", asOf.UtcDateTime.Ticks);
         cmd.Parameters.AddWithValue("$limit", Math.Clamp(limit, 1, 10000));
         var list = new List<ResearchDocument>();
         await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
@@ -281,3 +284,4 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
         return list.ToArray();
     }
 }
+

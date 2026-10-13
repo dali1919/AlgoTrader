@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using AlgoTrader.Infrastructure;
 using AlgoTrader.Prediction;
 using Microsoft.Data.Sqlite;
 
@@ -103,24 +104,21 @@ public sealed class ResearchArchive(string connection)
         await db.OpenAsync(cancellationToken);
         await using var cmd = db.CreateCommand();
         // Rank round-robin by month, so bounded reads retain early periods instead of only latest news.
-        const string union = """
-            SELECT id,source_url,published_at,available_at,text,publisher,kind,symbols_json,claims_json FROM document_snapshots
-            UNION ALL
-            SELECT id,source_url,published_at,first_available_at,text,publisher,
-              CASE WHEN provider='gdelt-events' THEN 'gdelt-metadata' ELSE 'article' END,'[]','[]'
-            FROM historical_documents WHERE id NOT IN (SELECT id FROM document_snapshots)
-            """;
+        HistoricalDocumentResearchSql.RegisterTimestampFunctions(db);
+        const string union = HistoricalDocumentResearchSql.ResearchDocumentsSql;
         cmd.CommandText = $"""
             WITH docs AS ({union}), eligible AS (
-              SELECT *,substr(available_at,1,7) AS month FROM docs
-              WHERE available_at>=$from AND available_at<=$to
+              SELECT *,substr(utc_timestamp(utc_ticks(available_at)),1,7) AS month FROM docs
+              WHERE utc_ticks(available_at)>=$from AND utc_ticks(available_at)<=$to
+                AND utc_ticks(published_at)<=utc_ticks(available_at)
+                AND LENGTH(TRIM(text))>0 AND LENGTH(text)<=200000
                 AND kind!='gdelt-metadata' AND source_url LIKE 'https://%'), ranked AS (
-              SELECT *,ROW_NUMBER() OVER(PARTITION BY month ORDER BY available_at,id) AS rank FROM eligible)
+              SELECT *,ROW_NUMBER() OVER(PARTITION BY month ORDER BY utc_ticks(available_at),id) AS rank FROM eligible)
             SELECT id,source_url,published_at,available_at,text,publisher,kind,symbols_json,claims_json,
               (SELECT COUNT(*) FROM eligible) FROM ranked ORDER BY rank,month,id LIMIT $limit
             """;
-        cmd.Parameters.AddWithValue("$from", from.ToUniversalTime().ToString("O"));
-        cmd.Parameters.AddWithValue("$to", to.ToUniversalTime().ToString("O"));
+        cmd.Parameters.AddWithValue("$from", from.UtcDateTime.Ticks);
+        cmd.Parameters.AddWithValue("$to", to.UtcDateTime.Ticks);
         cmd.Parameters.AddWithValue("$limit", limit);
         var documents = new List<ResearchDocument>();
         int available = 0;
@@ -133,7 +131,7 @@ public sealed class ResearchArchive(string connection)
             }
         }
 
-        cmd.CommandText = $"WITH docs AS ({union}) SELECT COUNT(*) FROM docs WHERE kind='gdelt-metadata' AND available_at BETWEEN $from AND $to";
+        cmd.CommandText = $"WITH docs AS ({union}) SELECT COUNT(*) FROM docs WHERE kind='gdelt-metadata' AND utc_ticks(available_at) BETWEEN $from AND $to";
         int excluded = Convert.ToInt32(await cmd.ExecuteScalarAsync(cancellationToken));
         var months = documents.Select(d => d.FirstSeenAt.ToUniversalTime().ToString("yyyy-MM")).ToHashSet();
         var empty = new List<string>();
@@ -148,3 +146,4 @@ public sealed class ResearchArchive(string connection)
         return new(documents.OrderBy(d => d.FirstSeenAt).ThenBy(d => d.Id, StringComparer.Ordinal).ToArray(), new(available, documents.Count, empty.ToArray(), available > documents.Count, excluded));
     }
 }
+

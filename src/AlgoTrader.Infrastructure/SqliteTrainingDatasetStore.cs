@@ -39,8 +39,16 @@ public sealed class SqliteTrainingDatasetStore(string connectionString) : ITrain
         command.Parameters.AddWithValue("$schema", canonical.FeatureSchema.Id);
         command.Parameters.AddWithValue("$definition", canonical.OutcomeDefinition.Id);
         command.Parameters.AddWithValue("$created", DateTimeOffset.UtcNow.ToString("O"));
-        var inserted = await InsertImmutableAsync(command, TrainingDatasetSql.InsertDatasetSql, TrainingDatasetSql.ReadMatchingDatasetSql,
-            canonical.Id, JsonSerializer.Serialize(canonical), cancellationToken);
+        bool inserted;
+        try
+        {
+            inserted = await InsertImmutableAsync(command, TrainingDatasetSql.InsertDatasetSql, TrainingDatasetSql.ReadMatchingDatasetSql,
+                canonical.Id, JsonSerializer.Serialize(canonical), cancellationToken);
+        }
+        catch (SqliteException exception) when (exception.SqliteExtendedErrorCode == 787)
+        {
+            throw new ArgumentException("Dataset instrument must exist in the referenced catalog version.", nameof(snapshot), exception);
+        }
         if (inserted)
         {
             await InsertObservationsAsync(command, canonical, cancellationToken);

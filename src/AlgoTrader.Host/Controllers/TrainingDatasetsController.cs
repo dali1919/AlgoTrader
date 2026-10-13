@@ -14,7 +14,10 @@ public sealed class TrainingDatasetsController(ITrainingDatasetStore store) : Co
         try
         {
             await store.SaveAsync(snapshot, cancellationToken);
-            return Ok(new { snapshot.Id });
+            return Ok(new
+            {
+                snapshot.Id
+            });
         }
         catch (ArgumentException exception)
         {

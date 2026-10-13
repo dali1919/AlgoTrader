@@ -28,6 +28,14 @@ internal static class TrainingDatasetSql
             PRIMARY KEY(dataset_id,event_id,as_of_ticks),
             FOREIGN KEY(dataset_id,event_id,as_of_ticks) REFERENCES training_feature_observations(dataset_id,event_id,as_of_ticks));
         CREATE INDEX idx_training_label_availability ON training_outcome_labels(dataset_id,available_ticks);
+        CREATE TRIGGER sealed_training_features BEFORE INSERT ON training_feature_observations
+        WHEN (SELECT COUNT(*) FROM training_feature_observations WHERE dataset_id=NEW.dataset_id) >= (
+            SELECT json_array_length(payload_json,'$.Observations') FROM training_dataset_versions WHERE id=NEW.dataset_id)
+        BEGIN SELECT RAISE(ABORT,'Immutable completed feature projection'); END;
+        CREATE TRIGGER sealed_training_labels BEFORE INSERT ON training_outcome_labels
+        WHEN (SELECT COUNT(*) FROM training_outcome_labels WHERE dataset_id=NEW.dataset_id) >= (
+            SELECT json_array_length(payload_json,'$.Labels') FROM training_dataset_versions WHERE id=NEW.dataset_id)
+        BEGIN SELECT RAISE(ABORT,'Immutable completed label projection'); END;
         CREATE TRIGGER training_feature_dimension BEFORE INSERT ON training_feature_observations
         WHEN json_array_length(NEW.values_json) != (
             SELECT s.feature_count FROM training_dataset_versions d JOIN training_feature_schemas s ON s.id=d.schema_id WHERE d.id=NEW.dataset_id)

@@ -17,7 +17,11 @@ public static class DatasetEventModelTrainer
         {
             var label = labels[(row.EventId, row.AsOf.UtcTicks)];
             // Repeated observations of an event remain distinct at different timestamps.
-            var observationId = JsonSerializer.Serialize(new { row.EventId, AsOfTicks = row.AsOf.UtcTicks });
+            var observationId = JsonSerializer.Serialize(new
+            {
+                row.EventId,
+                AsOfTicks = row.AsOf.UtcTicks
+            });
             return new EventFeatureRow(observationId, row.AsOf, label.AvailableAt, canonical.Category,
                 row.Values, label.Occurred, label.ForwardReturn, label.EvidenceUrl);
         }).ToArray();

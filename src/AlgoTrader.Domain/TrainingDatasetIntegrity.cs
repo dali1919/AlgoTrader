@@ -44,16 +44,22 @@ public static class TrainingDatasetIntegrity
 
         return snapshot with
         {
-            FeatureSchema = schema with { FeatureNames = schema.FeatureNames!.ToArray() },
+            FeatureSchema = schema with
+            {
+                FeatureNames = schema.FeatureNames!.ToArray()
+            },
             Observations = snapshot.Observations.Select(row => row with
             {
-                AsOf = row.AsOf.ToUniversalTime(), AvailableAt = row.AvailableAt.ToUniversalTime(),
+                AsOf = row.AsOf.ToUniversalTime(),
+                AvailableAt = row.AvailableAt.ToUniversalTime(),
                 Values = row.Values.Select(value => value == 0 ? 0.0 : value).ToArray()
             }).OrderBy(row => row.AsOf).ThenBy(row => row.EventId, StringComparer.Ordinal).ToArray(),
             Labels = snapshot.Labels.Select(row => row with
             {
-                AsOf = row.AsOf.ToUniversalTime(), OutcomeKnownAt = row.OutcomeKnownAt.ToUniversalTime(),
-                AvailableAt = row.AvailableAt.ToUniversalTime(), ForwardReturn = row.ForwardReturn == 0 ? 0.0 : row.ForwardReturn
+                AsOf = row.AsOf.ToUniversalTime(),
+                OutcomeKnownAt = row.OutcomeKnownAt.ToUniversalTime(),
+                AvailableAt = row.AvailableAt.ToUniversalTime(),
+                ForwardReturn = row.ForwardReturn == 0 ? 0.0 : row.ForwardReturn
             }).OrderBy(row => row.AsOf).ThenBy(row => row.EventId, StringComparer.Ordinal).ToArray()
         };
     }

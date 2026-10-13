@@ -41,6 +41,9 @@ public static class InstrumentCatalogFactory
             mappings.Distinct().ToArray(), bindings.ToArray(), memberships.ToArray());
         var canonical = InstrumentCatalog.Canonicalize(snapshot);
         var hash = ContentFingerprint.ComputeSha256Hex(JsonSerializer.Serialize(canonical));
-        return canonical with { Id = "catalog:" + hash };
+        return canonical with
+        {
+            Id = "catalog:" + hash
+        };
     }
 }

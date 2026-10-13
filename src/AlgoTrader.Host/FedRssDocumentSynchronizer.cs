@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Net;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
@@ -21,6 +22,8 @@ public sealed class FedRssDocumentSynchronizer(
     private const int MaximumFeedBytes = 2_000_000;
     private const string ExtractorVersion = "fed-rss-v4";
     private readonly SqliteDocumentProvenanceStore _provenance = new(connection);
+    private readonly SqliteDocumentIngestionStore _ingestion = new(connection);
+    private string? _runId;
     private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
     private readonly SemaphoreSlim _syncGate = new(1, 1);
 
@@ -47,6 +50,11 @@ public sealed class FedRssDocumentSynchronizer(
         {
             options.Validate();
             await _provenance.InitializeAsync(cancellationToken);
+            _runId = await _ingestion.BeginRunAsync("fed", "rss", JsonSerializer.Serialize(new
+            {
+                options.FedRssFeeds,
+                options.MaxFedRssItemsPerFeed
+            }), cancellationToken);
 
             foreach (var feed in options.FedRssFeeds.Take(10))
             {
@@ -76,6 +84,13 @@ public sealed class FedRssDocumentSynchronizer(
                     if (!TryNormalizeItem(item, out var normalized))
                     {
                         skippedItems++;
+                        var rejectedId = await _ingestion.BeginItemAsync(_runId, "fed-discovery", feed,
+                            JsonSerializer.Serialize(new { item.Link, item.Published, item.CaptureId }), cancellationToken);
+                        if (item.CaptureId is not null)
+                        {
+                            await _ingestion.AttachCaptureAsync(rejectedId, item.CaptureId, cancellationToken);
+                        }
+                        await _ingestion.CompleteItemAsync(rejectedId, "quarantined", "InvalidFeedItem", cancellationToken);
                         continue;
                     }
 
@@ -125,6 +140,7 @@ public sealed class FedRssDocumentSynchronizer(
                 failedDocuments,
                 skippedItems);
 
+            await FinishCurrentRunAsync(cancellationToken);
             return new FedRssSyncReport(
                 startedAt,
                 DateTimeOffset.UtcNow,
@@ -137,10 +153,12 @@ public sealed class FedRssDocumentSynchronizer(
                 unchangedDocuments,
                 linkedDocuments,
                 partialDocuments,
-                failedDocuments);
+                failedDocuments,
+                _runId);
         }
         finally
         {
+            _runId = null;
             _syncGate.Release();
         }
     }
@@ -178,6 +196,7 @@ public sealed class FedRssDocumentSynchronizer(
         {
             options.Validate();
             await _provenance.InitializeAsync(cancellationToken);
+            _runId = await _ingestion.BeginRunAsync("fed", "backfill", JsonSerializer.Serialize(new { StartYear = startYear }), cancellationToken);
 
             var pendingIndexes = new Queue<string>();
             pendingIndexes.Enqueue("https://www.federalreserve.gov/newsevents/pressreleases.htm");
@@ -315,6 +334,7 @@ public sealed class FedRssDocumentSynchronizer(
                 }
             }
 
+            await FinishCurrentRunAsync(cancellationToken);
             return new FedArchiveBackfillReport(
                 startedAt,
                 DateTimeOffset.UtcNow,
@@ -328,10 +348,12 @@ public sealed class FedRssDocumentSynchronizer(
                 partialDocuments,
                 failedDocuments,
                 skippedItems,
-                errors.ToArray());
+                errors.ToArray(),
+                _runId);
         }
         finally
         {
+            _runId = null;
             _syncGate.Release();
         }
     }
@@ -557,10 +579,28 @@ public sealed class FedRssDocumentSynchronizer(
         }
     }
 
+    private async Task<string> BeginTrackedAttemptAsync(string sourceUrl, string extractor, CancellationToken cancellationToken)
+    {
+        var attemptId = await _provenance.BeginAttemptAsync(sourceUrl, extractor, DateTimeOffset.UtcNow, cancellationToken);
+        await _ingestion.BeginItemAsync(_runId ?? throw new InvalidOperationException("No active ingestion run"),
+            extractor.EndsWith(":rss", StringComparison.Ordinal) ? "fed-rss" : "fed-fetch", sourceUrl,
+            JsonSerializer.Serialize(new { Extractor = extractor }), cancellationToken, id: attemptId);
+        return attemptId;
+    }
+
+    private async Task FinishCurrentRunAsync(CancellationToken cancellationToken)
+    {
+        var run = await _ingestion.GetRunAsync(_runId ?? throw new InvalidOperationException("No active ingestion run"), cancellationToken);
+        if (run?.Pending == 0)
+        {
+            await _ingestion.FinishRunAsync(run.Id, cancellationToken);
+        }
+    }
+
     private async Task<TrackedDocumentFetch> FetchTrackedAsync(string sourceUrl, string? entityTag,
         DateTimeOffset? lastModified, CancellationToken cancellationToken)
     {
-        var attemptId = await _provenance.BeginAttemptAsync(sourceUrl, ExtractorVersion, DateTimeOffset.UtcNow, cancellationToken);
+        var attemptId = await BeginTrackedAttemptAsync(sourceUrl, ExtractorVersion, cancellationToken);
         WebDocumentFetchResult fetch;
         try
         {
@@ -573,6 +613,7 @@ public sealed class FedRssDocumentSynchronizer(
             var error = exception.GetType().Name;
             await _provenance.SaveCaptureAsync(new(failedId, sourceUrl, sourceUrl, failedAt, null, null, null, null,
                 null, false, error), cancellationToken);
+            await _ingestion.AttachCaptureAsync(attemptId, failedId, cancellationToken);
             await _provenance.CompleteAttemptAsync(new(attemptId, failedId, failedAt, "failed", error), cancellationToken);
             throw;
         }
@@ -581,6 +622,7 @@ public sealed class FedRssDocumentSynchronizer(
         var capturedAt = DateTimeOffset.UtcNow;
         await _provenance.SaveCaptureAsync(new(captureId, sourceUrl, fetch.ResponseUrl ?? sourceUrl, capturedAt,
             fetch.HttpStatus, fetch.MediaType, fetch.EntityTag, fetch.LastModified, fetch.RawBytes, fetch.RawComplete, fetch.Error), cancellationToken);
+        await _ingestion.AttachCaptureAsync(attemptId, captureId, cancellationToken);
         return new(attemptId, captureId, capturedAt, fetch);
     }
 
@@ -906,7 +948,7 @@ public sealed class FedRssDocumentSynchronizer(
             throw new InvalidOperationException("Only official Federal Reserve RSS feed URLs are allowed");
         }
 
-        var attemptId = await _provenance.BeginAttemptAsync(feed, ExtractorVersion + ":rss", DateTimeOffset.UtcNow, cancellationToken);
+        var attemptId = await BeginTrackedAttemptAsync(feed, ExtractorVersion + ":rss", cancellationToken);
         var captureId = Guid.NewGuid().ToString("N");
         byte[]? bytes = null;
         var rawComplete = false;
@@ -951,6 +993,7 @@ public sealed class FedRssDocumentSynchronizer(
             capturedAt = DateTimeOffset.UtcNow;
             await _provenance.SaveCaptureAsync(new(captureId, feed, feed, capturedAt, httpStatus, mediaType,
                 entityTag, lastModified, bytes, rawComplete, null), cancellationToken);
+            await _ingestion.AttachCaptureAsync(attemptId, captureId, cancellationToken);
             captured = true;
             if (!rawComplete)
             {
@@ -988,6 +1031,7 @@ public sealed class FedRssDocumentSynchronizer(
                 capturedAt = DateTimeOffset.UtcNow;
                 await _provenance.SaveCaptureAsync(new(captureId, feed, feed, capturedAt, httpStatus, mediaType,
                     entityTag, lastModified, bytes, rawComplete, error), cancellationToken);
+                await _ingestion.AttachCaptureAsync(attemptId, captureId, cancellationToken);
             }
 
             await _provenance.CompleteAttemptAsync(new(attemptId, captureId, DateTimeOffset.UtcNow,

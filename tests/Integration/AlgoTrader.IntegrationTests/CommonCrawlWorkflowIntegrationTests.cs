@@ -4,6 +4,7 @@ using System.Net.Http.Headers;
 using System.Text;
 using AlgoTrader.Host.Controllers;
 using AlgoTrader.HostV6;
+using AlgoTrader.Infrastructure;
 using AlgoTrader.Prediction;
 using AlgoTrader.Testing;
 using Microsoft.AspNetCore.Mvc;
@@ -16,6 +17,47 @@ namespace AlgoTrader.IntegrationTests;
 
 public sealed class CommonCrawlWorkflowIntegrationTests
 {
+    [Test]
+    public async Task ImportAsync_OutputFailure_RollsBackProjectionAndVersionThenReplaysRetainedCaptureOffline()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(CommonCrawlWorkflowIntegrationTests));
+        var handler = new Mock<HttpMessageHandler>();
+        var bytes = CompressHtml("<p>" + string.Join(" ", Enumerable.Repeat("A complete historical monetary policy document.", 10)) + "</p>");
+        SetResponse(handler, bytes, bytes.Length, HttpStatusCode.PartialContent);
+        using var http = new HttpClient(handler.Object);
+        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        await adapter.InitializeAsync(CancellationToken.None);
+        await InsertCaptureAsync(database, bytes.Length);
+        var reader = new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance);
+        await using var db = await database.OpenConnectionAsync();
+        await using var command = db.CreateCommand();
+        command.CommandText = "CREATE TRIGGER reject_output BEFORE INSERT ON document_ingestion_outputs BEGIN SELECT RAISE(ABORT,'Injected output failure'); END";
+        await command.ExecuteNonQueryAsync();
+
+        var failed = await reader.ImportAsync(new(), CancellationToken.None);
+
+        Assert.That(failed.Errors, Has.Length.EqualTo(1));
+        command.CommandText = "SELECT COUNT(*) FROM historical_documents";
+        Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.Zero);
+        command.CommandText = "SELECT COUNT(*) FROM document_extraction_versions";
+        Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.Zero);
+        command.CommandText = "SELECT COUNT(*) FROM document_fetch_captures";
+        Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(1));
+        command.CommandText = "DROP TRIGGER reject_output";
+        await command.ExecuteNonQueryAsync();
+        var store = new SqliteDocumentIngestionStore(database.ConnectionString);
+        var item = (await store.ReadItemsAsync(failed.RunId!, true, 10, CancellationToken.None)).Single();
+        var replayed = await new DocumentIngestionReplayService(database.ConnectionString, adapter, reader)
+            .ReplayAsync(new(item.Id, "output-recovery"), CancellationToken.None);
+
+        Assert.That(replayed.Quarantined, Is.Zero);
+        command.CommandText = "SELECT COUNT(*) FROM historical_documents";
+        Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(1));
+        command.CommandText = "PRAGMA foreign_key_check";
+        Assert.That(await command.ExecuteScalarAsync(), Is.Null);
+        handler.Protected().Verify("SendAsync", Times.Once(), ItExpr.IsAny<HttpRequestMessage>(), ItExpr.IsAny<CancellationToken>());
+    }
+
     private const long CaptureOffset = 100;
     private const string CaptureUrl = "https://example.org/policy";
     private const string WarcFile = "crawl-data/CC-MAIN-2020/segments/policy.warc.gz";
@@ -69,6 +111,15 @@ public sealed class CommonCrawlWorkflowIntegrationTests
                 && request.Headers.Range!.Ranges.Single().From == CaptureOffset
                 && request.Headers.Range.Ranges.Single().To == CaptureOffset + payload.Length - 1),
             ItExpr.IsAny<CancellationToken>());
+        var ingestion = new SqliteDocumentIngestionStore(database.ConnectionString);
+        var item = (await ingestion.ReadItemsAsync(imported.RunId!, false, 10, CancellationToken.None)).Single();
+        var service = new DocumentIngestionReplayService(database.ConnectionString, adapters, reader);
+        var replayed = await service.ReplayAsync(new(item.Id, "warc-replay"), CancellationToken.None);
+        Assert.That(replayed.Pending, Is.Zero);
+        Assert.That(replayed.Quarantined, Is.Zero);
+        Assert.That(await adapters.ReadDocumentsAsync(CapturedAt, 10, CancellationToken.None), Has.Length.EqualTo(1));
+        Assert.That((await ingestion.ReadItemsAsync(replayed.Id, false, 10, CancellationToken.None)).Single().CaptureId, Is.EqualTo(item.CaptureId));
+        handler.Protected().Verify("SendAsync", Times.Exactly(2), ItExpr.IsAny<HttpRequestMessage>(), ItExpr.IsAny<CancellationToken>());
     }
 
     [TestCase("ignored-range")]

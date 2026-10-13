@@ -13,4 +13,6 @@ public sealed record FedArchiveBackfillReport(
     int PartialDocuments,
     int FailedDocuments,
     int SkippedItems,
-    string[] Errors);
+    string[] Errors,
+    string? RunId = null);
+

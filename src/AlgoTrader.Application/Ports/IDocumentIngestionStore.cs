@@ -13,5 +13,6 @@ public interface IDocumentIngestionStore
     Task FinishRunAsync(string runId, CancellationToken cancellationToken);
     Task<DocumentIngestionItem?> GetItemAsync(string itemId, CancellationToken cancellationToken);
     Task<DocumentIngestionRun?> GetRunAsync(string runId, CancellationToken cancellationToken);
-    Task<DocumentIngestionItem[]> ReadItemsAsync(string runId, bool issuesOnly, int limit, CancellationToken cancellationToken);
+    Task<DocumentIngestionRun[]> ReadRunsAsync(int limit, CancellationToken cancellationToken);
+    Task<DocumentIngestionItem[]> ReadItemsAsync(string runId, bool issuesOnly, int limit, CancellationToken cancellationToken, int offset = 0);
 }

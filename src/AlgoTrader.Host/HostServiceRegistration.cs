@@ -340,6 +340,11 @@ internal static class HostServiceRegistration
                 industrialConnection,
                 serviceProvider.GetRequiredService<ILogger<CommonCrawlWarcReader>>()));
 
+        builder.Services.AddSingleton<IDocumentIngestionStore>(new SqliteDocumentIngestionStore(industrialConnection));
+        builder.Services.AddSingleton<IDocumentProvenanceStore>(new SqliteDocumentProvenanceStore(industrialConnection));
+        builder.Services.AddSingleton(serviceProvider => new DocumentIngestionReplayService(industrialConnection,
+            serviceProvider.GetRequiredService<HistoricalDocumentAdapters>(), serviceProvider.GetRequiredService<CommonCrawlWarcReader>()));
+
         builder.Services.AddSingleton(serviceProvider =>
             new DiscoveryOrchestrator(
                 serviceProvider.GetRequiredService<ResearchArchive>(),

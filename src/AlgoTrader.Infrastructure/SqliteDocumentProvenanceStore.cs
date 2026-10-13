@@ -182,6 +182,27 @@ public sealed class SqliteDocumentProvenanceStore(string connectionString) : IDo
                 throw new InvalidOperationException("Extraction results are immutable; start a new attempt.");
             }
         }
+
+        command.CommandText = "SELECT COUNT(*) FROM document_ingestion_items WHERE id=$attempt AND kind IN ('fed-rss','fed-fetch')";
+        if (Convert.ToInt64(await command.ExecuteScalarAsync(cancellationToken)) == 1)
+        {
+            string? documentId = null;
+            var extractionStatus = result.Status;
+            if (result.VersionId.HasValue)
+            {
+                command.CommandText = "SELECT document_id,extraction_status FROM document_extraction_versions WHERE id=$version";
+                await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+                if (await reader.ReadAsync(cancellationToken))
+                {
+                    documentId = reader.GetString(0);
+                    extractionStatus = reader.GetString(1);
+                }
+            }
+            await SqliteDocumentIngestionStore.CompleteInTransactionAsync(db, transaction, result.AttemptId,
+                extractionStatus is "complete" or "not_modified" ? "accepted" : "quarantined",
+                extractionStatus is "complete" or "not_modified" ? null : result.Error ?? "ExtractionStatus:" + extractionStatus,
+                cancellationToken, documentId, result.VersionId);
+        }
     }
 
     private static string HashBytes(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes));

@@ -142,18 +142,19 @@ public sealed class SqliteDocumentIngestionStore(string connectionString) : IDoc
         return await reader.ReadAsync(cancellationToken) ? ReadItem(reader) : null;
     }
 
-    public async Task<DocumentIngestionItem[]> ReadItemsAsync(string runId, bool issuesOnly, int limit, CancellationToken cancellationToken)
+    public async Task<DocumentIngestionItem[]> ReadItemsAsync(string runId, bool issuesOnly, int limit, CancellationToken cancellationToken, int offset = 0)
     {
-        if (limit is < 1 or > 1000)
+        if (limit is < 1 or > 1000 || offset < 0)
         {
             throw new ArgumentOutOfRangeException(nameof(limit));
         }
         await using var db = await OpenAsync(cancellationToken);
         await using var command = db.CreateCommand();
-        command.CommandText = DocumentIngestionSql.ItemSelectSql + " WHERE i.run_id=$run AND ($all=1 OR o.status IS NULL OR o.status!='accepted') ORDER BY i.started_ticks,i.id LIMIT $n";
+        command.CommandText = DocumentIngestionSql.ItemSelectSql + " WHERE i.run_id=$run AND ($all=1 OR o.status IS NULL OR o.status!='accepted') ORDER BY i.started_ticks,i.id LIMIT $n OFFSET $offset";
         command.Parameters.AddWithValue("$run", runId);
         command.Parameters.AddWithValue("$all", issuesOnly ? 0 : 1);
         command.Parameters.AddWithValue("$n", limit);
+        command.Parameters.AddWithValue("$offset", offset);
         var items = new List<DocumentIngestionItem>();
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         while (await reader.ReadAsync(cancellationToken))
@@ -183,6 +184,32 @@ public sealed class SqliteDocumentIngestionStore(string connectionString) : IDoc
         return new(reader.GetString(0), reader.GetString(1), reader.GetString(2), reader.GetString(3),
             new(reader.GetInt64(4), TimeSpan.Zero), reader.IsDBNull(5) ? null : new DateTimeOffset(reader.GetInt64(5), TimeSpan.Zero),
             reader.GetInt32(6), reader.GetInt32(7), reader.GetInt32(8));
+    }
+
+    public async Task<DocumentIngestionRun[]> ReadRunsAsync(int limit, CancellationToken cancellationToken)
+    {
+        if (limit is < 1 or > 100)
+        {
+            throw new ArgumentOutOfRangeException(nameof(limit));
+        }
+        var ids = new List<string>();
+        await using (var db = await OpenAsync(cancellationToken))
+        {
+            await using var command = db.CreateCommand();
+            command.CommandText = "SELECT id FROM document_ingestion_runs ORDER BY started_ticks DESC,id LIMIT $n";
+            command.Parameters.AddWithValue("$n", limit);
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                ids.Add(reader.GetString(0));
+            }
+        }
+        var runs = new List<DocumentIngestionRun>();
+        foreach (var id in ids)
+        {
+            runs.Add((await GetRunAsync(id, cancellationToken))!);
+        }
+        return runs.ToArray();
     }
 
     private async Task<SqliteConnection> OpenAsync(CancellationToken cancellationToken)

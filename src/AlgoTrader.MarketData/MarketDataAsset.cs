@@ -6,4 +6,6 @@ public sealed record MarketDataAsset(
     string Currency,
     string Region,
     string AssetClass,
-    IReadOnlyDictionary<string, string> ProviderSymbols);
+    IReadOnlyDictionary<string, string> ProviderSymbols,
+    string TradingCalendarId = "default",
+    DateOnly? HistoryAvailableFrom = null);

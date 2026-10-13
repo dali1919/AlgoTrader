@@ -34,13 +34,34 @@ public sealed class DataHubAssetOptions
         set;
     } = string.Empty;
 
+    public string TradingCalendarId
+    {
+        get;
+        set;
+    } = "default";
+
+    public DateOnly? HistoryAvailableFrom
+    {
+        get;
+        set;
+    }
+
     public Dictionary<string, string> ProviderSymbols
     {
         get;
         set;
     } = new(StringComparer.OrdinalIgnoreCase);
+
     public MarketDataAsset ToMarketDataAsset()
     {
-        return new MarketDataAsset(Symbol, Name, Currency, Region, AssetClass, ProviderSymbols);
+        return new MarketDataAsset(
+            Symbol,
+            Name,
+            Currency,
+            Region,
+            AssetClass,
+            ProviderSymbols,
+            TradingCalendarId,
+            HistoryAvailableFrom);
     }
 }

@@ -340,7 +340,9 @@ internal static class HostServiceRegistration
             new DiscoveryOrchestrator(
                 serviceProvider.GetRequiredService<ResearchArchive>(),
                 industrialConnection,
-                serviceProvider.GetRequiredService<DataHubOptions>()));
+                serviceProvider.GetRequiredService<DataHubOptions>(),
+                serviceProvider.GetRequiredService<AdoMarketBarRepository>(),
+                serviceProvider.GetRequiredService<IReadOnlyList<MarketDataAsset>>()));
     }
 
     private static async Task RegisterFeatureStoresAsync(

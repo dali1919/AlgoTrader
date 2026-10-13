@@ -1,0 +1,171 @@
+using System.IO.Compression;
+using System.Net;
+using System.Net.Http.Headers;
+using System.Text;
+using AlgoTrader.Host.Controllers;
+using AlgoTrader.HostV6;
+using AlgoTrader.Prediction;
+using AlgoTrader.Testing;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging.Abstractions;
+using Moq;
+using Moq.Protected;
+using NUnit.Framework;
+
+namespace AlgoTrader.IntegrationTests;
+
+public sealed class CommonCrawlWorkflowIntegrationTests
+{
+    private const long CaptureOffset = 100;
+    private const string CaptureUrl = "https://example.org/policy";
+    private const string WarcFile = "crawl-data/CC-MAIN-2020/segments/policy.warc.gz";
+    private const string InsertCaptureSql = """
+        INSERT INTO commoncrawl_captures(url,crawl,captured_at,digest,warc_file,offset,length)
+        VALUES($url,'CC-MAIN-2020',$at,'digest',$file,$offset,$length);
+        """;
+    private static readonly DateTimeOffset CapturedAt = new(2020, 1, 2, 0, 0, 0, TimeSpan.Zero);
+
+    [Test]
+    public async Task ImportAsync_ValidByteRange_ExtractsBodyAndPreservesCaptureTimeWithoutDuplicates()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(CommonCrawlWorkflowIntegrationTests));
+        var handler = new Mock<HttpMessageHandler>();
+        var payload = CompressHtml("<html><nav>Navigation</nav><script>secret-script</script><p>"
+            + string.Join(" ", Enumerable.Repeat("Monetary policy affects inflation and employment.", 10)) + "</p></html>");
+        SetResponse(handler, payload, payload.Length, HttpStatusCode.PartialContent);
+        using var http = new HttpClient(handler.Object);
+        var adapters = new HistoricalDocumentAdapters(http, database.ConnectionString,
+            NullLogger<HistoricalDocumentAdapters>.Instance);
+        await adapters.InitializeAsync(CancellationToken.None);
+        await InsertCaptureAsync(database, payload.Length);
+        var reader = new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance);
+        var controller = new ArchiveController(new ResearchArchive(database.ConnectionString), adapters, reader);
+
+        var imported = (CrawlExtractResult)((OkObjectResult)await controller.ImportCommonCrawlAsync(
+            new CrawlExtractRequest(), CancellationToken.None)).Value!;
+        var replay = await reader.ImportAsync(new CrawlExtractRequest(), CancellationToken.None);
+        var before = await adapters.ReadDocumentsAsync(CapturedAt.AddTicks(-1), 10, CancellationToken.None);
+        var documents = (ResearchDocument[])((OkObjectResult)await controller.ReadDocumentsAsync(CapturedAt, 10, CancellationToken.None)).Value!;
+
+        Assert.That(imported.Imported, Is.EqualTo(1));
+        Assert.That(imported.Errors, Is.Empty);
+        Assert.That(replay.Imported, Is.Zero);
+        Assert.That(before, Is.Empty);
+        Assert.That(documents, Has.Length.EqualTo(1));
+        Assert.That(documents[0].Url, Is.EqualTo(CaptureUrl));
+        Assert.That(documents[0].FirstSeenAt, Is.EqualTo(CapturedAt));
+        Assert.That(documents[0].Text, Does.Contain("Monetary policy"));
+        Assert.That(documents[0].Text, Does.Not.Contain("secret-script").And.Not.Contain("Navigation"));
+        handler.Protected().Verify("SendAsync", Times.Exactly(2),
+            ItExpr.Is<HttpRequestMessage>(request => request.RequestUri!.Host == "data.commoncrawl.org"
+                && request.Headers.Range!.Ranges.Single().From == CaptureOffset
+                && request.Headers.Range.Ranges.Single().To == CaptureOffset + payload.Length - 1),
+            ItExpr.IsAny<CancellationToken>());
+    }
+
+    [TestCase("ignored-range")]
+    [TestCase("truncated")]
+    [TestCase("excess-bytes")]
+    [TestCase("invalid-gzip")]
+    public async Task ImportAsync_CorruptOrUnboundedTransport_ReportsFailureAndWritesNoDocuments(string failure)
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(CommonCrawlWorkflowIntegrationTests));
+        var handler = new Mock<HttpMessageHandler>();
+        var payload = CompressHtml("<p>" + new string('x', 150) + "</p>");
+        var declaredLength = payload.Length;
+        var status = HttpStatusCode.PartialContent;
+        if (failure == "ignored-range")
+        {
+            status = HttpStatusCode.OK;
+        }
+        else if (failure == "truncated")
+        {
+            payload = payload[..^1];
+        }
+        else if (failure == "excess-bytes")
+        {
+            payload = [.. payload, 0];
+        }
+        else
+        {
+            payload = Encoding.UTF8.GetBytes(new string('x', declaredLength));
+        }
+        SetResponse(handler, payload, declaredLength, status);
+        using var http = new HttpClient(handler.Object);
+        var adapters = new HistoricalDocumentAdapters(http, database.ConnectionString,
+            NullLogger<HistoricalDocumentAdapters>.Instance);
+        await adapters.InitializeAsync(CancellationToken.None);
+        await InsertCaptureAsync(database, declaredLength);
+        var reader = new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance);
+
+        var result = await reader.ImportAsync(new CrawlExtractRequest(), CancellationToken.None);
+
+        Assert.That(result.Examined, Is.EqualTo(1));
+        Assert.That(result.Imported, Is.Zero);
+        Assert.That(result.Errors, Has.Length.EqualTo(1));
+        Assert.That(await adapters.ReadDocumentsAsync(DateTimeOffset.UtcNow, 10, CancellationToken.None), Is.Empty);
+    }
+
+    [Test]
+    public async Task ImportAsync_PathTraversalAndShortBody_SkipsUnsafeCaptureAndRejectsLowInformationText()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(CommonCrawlWorkflowIntegrationTests));
+        var handler = new Mock<HttpMessageHandler>();
+        var payload = CompressHtml("<p>Too short.</p>");
+        SetResponse(handler, payload, payload.Length, HttpStatusCode.PartialContent);
+        using var http = new HttpClient(handler.Object);
+        var adapters = new HistoricalDocumentAdapters(http, database.ConnectionString,
+            NullLogger<HistoricalDocumentAdapters>.Instance);
+        await adapters.InitializeAsync(CancellationToken.None);
+        await InsertCaptureAsync(database, payload.Length, "https://example.org/unsafe", "crawl-data/../secret.warc.gz");
+        await InsertCaptureAsync(database, payload.Length);
+        var reader = new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance);
+
+        var result = await reader.ImportAsync(new CrawlExtractRequest(), CancellationToken.None);
+
+        Assert.That(result.Examined, Is.EqualTo(2));
+        Assert.That(result.Imported, Is.Zero);
+        Assert.That(result.Skipped, Is.EqualTo(1));
+        Assert.That(result.Errors, Has.Length.EqualTo(1));
+        handler.Protected().Verify("SendAsync", Times.Once(), ItExpr.IsAny<HttpRequestMessage>(), ItExpr.IsAny<CancellationToken>());
+        Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => reader.ImportAsync(new CrawlExtractRequest(MaxCaptures: 0), CancellationToken.None));
+    }
+
+    private static byte[] CompressHtml(string html)
+    {
+        var raw = Encoding.UTF8.GetBytes("WARC/1.0\r\nWARC-Type: response\r\n\r\n"
+            + "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n" + html);
+        using var output = new MemoryStream();
+        using (var gzip = new GZipStream(output, CompressionMode.Compress, leaveOpen: true))
+        {
+            gzip.Write(raw);
+        }
+        return output.ToArray();
+    }
+
+    private static void SetResponse(Mock<HttpMessageHandler> handler, byte[] payload, int declaredLength, HttpStatusCode status)
+    {
+        handler.Protected().Setup<Task<HttpResponseMessage>>("SendAsync",
+                ItExpr.IsAny<HttpRequestMessage>(), ItExpr.IsAny<CancellationToken>())
+            .Returns(() =>
+            {
+                var content = new ByteArrayContent(payload);
+                content.Headers.ContentRange = new ContentRangeHeaderValue(CaptureOffset, CaptureOffset + declaredLength - 1, 50_000);
+                return Task.FromResult(new HttpResponseMessage(status) { Content = content });
+            });
+    }
+
+    private static async Task InsertCaptureAsync(SqliteTestDatabase database, int length,
+        string url = CaptureUrl, string file = WarcFile)
+    {
+        await using var connection = await database.OpenConnectionAsync();
+        await using var command = connection.CreateCommand();
+        command.CommandText = InsertCaptureSql;
+        command.Parameters.AddWithValue("$url", url);
+        command.Parameters.AddWithValue("$at", CapturedAt.ToString("O"));
+        command.Parameters.AddWithValue("$file", file);
+        command.Parameters.AddWithValue("$offset", CaptureOffset);
+        command.Parameters.AddWithValue("$length", length);
+        await command.ExecuteNonQueryAsync();
+    }
+}

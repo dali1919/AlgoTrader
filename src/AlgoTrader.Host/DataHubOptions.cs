@@ -100,6 +100,7 @@ public sealed class DataHubOptions
             Region = region,
             Currency = currency,
             AssetClass = assetClass,
+            TradingCalendarId = "US_ETF",
             ProviderSymbols = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             {
                 ["TwelveData"] = alphaVantageSymbol,

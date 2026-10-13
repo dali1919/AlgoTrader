@@ -97,6 +97,93 @@ public sealed class PredictionModelTests
             new TrainingOptions(Epochs: 20, EmbargoDays: 0, MinimumSamples: 30)));
     }
 
+    [Test]
+    public void EventProbabilityTrainer_RejectsInvalidOptionsAndUndersizedMaturedWindows()
+    {
+        var baseline = new TrainingOptions(EmbargoDays: 0, MinimumSamples: 30);
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            EventProbabilityTrainer.Train("policy", TrainingRows(), Cutoff(), baseline with { Epochs = 0 }));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            EventProbabilityTrainer.Train("policy", TrainingRows(), Cutoff(), baseline with { LearningRate = double.NaN }));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            EventProbabilityTrainer.Train("policy", TrainingRows(), Cutoff(), baseline with { L2 = -0.1 }));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            EventProbabilityTrainer.Train("policy", TrainingRows(), Cutoff(), baseline with { ValidationFraction = 0.5 }));
+        Assert.Throws<InvalidOperationException>(() =>
+            EventProbabilityTrainer.Train(
+                "policy",
+                TrainingRows(),
+                Cutoff().AddDays(-1000),
+                baseline));
+        Assert.Throws<InvalidOperationException>(() =>
+            EventProbabilityTrainer.Train(
+                "policy",
+                TrainingRows(),
+                Cutoff(),
+                baseline with { EmbargoDays = 10000 }));
+    }
+
+    [Test]
+    public void EventProbabilityTrainer_RejectsNonfiniteAndInconsistentTrainingData()
+    {
+        var rows = TrainingRows();
+        Assert.Throws<ArgumentException>(() =>
+            EventProbabilityTrainer.Train(
+                "policy",
+                rows.Select((row, index) => index == 0 ? row with { Features = new[] { 1.0, 2.0 } } : row),
+                Cutoff(),
+                new TrainingOptions(EmbargoDays: 0)));
+        Assert.Throws<ArgumentException>(() =>
+            EventProbabilityTrainer.Train(
+                "policy",
+                rows.Select((row, index) => index == 0 ? row with { Features = new[] { double.NaN } } : row),
+                Cutoff(),
+                new TrainingOptions(EmbargoDays: 0)));
+        Assert.Throws<ArgumentException>(() =>
+            EventProbabilityTrainer.Train(
+                "policy",
+                rows.Select((row, index) => index == 0 ? row with { ForwardAbnormalReturn = double.PositiveInfinity } : row),
+                Cutoff(),
+                new TrainingOptions(EmbargoDays: 0)));
+    }
+
+    [Test]
+    public void EventProbabilityTrainer_Evaluate_RejectsMismatchedAndOutOfRangeInputs()
+    {
+        Assert.Throws<ArgumentException>(() => EventProbabilityTrainer.Evaluate([], [], 0.5));
+        Assert.Throws<ArgumentException>(() => EventProbabilityTrainer.Evaluate([true], [], 0.5));
+        Assert.Throws<ArgumentException>(() => EventProbabilityTrainer.Evaluate([true], [double.NaN], 0.5));
+        Assert.Throws<ArgumentException>(() => EventProbabilityTrainer.Evaluate([true], [1.1], 0.5));
+        Assert.Throws<ArgumentException>(() => EventProbabilityTrainer.Evaluate([true], [0.5], double.PositiveInfinity));
+        Assert.Throws<ArgumentException>(() => EventProbabilityTrainer.Evaluate([true], [0.5], -0.1));
+    }
+
+    [Test]
+    public void EventProbabilityTrainer_Forecast_ExposesUncertaintyWarningsAndRejectsNonfiniteFeatures()
+    {
+        var model = TrainModel();
+
+        Assert.Throws<ArgumentException>(() => EventProbabilityTrainer.Forecast(
+            model,
+            model.TrainingCutoff,
+            new[] { double.NaN }));
+        var forecast = EventProbabilityTrainer.Forecast(
+            model,
+            model.TrainingCutoff,
+            new[] { 0.5 });
+
+        Assert.That(forecast.Probability, Is.InRange(0, 1));
+        Assert.That(forecast.Warnings, Does.Contain("Forecast is experimental; not a trading instruction"));
+        if (model.PositiveImpactSamples < 10)
+        {
+            Assert.That(forecast.ExpectedAbnormalReturnIfEvent, Is.Null);
+        }
+        if (model.PositiveImpactSamples < 30)
+        {
+            Assert.That(forecast.Warnings, Does.Contain("Conditional impact estimate has a small sample"));
+        }
+    }
+
     private static DateTimeOffset Cutoff() => new(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);
 
     private static List<EventFeatureRow> TrainingRows()

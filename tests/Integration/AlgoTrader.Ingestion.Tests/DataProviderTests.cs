@@ -447,6 +447,110 @@ public sealed class DataProviderTests
     }
 
     [Test]
+    public async Task MarketHistorySynchronizer_RepairsMissingPeerSessionAndPersistsItOnce()
+    {
+        var databasePath = Path.Combine(
+            Path.GetTempPath(),
+            $"algotrader-market-gap-{Guid.NewGuid():N}.db");
+        var connectionString = $"Data Source={databasePath}";
+
+        try
+        {
+            await using (var connection = new SqliteConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                await using var command = connection.CreateCommand();
+                command.CommandText = CreateMarketBarsTableSql;
+                await command.ExecuteNonQueryAsync();
+            }
+
+            var historyStore = new SqliteHistoricalStore(connectionString);
+            await historyStore.InitializeAsync();
+            var repository = new AdoMarketBarRepository(
+                connectionString,
+                NullLogger<AdoMarketBarRepository>.Instance);
+            var targetDate = DateOnly.FromDateTime(DateTime.UtcNow.Date.AddDays(-1));
+            var firstDate = targetDate.AddDays(-4);
+            var missingDate = targetDate.AddDays(-2);
+            var calendarAssets = new[]
+            {
+                new MarketDataAsset(
+                    "SPX",
+                    "S&P 500 proxy",
+                    "USD",
+                    "US",
+                    "ETF",
+                    new Dictionary<string, string> { ["TwelveData"] = "SPY" },
+                    "US_EQUITY",
+                    firstDate),
+                new MarketDataAsset(
+                    "QQQ",
+                    "Nasdaq-100 proxy",
+                    "USD",
+                    "US",
+                    "ETF",
+                    new Dictionary<string, string> { ["TwelveData"] = "QQQ" },
+                    "US_EQUITY",
+                    firstDate)
+            };
+            await repository.UpsertAsync(
+                [
+                    Bar("SPX", firstDate),
+                    Bar("SPX", missingDate),
+                    Bar("SPX", targetDate),
+                    Bar("QQQ", firstDate),
+                    Bar("QQQ", targetDate)
+                ],
+                CancellationToken.None);
+
+            MarketHistoryRequest? capturedRequest = null;
+            var provider = new StubMarketHistoryProvider("TwelveData", request =>
+            {
+                capturedRequest = request;
+                return [Bar("QQQ", missingDate)];
+            });
+            var synchronizer = new MarketHistorySynchronizer(
+                repository,
+                historyStore,
+                calendarAssets,
+                [provider],
+                firstDate,
+                NullLogger<MarketHistorySynchronizer>.Instance);
+
+            var result = await synchronizer.SynchronizeAsync(CancellationToken.None);
+            var repaired = await repository.ReadAsync(
+                "QQQ",
+                new DateTimeOffset(missingDate.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero),
+                new DateTimeOffset(missingDate.ToDateTime(TimeOnly.MaxValue), TimeSpan.Zero),
+                10,
+                CancellationToken.None);
+            var rerun = await synchronizer.SynchronizeAsync(CancellationToken.None);
+
+            var observedRequest = capturedRequest
+                ?? throw new AssertionException("The provider was not called for the missing session.");
+            Assert.That(observedRequest.From, Is.EqualTo(missingDate));
+            Assert.That(observedRequest.Assets.Select(asset => asset.Id), Is.EqualTo(new[] { "QQQ" }));
+            Assert.That(result.NewlyAddedRows, Is.EqualTo(1));
+            Assert.That(result.Errors, Is.Empty);
+            Assert.That(result.Coverage!.Single(item => item.Symbol == "QQQ").IsComplete, Is.True);
+            Assert.That(repaired, Has.Count.EqualTo(1));
+            Assert.That(rerun.NewlyAddedRows, Is.Zero);
+            Assert.That(provider.CallCount, Is.EqualTo(1));
+        }
+        finally
+        {
+            foreach (var suffix in new[] { string.Empty, "-wal", "-shm" })
+            {
+                var path = databasePath + suffix;
+                if (File.Exists(path))
+                {
+                    File.Delete(path);
+                }
+            }
+        }
+    }
+
+    [Test]
     public async Task MarketHistorySynchronizer_DoesNotRefetchExistingCoverageAcrossDifferentMarketCalendars()
     {
         var databasePath = Path.Combine(
@@ -504,7 +608,9 @@ public sealed class DataProviderTests
                     {
                         ["TwelveData"] = "ASIA",
                         ["Alpaca"] = "ASIA"
-                    }),
+                    },
+                    "ASIA",
+                    new DateOnly(2019, 1, 2)),
                 new MarketDataAsset(
                     "US",
                     "US market",
@@ -515,7 +621,9 @@ public sealed class DataProviderTests
                     {
                         ["TwelveData"] = "US",
                         ["Alpaca"] = "US"
-                    })
+                    },
+                    "US",
+                    new DateOnly(2020, 1, 2))
             };
             var primary = new StubMarketHistoryProvider("TwelveData", _ => []);
             var fallback = new StubMarketHistoryProvider("Alpaca", _ => []);
@@ -543,6 +651,137 @@ public sealed class DataProviderTests
                 if (File.Exists(path))
                 {
                     File.Delete(path);
+                }
+            }
+        }
+    }
+
+
+    [Test]
+    public async Task MarketHistorySynchronizer_ContinuesToFallbackAfterProviderFailure()
+    {
+        var databasePath = Path.Combine(Path.GetTempPath(), $"algotrader-provider-fallback-{Guid.NewGuid():N}.db");
+        var connectionString = $"Data Source={databasePath}";
+        try
+        {
+            await using (var connection = new SqliteConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                await using var command = connection.CreateCommand();
+                command.CommandText = CreateMarketBarsTableSql;
+                await command.ExecuteNonQueryAsync();
+            }
+
+            var historyStore = new SqliteHistoricalStore(connectionString);
+            await historyStore.InitializeAsync();
+            var targetDate = DateOnly.FromDateTime(DateTime.UtcNow.Date.AddDays(-1));
+            var asset = new MarketDataAsset(
+                "SPX",
+                "S&P 500 proxy",
+                "USD",
+                "US",
+                "ETF",
+                new Dictionary<string, string>
+                {
+                    ["Primary"] = "SPY",
+                    ["Backup"] = "SPY"
+                },
+                "US_EQUITY",
+                targetDate);
+            var primary = new StubMarketHistoryProvider("Primary", _ =>
+                throw new HttpRequestException("temporary provider outage"));
+            var fallback = new StubMarketHistoryProvider("Backup", _ => [Bar("SPX", targetDate)]);
+            var repository = new AdoMarketBarRepository(
+                connectionString,
+                NullLogger<AdoMarketBarRepository>.Instance);
+            var synchronizer = new MarketHistorySynchronizer(
+                repository,
+                historyStore,
+                [asset],
+                [primary, fallback],
+                targetDate,
+                NullLogger<MarketHistorySynchronizer>.Instance);
+
+            var result = await synchronizer.SynchronizeAsync(CancellationToken.None);
+            var stored = await repository.ReadAsync(
+                "SPX",
+                new DateTimeOffset(targetDate.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero),
+                new DateTimeOffset(targetDate.ToDateTime(TimeOnly.MaxValue), TimeSpan.Zero),
+                10,
+                CancellationToken.None);
+
+            Assert.That(primary.CallCount, Is.EqualTo(1));
+            Assert.That(fallback.CallCount, Is.EqualTo(1));
+            Assert.That(result.ProvidersUsed, Is.EqualTo(new[] { "Backup" }));
+            Assert.That(result.Errors, Has.Some.Contains("Primary: temporary provider outage"));
+            Assert.That(result.Coverage!.Single().IsComplete, Is.True);
+            Assert.That(stored, Has.Count.EqualTo(1));
+            Assert.That(stored[0].Provider, Is.EqualTo("Backup"));
+        }
+        finally
+        {
+            foreach (var suffix in new[] { string.Empty, "-wal", "-shm" })
+            {
+                var pathToDelete = databasePath + suffix;
+                if (File.Exists(pathToDelete))
+                {
+                    File.Delete(pathToDelete);
+                }
+            }
+        }
+    }
+
+    [Test]
+    public async Task MarketHistorySynchronizer_ReportsAssetsWithoutProviderMappings()
+    {
+        var databasePath = Path.Combine(Path.GetTempPath(), $"algotrader-unmapped-asset-{Guid.NewGuid():N}.db");
+        var connectionString = $"Data Source={databasePath}";
+        try
+        {
+            await using (var connection = new SqliteConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                await using var command = connection.CreateCommand();
+                command.CommandText = CreateMarketBarsTableSql;
+                await command.ExecuteNonQueryAsync();
+            }
+
+            var historyStore = new SqliteHistoricalStore(connectionString);
+            await historyStore.InitializeAsync();
+            var targetDate = DateOnly.FromDateTime(DateTime.UtcNow.Date.AddDays(-1));
+            var asset = new MarketDataAsset(
+                "SPX",
+                "S&P 500 proxy",
+                "USD",
+                "US",
+                "ETF",
+                new Dictionary<string, string>(),
+                "US_EQUITY",
+                targetDate);
+            var provider = new StubMarketHistoryProvider("TwelveData", _ => []);
+            var synchronizer = new MarketHistorySynchronizer(
+                new AdoMarketBarRepository(connectionString, NullLogger<AdoMarketBarRepository>.Instance),
+                historyStore,
+                [asset],
+                [provider],
+                targetDate,
+                NullLogger<MarketHistorySynchronizer>.Instance);
+
+            var result = await synchronizer.SynchronizeAsync(CancellationToken.None);
+
+            Assert.That(provider.CallCount, Is.Zero);
+            Assert.That(result.ProcessedBars, Is.Zero);
+            Assert.That(result.Errors, Has.Some.Contains("No configured historical provider supplied complete bars for: SPX"));
+            Assert.That(result.Coverage!.Single().IsComplete, Is.False);
+        }
+        finally
+        {
+            foreach (var suffix in new[] { string.Empty, "-wal", "-shm" })
+            {
+                var pathToDelete = databasePath + suffix;
+                if (File.Exists(pathToDelete))
+                {
+                    File.Delete(pathToDelete);
                 }
             }
         }

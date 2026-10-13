@@ -1,0 +1,125 @@
+using AlgoTrader.Infrastructure;
+
+namespace AlgoTrader.MarketData;
+
+public static class MarketCoverageEvaluator
+{
+    private const int MaximumInitialHistoryDelayDays = 7;
+
+    public static MarketAssetCoverage[] Evaluate(
+        IReadOnlyList<MarketDataAsset> assets,
+        IReadOnlyDictionary<string, HashSet<DateOnly>> sessionDates,
+        IReadOnlyDictionary<string, MarketBarCoverage> boundaries,
+        DateOnly requestedFrom,
+        DateOnly requestedTo)
+    {
+        if (requestedTo < requestedFrom)
+        {
+            throw new ArgumentException("The market coverage window is invalid.");
+        }
+
+        return assets
+            .GroupBy(asset => asset.TradingCalendarId, StringComparer.OrdinalIgnoreCase)
+            .SelectMany(calendarGroup => EvaluateCalendarGroup(
+                calendarGroup.ToArray(),
+                sessionDates,
+                boundaries,
+                requestedFrom,
+                requestedTo))
+            .OrderBy(coverage => coverage.Symbol, StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+    }
+
+    private static IEnumerable<MarketAssetCoverage> EvaluateCalendarGroup(
+        MarketDataAsset[] assets,
+        IReadOnlyDictionary<string, HashSet<DateOnly>> sessionDates,
+        IReadOnlyDictionary<string, MarketBarCoverage> boundaries,
+        DateOnly requestedFrom,
+        DateOnly requestedTo)
+    {
+        var hasReferenceCalendar = assets.Length > 1;
+        var referenceSessions = assets
+            .SelectMany(asset => sessionDates.TryGetValue(asset.Id, out var dates)
+                ? dates
+                : Enumerable.Empty<DateOnly>())
+            .Where(date => date >= requestedFrom && date <= requestedTo)
+            .Distinct()
+            .Order()
+            .ToArray();
+
+        foreach (var asset in assets)
+        {
+            var expectedFrom = asset.HistoryAvailableFrom ?? requestedFrom;
+            if (expectedFrom < requestedFrom)
+            {
+                expectedFrom = requestedFrom;
+            }
+
+            var expectedSessions = referenceSessions
+                .Where(date => date >= expectedFrom)
+                .ToArray();
+            var observedSessions = sessionDates.TryGetValue(asset.Id, out var observedDates)
+                ? observedDates.Where(date => date >= expectedFrom && date <= requestedTo).ToHashSet()
+                : new HashSet<DateOnly>();
+            var missingSessions = expectedSessions
+                .Where(date => !observedSessions.Contains(date))
+                .ToArray();
+            boundaries.TryGetValue(asset.Id, out var boundary);
+            var warnings = new List<string>();
+
+            if (!hasReferenceCalendar)
+            {
+                warnings.Add("No peer symbol shares this calendar; internal missing sessions cannot be verified.");
+            }
+
+            if (expectedSessions.Length == 0)
+            {
+                warnings.Add("No observed calendar sessions are available in the requested range.");
+            }
+
+            if (boundary?.FirstDate is null)
+            {
+                warnings.Add("No market bars are stored for this symbol.");
+            }
+            else if (expectedSessions.Length > 0 &&
+                expectedSessions[0].DayNumber - expectedFrom.DayNumber > MaximumInitialHistoryDelayDays)
+            {
+                warnings.Add("Stored history begins more than seven calendar days after the requested start.");
+            }
+
+            if (missingSessions.Length > 0)
+            {
+                warnings.Add($"Missing {missingSessions.Length} peer-calendar sessions.");
+            }
+
+            var observedCount = expectedSessions.Length == 0
+                ? observedSessions.Count
+                : expectedSessions.Length - missingSessions.Length;
+            var coverageRatio = expectedSessions.Length == 0
+                ? 0
+                : (double)observedCount / expectedSessions.Length;
+            var startIsCovered = boundary?.FirstDate is not null &&
+                (expectedSessions.Length == 0 ||
+                    expectedSessions[0].DayNumber - expectedFrom.DayNumber <= MaximumInitialHistoryDelayDays);
+            var isComplete = expectedSessions.Length > 0 &&
+                startIsCovered &&
+                boundary?.LastDate is not null &&
+                missingSessions.Length == 0;
+
+            yield return new MarketAssetCoverage(
+                asset.Id,
+                asset.TradingCalendarId,
+                expectedFrom,
+                requestedTo,
+                boundary?.FirstDate,
+                boundary?.LastDate,
+                expectedSessions.Length,
+                observedCount,
+                coverageRatio,
+                missingSessions,
+                hasReferenceCalendar,
+                isComplete,
+                warnings.ToArray());
+        }
+    }
+}

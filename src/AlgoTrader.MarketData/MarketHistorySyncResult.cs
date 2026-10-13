@@ -5,4 +5,5 @@ public sealed record MarketHistorySyncResult(
     int NewlyAddedRows,
     int NewlyAddedHistoricalRows,
     string[] ProvidersUsed,
-    string[] Errors);
+    string[] Errors,
+    MarketAssetCoverage[]? Coverage = null);

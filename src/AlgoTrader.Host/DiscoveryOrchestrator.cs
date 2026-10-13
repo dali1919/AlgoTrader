@@ -42,7 +42,7 @@ public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connec
                 100_000,
                 cancellationToken);
             market.AddRange(bars.Select(bar => new MarketObservation(
-                symbol,
+                bar.Symbol,
                 bar.TimestampUtc,
                 bar.Close)));
         }

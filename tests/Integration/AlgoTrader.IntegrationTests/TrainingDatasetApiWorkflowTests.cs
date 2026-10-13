@@ -54,6 +54,7 @@ public sealed class TrainingDatasetApiWorkflowTests
         var controller = new AiModelsController(models, datasets);
 
         Assert.That(await api.SaveAsync(snapshot with { Observations = [] }, CancellationToken.None), Is.TypeOf<BadRequestObjectResult>());
+        Assert.That(await api.SaveAsync(snapshot with { InstrumentId = "missing" }, CancellationToken.None), Is.TypeOf<BadRequestObjectResult>());
         await api.SaveAsync(snapshot, CancellationToken.None);
         var conflict = (ObjectResult)await api.SaveAsync(snapshot with { Category = "different" }, CancellationToken.None);
         Assert.That(conflict.StatusCode, Is.EqualTo(422));

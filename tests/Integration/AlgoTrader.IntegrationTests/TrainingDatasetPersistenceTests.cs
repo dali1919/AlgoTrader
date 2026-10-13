@@ -67,7 +67,7 @@ public sealed class TrainingDatasetPersistenceTests
         using var cancellation = new CancellationTokenSource();
         cancellation.Cancel();
 
-        Assert.ThrowsAsync<SqliteException>(() => store.SaveAsync(Snapshot() with { InstrumentId = "missing" }, CancellationToken.None));
+        Assert.ThrowsAsync<ArgumentException>(() => store.SaveAsync(Snapshot() with { InstrumentId = "missing" }, CancellationToken.None));
         Assert.CatchAsync<OperationCanceledException>(() => store.SaveAsync(Snapshot(), cancellation.Token));
 
         Assert.That(await store.GetAsync("dataset", CancellationToken.None), Is.Null);
@@ -111,6 +111,28 @@ public sealed class TrainingDatasetPersistenceTests
         await command.ExecuteNonQueryAsync();
 
         Assert.ThrowsAsync<InvalidDataException>(() => store.GetAsync("dataset", CancellationToken.None));
+    }
+
+    [TestCase("feature")]
+    [TestCase("label")]
+    public async Task SaveAsync_DirectAppendAfterSnapshotCompletion_RejectsProjectionMutation(string relation)
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(TrainingDatasetPersistenceTests));
+        var store = await InitializeAsync(database);
+        var snapshot = Snapshot();
+        await store.SaveAsync(snapshot with
+        {
+            Observations = [snapshot.Observations[0], snapshot.Observations[0] with { EventId = "second" }]
+        }, CancellationToken.None);
+        await using var db = await database.OpenConnectionAsync();
+        await using var command = db.CreateCommand();
+        command.CommandText = relation == "feature"
+            ? "INSERT INTO training_feature_observations SELECT dataset_id,'unexpected',as_of_ticks,available_ticks,values_json FROM training_feature_observations WHERE event_id='event';"
+            : "INSERT INTO training_outcome_labels SELECT dataset_id,'second',as_of_ticks,known_ticks,available_ticks,occurred,forward_return,evidence_url FROM training_outcome_labels;";
+
+        Assert.ThrowsAsync<SqliteException>(async () => await command.ExecuteNonQueryAsync());
+
+        Assert.That((await store.GetAsync("dataset", CancellationToken.None))!.Labels, Has.Length.EqualTo(1));
     }
 
     private static async Task<SqliteTrainingDatasetStore> InitializeAsync(SqliteTestDatabase database)

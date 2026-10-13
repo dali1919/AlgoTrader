@@ -121,6 +121,45 @@ public sealed class DocumentProvenancePersistenceTests
         Assert.ThrowsAsync<InvalidDataException>(() => _store.GetCaptureAsync("first", CancellationToken.None));
     }
 
+    [Test]
+    public async Task InitializeAsync_LegacyVersionUpgrade_PreservesIdsAndMarksObservedMetadataWithoutInventingCaptures()
+    {
+        await using var db = await _database.OpenConnectionAsync();
+        await using var command = db.CreateCommand();
+        command.CommandText = """
+            DROP TABLE historical_document_versions;
+            CREATE TABLE historical_document_versions(
+                id INTEGER PRIMARY KEY AUTOINCREMENT,document_id TEXT NOT NULL REFERENCES historical_documents(id) ON DELETE CASCADE,
+                content_hash TEXT NOT NULL,captured_at TEXT NOT NULL,extractor_version TEXT NOT NULL,
+                extraction_status TEXT NOT NULL,text TEXT NOT NULL,UNIQUE(document_id,content_hash));
+            INSERT INTO historical_documents(id,provider,source_url,published_at,first_available_at,discovered_at,text,publisher)
+            VALUES('legacy','fed-rss',$url,$published,$published,$published,'Legacy captured text','Fed');
+            INSERT INTO historical_document_versions VALUES(42,'legacy','legacy-hash',$published,'old-extractor','complete','Legacy captured text');
+            """;
+        command.Parameters.AddWithValue("$url", Url);
+        command.Parameters.AddWithValue("$published", First.ToString("O"));
+        await command.ExecuteNonQueryAsync();
+        // The old application has no provenance migration ledger entry.
+        command.Parameters.Clear();
+        command.CommandText = "CREATE TABLE IF NOT EXISTS data_model_migrations(component TEXT NOT NULL,version INTEGER NOT NULL,checksum TEXT NOT NULL,applied_at TEXT NOT NULL,PRIMARY KEY(component,version)); DELETE FROM data_model_migrations WHERE component='document-provenance';";
+        await command.ExecuteNonQueryAsync();
+        var beforeUpgrade = DateTimeOffset.UtcNow.AddSeconds(-1);
+
+        await _store.InitializeAsync(CancellationToken.None);
+        await _store.InitializeAsync(CancellationToken.None);
+        command.CommandText = "UPDATE historical_documents SET published_at='2024-01-01T00:00:00+00:00' WHERE id='legacy';";
+        await command.ExecuteNonQueryAsync();
+        command.CommandText = "SELECT id,published_at,first_available_at,availability_basis,capture_id,attempt_id FROM historical_document_versions WHERE document_id='legacy';";
+        await using var reader = await command.ExecuteReaderAsync();
+        Assert.That(await reader.ReadAsync(), Is.True);
+        Assert.That(reader.GetInt64(0), Is.EqualTo(42));
+        Assert.That(DateTimeOffset.Parse(reader.GetString(1)), Is.EqualTo(First));
+        Assert.That(DateTimeOffset.Parse(reader.GetString(2)), Is.GreaterThanOrEqualTo(beforeUpgrade));
+        Assert.That(reader.GetString(3), Is.EqualTo("migration-observed"));
+        Assert.That(reader.IsDBNull(4), Is.True);
+        Assert.That(reader.IsDBNull(5), Is.True);
+    }
+
     private static DocumentFetchCapture Capture(string id) => new(id, Url, Url, First, 200, "text/html", null, null,
         Encoding.UTF8.GetBytes("<p>Original raw bytes</p>"), true, null);
 }

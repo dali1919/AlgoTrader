@@ -49,6 +49,19 @@ public sealed class DocumentRawCaptureTests
         Assert.That(result.RawComplete, Is.False);
     }
 
+    [Test]
+    public async Task FetchDocumentAsync_UnsolicitedPartialContent_IsNotACompleteCaptureOrExtraction()
+    {
+        var bytes = Encoding.UTF8.GetBytes("<p>Partial document text.</p>");
+        using var http = new HttpClient(new ResponseHandler(HttpStatusCode.PartialContent, bytes, "text/html"));
+
+        var result = await new SafePageFetcher(http).FetchDocumentAsync("https://www.federalreserve.gov/example.htm", null, null, CancellationToken.None);
+
+        Assert.That(result.RawBytes, Is.EqualTo(bytes));
+        Assert.That(result.RawComplete, Is.False);
+        Assert.That(result.IsPartial, Is.True);
+    }
+
     private sealed class ResponseHandler(HttpStatusCode status, byte[] bytes, string mediaType) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)

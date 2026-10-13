@@ -8,4 +8,12 @@ public sealed record MarketDataAsset(
     string AssetClass,
     IReadOnlyDictionary<string, string> ProviderSymbols,
     string TradingCalendarId = "default",
-    DateOnly? HistoryAvailableFrom = null);
+    DateOnly? HistoryAvailableFrom = null,
+    InstrumentDefinition? Instrument = null,
+    bool IsProxy = false,
+    string? ProxyRationale = null,
+    ProviderInstrumentMapping[]? EffectiveProviderMappings = null,
+    DateOnly? CatalogValidFrom = null,
+    DateOnly? CatalogValidTo = null);
+using AlgoTrader.Domain;
+

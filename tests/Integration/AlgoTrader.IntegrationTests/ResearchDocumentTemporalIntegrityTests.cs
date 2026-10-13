@@ -63,7 +63,7 @@ public sealed class ResearchDocumentTemporalIntegrityTests
         var result = await ReadAsync("2025-02-20T00:00:00+00:00");
 
         Assert.That(result.Documents, Has.Length.EqualTo(2));
-        Assert.That(result.Documents.Select(document => document.Id).Distinct(), Has.Count.EqualTo(2));
+        Assert.That(result.Documents.Select(document => document.Id).Distinct().Count(), Is.EqualTo(2));
         Assert.That(result.Documents.Select(document => document.Text),
             Is.EqualTo(new[] { "Original inflation statement", "Corrected future inflation statement" }));
     }

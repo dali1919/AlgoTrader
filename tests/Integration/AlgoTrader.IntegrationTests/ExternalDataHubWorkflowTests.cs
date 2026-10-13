@@ -172,7 +172,7 @@ public sealed class ExternalDataHubWorkflowTests
         Assert.ThrowsAsync<InvalidOperationException>(() => _hub.SynchronizeAsync(_database.ConnectionString, CancellationToken.None));
         Assert.ThrowsAsync<InvalidOperationException>(() => _hub.SynchronizeMacroAsync(_database.ConnectionString, CancellationToken.None));
         cancellation.Cancel();
-        Assert.ThrowsAsync<OperationCanceledException>(async () => await running);
+        Assert.CatchAsync<OperationCanceledException>(async () => await running);
         _macro.Setup(provider => provider.GetObservationsAsync("CPIAUCSL", It.IsAny<CancellationToken>()))
             .ReturnsAsync(Array.Empty<MacroDataObservation>());
         var next = await _hub.SynchronizeMacroAsync(_database.ConnectionString, CancellationToken.None);

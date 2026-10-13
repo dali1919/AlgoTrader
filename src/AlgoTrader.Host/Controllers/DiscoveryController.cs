@@ -28,11 +28,19 @@ public sealed class DiscoveryController(DiscoveryOrchestrator runner) : Controll
         }
         catch (ArgumentException exception)
         {
-            return BadRequest(new { error = exception.Message });
+            return BadRequest(
+                new
+                {
+                    error = exception.Message
+                });
         }
         catch (InvalidOperationException exception)
         {
-            return UnprocessableEntity(new { error = exception.Message });
+            return UnprocessableEntity(
+                new
+                {
+                    error = exception.Message
+                });
         }
     }
 

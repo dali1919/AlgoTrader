@@ -147,7 +147,7 @@ public sealed class MarketCoverageEvaluatorTests
                 ["QQQ"] = new("QQQ", lateDate, lateDate)
             },
             Start,
-            End);
+            lateDate.AddDays(1));
 
         var spy = result.Single(item => item.Symbol == "SPY");
         Assert.That(spy.IsComplete, Is.False);

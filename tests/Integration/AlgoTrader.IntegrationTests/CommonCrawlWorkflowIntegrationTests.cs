@@ -56,6 +56,14 @@ public sealed class CommonCrawlWorkflowIntegrationTests
         Assert.That(documents[0].FirstSeenAt, Is.EqualTo(CapturedAt));
         Assert.That(documents[0].Text, Does.Contain("Monetary policy"));
         Assert.That(documents[0].Text, Does.Not.Contain("secret-script").And.Not.Contain("Navigation"));
+        await using (var db = await database.OpenConnectionAsync())
+        {
+            await using var command = db.CreateCommand();
+            command.CommandText = "SELECT COUNT(*) FROM document_fetch_captures";
+            Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(2));
+            command.CommandText = "SELECT COUNT(*) FROM document_ingestion_outputs";
+            Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(2));
+        }
         handler.Protected().Verify("SendAsync", Times.Exactly(2),
             ItExpr.Is<HttpRequestMessage>(request => request.RequestUri!.Host == "data.commoncrawl.org"
                 && request.Headers.Range!.Ranges.Single().From == CaptureOffset

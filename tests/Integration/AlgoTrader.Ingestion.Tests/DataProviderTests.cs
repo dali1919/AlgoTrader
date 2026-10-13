@@ -504,7 +504,9 @@ public sealed class DataProviderTests
                     {
                         ["TwelveData"] = "ASIA",
                         ["Alpaca"] = "ASIA"
-                    }),
+                    },
+                    "ASIA",
+                    new DateOnly(2019, 1, 2)),
                 new MarketDataAsset(
                     "US",
                     "US market",
@@ -515,7 +517,9 @@ public sealed class DataProviderTests
                     {
                         ["TwelveData"] = "US",
                         ["Alpaca"] = "US"
-                    })
+                    },
+                    "US",
+                    new DateOnly(2020, 1, 2))
             };
             var primary = new StubMarketHistoryProvider("TwelveData", _ => []);
             var fallback = new StubMarketHistoryProvider("Alpaca", _ => []);

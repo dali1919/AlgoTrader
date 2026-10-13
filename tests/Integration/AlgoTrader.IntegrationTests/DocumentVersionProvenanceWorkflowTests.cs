@@ -92,6 +92,38 @@ public sealed class DocumentVersionProvenanceWorkflowTests
         Assert.That(Convert.ToInt32(await command.ExecuteScalarAsync()), Is.EqualTo(4));
     }
 
+    [Test]
+    public async Task SynchronizeAsync_ResultWriteFailure_RollsBackProjectionAndVersionWhileRetainingCapture()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(DocumentVersionProvenanceWorkflowTests));
+        using var http = new HttpClient(new FeedHandler());
+        await InitializeAsync(database, http);
+        await using var db = await database.OpenConnectionAsync();
+        await using var command = db.CreateCommand();
+        command.CommandText = """
+            CREATE TRIGGER reject_document_result BEFORE INSERT ON document_attempt_results
+            WHEN NEW.version_id IS NOT NULL BEGIN SELECT RAISE(ABORT,'Injected extraction result failure'); END;
+            """;
+        await command.ExecuteNonQueryAsync();
+        var fetcher = Fetcher(() => Text, () => false);
+
+        var report = await Synchronizer(database, http, fetcher.Object).SynchronizeAsync(CancellationToken.None);
+
+        Assert.That(report.Errors, Is.Not.Empty);
+        command.CommandText = "SELECT COUNT(*) FROM historical_documents;";
+        Assert.That(Convert.ToInt32(await command.ExecuteScalarAsync()), Is.Zero);
+        command.CommandText = "SELECT COUNT(*) FROM document_extraction_versions;";
+        Assert.That(Convert.ToInt32(await command.ExecuteScalarAsync()), Is.Zero);
+        command.Parameters.AddWithValue("$url", Url);
+        command.CommandText = "SELECT COUNT(*) FROM document_fetch_captures WHERE source_url=$url;";
+        Assert.That(Convert.ToInt32(await command.ExecuteScalarAsync()), Is.EqualTo(1));
+        command.CommandText = """
+            SELECT COUNT(*) FROM document_extraction_attempts a WHERE a.source_url=$url
+            AND NOT EXISTS (SELECT 1 FROM document_attempt_results r WHERE r.attempt_id=a.id);
+            """;
+        Assert.That(Convert.ToInt32(await command.ExecuteScalarAsync()), Is.EqualTo(1));
+    }
+
     private static Mock<IWebDocumentFetcher> Fetcher(Func<string> text, Func<bool> partial)
     {
         var fetcher = new Mock<IWebDocumentFetcher>();

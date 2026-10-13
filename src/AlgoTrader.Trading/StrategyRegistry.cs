@@ -9,14 +9,19 @@ public sealed class StrategyRegistry
     private readonly Dictionary<string, Func<IPortfolioStrategy>> _factories = new(StringComparer.OrdinalIgnoreCase);
     public void Register(string id, Func<IPortfolioStrategy> factory)
     {
-        if (string.IsNullOrWhiteSpace(id) || factory is null || !_factories.TryAdd(id, factory))
+        if (string.IsNullOrWhiteSpace(id) || factory is null)
         {
-            throw new ArgumentException("Invalid or duplicate strategy id", nameof(id));
+            throw new ArgumentException("Invalid strategy id or factory", nameof(id));
         }
 
         if (!string.Equals(factory().Metadata.Id, id, StringComparison.OrdinalIgnoreCase))
         {
             throw new ArgumentException("Factory metadata id mismatch", nameof(factory));
+        }
+
+        if (!_factories.TryAdd(id, factory))
+        {
+            throw new ArgumentException("Invalid or duplicate strategy id", nameof(id));
         }
     }
 

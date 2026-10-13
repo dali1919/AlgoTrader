@@ -10,6 +10,26 @@ namespace AlgoTrader.IntegrationTests;
 
 public sealed class CommonCrawlIndexProvenanceTests
 {
+    [TestCase("http://example.org/policy")]
+    [TestCase("https://www.example.org/policy")]
+    public async Task FindCommonCrawlCapturesAsync_CanonicalIndexVariant_PreservesTheActualIndexedUrl(string indexedUrl)
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(CommonCrawlIndexProvenanceTests));
+        var row = JsonSerializer.Serialize(new
+        {
+            url = indexedUrl, timestamp = "20200102000000", status = "200",
+            offset = "100", length = "500", digest = "digest", filename = "crawl-data/CC-MAIN-2020/policy.warc.gz"
+        });
+        using var http = new HttpClient(new CommonCrawlIndexResponseHandler(row, false));
+        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        await adapter.InitializeAsync(CancellationToken.None);
+
+        var captures = await adapter.FindCommonCrawlCapturesAsync(new("https://example.org/policy", 1), CancellationToken.None);
+
+        Assert.That(captures, Has.Length.EqualTo(1));
+        Assert.That(captures[0].Url, Is.EqualTo(indexedUrl), "The lookup URL must not replace the actual indexed source identity");
+    }
+
     [TestCase(false)]
     [TestCase(true)]
     public async Task FindCommonCrawlCapturesAsync_RowsOrMissingIndex_ArchivesInputsAndExplainsRejectedRecords(bool missing)

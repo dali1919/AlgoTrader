@@ -1,3 +1,5 @@
+using AlgoTrader.Domain;
+
 namespace AlgoTrader.MarketData;
 
 public sealed record MarketDataAsset(
@@ -15,5 +17,3 @@ public sealed record MarketDataAsset(
     ProviderInstrumentMapping[]? EffectiveProviderMappings = null,
     DateOnly? CatalogValidFrom = null,
     DateOnly? CatalogValidTo = null);
-using AlgoTrader.Domain;
-

@@ -50,6 +50,11 @@ public sealed class StoredDiscoveryValidationIntegrationTests
             })).ToArray();
         await repository.InsertMissingAsync(bars, CancellationToken.None);
 
+        var adapters = new HistoricalDocumentAdapters(
+            new HttpClient(),
+            database.ConnectionString,
+            NullLogger<HistoricalDocumentAdapters>.Instance);
+        await adapters.InitializeAsync(CancellationToken.None);
         var archive = new ResearchArchive(database.ConnectionString);
         await archive.InitializeAsync(CancellationToken.None);
         var collectedAt = cutoff.AddMinutes(-5);

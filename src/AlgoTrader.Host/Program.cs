@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using Serilog;
 
 namespace AlgoTrader.Host;
 
@@ -7,9 +8,17 @@ internal static class Program
 {
     private static async Task<int> Main(string[] args)
     {
+        Log.Logger = HostLoggingConfiguration.CreateBootstrapLogger();
+
         try
         {
             var builder = WebApplication.CreateBuilder(args);
+            var applicationLogger = HostLoggingConfiguration.CreateLogger(builder.Configuration);
+            Log.Logger = applicationLogger;
+
+            builder.Logging.ClearProviders();
+            builder.Host.UseSerilog(applicationLogger, dispose: false);
+
             await HostServiceRegistration.RegisterAsync(builder);
 
             var app = builder.Build();
@@ -21,8 +30,12 @@ internal static class Program
         }
         catch (Exception exception)
         {
-            Console.Error.WriteLine("ERROR: " + exception.Message);
+            Log.Fatal(exception, "AlgoTrader host terminated unexpectedly.");
             return 1;
+        }
+        finally
+        {
+            await Log.CloseAndFlushAsync();
         }
     }
 }

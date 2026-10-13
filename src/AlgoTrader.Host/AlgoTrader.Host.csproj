@@ -3,5 +3,10 @@
 <ItemGroup><ProjectReference Include="../AlgoTrader.Domain/AlgoTrader.Domain.csproj" /><ProjectReference Include="../AlgoTrader.Application/AlgoTrader.Application.csproj" /><ProjectReference Include="../AlgoTrader.Infrastructure/AlgoTrader.Infrastructure.csproj" /><ProjectReference Include="../AlgoTrader.Quant/AlgoTrader.Quant.csproj"/><ProjectReference Include="../AlgoTrader.Trading/AlgoTrader.Trading.csproj"/><ProjectReference Include="../AlgoTrader.HistoricalIntelligence/AlgoTrader.HistoricalIntelligence.csproj"/><ProjectReference Include="../AlgoTrader.Prediction/AlgoTrader.Prediction.csproj"/>    <ProjectReference Include="../AlgoTrader.MarketData/AlgoTrader.MarketData.csproj" />
     <ProjectReference Include="../AlgoTrader.DocumentProcessing/AlgoTrader.DocumentProcessing.csproj" />
   </ItemGroup>
-  <ItemGroup><PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" /></ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
+  </ItemGroup>
 </Project>

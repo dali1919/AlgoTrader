@@ -15,7 +15,8 @@ with tempfile.TemporaryDirectory() as folder:
     with sqlite3.connect(db) as conn:
         conn.execute('CREATE TABLE previous_auxiliary_table(id TEXT PRIMARY KEY)')
         conn.execute("INSERT INTO previous_auxiliary_table VALUES('preserve-me')")
-    env = dict(os.environ, Research__DatabasePath=str(pathlib.Path(folder) / 'research.db'),
+    log_directory = pathlib.Path(folder) / 'logs'
+    env = dict(os.environ, Logging__LogDirectory=str(log_directory), Research__DatabasePath=str(pathlib.Path(folder) / 'research.db'),
                Research__Enabled='false', DataHub__Enabled='false', ASPNETCORE_ENVIRONMENT='Development',
                ASPNETCORE_URLS='http://127.0.0.1:5187',
                ALGOTRADER_ADMIN_TOKEN='test-only-admin-token')
@@ -76,4 +77,52 @@ with tempfile.TemporaryDirectory() as folder:
                 except subprocess.TimeoutExpired:
                     process.kill()
                     process.wait()
-print('PASS: actual host startup and restart with auxiliary-only SQLite, no external data/API calls')
+    log_files = list(log_directory.glob('algotrader-*.log'))
+    assert log_files, 'Expected the host to create a rolling text log file'
+    assert len(log_files) <= 30, 'Release log retention exceeded its configured file limit'
+    assert sum(path.stat().st_size for path in log_files) <= 30 * 10 * 1024 * 1024, 'Release log retention exceeded its configured size limit'
+    assert any('[INF]' in path.read_text(encoding='utf-8') for path in log_files), 'Expected readable Information-level file logs'
+
+    debug_log_directory = pathlib.Path(folder) / 'debug-logs'
+    debug_env = dict(
+        env,
+        Logging__LogDirectory=str(debug_log_directory),
+        Research__DatabasePath=str(pathlib.Path(folder) / 'debug-research.db'),
+        ASPNETCORE_URLS='http://127.0.0.1:5188')
+    with tempfile.TemporaryFile(mode='w+') as debug_output:
+        debug_process = subprocess.Popen(
+            ['dotnet', str(root / 'src/AlgoTrader.Host/bin/Debug/net8.0/AlgoTrader.Host.dll')],
+            env=debug_env,
+            stdout=debug_output,
+            stderr=debug_output)
+        try:
+            for _ in range(100):
+                if debug_process.poll() is not None:
+                    debug_output.seek(0)
+                    raise RuntimeError(debug_output.read())
+                try:
+                    with urllib.request.urlopen('http://127.0.0.1:5188/health/ready', timeout=1) as response:
+                        assert json.loads(response.read())['status'] == 'Healthy'
+                        break
+                except (OSError, URLError):
+                    time.sleep(.2)
+            else:
+                debug_output.seek(0)
+                raise RuntimeError('Debug startup timeout: ' + debug_output.read())
+        finally:
+            debug_process.terminate()
+            try:
+                debug_process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                debug_process.kill()
+                debug_process.wait()
+
+    debug_log_files = list(debug_log_directory.glob('algotrader-*.log'))
+    assert debug_log_files, 'Expected the Debug host to create a rolling text log file'
+    assert len(debug_log_files) <= 7, 'Debug log retention exceeded its configured file limit'
+    assert sum(path.stat().st_size for path in debug_log_files) <= 7 * 10 * 1024 * 1024, 'Debug log retention exceeded its configured size limit'
+    debug_log_text = '\n'.join(path.read_text(encoding='utf-8') for path in debug_log_files)
+    assert '[DBG]' in debug_log_text, 'Expected Debug builds to include Debug-level log events'
+    assert 'Debug build logging profile is active.' in debug_log_text
+
+print('PASS: Debug/Release log levels, startup, restart, and bounded rolling text logs')

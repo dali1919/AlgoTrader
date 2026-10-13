@@ -17,3 +17,7 @@ secrets.json
 # Local-only provider credentials
 src/AlgoTrader.Host/appsettings.Local.json
 src/AlgoTrader.Benchmark.Api/appsettings.Local.json
+
+# Application log output
+logs/
+*.log

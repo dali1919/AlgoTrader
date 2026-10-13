@@ -82,8 +82,6 @@ internal static class HostServiceRegistration
 
         RegisterApiServices(builder);
 
-        builder.Logging.AddJsonConsole(options => options.IncludeScopes = true);
-
         var database = new SqliteStore(settings.DatabasePath)
         {
             MonthlyLimitUsd = settings.MonthlyBudgetUsd,

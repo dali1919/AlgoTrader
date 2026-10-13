@@ -80,7 +80,17 @@ public sealed class MarketHistorySynchronizer(
                             string.Equals(asset.Id, bar.Symbol, StringComparison.OrdinalIgnoreCase))
                             && DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime) >= request.From
                             && DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime) <= request.To)
-                            .Select(bar => bar with { Provider = provider.Name }));
+                            .Select(bar =>
+                            {
+                                var asset = request.Assets.Single(item => string.Equals(item.Id, bar.Symbol, StringComparison.OrdinalIgnoreCase));
+                                return bar with
+                                {
+                                    Provider = provider.Name,
+                                    SourceInstrumentId = catalog is null ? null : asset.Instrument?.Id,
+                                    SourceProviderSymbol = catalog is null ? null : asset.ProviderSymbols[provider.Name],
+                                    CatalogVersionId = catalog?.Id
+                                };
+                            }));
                     }
 
                     var accepted = acceptedBars.ToArray();

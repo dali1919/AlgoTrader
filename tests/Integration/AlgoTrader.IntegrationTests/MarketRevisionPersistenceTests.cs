@@ -2,6 +2,7 @@ using AlgoTrader.Infrastructure;
 using AlgoTrader.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.IntegrationTests;
 
@@ -63,6 +64,53 @@ public sealed class MarketRevisionPersistenceTests
         Assert.ThrowsAsync<ArgumentException>(() => _repository.UpsertAsync([Bar(100), Bar(101)], CancellationToken.None));
 
         Assert.That(await _repository.ReadAsync("A", At.AddDays(-1), At.AddDays(1), 10, CancellationToken.None), Is.Empty);
+    }
+
+    [Test]
+    public async Task UpsertAsync_CanonicalWriteFailureRollsBackRevisionAndClearPurgesBothStores()
+    {
+        await _repository.ReadRevisionsAsync("A", DateTimeOffset.UtcNow, CancellationToken.None);
+        await using (var db = await _database.OpenConnectionAsync())
+        {
+            await using var command = db.CreateCommand();
+            command.CommandText = """
+                CREATE TRIGGER reject_canonical_bar BEFORE INSERT ON MarketBars
+                BEGIN SELECT RAISE(ABORT, 'Injected canonical write failure'); END;
+                """;
+            await command.ExecuteNonQueryAsync();
+        }
+
+        Assert.ThrowsAsync<SqliteException>(() => _repository.UpsertAsync([Bar(100)], CancellationToken.None));
+        Assert.That(await _repository.ReadRevisionsAsync("A", DateTimeOffset.UtcNow, CancellationToken.None), Is.Empty);
+        await using (var db = await _database.OpenConnectionAsync())
+        {
+            await using var command = db.CreateCommand();
+            command.CommandText = "DROP TRIGGER reject_canonical_bar;";
+            await command.ExecuteNonQueryAsync();
+        }
+
+        await _repository.UpsertAsync([Bar(100)], CancellationToken.None);
+        Assert.That(await _repository.DeleteAllAsync(CancellationToken.None), Is.EqualTo(1));
+        Assert.That(await _repository.ReadRevisionsAsync("A", DateTimeOffset.UtcNow, CancellationToken.None), Is.Empty);
+    }
+
+    [Test]
+    public async Task ReadRevisionsAsync_InvalidWindowAndTamperedDataRejectsUnreliableEvidence()
+    {
+        Assert.ThrowsAsync<ArgumentException>(() => _repository.ReadRevisionsAsync("", DateTimeOffset.UtcNow, CancellationToken.None));
+        Assert.ThrowsAsync<ArgumentException>(() => _repository.ReadRevisionsAsync("A", At, CancellationToken.None, At.AddDays(1)));
+        await _repository.UpsertAsync([Bar(100)], CancellationToken.None);
+        await using (var db = await _database.OpenConnectionAsync())
+        {
+            await using var command = db.CreateCommand();
+            command.CommandText = """
+                DROP TRIGGER immutable_market_revision;
+                UPDATE market_bar_revisions SET data_hash='tampered';
+                """;
+            await command.ExecuteNonQueryAsync();
+        }
+
+        Assert.ThrowsAsync<InvalidDataException>(() => _repository.ReadRevisionsAsync("A", DateTimeOffset.UtcNow, CancellationToken.None));
     }
 
     private static MarketBarInput Bar(double close) => new("A", At, close, close, close, close, 1000, "Provider");

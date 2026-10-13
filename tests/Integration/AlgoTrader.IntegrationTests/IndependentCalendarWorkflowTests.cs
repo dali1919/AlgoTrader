@@ -2,6 +2,8 @@ using AlgoTrader.Domain;
 using AlgoTrader.Infrastructure;
 using AlgoTrader.MarketData;
 using AlgoTrader.Testing;
+using AlgoTrader.Host.Controllers;
+using Microsoft.AspNetCore.Mvc;
 
 namespace AlgoTrader.IntegrationTests;
 
@@ -66,6 +68,39 @@ public sealed class IndependentCalendarWorkflowTests
         };
 
         Assert.Throws<ArgumentException>(() => TradingCalendarIntegrity.Validate(snapshot));
+    }
+
+    [Test]
+    public void Evaluate_IndependentScheduleFindsCommonHoleAndRejectsUnexpectedClosedDayBar()
+    {
+        var assets = new[] { Asset("A"), Asset("B") };
+        var dates = assets.ToDictionary(asset => asset.Id, _ => new HashSet<DateOnly> { Start });
+        var boundaries = assets.ToDictionary(asset => asset.Id, asset => new MarketBarCoverage(asset.Id, Start, Start));
+        var reference = new Dictionary<string, HashSet<DateOnly>> { ["TEST"] = [Start, Start.AddDays(2)] };
+
+        var missing = MarketCoverageEvaluator.Evaluate(assets, dates, boundaries, Start, Start.AddDays(2), reference);
+        dates["A"].Add(Start.AddDays(1));
+        var unexpected = MarketCoverageEvaluator.Evaluate(assets, dates, boundaries, Start, Start.AddDays(2), reference);
+
+        Assert.That(missing.All(item => item.HasReferenceCalendar && !item.IsComplete), Is.True);
+        Assert.That(missing[0].MissingSessions, Is.EqualTo(new[] { Start.AddDays(2) }));
+        Assert.That(unexpected.Single(item => item.Symbol == "A").UnexpectedSessions, Is.EqualTo(new[] { Start.AddDays(1) }));
+    }
+
+    [Test]
+    public async Task CalendarApi_SaveReadInvalidScheduleAndConflictingVersionUseRealDatabase()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(IndependentCalendarWorkflowTests));
+        var store = new SqliteTradingCalendarStore(database.ConnectionString);
+        await store.InitializeAsync(CancellationToken.None);
+        var controller = new CalendarsController(store);
+
+        Assert.That(await controller.SaveAsync(Snapshot(), CancellationToken.None), Is.TypeOf<OkObjectResult>());
+        Assert.That(await controller.GetAsync("TEST", Start, Start.AddDays(2), CancellationToken.None), Is.TypeOf<OkObjectResult>());
+        Assert.That(await controller.GetAsync("Missing", Start, Start, CancellationToken.None), Is.TypeOf<NotFoundResult>());
+        Assert.That(await controller.GetAsync("TEST", Start.AddDays(1), Start, CancellationToken.None), Is.TypeOf<BadRequestObjectResult>());
+        Assert.That(await controller.SaveAsync(Snapshot() with { Days = [] }, CancellationToken.None), Is.TypeOf<BadRequestObjectResult>());
+        Assert.That(await controller.SaveAsync(Snapshot() with { Source = "Changed" }, CancellationToken.None), Is.TypeOf<UnprocessableEntityObjectResult>());
     }
 
     private static MarketDataAsset Asset(string symbol) =>

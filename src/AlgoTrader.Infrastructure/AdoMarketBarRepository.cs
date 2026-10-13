@@ -9,10 +9,13 @@ public sealed class AdoMarketBarRepository(
     string connectionString,
     ILogger<AdoMarketBarRepository> log)
 {
+    private readonly MarketRevisionJournal _revisionJournal = new(connectionString);
+
     // Single writer transaction and prepared parameterized command. SQLite WAL permits concurrent readers.
-    public Task<MarketBarRevision[]> ReadRevisionsAsync(string symbol, DateTimeOffset knownBy, CancellationToken cancellationToken)
+    public Task<MarketBarRevision[]> ReadRevisionsAsync(string symbol, DateTimeOffset knownBy, CancellationToken cancellationToken,
+        DateTimeOffset? earliestBar = null)
     {
-        throw new NotImplementedException();
+        return _revisionJournal.ReadAsync(symbol, knownBy, earliestBar, cancellationToken);
     }
 
     public Task<int> UpsertAsync(
@@ -47,12 +50,21 @@ public sealed class AdoMarketBarRepository(
             }
         }
 
-        await using var connection = new SqliteConnection(connectionString);
+        if (bars.GroupBy(bar => (bar.Symbol.ToUpperInvariant(), bar.TimestampUtc.UtcDateTime.Ticks, bar.Provider.Trim().ToUpperInvariant()))
+            .Any(group => group.Select(MarketRevisionJournal.Fingerprint).Distinct(StringComparer.Ordinal).Count() > 1))
+        {
+            throw new ArgumentException("Conflicting observations for the same provider and market bar in one batch.");
+        }
+
+        await _revisionJournal.InitializeAsync(cancellationToken);
+        var connectionOptions = new SqliteConnectionStringBuilder(connectionString) { ForeignKeys = true };
+        await using var connection = new SqliteConnection(connectionOptions.ToString());
         await connection.OpenAsync(cancellationToken);
 
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         command.Transaction = (SqliteTransaction)transaction;
+        await using var revisionCommand = MarketRevisionJournal.CreateAppendCommand(connection, (SqliteTransaction)transaction);
         command.CommandText = insertOnly
             ? """
                 INSERT INTO MarketBars (
@@ -86,6 +98,7 @@ public sealed class AdoMarketBarRepository(
 
         command.Prepare();
         var affectedRows = 0;
+        var capturedTicks = DateTimeOffset.UtcNow.UtcDateTime.Ticks;
 
         foreach (var bar in bars)
         {
@@ -99,6 +112,7 @@ public sealed class AdoMarketBarRepository(
             closeParameter.Value = bar.Close;
             volumeParameter.Value = bar.Volume;
             providerParameter.Value = NormalizeProvider(bar.Provider);
+            await MarketRevisionJournal.AppendAsync(revisionCommand, bar, capturedTicks, cancellationToken);
 
             affectedRows += await command.ExecuteNonQueryAsync(cancellationToken);
         }
@@ -113,6 +127,7 @@ public sealed class AdoMarketBarRepository(
 
     public async Task<int> DeleteAllAsync(CancellationToken cancellationToken)
     {
+        await _revisionJournal.InitializeAsync(cancellationToken);
         await using var connection = new SqliteConnection(connectionString);
         await connection.OpenAsync(cancellationToken);
 
@@ -122,6 +137,8 @@ public sealed class AdoMarketBarRepository(
         command.CommandText = "DELETE FROM MarketBars;";
 
         var deletedRows = await command.ExecuteNonQueryAsync(cancellationToken);
+        command.CommandText = MarketRevisionSql.DeleteAllSql;
+        await command.ExecuteNonQueryAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
         return deletedRows;
     }
@@ -321,6 +338,11 @@ public sealed class AdoMarketBarRepository(
             || bar.Symbol.Length > 32
             || string.IsNullOrWhiteSpace(bar.Provider)
             || bar.Provider.Length > 64
+            || bar.BarSize != "1d"
+            || bar.Adjustment is not ("Unspecified" or "Raw" or "SplitAdjusted" or "TotalReturn")
+            || ((bar.SourceInstrumentId is not null || bar.SourceProviderSymbol is not null || bar.CatalogVersionId is not null)
+                && (string.IsNullOrWhiteSpace(bar.SourceInstrumentId) || string.IsNullOrWhiteSpace(bar.SourceProviderSymbol)
+                    || string.IsNullOrWhiteSpace(bar.CatalogVersionId)))
             || bar.Open <= 0
             || bar.High < Math.Max(bar.Open, bar.Close)
             || bar.Low > Math.Min(bar.Open, bar.Close)

@@ -12,6 +12,7 @@ jobs:
           dotnet-version: '8.0.x'
       - run: dotnet restore AlgoTrader.sln
       - run: dotnet build AlgoTrader.sln --configuration Release --no-restore --warnaserror
+      - run: dotnet build AlgoTrader.sln --configuration Debug --no-restore --warnaserror
       - run: dotnet run --project tests/Unit/AlgoTrader.Quant.SmokeTests/AlgoTrader.Quant.SmokeTests.csproj --configuration Release --no-build
       - run: dotnet run --project tests/Unit/AlgoTrader.Strategy.SmokeTests/AlgoTrader.Strategy.SmokeTests.csproj --configuration Release --no-build
       - run: dotnet run --project tests/Unit/AlgoTrader.Historical.SmokeTests/AlgoTrader.Historical.SmokeTests.csproj --configuration Release --no-build

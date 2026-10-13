@@ -27,6 +27,22 @@ public sealed class ProjectDependencyTests
     }
 
     [Test]
+    public void HistoricalIntelligence_DoesNotDependOnSqliteProvider()
+    {
+        var projectPath = Path.Combine(
+            RepositoryRoot,
+            "src/AlgoTrader.HistoricalIntelligence/AlgoTrader.HistoricalIntelligence.csproj");
+        var project = XDocument.Load(projectPath);
+        var packageReferences = project
+            .Descendants("PackageReference")
+            .Select(reference => (string?)reference.Attribute("Include"))
+            .Where(include => include is not null)
+            .ToArray();
+
+        Assert.That(packageReferences, Does.Not.Contain("Microsoft.Data.Sqlite"));
+    }
+
+    [Test]
     public void Infrastructure_DoesNotDependOnHost()
     {
         var references = GetProjectReferences("src/AlgoTrader.Infrastructure/AlgoTrader.Infrastructure.csproj");

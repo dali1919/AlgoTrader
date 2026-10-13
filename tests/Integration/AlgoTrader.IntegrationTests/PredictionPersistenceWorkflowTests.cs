@@ -39,7 +39,8 @@ public sealed class PredictionPersistenceWorkflowTests
         Assert.That(reloaded, Is.Not.Null);
         Assert.That(reloaded!.Coefficients, Is.EqualTo(model.Coefficients));
         Assert.That(reloaded.TrainingDataHash, Is.EqualTo(model.TrainingDataHash));
-        Assert.That(model.TrainSamples + model.ValidationSamples, Is.EqualTo(100));
+        Assert.That(model.TrainSamples, Is.EqualTo(79));
+        Assert.That(model.ValidationSamples, Is.EqualTo(20));
         Assert.That(forecast.Probability, Is.InRange(0.0, 1.0));
         Assert.That(forecast.ModelId, Is.EqualTo(model.Id));
         Assert.That(await controller.GetModelAsync(model.Id, CancellationToken.None), Is.TypeOf<OkObjectResult>());

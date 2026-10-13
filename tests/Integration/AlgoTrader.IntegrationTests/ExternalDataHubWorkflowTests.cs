@@ -150,7 +150,7 @@ public sealed class ExternalDataHubWorkflowTests
             .ReadAsync("CPIAUCSL", RevisionRelease, CancellationToken.None);
 
         Assert.That(report.NewVintageRows, Is.Zero);
-        Assert.That(report.Errors, Has.Count.EqualTo(1));
+        Assert.That(report.Errors, Has.Length.EqualTo(1));
         Assert.That(persisted, Is.Empty);
     }
 

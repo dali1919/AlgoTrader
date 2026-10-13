@@ -127,11 +127,6 @@ public sealed class DocumentProvenancePersistenceTests
         await using var db = await _database.OpenConnectionAsync();
         await using var command = db.CreateCommand();
         command.CommandText = """
-            DROP TABLE historical_document_versions;
-            CREATE TABLE historical_document_versions(
-                id INTEGER PRIMARY KEY AUTOINCREMENT,document_id TEXT NOT NULL REFERENCES historical_documents(id) ON DELETE CASCADE,
-                content_hash TEXT NOT NULL,captured_at TEXT NOT NULL,extractor_version TEXT NOT NULL,
-                extraction_status TEXT NOT NULL,text TEXT NOT NULL,UNIQUE(document_id,content_hash));
             INSERT INTO historical_documents(id,provider,source_url,published_at,first_available_at,discovered_at,text,publisher)
             VALUES('legacy','fed-rss',$url,$published,$published,$published,'Legacy captured text','Fed');
             INSERT INTO historical_document_versions VALUES(42,'legacy','legacy-hash',$published,'old-extractor','complete','Legacy captured text');
@@ -149,7 +144,10 @@ public sealed class DocumentProvenancePersistenceTests
         await _store.InitializeAsync(CancellationToken.None);
         command.CommandText = "UPDATE historical_documents SET published_at='2024-01-01T00:00:00+00:00' WHERE id='legacy';";
         await command.ExecuteNonQueryAsync();
-        command.CommandText = "SELECT id,published_at,first_available_at,availability_basis,capture_id,attempt_id FROM historical_document_versions WHERE document_id='legacy';";
+        command.CommandText = """
+            SELECT v.id,p.published_at,p.first_available_at,p.availability_basis,NULL,NULL
+            FROM historical_document_versions v JOIN legacy_document_version_provenance p ON p.version_id=v.id WHERE v.document_id='legacy';
+            """;
         await using var reader = await command.ExecuteReaderAsync();
         Assert.That(await reader.ReadAsync(), Is.True);
         Assert.That(reader.GetInt64(0), Is.EqualTo(42));

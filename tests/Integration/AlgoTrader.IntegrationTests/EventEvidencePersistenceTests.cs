@@ -138,6 +138,9 @@ public sealed class EventEvidencePersistenceTests
             VALUES('fed','fed-rss','https://example.org/fed',$published,$published,$corrected,'Corrected future statement','Fed','complete',$corrected);
             INSERT INTO historical_document_versions(document_id,content_hash,captured_at,extractor_version,extraction_status,text)
             VALUES('fed',$hash,$captured,'fixture','complete',$text);
+            INSERT INTO legacy_document_version_provenance(version_id,source_url,publisher,published_at,first_available_at,availability_basis,observed_at)
+            SELECT id,'https://example.org/fed','Fed',$published,$captured,'fixture-capture',$captured
+            FROM historical_document_versions WHERE document_id='fed';
             """;
         command.Parameters.AddWithValue("$published", First.ToString("O"));
         command.Parameters.AddWithValue("$captured", First.AddDays(1).ToString("O"));

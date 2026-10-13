@@ -1,4 +1,5 @@
 using AlgoTrader.HostV6;
+using AlgoTrader.Infrastructure;
 using AlgoTrader.Testing;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -215,11 +216,17 @@ public sealed class ResearchDocumentTemporalIntegrityTests
     private async Task SeedVersionAsync(string hash, string capturedAt, string text, string status)
     {
         await using var db = await _database.OpenConnectionAsync();
+        HistoricalDocumentResearchSql.RegisterTimestampFunctions(db);
         await using var command = db.CreateCommand();
         command.CommandText = """
             INSERT INTO historical_document_versions(
                 document_id, content_hash, captured_at, extractor_version, extraction_status, text)
-            VALUES('fed-document', $hash, $captured, 'integration-fixture', $status, $text);
+            VALUES('fed-document',$hash,$captured,'integration-fixture',$status,$text);
+            INSERT INTO legacy_document_version_provenance(version_id,source_url,publisher,published_at,first_available_at,availability_basis,observed_at)
+            SELECT v.id,d.source_url,d.publisher,d.published_at,
+                utc_timestamp(MAX(utc_ticks(d.published_at),utc_ticks($captured))),'fixture-capture',$captured
+            FROM historical_document_versions v JOIN historical_documents d ON d.id=v.document_id
+            WHERE v.document_id='fed-document' AND v.content_hash=$hash;
             """;
         command.Parameters.AddWithValue("$hash", hash);
         command.Parameters.AddWithValue("$captured", DateTimeOffset.Parse(capturedAt).ToString("O"));

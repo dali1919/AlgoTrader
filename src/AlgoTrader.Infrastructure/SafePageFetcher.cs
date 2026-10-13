@@ -205,12 +205,17 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
         }
 
         var bytes = memory.ToArray();
+        var rawComplete = response.StatusCode != HttpStatusCode.PartialContent
+            && response.Content.Headers.ContentRange is null
+            && (response.Content.Headers.ContentLength is not { } expectedLength || expectedLength == bytes.Length);
         if (isPdf)
         {
-            return ExtractPdf(bytes, responseEntityTag, responseLastModified, mediaType) with
+            var extraction = ExtractPdf(bytes, responseEntityTag, responseLastModified, mediaType);
+            return extraction with
             {
                 RawBytes = bytes,
-                RawComplete = true,
+                RawComplete = rawComplete,
+                IsPartial = extraction.IsPartial || !rawComplete,
                 ResponseUrl = responseUri.AbsoluteUri,
                 HttpStatus = (int)response.StatusCode
             };
@@ -223,7 +228,7 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
             return Failure("UnsupportedMediaType", responseEntityTag, responseLastModified, mediaType) with
             {
                 RawBytes = bytes,
-                RawComplete = true,
+                RawComplete = rawComplete,
                 ResponseUrl = responseUri.AbsoluteUri,
                 HttpStatus = (int)response.StatusCode
             };
@@ -268,8 +273,8 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
 
         return new(
             true, false, text, links, responseEntityTag, responseLastModified,
-            mediaType ?? "text/html", string.IsNullOrWhiteSpace(text), null, bytes, responseUri.AbsoluteUri,
-            (int)response.StatusCode, true);
+            mediaType ?? "text/html", string.IsNullOrWhiteSpace(text) || !rawComplete, null, bytes, responseUri.AbsoluteUri,
+            (int)response.StatusCode, rawComplete);
     }
 
     private static WebDocumentFetchResult ExtractPdf(

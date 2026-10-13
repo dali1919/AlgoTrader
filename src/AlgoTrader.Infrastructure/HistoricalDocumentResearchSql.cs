@@ -5,15 +5,21 @@ namespace AlgoTrader.Infrastructure;
 
 public static class HistoricalDocumentResearchSql
 {
-    // Legacy Fed text has no proof of availability before collection. A version's
-    // capture is an independent bound; the mutable current text is never substituted.
+    // Version metadata is frozen independently of the mutable document projection.
+    // Legacy version metadata observed during upgrade cannot be backdated to its capture.
     public const string HistoricalDocumentsSql = """
-        SELECT d.id || ':version:' || v.id AS id, d.source_url,
-            d.published_at, utc_timestamp(MAX(utc_ticks(d.published_at), utc_ticks(v.captured_at))) AS available_at,
-            v.text, d.publisher, 'article' AS kind, '[]' AS symbols_json, '[]' AS claims_json
-        FROM historical_document_versions v
-        JOIN historical_documents d ON d.id = v.document_id
-        WHERE v.extraction_status = 'complete'
+        SELECT v.document_id || ':extraction:' || v.id AS id, v.source_url,
+            v.published_at, v.first_available_at AS available_at,
+            v.text, v.publisher, 'article' AS kind, '[]' AS symbols_json, '[]' AS claims_json
+        FROM document_extraction_versions v
+        WHERE v.extraction_status = 'complete' AND utc_ticks(v.first_available_at) >= utc_ticks(v.captured_at)
+        UNION ALL
+        SELECT v.document_id || ':version:' || v.id AS id, p.source_url,
+            p.published_at, p.first_available_at AS available_at,
+            v.text, p.publisher, 'article' AS kind, '[]' AS symbols_json, '[]' AS claims_json
+        FROM historical_document_versions v JOIN legacy_document_version_provenance p ON p.version_id=v.id
+        WHERE v.extraction_status = 'complete' AND p.availability_basis != 'legacy-unproven'
+            AND utc_ticks(p.first_available_at) >= utc_ticks(v.captured_at)
         UNION ALL
         SELECT d.id, d.source_url, d.published_at,
             CASE WHEN d.provider IN ('commoncrawl-warc', 'gdelt-events') THEN d.first_available_at
@@ -25,6 +31,7 @@ public static class HistoricalDocumentResearchSql
             '[]' AS symbols_json, '[]' AS claims_json
         FROM historical_documents d
         WHERE NOT EXISTS (SELECT 1 FROM historical_document_versions v WHERE v.document_id = d.id)
+            AND NOT EXISTS (SELECT 1 FROM document_extraction_versions v WHERE v.document_id = d.id)
             AND d.extraction_status IN ('legacy', 'complete')
         """;
 

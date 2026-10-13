@@ -138,7 +138,7 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
                 Assert.That(Convert.ToInt32(await command.ExecuteScalarAsync()), Is.EqualTo(3));
 
                 await using var versions = db.CreateCommand();
-                versions.CommandText = "SELECT COUNT(*) FROM historical_document_versions;";
+                versions.CommandText = "SELECT COUNT(*) FROM document_extraction_versions;";
                 Assert.That(Convert.ToInt32(await versions.ExecuteScalarAsync()), Is.EqualTo(3));
 
                 await using var quality = db.CreateCommand();
@@ -233,7 +233,7 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
             {
                 await db.OpenAsync();
                 await using var versions = db.CreateCommand();
-                versions.CommandText = "SELECT COUNT(*) FROM historical_document_versions;";
+                versions.CommandText = "SELECT COUNT(*) FROM document_extraction_versions;";
                 Assert.That(Convert.ToInt32(await versions.ExecuteScalarAsync()), Is.EqualTo(3));
 
                 await using var assetStatus = db.CreateCommand();
@@ -297,3 +297,4 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
         }
     }
 }
+

@@ -48,7 +48,8 @@ internal static class EventEvidenceSql
         )
         SELECT d.id,d.source_url,d.published_at,d.available_at,d.text,
             COALESCE((SELECT content_hash FROM document_snapshots s WHERE s.id=d.id),
-                (SELECT content_hash FROM historical_document_versions v WHERE v.document_id || ':version:' || v.id=d.id),'')
+                (SELECT content_hash FROM historical_document_versions v WHERE v.document_id || ':version:' || v.id=d.id),
+                (SELECT content_hash FROM document_extraction_versions v WHERE v.document_id || ':extraction:' || v.id=d.id),'')
         FROM docs d WHERE d.id=$document AND d.kind='article'
             AND utc_ticks(d.published_at) <= utc_ticks(d.available_at) AND utc_ticks(d.available_at) <= $reviewed
             AND LENGTH(TRIM(d.text)) BETWEEN 1 AND 200000 LIMIT 2;

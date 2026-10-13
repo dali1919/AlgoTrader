@@ -29,6 +29,7 @@ public static class SqliteDataModelMigration
         var options = new SqliteConnectionStringBuilder(connectionString) { ForeignKeys = true };
         await using var db = new SqliteConnection(options.ToString());
         await db.OpenAsync(cancellationToken);
+        HistoricalDocumentResearchSql.RegisterTimestampFunctions(db);
         await using var transaction = (SqliteTransaction)await db.BeginTransactionAsync(cancellationToken);
         await using var command = db.CreateCommand();
         command.Transaction = transaction;

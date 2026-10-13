@@ -79,15 +79,16 @@ public sealed class DocumentVersionProvenanceWorkflowTests
         var replay = await synchronizer.SynchronizeAsync(CancellationToken.None);
         await using var db = await database.OpenConnectionAsync();
         await using var command = db.CreateCommand();
-        command.CommandText = "SELECT COUNT(*) FROM historical_document_versions;";
+        command.CommandText = "SELECT COUNT(*) FROM document_extraction_versions;";
 
         Assert.That(replay.Errors, Is.Empty);
         Assert.That(Convert.ToInt32(await command.ExecuteScalarAsync()), Is.EqualTo(3));
-        command.CommandText = "SELECT COUNT(*) FROM document_attempt_results;";
+        command.Parameters.AddWithValue("$url", Url);
+        command.CommandText = "SELECT COUNT(*) FROM document_attempt_results r JOIN document_extraction_attempts a ON a.id=r.attempt_id WHERE a.source_url=$url;";
         Assert.That(Convert.ToInt32(await command.ExecuteScalarAsync()), Is.EqualTo(4));
         command.CommandText = "SELECT COUNT(*) FROM document_raw_blobs;";
-        Assert.That(Convert.ToInt32(await command.ExecuteScalarAsync()), Is.EqualTo(2));
-        command.CommandText = "SELECT COUNT(*) FROM document_fetch_captures;";
+        Assert.That(Convert.ToInt32(await command.ExecuteScalarAsync()), Is.EqualTo(3));
+        command.CommandText = "SELECT COUNT(*) FROM document_fetch_captures WHERE source_url=$url;";
         Assert.That(Convert.ToInt32(await command.ExecuteScalarAsync()), Is.EqualTo(4));
     }
 

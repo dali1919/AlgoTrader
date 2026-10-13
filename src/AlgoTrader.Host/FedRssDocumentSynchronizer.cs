@@ -5,6 +5,8 @@ using System.Xml;
 using System.Xml.Linq;
 using AlgoTrader.Application;
 using AlgoTrader.DocumentProcessing;
+using AlgoTrader.Domain;
+using AlgoTrader.Infrastructure;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
@@ -17,7 +19,8 @@ public sealed class FedRssDocumentSynchronizer(
     ILogger<FedRssDocumentSynchronizer> log) : IFedRssDocumentSynchronizer
 {
     private const int MaximumFeedBytes = 2_000_000;
-    private const string ExtractorVersion = "fed-rss-v3";
+    private const string ExtractorVersion = "fed-rss-v4";
+    private readonly SqliteDocumentProvenanceStore _provenance = new(connection);
     private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
     private readonly SemaphoreSlim _syncGate = new(1, 1);
 
@@ -43,6 +46,7 @@ public sealed class FedRssDocumentSynchronizer(
         try
         {
             options.Validate();
+            await _provenance.InitializeAsync(cancellationToken);
 
             foreach (var feed in options.FedRssFeeds.Take(10))
             {
@@ -173,6 +177,7 @@ public sealed class FedRssDocumentSynchronizer(
         try
         {
             options.Validate();
+            await _provenance.InitializeAsync(cancellationToken);
 
             var pendingIndexes = new Queue<string>();
             pendingIndexes.Enqueue("https://www.federalreserve.gov/newsevents/pressreleases.htm");
@@ -190,13 +195,14 @@ public sealed class FedRssDocumentSynchronizer(
                 }
 
                 WebDocumentFetchResult page;
+                string indexCaptureId;
                 try
                 {
-                    page = await documentFetcher.FetchDocumentAsync(
-                        indexUrl,
-                        null,
-                        null,
-                        cancellationToken);
+                    var trackedIndex = await FetchTrackedAsync(indexUrl, null, null, cancellationToken);
+                    page = trackedIndex.Fetch;
+                    indexCaptureId = trackedIndex.CaptureId;
+                    await _provenance.CompleteAttemptAsync(new(trackedIndex.AttemptId, trackedIndex.CaptureId,
+                        DateTimeOffset.UtcNow, page.Success ? page.IsPartial ? "partial" : "complete" : "failed", page.Error), cancellationToken);
                     checkedIndexes++;
                 }
                 catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -268,7 +274,7 @@ public sealed class FedRssDocumentSynchronizer(
                         canonicalUrl,
                         title,
                         string.Empty,
-                        publishedAt);
+                        publishedAt, indexCaptureId);
 
                     discovered.TryAdd(canonicalUrl, item);
                 }
@@ -551,6 +557,33 @@ public sealed class FedRssDocumentSynchronizer(
         }
     }
 
+    private async Task<TrackedDocumentFetch> FetchTrackedAsync(string sourceUrl, string? entityTag,
+        DateTimeOffset? lastModified, CancellationToken cancellationToken)
+    {
+        var attemptId = await _provenance.BeginAttemptAsync(sourceUrl, ExtractorVersion, DateTimeOffset.UtcNow, cancellationToken);
+        WebDocumentFetchResult fetch;
+        try
+        {
+            fetch = await documentFetcher.FetchDocumentAsync(sourceUrl, entityTag, lastModified, cancellationToken);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            var failedId = Guid.NewGuid().ToString("N");
+            var failedAt = DateTimeOffset.UtcNow;
+            var error = exception.GetType().Name;
+            await _provenance.SaveCaptureAsync(new(failedId, sourceUrl, sourceUrl, failedAt, null, null, null, null,
+                null, false, error), cancellationToken);
+            await _provenance.CompleteAttemptAsync(new(attemptId, failedId, failedAt, "failed", error), cancellationToken);
+            throw;
+        }
+
+        var captureId = Guid.NewGuid().ToString("N");
+        var capturedAt = DateTimeOffset.UtcNow;
+        await _provenance.SaveCaptureAsync(new(captureId, sourceUrl, fetch.ResponseUrl ?? sourceUrl, capturedAt,
+            fetch.HttpStatus, fetch.MediaType, fetch.EntityTag, fetch.LastModified, fetch.RawBytes, fetch.RawComplete, fetch.Error), cancellationToken);
+        return new(attemptId, captureId, capturedAt, fetch);
+    }
+
     private async Task<ItemSyncResult> ProcessItemAsync(
         NormalizedItem item,
         CancellationToken cancellationToken)
@@ -566,12 +599,13 @@ public sealed class FedRssDocumentSynchronizer(
         var id = CreateDocumentId(item.SourceUrl);
         var existing = await FindExistingAsync(item.SourceUrl, cancellationToken);
 
-        var fetch = await documentFetcher.FetchDocumentAsync(
+        var tracked = await FetchTrackedAsync(
             item.SourceUrl,
             existing?.EntityTag,
             existing?.LastModified,
             cancellationToken);
-        var fetchedAt = DateTimeOffset.UtcNow;
+        var fetch = tracked.Fetch;
+        var fetchedAt = tracked.CapturedAt;
         var publishedAt = item.PublishedAt;
         var availableDocumentText = fetch.NotModified && existing is not null
             ? existing.Text
@@ -579,8 +613,22 @@ public sealed class FedRssDocumentSynchronizer(
         if (IsBeigeBookMonthUrl(item.SourceUrl)
             && !string.IsNullOrWhiteSpace(availableDocumentText))
         {
-            publishedAt = GetBeigeBookPublicationDate(availableDocumentText) ?? publishedAt;
+            var detectedPublication = GetBeigeBookPublicationDate(availableDocumentText);
+            if (detectedPublication.HasValue)
+            {
+                publishedAt = detectedPublication.Value;
+                item = item with
+                {
+                    PublicationCaptureId = fetch.NotModified ? null : tracked.CaptureId,
+                    PublicationBasis = fetch.NotModified ? "cached-text-extracted" : "document-extracted"
+                };
+            }
         }
+
+        item = item with
+        {
+            PublishedAt = publishedAt
+        };
 
         if (fetch.NotModified && existing is not null)
         {
@@ -598,7 +646,10 @@ public sealed class FedRssDocumentSynchronizer(
                 fetch.EntityTag ?? existing.EntityTag,
                 fetch.LastModified ?? existing.LastModified,
                 fetchedAt,
-                cancellationToken);
+                cancellationToken,
+                tracked,
+                item.PublicationBasis,
+                item.PublicationCaptureId);
 
             refreshedDocuments += repaired.Changed ? 1 : 0;
             unchangedDocuments += repaired.Changed ? 0 : 1;
@@ -652,7 +703,10 @@ public sealed class FedRssDocumentSynchronizer(
             fetch.Success ? fetch.EntityTag : null,
             fetch.Success ? fetch.LastModified : null,
             fetchedAt,
-            cancellationToken);
+            cancellationToken,
+            tracked,
+            item.PublicationBasis,
+            item.PublicationCaptureId);
 
         newDocuments += persist.Inserted ? 1 : 0;
         refreshedDocuments += persist.Changed && !persist.Inserted ? 1 : 0;
@@ -716,12 +770,13 @@ public sealed class FedRssDocumentSynchronizer(
     {
         var errors = new List<string>();
         var existing = await FindExistingAsync(link.Url, cancellationToken);
-        var fetch = await documentFetcher.FetchDocumentAsync(
+        var tracked = await FetchTrackedAsync(
             link.Url,
             existing?.EntityTag,
             existing?.LastModified,
             cancellationToken);
-        var fetchedAt = DateTimeOffset.UtcNow;
+        var fetch = tracked.Fetch;
+        var fetchedAt = tracked.CapturedAt;
         var assetType = GetDocumentType(parent, isAsset: true, link.Label);
         var assetId = existing?.Id ?? CreateDocumentId(link.Url);
 
@@ -743,7 +798,10 @@ public sealed class FedRssDocumentSynchronizer(
                 fetch.EntityTag ?? existing.EntityTag,
                 fetch.LastModified ?? existing.LastModified,
                 fetchedAt,
-                cancellationToken);
+                cancellationToken,
+                tracked,
+                parent.PublicationBasis,
+                parent.PublicationCaptureId);
             await PersistAssetLinkAsync(
                 parentId,
                 link,
@@ -792,8 +850,17 @@ public sealed class FedRssDocumentSynchronizer(
                 fetch.EntityTag,
                 fetch.LastModified,
                 fetchedAt,
-                cancellationToken);
+                cancellationToken,
+                tracked,
+                parent.PublicationBasis,
+                parent.PublicationCaptureId);
             persisted = documentResult.Changed;
+        }
+
+        if (!hasText)
+        {
+            await _provenance.CompleteAttemptAsync(new(tracked.AttemptId, tracked.CaptureId, DateTimeOffset.UtcNow,
+                "failed", fetch.Error ?? "NoExtractableText"), cancellationToken);
         }
 
         await PersistAssetLinkAsync(
@@ -839,46 +906,94 @@ public sealed class FedRssDocumentSynchronizer(
             throw new InvalidOperationException("Only official Federal Reserve RSS feed URLs are allowed");
         }
 
-        using var response = await http.GetAsync(
-            feedUri,
-            HttpCompletionOption.ResponseHeadersRead,
-            cancellationToken);
-        response.EnsureSuccessStatusCode();
-
-        if (response.Content.Headers.ContentLength is > MaximumFeedBytes)
+        var attemptId = await _provenance.BeginAttemptAsync(feed, ExtractorVersion + ":rss", DateTimeOffset.UtcNow, cancellationToken);
+        var captureId = Guid.NewGuid().ToString("N");
+        byte[]? bytes = null;
+        var rawComplete = false;
+        int? httpStatus = null;
+        string? mediaType = null;
+        string? entityTag = null;
+        DateTimeOffset? lastModified = null;
+        var captured = false;
+        var capturedAt = DateTimeOffset.UtcNow;
+        try
         {
-            throw new InvalidDataException("Fed RSS response exceeds the size limit");
-        }
-
-        await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
-        using var boundedContent = new MemoryStream();
-        var buffer = new byte[8192];
-        int bytesRead;
-        while ((bytesRead = await stream.ReadAsync(buffer, cancellationToken)) > 0)
-        {
-            if (boundedContent.Length + bytesRead > MaximumFeedBytes)
+            using var response = await http.GetAsync(feedUri, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+            httpStatus = (int)response.StatusCode;
+            mediaType = response.Content.Headers.ContentType?.MediaType;
+            entityTag = response.Headers.ETag?.ToString();
+            lastModified = response.Content.Headers.LastModified;
+            response.EnsureSuccessStatusCode();
+            if (response.Content.Headers.ContentLength is > MaximumFeedBytes)
             {
                 throw new InvalidDataException("Fed RSS response exceeds the size limit");
             }
 
-            await boundedContent.WriteAsync(buffer.AsMemory(0, bytesRead), cancellationToken);
+            await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
+            using var boundedContent = new MemoryStream();
+            var buffer = new byte[8192];
+            int bytesRead;
+            while ((bytesRead = await stream.ReadAsync(buffer, cancellationToken)) > 0)
+            {
+                if (boundedContent.Length + bytesRead > MaximumFeedBytes)
+                {
+                    bytes = boundedContent.ToArray();
+                    throw new InvalidDataException("Fed RSS response exceeds the size limit");
+                }
+
+                await boundedContent.WriteAsync(buffer.AsMemory(0, bytesRead), cancellationToken);
+            }
+
+            bytes = boundedContent.ToArray();
+            rawComplete = response.StatusCode != HttpStatusCode.PartialContent
+                && response.Content.Headers.ContentRange is null
+                && (response.Content.Headers.ContentLength is not { } expected || expected == bytes.Length);
+            capturedAt = DateTimeOffset.UtcNow;
+            await _provenance.SaveCaptureAsync(new(captureId, feed, feed, capturedAt, httpStatus, mediaType,
+                entityTag, lastModified, bytes, rawComplete, null), cancellationToken);
+            captured = true;
+            if (!rawComplete)
+            {
+                throw new InvalidDataException("Incomplete RSS response");
+            }
+
+            boundedContent.Position = 0;
+            var settings = new XmlReaderSettings
+            {
+                DtdProcessing = DtdProcessing.Prohibit,
+                XmlResolver = null,
+                MaxCharactersInDocument = MaximumFeedBytes
+            };
+            using var xmlReader = XmlReader.Create(boundedContent, settings);
+            var document = XDocument.Load(xmlReader);
+            var items = document.Descendants().Where(element => element.Name.LocalName is "item" or "entry")
+                .Select(element => ParseItem(element) with
+                {
+                    CaptureId = captureId
+                }).ToArray();
+            await _provenance.CompleteAttemptAsync(new(attemptId, captureId, DateTimeOffset.UtcNow,
+                "complete", null), cancellationToken);
+            return items;
         }
-
-        boundedContent.Position = 0;
-        var settings = new XmlReaderSettings
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
-            DtdProcessing = DtdProcessing.Prohibit,
-            XmlResolver = null,
-            MaxCharactersInDocument = MaximumFeedBytes
-        };
+            // A started attempt without a result remains visible for interruption diagnosis.
+            throw;
+        }
+        catch (Exception exception)
+        {
+            var error = exception.GetType().Name;
+            if (!captured)
+            {
+                capturedAt = DateTimeOffset.UtcNow;
+                await _provenance.SaveCaptureAsync(new(captureId, feed, feed, capturedAt, httpStatus, mediaType,
+                    entityTag, lastModified, bytes, rawComplete, error), cancellationToken);
+            }
 
-        using var xmlReader = XmlReader.Create(boundedContent, settings);
-        var document = XDocument.Load(xmlReader);
-        return document
-            .Descendants()
-            .Where(element => element.Name.LocalName is "item" or "entry")
-            .Select(ParseItem)
-            .ToArray();
+            await _provenance.CompleteAttemptAsync(new(attemptId, captureId, DateTimeOffset.UtcNow,
+                "failed", error), cancellationToken);
+            throw;
+        }
     }
 
     private static RssItem ParseItem(XElement element)
@@ -940,7 +1055,7 @@ public sealed class FedRssDocumentSynchronizer(
             canonicalUri.AbsoluteUri,
             item.Title.Trim(),
             HtmlTextExtractor.ExtractText(item.Description),
-            publishedAt.ToUniversalTime());
+            publishedAt.ToUniversalTime(), item.CaptureId, "feed-reported");
         return true;
     }
 
@@ -1016,7 +1131,10 @@ public sealed class FedRssDocumentSynchronizer(
         string? entityTag,
         DateTimeOffset? lastModified,
         DateTimeOffset retrievedAt,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        TrackedDocumentFetch tracked,
+        string publicationBasis,
+        string? publicationCaptureId)
     {
         text = string.Concat(text.Where(character => character != (char)0xFEFF));
         var hash = ComputeHash(text);
@@ -1086,23 +1204,15 @@ public sealed class FedRssDocumentSynchronizer(
             await command.ExecuteNonQueryAsync(cancellationToken);
         }
 
-        if (contentChanged)
-        {
-            await using var version = db.CreateCommand();
-            version.Transaction = transaction;
-            version.CommandText = """
-                INSERT OR IGNORE INTO historical_document_versions(
-                    document_id, content_hash, captured_at, extractor_version, extraction_status, text)
-                VALUES($id, $hash, $captured, $extractor, $status, $text);
-                """;
-            version.Parameters.AddWithValue("$id", documentId);
-            version.Parameters.AddWithValue("$hash", hash);
-            version.Parameters.AddWithValue("$captured", retrievedAt.ToString("O", Invariant));
-            version.Parameters.AddWithValue("$extractor", ExtractorVersion);
-            version.Parameters.AddWithValue("$status", status);
-            version.Parameters.AddWithValue("$text", text);
-            await version.ExecuteNonQueryAsync(cancellationToken);
-        }
+        var availabilityBasis = tracked.Fetch.NotModified ? "cached-reprocessing"
+            : !tracked.Fetch.Success ? "rss-fallback"
+            : tracked.Fetch.RawBytes is null ? "text-only-fetch" : "live-capture";
+        var versionId = await DocumentVersionWriter.AppendAsync(db, transaction, documentId, sourceUrl, publishedAt,
+            retrievedAt, text, documentType, status, ExtractorVersion, tracked.CaptureId, tracked.AttemptId,
+            availabilityBasis, publicationBasis, publicationCaptureId, cancellationToken);
+        await SqliteDocumentProvenanceStore.CompleteInTransactionAsync(db, transaction,
+            new(tracked.AttemptId, tracked.CaptureId, DateTimeOffset.UtcNow,
+                tracked.Fetch.NotModified ? "not_modified" : status, tracked.Fetch.Error, versionId), cancellationToken);
 
         await transaction.CommitAsync(cancellationToken);
         return new(documentId, inserted, changed, hash);
@@ -1474,11 +1584,16 @@ public sealed class FedRssDocumentSynchronizer(
         int SkippedItems,
         IReadOnlyList<string> Errors);
 
-    private sealed record RssItem(string Title, string Link, string Description, string Published);
+    private sealed record RssItem(string Title, string Link, string Description, string Published, string? CaptureId = null);
+
+    private sealed record TrackedDocumentFetch(string AttemptId, string CaptureId, DateTimeOffset CapturedAt, WebDocumentFetchResult Fetch);
 
     private sealed record NormalizedItem(
         string SourceUrl,
         string Title,
         string Description,
-        DateTimeOffset PublishedAt);
+        DateTimeOffset PublishedAt,
+        string? PublicationCaptureId = null,
+        string PublicationBasis = "archive-or-url-inferred");
 }
+

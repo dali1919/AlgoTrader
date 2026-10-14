@@ -79,6 +79,23 @@ public sealed class ProjectDependencyTests
             .ToArray();
     }
 
+    [Test]
+    public void Infrastructure_HasNoStorageProviderDependenciesOrImplementations()
+    {
+        var directory = Path.Combine(RepositoryRoot, "src", "AlgoTrader.Infrastructure");
+        var project = XDocument.Load(Path.Combine(directory, "AlgoTrader.Infrastructure.csproj"));
+
+        Assert.That(project.Descendants("PackageReference").Select(reference => (string?)reference.Attribute("Include")),
+            Has.None.Contains("Sqlite"));
+        Assert.That(GetProjectReferences("src/AlgoTrader.Infrastructure/AlgoTrader.Infrastructure.csproj"),
+            Has.None.Contains(".Sqlite"));
+        var sources = Directory.GetFiles(directory, "*.cs", SearchOption.AllDirectories)
+            .Where(path => !path.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar))
+            .Select(File.ReadAllText).ToArray();
+        Assert.That(sources, Has.None.Contains("Microsoft.Data.Sqlite"));
+        Assert.That(sources, Has.None.Contains("Microsoft.EntityFrameworkCore"));
+    }
+
     [TestCase("Common")]
     [TestCase("Macro")]
     [TestCase("Equity")]

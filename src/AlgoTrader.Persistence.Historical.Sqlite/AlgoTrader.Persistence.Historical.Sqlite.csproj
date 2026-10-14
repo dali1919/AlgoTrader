@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="../AlgoTrader.Application/AlgoTrader.Application.csproj" />
+        <ProjectReference Include="../AlgoTrader.HistoricalIntelligence/AlgoTrader.HistoricalIntelligence.csproj" />
+        <ProjectReference Include="../AlgoTrader.Persistence.Sqlite.Common/AlgoTrader.Persistence.Sqlite.Common.csproj" />
+        <ProjectReference Include="../AlgoTrader.Persistence.News.Sqlite/AlgoTrader.Persistence.News.Sqlite.csproj" />
+        <ProjectReference Include="../AlgoTrader.Persistence.Risk.Sqlite/AlgoTrader.Persistence.Risk.Sqlite.csproj" />
+        <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />
+    </ItemGroup>
+</Project>

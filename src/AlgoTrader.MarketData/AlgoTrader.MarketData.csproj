@@ -6,6 +6,7 @@
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../AlgoTrader.Application/AlgoTrader.Application.csproj" />
     <ProjectReference Include="../AlgoTrader.Infrastructure/AlgoTrader.Infrastructure.csproj" />
+    <ProjectReference Include="../AlgoTrader.Persistence.Risk.Sqlite/AlgoTrader.Persistence.Risk.Sqlite.csproj" />
     <ProjectReference Include="../AlgoTrader.HistoricalIntelligence/AlgoTrader.HistoricalIntelligence.csproj" />
   </ItemGroup>
 </Project>

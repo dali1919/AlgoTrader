@@ -56,6 +56,14 @@ public sealed class RiskCalculationTests
     }
 
     [Test]
+    public void Calculate_FiniteExtremePrices_RejectsOverflowingVarianceInsteadOfReturningNonfiniteMetrics()
+    {
+        var series = Series("A", [1e-300, 100, 110]);
+
+        Assert.Throws<ArgumentException>(() => RiskCalculator.Calculate([series], Start.AddDays(2), new(2)));
+    }
+
+    [Test]
     public void Calculate_ConstantSeries_DoesNotInventCorrelation()
     {
         var result = RiskCalculator.Calculate([Series("A", [100, 100, 100, 100])], Start.AddDays(3), new(3));

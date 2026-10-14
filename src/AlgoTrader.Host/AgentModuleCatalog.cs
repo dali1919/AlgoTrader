@@ -4,9 +4,10 @@ namespace AlgoTrader.Host;
 
 public sealed class AgentModuleCatalog
 {
-    public AgentModuleCatalog(IConfiguration configuration)
+    public AgentModuleCatalog(IConfiguration configuration, IEnumerable<string>? availableImplementations = null)
     {
         ArgumentNullException.ThrowIfNull(configuration);
+        _ = availableImplementations;
         AgentModuleDescriptor[] modules =
         [
             new("Macro", typeof(AlgoTrader.Macro.IMacroAgent).FullName!, "Macro/1", false),

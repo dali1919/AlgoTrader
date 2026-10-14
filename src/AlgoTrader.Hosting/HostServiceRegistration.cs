@@ -47,6 +47,10 @@ internal static class HostServiceRegistration
             {
                 available.Add("Risk");
             }
+            if (registrations.IsService(typeof(AlgoTrader.Aggregation.IAggregationService)))
+            {
+                available.Add("Aggregation");
+            }
             return new AgentModuleCatalog(builder.Configuration, available);
         });
 
@@ -83,6 +87,34 @@ internal static class HostServiceRegistration
         await RegisterFeatureStoresAsync(builder, settings, legacyConnection);
         RegisterStrategyServices(builder);
         RegisterSpecialistStores(builder);
+        RegisterAggregation(builder, directory, legacyConnection, settings.DatabasePath, databases);
+    }
+
+    private static void RegisterAggregation(WebApplicationBuilder builder, string directory, string legacyConnection,
+        string researchPath, SpecialistDatabaseOptions databases)
+    {
+        var path = builder.Configuration["Persistence:Aggregation:DatabasePath"] ?? Path.Combine(directory, "aggregation.db");
+        var canonical = SpecialistDatabaseOptions.CanonicalPath(path);
+        var reserved = databases.Paths.Values.Append(researchPath)
+            .Append(new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(legacyConnection).DataSource);
+        var comparer = OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
+        if (path == ":memory:" || reserved.Any(value => comparer.Equals(SpecialistDatabaseOptions.CanonicalPath(value), canonical)))
+        {
+            throw new ArgumentException("Aggregation requires a distinct durable database path.");
+        }
+        Directory.CreateDirectory(Path.GetDirectoryName(canonical)!);
+        var options = builder.Configuration.GetSection("Agents:Aggregation:Scoring").Get<AlgoTrader.Aggregation.AggregationOptions>()
+            ?? new AlgoTrader.Aggregation.AggregationOptions();
+        options.Validate();
+        builder.Services.AddSingleton(options);
+        builder.Services.TryAddSingleton<IAggregationStore>(new SqliteAggregationStore(new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder
+        {
+            DataSource = canonical,
+            ForeignKeys = true,
+            Pooling = false
+        }.ToString()));
+        builder.Services.AddSingleton<AlgoTrader.Aggregation.IAggregationService, AlgoTrader.Aggregation.DeterministicAggregationService>();
+        builder.Services.AddSingleton<AlgoTrader.Aggregation.VerifiedAggregationRunner>();
     }
 
     private static void RegisterSpecialistStores(WebApplicationBuilder builder)

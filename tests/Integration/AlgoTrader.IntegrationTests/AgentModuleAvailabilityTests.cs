@@ -9,6 +9,7 @@ public sealed class AgentModuleAvailabilityTests
     [TestCase("Equity")]
     [TestCase("News")]
     [TestCase("Risk")]
+    [TestCase("Aggregation")]
     public void AgentModuleCatalog_RegisteredImplementation_EnablesOnlyExplicitlyConfiguredModule(string agent)
     {
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>

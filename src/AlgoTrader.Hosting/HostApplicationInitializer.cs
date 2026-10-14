@@ -75,6 +75,7 @@ internal static class HostApplicationInitializer
         await researchArchive.InitializeAsync(CancellationToken.None);
         await services.GetRequiredService<IEventEvidenceStore>().InitializeAsync(CancellationToken.None);
         await services.GetRequiredService<IAgentContractStore>().InitializeAsync(CancellationToken.None);
+        await services.GetRequiredService<IAggregationStore>().InitializeAsync(CancellationToken.None);
 
     }
 

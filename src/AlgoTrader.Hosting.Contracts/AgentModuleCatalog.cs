@@ -8,7 +8,7 @@ public sealed class AgentModuleCatalog
     {
         ArgumentNullException.ThrowIfNull(configuration);
         var available = new HashSet<string>(availableImplementations ?? [], StringComparer.Ordinal);
-        if (available.Any(name => name is not ("Macro" or "Equity" or "News" or "Risk")))
+        if (available.Any(name => name is not ("Macro" or "Equity" or "News" or "Risk" or "Aggregation")))
         {
             throw new ArgumentException("An implementation name is not a supported specialist.", nameof(availableImplementations));
         }

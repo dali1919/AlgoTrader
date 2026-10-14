@@ -56,7 +56,11 @@ with tempfile.TemporaryDirectory() as folder:
                     modules = json.loads(response.read())
                 assert len(modules) == 5
                 assert all(not module['enabled'] for module in modules)
-                assert next(module for module in modules if module['name'] == 'Aggregation')['payloadSchema'] == 'Aggregation/1'
+                assert next(module for module in modules if module['name'] == 'Aggregation')['payloadSchema'] == 'Aggregation/2'
+                with authenticated_get('/api/agents/aggregation/configuration') as response:
+                    policy = json.loads(response.read())
+                assert policy['algorithmVersion'] == 'amplitude-change-trend-v1'
+                assert len(policy['configurationHash']) == 64
                 with authenticated_get('/api/version') as response:
                     version = json.loads(response.read())
                 assert version['version'] != 'unknown'

@@ -25,7 +25,14 @@ public sealed class RiskAgentController(VerifiedRiskAgent agent, IConfiguration 
         {
             return Ok(await agent.RunAsync(context, cancellationToken));
         }
-        catch (Exception exception) when (exception is ArgumentException or InvalidDataException)
+        catch (InvalidOperationException exception)
+        {
+            return Conflict(new
+            {
+                Reason = exception.Message
+            });
+        }
+        catch (Exception exception) when (exception is ArgumentException or InvalidDataException or KeyNotFoundException)
         {
             return UnprocessableEntity(new
             {

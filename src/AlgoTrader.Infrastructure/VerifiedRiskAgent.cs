@@ -21,7 +21,7 @@ public sealed class VerifiedRiskAgent(INativeSourceVersionReader sources, IInput
     {
         if (context.AlgorithmVersion != RiskCalculator.Version || context.RequestKey.Length > 295
             || context.ConfigurationHash != ContentFingerprint.ComputeSha256Hex(JsonSerializer.Serialize(options))
-            || !context.TemporalPolicyVersion.StartsWith("native-source-", StringComparison.Ordinal)
+            || context.TemporalPolicyVersion != "native-source-v1"
             || context.Inputs.Any(input => input.Family != "market") || context.AsOfUtc > DateTimeOffset.UtcNow)
         {
             throw new ArgumentException("Risk request differs from its declared native input policy, algorithm or configuration.");

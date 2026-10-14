@@ -16,16 +16,18 @@ public sealed class VerifiedNewsAgent(INativeSourceVersionReader sources, IInput
         ConfigurationHash = NewsAgentConfiguration.Hash(options, model.Version),
         ModelVersion = model.Version,
         Options = options,
-        PassageOffsetConvention = "UTF-16-code-units"
+        PassageOffsetConvention = "UTF-16-code-units",
+        Capability = model.Version.StartsWith("offline-lexicon-", StringComparison.Ordinal) ? "lexical-sentiment-only;no-event-or-entity-inference" : "substitutable-evidence-findings"
     };
 
     public async Task<NewsResult> RunAsync(AnalysisContext context, CancellationToken cancellationToken)
     {
         if (context.AlgorithmVersion != NewsAgentConfiguration.AlgorithmVersion || context.RequestKey.Length > 295
             || context.ConfigurationHash != NewsAgentConfiguration.Hash(options, model.Version)
-            || !context.TemporalPolicyVersion.StartsWith("native-source-", StringComparison.Ordinal)
+            || context.TemporalPolicyVersion != "native-source-v1"
             || context.Inputs.Any(input => input.Family is not ("document" or "news-event")) || context.AsOfUtc > DateTimeOffset.UtcNow
-            || options.MaximumDocuments is < 1 or > 32 || options.MaximumPassages is < 1 or > 64 || options.PassageCharacters is < 1 or > 8000)
+            || string.IsNullOrWhiteSpace(options.PromptVersion) || options.PromptVersion.Length > 100 || options.PromptVersion.Any(char.IsControl)
+            || options.MaximumDocuments is < 1 or > 32 || options.MaximumPassages is < 1 or > 64 || options.PassageCharacters is < 2 or > 8000)
         {
             throw new ArgumentException("News request differs from its declared input policy, model or configuration.");
         }
@@ -110,7 +112,12 @@ public sealed class VerifiedNewsAgent(INativeSourceVersionReader sources, IInput
             warnings.Add("sentiment-method:uncalibrated-offline-lexicon");
         }
         var analysis = new NewsAnalysis(eventIds.Distinct(StringComparer.Ordinal).ToArray(), documents.Select(value => value.VersionId).ToArray(),
-            findings.ToArray(), passages.ToArray(), model.Version, warnings.ToArray());
+            findings.ToArray(), passages.ToArray(), model.Version, warnings.ToArray())
+        {
+            SourceGroups = documents.GroupBy(value => value.ContentHash, StringComparer.Ordinal).Select(group => new NewsSourceGroup(group.Key,
+                group.Select(value => value.VersionId).OrderBy(value => value, StringComparer.Ordinal).ToArray(),
+                group.Select(value => value.SourceUrl).Distinct(StringComparer.Ordinal).OrderBy(value => value, StringComparer.Ordinal).ToArray())).ToArray()
+        };
         var failures = warnings.Where(value => !value.StartsWith("sentiment-method:", StringComparison.Ordinal)).ToArray();
         var status = documents.Count == 0 ? "unavailable" : failures.Length == 0 ? "complete" : "partial";
         await results.SaveResultAsync(new(resultId, "News", snapshot.Context, status, "News/2", JsonSerializer.Serialize(analysis),

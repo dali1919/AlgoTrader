@@ -52,6 +52,10 @@ public static class RiskCalculator
         var vectors = returns.Select(values => intervals.Select(key => values[key]).ToArray()).ToArray();
         var centered = vectors.Select(values => values.Select(value => value - values.Average()).ToArray()).ToArray();
         var variances = centered.Select(values => values.Sum(value => value * value) / (intervals.Length - 1)).ToArray();
+        if (variances.Any(value => !double.IsFinite(value) || value < 0 || !double.IsFinite(value * options.AnnualSessions)))
+        {
+            throw new ArgumentException("Risk variance exceeds the finite numerical profile.");
+        }
         var matrix = new double?[ordered.Length][];
         var metrics = new List<AnalysisMetric>();
         for (var row = 0; row < ordered.Length; row++)
@@ -71,10 +75,19 @@ public static class RiskCalculator
                 {
                     // This complete-case normalized Gram matrix is symmetric and positive semidefinite by construction.
                     var covariance = centered[row].Zip(centered[column], (left, right) => left * right).Sum() / (intervals.Length - 1);
-                    matrix[row][column] = Math.Clamp(covariance / Math.Sqrt(variances[row] * variances[column]), -1, 1);
+                    var correlation = covariance / Math.Sqrt(variances[row]) / Math.Sqrt(variances[column]);
+                    if (!double.IsFinite(correlation))
+                    {
+                        throw new ArgumentException("Risk correlation exceeds the finite numerical profile.");
+                    }
+                    matrix[row][column] = Math.Clamp(correlation, -1, 1);
                 }
             }
         }
-        return new(ordered.Select(value => value.Symbol).ToArray(), intervals.Select(value => value.End).ToArray(), metrics.ToArray(), matrix, warnings.ToArray(), false);
+        return new(ordered.Select(value => value.Symbol).ToArray(), intervals.Select(value => value.End).ToArray(), metrics.ToArray(), matrix, warnings.ToArray(), false)
+        {
+            IntervalStarts = intervals.Select(value => value.Start).ToArray(),
+            Options = options
+        };
     }
 }

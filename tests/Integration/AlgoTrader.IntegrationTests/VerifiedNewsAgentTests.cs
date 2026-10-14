@@ -72,6 +72,10 @@ public sealed class VerifiedNewsAgentTests
         Assert.That(response, Is.TypeOf<Microsoft.AspNetCore.Mvc.OkObjectResult>());
         var result = (NewsResult)((Microsoft.AspNetCore.Mvc.OkObjectResult)response).Value!;
         var repeated = await agent.RunAsync(context with { RequestKey = "same-content-new-workflow" }, CancellationToken.None);
+        using var httpPayload = JsonDocument.Parse(JsonSerializer.Serialize(result));
+        Assert.That(httpPayload.RootElement.TryGetProperty("Analysis", out var deliveredAnalysis), Is.True,
+            "The HTTP result must expose the reviewable typed analysis and its evidence.");
+        Assert.That(deliveredAnalysis.ValueKind, Is.EqualTo(JsonValueKind.Object));
         var persisted = await contracts.GetResultAsync("News:" + context.RequestKey, CancellationToken.None);
 
         Assert.That(model.Calls, Is.EqualTo(1));

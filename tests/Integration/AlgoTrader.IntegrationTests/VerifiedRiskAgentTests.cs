@@ -46,6 +46,10 @@ public sealed class VerifiedRiskAgentTests
         var response = await controller.RunAsync(context, CancellationToken.None);
         Assert.That(response, Is.TypeOf<Microsoft.AspNetCore.Mvc.OkObjectResult>());
         var result = (RiskResult)((Microsoft.AspNetCore.Mvc.OkObjectResult)response).Value!;
+        using var httpPayload = JsonDocument.Parse(JsonSerializer.Serialize(result));
+        Assert.That(httpPayload.RootElement.TryGetProperty("Analysis", out var deliveredAnalysis), Is.True,
+            "The HTTP result must expose the reviewable typed analysis and its evidence.");
+        Assert.That(deliveredAnalysis.ValueKind, Is.EqualTo(JsonValueKind.Object));
         var persisted = await contracts.GetResultAsync("Risk:" + context.RequestKey, CancellationToken.None);
 
         Assert.That(result.HasPortfolio, Is.False);

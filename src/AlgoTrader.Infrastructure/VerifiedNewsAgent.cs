@@ -114,6 +114,8 @@ public sealed class VerifiedNewsAgent(INativeSourceVersionReader sources, IInput
         var analysis = new NewsAnalysis(eventIds.Distinct(StringComparer.Ordinal).ToArray(), documents.Select(value => value.VersionId).ToArray(),
             findings.ToArray(), passages.ToArray(), model.Version, warnings.ToArray())
         {
+            Options = options,
+            SelectorVersion = NewsPassageSelector.Version,
             SourceGroups = documents.GroupBy(value => value.ContentHash, StringComparer.Ordinal).Select(group => new NewsSourceGroup(group.Key,
                 group.Select(value => value.VersionId).OrderBy(value => value, StringComparer.Ordinal).ToArray(),
                 group.Select(value => value.SourceUrl).Distinct(StringComparer.Ordinal).OrderBy(value => value, StringComparer.Ordinal).ToArray())).ToArray()

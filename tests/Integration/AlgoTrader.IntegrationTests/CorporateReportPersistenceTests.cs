@@ -29,6 +29,12 @@ public sealed class CorporateReportPersistenceTests
         await provenance.SaveCaptureAsync(new("report-capture", url, url, published, 200, "text/html", null, null, Encoding.UTF8.GetBytes(text), true, null), CancellationToken.None);
         await provenance.SaveCaptureAsync(new("facts-capture", "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
             "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json", observed, 200, "application/json", null, null, Encoding.UTF8.GetBytes(factsJson), true, null), CancellationToken.None);
+        const string submissionsJson = """
+            {"cik":"0000320193","filings":{"recent":{"accessionNumber":["0000320193-24-000123"],"form":["10-K"],"filingDate":["2024-11-01"],"primaryDocument":["report.htm"],"acceptanceDateTime":["2024-11-01T20:00:00Z"],"reportDate":["2024-09-30"]}}}
+            """;
+        const string submissionsUrl = "https://data.sec.gov/submissions/CIK0000320193.json";
+        await provenance.SaveCaptureAsync(new("submissions-capture", submissionsUrl, submissionsUrl, observed, 200,
+            "application/json", null, null, Encoding.UTF8.GetBytes(submissionsJson), true, null), CancellationToken.None);
         await using var db = await database.OpenConnectionAsync();
         await using (var transaction = (Microsoft.Data.Sqlite.SqliteTransaction)await db.BeginTransactionAsync())
         {
@@ -45,7 +51,7 @@ public sealed class CorporateReportPersistenceTests
         var store = new SqliteCorporateReportStore(database.ConnectionString, new EvidenceTestClock(observed));
         await store.InitializeAsync(CancellationToken.None);
         var source = new CorporateReportSource("filing-v1", "sec:0000320193", accession, "10-K", published, observed, "report:extraction:1", "complete",
-            "facts-capture", SecCompanyFactsParser.Parse(factsJson, "0000320193", accession));
+            "facts-capture", SecCompanyFactsParser.Parse(factsJson, "0000320193", accession), "submissions-capture");
 
         await store.SaveAsync(source, CancellationToken.None);
         await store.SaveAsync(source, CancellationToken.None);

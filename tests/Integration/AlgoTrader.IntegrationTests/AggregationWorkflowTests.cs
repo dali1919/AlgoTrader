@@ -42,6 +42,9 @@ public sealed class AggregationWorkflowTests
             Assert.That(result.Status, Is.EqualTo("partial"));
             Assert.That(JsonSerializer.Deserialize<AggregationResult>(result.PayloadJson)!.Parameters[0].TrendShift, Is.EqualTo(100));
         });
+        var retainedPolicy = JsonSerializer.Deserialize<AggregationResult>(retained!.Result.PayloadJson)!.ScoringPolicy;
+        Assert.That(retainedPolicy, Is.Not.Null, "Recomputing historical scores requires the retained normalization policy, not just its hash.");
+        Assert.That(ContentFingerprint.ComputeSha256Hex(JsonSerializer.Serialize(retainedPolicy)), Is.EqualTo(result.Context.ConfigurationHash));
         await store.SaveAsync(retained! with { Result = result with { RecordedAtUtc = result.RecordedAtUtc.AddSeconds(1) } }, Token);
         Assert.ThrowsAsync<InvalidOperationException>(() => runner.RunAsync(request with { BaselineResultIds = [] }, Token));
         Assert.ThrowsAsync<InvalidOperationException>(() => store.SaveAsync(retained! with { Result = result with { PayloadJson = "{}" } }, Token));

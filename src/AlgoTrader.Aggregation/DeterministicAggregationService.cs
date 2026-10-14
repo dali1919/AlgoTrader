@@ -97,6 +97,10 @@ public sealed class DeterministicAggregationService(AggregationOptions options) 
         var missing = domains.Where(domain => domain.Coverage == 0).Select(domain => domain.Agent).ToArray();
         return new(results.Select(result => result.Id).ToArray(), conflicts, missing, "Deterministic research intensity; not a return forecast or trade instruction.")
         {
+            ScoringPolicy = options with
+            {
+                Parameters = options.Parameters.ToArray()
+            },
             Parameters = scores.ToArray(),
             Domains = domains.ToArray(),
             Coverage = coverageTotal,

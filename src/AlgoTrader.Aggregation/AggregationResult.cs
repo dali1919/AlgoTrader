@@ -24,5 +24,9 @@ public sealed record AggregationResult(string[] ResultIds, string[] Conflicts, s
     }
     public string[] Scenarios { get; init; } = [];
     public string[] Warnings { get; init; } = [];
+    public AggregationOptions? ScoringPolicy
+    {
+        get; init;
+    }
     public string ScoringVersion => ParameterScorer.Version;
 }

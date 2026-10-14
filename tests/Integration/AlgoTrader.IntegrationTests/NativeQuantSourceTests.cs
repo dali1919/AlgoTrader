@@ -61,4 +61,32 @@ public sealed class NativeQuantSourceTests
         Assert.That(await reader.ReadObservationsAsync("SPY", at, at, "HistoricalReconstruction", CancellationToken.None), Has.Length.EqualTo(2));
         Assert.ThrowsAsync<ArgumentException>(() => reader.ReadObservationsAsync("SPY", at, at, "unknown", CancellationToken.None));
     }
+    [Test]
+    public async Task FreezeAsync_MarketCatalogMapping_MatchesProviderInstrumentAndRejectsInventedProviderSymbol()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(NativeQuantSourceTests));
+        await using var trading = new TradingDbContext(new DbContextOptionsBuilder<TradingDbContext>().UseSqlite(database.ConnectionString).Options);
+        await DatabaseBootstrap.InitializeAsync(trading, CancellationToken.None);
+        var at = new DateTimeOffset(2025, 1, 1, 23, 0, 0, TimeSpan.Zero);
+        var catalog = new SqliteInstrumentCatalogStore(database.ConnectionString);
+        await catalog.InitializeAsync(CancellationToken.None);
+        await catalog.SaveAsync(new("market-catalog", [new("spy-instrument", "SPY", "SPY fund", "USD", "US", "UTC", "ETF", "US_ETF")],
+            [new("SPY", "SPY research asset")], [new("spy-instrument", "Provider", "SPY", new(2020, 1, 1))],
+            [new("SPY", "spy-instrument", false, null, new(2020, 1, 1))], [new("default", "SPY", new(2020, 1, 1))]), CancellationToken.None);
+        var repository = new AdoMarketBarRepository(database.ConnectionString, NullLogger<AdoMarketBarRepository>.Instance);
+        var original = new MarketBarInput("SPY", at, 100, 105, 95, 100, 1000, "Provider", "spy-instrument", "SPY", "market-catalog", "Raw");
+        await repository.UpsertAsync([original], CancellationToken.None);
+        await repository.UpsertAsync([original with { SourceProviderSymbol = "INVENTED" }], CancellationToken.None);
+        var rows = await new SqliteMarketObservationReader(database.ConnectionString).ReadObservationsAsync("SPY", at, DateTimeOffset.UtcNow, "StrictObservedAsOf", CancellationToken.None);
+        var snapshots = new SqliteInputSnapshotStore(database.ConnectionString);
+        await snapshots.InitializeAsync(CancellationToken.None);
+        var reference = new AnalysisDataReference("market", rows[0].VersionId, rows[0].ContentHash, rows[0].AvailableAtUtc);
+        var context = new AnalysisContext("market-input", DateTimeOffset.UtcNow, 5, "days", "StrictObservedAsOf", "native-source-v1", ["SPY"], [reference], "test-v1", new string('A', 64));
+
+        Assert.That((await snapshots.FreezeAsync(context, CancellationToken.None)).Context.Inputs.Single(), Is.EqualTo(reference));
+        Assert.ThrowsAsync<ArgumentException>(() => snapshots.FreezeAsync(context with { RequestKey = "bad-market-proof",
+            Inputs = [reference with { VersionId = rows[1].VersionId, ContentHash = rows[1].ContentHash }] }, CancellationToken.None));
+        Assert.ThrowsAsync<ArgumentException>(() => snapshots.FreezeAsync(context with { RequestKey = "wrong-market-hash",
+            Inputs = [reference with { ContentHash = new string('B', 64) }] }, CancellationToken.None));
+    }
 }

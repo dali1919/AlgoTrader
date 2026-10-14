@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using Microsoft.Extensions.Configuration;
 using AlgoTrader.Application;
 using AlgoTrader.Domain;
 using AlgoTrader.DocumentProcessing;
@@ -54,7 +55,7 @@ public sealed class VerifiedNewsAgentTests
         var contracts = new SqliteAgentContractStore(database.ConnectionString);
         var cache = new SqliteNewsModelCache(database.ConnectionString);
         await cache.InitializeAsync(CancellationToken.None);
-        var quota = new MonthlyDocumentQuota(database.ConnectionString, new DocumentFilterOptions { MaximumDocumentsPerMonth = 1 });
+        var quota = new MonthlyDocumentQuota(database.ConnectionString, new DocumentFilterOptions { MaximumDocumentsPerMonth = 2 });
         await quota.InitializeAsync(CancellationToken.None);
         var model = new TestNewsEvidenceModel(malformed);
         var options = new NewsAgentOptions();
@@ -63,7 +64,13 @@ public sealed class VerifiedNewsAgentTests
             references.ToArray(), "news-evidence-v1", config);
         var agent = new VerifiedNewsAgent(reader, snapshots, contracts, model, quota, cache, options);
 
-        var result = await agent.RunAsync(context, CancellationToken.None);
+        var enabled = new Microsoft.Extensions.Configuration.ConfigurationBuilder().AddInMemoryCollection(
+            new Dictionary<string, string?> { ["Agents:News:Enabled"] = "true" }).Build();
+        var controller = new AlgoTrader.Host.Controllers.NewsAgentController(agent, enabled);
+        Assert.That(controller.Configuration(), Is.TypeOf<Microsoft.AspNetCore.Mvc.OkObjectResult>());
+        var response = await controller.RunAsync(context, CancellationToken.None);
+        Assert.That(response, Is.TypeOf<Microsoft.AspNetCore.Mvc.OkObjectResult>());
+        var result = (NewsResult)((Microsoft.AspNetCore.Mvc.OkObjectResult)response).Value!;
         var repeated = await agent.RunAsync(context with { RequestKey = "same-content-new-workflow" }, CancellationToken.None);
         var persisted = await contracts.GetResultAsync("News:" + context.RequestKey, CancellationToken.None);
 
@@ -89,7 +96,18 @@ public sealed class VerifiedNewsAgentTests
                 Assert.That(groups[0].GetProperty("SourceUrls").EnumerateArray().Select(value => value.GetString()), Is.EquivalentTo(new[] { url, secondUrl }));
             }
         }
-        Assert.ThrowsAsync<ArgumentException>(() => agent.RunAsync(context with { RequestKey = "bad-news-config", ConfigurationHash = new string('B', 64) }, CancellationToken.None));
+        Assert.That(await controller.RunAsync(context with { RequestKey = "bad-news-config", ConfigurationHash = new string('B', 64) }, CancellationToken.None),
+            Is.TypeOf<Microsoft.AspNetCore.Mvc.UnprocessableEntityObjectResult>());
+        if (!malformed && !duplicate)
+        {
+            var changedOptions = JsonSerializer.Deserialize<NewsAgentOptions>("""{"MaximumDocuments":16,"MaximumPassages":16,"PassageCharacters":4000,"PromptVersion":"strict-evidence-v2"}""")!;
+            var changedAgent = new VerifiedNewsAgent(reader, snapshots, contracts, model, quota, cache, changedOptions);
+            await changedAgent.RunAsync(context with { RequestKey = "changed-prompt-policy", ConfigurationHash = NewsAgentConfiguration.Hash(changedOptions, model.Version) }, CancellationToken.None);
+            Assert.That(model.Calls, Is.EqualTo(2), "A changed declared prompt policy must invalidate the cached model call.");
+            Assert.That(await quota.GetUsedAsync(CancellationToken.None), Is.EqualTo(2));
+        }
+        Assert.That(await controller.RunAsync(context with { Horizon = context.Horizon + 1 }, CancellationToken.None),
+            Is.TypeOf<Microsoft.AspNetCore.Mvc.ConflictObjectResult>());
         Assert.ThrowsAsync<ArgumentException>(() => agent.RunAsync(context with { RequestKey = "bad-news-hash", Inputs = [context.Inputs[0] with { ContentHash = new string('B', 64) }] }, CancellationToken.None));
     }
 }

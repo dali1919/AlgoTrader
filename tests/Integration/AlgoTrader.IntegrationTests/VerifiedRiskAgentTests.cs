@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Microsoft.Extensions.Configuration;
 using AlgoTrader.Domain;
 using AlgoTrader.Infrastructure;
 using AlgoTrader.Risk;
@@ -38,7 +39,13 @@ public sealed class VerifiedRiskAgentTests
             AlgoTrader.DocumentProcessing.ContentFingerprint.ComputeSha256Hex(JsonSerializer.Serialize(options)));
         var agent = new VerifiedRiskAgent(new SqliteNativeSourceVersionReader(database.ConnectionString), snapshots, contracts, options, features);
 
-        var result = await agent.RunAsync(context, CancellationToken.None);
+        var enabled = new Microsoft.Extensions.Configuration.ConfigurationBuilder().AddInMemoryCollection(
+            new Dictionary<string, string?> { ["Agents:Risk:Enabled"] = "true" }).Build();
+        var controller = new AlgoTrader.Host.Controllers.RiskAgentController(agent, enabled);
+        Assert.That(controller.Configuration(), Is.TypeOf<Microsoft.AspNetCore.Mvc.OkObjectResult>());
+        var response = await controller.RunAsync(context, CancellationToken.None);
+        Assert.That(response, Is.TypeOf<Microsoft.AspNetCore.Mvc.OkObjectResult>());
+        var result = (RiskResult)((Microsoft.AspNetCore.Mvc.OkObjectResult)response).Value!;
         var persisted = await contracts.GetResultAsync("Risk:" + context.RequestKey, CancellationToken.None);
 
         Assert.That(result.HasPortfolio, Is.False);
@@ -54,7 +61,10 @@ public sealed class VerifiedRiskAgentTests
         await repository.UpsertAsync([new("SPY", start.AddDays(3), 90, 90, 90, 90, 1, "Provider", "instrument", "SPY", "catalog", "Raw")], CancellationToken.None);
         var replay = await new VerifiedRiskAgent(new SqliteNativeSourceVersionReader(database.ConnectionString), new SqliteInputSnapshotStore(database.ConnectionString), new SqliteAgentContractStore(database.ConnectionString), options, features).RunAsync(context, CancellationToken.None);
         Assert.That(JsonSerializer.Serialize(replay), Is.EqualTo(JsonSerializer.Serialize(result)));
-        Assert.ThrowsAsync<ArgumentException>(() => agent.RunAsync(context with { RequestKey = "wrong-risk-config", ConfigurationHash = new string('B', 64) }, CancellationToken.None));
+        Assert.That(await controller.RunAsync(context with { RequestKey = "wrong-risk-config", ConfigurationHash = new string('B', 64) }, CancellationToken.None),
+            Is.TypeOf<Microsoft.AspNetCore.Mvc.UnprocessableEntityObjectResult>());
+        Assert.That(await controller.RunAsync(context with { Horizon = context.Horizon + 1 }, CancellationToken.None),
+            Is.TypeOf<Microsoft.AspNetCore.Mvc.ConflictObjectResult>());
         Assert.ThrowsAsync<ArgumentException>(() => agent.RunAsync(context with { RequestKey = "wrong-risk-version", AlgorithmVersion = "latest" }, CancellationToken.None));
     }
 

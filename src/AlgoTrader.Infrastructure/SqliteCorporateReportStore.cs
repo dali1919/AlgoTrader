@@ -5,7 +5,7 @@ namespace AlgoTrader.Infrastructure;
 
 public sealed class SqliteCorporateReportStore : ICorporateReportReader
 {
-    public SqliteCorporateReportStore(string connectionString)
+    public SqliteCorporateReportStore(string connectionString, TimeProvider? clock = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(connectionString);
     }

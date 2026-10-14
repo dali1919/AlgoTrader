@@ -1,50 +1,33 @@
-# AlgoTrader v5 — engineering and quantitative hardening
+# Engineering foundation and production-readiness boundary
 
-## Delivered code vs production readiness
+AlgoTrader is a .NET 8 modular research platform, with independent Data, Analysis, Research and Trading API entry points and a compatibility Host. The latest reviewed code (PR #20, 8e2d379) passed its five GitHub workflows, including Release/Debug builds, NUnit/architecture/acceptance checks, coverage, formatting and actual startup/restart. Earlier statements that this release had never been compiled are superseded.
 
-This release is a **production-oriented foundation**, not a certified 24/7 trading system. No live brokerage adapter is enabled. It has not been compiled in the generation environment; run the validation steps below before deployment.
+[Current architecture/data model](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md) and [the dated audit](ARCHITECTURE_AUDIT_2026-10-14.md) contain the current architecture and confirmed limitations.
 
-### Persistence
-- `TradingDbContext`: EF Core SQLite for instruments, order intents, strategy runs, and transactional outbox.
-- `EfTradingRepository.InsertOrderIntentAsync`: unique client order ID + transaction that commits the intent and outbox event together. No broker calls inside a database transaction.
-- `AdoMarketBarRepository`: parameterized, prepared `INSERT ... ON CONFLICT` in a single transaction; bounded batches; ordered range queries.
-- Industrial data stored in `data/algtrader-industrial.db`, **separate from legacy database**. SQLite WAL, busy timeout. SQLite is a **single-writer** database; scale writes via one writer queue or migrate to PostgreSQL/TimescaleDB. For production, use EF migrations instead of `EnsureCreated` and deploy migrations as a separate controlled job.
-- The outbox worker currently acknowledges internal log dispatch only. Do **not** assume messages were delivered to an external queue. Implement broker publisher, durable acknowledgement, poison-message handling, lease/claim and idempotent consumers before distributed deployment.
+## Delivered foundation
 
-### Reliability
-- `ResilientHttp.GetAsync`: retry bounded GET calls only for 408, 429 and 5xx; honors Retry-After with a cap, exponential backoff + cryptographic jitter, cancellation, and response disposal.
-- Structured JSON console logs with trace IDs for unhandled HTTP errors.
-- Liveness `/health/live`, readiness `/health/ready` checks database connectivity.
-- Cancellation tokens throughout new data paths, `await using` for connections, no `.Result`, `.Wait()`, or blocking locks around asynchronous code.
-- Existing research provider adapters remain from v4 and must be migrated to the retry helper. There is **no general exactly-once guarantee** for external effects.
+- Typed specialist source/snapshot/result contracts; immutable versions and checked provenance/hash/temporal metadata.
+- Full documentary text stored inline or as encoded database payloads and read with integrity/size checks.
+- Separate specialist SQLite scopes plus explicit Historical/Research/Trading adapters.
+- EF order intent/outbox transaction and ADO.NET market projections/revision journal.
+- Quantitative analytics, backtesting/research validation and deterministic/evidence-based specialist agents.
+- Shared budget/quotas/cache, bounded retries for safe reads, protected business APIs, health and bounded logs.
+- Independent route/worker ownership and isolated persistence/HTTP integration checks.
 
-### Quantitative analytics
-- Existing: CAPM, Markowitz long-only, Black–Scholes/Greeks/IV, event studies, historical analogs and multi-asset backtesting.
-- New: historical empirical VaR/CVaR, annualized volatility, max drawdown, Sharpe; ridge-regularized multi-factor regression; weighted scenario return distribution; purged-by-gap rolling walk-forward folds; parameterized GARCH(1,1) one-step conditional variance forecast.
-- Quant calculations are *not* model training pipelines; `Garch11.Forecast` requires independently estimated omega/alpha/beta, and scenarios require defensible input probabilities.
-- Never infer alpha from in-sample performance alone. Account for survivorship bias, corporate actions, market calendars, liquidity, market impact, event first-seen time, revised macro data and regime changes.
+## Financial and operational limits
 
-### Operational controls still required before live trading
-1. Broker-specific sandbox certification, order lifecycle/reconciliation, idempotent order submission, exchange calendars, kill switch and pre-trade limits.
-2. Dedicated migration pipeline, PostgreSQL high availability, point-in-time backups, restore drills, metrics/alerts, dashboards and runbooks.
-3. Distributed outbox with broker acknowledgements, consumer deduplication, retry/dead-letter queues.
-4. Secrets vault, TLS, RBAC/OIDC, endpoint rate limiting, network allowlisting and independent security review. Existing admin-token endpoint auth is insufficient for Internet exposure.
-5. Load/stress/chaos tests, reproducible build pipeline, static analysis, vulnerability scanning, integration tests with real DB and provider sandbox.
-6. Financial model governance: point-in-time datasets, walk-forward and stress tests, calibration, independent review, cost/slippage estimates, monitoring drift.
+- Market writer/native Risk reader currently have different active database connections (audit A01).
+- Stored discovery still reads the mutable current bar projection; chronological validation alone does not prove strict observed-as-of source selection (A02).
+- All business applications share broad initialization/dependencies; multi-process migration and repeated jobs need an explicit owner/lease (A03/A04).
+- Shared operator-token authentication has no per-principal business scopes; Benchmark has its own access boundary (A05).
+- Provider substitution is partial; concrete SQL remains in some older feature/runtime modules (A06).
+- Large-document memory/load behavior and complete backup/restore manifests need measured operational verification (A07/A08).
+- Aggregation is not implemented; no live broker acknowledgments, reconciliation, certified order gateway or independently established trading performance is provided (A09).
 
-### Validation commands (Visual Studio 2022, .NET 8 SDK)
-```powershell
-dotnet restore AlgoTrader.sln
-dotnet build AlgoTrader.sln -c Release --no-restore
-dotnet run --project tests/AlgoTrader.Quant.SmokeTests
-dotnet run --project tests/AlgoTrader.Strategy.SmokeTests
-dotnet run --project tests/AlgoTrader.Historical.SmokeTests
-dotnet run --project tests/AlgoTrader.Industrial.SmokeTests
-dotnet run --project src/AlgoTrader.Host
-```
-Check `/health/ready`, then test authenticated `POST /api/market/bars/bulk` and readback `GET /api/market/bars/{symbol}?from=...&to=...`.
+## Verification and deployment
 
-### Security notes
-- Keep API keys in environment variables or a secrets manager, never in source control.
-- Research and AI endpoints are not automatically free. Maintain provider-side spending limits in addition to the Budget Guard.
-- Dynamic DLL strategies must be trusted: SHA-256 approval is **not a sandbox**. Run untrusted strategy plugins out-of-process.
+Use the repository's existing GitHub CI as the compiled verification reference. Restore/build both configurations with warnings as errors; retain architecture, isolated database, temporal-boundary and startup checks. Keep both 80% coverage gates unchanged.
+
+Start one controlled deployment mode: Composite for compatibility, or business APIs with explicit worker/database ownership. Stop writers before the first legacy upgrade unless a coordinated migration process has been implemented. Define access/TLS, provider quotas, backup/restore, RPO/RTO and monitoring ownership before unattended operation.
+
+See [operations](OPERATIONS.md). A green CI is an engineering checkpoint, not an HA, financial correctness or broker-execution certification.

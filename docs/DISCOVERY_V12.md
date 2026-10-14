@@ -1,5 +1,7 @@
 # v12 — archive extraction, evidence clustering, phase A/B orchestration
 
+Historical version guide. Current topology, validation status and limitations are maintained in [Architecture and data model](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md) and [the dated audit](ARCHITECTURE_AUDIT_2026-10-14.md).
+
 ## Operations
 1. POST `/api/archive/gdelt/daily` to load structured event metadata (not article bodies).
 2. POST `/api/archive/commoncrawl/lookup` with `{ "url":"https://example.org/article", "maxIndexes":4 }` to record capture offsets.

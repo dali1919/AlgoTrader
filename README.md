@@ -1,8 +1,12 @@
-# AlgoTrader v5 — Quantitative & Operational Hardening
+# AlgoTrader — Modular financial research (.NET 8)
 
-**Important:** industrial-oriented source code, not a certified live trading deployment. The release has not been compiled in the generation environment. No live broker execution is enabled. See [Industrial architecture](docs/INDUSTRIAL_ARCHITECTURE.md) for supported features, explicit gaps and verification steps.
+The current architecture is described in [Architecture and data model](docs/PROJECT_ARCHITECTURE_AND_DATA_MODEL.md), [Business APIs](docs/HOST_MVC_STRUCTURE.md) and [Operations](docs/OPERATIONS.md). The [14 October architecture audit](docs/ARCHITECTURE_AUDIT_2026-10-14.md) records confirmed gaps and acceptance criteria. It reviews the green PR #20 code; that PR was still open at audit time.
 
-## v5 additions
+Four independently executable APIs own Data, Analysis, Research and Trading routes/workers. The compatibility Host exposes the existing combined surface. Specialist persistence contracts are provider-independent; SQLite adapters and platform stores have explicit project ownership. Full documentary text is stored inline or encoded in the database and read with integrity checks.
+
+The reviewed code passed all five GitHub workflows, including Release/Debug builds, 563 discovered NUnit tests, additional architecture/acceptance checks and real startup/restart of the four APIs. Coverage: 89.1% global and 88.1% changed. These are engineering checks, not a financial-performance or deployment certification. Prioritize the audit's market write/read ownership and revision-aware discovery findings before relying on strict historical research. No live broker execution or completed Aggregation is provided.
+
+## Historical v5 foundation
 
 - EF Core trading metadata, order intent/outbox atomic transaction, dedicated industrial SQLite DB.
 - ADO.NET prepared/batched OHLCV upsert and historical queries.
@@ -18,7 +22,7 @@
 
 ## Requirements
 - Visual Studio 2022 with .NET 8 SDK, or `dotnet` CLI.
-- NuGet connectivity for `Microsoft.Data.Sqlite` (Infrastructure).
+- NuGet connectivity for the SQLite/EF adapter and hosting dependencies.
 - No paid APIs required for the numerical modules or smoke tests.
 - Optional `OPENAI_API_KEY` for extraction; optional `BRAVE_API_KEY` for Brave search. Configure `FRED_API_KEY` for FRED, `TWELVEDATA_API_KEY` and Alpaca's `ALPACA_API_KEY_ID`/`ALPACA_API_SECRET_KEY` for daily history, and `ALPHAVANTAGE_API_KEY` for weekly Alpha Vantage checks.
 
@@ -26,22 +30,22 @@
 ```powershell
 dotnet restore AlgoTrader.sln
 dotnet build AlgoTrader.sln -c Release
-dotnet run --project tests/AlgoTrader.Quant.SmokeTests
+dotnet run --project tests/Unit/AlgoTrader.Quant.SmokeTests
 dotnet run --project src/AlgoTrader.Host
 ```
 Open http://localhost:5080 if configured with the `ASPNETCORE_URLS=http://localhost:5080` environment variable; otherwise use the address printed by ASP.NET Core.
 
 Swagger UI is available at `/swagger` in the Development environment. Select **Authorize**, enter the exact value configured in `ALGOTRADER_ADMIN_TOKEN` (without a `Bearer` prefix), then use **Try it out**. Swagger sends it as `X-Admin-Token`.
 
-**Environment note:** This deliverable was authored in an environment without a .NET SDK; compilation and execution could not be independently verified here. Run the smoke tests and address any SDK/package incompatibilities locally before using it.
+**Validation note:** compiled verification comes from GitHub CI. Local sandbox SDK process-metadata failures are documented separately; they do not invalidate the successful GitHub build. See the audit for the precise verification boundary.
 
 ## Modules
 - **Domain**: source documents and observations.
 - **Application**: research pipeline, bounded multi-query agent, budget interfaces.
-- **Infrastructure**: Federal Reserve and ECB RSS / Brave, guarded HTML fetch, OpenAI extraction, SQLite ledger.
+- **Infrastructure**: external HTTP/model/extraction adapters and analysis support, without SQLite/EF dependencies. Concrete persistence belongs to the explicit adapters; runtime/legacy storage coupling is documented in the audit.
 - **Quant**: sample covariance, returns, Sharpe, drawdown, CAPM OLS, Black–Scholes European call/put with continuous dividend yield and Greeks, implied volatility via bisection, long-only Markowitz projected-gradient optimization, abnormal-return event study.
 - **Trading**: daily moving-average and momentum strategies, next-open execution backtester with transaction costs, fractional units, cash and position limits, drawdown stop.
-- **Host**: JSON research and quantitative endpoints; every `/api/*` route requires `ALGOTRADER_ADMIN_TOKEN` in the `X-Admin-Token` header. Health probes remain available without a token.
+- **Hosting and business APIs**: common DI/logging/authentication/health plus Data, Analysis, Research and Trading endpoint modules. Every business `/api/*` route requires `ALGOTRADER_ADMIN_TOKEN` in the `X-Admin-Token` header. Health is public; Benchmark has its own pipeline. Host remains a compatibility entry point.
 - **Quant.SmokeTests**: executable numerical reference checks, no external testing dependencies.
 
 ## API examples
@@ -122,7 +126,7 @@ New projects: `AlgoTrader.HistoricalIntelligence` and `AlgoTrader.Historical.Smo
 ### Limitations / required next steps
 This extension implements actual temporal joining, event studies, SQLite persistence, nearest-analog matching and scenario distribution calculations. It does **not** yet automatically download decades of verified market quotes, reconstruct historical consensus/vintages, estimate calibrated future-event probabilities, or independently establish trading alpha. Caller must provide legally sourced and adjusted prices, correct market calendars, vetted event timestamps and as-of-safe macro features. The endpoint accepts precomputed outcomes, so production code must add an explicit label-availability timestamp and enforce as-of constraints server-side to eliminate leakage. Every `/api/*` route now requires the operator token; health probes remain unauthenticated. These are research tools, not trading advice or a production trading system.
 
-Run `dotnet run --project tests/AlgoTrader.Historical.SmokeTests` after restoring packages. Compilation was not run in the generation environment.
+Run `dotnet run --project tests/Unit/AlgoTrader.Historical.SmokeTests` after restoring packages. The reviewed PR #20 code was compiled and tested by GitHub CI; see the current audit for scope and limitations.
 
 
 ## v3 — Multi-strategy engine

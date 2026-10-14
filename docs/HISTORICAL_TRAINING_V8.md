@@ -1,5 +1,7 @@
 # V8 Historical training and leakage-resistant validation
 
+Historical version guide. Current topology, validation status and limitations are maintained in [Architecture and data model](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md) and [the dated audit](ARCHITECTURE_AUDIT_2026-10-14.md).
+
 ## What is implemented
 
 - Four **retrospective case definitions** (Ukraine 2022, COVID-19, Iran 2026, Fed tightening 2022). Their dates and references are NOT training labels or proof that a model could have anticipated them.
@@ -14,7 +16,7 @@
 ## Running
 
 ```powershell
-dotnet run --project tests/AlgoTrader.HistoricalValidation.Tests
+dotnet test tests/Unit/AlgoTrader.HistoricalValidation.Tests
 dotnet run --project tools/AlgoTrader.ValidationRunner -- armed-conflict decisions.json signals.json adjusted-prices.json report.json
 ```
 

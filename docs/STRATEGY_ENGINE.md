@@ -7,7 +7,7 @@ A strategy proposes target portfolio weights. It does not submit orders. The coo
 ## Projects
 
 - `src/AlgoTrader.Trading/StrategyEngine.cs`: strategy registry, built-in strategies, coordinator, multi-asset backtester.
-- `tests/AlgoTrader.Strategy.SmokeTests`: executable numerical and behavioral checks.
+- `tests/Unit/AlgoTrader.Strategy.SmokeTests`: executable numerical and behavioral checks.
 - `src/AlgoTrader.Host/Program.cs`: `/api/strategies`, `/api/strategies/evaluate`, `/api/strategies/backtest`.
 
 ## Run
@@ -15,7 +15,7 @@ A strategy proposes target portfolio weights. It does not submit orders. The coo
 ```powershell
 dotnet restore AlgoTrader.sln
 dotnet build AlgoTrader.sln
-dotnet run --project tests/AlgoTrader.Strategy.SmokeTests
+dotnet run --project tests/Unit/AlgoTrader.Strategy.SmokeTests
 dotnet run --project src/AlgoTrader.Host
 ```
 
@@ -59,4 +59,4 @@ The built-in SMA and momentum strategies need longer histories (50 and 64 observ
 - Slippage is modeled as a fee-equivalent cost, not a distinct worse fill price.
 - Event risk history must be genuinely point-in-time; backtests do not independently validate when probabilities became known.
 - API endpoints are local development examples and lack authentication/rate limits. Do not expose them publicly without authentication and request-size limits.
-- This implementation has not been compiled in the authoring environment because the .NET SDK is unavailable. Run the included smoke tests and validate independently before relying on results.
+- The reviewed PR #20 code passed GitHub CI builds and tests. Financial behavior and operational limitations are documented in ARCHITECTURE_AUDIT_2026-10-14.md.

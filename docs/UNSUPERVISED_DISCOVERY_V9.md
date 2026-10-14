@@ -1,5 +1,7 @@
 # v9: Discovery-first intelligence
 
+Historical version guide. Current topology, validation status and limitations are maintained in [Architecture and data model](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md) and [the dated audit](ARCHITECTURE_AUDIT_2026-10-14.md).
+
 This module deliberately contains **no hard-coded historical event labels or dates**. It starts with adjusted-price time series, calculates trailing median/MAD log-return shock scores, and identifies statistically unusual moves. For each decision day, it creates a future shock label and checks which **previously published and observed** evidence features were present in the trailing window. It reports exposed and unexposed shock rates with smoothed relative risk.
 
 ## Critical limits
@@ -14,6 +16,6 @@ This module deliberately contains **no hard-coded historical event labels or dat
 
 ## Run
 
-`dotnet run --project tests/AlgoTrader.Discovery.SmokeTests`
+`dotnet test tests/Unit/AlgoTrader.Discovery.SmokeTests`
 
 The test is synthetic and should be executed in an environment with the .NET 8 SDK. No external data was downloaded or model fitted on real history in this release.

@@ -1,26 +1,38 @@
-# Clean Architecture
+# Dependency boundaries and current Clean Architecture
 
-## Dependency direction
+Reference: audited PR #20 code. [Current overview](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md) and [audit](ARCHITECTURE_AUDIT_2026-10-14.md) are the authoritative current description.
 
-- `AlgoTrader.Domain` contains business concepts and has no project dependencies.
-- `AlgoTrader.Application` contains use cases, policies, and ports. It may depend on Domain and pure processing libraries.
-- `AlgoTrader.Infrastructure` implements persistence and external-system adapters. It depends inward on Application and Domain.
-- `AlgoTrader.Host` is the API/composition root. Controllers translate HTTP requests and responses; dependency registration wires Application ports to Infrastructure adapters.
-- Quant, Trading, Prediction, Historical Intelligence, and Market Data remain focused libraries. They do not own web or persistence concerns.
+## Enforced boundaries
 
-## Shared processing code
+- Domain has no project dependency.
+- Application owns use cases/ports and reusable market/catalog contracts. It depends inward on Domain and pure document processing.
+- Macro, Equity, News, Risk and Aggregation specialist logic is separated from storage providers. Aggregation has no completed orchestrator.
+- Persistence.Common/Macro/Equity/News/Risk expose provider-independent contracts and scoped routers; no SQL driver is referenced there.
+- General Infrastructure contains external HTTP/model/extraction adapters and analysis support; architecture tests reject SQLite/EF packages, imports and adapter project references.
+- Concrete SQLite implementations live in Persistence.*.Sqlite, Persistence.Sqlite.Common and Persistence.Sqlite. Research/Historical/Trading have explicit adapter projects.
+- Ingestion.Sqlite contains collection coordination that directly requires concrete transactional stores.
+- Data.Runtime and Research.Runtime own former Host operational workflows.
+- Hosting owns DI, schema initialization, middleware and common operational controllers. Business endpoint libraries translate HTTP, and four thin executables select their application.
+- Compatibility Host references endpoint libraries rather than peer API executables.
 
-`AlgoTrader.DocumentProcessing` contains deterministic, side-effect-free helpers for HTML-to-text extraction and content fingerprints. It has no infrastructure dependency, so the same behavior is reusable and unit-testable.
+Existing namespaces are preserved for source compatibility; a namespace such as AlgoTrader.Infrastructure does not establish the owning assembly. Inspect the project graph/file location.
 
-Test support lives under `tests/Shared`. Unit tests and architecture checks live under `tests/Unit`; tests that exercise full workflows and database I/O live under `tests/Integration`. Integration databases are unique disposable SQLite files outside the repository and are never shared with application data.
+## Remaining coupling
 
-## Historical storage
+This is a pragmatic modular architecture, not a fully uniform implementation of Clean Architecture. MarketData synchronization uses concrete repositories. Data/Research runtime code contains SQL. Some Trading/Prediction stores still live in their feature libraries. Shared hosting initializes all scopes in every API, and its provider factory resolves concrete SQLite implementations during bootstrap.
 
-Historical use cases depend on the `IHistoricalStore` port in
-`AlgoTrader.HistoricalIntelligence`. The SQLite implementation lives in
-`AlgoTrader.Infrastructure`; the port is owned by `AlgoTrader.Application` and keeps its schema and statements in
-`SqliteHistoricalStatements`. Select the registered adapter with
-`HistoricalStorage:Provider` (currently `Sqlite`). Adding another database
-requires an infrastructure adapter that implements `IHistoricalStore` and a
-provider registration; historical controllers and market data workflows remain
-unchanged.
+Replacing ISpecialistPersistenceProvider changes specialist persistence, not the entire platform storage stack. A future provider migration needs actual ports/adapters for the remaining workflows and explicit transaction/migration semantics; empty placeholder adapters do not achieve this.
+
+The important next boundary is canonical market ownership: the market writer remains on the industrial connection while native Risk reads use risk.db. See audit A01 before interpreting the folder structure as complete data segregation.
+
+## Historical and documentary storage
+
+IHistoricalStore is an application port; SqliteHistoricalStore and its SQL live in Persistence.Historical.Sqlite. HistoricalStorage:Provider currently selects SQLite; other values are rejected until registered. The current selection factory is still a concrete bootstrap concern.
+
+Immutable documentary versions/raw captures and inline or encoded database text payloads live in Persistence.Sqlite.Common. Verified readers enforce declared hashes and bounds. Native source readers and snapshots are selected through explicit specialist scopes.
+
+## Testing boundaries
+
+Tests use isolated disposable real SQLite databases for persistence workflows. Architecture checks protect project references and independent business entry points. Integration checks validate MVC discovery, controller DI and worker selection; CI also starts/restarts each executable and verifies owning/foreign routes.
+
+Keep 80% global and changed-source production coverage gates blocking. Source moves are counted with git --no-renames. Passing coverage is not proof of financial point-in-time correctness: test the source-selection cutoff with revisions and corrections through the actual use case.

@@ -1,5 +1,7 @@
 # AlgoTrader v10: discovery-driven learning (Phase A / Phase B)
 
+Historical version guide. Current topology, validation status and limitations are maintained in [Architecture and data model](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md) and [the dated audit](ARCHITECTURE_AUDIT_2026-10-14.md).
+
 ## Scientific contract
 
 **No named crisis, war, pandemic, or rate decision is hard-coded.** Market shocks are found from adjusted prices by the existing robust rolling detector. The researcher retrieves and timestamps archived news separately. The new module mines a deterministic, document-frequency-limited vocabulary from dated texts, investigates preceding documents, and tests whether document features improve *future* shock probabilities. Association is not proof of causality.
@@ -31,7 +33,7 @@
 ```
 dotnet restore AlgoTrader.sln
 dotnet build AlgoTrader.sln -c Release
-dotnet run --project tests/AlgoTrader.DiscoveryLearning.SmokeTests
+dotnet test tests/Unit/AlgoTrader.DiscoveryLearning.SmokeTests
 dotnet run --project tools/AlgoTrader.DiscoveryRunner -- market.json documents.json report.json
 ```
 

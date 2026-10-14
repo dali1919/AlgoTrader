@@ -1,24 +1,22 @@
-# AlgoTrader Host MVC structure
+# Business APIs and MVC composition
 
-`AlgoTrader.Host` uses ASP.NET Core MVC controllers for its HTTP APIs. `Program.cs` is the composition root: it registers application services, adapters, repositories, and controller dependencies, then maps controllers.
+The former Host was split in PR #20. Program.cs in each executable is a thin entry point. AlgoTrader.Hosting owns common startup/DI, logging, authentication, initialization and health. Controllers live in separate endpoint libraries.
 
-## Feature controllers
-
-| Controller | Routes |
+| Executable / endpoint library | Controllers and ownership |
 | --- | --- |
-| `QuantController` | `/api/quant/*` |
-| `BacktestsController`, `PortfolioBacktestsController`, `StrategiesController` | Backtests, portfolio research, and strategy evaluation |
-| `MarketDataController`, `PredictionsController` | Provider synchronization, market bars, news candidates, event-impact predictions |
-| `HistoricalController`, `ArchiveController`, `DiscoveryController` | Historical events and bars, document archives, discovery |
-| `AiModelsController` | Training rows, model training, forecasts, model retrieval |
-| `StrategyConfigurationsController`, `StrategyStateController` | Strategy settings and state |
-| `OrdersController` | Order intents and recent orders |
-| `ResearchController`, `MonitoringController`, `SystemController`, `MacroController` | Research, monitoring, system information, macro vintages |
+| Data.Api / Data.Endpoints | Archive, Fed, Macro, MarketData, Sources, DocumentIngestion, DocumentContent, DocumentManifest, Calendars |
+| Analysis.Api / Analysis.Endpoints | MacroEquityAnalysis, NewsAgent, RiskAgent, AgentModules |
+| Research.Api / Research.Endpoints | Quant, Backtests, PortfolioBacktests, Historical, Discovery, Predictions, AiModels, TrainingDatasets, EventEvidenceValidations, Research |
+| Trading.Api / Trading.Endpoints | Orders, Strategies, StrategyConfigurations, StrategyState |
+| Hosting shared operational surface | Home, System, Monitoring and public health |
+| Compatibility Host | all endpoint libraries |
 
-Each controller is in its own file. Controllers depend on the existing application services and persistence abstractions through constructor injection. SQL-backed news candidate reads are kept in `NewsCandidateStore`.
+BusinessApplicationCatalog explicitly selects MVC application parts. Transitive service dependencies do not expose peer business routes. Existing URL paths and response shapes are preserved on the owning API and Composite Host. New routes must be added to the correct endpoint library and its isolation tests.
 
-## Authentication and public probes
+The four applications have launch ports 5190–5193 (Data, Analysis, Research, Trading). Environment URL overrides and then command-line arguments override shared JSON defaults. Published applications include the shared appsettings file; settings are loaded from the executable directory.
 
-The existing middleware continues to require `X-Admin-Token` on every `/api/*` route. The `/health`, `/health/live`, and `/health/ready` probes remain public. MVC actions preserve their existing paths and response shapes, including not-found and validation responses. Swagger discovers the controller routes through MVC API Explorer.
+Workers: DataHubWorker only in Data; ResearchWorker only in Research; OutboxDispatcher only in Trading; none in Analysis. Composite keeps the original workers. Existing Enabled flags still govern whether work executes.
 
-Run the Host startup regression and integration test suite after changes to controller mapping or dependency registration.
+Every business /api route requires X-Admin-Token matching ALGOTRADER_ADMIN_TOKEN. Health probes remain public. Swagger is enabled in Development. Benchmark.Api is separate and does not inherit this shared token middleware.
+
+Shared composition still initializes all stores and registers common dependencies in every API; there is no gateway or cross-process scheduler. See [audit A03–A05](ARCHITECTURE_AUDIT_2026-10-14.md) and [operations](OPERATIONS.md).

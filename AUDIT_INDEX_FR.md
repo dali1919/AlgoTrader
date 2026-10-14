@@ -1,5 +1,10 @@
 # 📑 INDEX COMPLET DE L'AUDIT ALGOTRADER
 
+# Current audit reference
+
+The current architecture audit is [14 October 2026](docs/ARCHITECTURE_AUDIT_2026-10-14.md). The reports indexed below describe earlier snapshots and do not supersede the current architecture, database-routing findings or validation evidence.
+
+
 ## 🎯 Démarche Rapide (Choose Your Path)
 
 ### Je suis un décideur exécutif

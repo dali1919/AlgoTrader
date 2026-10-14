@@ -1,5 +1,7 @@
 # Recherche reproductible et limites de validation
 
+Audit update (14 October 2026): chronological folds and embargo do not establish revision-aware source availability. The verified specialist path checks native versions/hashes and temporal modes, but stored discovery still reads the mutable MarketBars projection. Treat that path as reconstruction until [audit A02](ARCHITECTURE_AUDIT_2026-10-14.md) is resolved. No new financial guarantee is inferred from green CI.
+
 ## Utilisation
 
 Les mutations utilisent `X-Admin-Token` et `ALGOTRADER_ADMIN_TOKEN`. La recherche payante et les synchronisations restent désactivées par défaut. Aucun ordre réel n'est envoyé.

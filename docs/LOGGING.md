@@ -1,6 +1,6 @@
 # Logging
 
-AlgoTrader writes human-readable logs to the console and to rolling text files.
+AlgoTrader.Hosting supplies console/rolling-file logging to all four business APIs and the compatibility Host. Configure a distinct Logging__LogDirectory per process/application; shared composition does not supply centralized tracing or a global telemetry store.
 
 ## Build profiles
 

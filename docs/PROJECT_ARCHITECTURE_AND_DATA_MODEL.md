@@ -1,115 +1,101 @@
-# AlgoTrader Architecture and Data Model
+# Current architecture and data model
 
-> Reference snapshot for PR #7 (`codex/free-historical-data-providers-2026-10-10`). This document describes the implementation on that branch; configuration and schemas may evolve.
+Reference: PR #20 code commit `8e2d37919f5ef17489b7a9656d25dd2c55a6ee83`, audited on 14 October 2026. This branch was not merged at audit time. See [the audit](ARCHITECTURE_AUDIT_2026-10-14.md) for confirmed limitations and acceptance criteria.
 
-## 1. System overview
+## System shape
 
-AlgoTrader is a modular quantitative research application. The solution separates HTTP hosting, research workflows, market-data ingestion, analytics, trading research, and persistence. The boundaries are pragmatic rather than strict: for example, market-history synchronization currently coordinates concrete persistence stores.
+AlgoTrader is a modular .NET 8 financial research platform with independently executable business APIs. It has shared composition and local SQLite databases, rather than independent microservice data ownership. The compatibility Host remains available.
 
-| Project | Responsibility |
+| Application | Owns HTTP operations | Worker | Development port |
+| --- | --- | --- | --- |
+| Data.Api | collection, source/version reads, documents, archives, Fed/macro, market bootstrap and calendars | DataHubWorker | 5190 |
+| Analysis.Api | manual Macro/Equity/News/Risk analyses and module catalog | none | 5191 |
+| Research.Api | discovery, historical/quant studies, backtests, datasets, prediction and event evidence validation | ResearchWorker | 5192 |
+| Trading.Api | order intents, strategy evaluation/configuration and strategy state | OutboxDispatcher | 5193 |
+| Host | compatibility surface containing all four endpoint libraries | all three | existing configuration |
+| Benchmark.Api | direct provider checks through its separate Swagger pipeline | none | its launch configuration |
+
+Business APIs select explicit MVC application parts and have no peer executable reference. All have shared operational/monitoring endpoints. Every business `/api` route requires `X-Admin-Token`; Benchmark uses a separate pipeline without this shared authentication middleware.
+
+## Layers and project ownership
+
+Visual Studio solution folders organize the projects; repository paths are unchanged. There are 43 production projects under `src`.
+
+| Solution folder | Main contents |
 | --- | --- |
-| `AlgoTrader.Host` | Main ASP.NET Core MVC API, dependency-injection composition root, protected application endpoints, health probes, and background-service startup. |
-| `AlgoTrader.Benchmark.Api` | Local Swagger API for calling provider implementations directly; requests may consume provider quota. |
-| `AlgoTrader.Domain` | Core research concepts, source documents, and observations. |
-| `AlgoTrader.Application` | Research orchestration, pipelines, filtering, and quota/cache abstractions. |
-| `AlgoTrader.MarketData` | Provider clients, symbol mapping, response parsing, and historical-market synchronization. |
-| `AlgoTrader.Infrastructure` | SQLite persistence, EF Core/ADO.NET access, repositories, and transactional metadata/outbox storage. |
-| `AlgoTrader.Quant` | Statistical models and quantitative calculations. |
-| `AlgoTrader.Trading` | Strategy configuration, backtests, portfolio positions, and order-intent groundwork. |
-| `AlgoTrader.HistoricalIntelligence` | Historical events, event contexts, analog matching, and impact analysis. |
-| `AlgoTrader.Prediction` | Event feature rows, model records, and forecasts. |
+| Domain | source identities, temporal contexts, integrity policies, documents and financial research records |
+| Application | use cases/ports; pure Macro, Equity, News, Risk, Aggregation, Quant, Trading, Prediction and historical modules |
+| Infrastructure | external adapters, document processing, MarketData, ingestion adapters and Data/Research runtime orchestration |
+| Persistence Contracts | Common, Macro, Equity, News and Risk provider-independent contracts/scopes |
+| Persistence Providers | domain SQLite adapters, shared document/snapshot implementation, historical/research/trading adapters and concrete provider composition |
+| Presentation | four API executables, four endpoint libraries, Hosting/Hosting.Contracts, compatibility Host and Benchmark |
+| Tests / Tools | unit/architecture/integration/shared test projects and explicit research tooling |
 
-`AlgoTrader.Host` uses feature-focused MVC controllers and constructor injection. Startup is split into named service-registration, initialization, and HTTP-pipeline responsibilities. The standalone Benchmark API has provider-focused controllers.
+The folder classification expresses intended responsibilities, not a proof that every older module is storage-free. Trading/Prediction and runtime modules still contain concrete storage dependencies.
 
-## 2. Main data flows
+## Composition and flows
 
-### Market history
+```mermaid
+flowchart TB
+  subgraph APIs
+    D["Data API"]
+    A["Analysis API"]
+    R["Research API"]
+    T["Trading API"]
+  end
+  D --> DR["Collection and archive runtime"]
+  A --> AG["Specialist agents"]
+  R --> RR["Research and backtest runtime"]
+  T --> TR["Strategy and order use cases"]
+  H["Shared hosting: DI, auth, initialization"] -.-> DR
+  H -.-> AG
+  H -.-> RR
+  H -.-> TR
+  AG --> P["Specialist ports and persistence scopes"]
+  P --> S["Injected SQLite provider"]
+  DR --> S
+  RR --> X["Platform / legacy adapters"]
+  TR --> X
+  S --> B["Macro, Equity, News, Risk databases"]
+  X --> L["Research and industrial databases"]
+```
 
-1. The configured asset universe maps stable internal symbols to provider tickers.
-2. The synchronizer checks locally stored coverage and requests missing or stale daily bars.
-3. Twelve Data is the primary source for daily history; Alpaca Basic (IEX) fills remaining gaps. Alpha Vantage is available in Benchmark Test for weekly OHLCV checks through its `TIME_SERIES_WEEKLY` endpoint.
-4. Requests are batched and paginated according to provider constraints. Synchronization uses a short overlap and idempotent upserts to repair recent boundaries without reloading complete history.
-5. OHLCV is written to the industrial database; closing prices are also written to the research database for historical analysis.
+This is a responsibility overview. Some ingestion/research paths directly instantiate adapters. Shared startup registers and initializes all database scopes even in a specialized API; API route isolation does not establish data-access or failure isolation.
 
-The initial daily import starts at 2015-01-01 by default and is configurable. The protected `POST /api/data/market/bootstrap` route supports repeatable bootstrap. The default universe is eight US-listed ETF proxies, configurable under `DataHub:Assets`: `SPX`→`SPY`, `NDX`→`QQQ`, `STOXX600`→`VGK`, `NIKKEI225`→`EWJ`, `HSI`→`EWH`, `UST_SHORT`→`SHY`, `UST_LONG`→`TLT`, and `GOLD`→`GLD`. These are ETF proxies, not cash indices, spot gold, or direct sovereign-bond prices.
+Typical verified analysis: an explicit temporal context identifies native versions and configuration; sources are checksum/availability verified; inputs are frozen; the specialist produces a typed result; immutable contracts/results are stored in its own scope. Cross-domain readers reject conflicting hashes. There is no completed Aggregation implementation (PR E).
 
-### Research and source archives
+## Storage topology: intended domain owners versus actual wiring
 
-Research workflows collect and filter documents/observations, record source material, and may produce signals. External news candidates are discovery inputs; they are not automatically treated as verified historical events. Macro observations and vintages retain dates and source provenance where available.
-
-### Historical intelligence and prediction
-
-Historical events can be linked to contexts and market history for analog and impact analysis. Prediction training rows record features and outcome timing; models and forecasts are stored separately. The temporal fields are intended to support point-in-time reasoning, but provider price revisions and incomplete historical vintages mean the stores are not a complete point-in-time market-data archive.
-
-### Trading research
-
-Strategies, runs, and positions support research and backtesting. `Orders` and `Outbox` provide order-intent and transactional-outbox groundwork; this implementation does not execute broker orders or constitute a live-trading system.
-
-## 3. Storage map
-
-The application creates two local SQLite databases. Paths are relative to the process working directory unless configured otherwise. The `data/` directory and `*.db` files are ignored by Git.
-
-| Database | Default path | Main contents |
+| Store | Main roles | Current qualification |
 | --- | --- | --- |
-| Research database | `data/algointelligence.db` (`Research.DatabasePath`) | Documents, signals, quota reservations, historical events and contexts, close-only historical bars, strategy configurations, and position states. |
-| Industrial database | `data/algtrader-industrial.db` | Full OHLCV market bars, instruments, strategy runs, order intents/outbox, news candidates, macro observations/vintages, document snapshots, and prediction training/model/forecast records. |
+| macro.db | FRED/ALFRED native vintages; Fed documentary evidence; Macro contexts/results | Dedicated specialist scope |
+| equity.db | SEC filing/fact versions, retained documents and Equity contexts/results | Official filing research; not complete worldwide coverage/valuation |
+| news.db | GDELT/Common Crawl provenance, events/article references, documentary text, News contexts/results/cache | Metadata/events are distinct from full articles |
+| risk.db | instrument/catalog/calendar versions, native market read scope, Risk features/results; prediction/dataset/evidence stores currently wired here | Ongoing market repository writes are still wired to industrial.db: audit A01 |
+| configured Research:DatabasePath | shared budget/reservations/quota/cache; historical projections and strategy settings/state | Not exclusively a budget database |
+| algtrader-industrial.db | EF order/execution metadata, outbox and legacy market bars/revisions | Still an active platform store, not only a migration archive |
 
-### Research database tables
+Four specialist files do not replace all platform files. Concrete paths are configurable. The global `AdoMarketBarRepository`/market synchronizer currently use the industrial connection while the native Risk reader uses risk.db. One-time legacy copying does not continuously mirror subsequent market writes.
 
-| Table | Purpose and key fields |
-| --- | --- |
-| `documents` | Collected research material: mission, title, URL, content, seen status, and hash. |
-| `signals` | Model output JSON associated with a document through `document_id`. |
-| `reservations` | Usage accounting by category, amount, actual usage, day/month, and status. |
-| `historical_events` | Event category/region, `occurred_at`, `first_known_at`, severity/surprise, source URL, and description. |
-| `historical_bars` | Close-price series keyed by `(symbol, ts)`. |
-| `historical_contexts` | Context features keyed by `event_id`, with a relationship to `historical_events`. |
-| `strategy_configurations` | Strategy settings JSON and update timestamp. |
-| `position_states` | Current research position state keyed by `(portfolio, symbol)`. |
+## Document model and full text
 
-### Industrial database tables
+Document identity is separated from extraction versions and native source versions. The shared SQLite documentary implementation stores raw captures, attempts/ingestion states, extraction/manifests, current-version references and full content payloads.
 
-| Table | Purpose and key fields |
-| --- | --- |
-| `MarketBars` | Full OHLCV series, composite key `(Symbol, TimestampUtc)`; written through the ADO.NET persistence path. |
-| `Instruments` | Instrument metadata keyed by `Symbol`. |
-| `StrategyRuns` | Strategy run history, indexed by `(StrategyId, StartedUtc)`. |
-| `Orders` | Order intents with unique `ClientOrderId`. |
-| `Outbox` | Transactional work queue, indexed by `(ProcessedUtc, CreatedUtc)`. |
-| `external_news_candidates` | Unverified news/event candidates discovered from external sources such as GDELT. |
-| `external_macro_observations`, `macro_vintages` | Macro series values and dated/source-aware versions. |
-| `document_snapshots` | Source URL/text/publisher and published, available, and collected timestamps; also availability basis, content hash, symbols/claims JSON, and kind. |
-| `ai_training_rows` | Event-linked feature rows and outcomes, including `as_of`, `outcome_known_at`, `occurred`, `forward_return`, and evidence URL. |
-| `ai_models` | Trained model records by category, training time, cutoff, and serialized model. |
-| `ai_forecasts` | Forecast output linked to a model and forecast timestamp. |
+Small/default representations can retain full inline text. Payload mode stores complete UTF-8 bytes in `document_content_payloads`, using gzip when smaller and identity otherwise, with stored/decoded sizes and hashes. Despite the option name `EnableExternalTextWrites`, this payload is external to the inline row, not external to the database. Readers expose descriptors, bounded materialization and full-text streams, with hash/length validation.
 
-## 4. Identity, relationships, and time
+Default storage limits: 128 MiB stored, 512 MiB decoded, 64 MiB materialized. Larger or partial extractions must retain explicit status; no completeness guarantee exists for an arbitrary PDF merely because its metadata was ingested. GDELT daily events contain structured metadata; a full article requires a separately retained textual capture/extraction.
 
-- **Internal symbol vs provider ticker:** internal IDs remain stable for the application; `ProviderSymbols` map them to each provider's market symbol.
-- **Event vs discovery candidate:** an external candidate is evidence for investigation, not a verified event record.
-- **Event time vs knowledge time:** `occurred_at` represents when an event happened; `first_known_at` represents when it was first known to the system. Document snapshots also distinguish publication, availability, and collection times.
-- **Market-bar identity:** bars are identified by symbol and UTC timestamp. The same source bars are stored in two shapes: OHLCV in `MarketBars` and close-only values in `historical_bars`.
-- **Relationship enforcement:** some relations, such as historical context to event, are explicit foreign keys; other links use logical identifiers and are not all enforced by SQLite foreign keys.
+## Temporal and model boundaries
 
-## 5. Runtime boundaries and caveats
+- Native contexts distinguish StrictObservedAsOf from HistoricalReconstruction. Version/hash/scope/availability/observed-time checks exist on verified specialist paths.
+- Append-only market revisions coexist with a mutable current projection. Stored discovery still reads the current MarketBars projection rather than selecting revisions known at the cutoff (audit A02).
+- Deterministic Macro/Equity and quantitative Risk agents are current implementations. News defaults to an offline lexical evidence model; paid/model implementations are substitutable and quota-controlled where registered.
+- Aggregation is a contract/module placeholder. No autonomous broker execution or proven alpha is delivered.
+- Chronological folds, embargo and integrity checks improve research discipline but do not erase source-selection leakage.
 
-- Host routes under `/api/*` require `X-Admin-Token`. `/health`, `/health/live`, and `/health/ready` are public.
-- DataHub and Research background workers are disabled by default in configuration; manual API synchronization routes are available. `/api/data/sync` also covers macro/news synchronization.
-- The provider benchmark endpoints call live APIs and can consume quota. Keep API credentials in environment variables; tracked settings use empty placeholders.
-- The synchronizer optimizes provider usage by checking coverage, batching requests, skipping complete/fresh assets, and overlapping recent data. It does not guarantee detection of every internal gap in a series.
-- Historical provider prices can be revised after the fact. Stored adjusted bars and source vintages do not, by themselves, provide a complete point-in-time reconstruction.
-- The application is a quantitative research prototype. Backtests and forecasts are not evidence of validated or profitable live trading.
+## Verification and next work
 
-## 6. Code and implementation references
+The reviewed code has five passing GitHub workflows, Release/Debug builds, 563 discovered NUnit tests, additional architecture/smoke checks, and real startup/restart of all four APIs. Coverage is 89.1% global and 88.1% changed. These figures apply to the reviewed commit; no load/HA/restore certification is inferred.
 
-- [Host MVC structure](HOST_MVC_STRUCTURE.md)
-- [Market-data providers](MARKET_DATA_PROVIDERS.md)
-- [Data providers](DATA_PROVIDERS.md)
-- [Prediction data model](DATA_PREDICTION_V6.md)
-- [`MarketHistorySynchronizer`](../src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs)
-- [`TradingDbContext`](../src/AlgoTrader.Infrastructure/TradingDbContext.cs)
-- [`HistoricalSqliteStore`](../src/AlgoTrader.HistoricalIntelligence/HistoricalSqliteStore.cs)
-- [`PredictionSqliteStore`](../src/AlgoTrader.Host/PredictionSqliteStore.cs)
-- [`HostServiceRegistration`](../src/AlgoTrader.Host/HostServiceRegistration.cs)
-- [`HostApplicationPipeline`](../src/AlgoTrader.Host/HostApplicationPipeline.cs)
+Prioritize market ownership and revision-aware discovery, then profile-specific initialization/migration ownership, operational access/recovery and PR E. See [audit](ARCHITECTURE_AUDIT_2026-10-14.md), [Clean Architecture](CLEAN_ARCHITECTURE.md), [operations](OPERATIONS.md), [host/API structure](HOST_MVC_STRUCTURE.md) and ADRs [0006](adr/0006-specialist-persistence.md)/[0007](adr/0007-business-applications.md).
 

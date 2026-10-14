@@ -26,6 +26,8 @@ The APIs can run independently. They reuse the existing shared budget/configurat
 
 ## Verification
 
+Audit qualification: independent endpoints/workers do not imply independent data access or failure isolation. Shared hosting currently initializes all scopes and loads common strategy registrations for every profile. See [audit A03/A04](../ARCHITECTURE_AUDIT_2026-10-14.md) for profile-specific bootstrap and process-ownership requirements.
+
 Architecture tests check independent entry points, absence of peer API references and layer folders. Integration tests inspect actual MVC discovery, instantiate every selected controller through DI and check the exact background-worker registration per business. The existing compatibility Host HTTP and persistence tests continue to run. CI starts and restarts each compiled business executable offline against isolated temporary databases, requests an authenticated owning route and requires authenticated foreign business routes to return 404. Existing coverage, formatting and Release/Debug gates remain blocking.
 
 The local sandbox SDK fails before compilation while reading process metadata. Local verification covers project references, dependency cycles, solution folder membership, Python regression tests and diff hygiene; compiled and behavioral checks are required on GitHub CI.

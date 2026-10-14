@@ -24,7 +24,7 @@ public sealed class MacroEquityAnalysisRunner(IInputSnapshotStore snapshots, IAg
         var version = agent == "Macro" ? MacroEquityAnalysisProfile.MacroVersion : MacroEquityAnalysisProfile.EquityVersion;
         var configuration = agent == "Macro" ? MacroEquityAnalysisProfile.MacroConfigurationHash : MacroEquityAnalysisProfile.EquityConfigurationHash;
         if (context.AlgorithmVersion != version || context.ConfigurationHash != configuration
-            || !context.TemporalPolicyVersion.StartsWith("native-source-", StringComparison.Ordinal))
+            || context.TemporalPolicyVersion != "native-source-v1")
         {
             throw new InvalidOperationException("The requested algorithm/configuration must match the explicit deterministic native-source profile.");
         }

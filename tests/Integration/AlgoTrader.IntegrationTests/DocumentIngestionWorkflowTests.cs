@@ -84,7 +84,7 @@ public sealed class DocumentIngestionWorkflowTests
         await using var transaction = (SqliteTransaction)await db.BeginTransactionAsync();
 
         Assert.ThrowsAsync<ArgumentException>(() => SqliteDocumentIngestionStore.CompleteInTransactionAsync(db, transaction,
-            item, "quarantined", "Rejected", CancellationToken.None, "replay-event-0"));
+            item, "quarantined", "Rejected", CancellationToken.None, "1300000000"));
     }
 
     [Test]
@@ -138,7 +138,7 @@ public sealed class DocumentIngestionWorkflowTests
             for (var i = 0; i < rows; i++)
             {
                 var columns = Enumerable.Repeat("", 58).ToArray();
-                columns[0] = "replay-event-" + i;
+                columns[0] = (1300000000 + i).ToString(System.Globalization.CultureInfo.InvariantCulture);
                 columns[1] = "20200101";
                 columns[6] = actor;
                 columns[56] = "20200102";
@@ -154,7 +154,7 @@ public sealed class DocumentIngestionWorkflowTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionWorkflowTests));
         var columns = Enumerable.Repeat("", 58).ToArray();
-        columns[0] = "journal-event";
+        columns[0] = "1300000001";
         columns[1] = "20200101";
         columns[56] = "20200102";
         columns[57] = "https://example.org/article";

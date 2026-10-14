@@ -62,12 +62,32 @@ with tempfile.TemporaryDirectory() as folder:
                 with authenticated_get('/api/strategies') as response:
                     strategies = json.loads(response.read())
                 assert isinstance(strategies, list)
+                for source_path in [
+                    '/api/sources/macro/GDP',
+                    '/api/sources/market/SPY?fromUtc=2025-01-01T00%3A00%3A00Z',
+                    '/api/sources/news/events',
+                    '/api/sources/equity/sec%3A0000320193',
+                ]:
+                    with authenticated_get(source_path) as response:
+                        assert response.status == 200
+                        assert json.loads(response.read()) == []
+                source_request = urllib.request.Request(
+                    'http://127.0.0.1:5187/api/sources/equity/sec/import/0000320193',
+                    method='POST', data=b'',
+                    headers={'X-Admin-Token': env['ALGOTRADER_ADMIN_TOKEN']})
+                try:
+                    urllib.request.urlopen(source_request, timeout=2)
+                    raise AssertionError('Unconfigured SEC collection was accepted')
+                except HTTPError as error:
+                    assert error.code == 400
                 with authenticated_get('/api/market/bars/SPX?from=2020-01-01T00%3A00%3A00Z&to=2020-01-03T00%3A00%3A00Z') as response:
                     assert response.status == 200
                 with urllib.request.urlopen('http://127.0.0.1:5187/swagger/v1/swagger.json', timeout=5) as response:
                     openapi = json.loads(response.read())
                 assert openapi['openapi'].startswith('3.')
                 assert '/api/quant/black-scholes' in openapi['paths']
+                assert '/api/sources/snapshots' in openapi['paths']
+                assert '/api/document-versions/{id}/manifest' in openapi['paths']
                 with sqlite3.connect(db) as conn:
                     assert conn.execute('SELECT id FROM previous_auxiliary_table').fetchone()[0] == 'preserve-me'
             finally:

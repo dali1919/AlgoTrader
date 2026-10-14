@@ -1,17 +1,18 @@
+using AlgoTrader.DocumentProcessing;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text.RegularExpressions;
 using AlgoTrader.Application;
+using AlgoTrader.Domain;
 using UglyToad.PdfPig;
 using UglyToad.PdfPig.DocumentLayoutAnalysis.TextExtractor;
 
 namespace AlgoTrader.Infrastructure;
 
-public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
+public sealed class SafePageFetcher(HttpClient http, PdfTextExtraction? pdfExtraction = null) : IWebDocumentFetcher
 {
     private const int MaximumHtmlResponseBytes = 10_000_000;
-    private const int MaximumPdfResponseBytes = 20_000_000;
-    private const int MaximumPdfPages = 500;
+    private const int MaximumPdfResponseBytes = 128 * 1024 * 1024;
 
     private static readonly Regex NonContentBlocks = new(
         @"(?is)<!--.*?-->|<(script|style|nav|footer|header|aside|noscript|button)\b[^>]*>.*?</\1\s*>",
@@ -210,12 +211,16 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
             && (response.Content.Headers.ContentLength is not { } expectedLength || expectedLength == bytes.Length);
         if (isPdf)
         {
-            var extraction = ExtractPdf(bytes, responseEntityTag, responseLastModified, mediaType);
+            var extraction = await ExtractPdfAsync(bytes, responseEntityTag, responseLastModified, mediaType, cancellationToken);
             return extraction with
             {
                 RawBytes = bytes,
                 RawComplete = rawComplete,
                 IsPartial = extraction.IsPartial || !rawComplete,
+                ExtractionManifest = extraction.ExtractionManifest is null ? null : extraction.ExtractionManifest with
+                {
+                    SourceCaptureComplete = rawComplete
+                },
                 ResponseUrl = responseUri.AbsoluteUri,
                 HttpStatus = (int)response.StatusCode
             };
@@ -274,58 +279,42 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
         return new(
             true, false, text, links, responseEntityTag, responseLastModified,
             mediaType ?? "text/html", string.IsNullOrWhiteSpace(text) || !rawComplete, null, bytes, responseUri.AbsoluteUri,
-            (int)response.StatusCode, rawComplete);
+            (int)response.StatusCode, rawComplete,
+            new("html", rawComplete, null, null, 0, 0, false, ContentFingerprint.ComputeSha256Hex("safe-html-full-v1"), []));
     }
 
-    private static WebDocumentFetchResult ExtractPdf(
-        byte[] bytes,
-        string? entityTag,
-        DateTimeOffset? lastModified,
-        string? mediaType)
+    private async Task<WebDocumentFetchResult> ExtractPdfAsync(byte[] bytes, string? entityTag,
+        DateTimeOffset? lastModified, string? mediaType, CancellationToken cancellationToken)
     {
         try
         {
-            using var document = PdfDocument.Open(bytes);
-            var isPartial = document.NumberOfPages > MaximumPdfPages;
-            var extractedPages = new List<string>();
-            var pageErrors = new List<string>();
-
-            foreach (var page in document.GetPages().Take(MaximumPdfPages))
+            var extraction = await (pdfExtraction ?? new PdfTextExtraction()).ExtractAsync(bytes, cancellationToken);
+            var manifest = extraction.Manifest;
+            var hasText = !string.IsNullOrWhiteSpace(extraction.Text);
+            var partial = manifest.Truncated || manifest.FailedPages > 0 || manifest.OcrPendingPages > 0 || !hasText;
+            var reasons = new List<string>();
+            if (manifest.Truncated)
             {
-                try
-                {
-                    var pageText = ContentOrderTextExtractor.GetText(page).Trim();
-                    if (pageText.Length > 0)
-                    {
-                        extractedPages.Add(pageText);
-                    }
-                }
-                catch (Exception exception) when (exception is not OperationCanceledException)
-                {
-                    pageErrors.Add(exception.GetType().Name);
-                }
+                reasons.Add("PdfResourceLimit");
             }
-
-            var text = string.Join("\n", extractedPages);
-            var hasText = !string.IsNullOrWhiteSpace(text);
-            var isPartialExtraction = isPartial || pageErrors.Count > 0 || !hasText;
-            var error = pageErrors.Count > 0
-                ? $"PdfPageParse:{string.Join(",", pageErrors.Distinct(StringComparer.Ordinal))}"
-                : hasText ? null : "NoExtractablePdfText";
-
-            return new(
-                hasText, false, hasText ? text : null, Array.Empty<WebDocumentLink>(),
-                entityTag, lastModified, mediaType ?? "application/pdf",
-                isPartialExtraction,
-                error);
+            if (manifest.FailedPages > 0)
+            {
+                reasons.Add("PdfPageParse");
+            }
+            if (manifest.OcrPendingPages > 0)
+            {
+                reasons.Add("OcrRequired");
+            }
+            if (!hasText)
+            {
+                reasons.Add("NoExtractablePdfText");
+            }
+            return new(hasText, false, hasText ? extraction.Text : null, [], entityTag, lastModified, mediaType ?? "application/pdf",
+                partial, reasons.Count == 0 ? null : string.Join(";", reasons), ExtractionManifest: manifest);
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
-            return Failure(
-                $"PdfParse:{exception.GetType().Name}",
-                entityTag,
-                lastModified,
-                mediaType ?? "application/pdf");
+            return Failure($"PdfParse:{exception.GetType().Name}", entityTag, lastModified, mediaType ?? "application/pdf");
         }
     }
 

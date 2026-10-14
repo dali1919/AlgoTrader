@@ -92,14 +92,14 @@ public sealed class ArchiveCorrectionsRegressionTests
     }
 
     [Test]
-    public void ExtractReadableText_NoMainMarkup_FallsBackToBodyWithStableWhitespaceAndLimit()
+    public void ExtractReadableText_NoMainMarkup_FallsBackToBodyWithStableWhitespaceAndFullContent()
     {
         var html = "\uFEFF<html><head><title>Site title</title></head><body><header>Site navigation</header><p>"
             + new string('x', 1100) + "</p><footer>Site footer</footer></body></html>";
 
         var text = CommonCrawlWarcReader.ExtractReadableText(html, 1000);
 
-        Assert.That(text, Is.EqualTo(new string('x', 1000)));
+        Assert.That(text, Is.EqualTo(new string('x', 1100)));
     }
 
     [Test]
@@ -115,7 +115,7 @@ public sealed class ArchiveCorrectionsRegressionTests
         Assert.That(imported.Imported, Is.EqualTo(1));
         await using var db = await database.OpenConnectionAsync();
         await using var command = db.CreateCommand();
-        command.CommandText = "SELECT document_type,extractor_version,content_hash,retrieved_at,extraction_status FROM historical_documents WHERE id='metadata-event'";
+        command.CommandText = "SELECT document_type,extractor_version,content_hash,retrieved_at,extraction_status FROM historical_documents WHERE id='1300000002'";
         await using (var projection = await command.ExecuteReaderAsync())
         {
             Assert.That(await projection.ReadAsync(), Is.True);
@@ -125,7 +125,7 @@ public sealed class ArchiveCorrectionsRegressionTests
             Assert.That(projection.GetString(3), Is.Not.Empty);
             Assert.That(projection.GetString(4), Is.EqualTo("complete"));
         }
-        command.CommandText = "SELECT id,text,content_hash,capture_id,publication_basis,availability_basis FROM document_extraction_versions WHERE document_id='metadata-event'";
+        command.CommandText = "SELECT id,text,content_hash,capture_id,publication_basis,availability_basis FROM document_extraction_versions WHERE document_id='1300000002'";
         long versionId;
         string text;
         string hash;
@@ -147,10 +147,10 @@ public sealed class ArchiveCorrectionsRegressionTests
         await evidence.InitializeAsync(CancellationToken.None);
         Assert.ThrowsAsync<ArgumentException>(() => evidence.SaveAsync(new("metadata-proof", "event", "macro", true,
             DateTimeOffset.UtcNow, "reviewer", "manual", "Metadata cannot prove article content",
-            [new($"metadata-event:extraction:{versionId}", hash, text)]), CancellationToken.None));
+            [new($"1300000002:extraction:{versionId}", hash, text)]), CancellationToken.None));
         var repeated = await adapter.ImportGdeltDailyAsync(new(new(2020, 1, 2), new(2020, 1, 2)), CancellationToken.None);
         Assert.That(repeated.Imported, Is.Zero);
-        command.CommandText = "SELECT COUNT(*) FROM document_extraction_versions WHERE document_id='metadata-event'";
+        command.CommandText = "SELECT COUNT(*) FROM document_extraction_versions WHERE document_id='1300000002'";
         Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(1));
         command.CommandText = "PRAGMA foreign_key_check";
         Assert.That(await command.ExecuteScalarAsync(), Is.Null);
@@ -183,9 +183,10 @@ public sealed class ArchiveCorrectionsRegressionTests
         const string url = "https://example.org/policy";
         var at = new DateTimeOffset(2020, 1, 2, 0, 0, 0, TimeSpan.Zero);
         var prose = string.Join(" ", Enumerable.Repeat("Monetary policy affects inflation and employment.", 4));
+        var html = "<body><div role='navigation'>Skip to main content Facebook</div><main><p>" + prose + "</p></main></body>";
+        var block = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: " + Encoding.UTF8.GetByteCount(html) + "\r\n\r\n" + html;
         var raw = Encoding.UTF8.GetBytes("WARC/1.0\r\nWARC-Type: response\r\nWARC-Target-URI: " + url
-            + "\r\nWARC-Date: 2020-01-02T00:00:00Z\r\n\r\nHTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n"
-            + "<body><div role='navigation'>Skip to main content Facebook</div><main><p>" + prose + "</p></main></body>");
+            + "\r\nWARC-Date: 2020-01-02T00:00:00Z\r\nContent-Length: " + Encoding.UTF8.GetByteCount(block) + "\r\n\r\n" + block);
         using var compressed = new MemoryStream();
         using (var gzip = new GZipStream(compressed, CompressionMode.Compress, true))
         {
@@ -236,7 +237,7 @@ public sealed class ArchiveCorrectionsRegressionTests
         Assert.That(versions.GetString(2), Is.EqualTo(ContentFingerprint.ComputeSha256Hex(dirtyText)));
         Assert.That(await versions.ReadAsync(), Is.True);
         Assert.That(versions.GetString(0), Is.EqualTo(prose));
-        Assert.That(versions.GetString(1), Is.EqualTo("commoncrawl-warc-v3"));
+        Assert.That(versions.GetString(1), Is.EqualTo("commoncrawl-warc-v4-full-text"));
         Assert.That(versions.GetString(2), Is.EqualTo(ContentFingerprint.ComputeSha256Hex(prose)));
         Assert.That(await versions.ReadAsync(), Is.False);
     }
@@ -268,7 +269,7 @@ public sealed class ArchiveCorrectionsRegressionTests
     private static byte[] CreateGdeltArchive()
     {
         var columns = Enumerable.Repeat("", 58).ToArray();
-        columns[0] = "metadata-event";
+        columns[0] = "1300000002";
         columns[1] = "20200101";
         columns[6] = "CHINA";
         columns[56] = "20200102";

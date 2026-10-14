@@ -17,7 +17,8 @@ public sealed record WebDocumentFetchResult(
     byte[]? RawBytes = null,
     string? ResponseUrl = null,
     int? HttpStatus = null,
-    bool RawComplete = false);
+    bool RawComplete = false,
+    DocumentExtractionManifest? ExtractionManifest = null);
 
 public interface IWebDocumentFetcher
 {

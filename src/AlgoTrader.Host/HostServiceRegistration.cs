@@ -195,6 +195,18 @@ internal static class HostServiceRegistration
         builder.Services.AddSingleton(contentOptions.Storage);
         builder.Services.AddSingleton<IDocumentContentReader>(new VerifiedDocumentContentReader(industrialConnection, contentOptions.Storage));
         builder.Services.AddSingleton<IAgentContractStore>(new SqliteAgentContractStore(industrialConnection));
+        builder.Services.AddSingleton<IDocumentManifestReader>(new SqliteDocumentManifestReader(industrialConnection));
+        builder.Services.AddSingleton<IMacroVintageReader>(new SqliteMacroSourceStore(industrialConnection));
+        builder.Services.AddSingleton<IMarketObservationReader>(new SqliteMarketObservationReader(industrialConnection));
+        builder.Services.AddSingleton<INewsEventReader>(new SqliteNewsSourceStore(industrialConnection));
+        builder.Services.AddSingleton<INewsArticleReader>(new SqliteNewsArticleReader(industrialConnection));
+        builder.Services.AddSingleton<ICorporateReportReader>(new SqliteCorporateReportStore(industrialConnection));
+        builder.Services.AddSingleton<IInputSnapshotStore>(new SqliteInputSnapshotStore(industrialConnection));
+        var secOptions = builder.Configuration.GetSection("SecSources").Get<SecSourceOptions>() ?? new();
+        builder.Services.AddHttpClient("sec-sources", client => client.Timeout = TimeSpan.FromMinutes(2))
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
+        builder.Services.AddSingleton(serviceProvider => new SecCorporateReportImporter(
+            serviceProvider.GetRequiredService<IHttpClientFactory>().CreateClient("sec-sources"), industrialConnection, secOptions, serviceProvider.GetRequiredService<DocumentTextStorageOptions>()));
         var databaseConnection = $"Data Source={settings.DatabasePath}";
         builder.Services.AddSingleton(
             new MonthlyDocumentQuota(databaseConnection, filterOptions));

@@ -60,6 +60,7 @@ public sealed class ExternalDataHub(
                 ON external_news_candidates(first_seen_utc);
             """;
         await cmd.ExecuteNonQueryAsync(cancellationToken);
+        await new SqliteMacroSourceStore(connection).InitializeAsync(cancellationToken);
     }
 
     public async Task<DataSyncReport> SynchronizeAsync(string connection, CancellationToken cancellationToken)
@@ -257,11 +258,14 @@ public sealed class ExternalDataHub(
         var currentValueParameter = currentCommand.Parameters.Add("$value", SqliteType.Real);
         var ingestedParameter = currentCommand.Parameters.Add("$ingested", SqliteType.Text);
 
-        var ingestedAt = DateTimeOffset.UtcNow.ToString("O", _inv);
+        var observedAt = DateTimeOffset.UtcNow;
+        var ingestedAt = observedAt.ToString("O", _inv);
         var newVintageRows = 0;
 
         foreach (var observation in observations)
         {
+            await SqliteMacroSourceStore.AppendAsync(db, (SqliteTransaction)transaction, observation.Series, observation.ObservationDate,
+                observation.Value, observation.AvailableAtUtc, observation.Source, observedAt, cancellationToken);
             var observationDate = observation.ObservationDate.ToString("yyyy-MM-dd", _inv);
 
             seriesParameter.Value = observation.Series;

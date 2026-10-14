@@ -35,6 +35,7 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
             """;
         await command.ExecuteNonQueryAsync(cancellationToken);
         await HistoricalDocumentIntegritySchema.InitializeAsync(connection, cancellationToken);
+        await new SqliteNewsSourceStore(connection).InitializeAsync(cancellationToken);
     }
 
     public async Task<ArchiveImportResult> ImportGdeltDailyAsync(ArchiveImportRequest request, CancellationToken cancellationToken)
@@ -134,7 +135,7 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
                 {
                     ItemId = rowItem
                 }, columns[0], "gdelt-events",
-                    source.AbsoluteUri, availableAt, text[..Math.Min(text.Length, 4000)], "GDELT", GdeltExtractor, true, cancellationToken);
+                    source.AbsoluteUri, availableAt, text[..Math.Min(text.Length, 4000)], "GDELT", GdeltExtractor, true, cancellationToken, gdeltRawLine: line);
             }
             catch (InvalidDataException exception)
             {

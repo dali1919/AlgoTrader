@@ -13,7 +13,7 @@ namespace AlgoTrader.HostV6;
 
 public sealed class CommonCrawlWarcReader(HttpClient http, string connection, ILogger<CommonCrawlWarcReader> logger, DocumentTextStorageOptions? textStorageOptions = null)
 {
-    internal const string ExtractorVersion = "commoncrawl-warc-v3";
+    internal const string ExtractorVersion = "commoncrawl-warc-v4-full-text";
     private readonly SqliteDocumentIngestionStore _ingestion = new(connection);
     private readonly DocumentArchiveFetcher _fetcher = new(http, connection);
     private readonly HistoricalDocumentAdapters _adapter = new(http, connection, NullLogger<HistoricalDocumentAdapters>.Instance);
@@ -150,37 +150,79 @@ public sealed class CommonCrawlWarcReader(HttpClient http, string connection, IL
 
     public static string ParseHtmlPayload(byte[] raw)
     {
-        var s = Encoding.UTF8.GetString(raw);
-        if (!s.StartsWith("WARC/", StringComparison.Ordinal))
+        var delimiter = "\r\n\r\n"u8;
+        var warcEnd = raw.AsSpan().IndexOf(delimiter);
+        if (warcEnd < 0 || warcEnd > 20000)
         {
-            throw new InvalidDataException("Not a WARC record");
+            throw new InvalidDataException("Invalid WARC headers");
         }
-
-        var warcEnd = s.IndexOf("\r\n\r\n", StringComparison.Ordinal);
-        if (warcEnd < 0 || warcEnd > 20000 || !s[..warcEnd].Contains("WARC-Type: response", StringComparison.OrdinalIgnoreCase))
+        var warcHeaders = Encoding.Latin1.GetString(raw, 0, warcEnd);
+        if (!warcHeaders.StartsWith("WARC/", StringComparison.Ordinal)
+            || !Regex.IsMatch(warcHeaders, @"(?im)^WARC-Type:\s*response\s*$"))
         {
-            throw new InvalidDataException("Not a response record");
+            throw new InvalidDataException("Not a WARC response record");
         }
-
-        var httpStart = warcEnd + 4;
-        var httpEnd = s.IndexOf("\r\n\r\n", httpStart, StringComparison.Ordinal);
-        if (httpEnd < 0 || httpEnd - httpStart > 20000)
+        var warcLength = ReadDeclaredLength(warcHeaders, required: true);
+        var blockStart = warcEnd + 4;
+        var remainder = raw.Length - blockStart - warcLength!.Value;
+        if (remainder is not (0 or 4) || remainder == 4 && !raw.AsSpan(raw.Length - 4).SequenceEqual(delimiter))
+        {
+            throw new InvalidDataException("WARC declared block length differs from retained bytes");
+        }
+        var block = raw.AsSpan(blockStart, warcLength.Value);
+        var httpEnd = block.IndexOf(delimiter);
+        if (httpEnd < 0 || httpEnd > 20000)
         {
             throw new InvalidDataException("Invalid HTTP headers");
         }
-
-        var headers = s[httpStart..httpEnd];
-        if (!Regex.IsMatch(headers, @"^HTTP/\S+ 200\b") || !Regex.IsMatch(headers, @"(?im)^content-type:\s*(text/html|application/xhtml\+xml)"))
+        var headers = Encoding.Latin1.GetString(block[..httpEnd]);
+        if (!Regex.IsMatch(headers, @"^HTTP/\S+ 200\b")
+            || !Regex.IsMatch(headers, @"(?im)^content-type:\s*(text/html|application/xhtml\+xml)(?:[;\s]|$)"))
         {
             throw new InvalidDataException("Not a successful HTML response");
         }
-
-        if (Regex.IsMatch(headers, @"(?im)^content-encoding:\s*(gzip|br|deflate)"))
+        if (Regex.IsMatch(headers, @"(?im)^content-encoding:\s*(?!identity\s*$)\S+")
+            || Regex.IsMatch(headers, @"(?im)^transfer-encoding:\s*\S+"))
         {
-            throw new InvalidDataException("Nested content encoding unsupported");
+            throw new InvalidDataException("Nested content or transfer encoding unsupported");
         }
+        var body = block[(httpEnd + 4)..];
+        var httpLength = ReadDeclaredLength(headers, required: false);
+        if (httpLength is not null && httpLength != body.Length)
+        {
+            throw new InvalidDataException("HTTP declared body length differs from retained bytes");
+        }
+        var charset = Regex.Match(headers, @"(?im)^content-type:[^\r\n]*charset\s*=\s*[""']?([^\s;""'\r\n]+)").Groups[1].Value.ToLowerInvariant();
+        if (charset is "iso-8859-1" or "latin1")
+        {
+            return Encoding.Latin1.GetString(body);
+        }
+        if (charset is not ("" or "utf-8" or "utf8" or "us-ascii"))
+        {
+            throw new InvalidDataException("Unsupported archive HTML charset");
+        }
+        try
+        {
+            return new UTF8Encoding(false, true).GetString(body);
+        }
+        catch (DecoderFallbackException exception)
+        {
+            throw new InvalidDataException("Invalid UTF-8 archive HTML", exception);
+        }
+    }
 
-        return s[(httpEnd + 4)..];
+    private static int? ReadDeclaredLength(string headers, bool required)
+    {
+        var lengths = Regex.Matches(headers, @"(?im)^content-length:\s*([0-9]+)\s*$");
+        if (lengths.Count == 0 && !required)
+        {
+            return null;
+        }
+        if (lengths.Count != 1 || !int.TryParse(lengths[0].Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out var length))
+        {
+            throw new InvalidDataException("Missing, duplicate or invalid archive content length");
+        }
+        return length;
     }
 
     public static string ExtractReadableText(string? html, int maxChars)
@@ -191,6 +233,6 @@ public sealed class CommonCrawlWarcReader(HttpClient http, string connection, IL
         }
 
         var text = ArticleHtmlTextExtractor.ExtractText(html);
-        return text.Length > maxChars ? text[..maxChars] : text;
+        return text;
     }
 }

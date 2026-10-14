@@ -1,7 +1,9 @@
 using AlgoTrader.HostV6;
 using AlgoTrader.Prediction;
 using System.Text;
-var raw="WARC/1.0\r\nWARC-Type: response\r\nContent-Length: 100\r\n\r\nHTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n<html><script>remove me</script><article>Military deployment near border</article></html>";
+var body = "<html><script>remove me</script><article>Military deployment near border</article></html>";
+var block = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n" + body;
+var raw = "WARC/1.0\r\nWARC-Type: response\r\nContent-Length: " + Encoding.UTF8.GetByteCount(block) + "\r\n\r\n" + block;
 var html=CommonCrawlWarcReader.ParseHtmlPayload(Encoding.UTF8.GetBytes(raw));
 var text=CommonCrawlWarcReader.ExtractReadableText(html,1000);
 if(!text.Contains("Military deployment") || text.Contains("remove me"))throw new Exception("WARC extraction failed");

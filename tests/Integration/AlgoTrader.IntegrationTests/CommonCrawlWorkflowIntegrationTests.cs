@@ -229,8 +229,9 @@ public sealed class CommonCrawlWorkflowIntegrationTests
     private static byte[] CompressHtml(string html, string? warcHeaders = null)
     {
         warcHeaders ??= $"WARC-Target-URI: {CaptureUrl}\r\nWARC-Date: 2020-01-02T00:00:00Z\r\n";
-        var raw = Encoding.UTF8.GetBytes("WARC/1.0\r\nWARC-Type: response\r\n" + warcHeaders + "\r\n"
-            + "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n" + html);
+        var block = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: " + Encoding.UTF8.GetByteCount(html) + "\r\n\r\n" + html;
+        var raw = Encoding.UTF8.GetBytes("WARC/1.0\r\nWARC-Type: response\r\n" + warcHeaders
+            + "Content-Length: " + Encoding.UTF8.GetByteCount(block) + "\r\n\r\n" + block);
         using var output = new MemoryStream();
         using (var gzip = new GZipStream(output, CompressionMode.Compress, leaveOpen: true))
         {

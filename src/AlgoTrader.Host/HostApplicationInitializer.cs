@@ -43,6 +43,8 @@ internal static class HostApplicationInitializer
         await researchArchive.InitializeAsync(CancellationToken.None);
         await services.GetRequiredService<IEventEvidenceStore>().InitializeAsync(CancellationToken.None);
         await services.GetRequiredService<IAgentContractStore>().InitializeAsync(CancellationToken.None);
+        await new SqliteCorporateReportStore(dataHubConnection.Value).InitializeAsync(CancellationToken.None);
+        await new SqliteInputSnapshotStore(dataHubConnection.Value).InitializeAsync(CancellationToken.None);
     }
 
     private static async Task InitializeTradingDatabaseAsync(IServiceProvider services)

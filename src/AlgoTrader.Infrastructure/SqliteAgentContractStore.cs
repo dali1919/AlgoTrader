@@ -85,6 +85,21 @@ public sealed class SqliteAgentContractStore(string connectionString, TimeProvid
                 throw new ArgumentException("Result does not match a registered analysis context.");
             }
         }
+        if (canonical.Context.TemporalPolicyVersion.StartsWith("native-source-", StringComparison.Ordinal))
+        {
+            command.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='agent_input_manifests'";
+            if (Convert.ToInt64(await command.ExecuteScalarAsync(cancellationToken)) != 1)
+            {
+                throw new ArgumentException("Native-source results require a frozen input snapshot.");
+            }
+            command.CommandText = "SELECT context_json,content_hash FROM agent_input_manifests WHERE id=$workflow";
+            await using var snapshot = await command.ExecuteReaderAsync(cancellationToken);
+            if (!await snapshot.ReadAsync(cancellationToken) || snapshot.GetString(0) != JsonSerializer.Serialize(canonical.Context)
+                || ContentFingerprint.ComputeSha256Hex(snapshot.GetString(0)) != snapshot.GetString(1))
+            {
+                throw new ArgumentException("Native-source result differs from its verified frozen input snapshot.");
+            }
+        }
         foreach (var parentId in canonical.ParentResultIds)
         {
             command.Parameters.AddWithValue("$parent", parentId);

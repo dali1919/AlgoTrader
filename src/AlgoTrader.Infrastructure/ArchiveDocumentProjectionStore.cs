@@ -7,7 +7,7 @@ namespace AlgoTrader.Infrastructure;
 public sealed class ArchiveDocumentProjectionStore(string connectionString, DocumentTextStorageOptions? textStorageOptions = null)
 {
     public async Task<int> SaveAsync(DocumentArchiveInput input, string documentId, string provider, string url,
-        DateTimeOffset availableAt, string text, string publisher, string extractor, bool versioned, CancellationToken cancellationToken)
+        DateTimeOffset availableAt, string text, string publisher, string extractor, bool versioned, CancellationToken cancellationToken, string? gdeltRawLine = null, DocumentExtractionManifest? extractionManifest = null)
     {
         await using var db = new SqliteConnection(new SqliteConnectionStringBuilder(connectionString) { ForeignKeys = true }.ToString());
         await db.OpenAsync(cancellationToken);
@@ -38,6 +38,10 @@ public sealed class ArchiveDocumentProjectionStore(string connectionString, Docu
                 throw new InvalidDataException("ConflictingStoredDocument");
             }
         }
+        if (isGdelt && gdeltRawLine is not null)
+        {
+            await SqliteNewsSourceStore.WriteGdeltAsync(db, transaction, gdeltRawLine, input.Capture.Id, cancellationToken);
+        }
         long? versionId = null;
         if (versioned)
         {
@@ -46,7 +50,16 @@ public sealed class ArchiveDocumentProjectionStore(string connectionString, Docu
                 availableAt, text, isGdelt ? "gdelt-metadata" : "article", "complete", extractor, input.Capture.Id, input.AttemptId,
                 isGdelt ? "gdelt-dateadded-end-of-day-reconstruction" : "archive-capture-reconstruction",
                 isGdelt ? "gdelt-dateadded-not-publication" : "archive-capture-not-publication", input.Capture.Id,
-                cancellationToken, provider, publisher, textStorageOptions);
+                cancellationToken, provider, publisher, textStorageOptions,
+                isGdelt ? null : extractionManifest ?? new("html", input.Capture.RawComplete, null, null, 0, 0, false,
+                    ContentFingerprint.ComputeSha256Hex(extractor + "|full-html-v1"), []));
+            if (!isGdelt)
+            {
+                command.Parameters.AddWithValue("$article", ContentFingerprint.ComputeSha256Hex(url));
+                command.Parameters.AddWithValue("$version", versionId.Value);
+                command.CommandText = "INSERT INTO news_article_refs VALUES($article,$url) ON CONFLICT DO NOTHING; INSERT INTO news_article_document_links VALUES($article,$version) ON CONFLICT DO NOTHING";
+                await command.ExecuteNonQueryAsync(cancellationToken);
+            }
             // GDELT rows share an archive attempt, completed once after all row outcomes are written.
             if (!isGdelt)
             {

@@ -14,6 +14,21 @@ namespace AlgoTrader.IntegrationTests;
 
 public sealed class BusinessApplicationsIntegrationTests
 {
+    [TestCase("http://127.0.0.1:6201", null, "http://127.0.0.1:6201")]
+    [TestCase("http://127.0.0.1:6201", "http://127.0.0.1:6202", "http://127.0.0.1:6202")]
+    [TestCase(null, null, "http://127.0.0.1:6200")]
+    public void ConfigureUrls_ExplicitOverrides_PreservesConfigurationPriority(
+        string? environmentUrls, string? argumentUrls, string expectedUrls)
+    {
+        var builder = WebApplication.CreateBuilder();
+        builder.Configuration["urls"] = "http://127.0.0.1:6200";
+        var args = argumentUrls is null ? Array.Empty<string>() : new[] { "--urls", argumentUrls };
+
+        BusinessApplicationRunner.ConfigureUrls(builder, args, environmentUrls);
+
+        Assert.That(builder.Configuration["urls"], Is.EqualTo(expectedUrls));
+    }
+
     [TestCase(BusinessApplication.Data, "SourcesController", typeof(DataHubWorker))]
     [TestCase(BusinessApplication.Analysis, "MacroEquityAnalysisController", null)]
     [TestCase(BusinessApplication.Research, "DiscoveryController", typeof(ResearchWorker))]

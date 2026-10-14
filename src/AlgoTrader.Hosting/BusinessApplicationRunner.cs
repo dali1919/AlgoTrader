@@ -16,6 +16,7 @@ public static class BusinessApplicationRunner
                 Args = args,
                 ContentRootPath = AppContext.BaseDirectory
             });
+            ConfigureUrls(builder, args, Environment.GetEnvironmentVariable("ASPNETCORE_URLS"));
             builder.Services.AddSingleton(new BusinessApplicationSelection(application));
             var logger = HostLoggingConfiguration.CreateLogger(builder.Configuration);
             Log.Logger = logger;
@@ -38,5 +39,14 @@ public static class BusinessApplicationRunner
         {
             await Log.CloseAndFlushAsync();
         }
+    }
+
+    internal static void ConfigureUrls(WebApplicationBuilder builder, string[] args, string? environmentUrls)
+    {
+        if (!string.IsNullOrWhiteSpace(environmentUrls))
+        {
+            builder.WebHost.UseUrls(environmentUrls);
+        }
+        builder.Configuration.AddCommandLine(args);
     }
 }

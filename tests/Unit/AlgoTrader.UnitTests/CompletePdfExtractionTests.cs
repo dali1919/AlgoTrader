@@ -44,4 +44,20 @@ public sealed class CompletePdfExtractionTests
         Assert.That(result.IsPartial, Is.True);
         Assert.That(result.Error, Does.Contain("OcrRequired"));
     }
+    [Test]
+    public async Task FetchDocumentAsync_NativeTextAndEmbeddedImage_PreservesNativeTextButRequiresOcrProof()
+    {
+        var builder = new PdfDocumentBuilder();
+        var font = builder.AddStandard14Font(Standard14Font.Helvetica);
+        var page = builder.AddPage(200, 200);
+        page.AddText("Native heading", 10, new PdfPoint(10, 100), font);
+        page.AddPng(Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAADElEQVR4nGNgIB0AAAA0AAF2Xq7DAAAAAElFTkSuQmCC"), new PdfRectangle(10, 10, 150, 80));
+        using var http = new HttpClient(new PdfResponseHandler(builder.Build()));
+
+        var result = await new SafePageFetcher(http).FetchDocumentAsync("https://www.federalreserve.gov/mixed.pdf", null, null, CancellationToken.None);
+
+        Assert.That(result.Text, Does.Contain("Native heading"));
+        Assert.That(result.IsPartial, Is.True);
+        Assert.That(result.ExtractionManifest!.OcrPendingPages, Is.EqualTo(1));
+    }
 }

@@ -58,7 +58,10 @@ public sealed class PdfManifestIntegrationTests
         var snapshots = new SqliteInputSnapshotStore(database.ConnectionString);
         await snapshots.InitializeAsync(CancellationToken.None);
         var descriptor = await new VerifiedDocumentContentReader(database.ConnectionString).GetDescriptorAsync(id, CancellationToken.None);
-        var reference = new AnalysisDataReference("document", id, descriptor.ContentHash, new DateTimeOffset(2025, 1, 1, 0, 0, 0, TimeSpan.Zero));
+        command.CommandText = "SELECT first_available_at FROM document_extraction_versions WHERE document_id || ':extraction:' || id=$version";
+        command.Parameters.AddWithValue("$version", id);
+        var available = DateTimeOffset.Parse((string)(await command.ExecuteScalarAsync())!, System.Globalization.CultureInfo.InvariantCulture);
+        var reference = new AnalysisDataReference("document", id, descriptor.ContentHash, available);
         var context = new AnalysisContext("pdf-input", DateTimeOffset.UtcNow.AddSeconds(1), 5, "days", "StrictObservedAsOf", "native-source-v1", ["USD"], [reference], "test-v1", new string('A', 64));
         if (scanned)
         {
@@ -67,7 +70,7 @@ public sealed class PdfManifestIntegrationTests
         else
         {
             Assert.That((await snapshots.FreezeAsync(context, CancellationToken.None)).Context.Inputs.Single(), Is.EqualTo(reference));
-            Assert.ThrowsAsync<ArgumentException>(() => snapshots.FreezeAsync(context with { RequestKey = "pdf-before-observation", AsOfUtc = reference.AvailableAtUtc }, CancellationToken.None));
+            Assert.ThrowsAsync<ArgumentException>(() => snapshots.FreezeAsync(context with { RequestKey = "pdf-before-observation", AsOfUtc = new(2025, 1, 1, 0, 0, 0, TimeSpan.Zero) }, CancellationToken.None));
         }
         command.CommandText = "SELECT COUNT(*) FROM document_extraction_manifests";
         Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(1));

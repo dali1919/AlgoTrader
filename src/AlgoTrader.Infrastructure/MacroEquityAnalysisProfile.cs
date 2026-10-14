@@ -1,5 +1,6 @@
 using AlgoTrader.DocumentProcessing;
 namespace AlgoTrader.Infrastructure;
+
 public static class MacroEquityAnalysisProfile
 {
     public const string MacroVersion = "macro-monthly-v1";

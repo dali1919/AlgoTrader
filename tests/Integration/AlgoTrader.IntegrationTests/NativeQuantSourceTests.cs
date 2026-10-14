@@ -89,4 +89,20 @@ public sealed class NativeQuantSourceTests
         Assert.ThrowsAsync<ArgumentException>(() => snapshots.FreezeAsync(context with { RequestKey = "wrong-market-hash",
             Inputs = [reference with { ContentHash = new string('B', 64) }] }, CancellationToken.None));
     }
+    [Test]
+    public async Task SaveAsync_ConservativeVintageEmbargo_PreservesObservedSourceButHidesItUntilAvailability()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(NativeQuantSourceTests));
+        var observed = DateTimeOffset.UtcNow;
+        var available = observed.AddDays(1);
+        var store = new SqliteMacroSourceStore(database.ConnectionString, new EvidenceTestClock(observed));
+        await store.InitializeAsync(CancellationToken.None);
+
+        await store.SaveAsync("GDP", new(2024, 1, 1), 100, available, "ALFRED-vintage", CancellationToken.None);
+
+        Assert.That(await store.ReadVintagesAsync("GDP", available.AddTicks(-1), "HistoricalReconstruction", CancellationToken.None), Is.Empty);
+        var row = (await store.ReadVintagesAsync("GDP", available, "StrictObservedAsOf", CancellationToken.None)).Single();
+        Assert.That(row.RecordedAtUtc, Is.EqualTo(observed));
+        Assert.That(row.AvailableAtUtc, Is.EqualTo(available));
+    }
 }

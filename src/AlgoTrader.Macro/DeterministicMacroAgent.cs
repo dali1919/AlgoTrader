@@ -30,8 +30,12 @@ public sealed class DeterministicMacroAgent(IMacroEvidenceReader reader) : IMacr
                 && (context.TemporalMode != "StrictObservedAsOf" || x.RecordedAtUtc <= context.AsOfUtc))
                 .ToArray();
             var grouped = admissible.GroupBy(x => x.ObservationDate).ToArray();
-            var ambiguous = grouped.Any(group => group.Where(x => x.AvailableAtUtc == group.Max(y => y.AvailableAtUtc))
-                .Select(x => x.Value).Distinct().Count() > 1);
+            var ambiguous = grouped.Any(group =>
+            {
+                var latestAvailability = group.Max(x => x.AvailableAtUtc);
+                return group.Where(x => x.AvailableAtUtc == latestAvailability)
+                    .Select(x => x.Value).Distinct().Count() > 1;
+            });
             if (ambiguous)
             {
                 warnings.Add(series + ": conflicting values at the same vintage availability");

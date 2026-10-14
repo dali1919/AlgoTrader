@@ -47,7 +47,7 @@ public sealed class DeterministicEquityAgent(IEquityEvidenceReader reader) : IEq
         Ratio("book_value_per_share", equity, outstanding, equity is null ? "currency/share" : equity.Unit + "/share", 1, false);
         metrics.Add(new("price_earnings", null, "multiple", "unavailable-without-proven-issuer-currency-share-class-mapping-v1"));
         warnings.Add("price_earnings: native price currency and issuer/share-class mapping required");
-        return new(issuer, metrics.ToArray(), warnings.ToArray(), evidence.ToArray());
+        return new(null, metrics.ToArray(), warnings.ToArray(), evidence.ToArray(), issuer);
 
         void Ratio(string name, CorporateFact? numerator, CorporateFact? denominator, string unit, double factor, bool sameCurrency)
         {

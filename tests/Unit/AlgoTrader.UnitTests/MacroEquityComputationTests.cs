@@ -72,6 +72,7 @@ public sealed class MacroEquityComputationTests
         Assert.That(result.Metrics.Single(x => x.Name == "net_margin").Value, Is.EqualTo(20));
         Assert.That(result.Metrics.Single(x => x.Name == "diluted_eps").Value, Is.EqualTo(2));
         Assert.That(result.InstrumentId, Is.Null, "SEC issuer identity is not a proven tradable instrument.");
+        Assert.That(result.IssuerId, Is.EqualTo(report.IssuerId));
         Assert.That(result.Metrics.Single(x => x.Name == "book_value_per_share").Value, Is.EqualTo(8));
         Assert.That(result.Evidence!.Single(x => x.Metric == "net_margin").FactPaths, Has.Length.EqualTo(2));
         Assert.That(result.Metrics.Single(x => x.Name == "price_earnings").Value, Is.Null);

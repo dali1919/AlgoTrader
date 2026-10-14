@@ -21,10 +21,11 @@ public sealed class DeterministicEquityAgent(IEquityEvidenceReader reader) : IEq
         var metrics = new List<AnalysisMetric>();
         var evidence = new List<EquityMetricEvidence>();
         var warnings = new List<string>();
+        var cutoff = DateOnly.FromDateTime(context.AsOfUtc.UtcDateTime);
         var admissible = inputs.Where(x => x.IssuerId == issuer && x.Status == "complete" && x.PublishedAtUtc <= context.AsOfUtc
             && (context.TemporalMode != "StrictObservedAsOf" || x.RecordedAtUtc <= context.AsOfUtc)).ToArray();
         var report = admissible.Where(x => x.Form is "10-K" or "10-K/A" or "20-F" or "20-F/A" or "40-F" or "40-F/A")
-            .OrderByDescending(x => x.Facts.Select(f => f.EndDate).DefaultIfEmpty().Max())
+            .OrderByDescending(x => AnnualPeriodEnd(x, cutoff))
             .ThenByDescending(x => x.PublishedAtUtc).ThenBy(x => x.Id, StringComparer.Ordinal).FirstOrDefault();
         if (report is null)
         {
@@ -35,7 +36,7 @@ public sealed class DeterministicEquityAgent(IEquityEvidenceReader reader) : IEq
             && f.Value is not null && f.EndDate <= DateOnly.FromDateTime(context.AsOfUtc.UtcDateTime)
             && f.FiledDate <= DateOnly.FromDateTime(context.AsOfUtc.UtcDateTime)).ToArray() ?? [];
         var annual = facts.Where(f => f.StartDate is not null && f.EndDate.DayNumber - f.StartDate.Value.DayNumber is >= 329 and <= 379).ToArray();
-        var end = annual.Select(f => f.EndDate).DefaultIfEmpty().Max();
+        var end = report is null ? DateOnly.MinValue : AnnualPeriodEnd(report, cutoff);
         annual = annual.Where(f => f.EndDate == end).ToArray();
         var income = Unique(annual, ["NetIncomeLoss"]);
         var revenue = Unique(annual, ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"]);
@@ -70,6 +71,15 @@ public sealed class DeterministicEquityAgent(IEquityEvidenceReader reader) : IEq
                 evidence.Add(new(name, report!.Id, [numerator!.EvidencePath, denominator!.EvidencePath]));
             }
         }
+    }
+
+    private static DateOnly AnnualPeriodEnd(CorporateReportSource report, DateOnly cutoff)
+    {
+        // Nullable values still identify the reporting period; comparatives cannot replace missing current facts.
+        return report.Facts.Where(f => f.Taxonomy == "us-gaap" && f.Accession == report.Accession
+            && f.StartDate is not null && f.EndDate <= cutoff && f.FiledDate <= cutoff
+            && f.EndDate.DayNumber - f.StartDate.Value.DayNumber is >= 329 and <= 379)
+            .Select(f => f.EndDate).DefaultIfEmpty().Max();
     }
 
     private static CorporateFact? Unique(CorporateFact[] facts, string[] names)

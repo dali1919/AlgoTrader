@@ -47,7 +47,8 @@ public sealed class StoredDiscoveryValidationIntegrationTests
             repository, [asset], calendarStore: calendars);
 
         var result = await new DiscoveryController(runner).RunFromStoredDataAsync(new StoredDiscoveryTrainRequest(
-            ["INDEX"], start, new DateTimeOffset(start.AddDays(3).ToDateTime(TimeOnly.MinValue), TimeSpan.Zero)), CancellationToken.None);
+            ["INDEX"], start, new DateTimeOffset(start.AddDays(3).ToDateTime(TimeOnly.MinValue), TimeSpan.Zero),
+            MarketTemporalMode: "HistoricalReconstruction"), CancellationToken.None);
 
         Assert.That(result, Is.TypeOf<OkObjectResult>());
         Assert.That(((DiscoveryTrainResponse)((OkObjectResult)result).Value!).MarketCoverage!.Single().IsComplete, Is.True);
@@ -98,7 +99,7 @@ public sealed class StoredDiscoveryValidationIntegrationTests
                 [symbol],
                 DateOnly.FromDateTime(cutoff.UtcDateTime).AddDays(-10),
                 cutoff,
-                AllowIncompleteCoverage: true),
+                AllowIncompleteCoverage: true, MarketTemporalMode: "HistoricalReconstruction"),
             CancellationToken.None);
 
         Assert.That(action, Is.TypeOf<OkObjectResult>());
@@ -258,7 +259,7 @@ public sealed class StoredDiscoveryValidationIntegrationTests
             calendarStore: calendarStore);
 
         var action = await new DiscoveryController(runner).RunFromStoredDataAsync(
-            new StoredDiscoveryTrainRequest(symbols, DateOnly.FromDateTime(sessions[0]), cutoff),
+            new StoredDiscoveryTrainRequest(symbols, DateOnly.FromDateTime(sessions[0]), cutoff, MarketTemporalMode: "HistoricalReconstruction"),
             CancellationToken.None);
         Assert.That(action, Is.TypeOf<OkObjectResult>());
         var result = (DiscoveryTrainResponse)((OkObjectResult)action).Value!;

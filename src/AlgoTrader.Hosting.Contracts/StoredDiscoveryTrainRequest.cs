@@ -8,4 +8,6 @@ public sealed record StoredDiscoveryTrainRequest(
     DateTimeOffset Cutoff,
     LearningSettings? Settings = null,
     int MaximumDocuments = 10000,
-    bool AllowIncompleteCoverage = false);
+    bool AllowIncompleteCoverage = false,
+    string MarketTemporalMode = "StrictObservedAsOf",
+    DateTimeOffset? MarketKnownByUtc = null);

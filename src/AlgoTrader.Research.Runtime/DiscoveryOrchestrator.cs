@@ -25,6 +25,14 @@ public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connec
             throw new ArgumentException("Invalid stored-data validation window or symbol list.");
         }
 
+        if (request.MarketTemporalMode is not ("StrictObservedAsOf" or "HistoricalReconstruction")
+            || request.MarketKnownByUtc > DateTimeOffset.UtcNow
+            || request.MarketTemporalMode == "StrictObservedAsOf" && request.MarketKnownByUtc is not null && request.MarketKnownByUtc != request.Cutoff)
+        {
+            throw new ArgumentException("Invalid market temporal mode or knowledge cutoff.");
+        }
+        var knownBy = request.MarketTemporalMode == "StrictObservedAsOf" ? request.Cutoff : request.MarketKnownByUtc ?? DateTimeOffset.UtcNow;
+
         var configured = assets.ToDictionary(asset => asset.Id, StringComparer.OrdinalIgnoreCase);
         if (request.Symbols.Any(symbol => !configured.ContainsKey(symbol)))
         {
@@ -33,21 +41,33 @@ public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connec
 
         var symbols = request.Symbols.Select(symbol => configured[symbol].Id).ToArray();
         var market = new List<MarketObservation>();
+        var selectedRevisions = new List<NativeMarketObservation>();
         foreach (var symbol in symbols)
         {
-            var bars = await marketRepository.ReadAsync(
+            var revisions = await marketRepository.ReadNativeObservationsAsync(
                 symbol,
                 request.From.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc),
                 request.Cutoff,
-                100_000,
+                request.MarketTemporalMode,
                 cancellationToken);
-            market.AddRange(bars.Select(bar => new MarketObservation(
+            var selected = StoredMarketRevisionSelector.Select(revisions, configured[symbol], request.Cutoff, knownBy);
+            selectedRevisions.AddRange(selected);
+            market.AddRange(selected.Select(bar => new MarketObservation(
                 symbol,
-                bar.TimestampUtc,
+                bar.AvailableAtUtc,
                 bar.Close)));
         }
 
-        var boundaries = await marketRepository.GetCoverageAsync(symbols, cancellationToken);
+        if (selectedRevisions.Count == 0)
+        {
+            throw new InvalidOperationException("No market revisions were known within the requested window and knowledge cutoff.");
+        }
+
+        var boundaries = symbols.Select(symbol =>
+        {
+            var dates = market.Where(row => row.Symbol == symbol).Select(row => DateOnly.FromDateTime(row.At.UtcDateTime)).Order().ToArray();
+            return new MarketBarCoverage(symbol, dates.Length == 0 ? null : dates[0], dates.Length == 0 ? null : dates[^1]);
+        }).ToArray();
         var endDate = DateOnly.FromDateTime(request.Cutoff.UtcDateTime);
         var sessions = symbols.ToDictionary(symbol => symbol,
             symbol => market.Where(item => item.Symbol == symbol)
@@ -85,11 +105,14 @@ public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connec
             new DiscoveryTrainRequest(market.ToArray(), request.Cutoff, request.Settings, request.MaximumDocuments),
             cancellationToken,
             coverage,
-            calendarSnapshots.ToArray());
+            calendarSnapshots.ToArray(),
+            new StoredMarketInputSnapshot(request.MarketTemporalMode, knownBy, StoredMarketRevisionSelector.PolicyVersion,
+                selectedRevisions.OrderBy(row => row.Symbol, StringComparer.Ordinal).ThenBy(row => row.AvailableAtUtc).ToArray(),
+                symbols.Order(StringComparer.Ordinal).ToDictionary(symbol => symbol, symbol => configured[symbol].ProviderSymbols.Keys.ToArray())));
     }
 
     public async Task<DiscoveryTrainResponse> RunAsync(DiscoveryTrainRequest request, CancellationToken cancellationToken, MarketAssetCoverage[]? marketCoverage = null,
-        TradingCalendarSnapshot[]? calendarSnapshots = null)
+        TradingCalendarSnapshot[]? calendarSnapshots = null, StoredMarketInputSnapshot? marketInputSnapshot = null)
     {
         if (request.Cutoff > DateTimeOffset.UtcNow || request.MaximumDocuments is < 1 or > 10000 || request.Market.Length is < 1 or > 500000 || request.Market.Select(x => x.Symbol).Distinct(StringComparer.OrdinalIgnoreCase).Count() > universe.MaxAssets)
         {
@@ -110,6 +133,7 @@ public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connec
             request.Cutoff,
             Settings = effectiveSettings,
             Market = request.Market.OrderBy(x => x.Symbol).ThenBy(x => x.At),
+            MarketInputSnapshot = marketInputSnapshot,
             Documents = docs.OrderBy(x => x.Id),
             Catalog = catalogSnapshot,
             Calendars = calendarSnapshots?.OrderBy(snapshot => snapshot.Id, StringComparer.Ordinal).ToArray() ?? Array.Empty<TradingCalendarSnapshot>()
@@ -140,6 +164,7 @@ public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connec
                 Settings = effectiveSettings,
                 Coverage = dataset.Coverage,
                 MarketCoverage = marketCoverage,
+                MarketTemporalMode = marketInputSnapshot?.TemporalMode ?? "CallerSupplied",
                 CatalogVersionId = catalogSnapshot?.Id,
                 CalendarVersionIds = calendarSnapshots?.Select(snapshot => snapshot.Id).Order(StringComparer.Ordinal).ToArray() ?? [],
                 Inputs = JsonSerializer.Deserialize<JsonElement>(inputJson)
@@ -148,9 +173,11 @@ public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connec
         }
 
         var warnings = new[] { "Corroboration means multiple publisher labels, not factual verification.", "Historical GDELT metadata is not original article text; snapshot timestamps are conservative.", "Model quality and trading profitability require independent real-data validation.", dataset.Coverage.Truncated ? "Document cap reached: stratified monthly sample; not complete coverage." : "All eligible documents in the requested window selected." }
+            .Concat(new[] { "Market temporal mode: " + (marketInputSnapshot?.TemporalMode ?? "CallerSupplied") + "; this describes market inputs, not a universal observed-as-of proof for documents or calendars." })
             .Concat(marketCoverage?.SelectMany(item => item.Warnings).Distinct(StringComparer.Ordinal) ?? Enumerable.Empty<string>())
             .ToArray();
-        return new(runId, docs.Length, clusters.Length, clusters.Count(c => c.Corroborated), report.PhaseA.Discovery.Shocks.Length, report.PhaseB.Length, report.Validation, warnings, dataset.Coverage, inputHash, marketCoverage);
+        return new(runId, docs.Length, clusters.Length, clusters.Count(c => c.Corroborated), report.PhaseA.Discovery.Shocks.Length, report.PhaseB.Length, report.Validation, warnings, dataset.Coverage, inputHash, marketCoverage,
+            marketInputSnapshot?.TemporalMode ?? "CallerSupplied");
     }
 
     public async Task<string?> GetReportAsync(string id, CancellationToken cancellationToken)

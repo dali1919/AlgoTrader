@@ -1,6 +1,6 @@
 # Current architecture and data model
 
-Reference: PR #20 code commit `8e2d37919f5ef17489b7a9656d25dd2c55a6ee83`, audited on 14 October 2026. This branch was not merged at audit time. See [the audit](ARCHITECTURE_AUDIT_2026-10-14.md) for confirmed limitations and acceptance criteria.
+Baseline: PR #20 commit `8e2d37919f5ef17489b7a9656d25dd2c55a6ee83`, audited on 14 October 2026. Subsequent A01/A02 corrections on the same PR are documented in [ADR 0008](adr/0008-risk-market-routing-and-revision-aware-research.md). See [the audit](ARCHITECTURE_AUDIT_2026-10-14.md) for baseline evidence and remaining limitations.
 
 ## System shape
 
@@ -71,11 +71,11 @@ Typical verified analysis: an explicit temporal context identifies native versio
 | macro.db | FRED/ALFRED native vintages; Fed documentary evidence; Macro contexts/results | Dedicated specialist scope |
 | equity.db | SEC filing/fact versions, retained documents and Equity contexts/results | Official filing research; not complete worldwide coverage/valuation |
 | news.db | GDELT/Common Crawl provenance, events/article references, documentary text, News contexts/results/cache | Metadata/events are distinct from full articles |
-| risk.db | instrument/catalog/calendar versions, native market read scope, Risk features/results; prediction/dataset/evidence stores currently wired here | Ongoing market repository writes are still wired to industrial.db: audit A01 |
+| risk.db | instrument/catalog/calendar versions, canonical market writes/revisions, native market reads, Risk features/results | Shared AdoMarketBarRepository now uses the configured Risk connection |
 | configured Research:DatabasePath | shared budget/reservations/quota/cache; historical projections and strategy settings/state | Not exclusively a budget database |
-| algtrader-industrial.db | EF order/execution metadata, outbox and legacy market bars/revisions | Still an active platform store, not only a migration archive |
+| algtrader-industrial.db | EF order/execution metadata, outbox, prediction/dataset/evidence/platform stores and retained legacy history | Market versions are transferred additively to Risk; new market writes belong to Risk |
 
-Four specialist files do not replace all platform files. Concrete paths are configurable. The global `AdoMarketBarRepository`/market synchronizer currently use the industrial connection while the native Risk reader uses risk.db. One-time legacy copying does not continuously mirror subsequent market writes.
+Four specialist files do not replace all platform files. Concrete paths are configurable. Market writes and native Risk reads now share risk.db. Startup transfers missing legacy market versions/proofs without changing their recorded times or overwriting existing Risk projections. Projection-only legacy rows do not gain invented historical availability.
 
 ## Document model and full text
 
@@ -88,7 +88,7 @@ Default storage limits: 128 MiB stored, 512 MiB decoded, 64 MiB materialized. La
 ## Temporal and model boundaries
 
 - Native contexts distinguish StrictObservedAsOf from HistoricalReconstruction. Version/hash/scope/availability/observed-time checks exist on verified specialist paths.
-- Append-only market revisions coexist with a mutable current projection. Stored discovery still reads the current MarketBars projection rather than selecting revisions known at the cutoff (audit A02).
+- Append-only market revisions coexist with a mutable current projection. Stored discovery now selects/fixes native revisions, defaults to StrictObservedAsOf for market inputs and requires explicit HistoricalReconstruction for later-ingested backfills. The snapshot's IDs/hashes/times/provider policy are persisted and hashed; other legacy input families retain their separate temporal limitations.
 - Deterministic Macro/Equity and quantitative Risk agents are current implementations. News defaults to an offline lexical evidence model; paid/model implementations are substitutable and quota-controlled where registered.
 - Aggregation is a contract/module placeholder. No autonomous broker execution or proven alpha is delivered.
 - Chronological folds, embargo and integrity checks improve research discipline but do not erase source-selection leakage.

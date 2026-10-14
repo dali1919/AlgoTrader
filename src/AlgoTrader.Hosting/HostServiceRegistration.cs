@@ -153,7 +153,7 @@ internal static class HostServiceRegistration
         builder.Services.AddSingleton<EfTradingRepository>();
         builder.Services.AddSingleton(serviceProvider =>
             new AdoMarketBarRepository(
-                industrialConnection,
+                serviceProvider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Risk),
                 serviceProvider.GetRequiredService<ILogger<AdoMarketBarRepository>>()));
         if (BusinessApplicationCatalog.Includes(builder.Services, BusinessApplication.Trading))
         {

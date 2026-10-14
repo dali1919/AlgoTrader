@@ -27,6 +27,9 @@ internal static class HostApplicationInitializer
             await DatabaseBootstrap.InitializeAsync(riskDatabase, CancellationToken.None);
         }
         await services.GetRequiredService<ISpecialistPersistenceProvider>().InitializeAsync(CancellationToken.None);
+        await LegacyMarketHistoryTransfer.CopyAsync(
+            "Data Source=" + Path.Combine(Path.GetDirectoryName(Path.GetFullPath(services.GetRequiredService<ResearchOptions>().DatabasePath))!, "algtrader-industrial.db"),
+            services.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Risk), CancellationToken.None);
         var catalogStore = services.GetRequiredService<IInstrumentCatalogStore>();
         await catalogStore.InitializeAsync(CancellationToken.None);
         await catalogStore.SaveAsync(services.GetRequiredService<InstrumentCatalogSnapshot>(), CancellationToken.None);

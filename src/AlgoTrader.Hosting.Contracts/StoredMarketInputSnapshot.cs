@@ -1,0 +1,6 @@
+using AlgoTrader.Domain;
+
+namespace AlgoTrader.HostV6;
+
+public sealed record StoredMarketInputSnapshot(string TemporalMode, DateTimeOffset KnownByUtc,
+    string SelectionPolicy, NativeMarketObservation[] Revisions, IReadOnlyDictionary<string, string[]> ProviderPriority);

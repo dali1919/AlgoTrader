@@ -34,6 +34,8 @@ The most urgent corrections are market-data write/read ownership and point-in-ti
 
 ## Findings and recommended acceptance criteria
 
+Remediation update: PR #20 subsequently implements A01 canonical Risk market routing and an additive legacy market-version transfer, plus A02 revision-aware stored market reads with a strict default and explicit reconstruction. The original findings below describe the audited 8e2d379 snapshot and are retained as evidence. See [ADR 0008](adr/0008-risk-market-routing-and-revision-aware-research.md) for changed contracts, regression evidence and the remaining market-only temporal qualification. A03–A09 remain separate work.
+
 Priority: P1 = correctness blocker for the affected financial workflow; P2 = important operational/architectural risk; P3 = maintainability or maturity gap. These are engineering priorities, not quantified loss estimates.
 
 ### A01 — P1: market writes and specialist Risk reads have different database owners
@@ -119,4 +121,4 @@ Document algorithm/profile versions, source coverage, calibration/uncertainty an
 5. **Scale/maintainability:** A06/A07 measured storage abstraction and bounded IO, driven by actual workloads.
 6. **PR E:** compatible, lineage-preserving aggregation; keep it independent of automatic order execution.
 
-Documentation updates in this audit do not resolve these code findings. No new corrective implementation or merge is included.
+The original audit was documentation-only. The subsequent A01/A02 implementation is recorded in ADR 0008; other findings remain open. No merge is included.

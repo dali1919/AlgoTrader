@@ -28,3 +28,11 @@ Canonical hash conventions of existing documents, including existing U+FEFF text
 Apply transactional additive migrations, keep external writers disabled, verify round-trip/upgrade/temporal/evidence acceptance, then enable only a configured canary. Restart and all legacy suites must pass. An older binary lacking the external reader is not a supported rollback once external versions exist; stop new writes and use a reader-compatible release.
 
 Both blocking 80% coverage gates and the production assembly denominator remain unchanged. No .NET version or external service dependency changes are required.
+
+## Operational settings and limits
+
+`DocumentContent:EnableExternalTextWrites` defaults to `false`; existing inline storage remains complete for the text supplied by the extractor. To canary payload storage, set it to `true` and `DocumentContent:ExternalTextThresholdBytes` to `32768`. `DocumentContent:Storage` accepts `MaximumStoredBytes` (default 128 MiB), `MaximumDecodedBytes` (512 MiB) and `MaximumMaterializedBytes` (64 MiB). Exceeding a configured limit fails explicitly. Raw replay above the materialized limit requires a future raw streaming reader; it is not silently shortened. Payload writes and stored BLOB reads allocate bounded full byte arrays; decoded streaming uses a temporary file and 32 KiB buffers.
+
+`GET /api/document-versions/{id}/text` returns verified complete UTF-8 with a canonical hash ETag; missing, over-limit and corrupt payloads return 404, 413 and 422 respectively. Use the exact selected snapshot, legacy version or `document:extraction:version` identifier for historical analysis. `GET /api/agents/modules` lists five disabled modules. `Agents:{Name}:Enabled=true` fails startup until that module has an analytical implementation. Existing research feature flags remain independent.
+
+This PR preserves extractor output in full. It does not remove existing PDF/WARC extraction limits, perform OCR, fetch GDELT article bodies or segment model inputs. These are PR B work; storing full extractor output alone cannot recover pages that a prior extractor omitted.

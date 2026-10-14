@@ -9,7 +9,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.Infrastructure;
 
-public sealed class SqliteCorporateReportStore(string connectionString, TimeProvider? clock = null) : ICorporateReportReader
+public sealed class SqliteCorporateReportStore(string connectionString, TimeProvider? clock = null) : AlgoTrader.Persistence.Equity.ICorporateReportStore
 {
     public Task InitializeAsync(CancellationToken cancellationToken) =>
         SqliteDataModelMigration.ApplyAsync(connectionString, "equity-sources", 1, CorporateSourceSql.Schema, cancellationToken);

@@ -6,7 +6,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.Infrastructure;
 
-public sealed class SqliteNewsSourceStore(string connectionString, TimeProvider? clock = null) : INewsEventReader
+public sealed class SqliteNewsSourceStore(string connectionString, TimeProvider? clock = null) : AlgoTrader.Persistence.News.INewsSourceStore
 {
     public Task InitializeAsync(CancellationToken cancellationToken) =>
         SqliteDataModelMigration.ApplyAsync(connectionString, "news-sources", 1, NewsSourceSql.Schema, cancellationToken);
@@ -20,7 +20,7 @@ public sealed class SqliteNewsSourceStore(string connectionString, TimeProvider?
         await transaction.CommitAsync(cancellationToken);
     }
 
-    internal static async Task WriteGdeltAsync(SqliteConnection db, SqliteTransaction transaction, string rawLine,
+    public static async Task WriteGdeltAsync(SqliteConnection db, SqliteTransaction transaction, string rawLine,
         string captureId, CancellationToken cancellationToken, DateTimeOffset? recordedAtUtc = null)
     {
         await using var command = db.CreateCommand();

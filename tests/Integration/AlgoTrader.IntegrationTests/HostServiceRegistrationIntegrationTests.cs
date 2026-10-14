@@ -55,6 +55,9 @@ public sealed class HostServiceRegistrationIntegrationTests
             Assert.That(module.PayloadSchema, Is.EqualTo(module.Name + expectedVersion));
         }
         Assert.That(File.Exists(database.DatabasePath), Is.True);
+        var databases = app.Services.GetRequiredService<AlgoTrader.Infrastructure.SpecialistDatabaseOptions>();
+        Assert.That(databases.Paths.Values.Distinct().Count(), Is.EqualTo(4));
+        Assert.That(databases.Paths.Values.All(File.Exists), Is.True);
         Assert.That(File.Exists(Path.Combine(Path.GetDirectoryName(database.DatabasePath)!, "algtrader-industrial.db")), Is.True);
     }
 }

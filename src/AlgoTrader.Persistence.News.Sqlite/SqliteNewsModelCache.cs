@@ -3,7 +3,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.Infrastructure;
 
-public sealed class SqliteNewsModelCache(string connectionString)
+public sealed class SqliteNewsModelCache(string connectionString) : AlgoTrader.Persistence.News.INewsModelCache
 {
     private const string Schema = """
         CREATE TABLE news_model_claims(cache_key TEXT PRIMARY KEY CHECK(LENGTH(cache_key)=64),created_ticks INTEGER NOT NULL);

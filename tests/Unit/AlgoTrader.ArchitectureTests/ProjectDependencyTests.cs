@@ -79,6 +79,24 @@ public sealed class ProjectDependencyTests
             .ToArray();
     }
 
+    [TestCase("Common")]
+    [TestCase("Macro")]
+    [TestCase("Equity")]
+    [TestCase("News")]
+    [TestCase("Risk")]
+    public void PersistenceModule_DoesNotReferenceStorageProviders(string module)
+    {
+        var directory = Path.Combine(RepositoryRoot, "src", "AlgoTrader.Persistence." + module);
+        var project = XDocument.Load(Path.Combine(directory, "AlgoTrader.Persistence." + module + ".csproj"));
+
+        Assert.That(project.Descendants("PackageReference"), Is.Empty);
+        Assert.That(project.Descendants("ProjectReference").Select(reference => (string?)reference.Attribute("Include")),
+            Has.None.Contains(".Sqlite"));
+        Assert.That(Directory.GetFiles(directory, "*.cs", SearchOption.AllDirectories)
+            .Where(path => !path.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar))
+            .Select(File.ReadAllText), Has.None.Contains("Microsoft.Data.Sqlite"));
+    }
+
     private static string FindRepositoryRoot()
     {
         for (DirectoryInfo? directory = new DirectoryInfo(AppContext.BaseDirectory);

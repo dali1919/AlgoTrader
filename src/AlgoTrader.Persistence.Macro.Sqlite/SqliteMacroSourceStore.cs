@@ -6,7 +6,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.Infrastructure;
 
-public sealed class SqliteMacroSourceStore(string connectionString, TimeProvider? clock = null) : IMacroVintageReader
+public sealed class SqliteMacroSourceStore(string connectionString, TimeProvider? clock = null) : AlgoTrader.Persistence.Macro.IMacroSourceStore
 {
     public Task InitializeAsync(CancellationToken cancellationToken) =>
         SqliteDataModelMigration.ApplyAsync(connectionString, "macro-sources", 1, MacroSourceSql.Schema, cancellationToken);

@@ -6,12 +6,12 @@ using AlgoTrader.Domain;
 
 namespace AlgoTrader.Infrastructure;
 
-public sealed class SecCorporateReportImporter(HttpClient http, string connectionString, SecSourceOptions options, DocumentTextStorageOptions? textStorageOptions = null)
+public sealed class SecCorporateReportImporter(HttpClient http, string connectionString, SecSourceOptions options, DocumentTextStorageOptions? textStorageOptions = null, AlgoTrader.Persistence.Equity.ICorporateReportStore? reports = null)
 {
     private static readonly SemaphoreSlim ImportGate = new(1, 1);
     private readonly SqliteDocumentIngestionStore _journal = new(connectionString);
     private readonly SqliteDocumentProvenanceStore _provenance = new(connectionString);
-    private readonly SqliteCorporateReportStore _reports = new(connectionString);
+    private readonly AlgoTrader.Persistence.Equity.ICorporateReportStore _reports = reports ?? new SqliteCorporateReportStore(connectionString);
     private readonly DocumentArchiveFetcher _fetcher = new(http, connectionString);
     private const string Coverage = "SEC recent submissions only; 10-K/10-Q/20-F/40-F and amendments; no global issuer coverage";
 

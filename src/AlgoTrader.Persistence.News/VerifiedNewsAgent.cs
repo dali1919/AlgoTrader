@@ -1,4 +1,5 @@
 using System.Text.Json;
+using AlgoTrader.Persistence.News;
 using AlgoTrader.Application;
 using AlgoTrader.Application.Ports;
 using AlgoTrader.DocumentProcessing;
@@ -8,7 +9,7 @@ using AlgoTrader.News;
 namespace AlgoTrader.Infrastructure;
 
 public sealed class VerifiedNewsAgent(INativeSourceVersionReader sources, IInputSnapshotStore snapshots, IAgentContractStore results,
-    INewsEvidenceModel model, IMonthlyDocumentQuota quota, SqliteNewsModelCache cache, NewsAgentOptions options) : INewsAgent
+    INewsEvidenceModel model, IMonthlyDocumentQuota quota, INewsModelCache cache, NewsAgentOptions options) : INewsAgent
 {
     public object Configuration => new
     {

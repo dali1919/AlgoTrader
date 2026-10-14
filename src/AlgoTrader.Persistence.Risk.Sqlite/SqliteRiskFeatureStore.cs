@@ -3,7 +3,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.Infrastructure;
 
-public sealed class SqliteRiskFeatureStore(string connectionString)
+public sealed class SqliteRiskFeatureStore(string connectionString) : AlgoTrader.Persistence.Risk.IRiskFeatureStore
 {
     private const string Schema = """
         CREATE TABLE risk_feature_versions(id TEXT PRIMARY KEY,snapshot_id TEXT NOT NULL REFERENCES analysis_workflows(id),

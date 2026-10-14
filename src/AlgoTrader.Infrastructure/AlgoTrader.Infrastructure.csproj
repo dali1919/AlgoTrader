@@ -9,4 +9,10 @@
     <ProjectReference Include="../AlgoTrader.News/AlgoTrader.News.csproj" />
     <ProjectReference Include="../AlgoTrader.Risk/AlgoTrader.Risk.csproj" />
 </ItemGroup>
+<ItemGroup>
+<ProjectReference Include="../AlgoTrader.Persistence.Macro.Sqlite/AlgoTrader.Persistence.Macro.Sqlite.csproj" />
+<ProjectReference Include="../AlgoTrader.Persistence.Equity.Sqlite/AlgoTrader.Persistence.Equity.Sqlite.csproj" />
+<ProjectReference Include="../AlgoTrader.Persistence.News.Sqlite/AlgoTrader.Persistence.News.Sqlite.csproj" />
+<ProjectReference Include="../AlgoTrader.Persistence.Risk.Sqlite/AlgoTrader.Persistence.Risk.Sqlite.csproj" />
+</ItemGroup>
 </Project>

@@ -1,4 +1,5 @@
 using System.Text.Json;
+using AlgoTrader.Persistence.Risk;
 using AlgoTrader.Application.Ports;
 using AlgoTrader.DocumentProcessing;
 using AlgoTrader.Domain;
@@ -7,7 +8,7 @@ using AlgoTrader.Risk;
 namespace AlgoTrader.Infrastructure;
 
 public sealed class VerifiedRiskAgent(INativeSourceVersionReader sources, IInputSnapshotStore snapshots, IAgentContractStore results,
-    RiskCalculationOptions options, SqliteRiskFeatureStore features) : IRiskAgent
+    RiskCalculationOptions options, IRiskFeatureStore features) : IRiskAgent
 {
     public object Configuration => new
     {

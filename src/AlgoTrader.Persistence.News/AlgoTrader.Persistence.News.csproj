@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+<ItemGroup>
+<ProjectReference Include="../AlgoTrader.Persistence.Common/AlgoTrader.Persistence.Common.csproj" />
+<ProjectReference Include="../AlgoTrader.News/AlgoTrader.News.csproj" />
+<ProjectReference Include="../AlgoTrader.DocumentProcessing/AlgoTrader.DocumentProcessing.csproj" />
+</ItemGroup>
+</Project>

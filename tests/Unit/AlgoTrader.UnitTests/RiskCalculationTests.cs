@@ -21,6 +21,41 @@ public sealed class RiskCalculationTests
     }
 
     [Test]
+    public void Calculate_ResultPayload_DeclaresExactReturnIntervalStartsAndCalculationPolicy()
+    {
+        var options = new RiskCalculationOptions(3, 252);
+        var result = RiskCalculator.Calculate([Series("A", [100, 110, 99, 108.9])], Start.AddDays(3), options);
+
+        using var payload = System.Text.Json.JsonDocument.Parse(System.Text.Json.JsonSerializer.Serialize(result));
+
+        Assert.That(payload.RootElement.TryGetProperty("IntervalStarts", out var starts), Is.True);
+        Assert.That(starts.GetArrayLength(), Is.EqualTo(3));
+        Assert.That(starts[0].GetDateTimeOffset(), Is.EqualTo(Start));
+        Assert.That(payload.RootElement.GetProperty("Options").GetProperty("Calendar").GetString(), Is.EqualTo(options.Calendar));
+        Assert.That(payload.RootElement.GetProperty("SampleCount").GetInt32(), Is.EqualTo(3));
+    }
+
+    [Test]
+    public void Calculate_MissingSession_UsesIdenticalAdjacentIntervalsAndKeepsMatrixPositiveSemidefinite()
+    {
+        var first = Series("A", [100, 110, 99, 108.9, 100, 105]);
+        var second = Series("B", [200, 210, 220, 200, 205, 220]);
+        second = second with { Observations = second.Observations.Where((_, index) => index != 2).ToArray() };
+        var third = Series("C", [50, 55, 58, 60, 57, 59]);
+
+        var result = RiskCalculator.Calculate([first, second, third], Start.AddDays(5), new(3));
+
+        Assert.That(result.Sessions, Is.EqualTo(new[] { Start.AddDays(1), Start.AddDays(4), Start.AddDays(5) }));
+        Assert.That(result.Warnings, Does.Contain("unaligned-return-intervals-excluded"));
+        var matrix = result.Correlations;
+        var ab = matrix[0][1]!.Value;
+        var ac = matrix[0][2]!.Value;
+        var bc = matrix[1][2]!.Value;
+        Assert.That(1 + 2 * ab * ac * bc - ab * ab - ac * ac - bc * bc, Is.GreaterThanOrEqualTo(-1e-10));
+        Assert.That(matrix[0][1], Is.EqualTo(matrix[1][0]));
+    }
+
+    [Test]
     public void Calculate_ConstantSeries_DoesNotInventCorrelation()
     {
         var result = RiskCalculator.Calculate([Series("A", [100, 100, 100, 100])], Start.AddDays(3), new(3));

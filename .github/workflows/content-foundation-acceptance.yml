@@ -20,3 +20,8 @@ jobs:
       - name: Specialist isolation
         if: always()
         run: dotnet test tests/Unit/AlgoTrader.ArchitectureTests/AlgoTrader.ArchitectureTests.csproj --configuration Release --no-build
+      - name: Native source API startup and restart
+        if: always()
+        run: |
+          dotnet build AlgoTrader.sln --configuration Debug --no-restore --warnaserror
+          python scripts/test-host-startup.py

@@ -1,6 +1,7 @@
 using System.IO.Compression;
 using System.Text;
 using System.Text.Json;
+using AlgoTrader.Domain;
 using AlgoTrader.DocumentProcessing;
 using AlgoTrader.Host.Controllers;
 using AlgoTrader.HostV6;
@@ -152,6 +153,115 @@ public sealed class ArchiveCorrectionsRegressionTests
         Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(1));
         command.CommandText = "PRAGMA foreign_key_check";
         Assert.That(await command.ExecuteScalarAsync(), Is.Null);
+    }
+
+    [TestCase(null)]
+    [TestCase("")]
+    [TestCase("  ")]
+    public void ExtractReadableText_EmptyHtml_ReturnsEmpty(string? html)
+    {
+        Assert.That(CommonCrawlWarcReader.ExtractReadableText(html!, 1000), Is.Empty);
+    }
+
+    [Test]
+    public void ExtractReadableText_HiddenNodesAndMainRole_RemovesChromeByStructure()
+    {
+        const string html = """
+            <div role="banner">Site banner</div><div role="main"><h1>Employment</h1>
+            <div hidden>Hidden text</div><p aria-hidden="TRUE">Hidden accessibility text</p>
+            <p>Visible economic analysis.</p><div role="contentinfo">Legal footer</div></div>
+            """;
+
+        Assert.That(CommonCrawlWarcReader.ExtractReadableText(html, 1000), Is.EqualTo("Employment Visible economic analysis."));
+    }
+
+    [Test]
+    public async Task ReplayAsync_LegacyWarcText_AppendsCleanVersionAndUpdatesProjectionWithoutNetworkOrEvidenceLoss()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(ArchiveCorrectionsRegressionTests));
+        const string url = "https://example.org/policy";
+        var at = new DateTimeOffset(2020, 1, 2, 0, 0, 0, TimeSpan.Zero);
+        var prose = string.Join(" ", Enumerable.Repeat("Monetary policy affects inflation and employment.", 4));
+        var raw = Encoding.UTF8.GetBytes("WARC/1.0\r\nWARC-Type: response\r\nWARC-Target-URI: " + url
+            + "\r\nWARC-Date: 2020-01-02T00:00:00Z\r\n\r\nHTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n"
+            + "<body><div role='navigation'>Skip to main content Facebook</div><main><p>" + prose + "</p></main></body>");
+        using var compressed = new MemoryStream();
+        using (var gzip = new GZipStream(compressed, CompressionMode.Compress, true))
+        {
+            gzip.Write(raw);
+        }
+        var bytes = compressed.ToArray();
+        const string file = "crawl-data/CC-MAIN-2020/policy.warc.gz";
+        const string source = "https://data.commoncrawl.org/" + file;
+        var handler = new DocumentIngestionResponseHandler([]);
+        using var http = new HttpClient(handler);
+        var adapter = CreateAdapter(http, database);
+        await adapter.InitializeAsync(CancellationToken.None);
+        var ingestion = new SqliteDocumentIngestionStore(database.ConnectionString);
+        var provenance = new SqliteDocumentProvenanceStore(database.ConnectionString);
+        var run = await ingestion.BeginRunAsync("commoncrawl", "extract", "{}", CancellationToken.None);
+        var attempt = await provenance.BeginAttemptAsync(source, "commoncrawl-warc-v2", DateTimeOffset.UtcNow, CancellationToken.None);
+        var item = await ingestion.BeginItemAsync(run, "cc-warc", source,
+            JsonSerializer.Serialize(new CrawlCapture(url, at, "CC-MAIN-2020", "digest", file, 100, bytes.Length)), CancellationToken.None);
+        var capture = new DocumentFetchCapture("legacy-warc", source, source, DateTimeOffset.UtcNow, 206,
+            "application/gzip", null, null, bytes, true, null);
+        await provenance.SaveCaptureAsync(capture, CancellationToken.None);
+        await ingestion.AttachCaptureAsync(item, capture.Id, CancellationToken.None);
+        var documentId = "cc:" + ContentFingerprint.ComputeSha256Hex(url + "|" + at.ToString("O"))[..32];
+        var dirtyText = "Skip to main content Facebook " + prose;
+        await new ArchiveDocumentProjectionStore(database.ConnectionString).SaveAsync(new(item, attempt, capture), documentId,
+            "commoncrawl-warc", url, at, dirtyText, "example.org", "commoncrawl-warc-v2", true, CancellationToken.None);
+        await ingestion.FinishRunAsync(run, CancellationToken.None);
+        var service = new DocumentIngestionReplayService(database.ConnectionString, adapter,
+            new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance));
+
+        var replay = await service.ReplayAsync(new(item, "cleanup-v3"), CancellationToken.None);
+        var repeated = await service.ReplayAsync(new(item, "cleanup-v3"), CancellationToken.None);
+
+        Assert.That(replay.Quarantined, Is.Zero);
+        Assert.That(repeated.Id, Is.EqualTo(replay.Id));
+        Assert.That(repeated.FinishedAt, Is.EqualTo(replay.FinishedAt));
+        Assert.That(handler.Requests, Is.Zero);
+        Assert.That((await provenance.GetCaptureAsync(capture.Id, CancellationToken.None))!.RawBytes, Is.EqualTo(bytes));
+        await using var db = await database.OpenConnectionAsync();
+        await using var command = db.CreateCommand();
+        command.CommandText = "SELECT text FROM historical_documents";
+        Assert.That(await command.ExecuteScalarAsync(), Is.EqualTo(prose));
+        command.CommandText = "SELECT text,extractor_version,content_hash FROM document_extraction_versions ORDER BY id";
+        await using var versions = await command.ExecuteReaderAsync();
+        Assert.That(await versions.ReadAsync(), Is.True);
+        Assert.That(versions.GetString(0), Is.EqualTo(dirtyText));
+        Assert.That(versions.GetString(1), Is.EqualTo("commoncrawl-warc-v2"));
+        Assert.That(versions.GetString(2), Is.EqualTo(ContentFingerprint.ComputeSha256Hex(dirtyText)));
+        Assert.That(await versions.ReadAsync(), Is.True);
+        Assert.That(versions.GetString(0), Is.EqualTo(prose));
+        Assert.That(versions.GetString(1), Is.EqualTo("commoncrawl-warc-v3"));
+        Assert.That(versions.GetString(2), Is.EqualTo(ContentFingerprint.ComputeSha256Hex(prose)));
+        Assert.That(await versions.ReadAsync(), Is.False);
+    }
+
+    [Test]
+    public async Task ImportGdeltDailyAsync_OutputWriteFailure_RollsBackVersionAndProjectionWhileRetainingRawCapture()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(ArchiveCorrectionsRegressionTests));
+        using var http = new HttpClient(new DocumentIngestionResponseHandler(CreateGdeltArchive()));
+        var adapter = CreateAdapter(http, database);
+        await adapter.InitializeAsync(CancellationToken.None);
+        await using var db = await database.OpenConnectionAsync();
+        await using var command = db.CreateCommand();
+        command.CommandText = "CREATE TRIGGER injected_output_failure BEFORE INSERT ON document_ingestion_outputs BEGIN SELECT RAISE(ABORT,'Injected output failure'); END";
+        await command.ExecuteNonQueryAsync();
+
+        var result = await adapter.ImportGdeltDailyAsync(new(new(2020, 1, 2), new(2020, 1, 2)), CancellationToken.None);
+
+        Assert.That(result.Imported, Is.Zero);
+        Assert.That(result.Errors, Has.Length.EqualTo(1));
+        command.CommandText = "SELECT COUNT(*) FROM historical_documents";
+        Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.Zero);
+        command.CommandText = "SELECT COUNT(*) FROM document_extraction_versions";
+        Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.Zero);
+        command.CommandText = "SELECT COUNT(*) FROM document_fetch_captures";
+        Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(1));
     }
 
     private static byte[] CreateGdeltArchive()

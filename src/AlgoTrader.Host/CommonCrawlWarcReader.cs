@@ -1,10 +1,10 @@
 using System.Globalization;
 using System.IO.Compression;
-using System.Net;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using AlgoTrader.Domain;
+using AlgoTrader.DocumentProcessing;
 using AlgoTrader.Infrastructure;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -13,7 +13,7 @@ namespace AlgoTrader.HostV6;
 
 public sealed class CommonCrawlWarcReader(HttpClient http, string connection, ILogger<CommonCrawlWarcReader> logger)
 {
-    internal const string ExtractorVersion = "commoncrawl-warc-v2";
+    internal const string ExtractorVersion = "commoncrawl-warc-v3";
     private readonly SqliteDocumentIngestionStore _ingestion = new(connection);
     private readonly DocumentArchiveFetcher _fetcher = new(http, connection);
     private readonly HistoricalDocumentAdapters _adapter = new(http, connection, NullLogger<HistoricalDocumentAdapters>.Instance);
@@ -190,11 +190,7 @@ public sealed class CommonCrawlWarcReader(HttpClient http, string connection, IL
             throw new ArgumentOutOfRangeException(nameof(maxChars));
         }
 
-        html = Regex.Replace(html, @"(?is)<(script|style|noscript|svg|nav|footer|header)[^>]*>.*?</\1>", " ", RegexOptions.None, TimeSpan.FromSeconds(2));
-        html = Regex.Replace(html, @"(?is)<[^>]+>", " ", RegexOptions.None, TimeSpan.FromSeconds(2));
-        html = WebUtility.HtmlDecode(html);
-        html = Regex.Replace(html, @"\s+", " ", RegexOptions.None, TimeSpan.FromSeconds(2)).Trim();
-        return html.Length > maxChars ? html[..maxChars] : html;
+        var text = ArticleHtmlTextExtractor.ExtractText(html);
+        return text.Length > maxChars ? text[..maxChars] : text;
     }
 }
-

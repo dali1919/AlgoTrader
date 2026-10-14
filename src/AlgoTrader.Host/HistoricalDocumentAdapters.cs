@@ -11,7 +11,7 @@ namespace AlgoTrader.HostV6;
 
 public sealed class HistoricalDocumentAdapters(HttpClient http, string connection, ILogger<HistoricalDocumentAdapters> logger)
 {
-    internal const string GdeltExtractor = "gdelt-v1-journal-v2";
+    internal const string GdeltExtractor = "gdelt-v1-journal-v3";
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly SqliteDocumentIngestionStore _ingestion = new(connection);
     private readonly DocumentArchiveFetcher _fetcher = new(http, connection);
@@ -134,7 +134,7 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
                 {
                     ItemId = rowItem
                 }, columns[0], "gdelt-events",
-                    source.AbsoluteUri, availableAt, text[..Math.Min(text.Length, 4000)], "GDELT", GdeltExtractor, false, cancellationToken);
+                    source.AbsoluteUri, availableAt, text[..Math.Min(text.Length, 4000)], "GDELT", GdeltExtractor, true, cancellationToken);
             }
             catch (InvalidDataException exception)
             {
@@ -184,7 +184,7 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
         await db.OpenAsync(cancellationToken);
         HistoricalDocumentResearchSql.RegisterTimestampFunctions(db);
         await using var command = db.CreateCommand();
-        command.CommandText = HistoricalDocumentResearchSql.ReadHistoricalDocumentsSql;
+        command.CommandText = HistoricalDocumentResearchSql.ReadHistoricalDocumentsWithKindSql;
         command.Parameters.AddWithValue("$asof", asOf.UtcTicks);
         command.Parameters.AddWithValue("$limit", Math.Clamp(limit, 1, 10000));
         var list = new List<ResearchDocument>();
@@ -192,7 +192,8 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
         while (await reader.ReadAsync(cancellationToken))
         {
             list.Add(new(reader.GetString(0), reader.GetString(1), DateTimeOffset.Parse(reader.GetString(2), CultureInfo.InvariantCulture),
-                DateTimeOffset.Parse(reader.GetString(3), CultureInfo.InvariantCulture), reader.GetString(4), reader.GetString(5), false));
+                DateTimeOffset.Parse(reader.GetString(3), CultureInfo.InvariantCulture), reader.GetString(4), reader.GetString(5), false,
+                Kind: reader.GetString(6)));
         }
         return list.ToArray();
     }

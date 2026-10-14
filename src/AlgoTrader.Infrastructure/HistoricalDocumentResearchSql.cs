@@ -10,7 +10,9 @@ public static class HistoricalDocumentResearchSql
     public const string HistoricalDocumentsSql = """
         SELECT v.document_id || ':extraction:' || v.id AS id, v.source_url,
             v.published_at, v.first_available_at AS available_at,
-            v.text, v.publisher, 'article' AS kind, '[]' AS symbols_json, '[]' AS claims_json
+            v.text, v.publisher,
+            CASE WHEN v.document_type = 'gdelt-metadata' OR v.provider = 'gdelt-events' THEN 'gdelt-metadata' ELSE 'article' END AS kind,
+            '[]' AS symbols_json, '[]' AS claims_json
         FROM document_extraction_versions v
         WHERE v.extraction_status = 'complete' AND utc_ticks(v.first_available_at) >= utc_ticks(v.captured_at)
         UNION ALL
@@ -51,6 +53,18 @@ public static class HistoricalDocumentResearchSql
         """ + HistoricalDocumentsSql + """
         )
         SELECT id, source_url, published_at, available_at, text, publisher
+        FROM docs
+        WHERE utc_ticks(available_at) <= $asof AND utc_ticks(published_at) <= utc_ticks(available_at)
+            AND LENGTH(TRIM(text)) > 0
+        ORDER BY utc_ticks(available_at) DESC, id
+        LIMIT $limit;
+        """;
+
+    public const string ReadHistoricalDocumentsWithKindSql = """
+        WITH docs AS (
+        """ + HistoricalDocumentsSql + """
+        )
+        SELECT id, source_url, published_at, available_at, text, publisher, kind
         FROM docs
         WHERE utc_ticks(available_at) <= $asof AND utc_ticks(published_at) <= utc_ticks(available_at)
             AND LENGTH(TRIM(text)) > 0

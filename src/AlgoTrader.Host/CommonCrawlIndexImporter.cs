@@ -17,10 +17,10 @@ public sealed class CommonCrawlIndexImporter(HttpClient http, string connection)
 
     public async Task<CrawlCapture[]> FindAsync(CrawlLookupRequest request, CancellationToken cancellationToken)
     {
-        if (!Uri.TryCreate(request.Url, UriKind.Absolute, out var target) || target.Scheme != "https" || target.UserInfo.Length != 0
-            || request.MaxIndexes is < 1 or > 12 || target.Host is "localhost" or "127.0.0.1")
+        if (!Uri.TryCreate(request.Url, UriKind.Absolute, out var target) || target.Scheme is not ("http" or "https") || target.UserInfo.Length != 0
+            || request.MaxIndexes is < 1 or > 12 || target.IsLoopback)
         {
-            throw new ArgumentException("An external HTTPS URL and 1-12 indexes are required");
+            throw new ArgumentException("An external HTTP or HTTPS URL and 1-12 indexes are required");
         }
         var runId = await _ingestion.BeginRunAsync("commoncrawl", "lookup", JsonSerializer.Serialize(request), cancellationToken);
         var collection = await _fetcher.FetchAsync(runId, "cc-collections", "https://index.commoncrawl.org/collinfo.json",

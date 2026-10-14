@@ -36,7 +36,8 @@ public sealed class GdeltDailyFormatRegressionTests
         Assert.That(first.Errors, Is.Empty);
         var documents = await adapter.ReadDocumentsAsync(new(2025, 1, 7, 0, 0, 0, TimeSpan.Zero), 10, CancellationToken.None);
         Assert.That(documents, Has.Length.EqualTo(2));
-        var document = documents.Single(row => row.Id == "1218993682");
+        var document = documents.Single(row => row.Id.StartsWith("1218993682:extraction:", StringComparison.Ordinal));
+        Assert.That(document.Kind, Is.EqualTo("gdelt-metadata"));
         Assert.That(document.Url, Is.EqualTo(FirstRow.Split('\t')[57]));
         Assert.That(document.Text, Is.EqualTo("actor1: actor2:CHINA event_code:051 goldstein:3.4 mentions:12 tone:5.90277777777778"));
         Assert.That(document.FirstSeenAt, Is.EqualTo(new DateTimeOffset(2025, 1, 7, 0, 0, 0, TimeSpan.Zero).AddTicks(-1)));
@@ -159,4 +160,3 @@ public sealed class GdeltDailyFormatRegressionTests
         return output.ToArray();
     }
 }
-

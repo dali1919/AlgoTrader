@@ -55,7 +55,7 @@ public sealed class CommonCrawlIndexProvenanceTests
         Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(missing ? 1 : 2));
         command.CommandText = "SELECT COUNT(*) FROM document_ingestion_run_results";
         Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(1));
-        Assert.ThrowsAsync<ArgumentException>(() => adapter.FindCommonCrawlCapturesAsync(new("http://example.org"), CancellationToken.None));
+        Assert.ThrowsAsync<ArgumentException>(() => adapter.FindCommonCrawlCapturesAsync(new("file:///tmp/article"), CancellationToken.None));
         var ingestion = new SqliteDocumentIngestionStore(database.ConnectionString);
         var run = (await ingestion.ReadRunsAsync(1, CancellationToken.None)).Single();
         var items = await ingestion.ReadItemsAsync(run.Id, false, 20, CancellationToken.None);

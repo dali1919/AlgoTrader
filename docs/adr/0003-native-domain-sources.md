@@ -4,7 +4,7 @@ Status: PR B, following ADR 0002. No specialist analysis worker is enabled by th
 
 ## Persistence and ownership
 
-The existing industrial SQLite database remains the physical database. Each domain has its own immutable source model and Application reader port:
+The existing industrial SQLite database remains the physical database. SEC text writes honor the existing `DocumentContent:EnableExternalTextWrites` and storage profile; payload writes remain disabled by default. Each domain has its own immutable source model and Application reader port:
 
 | Consumer | Native source | Reader |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ The adapter uses official submissions and companyfacts JSON plus the official pr
 
 Freeze an `AnalysisContext` before a specialist consumes inputs. The snapshot verifies native identities, hashes, scope and temporal bounds, then registers the workflow and immutable manifest in one transaction. Reusing its request key with different inputs is rejected. Reads and retries use the frozen versions, never a current projection. Native-source analysis results must reference a previously frozen matching context; legacy result contracts remain readable for compatibility.
 
-The snapshot validator rejects metadata-only GDELT documents, partial/unsealed text, unknown versions, falsely declared availability dates and future observations. News verification also checks the exact event row against its retained ZIP capture. Market verification requires the actual catalog/provider mapping. A derived specialist result can be computed after the analysis cutoff. It is usable by aggregation only with a matching verified frozen context; its computation timestamp is preserved but is not treated as a new external observation. The aggregation contract remains separate from domain storage; specialist results continue to carry evidence and explicit completeness states.
+The snapshot validator rejects metadata-only GDELT documents, partial/unsealed text, unknown versions, falsely declared availability dates and future observations. News verification also checks the exact event row against its retained ZIP capture, scanning a shared capture once per freeze and keeping only requested row hashes. Market verification requires the actual catalog/provider mapping. A derived specialist result can be computed after the analysis cutoff. It is usable by aggregation only with a matching verified frozen context; its computation timestamp is preserved but is not treated as a new external observation. The aggregation contract remains separate from domain storage; specialist results continue to carry evidence and explicit completeness states.
 
 ## Operational validation
 

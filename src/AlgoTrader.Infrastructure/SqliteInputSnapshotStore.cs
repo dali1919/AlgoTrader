@@ -43,9 +43,12 @@ public sealed class SqliteInputSnapshotStore(string connectionString) : IInputSn
                 return snapshot;
             }
         }
+        // Keep only requested event hashes and reuse proof within this transaction, never across freezes.
+        var archiveProofs = new Dictionary<string, (DateTimeOffset CapturedAt, HashSet<string> Rows)>(StringComparer.Ordinal);
+        var wantedNewsVersions = canonical.Inputs.Where(input => input.Family == "news-event").Select(input => input.VersionId).ToHashSet(StringComparer.Ordinal);
         foreach (var input in canonical.Inputs)
         {
-            await NativeSourceVerifier.VerifyAsync(db, transaction, connectionString, canonical, input, cancellationToken);
+            await NativeSourceVerifier.VerifyAsync(db, transaction, connectionString, canonical, input, cancellationToken, archiveProofs, wantedNewsVersions);
         }
         var now = DateTimeOffset.UtcNow;
         command.CommandText = "INSERT INTO analysis_workflows VALUES($id,$json,$hash,$now) ON CONFLICT(id) DO NOTHING";

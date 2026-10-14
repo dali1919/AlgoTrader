@@ -6,7 +6,7 @@ using AlgoTrader.Domain;
 
 namespace AlgoTrader.Infrastructure;
 
-public sealed class SecCorporateReportImporter(HttpClient http, string connectionString, SecSourceOptions options)
+public sealed class SecCorporateReportImporter(HttpClient http, string connectionString, SecSourceOptions options, DocumentTextStorageOptions? textStorageOptions = null)
 {
     private static readonly SemaphoreSlim ImportGate = new(1, 1);
     private readonly SqliteDocumentIngestionStore _journal = new(connectionString);
@@ -86,7 +86,7 @@ public sealed class SecCorporateReportImporter(HttpClient http, string connectio
                             }
                             var textComplete = !string.IsNullOrWhiteSpace(text) && !manifest.Truncated && manifest.OcrPendingPages == 0 && manifest.FailedPages == 0;
                             var version = await OfficialFilingDocumentWriter.SaveAsync(connectionString, input, filing, text, manifest,
-                                textComplete ? "complete" : "partial", cancellationToken);
+                                textComplete ? "complete" : "partial", cancellationToken, textStorageOptions);
                             var status = textComplete && financialFacts.Length > 0 ? "complete" : "partial";
                             var id = ContentFingerprint.ComputeSha256Hex(JsonSerializer.Serialize(new
                             {

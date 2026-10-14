@@ -9,7 +9,8 @@ namespace AlgoTrader.Infrastructure;
 internal static class NativeSourceVerifier
 {
     internal static async Task VerifyAsync(SqliteConnection db, SqliteTransaction transaction, string connectionString,
-        AnalysisContext context, AnalysisDataReference input, CancellationToken cancellationToken)
+        AnalysisContext context, AnalysisDataReference input, CancellationToken cancellationToken,
+        Dictionary<string, (DateTimeOffset CapturedAt, HashSet<string> Rows)> archiveProofs, HashSet<string> wantedNewsVersions)
     {
         if (input.Family != "news-event")
         {
@@ -37,9 +38,17 @@ internal static class NativeSourceVerifier
                 || input.ContentHash != reader.GetString(1) || input.AvailableAtUtc.UtcTicks != reader.GetInt64(2)
                 || source.AvailableAtUtc.UtcTicks != reader.GetInt64(2) || source.RecordedAtUtc.UtcTicks != reader.GetInt64(3)
                 || reader.GetInt64(2) > context.AsOfUtc.UtcTicks
-                || context.TemporalMode == "StrictObservedAsOf" && reader.GetInt64(3) > context.AsOfUtc.UtcTicks)
+                || context.TemporalMode == "StrictObservedAsOf" && Math.Max(reader.GetInt64(3), source.CapturedAtUtc.UtcTicks) > context.AsOfUtc.UtcTicks)
             {
                 throw new ArgumentException("Native news input differs from its declared hash, availability or temporal mode.");
+            }
+            if (archiveProofs.TryGetValue(source.CaptureId, out var proof))
+            {
+                if (proof.CapturedAt != source.CapturedAtUtc || !proof.Rows.Contains(source.VersionId))
+                {
+                    throw new ArgumentException("Native event differs from its verified archive capture.");
+                }
+                return;
             }
             var capture = await new SqliteDocumentProvenanceStore(connectionString).GetCaptureAsync(source.CaptureId, cancellationToken);
             if (capture is not { RawComplete: true, RawBytes: not null, Error: null } || capture.CapturedAt != source.CapturedAtUtc
@@ -55,7 +64,8 @@ internal static class NativeSourceVerifier
                 throw new ArgumentException("Native event archive is unavailable or outside the source profile.");
             }
             await using var stream = entry.Open();
-            using var rows = new StreamReader(stream);
+            using var rows = new StreamReader(stream, new System.Text.UTF8Encoding(false, true));
+            var present = new HashSet<string>(StringComparer.Ordinal);
             for (var ordinal = 0; ordinal < 100000; ordinal++)
             {
                 var line = await rows.ReadLineAsync(cancellationToken);
@@ -67,12 +77,18 @@ internal static class NativeSourceVerifier
                 {
                     throw new ArgumentException("Native event archive contains an oversized row.");
                 }
-                if (line == source.RawLine)
+                var version = ContentFingerprint.ComputeSha256Hex(line);
+                if (wantedNewsVersions.Contains(version))
                 {
-                    return;
+                    present.Add(version);
                 }
             }
-            throw new ArgumentException("Native event row is absent from its retained archive.");
+            archiveProofs.Add(source.CaptureId, (capture.CapturedAt, present));
+            if (!present.Contains(source.VersionId))
+            {
+                throw new ArgumentException("Native event row is absent from its retained archive.");
+            }
+            return;
         }
         throw new ArgumentException("Unsupported verified source family.");
     }

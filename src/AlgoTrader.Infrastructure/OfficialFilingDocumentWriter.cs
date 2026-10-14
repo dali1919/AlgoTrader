@@ -7,7 +7,7 @@ namespace AlgoTrader.Infrastructure;
 internal static class OfficialFilingDocumentWriter
 {
     internal static async Task<string> SaveAsync(string connectionString, DocumentArchiveInput input, SecFilingDescriptor filing,
-        string text, DocumentExtractionManifest manifest, string status, CancellationToken cancellationToken)
+        string text, DocumentExtractionManifest manifest, string status, CancellationToken cancellationToken, DocumentTextStorageOptions? storageOptions = null)
     {
         var documentId = "sec:" + filing.IssuerCik + ":" + filing.Accession;
         await using var db = new SqliteConnection(new SqliteConnectionStringBuilder(connectionString) { ForeignKeys = true }.ToString());
@@ -27,7 +27,7 @@ internal static class OfficialFilingDocumentWriter
         var version = await DocumentVersionWriter.AppendAsync(db, transaction, documentId, filing.PrimaryUrl, filing.PublishedAtUtc,
             filing.PublishedAtUtc, text, "financial-report", status, "sec-full-v1", input.Capture.Id, input.AttemptId,
             "official-filing-reconstruction", filing.PublicationBasis, input.Capture.Id, cancellationToken, "SEC", "SEC",
-            new DocumentTextStorageOptions { EnableExternalTextWrites = true }, manifest);
+            storageOptions, manifest);
         await SqliteDocumentProvenanceStore.CompleteInTransactionAsync(db, transaction,
             new(input.AttemptId, input.Capture.Id, DateTimeOffset.UtcNow, status, status == "complete" ? null : "IncompleteFilingExtraction", version), cancellationToken);
         await SqliteDocumentIngestionStore.CompleteInTransactionAsync(db, transaction, input.ItemId, "accepted", null, cancellationToken, documentId, version);

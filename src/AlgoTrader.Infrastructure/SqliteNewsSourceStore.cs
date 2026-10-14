@@ -37,6 +37,10 @@ public sealed class SqliteNewsSourceStore(string connectionString, TimeProvider?
         {
             RecordedAtUtc = (recordedAtUtc ?? DateTimeOffset.UtcNow).ToUniversalTime()
         };
+        if (source.CapturedAtUtc > source.RecordedAtUtc)
+        {
+            throw new ArgumentException("GDELT capture cannot occur after its local observation.");
+        }
         var json = JsonSerializer.Serialize(source);
         command.CommandText = "INSERT INTO news_event_versions VALUES($id,$event,$capture,$available,$observed,$json,$hash) ON CONFLICT(id) DO NOTHING";
         command.Parameters.AddWithValue("$id", source.VersionId);

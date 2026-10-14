@@ -9,8 +9,9 @@ namespace AlgoTrader.IntegrationTests;
 
 public sealed class SecCorporateImportTests
 {
-    [Test]
-    public async Task ImportAsync_OfficialReport_PersistsFullTextNativeFactsAndCachesSharedReport()
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task ImportAsync_OfficialReport_PersistsFullTextNativeFactsAndCachesSharedReport(bool externalStorage)
     {
         await using var database = SqliteTestDatabase.Create(nameof(SecCorporateImportTests));
         var reportRequests = 0;
@@ -33,7 +34,8 @@ public sealed class SecCorporateImportTests
         var source = new SqliteCorporateReportStore(database.ConnectionString);
         await source.InitializeAsync(CancellationToken.None);
         var importer = new SecCorporateReportImporter(http, database.ConnectionString,
-            new SecSourceOptions { ContactUserAgent = "AlgoTrader/1.0 research@example.org" });
+            new SecSourceOptions { ContactUserAgent = "AlgoTrader/1.0 research@example.org" },
+            new DocumentTextStorageOptions { EnableExternalTextWrites = externalStorage });
 
         var imported = await importer.ImportAsync("0000320193", CancellationToken.None);
         var replayed = await importer.ImportAsync("0000320193", CancellationToken.None);
@@ -43,7 +45,7 @@ public sealed class SecCorporateImportTests
         Assert.That(imported.Reports[0].Facts.Single().Value, Is.EqualTo(1000));
         Assert.That(imported.Reports[0].Facts.Single().Unit, Is.EqualTo("USD"));
         Assert.That((await new VerifiedDocumentContentReader(database.ConnectionString).GetDescriptorAsync(imported.Reports[0].TextVersionId, CancellationToken.None)).StorageMode,
-            Is.EqualTo("inline"));
+            Is.EqualTo(externalStorage ? "external" : "inline"));
         Assert.That(await new VerifiedDocumentContentReader(database.ConnectionString).ReadTextAsync(imported.Reports[0].TextVersionId, CancellationToken.None), Does.EndWith("FINAL_FINANCIAL_TABLE"));
         Assert.That(reportRequests, Is.EqualTo(1));
         Assert.That(replayed.Reports[0].Id, Is.EqualTo(imported.Reports[0].Id));

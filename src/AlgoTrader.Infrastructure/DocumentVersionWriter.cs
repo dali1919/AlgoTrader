@@ -39,7 +39,18 @@ public static class DocumentVersionWriter
             if (await reader.ReadAsync(cancellationToken))
             {
                 priorVersion = reader.GetInt64(0);
-                if (!reader.IsDBNull(1) && reader.GetString(1) == identity)
+                var replayIdentity = identity;
+                if (extractionManifest is null && availabilityBasis == "cached-reprocessing")
+                {
+                    var priorManifest = await new SqliteDocumentManifestReader(db.ConnectionString).ReadManifestAsync(
+                        documentId + ":extraction:" + priorVersion.Value, cancellationToken);
+                    if (priorManifest is not null)
+                    {
+                        // A 304 carries no new extraction profile; compare against the retained source manifest.
+                        replayIdentity = ContentFingerprint.ComputeSha256Hex(identityJson + "|manifest:" + JsonSerializer.Serialize(priorManifest));
+                    }
+                }
+                if (!reader.IsDBNull(1) && reader.GetString(1) == replayIdentity)
                 {
                     if (extractionManifest is not null)
                     {

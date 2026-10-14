@@ -206,7 +206,7 @@ internal static class HostServiceRegistration
         builder.Services.AddHttpClient("sec-sources", client => client.Timeout = TimeSpan.FromMinutes(2))
             .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
         builder.Services.AddSingleton(serviceProvider => new SecCorporateReportImporter(
-            serviceProvider.GetRequiredService<IHttpClientFactory>().CreateClient("sec-sources"), industrialConnection, secOptions));
+            serviceProvider.GetRequiredService<IHttpClientFactory>().CreateClient("sec-sources"), industrialConnection, secOptions, serviceProvider.GetRequiredService<DocumentTextStorageOptions>()));
         var databaseConnection = $"Data Source={settings.DatabasePath}";
         builder.Services.AddSingleton(
             new MonthlyDocumentQuota(databaseConnection, filterOptions));

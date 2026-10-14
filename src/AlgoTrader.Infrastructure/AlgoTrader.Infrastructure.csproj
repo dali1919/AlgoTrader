@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
 <ItemGroup><ProjectReference Include="../AlgoTrader.Domain/AlgoTrader.Domain.csproj" /><ProjectReference Include="../AlgoTrader.Application/AlgoTrader.Application.csproj" /><ProjectReference Include="../AlgoTrader.HistoricalIntelligence/AlgoTrader.HistoricalIntelligence.csproj" /></ItemGroup>
-<ItemGroup><PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" /><PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.11" /><PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.11" PrivateAssets="all" /><PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" /><PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="8.0.11" /><PackageReference Include="PdfPig" Version="0.1.16" /></ItemGroup>
+<ItemGroup><PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" /><PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="8.0.11" /><PackageReference Include="PdfPig" Version="0.1.16" /></ItemGroup>
 
 <ItemGroup>
     <ProjectReference Include="../AlgoTrader.Macro/AlgoTrader.Macro.csproj" />
@@ -10,9 +10,9 @@
     <ProjectReference Include="../AlgoTrader.Risk/AlgoTrader.Risk.csproj" />
 </ItemGroup>
 <ItemGroup>
-<ProjectReference Include="../AlgoTrader.Persistence.Macro.Sqlite/AlgoTrader.Persistence.Macro.Sqlite.csproj" />
-<ProjectReference Include="../AlgoTrader.Persistence.Equity.Sqlite/AlgoTrader.Persistence.Equity.Sqlite.csproj" />
-<ProjectReference Include="../AlgoTrader.Persistence.News.Sqlite/AlgoTrader.Persistence.News.Sqlite.csproj" />
-<ProjectReference Include="../AlgoTrader.Persistence.Risk.Sqlite/AlgoTrader.Persistence.Risk.Sqlite.csproj" />
+<ProjectReference Include="../AlgoTrader.Persistence.Macro/AlgoTrader.Persistence.Macro.csproj" />
+<ProjectReference Include="../AlgoTrader.Persistence.Equity/AlgoTrader.Persistence.Equity.csproj" />
+<ProjectReference Include="../AlgoTrader.Persistence.News/AlgoTrader.Persistence.News.csproj" />
+<ProjectReference Include="../AlgoTrader.Persistence.Risk/AlgoTrader.Persistence.Risk.csproj" />
 </ItemGroup>
 </Project>

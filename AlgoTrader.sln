@@ -106,6 +106,16 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlgoTrader.Persistence.News
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlgoTrader.Persistence.Risk.Sqlite", "src\AlgoTrader.Persistence.Risk.Sqlite\AlgoTrader.Persistence.Risk.Sqlite.csproj", "{158062DA-BC39-49D0-967E-29518C27D0EC}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlgoTrader.Persistence.Historical.Sqlite", "src\AlgoTrader.Persistence.Historical.Sqlite\AlgoTrader.Persistence.Historical.Sqlite.csproj", "{47B64DF4-AAC4-4DA1-B8EA-E97CDD3D4622}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlgoTrader.Persistence.Research.Sqlite", "src\AlgoTrader.Persistence.Research.Sqlite\AlgoTrader.Persistence.Research.Sqlite.csproj", "{F232D5A3-8011-48B2-AC30-D9C92BF7FEE8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlgoTrader.Persistence.Trading.Sqlite", "src\AlgoTrader.Persistence.Trading.Sqlite\AlgoTrader.Persistence.Trading.Sqlite.csproj", "{7E3EEA26-ECFC-4CA3-A88D-8B4021ADBB77}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlgoTrader.Persistence.Sqlite", "src\AlgoTrader.Persistence.Sqlite\AlgoTrader.Persistence.Sqlite.csproj", "{141002D5-2646-493C-A743-A1F535087E0F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlgoTrader.Ingestion.Sqlite", "src\AlgoTrader.Ingestion.Sqlite\AlgoTrader.Ingestion.Sqlite.csproj", "{E39DFB35-B53A-4139-8055-D94A5516D4E5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -116,6 +126,26 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{47B64DF4-AAC4-4DA1-B8EA-E97CDD3D4622}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{47B64DF4-AAC4-4DA1-B8EA-E97CDD3D4622}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{47B64DF4-AAC4-4DA1-B8EA-E97CDD3D4622}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{47B64DF4-AAC4-4DA1-B8EA-E97CDD3D4622}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F232D5A3-8011-48B2-AC30-D9C92BF7FEE8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F232D5A3-8011-48B2-AC30-D9C92BF7FEE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F232D5A3-8011-48B2-AC30-D9C92BF7FEE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F232D5A3-8011-48B2-AC30-D9C92BF7FEE8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7E3EEA26-ECFC-4CA3-A88D-8B4021ADBB77}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7E3EEA26-ECFC-4CA3-A88D-8B4021ADBB77}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7E3EEA26-ECFC-4CA3-A88D-8B4021ADBB77}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7E3EEA26-ECFC-4CA3-A88D-8B4021ADBB77}.Release|Any CPU.Build.0 = Release|Any CPU
+		{141002D5-2646-493C-A743-A1F535087E0F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{141002D5-2646-493C-A743-A1F535087E0F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{141002D5-2646-493C-A743-A1F535087E0F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{141002D5-2646-493C-A743-A1F535087E0F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E39DFB35-B53A-4139-8055-D94A5516D4E5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E39DFB35-B53A-4139-8055-D94A5516D4E5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E39DFB35-B53A-4139-8055-D94A5516D4E5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E39DFB35-B53A-4139-8055-D94A5516D4E5}.Release|Any CPU.Build.0 = Release|Any CPU
 		{9DC02A7A-4947-55BB-BD5F-2294F2B3C4BB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{9DC02A7A-4947-55BB-BD5F-2294F2B3C4BB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9DC02A7A-4947-55BB-BD5F-2294F2B3C4BB}.Debug|x64.ActiveCfg = Debug|Any CPU

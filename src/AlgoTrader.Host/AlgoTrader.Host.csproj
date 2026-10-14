@@ -9,6 +9,11 @@
     <ProjectReference Include="../AlgoTrader.Aggregation/AlgoTrader.Aggregation.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="../AlgoTrader.Persistence.Historical.Sqlite/AlgoTrader.Persistence.Historical.Sqlite.csproj" />
+    <ProjectReference Include="../AlgoTrader.Persistence.Research.Sqlite/AlgoTrader.Persistence.Research.Sqlite.csproj" />
+    <ProjectReference Include="../AlgoTrader.Persistence.Trading.Sqlite/AlgoTrader.Persistence.Trading.Sqlite.csproj" />
+    <ProjectReference Include="../AlgoTrader.Persistence.Sqlite/AlgoTrader.Persistence.Sqlite.csproj" />
+    <ProjectReference Include="../AlgoTrader.Ingestion.Sqlite/AlgoTrader.Ingestion.Sqlite.csproj" />
     <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
     <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
     <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />

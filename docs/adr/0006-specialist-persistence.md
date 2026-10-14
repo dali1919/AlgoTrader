@@ -8,7 +8,12 @@ The former industrial database mixed macro vintages, official filings, news capt
 - `AlgoTrader.Persistence.Macro`, `.Equity`, `.News`, `.Risk`: provider-independent source/write contracts and typed persistence scopes. News and Risk execution depend on cache/feature interfaces.
 - `AlgoTrader.Persistence.Macro.Sqlite`, `.Equity.Sqlite`, `.News.Sqlite`, `.Risk.Sqlite`: the corresponding concrete source stores. Risk owns market revisions, instrument/catalog mappings and calendars.
 - `AlgoTrader.Persistence.Sqlite.Common`: immutable contracts/snapshots, raw captures, extraction versions, manifests, payload codecs and checksum-guarded migrations.
-- `Infrastructure`: provider composition and source-proof verification. It references the adapters; adapters never reference Infrastructure or another domain's adapter. Existing public namespaces are preserved for source compatibility.
+- `AlgoTrader.Persistence.Historical.Sqlite`: historical documents, projections, event evidence and training datasets. It reuses documentary and News/Risk adapters to verify retained evidence.
+- `AlgoTrader.Persistence.Research.Sqlite`: shared research budget, document quota and extraction cache.
+- `AlgoTrader.Persistence.Trading.Sqlite`: EF trading entities, repository, bootstrap, health check and outbox dispatcher.
+- `AlgoTrader.Persistence.Sqlite`: concrete provider composition, specialist routing readers, source-proof verification and legacy specialist migration. The host references and registers this adapter.
+- `AlgoTrader.Ingestion.Sqlite`: archive/SEC ingestion coordination that uses concrete transactional persistence; it reuses the general infrastructure PDF extractor.
+- `Infrastructure`: HTTP, extraction and analysis services. It has no SQLite/EF packages or references to storage adapters. Existing public namespaces are preserved for source compatibility; assembly/project ownership determines the dependency boundary.
 
 The host registers `ISpecialistPersistenceProvider` through dependency injection with `TryAddSingleton`. A different implementation can be registered before host composition. Every perimeter consumes contracts resolved for its explicit `PersistenceDomain`; no SQLite connection or transaction appears in the five provider-independent persistence projects. SQLite remains the implemented adapter. An unregistered provider name fails explicitly.
 
@@ -41,6 +46,6 @@ An integrity check and foreign-key check must pass before each file is published
 
 ## Verification
 
-The integration suite covers distinct databases, local source/snapshot/result writes, immutable request keys, restart replay, retained vintage identity/timestamps and idempotent legacy copying. Architecture tests reject storage driver dependencies in provider-independent projects. Existing native-source, corruption, as-of, extraction, agent, host startup/restart and coverage gates remain enabled.
+The integration suite covers distinct databases, local source/snapshot/result writes, immutable request keys, restart replay, retained vintage identity/timestamps and idempotent legacy copying. Architecture tests reject storage driver dependencies in provider-independent projects and reject SQLite/EF source imports, provider packages and adapter project references in general Infrastructure. Existing native-source, corruption, as-of, extraction, agent, host startup/restart and coverage gates remain enabled. This additional assembly separation changes neither database paths nor schema/migration behavior.
 
 Local validation also covers Release/Debug builds with warnings as errors, startup/restart and bounded logging, the full integration/unit/architecture suites, and the ingestion suite under UTC. This sandbox's VSTest host fails while reading virtual process metadata; tests are executed with NUnit's assembly runner and the installed framework versions instead. The repository's normal CI test and coverage gates are unchanged and must run on the published PR.

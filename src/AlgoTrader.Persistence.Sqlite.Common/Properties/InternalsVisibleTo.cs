@@ -6,3 +6,6 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("AlgoTrader.Persistence.Equity.Sqlite")]
 [assembly: InternalsVisibleTo("AlgoTrader.Persistence.News.Sqlite")]
 [assembly: InternalsVisibleTo("AlgoTrader.Persistence.Risk.Sqlite")]
+[assembly: InternalsVisibleTo("AlgoTrader.Persistence.Historical.Sqlite")]
+[assembly: InternalsVisibleTo("AlgoTrader.Persistence.Sqlite")]
+[assembly: InternalsVisibleTo("AlgoTrader.Ingestion.Sqlite")]

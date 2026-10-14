@@ -42,6 +42,8 @@ public sealed class SecCorporateImportTests
         Assert.That(imported.Reports, Has.Length.EqualTo(1));
         Assert.That(imported.Reports[0].Facts.Single().Value, Is.EqualTo(1000));
         Assert.That(imported.Reports[0].Facts.Single().Unit, Is.EqualTo("USD"));
+        Assert.That((await new VerifiedDocumentContentReader(database.ConnectionString).GetDescriptorAsync(imported.Reports[0].TextVersionId, CancellationToken.None)).StorageMode,
+            Is.EqualTo("inline"));
         Assert.That(await new VerifiedDocumentContentReader(database.ConnectionString).ReadTextAsync(imported.Reports[0].TextVersionId, CancellationToken.None), Does.EndWith("FINAL_FINANCIAL_TABLE"));
         Assert.That(reportRequests, Is.EqualTo(1));
         Assert.That(replayed.Reports[0].Id, Is.EqualTo(imported.Reports[0].Id));

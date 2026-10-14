@@ -52,6 +52,8 @@ public sealed class PdfManifestIntegrationTests
         Assert.That(result.Errors.Length == 0, Is.EqualTo(!scanned));
         Assert.That(await new VerifiedDocumentContentReader(database.ConnectionString).ReadTextAsync(id, CancellationToken.None), Is.EqualTo(native.Text ?? ""));
         var manifest = await new SqliteDocumentManifestReader(database.ConnectionString).ReadManifestAsync(id, CancellationToken.None);
+        Assert.That(await new AlgoTrader.Host.Controllers.DocumentManifestController(new SqliteDocumentManifestReader(database.ConnectionString)).ReadAsync(id, CancellationToken.None),
+            Is.TypeOf<Microsoft.AspNetCore.Mvc.OkObjectResult>());
         Assert.That(manifest, Is.Not.Null);
         Assert.That(manifest!.Pages.Single().Outcome, Is.EqualTo(scanned ? "ocr_required" : "text_extracted"));
         Assert.That(manifest.TotalPages, Is.EqualTo(1));
@@ -81,5 +83,10 @@ public sealed class PdfManifestIntegrationTests
         Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(1));
         command.CommandText = "INSERT INTO document_extraction_pages SELECT version_id,2,'text_extracted',0,0,content_hash,'native' FROM document_extraction_pages LIMIT 1";
         Assert.ThrowsAsync<Microsoft.Data.Sqlite.SqliteException>(() => command.ExecuteNonQueryAsync());
+        command.CommandText = "DROP TRIGGER immutable_extraction_manifest_update; UPDATE document_extraction_manifests SET configuration_hash='" + new string('B', 64) + "'";
+        await command.ExecuteNonQueryAsync();
+        Assert.ThrowsAsync<InvalidDataException>(() => new SqliteDocumentManifestReader(database.ConnectionString).ReadManifestAsync(id, CancellationToken.None));
+        Assert.That(await new AlgoTrader.Host.Controllers.DocumentManifestController(new SqliteDocumentManifestReader(database.ConnectionString)).ReadAsync(id, CancellationToken.None),
+            Is.TypeOf<Microsoft.AspNetCore.Mvc.UnprocessableEntityObjectResult>());
     }
 }

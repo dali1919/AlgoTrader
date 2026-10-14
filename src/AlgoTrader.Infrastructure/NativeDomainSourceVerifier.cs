@@ -45,13 +45,21 @@ internal static class NativeDomainSourceVerifier
             {
                 throw new ArgumentException("Verified market inputs require an instrument and catalog version.");
             }
-            command.CommandText = "SELECT COUNT(*) FROM catalog_instruments WHERE catalog_version_id=$catalog AND id=$instrument";
-            command.Parameters.AddWithValue("$catalog", row.CatalogVersionId);
-            command.Parameters.AddWithValue("$instrument", row.InstrumentId);
             await reader.DisposeAsync();
-            if (Convert.ToInt64(await command.ExecuteScalarAsync(cancellationToken)) != 1)
+            var catalog = await new SqliteInstrumentCatalogStore(connectionString).GetAsync(row.CatalogVersionId, cancellationToken)
+                ?? throw new ArgumentException("Market source catalog proof is absent.");
+            var mapping = InstrumentCatalog.Resolve(catalog, row.Symbol, row.Provider, DateOnly.FromDateTime(row.AvailableAtUtc.UtcDateTime));
+            if (!string.Equals(mapping.Instrument.Id, row.InstrumentId, StringComparison.OrdinalIgnoreCase)
+                || !string.Equals(mapping.ProviderSymbol, row.SourceProviderSymbol, StringComparison.OrdinalIgnoreCase))
             {
-                throw new ArgumentException("Market source instrument proof is absent.");
+                throw new ArgumentException("Market source differs from its temporal catalog/provider mapping.");
+            }
+            command.CommandText = "SELECT created_at FROM instrument_catalog_versions WHERE id=$catalog";
+            command.Parameters.AddWithValue("$catalog", row.CatalogVersionId);
+            var created = DateTimeOffset.Parse((string)(await command.ExecuteScalarAsync(cancellationToken))!, CultureInfo.InvariantCulture);
+            if (context.TemporalMode == "StrictObservedAsOf" && created > context.AsOfUtc)
+            {
+                throw new ArgumentException("Market catalog had not been observed at the analysis cutoff.");
             }
             return;
         }

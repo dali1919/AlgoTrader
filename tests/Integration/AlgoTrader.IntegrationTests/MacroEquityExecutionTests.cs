@@ -52,6 +52,8 @@ public sealed class MacroEquityExecutionTests
             .RunAsync("Macro", context, CancellationToken.None));
         Assert.ThrowsAsync<ArgumentException>(() => Runner(database.ConnectionString, snapshots, contracts)
             .RunAsync("News", context, CancellationToken.None));
+        Assert.ThrowsAsync<InvalidOperationException>(() => Runner(database.ConnectionString, snapshots, contracts)
+            .RunAsync("Macro", context with { RequestKey = "unsupported-policy", TemporalPolicyVersion = "native-source-v2" }, CancellationToken.None));
     }
     [Test]
     public async Task RunAsync_OfficialAnnualFiling_PersistsEvidenceAndReportsUnsupportedValuation()

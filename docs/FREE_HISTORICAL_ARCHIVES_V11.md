@@ -1,5 +1,7 @@
 # AlgoTrader v11 — free documentary archives
 
+Historical version guide. Current topology, validation status and limitations are maintained in [Architecture and data model](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md) and [the dated audit](ARCHITECTURE_AUDIT_2026-10-14.md).
+
 ## Sources and semantics
 
 * GDELT 1.0 daily event exports: `https://data.gdeltproject.org/events/YYYYMMDD.export.CSV.zip` (April 2013 onward). This is **event metadata, not article text**. Event `SQLDATE` is **not** the news availability timestamp. We conservatively use `DATEADDED` at the *end* of its UTC day as `FirstSeenAt` and `PublishedAt` for downstream training. The stored document text is a synthetic string of actor names, event code, Goldstein score, mentions, and tone. It is **not** a quotation or a verified event. Events may be misclassified. Daily archives may be missing or revised.

@@ -31,6 +31,10 @@
     <ProjectReference Include="../../../src/AlgoTrader.Prediction/AlgoTrader.Prediction.csproj" />
     <ProjectReference Include="../../../src/AlgoTrader.Infrastructure/AlgoTrader.Infrastructure.csproj" />
     <ProjectReference Include="../../../src/AlgoTrader.Host/AlgoTrader.Host.csproj" />
+    <ProjectReference Include="../../../src/AlgoTrader.Data.Api/AlgoTrader.Data.Api.csproj" />
+    <ProjectReference Include="../../../src/AlgoTrader.Analysis.Api/AlgoTrader.Analysis.Api.csproj" />
+    <ProjectReference Include="../../../src/AlgoTrader.Research.Api/AlgoTrader.Research.Api.csproj" />
+    <ProjectReference Include="../../../src/AlgoTrader.Trading.Api/AlgoTrader.Trading.Api.csproj" />
     
   </ItemGroup>
 

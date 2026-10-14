@@ -1,5 +1,7 @@
 # Recherche reproductible et limites de validation
 
+Update (14 October 2026): stored discovery now freezes immutable market revisions and defaults to StrictObservedAsOf for market inputs. Later-ingested backfills require explicit HistoricalReconstruction; IDs/hashes, known-by bounds and provider policy are retained in the input snapshot. See [ADR 0008](adr/0008-risk-market-routing-and-revision-aware-research.md). These market guarantees do not certify every legacy document/calendar path as strict observed-as-of; chronological folds and embargo remain insufficient on their own.
+
 ## Utilisation
 
 Les mutations utilisent `X-Admin-Token` et `ALGOTRADER_ADMIN_TOKEN`. La recherche payante et les synchronisations restent désactivées par défaut. Aucun ordre réel n'est envoyé.

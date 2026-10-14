@@ -1,5 +1,7 @@
 # AlgoTrader v7 — AI Prediction & Evidence
 
+Historical version guide. Current topology, validation status and limitations are maintained in [Architecture and data model](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md) and [the dated audit](ARCHITECTURE_AUDIT_2026-10-14.md).
+
 ## Implemented
 - Deterministic, bounded agent from v6 (Brave/RSS, approved-source fetch, OpenAI evidence extraction, Budget Guard).
 - New supervised event probability logistic model with L2, standardized features, chronological holdout, embargo, matured labels only, Brier/log-loss/calibration bins.
@@ -29,6 +31,6 @@ Use X-Admin-Token set to ALGOTRADER_ADMIN_TOKEN. The schema is managed by idempo
 ```
 dotnet restore AlgoTrader.sln
 dotnet build AlgoTrader.sln -c Release
-dotnet run --project tests/AlgoTrader.Prediction.SmokeTests
+dotnet run --project tests/Unit/AlgoTrader.Prediction.SmokeTests
 ```
 Compilation was NOT executed in the packaging environment (no dotnet SDK). Treat as unverified until CI passes.

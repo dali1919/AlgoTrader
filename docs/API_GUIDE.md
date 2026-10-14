@@ -1,5 +1,7 @@
 # AlgoTrader API Guide
 
+Current routing: Data, Analysis, Research and Trading APIs expose their own endpoint libraries; Composite Host preserves all existing URLs. Common operational routes remain shared. See [business API ownership](HOST_MVC_STRUCTURE.md) and [current audit](ARCHITECTURE_AUDIT_2026-10-14.md). Benchmark is a separate provider-check API without the shared business token middleware.
+
 The host exposes quantitative research, backtesting, historical data, and operational endpoints. It is a research application; live broker execution is not enabled.
 
 ## Local development

@@ -1,5 +1,7 @@
 # AlgoTrader v13 — Configurable document budget and 20-asset universe
 
+Historical version guide. Current topology, validation status and limitations are maintained in [Architecture and data model](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md) and [the dated audit](ARCHITECTURE_AUDIT_2026-10-14.md).
+
 ## Configuration
 Edit `src/AlgoTrader.Host/appsettings.json` or override with environment variables (e.g. `DocumentFilter__MaximumDocumentsPerMonth=10000`, `DataHub__MaxAssets=20`). Restart the host after changing settings. `GET /api/config/limits` (admin token) shows the effective limits and current monthly consumption. Configuration is **not editable live** through a UI/API in v13.
 

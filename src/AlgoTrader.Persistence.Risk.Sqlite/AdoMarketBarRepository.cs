@@ -3,6 +3,8 @@ using System.Globalization;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Logging;
 
+using AlgoTrader.Domain;
+
 namespace AlgoTrader.Infrastructure;
 
 public sealed class AdoMarketBarRepository(
@@ -10,6 +12,10 @@ public sealed class AdoMarketBarRepository(
     ILogger<AdoMarketBarRepository> log)
 {
     private readonly MarketRevisionJournal _revisionJournal = new(connectionString);
+
+    public Task<NativeMarketObservation[]> ReadNativeObservationsAsync(string symbol, DateTimeOffset fromUtc,
+        DateTimeOffset cutoff, string temporalMode, CancellationToken cancellationToken) =>
+        new SqliteMarketObservationReader(connectionString).ReadObservationsAsync(symbol, fromUtc, cutoff, temporalMode, cancellationToken);
 
     // Single writer transaction and prepared parameterized command. SQLite WAL permits concurrent readers.
     public Task<MarketBarRevision[]> ReadRevisionsAsync(string symbol, DateTimeOffset knownBy, CancellationToken cancellationToken,

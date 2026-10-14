@@ -19,6 +19,8 @@ The host registers `ISpecialistPersistenceProvider` through dependency injection
 
 ## Databases and routing
 
+Audit qualification (14 October 2026): domain adapter ownership does not yet match every active writer. The shared AdoMarketBarRepository/market synchronizer remains wired to the industrial database while specialist Risk reads use risk.db. One-time migration is not ongoing replication. See [audit A01](../ARCHITECTURE_AUDIT_2026-10-14.md). Platform research/industrial stores also retain active duties; the four specialist files are not the complete deployment inventory.
+
 Defaults, beside `Research:DatabasePath`:
 
 | Domain | Database | Primary inputs | Local analysis data |

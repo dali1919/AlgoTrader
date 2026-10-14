@@ -1,35 +1,48 @@
-# Operations Guide
+# Operations guide
 
-## Configuration and run modes
+Reference: audited PR #20 code. See [architecture](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md), [business API structure](HOST_MVC_STRUCTURE.md) and [audit](ARCHITECTURE_AUDIT_2026-10-14.md).
 
-The host reads `src/AlgoTrader.Host/appsettings.json`, environment variables, and ASP.NET Core environment settings. Use double underscores for nested keys such as `Research__Enabled=false` and `Research__MonthlyBudgetUsd=20`. Keep secrets in the deployment secret store, never committed JSON. Settings are loaded at startup; restart after changing them.
+## Executables and configuration
 
-Research, the public data hub, and strategy plugins are disabled or opt-in by default. Keep the host on a trusted network because several quantitative endpoints do not require authentication.
+Run dotnet run --project src/AlgoTrader.Data.Api, Analysis.Api, Research.Api or Trading.Api. Launch profiles use ports 5190, 5191, 5192 and 5193 respectively. AlgoTrader.Host remains the Composite compatibility executable.
 
-## Health and observability
+Each business publish output includes the shared appsettings defaults. Hosting loads them from the executable directory. Nested environment overrides use double underscores, for example Research__DatabasePath, Research__Enabled and Persistence__Risk__DatabasePath. ASPNETCORE_URLS overrides the JSON default; explicit --urls arguments take precedence. Restart to apply changed settings.
 
-- `/health/live`: process liveness.
-- `/health/ready`: SQLite reachability and daily/monthly budget state.
-- `/api/telemetry/research`: process-local completed-run, document, extraction, skip, and duration totals.
-- `AlgoTrader.Research` Meter and ActivitySource: standard .NET instrumentation sources for a deployment-selected OpenTelemetry exporter.
+Set ALGOTRADER_ADMIN_TOKEN in the deployment secret store. All business /api routes require X-Admin-Token; health is public. Swagger is enabled in Development. Benchmark.Api does not inherit business API authentication: keep it in a controlled local environment or implement its explicit access policy. Provider checks may consume quotas.
 
-Configure alerting against health status and JSON. No outbound OpenAI probe is included; readiness must not cause paid requests or depend on optional third-party availability.
+Worker registration is profile-specific: Data performs collection, Research performs research, Trading dispatches the internal outbox, Analysis has no worker. Their existing Enabled flags remain meaningful. Avoid running Composite alongside worker-enabled specialized instances against the same data without scheduling/ownership coordination.
 
-## SQLite backup and recovery
+## Databases and upgrade
 
-AlgoTrader currently uses separate SQLite files for distinct workloads. Treat each configured database path and its associated files as one recovery set. For a consistent backup, stop the host or use SQLite online backup while it is running:
+Inventory the actual configured specialist paths (macro.db, equity.db, news.db, risk.db), Research:DatabasePath and the still-active algtrader-industrial.db. Research/industrial stores have platform duties beyond budget and migration history. Canonical market writes and native Risk reads now share the configured Risk connection. Startup transfers missing legacy versions/proofs without modifying the source, preserving IDs/hashes/captured dates and rejecting conflicts. Existing Risk projections are not overwritten. Projection-only legacy rows do not gain invented historical availability. See ADR 0008; stop previous writers for transition.
 
-    sqlite3 data/algointelligence.db ".backup 'backup/algointelligence.db'"
-    sqlite3 data/algtrader-industrial.db ".backup 'backup/algtrader-industrial.db'"
+Shared bootstrap currently initializes every scope in each application. For a first upgrade, stop previous writers and designate one migration owner. The legacy migration uses SQLite backup, temporary sibling databases, integrity/FK checks and non-overwriting publication. It preserves the original source but does not coordinate concurrent cold starts or continuously replicate later writes.
 
-Repeat for every active database. Do not copy only the main `.db` file from a running WAL database; use the SQLite backup command or stop the app first. Store backups separately, encrypt where required, and periodically restore into an isolated directory and run smoke/integration tests.
+Keep the original database for rollback. Do not replay paid/network feeders merely to populate split stores. Validate the migrated source IDs, hashes and expected owning read routes before serving analyses.
 
-Automated retention, off-site replication, and a tested recovery-time objective are not configured in the repository; define these with the deployment storage owner.
+## Backup and recovery
 
-## Scaling and model operations
+Back up every active store as one documented recovery set. With writers stopped, or a coordinated snapshot procedure, use SQLite online backup rather than copying only a live WAL .db file:
 
-SQLite budget reservations use an immediate write transaction. Concurrent instances must share storage that correctly supports SQLite locking; local files on a single host are the supported topology. Do not assume a network filesystem or multiple hosts preserve the same guarantees.
+    sqlite3 data/macro.db ".backup 'backup/macro.db'"
+    sqlite3 data/equity.db ".backup 'backup/equity.db'"
+    sqlite3 data/news.db ".backup 'backup/news.db'"
+    sqlite3 data/risk.db ".backup 'backup/risk.db'"
 
-Research model versions include model name, extraction contract, token cap, and prompt hash, so prompt/model changes do not silently reuse cached results. Discovery learning uses chronological folds, per-fold cutoffs, embargo, and point-in-time checks. It does not automatically promote models or prove profitable performance.
+Repeat for the configured Research database and active industrial database; these example paths are not a substitute for the configuration inventory. Preserve a manifest of paths, code/schema versions and frozen source/result identities. Independent live copies are not proof of a globally consistent point-in-time set.
 
-PostgreSQL/HA, Redis locking, MLflow registry, and Feast feature store require deployment ownership, migration/backfill plans, credentials, and topology choices. No such services are configured. Revisit them when deployment requirements are defined instead of adding empty adapters.
+Restore into an isolated directory, verify SQLite integrity/FKs and replay frozen reads without network/model calls. No automatic off-site retention or verified RPO/RTO is configured; define and exercise it.
+
+## Health, logs and budgets
+
+/health/live reports process liveness. /health/ready checks the existing database/budget services; it does not certify each feeder's freshness, source completeness, Risk write/read convergence or model correctness. Readiness exposes budget diagnostics, so restrict its network exposure where appropriate.
+
+/api/telemetry/research is process-local. Configure separate Logging__LogDirectory values for independently running applications to avoid confusing shared rolling files. Use request/run/source IDs to correlate logs. Debug/Release levels and bounded rolling-file behavior are documented in LOGGING.md. No central tracing/metrics backend is configured by this repository.
+
+Reservations and document quotas are persistent; keep provider-side limits too. API route isolation does not implement a global scheduler. The Data hub semaphore is process-local; multiple Data/Composite processes can collect concurrently.
+
+## Supported scaling assumptions
+
+Local SQLite files on a controlled host with correct SQLite locking are the current storage topology. WAL and timeouts help concurrency but do not supply multi-host HA, an event bus or distributed transactions. Do not assume arbitrary network filesystems preserve the required guarantees.
+
+Before scaling, implement profile-specific bootstrap, job/migration leases and measured contention/IO limits. Introduce alternative providers only with migration, transaction, point-in-time and recovery acceptance criteria. Aggregation and live execution remain separate future work.

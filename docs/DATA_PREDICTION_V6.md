@@ -1,5 +1,7 @@
 # AlgoTrader v6 — Data Hub & Historical Scenario Predictions
 
+Historical version guide. Current topology, validation status and limitations are maintained in [Architecture and data model](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md) and [the dated audit](ARCHITECTURE_AUDIT_2026-10-14.md).
+
 ## Scope (implemented)
 
 - **Alpha Vantage**: opt-in daily OHLCV connector using TIME_SERIES_DAILY compact JSON, parsed and validated, inserted into the existing **ADO.NET** MarketBars repository and HistoricalIntelligence bar store. Historical bars use a conservative 23:00 UTC session timestamp. These bars are **not corporate-action-certified total-return data**.

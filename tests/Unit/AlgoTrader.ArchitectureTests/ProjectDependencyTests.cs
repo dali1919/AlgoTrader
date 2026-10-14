@@ -128,4 +128,30 @@ public sealed class ProjectDependencyTests
 
         throw new DirectoryNotFoundException("Could not locate AlgoTrader.sln from the test assembly.");
     }
+
+    [TestCase("Data")]
+    [TestCase("Analysis")]
+    [TestCase("Research")]
+    [TestCase("Trading")]
+    public void BusinessApi_HasIndependentEntryPointAndNoPeerApplicationReference(string business)
+    {
+        var directory = Path.Combine(RepositoryRoot, "src", $"AlgoTrader.{business}.Api");
+
+        Assert.That(File.Exists(Path.Combine(directory, "Program.cs")), Is.True);
+        var project = XDocument.Load(Path.Combine(directory, $"AlgoTrader.{business}.Api.csproj"));
+        Assert.That((string?)project.Root?.Attribute("Sdk"), Is.EqualTo("Microsoft.NET.Sdk.Web"));
+        Assert.That(project.Descendants("ProjectReference").Select(reference => (string?)reference.Attribute("Include")),
+            Has.None.Contains(".Api/"));
+    }
+
+    [Test]
+    public void Solution_GroupsProjectsByLayer()
+    {
+        var solution = File.ReadAllText(Path.Combine(RepositoryRoot, "AlgoTrader.sln"));
+
+        foreach (var layer in new[] { "Domain", "Application", "Infrastructure", "Persistence Contracts", "Persistence Providers", "Presentation", "Tests", "Tools" })
+        {
+            Assert.That(solution, Does.Contain($"= \"{layer}\", \"{layer}\""));
+        }
+    }
 }

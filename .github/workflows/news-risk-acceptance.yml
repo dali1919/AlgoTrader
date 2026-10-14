@@ -17,7 +17,7 @@ jobs:
         run: dotnet test tests/Unit/AlgoTrader.UnitTests/AlgoTrader.UnitTests.csproj --configuration Release --no-build --filter 'FullyQualifiedName~NewsEvidenceValidationTests|FullyQualifiedName~NewsPassageSelectionTests|FullyQualifiedName~RiskCalculationTests'
       - name: Native immutable news and risk workflows
         if: always()
-        run: dotnet test tests/Integration/AlgoTrader.IntegrationTests/AlgoTrader.IntegrationTests.csproj --configuration Release --no-build --filter 'FullyQualifiedName~NewsRiskAgentTests|FullyQualifiedName~VerifiedRiskAgentTests|FullyQualifiedName~VerifiedNewsAgentTests'
+        run: dotnet test tests/Integration/AlgoTrader.IntegrationTests/AlgoTrader.IntegrationTests.csproj --configuration Release --no-build --filter 'FullyQualifiedName~NewsRiskAgentTests|FullyQualifiedName~VerifiedRiskAgentTests|FullyQualifiedName~VerifiedNewsAgentTests|FullyQualifiedName~NewsRiskManualApiTests'
       - name: Module isolation
         if: always()
         run: dotnet test tests/Unit/AlgoTrader.ArchitectureTests/AlgoTrader.ArchitectureTests.csproj --configuration Release --no-build

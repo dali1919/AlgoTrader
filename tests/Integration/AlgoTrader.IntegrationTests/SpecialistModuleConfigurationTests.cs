@@ -18,7 +18,7 @@ public sealed class SpecialistModuleConfigurationTests
         object[] payloads = [new AlgoTrader.Macro.MacroResult("unknown", [], []), new AlgoTrader.Equity.EquityResult("SPY", [], []),
             new AlgoTrader.News.NewsResult([], [], [], []), new AlgoTrader.Risk.RiskResult(false, [], []),
             new AlgoTrader.Aggregation.AggregationResult([], [], ["Macro"], "No analysis has run")];
-        Assert.That(payloads.Select(JsonSerializer.Serialize).All(json => json.Length > 2), Is.True);
+        Assert.That(payloads.Select(payload => JsonSerializer.Serialize(payload)).All(json => json.Length > 2), Is.True);
     }
 
     [TestCase("Macro")]

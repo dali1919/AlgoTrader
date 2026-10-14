@@ -14,6 +14,7 @@ internal static class HostApplicationInitializer
     public static async Task InitializeAsync(WebApplication app)
     {
         var services = app.Services;
+        _ = services.GetRequiredService<AgentModuleCatalog>();
 
         var documentQuota = services.GetRequiredService<MonthlyDocumentQuota>();
         await documentQuota.InitializeAsync(CancellationToken.None);
@@ -43,6 +44,8 @@ internal static class HostApplicationInitializer
         await researchArchive.InitializeAsync(CancellationToken.None);
         await services.GetRequiredService<IEventEvidenceStore>().InitializeAsync(CancellationToken.None);
         await services.GetRequiredService<IAgentContractStore>().InitializeAsync(CancellationToken.None);
+        await services.GetRequiredService<SqliteNewsModelCache>().InitializeAsync(CancellationToken.None);
+        await services.GetRequiredService<SqliteRiskFeatureStore>().InitializeAsync(CancellationToken.None);
         await new SqliteCorporateReportStore(dataHubConnection.Value).InitializeAsync(CancellationToken.None);
         await new SqliteInputSnapshotStore(dataHubConnection.Value).InitializeAsync(CancellationToken.None);
     }

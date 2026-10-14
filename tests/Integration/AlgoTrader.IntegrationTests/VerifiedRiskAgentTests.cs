@@ -10,8 +10,9 @@ namespace AlgoTrader.IntegrationTests;
 
 public sealed class VerifiedRiskAgentTests
 {
-    [Test]
-    public async Task RunAsync_ExactFrozenPrices_PersistsReproducibleResultsAndFeaturesAcrossRestart()
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task RunAsync_ExactFrozenPrices_PersistsReproducibleResultsAndFeaturesAcrossRestart(bool constant)
     {
         await using var database = SqliteTestDatabase.Create(nameof(VerifiedRiskAgentTests));
         await using var trading = new TradingDbContext(new DbContextOptionsBuilder<TradingDbContext>().UseSqlite(database.ConnectionString).Options);
@@ -23,7 +24,7 @@ public sealed class VerifiedRiskAgentTests
             [new("SPY", "SPY research asset")], [new("instrument", "Provider", "SPY", new(2020, 1, 1))],
             [new("SPY", "instrument", false, null, new(2020, 1, 1))], [new("default", "SPY", new(2020, 1, 1))]), CancellationToken.None);
         var repository = new AdoMarketBarRepository(database.ConnectionString, NullLogger<AdoMarketBarRepository>.Instance);
-        var prices = new[] { 100d, 110d, 99d, 108.9d };
+        var prices = constant ? new[] { 100d, 100d, 100d, 100d } : new[] { 100d, 110d, 99d, 108.9d };
         await repository.UpsertAsync(prices.Select((price, index) => new MarketBarInput("SPY", start.AddDays(index), price, price, price, price, 1, "Provider", "instrument", "SPY", "catalog", "Raw")).ToArray(), CancellationToken.None);
         var rows = await new SqliteMarketObservationReader(database.ConnectionString).ReadObservationsAsync("SPY", start, DateTimeOffset.UtcNow, "StrictObservedAsOf", CancellationToken.None);
         var snapshots = new SqliteInputSnapshotStore(database.ConnectionString);
@@ -43,7 +44,11 @@ public sealed class VerifiedRiskAgentTests
         Assert.That(result.HasPortfolio, Is.False);
         Assert.That(result.Metrics.Single(x => x.Name == "SPY.price-stress").Value, Is.EqualTo(-0.2));
         Assert.That(persisted, Is.Not.Null);
-        Assert.That(persisted!.Status, Is.EqualTo("complete"));
+        Assert.That(persisted!.Status, Is.EqualTo(constant ? "partial" : "complete"));
+        if (constant)
+        {
+            Assert.That(persisted.Reasons, Does.Contain("constant-series:SPY"));
+        }
         Assert.That(persisted.Context.Inputs.Select(x => x.VersionId), Is.EquivalentTo(rows.Select(x => x.VersionId)));
         Assert.That(await new SqliteRiskFeatureStore(database.ConnectionString).ReadAsync(persisted.Id, CancellationToken.None), Is.EqualTo(persisted.PayloadJson));
         await repository.UpsertAsync([new("SPY", start.AddDays(3), 90, 90, 90, 90, 1, "Provider", "instrument", "SPY", "catalog", "Raw")], CancellationToken.None);

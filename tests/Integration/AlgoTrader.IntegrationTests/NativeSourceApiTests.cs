@@ -52,7 +52,7 @@ public sealed class NativeSourceApiTests
         Assert.That(await manifestController.ReadAsync("", CancellationToken.None), Is.TypeOf<BadRequestObjectResult>());
         await using var db = await database.OpenConnectionAsync();
         await using var corrupt = db.CreateCommand();
-        corrupt.CommandText = "DROP TRIGGER immutable_input_manifest_update; UPDATE agent_input_manifests SET content_hash='corrupt'";
+        corrupt.CommandText = "DROP TRIGGER immutable_input_manifest_update; UPDATE agent_input_manifests SET content_hash='BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'";
         await corrupt.ExecuteNonQueryAsync();
         Assert.That(await controller.ReadSnapshotAsync(context.RequestKey, CancellationToken.None), Is.TypeOf<UnprocessableEntityObjectResult>());
     }

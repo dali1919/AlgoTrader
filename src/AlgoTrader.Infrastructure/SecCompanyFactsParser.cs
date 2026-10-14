@@ -46,7 +46,7 @@ public static class SecCompanyFactsParser
                                 throw new ArgumentException("Invalid financial fact period or unit.");
                             }
                             facts.Add(new(taxonomy.Name, concept.Name, value, unit.Name, start, end, filed, accession,
-                                row.TryGetProperty("fy", out var fiscalYear) ? fiscalYear.GetInt32() : null,
+                                row.TryGetProperty("fy", out var fiscalYear) && fiscalYear.ValueKind != JsonValueKind.Null ? fiscalYear.GetInt32() : null,
                                 row.TryGetProperty("fp", out var fiscalPeriod) ? fiscalPeriod.GetString() : null, evidencePath));
                             if (facts.Count > 100000)
                             {

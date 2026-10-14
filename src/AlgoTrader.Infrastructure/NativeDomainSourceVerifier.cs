@@ -91,17 +91,32 @@ internal static class NativeDomainSourceVerifier
         if (input.Family == "agent-result")
         {
             command.CommandText = "SELECT payload_json,content_hash FROM agent_results WHERE id=$id";
-            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-            if (!await reader.ReadAsync(cancellationToken) || ContentFingerprint.ComputeSha256Hex(reader.GetString(0)) != reader.GetString(1))
+            AgentResultEnvelope result;
+            await using (var reader = await command.ExecuteReaderAsync(cancellationToken))
             {
-                throw new ArgumentException("Verified parent agent result is missing or corrupt.");
+                if (!await reader.ReadAsync(cancellationToken) || ContentFingerprint.ComputeSha256Hex(reader.GetString(0)) != reader.GetString(1))
+                {
+                    throw new ArgumentException("Verified parent agent result is missing or corrupt.");
+                }
+                result = AnalysisContractIntegrity.Canonicalize(JsonSerializer.Deserialize<AgentResultEnvelope>(reader.GetString(0))
+                    ?? throw new InvalidDataException("Agent result payload is absent."));
+                // Computation time is not a new external observation: parent inputs are already frozen at this cutoff.
+                VerifyReference(context, input, result.Id, reader.GetString(1), result.Context.AsOfUtc, result.Context.AsOfUtc, null);
+                if (!AnalysisContractIntegrity.Compatible(context, result.Context) || result.Status != "complete"
+                    || !result.Context.TemporalPolicyVersion.StartsWith("native-source-", StringComparison.Ordinal))
+                {
+                    throw new ArgumentException("Parent result does not match this verified analysis context.");
+                }
             }
-            var result = AnalysisContractIntegrity.Canonicalize(JsonSerializer.Deserialize<AgentResultEnvelope>(reader.GetString(0))
-                ?? throw new InvalidDataException("Agent result payload is absent."));
-            VerifyReference(context, input, result.Id, reader.GetString(1), result.Context.AsOfUtc, result.RecordedAtUtc, null);
-            if (!AnalysisContractIntegrity.Compatible(context, result.Context) || result.Status != "complete")
+            command.CommandText = "SELECT context_json,content_hash FROM agent_input_manifests WHERE id=$parent";
+            command.Parameters.AddWithValue("$parent", result.Context.RequestKey);
+            await using (var snapshot = await command.ExecuteReaderAsync(cancellationToken))
             {
-                throw new ArgumentException("Parent result does not match this analysis context.");
+                if (!await snapshot.ReadAsync(cancellationToken) || snapshot.GetString(0) != JsonSerializer.Serialize(result.Context)
+                    || ContentFingerprint.ComputeSha256Hex(snapshot.GetString(0)) != snapshot.GetString(1))
+                {
+                    throw new ArgumentException("Parent result has no matching verified input snapshot.");
+                }
             }
             return;
         }

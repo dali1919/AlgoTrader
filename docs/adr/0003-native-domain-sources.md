@@ -15,7 +15,7 @@ The existing industrial SQLite database remains the physical database. Each doma
 | All specialists | Exact immutable extraction versions and full UTF-8 text, inline or compressed payload | `IDocumentContentReader`, `IDocumentManifestReader` |
 | Analysis orchestration | `agent_input_manifests` bound to `analysis_workflows` | `IInputSnapshotStore` |
 
-Legacy tables remain compatible projections. They are not a substitute for verified source versions. In particular, old macro rows have no trustworthy first-observation time; migration does not invent one. They become native inputs only when collected again. The existing feed writes the native macro version and its legacy projections in the same transaction.
+Legacy tables remain compatible projections. They are not a substitute for verified source versions. In particular, old macro rows have no trustworthy first-observation time; migration does not invent one. They become native inputs only when collected again. The existing feed writes the native macro version and its legacy projections in the same transaction. A conservative ALFRED eligibility embargo can be later than first observation; the source remains stored but hidden until its availability bound.
 
 `HistoricalReconstruction` bounds inputs by their native availability date and explicitly allows later local collection. `StrictObservedAsOf` also bounds the first local observation. Fiscal periods, filing publication, archive capture and database recording are separate dates. A forecast using reconstructed data must retain that temporal mode in its snapshot and output.
 
@@ -39,7 +39,7 @@ The adapter uses official submissions and companyfacts JSON plus the official pr
 
 Freeze an `AnalysisContext` before a specialist consumes inputs. The snapshot verifies native identities, hashes, scope and temporal bounds, then registers the workflow and immutable manifest in one transaction. Reusing its request key with different inputs is rejected. Reads and retries use the frozen versions, never a current projection. Native-source analysis results must reference a previously frozen matching context; legacy result contracts remain readable for compatibility.
 
-The snapshot validator rejects metadata-only GDELT documents, partial/unsealed text, unknown versions, falsely declared availability dates and future observations. News verification also checks the exact event row against its retained ZIP capture. Market verification requires the actual catalog/provider mapping. The aggregation contract remains separate from domain storage; specialist results continue to carry evidence and explicit completeness states.
+The snapshot validator rejects metadata-only GDELT documents, partial/unsealed text, unknown versions, falsely declared availability dates and future observations. News verification also checks the exact event row against its retained ZIP capture. Market verification requires the actual catalog/provider mapping. A derived specialist result can be computed after the analysis cutoff. It is usable by aggregation only with a matching verified frozen context; its computation timestamp is preserved but is not treated as a new external observation. The aggregation contract remains separate from domain storage; specialist results continue to carry evidence and explicit completeness states.
 
 ## Operational validation
 

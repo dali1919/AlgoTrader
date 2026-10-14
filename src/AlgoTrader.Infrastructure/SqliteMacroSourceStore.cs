@@ -24,7 +24,7 @@ public sealed class SqliteMacroSourceStore(string connectionString, TimeProvider
         DateTimeOffset availableAt, string source, DateTimeOffset recordedAt, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(series) || series.Length > 100 || string.IsNullOrWhiteSpace(source) || source.Length > 200
-            || !double.IsFinite(value) || date > DateOnly.FromDateTime(availableAt.UtcDateTime) || availableAt > recordedAt)
+            || !double.IsFinite(value) || date > DateOnly.FromDateTime(availableAt.UtcDateTime))
         {
             throw new ArgumentException("Invalid observed macro vintage.");
         }

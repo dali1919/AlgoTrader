@@ -74,6 +74,6 @@ internal static class NativeSourceVerifier
             }
             throw new ArgumentException("Native event row is absent from its retained archive.");
         }
-        throw new ArgumentException("This native source family is not yet registered for verified snapshots.");
+        throw new ArgumentException("Unsupported verified source family.");
     }
 }

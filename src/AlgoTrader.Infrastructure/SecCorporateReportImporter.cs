@@ -27,7 +27,7 @@ public sealed class SecCorporateReportImporter(HttpClient http, string connectio
         try
         {
             http.DefaultRequestHeaders.UserAgent.Clear();
-            http.DefaultRequestHeaders.UserAgent.ParseAdd(options.ContactUserAgent);
+            http.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", options.ContactUserAgent);
             var run = await _journal.BeginRunAsync("SEC", "recent-official-reports", JsonSerializer.Serialize(new
             {
                 Cik = cik,

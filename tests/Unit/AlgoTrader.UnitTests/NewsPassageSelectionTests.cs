@@ -36,6 +36,18 @@ public sealed class NewsPassageSelectionTests
     }
 
     [Test]
+    public void Select_EmojiAtMaximumProfileBoundary_KeepsActualPassageWithinDeclaredUtf16Cap()
+    {
+        var text = new string('a', 7999) + "😀" + new string('z', 8000);
+
+        var passages = NewsPassageSelector.Select("version", new string('A', 64), text, 2, 8000);
+
+        Assert.That(passages.All(passage => passage.Length <= 8000), Is.True);
+        var json = System.Text.Json.JsonSerializer.Serialize(new { findings = new[] { new { eventType = "test", entities = Array.Empty<string>(), sentiment = 0, documentVersionId = "version", quote = passages[0].Text } } });
+        Assert.DoesNotThrow(() => NewsResponseValidator.Parse(json, passages));
+    }
+
+    [Test]
     public void Select_WholeSmallDocument_PreservesWhitespaceAndRejectsInvalidBounds()
     {
         var text = "  inflation down\n";

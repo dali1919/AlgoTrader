@@ -34,4 +34,29 @@ public sealed class MacroEquitySelectionRegressionTests
         Assert.That(result.Metrics.Single(x => x.Name == "FEDFUNDS.level").Value, Is.Null);
         Assert.That(result.Warnings, Does.Contain("FEDFUNDS: conflicting values at the same vintage availability"));
     }
+    [Test]
+    public void Compute_OldFiscalAmendmentWithRecentCoverInstant_DoesNotReplaceLatestAnnualPeriod()
+    {
+        var at = new DateTimeOffset(2025, 4, 1, 0, 0, 0, TimeSpan.Zero);
+        CorporateFact Fact(string accession, int year, string name, decimal? value) => new("us-gaap", name,
+            value, "USD", new DateOnly(year, 1, 1), new(year, 12, 31), new(2025, 2, 1), accession,
+            year, "FY", "/" + accession + "/" + name);
+        var latest = new CorporateReportSource("latest", "sec:0000000001", "latest", "10-K", at.AddMonths(-2),
+            at.AddMonths(-2), "text-latest", "complete", "capture-latest",
+            [Fact("latest", 2024, "Revenues", 100), Fact("latest", 2024, "NetIncomeLoss", 30)]);
+        var amendment = latest with { Id = "old-amendment", Accession = "old", Form = "10-K/A", PublishedAtUtc = at.AddDays(-1),
+            Facts = [Fact("old", 2022, "Revenues", 100), Fact("old", 2022, "NetIncomeLoss", 20),
+                new("us-gaap", "CommonStockSharesOutstanding", 10, "shares", null, new(2025, 3, 15), new(2025, 3, 31), "old", 2022, "FY", "/cover-shares")] };
+        var context = new AnalysisContext("fiscal-ranking", at, 1, "months", "HistoricalReconstruction", "native-source-v1", [latest.IssuerId], [], "test", new string('A', 64));
+
+        var result = DeterministicEquityAgent.Compute(context, [latest, amendment]);
+
+        Assert.That(result.Metrics.Single(x => x.Name == "net_margin").Value, Is.EqualTo(30));
+        Assert.That(result.Evidence!.Single(x => x.Metric == "net_margin").FilingVersionId, Is.EqualTo("latest"));
+        var missingCurrent = latest with { Facts = [Fact("latest", 2023, "Revenues", 100), Fact("latest", 2023, "NetIncomeLoss", 20),
+            Fact("latest", 2024, "Revenues", null), Fact("latest", 2024, "NetIncomeLoss", null)] };
+        Assert.That(DeterministicEquityAgent.Compute(context, [missingCurrent]).Metrics.Single(x => x.Name == "net_margin").Value,
+            Is.Null, "Missing current fiscal facts must not silently fall back to an earlier comparative fiscal period.");
+    }
+
 }

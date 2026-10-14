@@ -16,7 +16,7 @@ jobs:
         run: dotnet test tests/Integration/AlgoTrader.IntegrationTests/AlgoTrader.IntegrationTests.csproj --configuration Release --no-build --filter 'FullyQualifiedName~FullContentFoundationTests|FullyQualifiedName~FullTextConsumerTests|FullyQualifiedName~AnalysisContractPersistenceTests|FullyQualifiedName~SpecialistModuleConfigurationTests|FullyQualifiedName~FullWarcTextTests|FullyQualifiedName~NativeNewsSourceTests|FullyQualifiedName~PdfManifestIntegrationTests|FullyQualifiedName~VerifiedInputSnapshotTests|FullyQualifiedName~CorporateReportPersistenceTests|FullyQualifiedName~NativeQuantSourceTests|FullyQualifiedName~SecCorporateImportTests|FullyQualifiedName~NativeArticleSourceTests|FullyQualifiedName~NativeSourceApiTests|FullyQualifiedName~NativeAgentDependencyTests'
       - name: Analysis result contracts
         if: always()
-        run: dotnet test tests/Unit/AlgoTrader.UnitTests/AlgoTrader.UnitTests.csproj --configuration Release --no-build --filter 'FullyQualifiedName~AnalysisContractIntegrityTests|FullyQualifiedName~CompletePdfExtractionTests|FullyQualifiedName~SecCompanyFactsTests'
+        run: dotnet test tests/Unit/AlgoTrader.UnitTests/AlgoTrader.UnitTests.csproj --configuration Release --no-build --filter 'FullyQualifiedName~AnalysisContractIntegrityTests|FullyQualifiedName~CompletePdfExtractionTests|FullyQualifiedName~SecCompanyFactsTests|FullyQualifiedName~SecSubmissionsParserTests'
       - name: Specialist isolation
         if: always()
         run: dotnet test tests/Unit/AlgoTrader.ArchitectureTests/AlgoTrader.ArchitectureTests.csproj --configuration Release --no-build

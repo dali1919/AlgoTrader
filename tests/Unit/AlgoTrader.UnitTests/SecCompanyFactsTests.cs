@@ -25,4 +25,15 @@ public sealed class SecCompanyFactsTests
         Assert.Throws<ArgumentException>(() => SecCompanyFactsParser.Parse(Facts, "0000000001", "0000320193-24-000123"));
         Assert.Throws<ArgumentException>(() => SecCompanyFactsParser.Parse("{}", "0000320193", "0000320193-24-000123"));
     }
+    [Test]
+    public void Parse_ExplicitUnknownFiscalMetadata_PreservesNullWithoutRejectingKnownFact()
+    {
+        var payload = Facts.Replace("\"fy\":2024", "\"fy\":null", StringComparison.Ordinal).Replace("\"fp\":\"FY\"", "\"fp\":null", StringComparison.Ordinal);
+
+        var fact = SecCompanyFactsParser.Parse(payload, "0000320193", "0000320193-24-000123").Single(item => item.Name == "Assets");
+
+        Assert.That(fact.FiscalYear, Is.Null);
+        Assert.That(fact.FiscalPeriod, Is.Null);
+        Assert.That(fact.Value, Is.EqualTo(1000));
+    }
 }

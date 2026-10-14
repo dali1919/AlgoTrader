@@ -44,5 +44,6 @@
     <ProjectReference Include="../../../src/AlgoTrader.Equity/AlgoTrader.Equity.csproj" />
     <ProjectReference Include="../../../src/AlgoTrader.News/AlgoTrader.News.csproj" />
     <ProjectReference Include="../../../src/AlgoTrader.Risk/AlgoTrader.Risk.csproj" />
+    <ProjectReference Include="../../../src/AlgoTrader.Aggregation/AlgoTrader.Aggregation.csproj" />
 </ItemGroup>
 </Project>

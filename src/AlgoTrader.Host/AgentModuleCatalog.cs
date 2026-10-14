@@ -4,9 +4,14 @@ namespace AlgoTrader.Host;
 
 public sealed class AgentModuleCatalog
 {
-    public AgentModuleCatalog(IConfiguration configuration)
+    public AgentModuleCatalog(IConfiguration configuration, IEnumerable<string>? availableImplementations = null)
     {
         ArgumentNullException.ThrowIfNull(configuration);
+        var available = new HashSet<string>(availableImplementations ?? [], StringComparer.Ordinal);
+        if (available.Any(name => name is not ("Macro" or "Equity" or "News" or "Risk")))
+        {
+            throw new ArgumentException("An implementation name is not a supported specialist.", nameof(availableImplementations));
+        }
         AgentModuleDescriptor[] modules =
         [
             new("Macro", typeof(AlgoTrader.Macro.IMacroAgent).FullName!, "Macro/1", false),
@@ -15,11 +20,21 @@ public sealed class AgentModuleCatalog
             new("Risk", typeof(AlgoTrader.Risk.IRiskAgent).FullName!, "Risk/1", false),
             new("Aggregation", typeof(AlgoTrader.Aggregation.IAggregationService).FullName!, "Aggregation/1", false)
         ];
-        foreach (var module in modules)
+        for (var index = 0; index < modules.Length; index++)
         {
-            if (configuration.GetValue<bool>("Agents:" + module.Name + ":Enabled"))
+            var module = modules[index];
+            var enabled = configuration.GetValue<bool>("Agents:" + module.Name + ":Enabled");
+            if (enabled && !available.Contains(module.Name))
             {
                 throw new InvalidOperationException(module.Name + " cannot be enabled until its analytical implementation is available.");
+            }
+            if (available.Contains(module.Name))
+            {
+                modules[index] = module with
+                {
+                    PayloadSchema = module.Name + "/2",
+                    Enabled = enabled
+                };
             }
         }
         Modules = Array.AsReadOnly(modules);

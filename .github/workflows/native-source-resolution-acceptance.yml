@@ -1,0 +1,15 @@
+name: Exact native source resolution acceptance
+on:
+  push:
+  pull_request:
+jobs:
+  exact-sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet restore AlgoTrader.sln
+      - run: dotnet build AlgoTrader.sln --configuration Release --no-restore --warnaserror
+      - run: dotnet test tests/Integration/AlgoTrader.IntegrationTests/AlgoTrader.IntegrationTests.csproj --configuration Release --no-build --filter 'FullyQualifiedName~ExactNativeSourceResolutionTests|FullyQualifiedName~AgentModuleAvailabilityTests'

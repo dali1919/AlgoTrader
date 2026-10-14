@@ -14,6 +14,7 @@ internal static class HostApplicationInitializer
     public static async Task InitializeAsync(WebApplication app)
     {
         var services = app.Services;
+        _ = services.GetRequiredService<AgentModuleCatalog>();
 
         var documentQuota = services.GetRequiredService<MonthlyDocumentQuota>();
         await documentQuota.InitializeAsync(CancellationToken.None);

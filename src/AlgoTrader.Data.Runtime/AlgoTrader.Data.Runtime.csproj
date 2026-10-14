@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="../AlgoTrader.Domain/AlgoTrader.Domain.csproj" />
+        <ProjectReference Include="../AlgoTrader.Application/AlgoTrader.Application.csproj" />
+        <ProjectReference Include="../AlgoTrader.Infrastructure/AlgoTrader.Infrastructure.csproj" />
+        <ProjectReference Include="../AlgoTrader.Quant/AlgoTrader.Quant.csproj" />
+        <ProjectReference Include="../AlgoTrader.Trading/AlgoTrader.Trading.csproj" />
+        <ProjectReference Include="../AlgoTrader.HistoricalIntelligence/AlgoTrader.HistoricalIntelligence.csproj" />
+        <ProjectReference Include="../AlgoTrader.Prediction/AlgoTrader.Prediction.csproj" />
+        <ProjectReference Include="../AlgoTrader.MarketData/AlgoTrader.MarketData.csproj" />
+        <ProjectReference Include="../AlgoTrader.DocumentProcessing/AlgoTrader.DocumentProcessing.csproj" />
+        <ProjectReference Include="../AlgoTrader.Macro/AlgoTrader.Macro.csproj" />
+        <ProjectReference Include="../AlgoTrader.Equity/AlgoTrader.Equity.csproj" />
+        <ProjectReference Include="../AlgoTrader.News/AlgoTrader.News.csproj" />
+        <ProjectReference Include="../AlgoTrader.Risk/AlgoTrader.Risk.csproj" />
+        <ProjectReference Include="../AlgoTrader.Aggregation/AlgoTrader.Aggregation.csproj" />
+        <ProjectReference Include="../AlgoTrader.Persistence.Historical.Sqlite/AlgoTrader.Persistence.Historical.Sqlite.csproj" />
+        <ProjectReference Include="../AlgoTrader.Persistence.Research.Sqlite/AlgoTrader.Persistence.Research.Sqlite.csproj" />
+        <ProjectReference Include="../AlgoTrader.Persistence.Trading.Sqlite/AlgoTrader.Persistence.Trading.Sqlite.csproj" />
+        <ProjectReference Include="../AlgoTrader.Persistence.Sqlite/AlgoTrader.Persistence.Sqlite.csproj" />
+        <ProjectReference Include="../AlgoTrader.Ingestion.Sqlite/AlgoTrader.Ingestion.Sqlite.csproj" />
+        <ProjectReference Include="../AlgoTrader.Hosting.Contracts/AlgoTrader.Hosting.Contracts.csproj" />
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    </ItemGroup>
+</Project>

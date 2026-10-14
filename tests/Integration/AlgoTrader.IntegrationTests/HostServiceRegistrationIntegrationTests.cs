@@ -19,7 +19,7 @@ public sealed class HostServiceRegistrationIntegrationTests
         var builder = WebApplication.CreateBuilder();
         builder.Configuration["Research:DatabasePath"] = database.DatabasePath;
 
-        var registrationType = typeof(DiscoveryController).Assembly.GetType(
+        var registrationType = typeof(AlgoTrader.Hosting.BusinessApplicationRunner).Assembly.GetType(
             "AlgoTrader.Host.HostServiceRegistration",
             throwOnError: true)!;
         var register = registrationType.GetMethod(
@@ -32,7 +32,7 @@ public sealed class HostServiceRegistrationIntegrationTests
         await registrationTask;
 
         await using var app = builder.Build();
-        var initializerType = typeof(DiscoveryController).Assembly.GetType(
+        var initializerType = typeof(AlgoTrader.Hosting.BusinessApplicationRunner).Assembly.GetType(
             "AlgoTrader.Host.HostApplicationInitializer",
             throwOnError: true)!;
         var initialize = initializerType.GetMethod("InitializeAsync")

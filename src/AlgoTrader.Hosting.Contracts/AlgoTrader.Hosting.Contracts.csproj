@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="../AlgoTrader.Application/AlgoTrader.Application.csproj" />
+        <ProjectReference Include="../AlgoTrader.Domain/AlgoTrader.Domain.csproj" />
+        <ProjectReference Include="../AlgoTrader.Macro/AlgoTrader.Macro.csproj" />
+        <ProjectReference Include="../AlgoTrader.Equity/AlgoTrader.Equity.csproj" />
+        <ProjectReference Include="../AlgoTrader.News/AlgoTrader.News.csproj" />
+        <ProjectReference Include="../AlgoTrader.Risk/AlgoTrader.Risk.csproj" />
+        <ProjectReference Include="../AlgoTrader.Quant/AlgoTrader.Quant.csproj" />
+        <ProjectReference Include="../AlgoTrader.Trading/AlgoTrader.Trading.csproj" />
+        <ProjectReference Include="../AlgoTrader.Prediction/AlgoTrader.Prediction.csproj" />
+        <ProjectReference Include="../AlgoTrader.HistoricalIntelligence/AlgoTrader.HistoricalIntelligence.csproj" />
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    </ItemGroup>
+</Project>

@@ -173,7 +173,7 @@ public sealed class HostHttpWorkflowIntegrationTests
     }
 
     private static MethodInfo GetEntryPoint(string type, string method) =>
-        typeof(DiscoveryController).Assembly.GetType("AlgoTrader.Host." + type, throwOnError: true)!
+        typeof(AlgoTrader.Hosting.BusinessApplicationRunner).Assembly.GetType("AlgoTrader.Host." + type, throwOnError: true)!
             .GetMethod(method, BindingFlags.Public | BindingFlags.Static)
         ?? throw new AssertionException($"Missing host entry point {type}.{method}");
 

@@ -1,4 +1,6 @@
+using System.Text;
 using System.Text.Json;
+using AlgoTrader.Domain;
 using AlgoTrader.DocumentProcessing;
 using Microsoft.Data.Sqlite;
 
@@ -10,7 +12,7 @@ public static class DocumentVersionWriter
         string sourceUrl, DateTimeOffset publishedAt, DateTimeOffset capturedAt, string text, string documentType,
         string status, string extractorVersion, string captureId, string attemptId, string availabilityBasis, string publicationBasis, string? publicationCaptureId,
         CancellationToken cancellationToken, string provider = "fed-rss", string publisher = "Board of Governors of the Federal Reserve System",
-        AlgoTrader.Domain.DocumentTextStorageOptions? storageOptions = null)
+        DocumentTextStorageOptions? storageOptions = null)
     {
         var hash = ContentFingerprint.ComputeSha256Hex(text);
         var identity = ContentFingerprint.ComputeSha256Hex(JsonSerializer.Serialize(new
@@ -37,6 +39,7 @@ public static class DocumentVersionWriter
                 priorVersion = reader.GetInt64(0);
                 if (!reader.IsDBNull(1) && reader.GetString(1) == identity)
                 {
+                    await UpdateCurrentReferenceAsync(db, transaction, documentId, priorVersion.Value, cancellationToken);
                     return priorVersion.Value;
                 }
             }
@@ -44,13 +47,19 @@ public static class DocumentVersionWriter
 
         var availableAt = publishedAt > capturedAt ? publishedAt : capturedAt;
         command.Parameters.Clear();
-        command.CommandText = DocumentProvenanceSql.InsertVersionSql;
+        storageOptions ??= new DocumentTextStorageOptions();
+        storageOptions.Validate();
+        var external = storageOptions.EnableExternalTextWrites && Encoding.UTF8.GetByteCount(text) >= storageOptions.ExternalTextThresholdBytes;
+        var payload = external ? await DocumentPayloadStore.WriteTextAsync(db, transaction, text, storageOptions.Storage, cancellationToken) : null;
+        command.CommandText = DocumentContentSql.InsertVersion;
+        command.Parameters.AddWithValue("$storage", external ? "external" : "inline");
+        command.Parameters.AddWithValue("$payload", (object?)payload ?? DBNull.Value);
         command.Parameters.AddWithValue("$document", documentId);
         command.Parameters.AddWithValue("$hash", hash);
         command.Parameters.AddWithValue("$captured", capturedAt.ToUniversalTime().ToString("O"));
         command.Parameters.AddWithValue("$extractor", extractorVersion);
         command.Parameters.AddWithValue("$status", status);
-        command.Parameters.AddWithValue("$text", text);
+        command.Parameters.AddWithValue("$text", external ? "" : text);
         command.Parameters.AddWithValue("$url", sourceUrl);
         command.Parameters.AddWithValue("$publisher", publisher);
         command.Parameters.AddWithValue("$provider", provider);
@@ -64,6 +73,25 @@ public static class DocumentVersionWriter
         command.Parameters.AddWithValue("$input", availabilityBasis == "cached-reprocessing" ? (object?)priorVersion ?? DBNull.Value : DBNull.Value);
         command.Parameters.AddWithValue("$publication_basis", publicationBasis);
         command.Parameters.AddWithValue("$publication_capture", (object?)publicationCaptureId ?? DBNull.Value);
-        return Convert.ToInt64(await command.ExecuteScalarAsync(cancellationToken));
+        var versionId = Convert.ToInt64(await command.ExecuteScalarAsync(cancellationToken));
+        await UpdateCurrentReferenceAsync(db, transaction, documentId, versionId, cancellationToken);
+        return versionId;
+    }
+    private static async Task UpdateCurrentReferenceAsync(SqliteConnection db, SqliteTransaction transaction,
+        string documentId, long versionId, CancellationToken cancellationToken)
+    {
+        await using var command = db.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = """
+            INSERT INTO document_current_extraction_refs VALUES($document,$version)
+            ON CONFLICT(document_id) DO UPDATE SET version_id=excluded.version_id;
+            UPDATE historical_documents SET text=CASE
+                WHEN (SELECT text_storage_mode FROM document_extraction_versions WHERE id=$version)='external' THEN ''
+                ELSE (SELECT text FROM document_extraction_versions WHERE id=$version) END
+            WHERE id=$document;
+            """;
+        command.Parameters.AddWithValue("$document", documentId);
+        command.Parameters.AddWithValue("$version", versionId);
+        await command.ExecuteNonQueryAsync(cancellationToken);
     }
 }

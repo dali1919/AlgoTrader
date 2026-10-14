@@ -11,14 +11,14 @@ public sealed class AnalysisContractPersistenceTests
     public async Task SaveResultAsync_ExactReplayAfterRestart_PreservesContextPayloadAndRecordingTime()
     {
         await using var database = SqliteTestDatabase.Create(nameof(AnalysisContractPersistenceTests));
-        var store = new SqliteAgentContractStore(database.ConnectionString);
+        var store = new SqliteAgentContractStore(database.ConnectionString, new EvidenceTestClock(new(2020, 1, 3, 0, 0, 0, TimeSpan.Zero)));
         await store.InitializeAsync(CancellationToken.None);
         var context = Context();
         var result = Result(context);
 
         await store.SaveContextAsync(context, CancellationToken.None);
         await store.SaveResultAsync(result, CancellationToken.None);
-        var restarted = new SqliteAgentContractStore(database.ConnectionString);
+        var restarted = new SqliteAgentContractStore(database.ConnectionString, new EvidenceTestClock(new(2020, 1, 4, 0, 0, 0, TimeSpan.Zero)));
         await restarted.SaveResultAsync(result, CancellationToken.None);
         var loaded = await restarted.GetResultAsync(result.Id, CancellationToken.None);
 
@@ -34,7 +34,7 @@ public sealed class AnalysisContractPersistenceTests
     public async Task SaveResultAsync_MissingOrIncompatibleParent_RejectsWithoutPartialPublication()
     {
         await using var database = SqliteTestDatabase.Create(nameof(AnalysisContractPersistenceTests));
-        var store = new SqliteAgentContractStore(database.ConnectionString);
+        var store = new SqliteAgentContractStore(database.ConnectionString, new EvidenceTestClock(new(2020, 1, 3, 0, 0, 0, TimeSpan.Zero)));
         await store.InitializeAsync(CancellationToken.None);
         var context = Context();
         await store.SaveContextAsync(context, CancellationToken.None);

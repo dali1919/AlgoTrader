@@ -19,43 +19,262 @@ internal static class HostApplicationInitializer
         await documentQuota.InitializeAsync(CancellationToken.None);
 
         await InitializeTradingDatabaseAsync(services);
-        var catalogStore = services.GetRequiredService<IInstrumentCatalogStore>();
-        await catalogStore.InitializeAsync(CancellationToken.None);
-        await catalogStore.SaveAsync(services.GetRequiredService<InstrumentCatalogSnapshot>(), CancellationToken.None);
-        await services.GetRequiredService<ITradingCalendarStore>().InitializeAsync(CancellationToken.None);
+        var catalogStore = servi…2191 tokens truncated…t = serviceProvider
+                .GetRequiredService<IHttpClientFactory>()
+                .CreateClient("external");
 
-        var dataHubConnection = services.GetRequiredService<DataHubConnection>();
-        var predictionStore = services.GetRequiredService<PredictionSqliteStore>();
+            var apiKey = builder.Configuration["OPENAI_API_KEY"] ?? string.Empty;
 
-        await predictionStore.InitializeAsync(CancellationToken.None);
-        await services.GetRequiredService<ITrainingDatasetStore>().InitializeAsync(CancellationToken.None);
+            return new OpenAiExtractor(
+                httpClient,
+                apiKey,
+                settings.OpenAiModel,
+                settings.InputCostPerMillionUsd,
+                settings.OutputCostPerMillionUsd);
+        });
 
-        var dataHub = services.GetRequiredService<ExternalDataHub>();
-        await dataHub.InitializeAsync(dataHubConnection.Value, CancellationToken.None);
+        var filterOptions = builder.Configuration
+            .GetSection("DocumentFilter")
+            .Get<DocumentFilterOptions>() ?? new DocumentFilterOptions();
 
-        var documentAdapters = services.GetRequiredService<HistoricalDocumentAdapters>();
-        await documentAdapters.InitializeAsync(CancellationToken.None);
-        await HistoricalDocumentIntegritySchema.InitializeAsync(
-            dataHubConnection.Value,
-            CancellationToken.None);
+        builder.Services.AddSingleton(filterOptions);
+        builder.Services.AddSingleton<DocumentPreFilter>();
 
-        var researchArchive = services.GetRequiredService<ResearchArchive>();
-        await researchArchive.InitializeAsync(CancellationToken.None);
-        await services.GetRequiredService<IEventEvidenceStore>().InitializeAsync(CancellationToken.None);
+        var contentOptions = builder.Configuration.GetSection("DocumentContent").Get<DocumentTextStorageOptions>() ?? new();
+        contentOptions.Validate();
+        builder.Services.AddSingleton(contentOptions);
+        builder.Services.AddSingleton(contentOptions.Storage);
+        builder.Services.AddSingleton<IDocumentContentReader>(new VerifiedDocumentContentReader(industrialConnection, contentOptions.Storage));
+        builder.Services.AddSingleton<IAgentContractStore>(new SqliteAgentContractStore(industrialConnection));
+        var databaseConnection = $"Data Source={settings.DatabasePath}";
+        builder.Services.AddSingleton(
+            new MonthlyDocumentQuota(databaseConnection, filterOptions));
+        builder.Services.AddSingleton<IMonthlyDocumentQuota>(
+            serviceProvider => serviceProvider.GetRequiredService<MonthlyDocumentQuota>());
+        builder.Services.AddSingleton<IExtractionCache>(
+            new SqliteExtractionCache(databaseConnection));
+        builder.Services.AddSingleton<DocumentAnalysisService>();
+
+        builder.Services.AddSingleton(new ResearchArchive(industrialConnection, contentOptions.Storage));
+        builder.Services.AddSingleton(new MacroVintageStore(industrialConnection));
+        builder.Services.AddSingleton<IAnalyzedDocumentSink, AnalyzedDocumentSink>();
+        builder.Services.AddSingleton<ResearchPipeline>();
+        builder.Services.AddSingleton<AutonomousResearchAgent>();
+        builder.Services.AddHostedService<ResearchWorker>();
     }
 
-    private static async Task InitializeTradingDatabaseAsync(IServiceProvider services)
+    private static void RegisterDataHubServices(
+        WebApplicationBuilder builder,
+        string industrialConnection)
     {
-        await using var scope = services.CreateAsyncScope();
+        var dataHubOptions = builder.Configuration
+            .GetSection("DataHub")
+            .Get<DataHubOptions>() ?? new DataHubOptions();
 
-        var contextFactory = scope.ServiceProvider
-            .GetRequiredService<IDbContextFactory<TradingDbContext>>();
+        dataHubOptions.ApplyDefaults();
+        builder.Services.AddSingleton(dataHubOptions);
 
-        await using var database = await contextFactory.CreateDbContextAsync();
+        builder.Services.AddHttpClient("data-hub", client =>
+        {
+            client.Timeout = TimeSpan.FromSeconds(45);
+            client.DefaultRequestHeaders.UserAgent.ParseAdd(
+                "AlgoTrader-DataHub/1.0 (research)");
+        }).AddHttpMessageHandler(() => new SafeGetRetryHandler());
 
-        await DatabaseBootstrap.InitializeAsync(database, CancellationToken.None);
-        await database.Database.ExecuteSqlRawAsync("PRAGMA journal_mode=WAL;");
-        await database.Database.ExecuteSqlRawAsync("PRAGMA busy_timeout=30000;");
+        builder.Logging.AddFilter(
+            "System.Net.Http.HttpClient.data-hub",
+            LogLevel.Warning);
+
+        builder.Services.AddHttpClient("market-data", client =>
+        {
+            client.Timeout = TimeSpan.FromMinutes(3);
+            client.DefaultRequestHeaders.UserAgent.ParseAdd(
+                "AlgoTrader-MarketData/1.0 (research)");
+        });
+
+        RegisterHistoricalMarketDataProviders(builder);
+        RegisterDataHubProviders(builder, dataHubOptions, industrialConnection);
+    }
+
+    private static void RegisterHistoricalMarketDataProviders(
+        WebApplicationBuilder builder)
+    {
+        builder.Services.AddSingleton<IMarketHistoryProvider>(serviceProvider =>
+        {
+            var httpClient = serviceProvider
+                .GetRequiredService<IHttpClientFactory>()
+                .CreateClient("market-data");
+
+            return new TwelveDataMarketHistoryProvider(
+                httpClient,
+                builder.Configuration["TWELVEDATA_API_KEY"] ?? string.Empty,
+                serviceProvider.GetRequiredService<ILogger<TwelveDataMarketHistoryProvider>>());
+        });
+
+        builder.Services.AddSingleton<IMarketHistoryProvider>(serviceProvider =>
+        {
+            var httpClient = serviceProvider
+                .GetRequiredService<IHttpClientFactory>()
+                .CreateClient("market-data");
+
+            return new AlpacaMarketHistoryProvider(
+                httpClient,
+                builder.Configuration["ALPACA_API_KEY_ID"] ?? string.Empty,
+                builder.Configuration["ALPACA_API_SECRET_KEY"] ?? string.Empty,
+                serviceProvider.GetRequiredService<ILogger<AlpacaMarketHistoryProvider>>());
+        });
+    }
+
+    private static void RegisterDataHubProviders(
+        WebApplicationBuilder builder,
+        DataHubOptions dataHubOptions,
+        string industrialConnection)
+    {
+        var marketDataAssets = dataHubOptions.Assets
+            .Select(asset => asset.ToMarketDataAsset())
+            .ToArray();
+
+        builder.Services.AddSingleton<IReadOnlyList<MarketDataAsset>>(marketDataAssets);
+        builder.Services.AddSingleton(InstrumentCatalogFactory.Create(marketDataAssets, dataHubOptions.InitialHistoryStart));
+        builder.Services.AddSingleton<IInstrumentCatalogStore>(new SqliteInstrumentCatalogStore(industrialConnection));
+        builder.Services.AddSingleton<ITradingCalendarStore>(new SqliteTradingCalendarStore(industrialConnection));
+        builder.Services.AddSingleton(serviceProvider =>
+            new MarketHistorySynchronizer(
+                serviceProvider.GetRequiredService<AdoMarketBarRepository>(),
+                serviceProvider.GetRequiredService<IHistoricalStore>(),
+                marketDataAssets,
+                serviceProvider.GetServices<IMarketHistoryProvider>(),
+                dataHubOptions.InitialHistoryStart,
+                serviceProvider.GetRequiredService<ILogger<MarketHistorySynchronizer>>(),
+                serviceProvider.GetRequiredService<InstrumentCatalogSnapshot>()));
+
+        builder.Services.AddSingleton<IMarketDataProvider>(serviceProvider =>
+            new AlphaVantageMarketDataProvider(
+                serviceProvider.GetRequiredService<IHttpClientFactory>()
+                    .CreateClient("data-hub"),
+                builder.Configuration["ALPHAVANTAGE_API_KEY"] ?? string.Empty));
+
+        builder.Services.AddSingleton<IMacroDataProvider>(serviceProvider =>
+            new FredAlfredMacroDataProvider(
+                serviceProvider.GetRequiredService<IHttpClientFactory>()
+                    .CreateClient("data-hub"),
+                builder.Configuration["FRED_API_KEY"] ?? string.Empty));
+
+        builder.Services.AddSingleton(serviceProvider =>
+            new FedRssDocumentSynchronizer(
+                serviceProvider.GetRequiredService<IHttpClientFactory>()
+                    .CreateClient("data-hub"),
+                serviceProvider.GetRequiredService<IWebDocumentFetcher>(),
+                industrialConnection,
+                dataHubOptions,
+                serviceProvider.GetRequiredService<ILogger<FedRssDocumentSynchronizer>>(),
+                serviceProvider.GetRequiredService<DocumentTextStorageOptions>()));
+
+        builder.Services.AddSingleton<IFedRssDocumentSynchronizer>(serviceProvider =>
+            serviceProvider.GetRequiredService<FedRssDocumentSynchronizer>());
+
+        builder.Services.AddSingleton(serviceProvider =>
+            new ExternalDataHub(
+                serviceProvider.GetRequiredService<IHttpClientFactory>()
+                    .CreateClient("data-hub"),
+                dataHubOptions,
+                serviceProvider.GetServices<IMacroDataProvider>(),
+                serviceProvider.GetRequiredService<MarketHistorySynchronizer>(),
+                serviceProvider.GetRequiredService<IFedRssDocumentSynchronizer>(),
+                serviceProvider.GetRequiredService<ILogger<ExternalDataHub>>()));
+
+        builder.Services.AddHostedService<DataHubWorker>();
+
+        builder.Services.AddSingleton(serviceProvider =>
+            new HistoricalDocumentAdapters(
+                serviceProvider.GetRequiredService<IHttpClientFactory>()
+                    .CreateClient("data-hub"),
+                industrialConnection,
+                serviceProvider.GetRequiredService<ILogger<HistoricalDocumentAdapters>>(),
+                serviceProvider.GetRequiredService<DocumentTextStorageOptions>()));
+
+        builder.Services.AddSingleton(serviceProvider =>
+            new CommonCrawlWarcReader(
+                serviceProvider.GetRequiredService<IHttpClientFactory>()
+                    .CreateClient("data-hub"),
+                industrialConnection,
+                serviceProvider.GetRequiredService<ILogger<CommonCrawlWarcReader>>(),
+                serviceProvider.GetRequiredService<DocumentTextStorageOptions>()));
+
+        builder.Services.AddSingleton<IDocumentIngestionStore>(new SqliteDocumentIngestionStore(industrialConnection));
+        builder.Services.AddSingleton<IDocumentProvenanceStore>(serviceProvider => new SqliteDocumentProvenanceStore(industrialConnection, serviceProvider.GetRequiredService<ContentStorageOptions>()));
+        builder.Services.AddSingleton(serviceProvider => new DocumentIngestionReplayService(industrialConnection,
+            serviceProvider.GetRequiredService<HistoricalDocumentAdapters>(), serviceProvider.GetRequiredService<CommonCrawlWarcReader>()));
+
+        builder.Services.AddSingleton(serviceProvider =>
+            new DiscoveryOrchestrator(
+                serviceProvider.GetRequiredService<ResearchArchive>(),
+                industrialConnection,
+                serviceProvider.GetRequiredService<DataHubOptions>(),
+                serviceProvider.GetRequiredService<AdoMarketBarRepository>(),
+                serviceProvider.GetRequiredService<IReadOnlyList<MarketDataAsset>>(),
+                serviceProvider.GetRequiredService<InstrumentCatalogSnapshot>(),
+                serviceProvider.GetRequiredService<ITradingCalendarStore>()));
+    }
+
+    private static async Task RegisterFeatureStoresAsync(
+        WebApplicationBuilder builder,
+        ResearchOptions settings,
+        string industrialConnection)
+    {
+        var databaseConnection = $"Data Source={settings.DatabasePath}";
+
+        var historicalStore = CreateHistoricalStore(builder.Configuration, databaseConnection);
+        await historicalStore.InitializeAsync();
+        builder.Services.AddSingleton<IHistoricalStore>(historicalStore);
+
+        builder.Configuration["DataHub:ConnectionString"] = industrialConnection;
+        builder.Services.AddSingleton(new DataHubConnection(industrialConnection));
+        builder.Services.AddSingleton(new NewsCandidateStore(industrialConnection));
+
+        var strategyConfigurationStore = new StrategyConfigurationStore(databaseConnection);
+        await strategyConfigurationStore.InitializeAsync();
+        builder.Services.AddSingleton(strategyConfigurationStore);
+
+        var positionStateStore = new PositionStateStore(databaseConnection);
+        await positionStateStore.InitializeAsync();
+        builder.Services.AddSingleton(positionStateStore);
+
+        var predictionStore = new PredictionSqliteStore(industrialConnection);
+        builder.Services.AddSingleton(predictionStore);
+        builder.Services.AddSingleton<ITrainingDatasetStore>(new SqliteTrainingDatasetStore(industrialConnection));
+        builder.Services.AddSingleton<IEventEvidenceStore>(new SqliteEventEvidenceStore(industrialConnection));
+    }
+
+    private static IHistoricalStore CreateHistoricalStore(
+        IConfiguration configuration,
+        string connectionString)
+    {
+        var provider = configuration["HistoricalStorage:Provider"] ?? "Sqlite";
+
+        return provider.ToUpperInvariant() switch
+        {
+            "SQLITE" => new SqliteHistoricalStore(connectionString),
+            _ => throw new InvalidOperationException(
+                $"Historical storage provider '{provider}' is not registered.")
+        };
+    }
+
+    private static void RegisterStrategyServices(WebApplicationBuilder builder)
+    {
+        var strategyRegistry = StrategyRegistry.BuiltIn();
+
+        var approvedPluginHashes = builder.Configuration
+            .GetSection("StrategyPlugins:ApprovedSha256")
+            .Get<Dictionary<string, string>>() ?? new Dictionary<string, string>();
+
+        TrustedStrategyPluginLoader.Load(
+            strategyRegistry,
+            Path.GetFullPath("plugins"),
+            approvedPluginHashes);
+
+        builder.Services.AddSingleton(strategyRegistry);
+        builder.Services.AddSingleton(new PortfolioCoordinator(strategyRegistry));
+        builder.Services.AddSingleton(new EventDrivenStateMachine());
     }
 }
-

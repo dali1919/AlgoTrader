@@ -109,7 +109,17 @@ public sealed class SqliteEventEvidenceStore(string connectionString, TimeProvid
             throw new ArgumentException("Document version is missing, incomplete or unavailable at review.");
         }
 
-        var text = reader.GetString(4);
+        string text;
+        try
+        {
+            text = await new VerifiedDocumentContentReader(command.Connection?.ConnectionString
+                ?? throw new InvalidOperationException("Evidence transaction connection is absent."))
+                .ReadTextAsync(reference.DocumentVersionId, cancellationToken);
+        }
+        catch (InvalidDataException exception)
+        {
+            throw new ArgumentException("Document checksum does not match the registered version.", exception);
+        }
         var actualHash = ContentFingerprint.ComputeSha256Hex(text);
         if (actualHash != reference.ExpectedContentHash || actualHash != reader.GetString(5).ToUpperInvariant()
             || !text.Contains(reference.Excerpt, StringComparison.Ordinal))

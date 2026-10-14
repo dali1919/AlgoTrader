@@ -55,7 +55,8 @@ public static class HistoricalDocumentResearchSql
         SELECT id, source_url, published_at, available_at, text, publisher
         FROM docs
         WHERE utc_ticks(available_at) <= $asof AND utc_ticks(published_at) <= utc_ticks(available_at)
-            AND LENGTH(TRIM(text)) > 0
+            AND (LENGTH(TRIM(text)) > 0 OR EXISTS(SELECT 1 FROM document_extraction_versions x
+                WHERE x.document_id || ':extraction:' || x.id=docs.id AND x.text_storage_mode='external'))
         ORDER BY utc_ticks(available_at) DESC, id
         LIMIT $limit;
         """;
@@ -67,7 +68,8 @@ public static class HistoricalDocumentResearchSql
         SELECT id, source_url, published_at, available_at, text, publisher, kind
         FROM docs
         WHERE utc_ticks(available_at) <= $asof AND utc_ticks(published_at) <= utc_ticks(available_at)
-            AND LENGTH(TRIM(text)) > 0
+            AND (LENGTH(TRIM(text)) > 0 OR EXISTS(SELECT 1 FROM document_extraction_versions x
+                WHERE x.document_id || ':extraction:' || x.id=docs.id AND x.text_storage_mode='external'))
         ORDER BY utc_ticks(available_at) DESC, id
         LIMIT $limit;
         """;

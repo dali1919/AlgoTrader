@@ -8,7 +8,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
 
-public sealed class ResearchArchive(string connection)
+public sealed class ResearchArchive(string connection, AlgoTrader.Domain.ContentStorageOptions? contentOptions = null)
 {
     public async Task InitializeAsync(CancellationToken cancellationToken)
     {
@@ -111,7 +111,7 @@ public sealed class ResearchArchive(string connection)
               SELECT *,substr(utc_timestamp(utc_ticks(available_at)),1,7) AS month FROM docs
               WHERE utc_ticks(available_at)>=$from AND utc_ticks(available_at)<=$to
                 AND utc_ticks(published_at)<=utc_ticks(available_at)
-                AND LENGTH(TRIM(text))>0 AND LENGTH(text)<=200000
+                AND (LENGTH(TRIM(text))>0 OR EXISTS(SELECT 1 FROM document_extraction_versions x WHERE x.document_id || ':extraction:' || x.id=docs.id AND x.text_storage_mode='external'))
                 AND kind!='gdelt-metadata' AND source_url LIKE 'https://%'), ranked AS (
               SELECT *,ROW_NUMBER() OVER(PARTITION BY month ORDER BY utc_ticks(available_at),id) AS rank FROM eligible)
             SELECT id,source_url,published_at,available_at,text,publisher,kind,symbols_json,claims_json,
@@ -126,7 +126,7 @@ public sealed class ResearchArchive(string connection)
         {
             while (await reader.ReadAsync(cancellationToken))
             {
-                documents.Add(new(reader.GetString(0), reader.GetString(1), DateTimeOffset.Parse(reader.GetString(2), CultureInfo.InvariantCulture), DateTimeOffset.Parse(reader.GetString(3), CultureInfo.InvariantCulture), reader.GetString(4), reader.GetString(5), false, JsonSerializer.Deserialize<string[]>(reader.GetString(7)), reader.GetString(6), JsonSerializer.Deserialize<EvidenceClaim[]>(reader.GetString(8))));
+                documents.Add(new(reader.GetString(0), reader.GetString(1), DateTimeOffset.Parse(reader.GetString(2), CultureInfo.InvariantCulture), DateTimeOffset.Parse(reader.GetString(3), CultureInfo.InvariantCulture), await new VerifiedDocumentContentReader(connection, contentOptions).ReadTextAsync(reader.GetString(0), cancellationToken), reader.GetString(5), false, JsonSerializer.Deserialize<string[]>(reader.GetString(7)), reader.GetString(6), JsonSerializer.Deserialize<EvidenceClaim[]>(reader.GetString(8))));
                 available = reader.GetInt32(9);
             }
         }

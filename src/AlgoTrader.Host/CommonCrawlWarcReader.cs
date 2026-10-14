@@ -11,7 +11,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace AlgoTrader.HostV6;
 
-public sealed class CommonCrawlWarcReader(HttpClient http, string connection, ILogger<CommonCrawlWarcReader> logger)
+public sealed class CommonCrawlWarcReader(HttpClient http, string connection, ILogger<CommonCrawlWarcReader> logger, DocumentTextStorageOptions? textStorageOptions = null)
 {
     internal const string ExtractorVersion = "commoncrawl-warc-v3";
     private readonly SqliteDocumentIngestionStore _ingestion = new(connection);
@@ -110,7 +110,7 @@ public sealed class CommonCrawlWarcReader(HttpClient http, string connection, IL
         }
         var documentId = "cc:" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
             Encoding.UTF8.GetBytes(capture.Url + "|" + capture.CapturedAt.ToString("O"))))[..32];
-        var inserted = await new ArchiveDocumentProjectionStore(connection).SaveAsync(input, documentId, "commoncrawl-warc",
+        var inserted = await new ArchiveDocumentProjectionStore(connection, textStorageOptions).SaveAsync(input, documentId, "commoncrawl-warc",
             capture.Url, capture.CapturedAt, text, new Uri(capture.Url).Host, ExtractorVersion, true, cancellationToken);
         return new(1, inserted, 0, [], item.RunId);
     }

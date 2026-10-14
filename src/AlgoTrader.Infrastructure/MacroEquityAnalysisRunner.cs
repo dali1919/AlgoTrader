@@ -8,7 +8,7 @@ using AlgoTrader.Equity;
 namespace AlgoTrader.Infrastructure;
 
 public sealed class MacroEquityAnalysisRunner(IInputSnapshotStore snapshots, IAgentContractStore results,
-    IMacroAgent macro, IEquityAgent equity, MacroEquityExecutionOptions options)
+    IMacroAgent macro, IEquityAgent equity, MacroEquityExecutionOptions options, AlgoTrader.Persistence.ISpecialistPersistenceProvider? persistence = null)
 {
     public async Task<AgentResultEnvelope> RunAsync(string agent, AnalysisContext context, CancellationToken cancellationToken)
     {
@@ -32,10 +32,13 @@ public sealed class MacroEquityAnalysisRunner(IInputSnapshotStore snapshots, IAg
         {
             throw new ArgumentException("Analysis cutoff cannot be in the future.");
         }
-        var snapshot = await snapshots.FreezeAsync(context, cancellationToken);
+        var domain = agent == "Macro" ? AlgoTrader.Persistence.PersistenceDomain.Macro : AlgoTrader.Persistence.PersistenceDomain.Equity;
+        var snapshotStore = persistence?.Resolve<IInputSnapshotStore>(domain) ?? snapshots;
+        var resultStore = persistence?.Resolve<IAgentContractStore>(domain) ?? results;
+        var snapshot = await snapshotStore.FreezeAsync(context, cancellationToken);
         context = snapshot.Context;
         var id = agent.ToLowerInvariant() + "-" + ContentFingerprint.ComputeSha256Hex(JsonSerializer.Serialize(context));
-        var existing = await results.GetResultAsync(id, cancellationToken);
+        var existing = await resultStore.GetResultAsync(id, cancellationToken);
         if (existing is not null)
         {
             return existing;
@@ -60,8 +63,8 @@ public sealed class MacroEquityAnalysisRunner(IInputSnapshotStore snapshots, IAg
         var status = metrics.All(x => x.Value is null) ? "unavailable" : warnings.Length > 0 ? "partial" : "complete";
         var result = new AgentResultEnvelope(id, agent, context, status, agent + "/2", json,
             DateTimeOffset.UtcNow, warnings, []);
-        await results.SaveResultAsync(result, cancellationToken);
-        return await results.GetResultAsync(id, cancellationToken)
+        await resultStore.SaveResultAsync(result, cancellationToken);
+        return await resultStore.GetResultAsync(id, cancellationToken)
             ?? throw new InvalidDataException("Persisted analysis result is missing.");
     }
 }

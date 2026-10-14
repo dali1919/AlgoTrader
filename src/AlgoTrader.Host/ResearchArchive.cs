@@ -8,7 +8,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
 
-public sealed class ResearchArchive(string connection, AlgoTrader.Domain.ContentStorageOptions? contentOptions = null)
+public sealed class ResearchArchive(string connection, AlgoTrader.Domain.ContentStorageOptions? contentOptions = null, string[]? additionalConnections = null)
 {
     public async Task InitializeAsync(CancellationToken cancellationToken)
     {
@@ -94,6 +94,29 @@ public sealed class ResearchArchive(string connection, AlgoTrader.Domain.Content
     }
 
     public async Task<ArchiveDataset> ReadWindowAsync(DateTimeOffset from, DateTimeOffset to, int limit, CancellationToken cancellationToken)
+    {
+        var datasets = new List<ArchiveDataset> { await ReadLocalWindowAsync(from, to, limit, cancellationToken) };
+        foreach (var other in additionalConnections ?? [])
+        {
+            datasets.Add(await new ResearchArchive(other, contentOptions).ReadLocalWindowAsync(from, to, limit, cancellationToken));
+        }
+        var all = datasets.SelectMany(dataset => dataset.Documents).GroupBy(document => document.Id, StringComparer.Ordinal).ToArray();
+        foreach (var group in all)
+        {
+            if (group.Select(document => document.Text).Distinct(StringComparer.Ordinal).Count() > 1)
+            {
+                throw new InvalidDataException("Cross-domain document identity has conflicting content.");
+            }
+        }
+        var documents = all.Select(group => group.First()).OrderBy(document => document.FirstSeenAt).ThenBy(document => document.Id, StringComparer.Ordinal).Take(limit).ToArray();
+        var duplicateCount = datasets.Sum(dataset => dataset.Documents.Length) - all.Length;
+        var available = datasets.Sum(dataset => dataset.Coverage.Available) - duplicateCount;
+        var emptyMonths = datasets.Select(dataset => dataset.Coverage.EmptyMonths.AsEnumerable()).Aggregate((left, right) => left.Intersect(right, StringComparer.Ordinal)).ToArray();
+        return new(documents, new(available, documents.Length, emptyMonths,
+            datasets.Any(dataset => dataset.Coverage.Truncated) || all.Length > limit, datasets.Sum(dataset => dataset.Coverage.MetadataExcluded)));
+    }
+
+    private async Task<ArchiveDataset> ReadLocalWindowAsync(DateTimeOffset from, DateTimeOffset to, int limit, CancellationToken cancellationToken)
     {
         if (from > to || limit is < 1 or > 100000)
         {

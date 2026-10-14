@@ -7,7 +7,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.Infrastructure;
 
-public sealed class SqliteEventEvidenceStore(string connectionString, TimeProvider? clock = null) : IEventEvidenceStore
+public sealed class SqliteEventEvidenceStore(string connectionString, TimeProvider? clock = null, IDocumentEvidenceResolver? documentaryEvidence = null) : IEventEvidenceStore
 {
     public Task InitializeAsync(CancellationToken cancellationToken) =>
         SqliteDataModelMigration.ApplyAsync(connectionString, "event-evidence", 1, EventEvidenceSql.SchemaSql, cancellationToken);
@@ -48,7 +48,10 @@ public sealed class SqliteEventEvidenceStore(string connectionString, TimeProvid
         var evidence = new List<FrozenDocumentEvidence>();
         foreach (var reference in canonical.Evidence)
         {
-            evidence.Add(await ResolveAsync(command, reference, canonical.ReviewedAt, cancellationToken));
+            evidence.Add(documentaryEvidence is null
+                ? await TryResolveAsync(command, reference, canonical.ReviewedAt, cancellationToken)
+                    ?? throw new ArgumentException("Document version is missing, incomplete or unavailable at review.")
+                : await documentaryEvidence.ResolveAsync(reference, canonical.ReviewedAt, cancellationToken));
         }
 
         var validation = EventEvidenceIntegrity.Canonicalize(new EventEvidenceValidation(canonical.Id, canonical.EventId,
@@ -96,7 +99,7 @@ public sealed class SqliteEventEvidenceStore(string connectionString, TimeProvid
         return EventEvidenceIntegrity.Canonicalize(validation);
     }
 
-    private static async Task<FrozenDocumentEvidence> ResolveAsync(SqliteCommand command, EvidenceExcerptRequest reference,
+    internal static async Task<FrozenDocumentEvidence?> TryResolveAsync(SqliteCommand command, EvidenceExcerptRequest reference,
         DateTimeOffset reviewedAt, CancellationToken cancellationToken)
     {
         command.Parameters.Clear();
@@ -106,7 +109,7 @@ public sealed class SqliteEventEvidenceStore(string connectionString, TimeProvid
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         if (!await reader.ReadAsync(cancellationToken))
         {
-            throw new ArgumentException("Document version is missing, incomplete or unavailable at review.");
+            return null;
         }
 
         string text;

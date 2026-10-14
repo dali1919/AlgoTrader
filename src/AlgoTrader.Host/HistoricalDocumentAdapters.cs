@@ -9,7 +9,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
 
-public sealed class HistoricalDocumentAdapters(HttpClient http, string connection, ILogger<HistoricalDocumentAdapters> logger, AlgoTrader.Domain.DocumentTextStorageOptions? textStorageOptions = null)
+public sealed class HistoricalDocumentAdapters(HttpClient http, string connection, ILogger<HistoricalDocumentAdapters> logger, AlgoTrader.Domain.DocumentTextStorageOptions? textStorageOptions = null, bool initializeNewsSources = true)
 {
     internal const string GdeltExtractor = "gdelt-v1-journal-v3";
     private readonly SemaphoreSlim _gate = new(1, 1);
@@ -35,7 +35,10 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
             """;
         await command.ExecuteNonQueryAsync(cancellationToken);
         await HistoricalDocumentIntegritySchema.InitializeAsync(connection, cancellationToken);
-        await new SqliteNewsSourceStore(connection).InitializeAsync(cancellationToken);
+        if (initializeNewsSources)
+        {
+            await new SqliteNewsSourceStore(connection).InitializeAsync(cancellationToken);
+        }
     }
 
     public async Task<ArchiveImportResult> ImportGdeltDailyAsync(ArchiveImportRequest request, CancellationToken cancellationToken)

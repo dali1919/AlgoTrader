@@ -1,0 +1,17 @@
+namespace AlgoTrader.Infrastructure;
+
+public sealed record MarketBarInput(
+    string Symbol,
+    DateTimeOffset TimestampUtc,
+    double Open,
+    double High,
+    double Low,
+    double Close,
+    double Volume,
+    string Provider = "Unknown",
+    string? SourceInstrumentId = null,
+    string? SourceProviderSymbol = null,
+    string? CatalogVersionId = null,
+    string Adjustment = "Unspecified",
+    string BarSize = "1d");
+

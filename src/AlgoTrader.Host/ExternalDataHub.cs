@@ -18,7 +18,7 @@ public sealed class ExternalDataHub(
     IEnumerable<IMacroDataProvider> macroDataProviders,
     MarketHistorySynchronizer marketHistorySynchronizer,
     IFedRssDocumentSynchronizer fedRssSynchronizer,
-    ILogger<ExternalDataHub> log)
+    ILogger<ExternalDataHub> log, SpecialistDatabaseOptions? persistence = null)
 {
     private readonly SemaphoreSlim _syncGate = new(1, 1);
     private readonly IMacroDataProvider _macroDataProvider = ResolveProvider(macroDataProviders, options.MacroDataProvider);
@@ -59,8 +59,26 @@ public sealed class ExternalDataHub(
             CREATE INDEX IF NOT EXISTS idx_news_seen
                 ON external_news_candidates(first_seen_utc);
             """;
+        var isMacro = persistence is null || new SqliteConnectionStringBuilder(connection).DataSource
+            == new SqliteConnectionStringBuilder(persistence.Connection(AlgoTrader.Persistence.PersistenceDomain.Macro)).DataSource;
+        if (persistence is not null)
+        {
+            cmd.CommandText = isMacro ? """
+                CREATE TABLE IF NOT EXISTS external_macro_observations(series TEXT NOT NULL,observation_date TEXT NOT NULL,
+                    value REAL NOT NULL,ingested_at_utc TEXT NOT NULL,PRIMARY KEY(series,observation_date));
+                CREATE TABLE IF NOT EXISTS macro_vintages(series TEXT NOT NULL,observation_date TEXT NOT NULL,value REAL NOT NULL,
+                    available_at TEXT NOT NULL,source TEXT NOT NULL,PRIMARY KEY(series,observation_date,available_at));
+                """ : """
+                CREATE TABLE IF NOT EXISTS external_news_candidates(id TEXT PRIMARY KEY,title TEXT NOT NULL,url TEXT NOT NULL,
+                    source TEXT NOT NULL,published_utc TEXT NOT NULL,first_seen_utc TEXT NOT NULL,search_query TEXT NOT NULL);
+                CREATE INDEX IF NOT EXISTS idx_news_seen ON external_news_candidates(first_seen_utc);
+                """;
+        }
         await cmd.ExecuteNonQueryAsync(cancellationToken);
-        await new SqliteMacroSourceStore(connection).InitializeAsync(cancellationToken);
+        if (isMacro)
+        {
+            await new SqliteMacroSourceStore(connection).InitializeAsync(cancellationToken);
+        }
     }
 
     public async Task<DataSyncReport> SynchronizeAsync(string connection, CancellationToken cancellationToken)
@@ -84,13 +102,13 @@ public sealed class ExternalDataHub(
             bars = marketResult.ProcessedBars;
             errors.AddRange(marketResult.Errors);
 
-            macro = await SynchronizeMacroSeriesAsync(connection, errors, cancellationToken);
+            macro = await SynchronizeMacroSeriesAsync(persistence?.Connection(AlgoTrader.Persistence.PersistenceDomain.Macro) ?? connection, errors, cancellationToken);
 
             foreach (var query in options.NewsQueries.Take(10))
             {
                 try
                 {
-                    news += await ImportGdeltAsync(connection, query, cancellationToken);
+                    news += await ImportGdeltAsync(persistence?.Connection(AlgoTrader.Persistence.PersistenceDomain.News) ?? connection, query, cancellationToken);
                 }
                 catch (Exception e) when (e is not OperationCanceledException)
                 {
@@ -136,7 +154,7 @@ public sealed class ExternalDataHub(
         {
             options.Validate();
             newVintageRows = await SynchronizeMacroSeriesAsync(
-                connection,
+                persistence?.Connection(AlgoTrader.Persistence.PersistenceDomain.Macro) ?? connection,
                 errors,
                 cancellationToken);
 

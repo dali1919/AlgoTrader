@@ -134,9 +134,9 @@ public sealed class DocumentProvenancePersistenceTests
         command.Parameters.AddWithValue("$url", Url);
         command.Parameters.AddWithValue("$published", First.ToString("O"));
         await command.ExecuteNonQueryAsync();
-        // The old application has no provenance migration ledger entry.
+        // Re-run only the legacy metadata migration; retain the separately applied content migration ledger.
         command.Parameters.Clear();
-        command.CommandText = "CREATE TABLE IF NOT EXISTS data_model_migrations(component TEXT NOT NULL,version INTEGER NOT NULL,checksum TEXT NOT NULL,applied_at TEXT NOT NULL,PRIMARY KEY(component,version)); DELETE FROM data_model_migrations WHERE component='document-provenance';";
+        command.CommandText = "CREATE TABLE IF NOT EXISTS data_model_migrations(component TEXT NOT NULL,version INTEGER NOT NULL,checksum TEXT NOT NULL,applied_at TEXT NOT NULL,PRIMARY KEY(component,version)); DELETE FROM data_model_migrations WHERE component='document-provenance' AND version=1;";
         await command.ExecuteNonQueryAsync();
         var beforeUpgrade = DateTimeOffset.UtcNow.AddSeconds(-1);
 

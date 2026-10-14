@@ -25,5 +25,8 @@ public sealed class AgentModuleCatalog
         Modules = Array.AsReadOnly(modules);
     }
 
-    public IReadOnlyList<AgentModuleDescriptor> Modules { get; }
+    public IReadOnlyList<AgentModuleDescriptor> Modules
+    {
+        get;
+    }
 }

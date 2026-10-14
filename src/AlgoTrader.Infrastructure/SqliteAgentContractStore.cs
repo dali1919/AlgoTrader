@@ -55,7 +55,10 @@ public sealed class SqliteAgentContractStore(string connectionString, TimeProvid
     public async Task SaveResultAsync(AgentResultEnvelope result, CancellationToken cancellationToken)
     {
         var canonical = AnalysisContractIntegrity.Canonicalize(result);
-        var requestJson = JsonSerializer.Serialize(canonical with { RecordedAtUtc = DateTimeOffset.UnixEpoch });
+        var requestJson = JsonSerializer.Serialize(canonical with
+        {
+            RecordedAtUtc = DateTimeOffset.UnixEpoch
+        });
         await using var db = await OpenAsync(cancellationToken);
         await using var transaction = (SqliteTransaction)await db.BeginTransactionAsync(cancellationToken);
         await using var command = db.CreateCommand();
@@ -94,7 +97,10 @@ public sealed class SqliteAgentContractStore(string connectionString, TimeProvid
             }
             command.Parameters.RemoveAt("$parent");
         }
-        canonical = canonical with { RecordedAtUtc = (clock ?? TimeProvider.System).GetUtcNow() };
+        canonical = canonical with
+        {
+            RecordedAtUtc = (clock ?? TimeProvider.System).GetUtcNow()
+        };
         canonical = AnalysisContractIntegrity.Canonicalize(canonical);
         var json = JsonSerializer.Serialize(canonical);
         command.CommandText = "INSERT INTO agent_runs VALUES($id,$workflow,$agent,$now); INSERT INTO agent_results VALUES($id,$request,$json,$hash)";

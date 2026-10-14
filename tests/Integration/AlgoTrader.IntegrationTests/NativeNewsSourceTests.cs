@@ -40,4 +40,24 @@ public sealed class NativeNewsSourceTests
         Assert.ThrowsAsync<ArgumentException>(() => store.ReadEventsAsync(observed, "unknown", 10, CancellationToken.None));
         Assert.ThrowsAsync<ArgumentException>(() => store.SaveGdeltAsync("bad", "archive", CancellationToken.None));
     }
+    [Test]
+    public async Task SaveGdeltAsync_CaptureFromAfterLocalObservation_RejectsContradictoryTemporalEvidence()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(NativeNewsSourceTests));
+        using var http = new HttpClient();
+        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        var observed = DateTimeOffset.UtcNow;
+        var url = "https://data.gdeltproject.org/events/20250101.export.CSV.zip";
+        await new SqliteDocumentProvenanceStore(database.ConnectionString).SaveCaptureAsync(new("future-archive", url, url,
+            observed.AddDays(1), 200, "application/zip", null, null, [1], true, null), CancellationToken.None);
+        var columns = Enumerable.Repeat("", 58).ToArray();
+        columns[0] = "123";
+        columns[1] = "20240101";
+        columns[56] = "20250101";
+        columns[57] = "https://example.org/article";
+        var store = new SqliteNewsSourceStore(database.ConnectionString, new EvidenceTestClock(observed));
+
+        Assert.ThrowsAsync<ArgumentException>(() => store.SaveGdeltAsync(string.Join('\t', columns), "future-archive", CancellationToken.None));
+        Assert.That(await store.ReadEventsAsync(observed, "StrictObservedAsOf", 10, CancellationToken.None), Is.Empty);
+    }
 }

@@ -183,7 +183,7 @@ public sealed class CommonCrawlWarcReader(HttpClient http, string connection, IL
         return s[(httpEnd + 4)..];
     }
 
-    public static string ExtractReadableText(string html, int maxChars)
+    public static string ExtractReadableText(string? html, int maxChars)
     {
         if (maxChars is < 1000 or > 100000)
         {

@@ -142,6 +142,7 @@ public sealed class ArchiveCorrectionsRegressionTests
         }
         var documents = await adapter.ReadDocumentsAsync(DateTimeOffset.UtcNow, 10, CancellationToken.None);
         Assert.That(documents.Single().Kind, Is.EqualTo("gdelt-metadata"));
+        await new ResearchArchive(database.ConnectionString).InitializeAsync(CancellationToken.None);
         var evidence = new SqliteEventEvidenceStore(database.ConnectionString);
         await evidence.InitializeAsync(CancellationToken.None);
         Assert.ThrowsAsync<ArgumentException>(() => evidence.SaveAsync(new("metadata-proof", "event", "macro", true,
@@ -160,7 +161,7 @@ public sealed class ArchiveCorrectionsRegressionTests
     [TestCase("  ")]
     public void ExtractReadableText_EmptyHtml_ReturnsEmpty(string? html)
     {
-        Assert.That(CommonCrawlWarcReader.ExtractReadableText(html!, 1000), Is.Empty);
+        Assert.That(CommonCrawlWarcReader.ExtractReadableText(html, 1000), Is.Empty);
     }
 
     [Test]

@@ -6,6 +6,7 @@
 - `commoncrawl-warc-v3` parses the HTML tree with HtmlAgilityPack 1.12.4, selects main/article/content, removes structural navigation, banners, sharing controls and hidden nodes, and preserves article headers. Cleanup does not blacklist words in prose. The existing generic HTML extractor and Fed pipeline remain unchanged.
 - GDELT Daily Updates remain structured event metadata, not article content. `gdelt-v1-journal-v3` writes hashed complete extraction versions linked to the captured ZIP and attempt. Both research reads and archive reads retain `gdelt-metadata`; these versions cannot satisfy article evidence validation.
 - Accepted archive writes update the current document projection's text, hash, type, extractor, status and actual retrieval time in the same transaction as the version/output. Conflicting GDELT identities are still quarantined. Each GDELT archive extraction attempt is completed once, rather than once per row.
+- If a GDELT row transaction fails, its retained journal item is quarantined before the archive failure is reported. It cannot leave a hidden pending row that prevents run closure. Cancellation still preserves an unfinished attempt for explicit recovery.
 
 ## Historical dates and compatibility
 
@@ -24,3 +25,5 @@ For unchanged metadata, consecutive identical imports reuse the same extraction 
 Regression coverage exercises historical HTTP lookup, invalid request HTTP 400, Fed-style and nested HTML chrome, article headers, BOM/whitespace and length boundaries, immutable offline WARC cleanup, GDELT metadata hashes/classification/evidence refusal, repeated imports and transactional output-failure rollback.
 
 TDD red run on `835985793af10b2f07ed37fb113ebf1cdc8143df`: https://github.com/dali1919/AlgoTrader/actions/runs/38525032339. Both builds and existing suites pass; 11 new correction regressions fail, with 186 existing integration tests passing. Additional offline replay/hidden-node cases were committed separately before the implementation.
+
+Additional red run on `602633764d695a1613969a1ef0686c36a6c7740b`: https://github.com/dali1919/AlgoTrader/actions/runs/38525484881. It exposes hidden-node/null input handling, immutable cleanup replay and the pre-existing pending-row failure on output rollback.

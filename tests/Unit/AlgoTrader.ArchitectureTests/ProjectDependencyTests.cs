@@ -116,6 +116,7 @@ public sealed class ProjectDependencyTests
 
     [TestCase("MarketData")]
     [TestCase("Research.Runtime")]
+    [TestCase("Data.Runtime")]
     [TestCase("Trading")]
     [TestCase("Prediction")]
     public void StorageIndependentWorkflow_HasNoSqlDriverAdapterReferenceOrSqlCommands(string module)

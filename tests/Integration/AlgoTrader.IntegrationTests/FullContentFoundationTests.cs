@@ -17,7 +17,7 @@ public sealed class FullContentFoundationTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(FullContentFoundationTests));
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var store = new SqliteDocumentProvenanceStore(database.ConnectionString);
         var bytes = new byte[20_000_001];
         bytes[^1] = 123;
@@ -39,7 +39,7 @@ public sealed class FullContentFoundationTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(FullContentFoundationTests));
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var store = new SqliteDocumentProvenanceStore(database.ConnectionString);
         var bytes = new byte[20_000_001];
         var capture = new DocumentFetchCapture("partial", "https://example.org/file.pdf", "https://example.org/file.pdf",
@@ -57,7 +57,7 @@ public sealed class FullContentFoundationTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(FullContentFoundationTests));
         using var http = new HttpClient();
-        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
         await using var db = await database.OpenConnectionAsync();
         await using var command = db.CreateCommand();

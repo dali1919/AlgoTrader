@@ -4,7 +4,7 @@
 
 Market synchronization and stored discovery depended directly on AdoMarketBarRepository. Research runtime embedded report/model SQL, and strategy/model controllers consumed concrete stores. A specialist provider replacement therefore did not replace these workflow adapters.
 
-This first A06 increment covers market synchronization and queries, research archive and discovery reports, prediction models/training rows, and strategy configuration/position state. Data.Runtime feeder persistence is a separate remaining increment: Fed/Common Crawl/GDELT and macro collection couple source versions, raw captures, projections and journal completions inside transactions. Extracting those transactions requires cohesive commit ports rather than independently injectable table repositories.
+This first A06 increment covers market synchronization and queries, research archive and discovery reports, prediction models/training rows, and strategy configuration/position state. The initial increment deferred Data.Runtime feeder persistence: Fed/Common Crawl/GDELT and macro collection couple source versions, raw captures, projections and journal completions inside transactions. Extracting those transactions requires cohesive commit ports rather than independently injectable table repositories.
 
 ## Decision
 
@@ -35,6 +35,6 @@ Architecture tests first fail against concrete references/SQL in MarketData, Res
 
 Global and changed-source production line coverage retain their 80% blocking gates. Source moves remain included through git --no-renames. Full Release/Debug builds, console smoke checks, authenticated startup/restart and business-route isolation remain required.
 
-## Remaining A06 work
+## Subsequent completion
 
-Extract cohesive Data.Runtime ingestion write/query contracts, including atomic raw-capture/extraction/journal completion and macro vintage/projection writes. Remove provider knowledge from the remaining ingestion consumers only after their real transaction acceptance tests pass. This increment does not introduce placeholder non-SQLite providers, rename physical databases, coordinate migrations, or claim the whole platform is provider-independent.
+ADR 0011 completes the deferred Data.Runtime extraction in the same PR. Documentary/macro write and query contracts preserve atomic extraction/journal and native-version/projection commits. This work does not introduce placeholder non-SQLite providers, rename physical databases or coordinate migrations. The composition root and adapter packages remain provider-specific; runtime ownership and migration coordination are A03/A04.

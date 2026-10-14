@@ -30,7 +30,7 @@ public sealed class DocumentIngestionPersistenceTests
                 """;
             await seed.ExecuteNonQueryAsync();
         }
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var store = new SqliteDocumentIngestionStore(database.ConnectionString);
         var run = await store.BeginRunAsync("fixture", "import", "{}", CancellationToken.None, "stable-run");
         var item = await store.BeginItemAsync(run, "fixture", Url, "{}", CancellationToken.None);
@@ -61,7 +61,7 @@ public sealed class DocumentIngestionPersistenceTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionPersistenceTests));
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var store = new SqliteDocumentIngestionStore(database.ConnectionString);
         var run = await store.BeginRunAsync("fixture", "import", "{}", CancellationToken.None);
         var item = await store.BeginItemAsync(run, "fixture", Url, "{}", CancellationToken.None);
@@ -119,7 +119,7 @@ public sealed class DocumentIngestionPersistenceTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionPersistenceTests));
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var store = new SqliteDocumentIngestionStore(database.ConnectionString);
         var run = await store.BeginRunAsync("fixture", "import", "{}", CancellationToken.None);
 

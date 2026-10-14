@@ -14,7 +14,7 @@ public sealed class NativeArticleSourceTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(NativeArticleSourceTests));
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var provenance = new SqliteDocumentProvenanceStore(database.ConnectionString);
         var captured = DateTimeOffset.UtcNow;
         const string url = "https://example.org/article";

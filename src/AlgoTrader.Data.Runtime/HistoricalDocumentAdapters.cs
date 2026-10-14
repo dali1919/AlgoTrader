@@ -5,41 +5,17 @@ using System.Text.Json;
 using AlgoTrader.Domain;
 using AlgoTrader.Infrastructure;
 using AlgoTrader.Prediction;
-using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
 
-public sealed class HistoricalDocumentAdapters(HttpClient http, string connection, ILogger<HistoricalDocumentAdapters> logger, AlgoTrader.Domain.DocumentTextStorageOptions? textStorageOptions = null, bool initializeNewsSources = true)
+public sealed class HistoricalDocumentAdapters(HttpClient http, IDocumentCollectionStore documents, ILogger<HistoricalDocumentAdapters> logger)
 {
     internal const string GdeltExtractor = "gdelt-v1-journal-v3";
     private readonly SemaphoreSlim _gate = new(1, 1);
-    private readonly SqliteDocumentIngestionStore _ingestion = new(connection);
-    private readonly DocumentArchiveFetcher _fetcher = new(http, connection);
+    private readonly AlgoTrader.Application.Ports.IDocumentIngestionStore _ingestion = documents.Ingestion;
+    private readonly DocumentArchiveFetcher _fetcher = new(http, documents.Provenance, documents.Ingestion);
 
-    public async Task InitializeAsync(CancellationToken cancellationToken)
-    {
-        await using var db = new SqliteConnection(connection);
-        await db.OpenAsync(cancellationToken);
-        await using var command = db.CreateCommand();
-        command.CommandText = """
-            CREATE TABLE IF NOT EXISTS historical_documents (
-              id TEXT PRIMARY KEY, provider TEXT NOT NULL, source_url TEXT NOT NULL,
-              published_at TEXT NOT NULL, first_available_at TEXT NOT NULL,
-              discovered_at TEXT NOT NULL, text TEXT NOT NULL, publisher TEXT NOT NULL,
-              verified INTEGER NOT NULL DEFAULT 0);
-            CREATE INDEX IF NOT EXISTS ix_historical_documents_available ON historical_documents(first_available_at);
-            CREATE TABLE IF NOT EXISTS commoncrawl_captures (
-              url TEXT NOT NULL, crawl TEXT NOT NULL, captured_at TEXT NOT NULL,
-              digest TEXT NOT NULL, warc_file TEXT NOT NULL, offset INTEGER NOT NULL,
-              length INTEGER NOT NULL, PRIMARY KEY(url,crawl,captured_at,digest));
-            """;
-        await command.ExecuteNonQueryAsync(cancellationToken);
-        await HistoricalDocumentIntegritySchema.InitializeAsync(connection, cancellationToken);
-        if (initializeNewsSources)
-        {
-            await new SqliteNewsSourceStore(connection).InitializeAsync(cancellationToken);
-        }
-    }
+    public Task InitializeAsync(CancellationToken cancellationToken) => documents.InitializeAsync(cancellationToken);
 
     public async Task<ArchiveImportResult> ImportGdeltDailyAsync(ArchiveImportRequest request, CancellationToken cancellationToken)
     {
@@ -100,7 +76,7 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
         await using var stream = entry.Open();
         using var reader = new StreamReader(stream, Encoding.UTF8);
         var runId = (await _ingestion.GetItemAsync(input.ItemId, cancellationToken))!.RunId;
-        var projection = new ArchiveDocumentProjectionStore(connection, textStorageOptions);
+        var projection = documents.Projection;
         int imported = 0, skipped = 0, ordinal = 0;
         string? line;
         while (ordinal < maximumRows && (line = await reader.ReadLineAsync(cancellationToken)) is not null)
@@ -158,18 +134,9 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
     }
 
     public Task<CrawlCapture[]> FindCommonCrawlCapturesAsync(CrawlLookupRequest request, CancellationToken cancellationToken) =>
-        new CommonCrawlIndexImporter(http, connection).FindAsync(request, cancellationToken);
+        new CommonCrawlIndexImporter(http, documents).FindAsync(request, cancellationToken);
 
-    internal async Task CompleteAsync(DocumentArchiveInput input, string status, string? reason, CancellationToken cancellationToken)
-    {
-        await using var db = new SqliteConnection(new SqliteConnectionStringBuilder(connection) { ForeignKeys = true }.ToString());
-        await db.OpenAsync(cancellationToken);
-        await using var transaction = (SqliteTransaction)await db.BeginTransactionAsync(cancellationToken);
-        await SqliteDocumentIngestionStore.CompleteInTransactionAsync(db, transaction, input.ItemId, status, reason, cancellationToken);
-        await SqliteDocumentProvenanceStore.CompleteInTransactionAsync(db, transaction,
-            new(input.AttemptId, input.Capture.Id, DateTimeOffset.UtcNow, status == "quarantined" ? "failed" : "complete", reason), cancellationToken);
-        await transaction.CommitAsync(cancellationToken);
-    }
+    internal Task CompleteAsync(DocumentArchiveInput input, string status, string? reason, CancellationToken cancellationToken) => documents.CompleteArchiveAsync(input, status, reason, cancellationToken);
 
     internal Task RejectAsync(DocumentArchiveInput input, string reason, CancellationToken cancellationToken) =>
         CompleteAsync(input, "quarantined", reason, cancellationToken);
@@ -188,23 +155,5 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
         }
     }
 
-    public async Task<ResearchDocument[]> ReadDocumentsAsync(DateTimeOffset asOf, int limit, CancellationToken cancellationToken)
-    {
-        await using var db = new SqliteConnection(connection);
-        await db.OpenAsync(cancellationToken);
-        HistoricalDocumentResearchSql.RegisterTimestampFunctions(db);
-        await using var command = db.CreateCommand();
-        command.CommandText = HistoricalDocumentResearchSql.ReadHistoricalDocumentsWithKindSql;
-        command.Parameters.AddWithValue("$asof", asOf.UtcTicks);
-        command.Parameters.AddWithValue("$limit", Math.Clamp(limit, 1, 10000));
-        var list = new List<ResearchDocument>();
-        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-        while (await reader.ReadAsync(cancellationToken))
-        {
-            list.Add(new(reader.GetString(0), reader.GetString(1), DateTimeOffset.Parse(reader.GetString(2), CultureInfo.InvariantCulture),
-                DateTimeOffset.Parse(reader.GetString(3), CultureInfo.InvariantCulture), await new VerifiedDocumentContentReader(connection, textStorageOptions?.Storage).ReadTextAsync(reader.GetString(0), cancellationToken), reader.GetString(5), false,
-                Kind: reader.GetString(6)));
-        }
-        return list.ToArray();
-    }
+    public Task<ResearchDocument[]> ReadDocumentsAsync(DateTimeOffset asOf, int limit, CancellationToken cancellationToken) => documents.ReadDocumentsAsync(asOf, limit, cancellationToken);
 }

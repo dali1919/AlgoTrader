@@ -96,10 +96,7 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
                 return response;
             }));
 
-            var adapters = new HistoricalDocumentAdapters(
-                feedClient,
-                connection,
-                NullLogger<HistoricalDocumentAdapters>.Instance);
+            var adapters = new HistoricalDocumentAdapters(feedClient, new SqliteDocumentCollectionStore(connection), NullLogger<HistoricalDocumentAdapters>.Instance);
             await adapters.InitializeAsync(CancellationToken.None);
             await HistoricalDocumentIntegritySchema.InitializeAsync(
                 connection,
@@ -110,12 +107,7 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
                 FedRssFeeds = [feedUrl],
                 MaxFedRssItemsPerFeed = 10
             };
-            var synchronizer = new FedRssDocumentSynchronizer(
-                feedClient,
-                new SafePageFetcher(pageClient),
-                connection,
-                options,
-                NullLogger<FedRssDocumentSynchronizer>.Instance);
+            var synchronizer = new FedRssDocumentSynchronizer(feedClient, new SafePageFetcher(pageClient), new SqliteDocumentCollectionStore(connection), options, NullLogger<FedRssDocumentSynchronizer>.Instance);
 
             var first = await synchronizer.SynchronizeAsync(CancellationToken.None);
             Assert.That(first.NewDocuments, Is.EqualTo(3));

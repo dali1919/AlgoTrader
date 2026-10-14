@@ -9,4 +9,9 @@
         <ProjectReference Include="../AlgoTrader.Persistence.Historical.Sqlite/AlgoTrader.Persistence.Historical.Sqlite.csproj" />
         <ProjectReference Include="../AlgoTrader.Persistence.Equity.Sqlite/AlgoTrader.Persistence.Equity.Sqlite.csproj" />
     </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="../AlgoTrader.Hosting.Contracts/AlgoTrader.Hosting.Contracts.csproj" />
+        <ProjectReference Include="../AlgoTrader.Persistence.Macro.Sqlite/AlgoTrader.Persistence.Macro.Sqlite.csproj" />
+        <ProjectReference Include="../AlgoTrader.Persistence.News.Sqlite/AlgoTrader.Persistence.News.Sqlite.csproj" />
+    </ItemGroup>
 </Project>

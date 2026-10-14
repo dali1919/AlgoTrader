@@ -12,7 +12,7 @@ public sealed class SecCorporateReportImporter(HttpClient http, string connectio
     private readonly SqliteDocumentIngestionStore _journal = new(connectionString);
     private readonly SqliteDocumentProvenanceStore _provenance = new(connectionString);
     private readonly AlgoTrader.Persistence.Equity.ICorporateReportStore _reports = reports ?? new SqliteCorporateReportStore(connectionString);
-    private readonly DocumentArchiveFetcher _fetcher = new(http, connectionString);
+    private readonly DocumentArchiveFetcher _fetcher = new(http, new SqliteDocumentProvenanceStore(connectionString), new SqliteDocumentIngestionStore(connectionString));
     private const string Coverage = "SEC recent submissions only; 10-K/10-Q/20-F/40-F and amendments; no global issuer coverage";
 
     public async Task<CorporateImportResult> ImportAsync(string cik, CancellationToken cancellationToken)

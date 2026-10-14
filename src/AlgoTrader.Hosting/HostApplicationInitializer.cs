@@ -44,23 +44,17 @@ internal static class HostApplicationInitializer
         await services.GetRequiredService<ITrainingDatasetStore>().InitializeAsync(CancellationToken.None);
 
         var dataHub = services.GetRequiredService<ExternalDataHub>();
+        await dataHub.InitializeAsync(CancellationToken.None);
         var databases = services.GetRequiredService<SpecialistDatabaseOptions>();
         foreach (var domain in new[] { PersistenceDomain.Macro, PersistenceDomain.News, PersistenceDomain.Equity })
         {
             var connection = databases.Connection(domain);
-            if (domain is PersistenceDomain.Macro or PersistenceDomain.News)
-            {
-                await dataHub.InitializeAsync(connection, CancellationToken.None);
-            }
-            var adapter = new HistoricalDocumentAdapters(services.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"), connection,
-                services.GetRequiredService<ILogger<HistoricalDocumentAdapters>>(), services.GetRequiredService<DocumentTextStorageOptions>(), domain == PersistenceDomain.News);
+            var adapter = new HistoricalDocumentAdapters(services.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"), new SqliteDocumentCollectionStore(connection, services.GetRequiredService<DocumentTextStorageOptions>(), domain == PersistenceDomain.News), services.GetRequiredService<ILogger<HistoricalDocumentAdapters>>());
             await adapter.InitializeAsync(CancellationToken.None);
             await new ResearchArchive(connection).InitializeAsync(CancellationToken.None);
         }
 
-        var platformAdapter = new HistoricalDocumentAdapters(services.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"),
-            dataHubConnection.Value, services.GetRequiredService<ILogger<HistoricalDocumentAdapters>>(),
-            services.GetRequiredService<DocumentTextStorageOptions>(), false);
+        var platformAdapter = new HistoricalDocumentAdapters(services.GetRequiredService<IHttpClientFactory>().CreateClient("data-hub"), new SqliteDocumentCollectionStore(dataHubConnection.Value, services.GetRequiredService<DocumentTextStorageOptions>(), false), services.GetRequiredService<ILogger<HistoricalDocumentAdapters>>());
         await platformAdapter.InitializeAsync(CancellationToken.None);
         await new ResearchArchive(dataHubConnection.Value).InitializeAsync(CancellationToken.None);
         var platformCatalog = new SqliteInstrumentCatalogStore(dataHubConnection.Value);

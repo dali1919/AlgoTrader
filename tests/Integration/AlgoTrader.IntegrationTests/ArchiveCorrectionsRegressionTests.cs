@@ -214,8 +214,7 @@ public sealed class ArchiveCorrectionsRegressionTests
         await new ArchiveDocumentProjectionStore(database.ConnectionString).SaveAsync(new(item, attempt, capture), documentId,
             "commoncrawl-warc", url, at, dirtyText, "example.org", "commoncrawl-warc-v2", true, CancellationToken.None);
         await ingestion.FinishRunAsync(run, CancellationToken.None);
-        var service = new DocumentIngestionReplayService(database.ConnectionString, adapter,
-            new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance));
+        var service = new DocumentIngestionReplayService(new SqliteDocumentCollectionStore(database.ConnectionString), adapter, new CommonCrawlWarcReader(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<CommonCrawlWarcReader>.Instance));
 
         var replay = await service.ReplayAsync(new(item, "cleanup-v3"), CancellationToken.None);
         var repeated = await service.ReplayAsync(new(item, "cleanup-v3"), CancellationToken.None);
@@ -284,9 +283,9 @@ public sealed class ArchiveCorrectionsRegressionTests
     }
 
     private static HistoricalDocumentAdapters CreateAdapter(HttpClient http, SqliteTestDatabase database) =>
-        new(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        new(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
 
     private static ArchiveController CreateController(HttpClient http, SqliteTestDatabase database, HistoricalDocumentAdapters adapter) =>
         new(new ResearchArchive(database.ConnectionString), adapter,
-            new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance));
+            new CommonCrawlWarcReader(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<CommonCrawlWarcReader>.Instance));
 }

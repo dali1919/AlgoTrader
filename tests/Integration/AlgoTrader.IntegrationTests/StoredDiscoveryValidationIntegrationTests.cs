@@ -24,7 +24,7 @@ public sealed class StoredDiscoveryValidationIntegrationTests
         }
 
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance)
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance)
             .InitializeAsync(CancellationToken.None);
         var archive = new ResearchArchive(database.ConnectionString);
         await archive.InitializeAsync(CancellationToken.None);
@@ -78,10 +78,7 @@ public sealed class StoredDiscoveryValidationIntegrationTests
             [new MarketBarInput(symbol, observedAt, 100, 100, 100, 100, 1000, "IntegrationFixture")],
             CancellationToken.None);
 
-        var adapters = new HistoricalDocumentAdapters(
-            new HttpClient(),
-            database.ConnectionString,
-            NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapters = new HistoricalDocumentAdapters(new HttpClient(), new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapters.InitializeAsync(CancellationToken.None);
         var archive = new ResearchArchive(database.ConnectionString);
         await archive.InitializeAsync(CancellationToken.None);
@@ -212,10 +209,7 @@ public sealed class StoredDiscoveryValidationIntegrationTests
             })).ToArray();
         await repository.InsertMissingAsync(bars, CancellationToken.None);
 
-        var adapters = new HistoricalDocumentAdapters(
-            new HttpClient(),
-            database.ConnectionString,
-            NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapters = new HistoricalDocumentAdapters(new HttpClient(), new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapters.InitializeAsync(CancellationToken.None);
         var archive = new ResearchArchive(database.ConnectionString);
         await archive.InitializeAsync(CancellationToken.None);

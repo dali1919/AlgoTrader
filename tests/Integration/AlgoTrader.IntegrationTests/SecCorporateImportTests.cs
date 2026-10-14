@@ -30,7 +30,7 @@ public sealed class SecCorporateImportTests
             reportRequests++;
             return new(HttpStatusCode.OK) { Content = new StringContent("<html><body><article><p>" + new string('a', 110000) + " FINAL_FINANCIAL_TABLE</p></article></body></html>", System.Text.Encoding.UTF8, "text/html") };
         }));
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var source = new SqliteCorporateReportStore(database.ConnectionString);
         await source.InitializeAsync(CancellationToken.None);
         var importer = new SecCorporateReportImporter(http, database.ConnectionString,
@@ -60,7 +60,7 @@ public sealed class SecCorporateImportTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(SecCorporateImportTests));
         using var http = new HttpClient(new SourceHttpResponseHandler(_ => new((HttpStatusCode)status) { Content = new StringContent("unavailable") }));
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         await new SqliteCorporateReportStore(database.ConnectionString).InitializeAsync(CancellationToken.None);
         var importer = new SecCorporateReportImporter(http, database.ConnectionString, new SecSourceOptions { ContactUserAgent = "AlgoTrader/1.0 research@example.org" });
 

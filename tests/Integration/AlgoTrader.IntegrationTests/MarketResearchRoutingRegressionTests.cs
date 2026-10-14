@@ -71,8 +71,7 @@ public sealed class MarketResearchRoutingRegressionTests
         {
             await DatabaseBootstrap.InitializeAsync(db, CancellationToken.None);
         }
-        var adapters = new HistoricalDocumentAdapters(new HttpClient(), database.ConnectionString,
-            NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapters = new HistoricalDocumentAdapters(new HttpClient(), new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapters.InitializeAsync(CancellationToken.None);
         var archive = new ResearchArchive(database.ConnectionString);
         await archive.InitializeAsync(CancellationToken.None);

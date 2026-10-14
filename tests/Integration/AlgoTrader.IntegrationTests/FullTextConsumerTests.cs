@@ -59,7 +59,7 @@ public sealed class FullTextConsumerTests
         Assert.That(boundary.Documents.Single().Text, Is.EqualTo(Text));
         Assert.That(proof.Evidence.Single().ContentHash, Is.EqualTo(ContentFingerprint.ComputeSha256Hex(Text)));
         using var http = new HttpClient();
-        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         Assert.That((await adapter.ReadDocumentsAsync(Available, 10, CancellationToken.None)).Single().Text, Is.EqualTo(Text));
     }
 
@@ -139,7 +139,7 @@ public sealed class FullTextConsumerTests
     private static async Task<string> SeedAsync(SqliteTestDatabase database, string text, bool external)
     {
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var provenance = new SqliteDocumentProvenanceStore(database.ConnectionString);
         var attempt = await provenance.BeginAttemptAsync(Url, "fulltext-test", DateTimeOffset.UtcNow, CancellationToken.None);
         await provenance.SaveCaptureAsync(new("capture", Url, Url, DateTimeOffset.UtcNow, 200, "application/pdf", null, null, new byte[] { 1 }, true, null), CancellationToken.None);

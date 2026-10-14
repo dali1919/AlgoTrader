@@ -5,7 +5,7 @@ using AlgoTrader.Infrastructure;
 
 namespace AlgoTrader.HostV6;
 
-public sealed class DocumentIngestionReplayService(string connection, HistoricalDocumentAdapters adapter, CommonCrawlWarcReader reader)
+public sealed class DocumentIngestionReplayService(IDocumentCollectionStore documents, HistoricalDocumentAdapters adapter, CommonCrawlWarcReader reader)
 {
     public async Task<DocumentIngestionRun> ReplayAsync(DocumentReplayRequest request, CancellationToken cancellationToken)
     {
@@ -14,8 +14,8 @@ public sealed class DocumentIngestionReplayService(string connection, Historical
         {
             throw new ArgumentException("Invalid replay bounds or idempotency key.");
         }
-        var ingestion = new SqliteDocumentIngestionStore(connection);
-        var provenance = new SqliteDocumentProvenanceStore(connection);
+        var ingestion = documents.Ingestion;
+        var provenance = documents.Provenance;
         var original = await ingestion.GetItemAsync(request.ItemId, cancellationToken)
             ?? throw new KeyNotFoundException("Ingestion item not found.");
         // Row-level rejects refer to their containing archive/index rather than inventing a HTTP body.
@@ -73,7 +73,7 @@ public sealed class DocumentIngestionReplayService(string connection, Historical
             {
                 // The importer only parses stored bytes here; this client is never used for HTTP.
                 using var offlineClient = new HttpClient();
-                await new CommonCrawlIndexImporter(offlineClient, connection).ProcessAsync(input, cancellationToken);
+                await new CommonCrawlIndexImporter(offlineClient, documents).ProcessAsync(input, cancellationToken);
             }
         }
         catch (Exception exception) when (exception is not OperationCanceledException)

@@ -24,7 +24,7 @@ public sealed class EventEvidencePersistenceTests
     {
         _database = SqliteTestDatabase.Create(nameof(EventEvidencePersistenceTests));
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, _database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(_database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         await HistoricalDocumentIntegritySchema.InitializeAsync(_database.ConnectionString, CancellationToken.None);
         var archive = new ResearchArchive(_database.ConnectionString);
         await archive.InitializeAsync(CancellationToken.None);

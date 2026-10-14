@@ -134,12 +134,12 @@ public sealed class DocumentVersionProvenanceWorkflowTests
     }
 
     private static FedRssDocumentSynchronizer Synchronizer(SqliteTestDatabase database, HttpClient http, IWebDocumentFetcher fetcher) =>
-        new(http, fetcher, database.ConnectionString, new DataHubOptions { FedRssFeeds = ["https://www.federalreserve.gov/feeds/press_monetary.xml"] },
+        new(http, fetcher, new SqliteDocumentCollectionStore(database.ConnectionString), new DataHubOptions { FedRssFeeds = ["https://www.federalreserve.gov/feeds/press_monetary.xml"] },
             NullLogger<FedRssDocumentSynchronizer>.Instance);
 
     private static async Task<ResearchArchive> InitializeAsync(SqliteTestDatabase database, HttpClient http)
     {
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var archive = new ResearchArchive(database.ConnectionString);
         await archive.InitializeAsync(CancellationToken.None);
         return archive;

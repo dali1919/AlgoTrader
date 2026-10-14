@@ -20,7 +20,7 @@ public sealed class DocumentIngestionWorkflowTests
         await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionWorkflowTests));
         var handler = new DocumentIngestionResponseHandler(CreateArchive(1));
         using var http = new HttpClient(handler);
-        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
         var store = new SqliteDocumentIngestionStore(database.ConnectionString);
         var provenance = new SqliteDocumentProvenanceStore(database.ConnectionString);
@@ -33,8 +33,7 @@ public sealed class DocumentIngestionWorkflowTests
         await store.AttachCaptureAsync(item, "interrupted-capture", CancellationToken.None);
         await new SqliteDocumentProvenanceStore(database.ConnectionString).InitializeAsync(CancellationToken.None);
 
-        var replayed = await new DocumentIngestionReplayService(database.ConnectionString, adapter,
-            new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance))
+        var replayed = await new DocumentIngestionReplayService(new SqliteDocumentCollectionStore(database.ConnectionString), adapter, new CommonCrawlWarcReader(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<CommonCrawlWarcReader>.Instance))
             .ReplayAsync(new(item, "restart-recovery"), CancellationToken.None);
 
         Assert.That(replayed.FinishedAt, Is.Not.Null);
@@ -52,7 +51,7 @@ public sealed class DocumentIngestionWorkflowTests
         await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionWorkflowTests));
         var handler = new DocumentIngestionResponseHandler(CreateArchive(1, "Original actor"));
         using var http = new HttpClient(handler);
-        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
         await adapter.ImportGdeltDailyAsync(new(new(2020, 1, 2), new(2020, 1, 2)), CancellationToken.None);
         handler.Payload = CreateArchive(1, "Changed actor");
@@ -72,7 +71,7 @@ public sealed class DocumentIngestionWorkflowTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionWorkflowTests));
         using var http = new HttpClient(new DocumentIngestionResponseHandler(CreateArchive(1)));
-        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
         var store = new SqliteDocumentIngestionStore(database.ConnectionString);
         var run = await store.BeginRunAsync("fixture", "quarantine", "{}", CancellationToken.None);
@@ -93,13 +92,12 @@ public sealed class DocumentIngestionWorkflowTests
         await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionWorkflowTests));
         var handler = new DocumentIngestionResponseHandler(CreateArchive(2));
         using var http = new HttpClient(handler);
-        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
         var first = await adapter.ImportGdeltDailyAsync(new(new(2020, 1, 2), new(2020, 1, 2), MaxRowsPerDay: 1), CancellationToken.None);
         var store = new SqliteDocumentIngestionStore(database.ConnectionString);
         var original = (await store.ReadItemsAsync(first.RunId!, false, 10, CancellationToken.None)).Single(item => item.Kind == "gdelt-archive");
-        var replay = new DocumentIngestionReplayService(database.ConnectionString, adapter,
-            new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance));
+        var replay = new DocumentIngestionReplayService(new SqliteDocumentCollectionStore(database.ConnectionString), adapter, new CommonCrawlWarcReader(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<CommonCrawlWarcReader>.Instance));
 
         var result = await replay.ReplayAsync(new(original.Id, "replay-full", MaxRows: 10), CancellationToken.None);
         var repeated = await replay.ReplayAsync(new(original.Id, "replay-full", MaxRows: 10), CancellationToken.None);
@@ -167,8 +165,7 @@ public sealed class DocumentIngestionWorkflowTests
         }
         var bytes = buffer.ToArray();
         using var http = new HttpClient(new DocumentIngestionResponseHandler(bytes));
-        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString,
-            NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
 
         var result = await adapter.ImportGdeltDailyAsync(new(new(2020, 1, 2), new(2020, 1, 2)), CancellationToken.None);
@@ -189,8 +186,7 @@ public sealed class DocumentIngestionWorkflowTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(DocumentIngestionWorkflowTests));
         using var http = new HttpClient(new DocumentIngestionResponseHandler(Encoding.UTF8.GetBytes("not a ZIP")));
-        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString,
-            NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
 
         var result = await adapter.ImportGdeltDailyAsync(new(new(2020, 1, 2), new(2020, 1, 2)), CancellationToken.None);
@@ -201,8 +197,7 @@ public sealed class DocumentIngestionWorkflowTests
         Assert.That(await ScalarAsync(database, "SELECT COUNT(*) FROM historical_documents"), Is.Zero);
         var store = new SqliteDocumentIngestionStore(database.ConnectionString);
         var input = (await store.ReadItemsAsync(result.RunId!, true, 10, CancellationToken.None)).Single();
-        var service = new DocumentIngestionReplayService(database.ConnectionString, adapter,
-            new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance));
+        var service = new DocumentIngestionReplayService(new SqliteDocumentCollectionStore(database.ConnectionString), adapter, new CommonCrawlWarcReader(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<CommonCrawlWarcReader>.Instance));
         var retry = await service.ReplayAsync(new(input.Id, "invalid-input-replay"), CancellationToken.None);
         Assert.That(retry.Quarantined, Is.EqualTo(1));
         Assert.That(await ScalarAsync(database, "SELECT COUNT(*) FROM document_fetch_captures"), Is.EqualTo(1));

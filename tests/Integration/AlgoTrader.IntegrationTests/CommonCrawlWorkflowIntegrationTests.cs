@@ -30,10 +30,10 @@ public sealed class CommonCrawlWorkflowIntegrationTests
         var bytes = CompressHtml("<p>" + new string('x', 150) + "</p>", headers);
         SetResponse(handler, bytes, bytes.Length, HttpStatusCode.PartialContent);
         using var http = new HttpClient(handler.Object);
-        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
         await InsertCaptureAsync(database, bytes.Length);
-        var reader = new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance);
+        var reader = new CommonCrawlWarcReader(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<CommonCrawlWarcReader>.Instance);
 
         var result = await reader.ImportAsync(new(), CancellationToken.None);
 
@@ -55,10 +55,10 @@ public sealed class CommonCrawlWorkflowIntegrationTests
         var bytes = CompressHtml("<p>" + string.Join(" ", Enumerable.Repeat("A complete historical monetary policy document.", 10)) + "</p>");
         SetResponse(handler, bytes, bytes.Length, HttpStatusCode.PartialContent);
         using var http = new HttpClient(handler.Object);
-        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
         await InsertCaptureAsync(database, bytes.Length);
-        var reader = new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance);
+        var reader = new CommonCrawlWarcReader(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<CommonCrawlWarcReader>.Instance);
         await using var db = await database.OpenConnectionAsync();
         await using var command = db.CreateCommand();
         command.CommandText = "CREATE TRIGGER reject_output BEFORE INSERT ON document_ingestion_outputs BEGIN SELECT RAISE(ABORT,'Injected output failure'); END";
@@ -77,7 +77,7 @@ public sealed class CommonCrawlWorkflowIntegrationTests
         await command.ExecuteNonQueryAsync();
         var store = new SqliteDocumentIngestionStore(database.ConnectionString);
         var item = (await store.ReadItemsAsync(failed.RunId!, true, 10, CancellationToken.None)).Single();
-        var replayed = await new DocumentIngestionReplayService(database.ConnectionString, adapter, reader)
+        var replayed = await new DocumentIngestionReplayService(new SqliteDocumentCollectionStore(database.ConnectionString), adapter, reader)
             .ReplayAsync(new(item.Id, "output-recovery"), CancellationToken.None);
 
         Assert.That(replayed.Quarantined, Is.Zero);
@@ -106,11 +106,10 @@ public sealed class CommonCrawlWorkflowIntegrationTests
             + string.Join(" ", Enumerable.Repeat("Monetary policy affects inflation and employment.", 10)) + "</p></html>");
         SetResponse(handler, payload, payload.Length, HttpStatusCode.PartialContent);
         using var http = new HttpClient(handler.Object);
-        var adapters = new HistoricalDocumentAdapters(http, database.ConnectionString,
-            NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapters = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapters.InitializeAsync(CancellationToken.None);
         await InsertCaptureAsync(database, payload.Length);
-        var reader = new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance);
+        var reader = new CommonCrawlWarcReader(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<CommonCrawlWarcReader>.Instance);
         var controller = new ArchiveController(new ResearchArchive(database.ConnectionString), adapters, reader);
 
         var imported = (CrawlExtractResult)((OkObjectResult)await controller.ImportCommonCrawlAsync(
@@ -143,7 +142,7 @@ public sealed class CommonCrawlWorkflowIntegrationTests
             ItExpr.IsAny<CancellationToken>());
         var ingestion = new SqliteDocumentIngestionStore(database.ConnectionString);
         var item = (await ingestion.ReadItemsAsync(imported.RunId!, false, 10, CancellationToken.None)).Single();
-        var service = new DocumentIngestionReplayService(database.ConnectionString, adapters, reader);
+        var service = new DocumentIngestionReplayService(new SqliteDocumentCollectionStore(database.ConnectionString), adapters, reader);
         var replayed = await service.ReplayAsync(new(item.Id, "warc-replay"), CancellationToken.None);
         Assert.That(replayed.Pending, Is.Zero);
         Assert.That(replayed.Quarantined, Is.Zero);
@@ -181,11 +180,10 @@ public sealed class CommonCrawlWorkflowIntegrationTests
         }
         SetResponse(handler, payload, declaredLength, status);
         using var http = new HttpClient(handler.Object);
-        var adapters = new HistoricalDocumentAdapters(http, database.ConnectionString,
-            NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapters = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapters.InitializeAsync(CancellationToken.None);
         await InsertCaptureAsync(database, declaredLength);
-        var reader = new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance);
+        var reader = new CommonCrawlWarcReader(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<CommonCrawlWarcReader>.Instance);
 
         var result = await reader.ImportAsync(new CrawlExtractRequest(), CancellationToken.None);
 
@@ -209,12 +207,11 @@ public sealed class CommonCrawlWorkflowIntegrationTests
         var payload = CompressHtml("<p>Too short.</p>");
         SetResponse(handler, payload, payload.Length, HttpStatusCode.PartialContent);
         using var http = new HttpClient(handler.Object);
-        var adapters = new HistoricalDocumentAdapters(http, database.ConnectionString,
-            NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapters = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapters.InitializeAsync(CancellationToken.None);
         await InsertCaptureAsync(database, payload.Length, "https://example.org/unsafe", "crawl-data/../secret.warc.gz");
         await InsertCaptureAsync(database, payload.Length);
-        var reader = new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance);
+        var reader = new CommonCrawlWarcReader(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<CommonCrawlWarcReader>.Instance);
 
         var result = await reader.ImportAsync(new CrawlExtractRequest(), CancellationToken.None);
 

@@ -3,17 +3,16 @@ using System.Text;
 using System.Text.Json;
 using AlgoTrader.Domain;
 using AlgoTrader.Infrastructure;
-using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace AlgoTrader.HostV6;
 
-public sealed class CommonCrawlIndexImporter(HttpClient http, string connection)
+public sealed class CommonCrawlIndexImporter(HttpClient http, IDocumentCollectionStore documents)
 {
     internal const string ExtractorVersion = "commoncrawl-index-v1";
-    private readonly SqliteDocumentIngestionStore _ingestion = new(connection);
-    private readonly DocumentArchiveFetcher _fetcher = new(http, connection);
-    private readonly HistoricalDocumentAdapters _adapter = new(http, connection, NullLogger<HistoricalDocumentAdapters>.Instance);
+    private readonly AlgoTrader.Application.Ports.IDocumentIngestionStore _ingestion = documents.Ingestion;
+    private readonly DocumentArchiveFetcher _fetcher = new(http, documents.Provenance, documents.Ingestion);
+    private readonly HistoricalDocumentAdapters _adapter = new(http, documents, NullLogger<HistoricalDocumentAdapters>.Instance);
 
     public async Task<CrawlCapture[]> FindAsync(CrawlLookupRequest request, CancellationToken cancellationToken)
     {
@@ -115,22 +114,7 @@ public sealed class CommonCrawlIndexImporter(HttpClient http, string connection)
                 await _ingestion.CompleteItemAsync(rowId, "quarantined", HistoricalDocumentAdapters.GetRejectionReason(exception), cancellationToken);
                 continue;
             }
-            await using var db = new SqliteConnection(new SqliteConnectionStringBuilder(connection) { ForeignKeys = true }.ToString());
-            await db.OpenAsync(cancellationToken);
-            await using var transaction = (SqliteTransaction)await db.BeginTransactionAsync(cancellationToken);
-            await using var command = db.CreateCommand();
-            command.Transaction = transaction;
-            command.CommandText = "INSERT OR IGNORE INTO commoncrawl_captures VALUES($u,$c,$t,$d,$f,$o,$l)";
-            command.Parameters.AddWithValue("$u", capture.Url);
-            command.Parameters.AddWithValue("$c", capture.Crawl);
-            command.Parameters.AddWithValue("$t", capture.CapturedAt.ToString("O"));
-            command.Parameters.AddWithValue("$d", capture.Digest);
-            command.Parameters.AddWithValue("$f", capture.WarcFile);
-            command.Parameters.AddWithValue("$o", capture.Offset);
-            command.Parameters.AddWithValue("$l", capture.Length);
-            await command.ExecuteNonQueryAsync(cancellationToken);
-            await SqliteDocumentIngestionStore.CompleteInTransactionAsync(db, transaction, rowId, "accepted", null, cancellationToken);
-            await transaction.CommitAsync(cancellationToken);
+            await documents.SaveCrawlCaptureAsync(capture, rowId, cancellationToken);
             captures.Add(capture);
         }
         await _adapter.CompleteAsync(input, lines.Length > 100 ? "capped" : "accepted", lines.Length > 100 ? "MaxIndexRowsReached" : null, cancellationToken);

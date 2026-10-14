@@ -37,10 +37,9 @@ public sealed class PdfManifestIntegrationTests
             response.Content.Headers.ContentType = new MediaTypeHeaderValue(request.RequestUri.AbsoluteUri == feed ? "application/rss+xml" : "application/pdf");
             return response;
         }));
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var native = await new SafePageFetcher(http).FetchDocumentAsync(url, null, null, CancellationToken.None);
-        var sync = new FedRssDocumentSynchronizer(http, new SafePageFetcher(http), database.ConnectionString,
-            new DataHubOptions { FedRssFeeds = [feed] }, NullLogger<FedRssDocumentSynchronizer>.Instance);
+        var sync = new FedRssDocumentSynchronizer(http, new SafePageFetcher(http), new SqliteDocumentCollectionStore(database.ConnectionString), new DataHubOptions { FedRssFeeds = [feed] }, NullLogger<FedRssDocumentSynchronizer>.Instance);
 
         var result = await sync.SynchronizeAsync(CancellationToken.None);
         await using var db = await database.OpenConnectionAsync();

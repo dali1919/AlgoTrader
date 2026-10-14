@@ -6,17 +6,16 @@ using System.Text.RegularExpressions;
 using AlgoTrader.Domain;
 using AlgoTrader.DocumentProcessing;
 using AlgoTrader.Infrastructure;
-using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace AlgoTrader.HostV6;
 
-public sealed class CommonCrawlWarcReader(HttpClient http, string connection, ILogger<CommonCrawlWarcReader> logger, DocumentTextStorageOptions? textStorageOptions = null)
+public sealed class CommonCrawlWarcReader(HttpClient http, IDocumentCollectionStore documents, ILogger<CommonCrawlWarcReader> logger)
 {
     internal const string ExtractorVersion = "commoncrawl-warc-v4-full-text";
-    private readonly SqliteDocumentIngestionStore _ingestion = new(connection);
-    private readonly DocumentArchiveFetcher _fetcher = new(http, connection);
-    private readonly HistoricalDocumentAdapters _adapter = new(http, connection, NullLogger<HistoricalDocumentAdapters>.Instance);
+    private readonly AlgoTrader.Application.Ports.IDocumentIngestionStore _ingestion = documents.Ingestion;
+    private readonly DocumentArchiveFetcher _fetcher = new(http, documents.Provenance, documents.Ingestion);
+    private readonly HistoricalDocumentAdapters _adapter = new(http, documents, NullLogger<HistoricalDocumentAdapters>.Instance);
 
     public async Task<CrawlExtractResult> ImportAsync(CrawlExtractRequest request, CancellationToken cancellationToken)
     {
@@ -24,20 +23,7 @@ public sealed class CommonCrawlWarcReader(HttpClient http, string connection, IL
         {
             throw new ArgumentOutOfRangeException(nameof(request));
         }
-        var captures = new List<CrawlCapture>();
-        await using (var db = new SqliteConnection(connection))
-        {
-            await db.OpenAsync(cancellationToken);
-            await using var command = db.CreateCommand();
-            command.CommandText = "SELECT url,captured_at,crawl,digest,warc_file,offset,length FROM commoncrawl_captures ORDER BY captured_at LIMIT $n";
-            command.Parameters.AddWithValue("$n", request.MaxCaptures);
-            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-            while (await reader.ReadAsync(cancellationToken))
-            {
-                captures.Add(new(reader.GetString(0), DateTimeOffset.Parse(reader.GetString(1)), reader.GetString(2),
-                    reader.GetString(3), reader.GetString(4), reader.GetInt64(5), reader.GetInt64(6)));
-            }
-        }
+        var captures = await documents.ReadCrawlCapturesAsync(request.MaxCaptures, cancellationToken);
         var runId = await _ingestion.BeginRunAsync("commoncrawl", "extract", JsonSerializer.Serialize(request), cancellationToken);
         var errors = new List<string>();
         int imported = 0, skipped = 0;
@@ -72,7 +58,7 @@ public sealed class CommonCrawlWarcReader(HttpClient http, string connection, IL
             }
         }
         await _ingestion.FinishRunAsync(runId, cancellationToken);
-        return new(captures.Count, imported, skipped, errors.ToArray(), runId);
+        return new(captures.Length, imported, skipped, errors.ToArray(), runId);
     }
 
     internal async Task<CrawlExtractResult> ProcessAsync(DocumentArchiveInput input, int maxTextCharacters, CancellationToken cancellationToken)
@@ -110,7 +96,7 @@ public sealed class CommonCrawlWarcReader(HttpClient http, string connection, IL
         }
         var documentId = "cc:" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
             Encoding.UTF8.GetBytes(capture.Url + "|" + capture.CapturedAt.ToString("O"))))[..32];
-        var inserted = await new ArchiveDocumentProjectionStore(connection, textStorageOptions).SaveAsync(input, documentId, "commoncrawl-warc",
+        var inserted = await documents.Projection.SaveAsync(input, documentId, "commoncrawl-warc",
             capture.Url, capture.CapturedAt, text, new Uri(capture.Url).Host, ExtractorVersion, true, cancellationToken);
         return new(1, inserted, 0, [], item.RunId);
     }

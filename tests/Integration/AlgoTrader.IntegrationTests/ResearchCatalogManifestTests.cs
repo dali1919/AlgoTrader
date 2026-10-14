@@ -14,8 +14,7 @@ public sealed class ResearchCatalogManifestTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(ResearchCatalogManifestTests));
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, database.ConnectionString,
-            NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var archive = new ResearchArchive(database.ConnectionString);
         await archive.InitializeAsync(CancellationToken.None);
         var asset = new MarketDataAsset("INDEX", "Research exposure", "USD", "US", "Index",

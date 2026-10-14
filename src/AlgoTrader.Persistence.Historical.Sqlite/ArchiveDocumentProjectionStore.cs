@@ -4,7 +4,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.Infrastructure;
 
-public sealed class ArchiveDocumentProjectionStore(string connectionString, DocumentTextStorageOptions? textStorageOptions = null)
+public sealed class ArchiveDocumentProjectionStore(string connectionString, DocumentTextStorageOptions? textStorageOptions = null) : AlgoTrader.Application.Ports.IArchiveDocumentProjectionStore
 {
     public async Task<int> SaveAsync(DocumentArchiveInput input, string documentId, string provider, string url,
         DateTimeOffset availableAt, string text, string publisher, string extractor, bool versioned, CancellationToken cancellationToken, string? gdeltRawLine = null, DocumentExtractionManifest? extractionManifest = null)

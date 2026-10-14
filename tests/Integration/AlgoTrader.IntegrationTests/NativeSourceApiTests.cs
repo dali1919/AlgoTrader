@@ -16,7 +16,7 @@ public sealed class NativeSourceApiTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(NativeSourceApiTests));
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var macro = new SqliteMacroSourceStore(database.ConnectionString);
         await macro.InitializeAsync(CancellationToken.None);
         var equity = new SqliteCorporateReportStore(database.ConnectionString);

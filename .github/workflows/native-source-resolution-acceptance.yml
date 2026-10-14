@@ -12,4 +12,4 @@ jobs:
           dotnet-version: '8.0.x'
       - run: dotnet restore AlgoTrader.sln
       - run: dotnet build AlgoTrader.sln --configuration Release --no-restore --warnaserror
-      - run: dotnet test tests/Integration/AlgoTrader.IntegrationTests/AlgoTrader.IntegrationTests.csproj --configuration Release --no-build --filter 'FullyQualifiedName~ExactNativeSourceResolutionTests'
+      - run: dotnet test tests/Integration/AlgoTrader.IntegrationTests/AlgoTrader.IntegrationTests.csproj --configuration Release --no-build --filter 'FullyQualifiedName~ExactNativeSourceResolutionTests|FullyQualifiedName~AgentModuleAvailabilityTests'

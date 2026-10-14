@@ -17,7 +17,7 @@ public sealed class NativeNewsSourceTests
         var observed = new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);
         await new SqliteDocumentProvenanceStore(database.ConnectionString).SaveCaptureAsync(new("archive", "https://data.gdeltproject.org/events/20250101.export.CSV.zip",
             "https://data.gdeltproject.org/events/20250101.export.CSV.zip", observed, 200, "application/zip", null, null, [1], true, null), CancellationToken.None);
-        var store = new SqliteNewsSourceStore(database.ConnectionString);
+        var store = new SqliteNewsSourceStore(database.ConnectionString, new EvidenceTestClock(observed));
         await store.InitializeAsync(CancellationToken.None);
         var columns = Enumerable.Repeat("", 58).ToArray();
         columns[0] = "123"; columns[1] = "20240101"; columns[56] = "20250101"; columns[57] = "https://example.org/article";

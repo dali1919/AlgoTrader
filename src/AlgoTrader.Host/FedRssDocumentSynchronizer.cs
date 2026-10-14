@@ -20,7 +20,7 @@ public sealed class FedRssDocumentSynchronizer(
     ILogger<FedRssDocumentSynchronizer> log, DocumentTextStorageOptions? textStorageOptions = null) : IFedRssDocumentSynchronizer
 {
     private const int MaximumFeedBytes = 2_000_000;
-    private const string ExtractorVersion = "fed-rss-v4";
+    private const string ExtractorVersion = "fed-rss-v5-full-pdf";
     private readonly SqliteDocumentProvenanceStore _provenance = new(connection);
     private readonly SqliteDocumentIngestionStore _ingestion = new(connection);
     private string? _runId;
@@ -880,7 +880,7 @@ public sealed class FedRssDocumentSynchronizer(
             ? $"{parent.Title} — {assetType}"
             : $"{parent.Title} — {link.Label}";
         var text = hasText
-            ? CleanFedText(fetch.Text!, title)
+            ? assetType == "pdf" ? fetch.Text! : CleanFedText(fetch.Text!, title)
             : string.Empty;
 
         if (!hasText)

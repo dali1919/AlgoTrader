@@ -13,7 +13,7 @@ namespace AlgoTrader.HostV6;
 
 public sealed class CommonCrawlWarcReader(HttpClient http, string connection, ILogger<CommonCrawlWarcReader> logger, DocumentTextStorageOptions? textStorageOptions = null)
 {
-    internal const string ExtractorVersion = "commoncrawl-warc-v3";
+    internal const string ExtractorVersion = "commoncrawl-warc-v4-full-text";
     private readonly SqliteDocumentIngestionStore _ingestion = new(connection);
     private readonly DocumentArchiveFetcher _fetcher = new(http, connection);
     private readonly HistoricalDocumentAdapters _adapter = new(http, connection, NullLogger<HistoricalDocumentAdapters>.Instance);
@@ -191,6 +191,6 @@ public sealed class CommonCrawlWarcReader(HttpClient http, string connection, IL
         }
 
         var text = ArticleHtmlTextExtractor.ExtractText(html);
-        return text.Length > maxChars ? text[..maxChars] : text;
+        return text;
     }
 }

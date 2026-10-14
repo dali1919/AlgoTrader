@@ -7,7 +7,7 @@ namespace AlgoTrader.Infrastructure;
 public sealed class ArchiveDocumentProjectionStore(string connectionString, DocumentTextStorageOptions? textStorageOptions = null)
 {
     public async Task<int> SaveAsync(DocumentArchiveInput input, string documentId, string provider, string url,
-        DateTimeOffset availableAt, string text, string publisher, string extractor, bool versioned, CancellationToken cancellationToken)
+        DateTimeOffset availableAt, string text, string publisher, string extractor, bool versioned, CancellationToken cancellationToken, string? gdeltRawLine = null)
     {
         await using var db = new SqliteConnection(new SqliteConnectionStringBuilder(connectionString) { ForeignKeys = true }.ToString());
         await db.OpenAsync(cancellationToken);
@@ -27,7 +27,7 @@ public sealed class ArchiveDocumentProjectionStore(string connectionString, Docu
         command.Parameters.AddWithValue("$publisher", publisher);
         var inserted = await command.ExecuteNonQueryAsync(cancellationToken);
         var isGdelt = provider == "gdelt-events";
-        if (inserted == 0 && (!versioned || isGdelt))
+        if (inserted == 0 && !versioned)
         {
             command.CommandText = """
                 SELECT COUNT(*) FROM historical_documents WHERE id=$id AND provider=$provider AND source_url=$url
@@ -37,6 +37,10 @@ public sealed class ArchiveDocumentProjectionStore(string connectionString, Docu
             {
                 throw new InvalidDataException("ConflictingStoredDocument");
             }
+        }
+        if (isGdelt && gdeltRawLine is not null)
+        {
+            await SqliteNewsSourceStore.WriteGdeltAsync(db, transaction, gdeltRawLine, input.Capture.Id, cancellationToken);
         }
         long? versionId = null;
         if (versioned)

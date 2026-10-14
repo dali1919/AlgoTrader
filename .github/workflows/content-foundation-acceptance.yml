@@ -13,10 +13,10 @@ jobs:
       - run: dotnet restore AlgoTrader.sln
       - run: dotnet build AlgoTrader.sln --configuration Release --no-restore --warnaserror
       - name: Complete content and legacy compatibility
-        run: dotnet test tests/Integration/AlgoTrader.IntegrationTests/AlgoTrader.IntegrationTests.csproj --configuration Release --no-build --filter 'FullyQualifiedName~FullContentFoundationTests|FullyQualifiedName~FullTextConsumerTests|FullyQualifiedName~AnalysisContractPersistenceTests|FullyQualifiedName~SpecialistModuleConfigurationTests'
+        run: dotnet test tests/Integration/AlgoTrader.IntegrationTests/AlgoTrader.IntegrationTests.csproj --configuration Release --no-build --filter 'FullyQualifiedName~FullContentFoundationTests|FullyQualifiedName~FullTextConsumerTests|FullyQualifiedName~AnalysisContractPersistenceTests|FullyQualifiedName~SpecialistModuleConfigurationTests|FullyQualifiedName~FullWarcTextTests'
       - name: Analysis result contracts
         if: always()
-        run: dotnet test tests/Unit/AlgoTrader.UnitTests/AlgoTrader.UnitTests.csproj --configuration Release --no-build --filter 'FullyQualifiedName~AnalysisContractIntegrityTests'
+        run: dotnet test tests/Unit/AlgoTrader.UnitTests/AlgoTrader.UnitTests.csproj --configuration Release --no-build --filter 'FullyQualifiedName~AnalysisContractIntegrityTests|FullyQualifiedName~CompletePdfExtractionTests'
       - name: Specialist isolation
         if: always()
         run: dotnet test tests/Unit/AlgoTrader.ArchitectureTests/AlgoTrader.ArchitectureTests.csproj --configuration Release --no-build

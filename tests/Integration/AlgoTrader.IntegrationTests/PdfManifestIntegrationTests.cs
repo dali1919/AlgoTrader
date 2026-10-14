@@ -1,3 +1,4 @@
+using AlgoTrader.Domain;
 using System.Net;
 using System.Net.Http.Headers;
 using AlgoTrader.HostV6;
@@ -50,6 +51,24 @@ public sealed class PdfManifestIntegrationTests
 
         Assert.That(result.Errors.Length == 0, Is.EqualTo(!scanned));
         Assert.That(await new VerifiedDocumentContentReader(database.ConnectionString).ReadTextAsync(id, CancellationToken.None), Is.EqualTo(native.Text ?? ""));
+        var manifest = await new SqliteDocumentManifestReader(database.ConnectionString).ReadManifestAsync(id, CancellationToken.None);
+        Assert.That(manifest, Is.Not.Null);
+        Assert.That(manifest!.Pages.Single().Outcome, Is.EqualTo(scanned ? "ocr_required" : "text_extracted"));
+        Assert.That(manifest.TotalPages, Is.EqualTo(1));
+        var snapshots = new SqliteInputSnapshotStore(database.ConnectionString);
+        await snapshots.InitializeAsync(CancellationToken.None);
+        var descriptor = await new VerifiedDocumentContentReader(database.ConnectionString).GetDescriptorAsync(id, CancellationToken.None);
+        var reference = new AnalysisDataReference("document", id, descriptor.ContentHash, new DateTimeOffset(2025, 1, 1, 0, 0, 0, TimeSpan.Zero));
+        var context = new AnalysisContext("pdf-input", DateTimeOffset.UtcNow.AddSeconds(1), 5, "days", "StrictObservedAsOf", "native-source-v1", ["USD"], [reference], "test-v1", new string('A', 64));
+        if (scanned)
+        {
+            Assert.ThrowsAsync<ArgumentException>(() => snapshots.FreezeAsync(context, CancellationToken.None));
+        }
+        else
+        {
+            Assert.That((await snapshots.FreezeAsync(context, CancellationToken.None)).Context.Inputs.Single(), Is.EqualTo(reference));
+            Assert.ThrowsAsync<ArgumentException>(() => snapshots.FreezeAsync(context with { RequestKey = "pdf-before-observation", AsOfUtc = reference.AvailableAtUtc }, CancellationToken.None));
+        }
         command.CommandText = "SELECT COUNT(*) FROM document_extraction_manifests";
         Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(1));
         command.CommandText = "SELECT COUNT(*) FROM document_extraction_pages WHERE outcome=$outcome";

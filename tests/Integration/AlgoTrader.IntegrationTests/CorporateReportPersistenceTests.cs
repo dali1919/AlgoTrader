@@ -58,6 +58,12 @@ public sealed class CorporateReportPersistenceTests
         var reports = await store.ReadReportsAsync(source.IssuerId, observed, "StrictObservedAsOf", CancellationToken.None);
 
         Assert.That(reports, Has.Length.EqualTo(1));
+        var snapshots = new SqliteInputSnapshotStore(database.ConnectionString);
+        await snapshots.InitializeAsync(CancellationToken.None);
+        var reference = new AnalysisDataReference("filing", reports[0].Id, ContentFingerprint.ComputeSha256Hex(System.Text.Json.JsonSerializer.Serialize(reports[0])), published);
+        var context = new AnalysisContext("filing-input", observed, 5, "days", "StrictObservedAsOf", "native-source-v1", [source.IssuerId], [reference], "test-v1", new string('A', 64));
+        Assert.That((await snapshots.FreezeAsync(context, CancellationToken.None)).Context.Inputs.Single(), Is.EqualTo(reference));
+        Assert.ThrowsAsync<ArgumentException>(() => snapshots.FreezeAsync(context with { RequestKey = "wrong-filing-scope", Scope = ["sec:0000000001"] }, CancellationToken.None));
         Assert.That(reports[0].Facts.Single().Unit, Is.EqualTo("USD"));
         Assert.That(reports[0].Facts.Single().Value, Is.EqualTo(1000));
         Assert.That(await store.ReadReportsAsync(source.IssuerId, observed.AddTicks(-1), "StrictObservedAsOf", CancellationToken.None), Is.Empty);

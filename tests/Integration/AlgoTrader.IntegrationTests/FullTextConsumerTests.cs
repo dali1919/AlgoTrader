@@ -1,6 +1,9 @@
 using AlgoTrader.DocumentProcessing;
 using AlgoTrader.Domain;
 using AlgoTrader.HostV6;
+using AlgoTrader.Host.Controllers;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using AlgoTrader.Infrastructure;
 using AlgoTrader.Prediction;
 using AlgoTrader.Testing;
@@ -86,6 +89,51 @@ public sealed class FullTextConsumerTests
         await command.ExecuteNonQueryAsync();
 
         Assert.ThrowsAsync<InvalidDataException>(() => new VerifiedDocumentContentReader(database.ConnectionString).ReadTextAsync(id, CancellationToken.None));
+    }
+
+    [TestCase("x")]
+    [TestCase("\uFEFFLegacy UTF-8 signature text 😀")]
+    public async Task ReadTextAsync_IdentityPayloadOrLegacySignature_PreservesCanonicalCharacters(string text)
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(FullTextConsumerTests));
+        var id = await SeedAsync(database, text, true);
+        var reader = new VerifiedDocumentContentReader(database.ConnectionString);
+
+        Assert.That(await reader.ReadTextAsync(id, CancellationToken.None), Is.EqualTo(text));
+        Assert.That(await reader.ReadTextAsync("full-document", CancellationToken.None), Is.EqualTo(text));
+        Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => reader.ReadTextAsync(id, CancellationToken.None, 0));
+        var limited = new VerifiedDocumentContentReader(database.ConnectionString, new ContentStorageOptions { MaximumDecodedBytes = 1 });
+        if (text.Length > 1)
+        {
+            Assert.ThrowsAsync<ContentReadLimitExceededException>(() => limited.OpenFullTextUtf8Async(id, CancellationToken.None));
+        }
+    }
+
+    [Test]
+    public async Task ReadTextAsync_HttpStreamingEndpoint_ReturnsCompleteUtf8WithHashAndExplicitFailures()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(FullTextConsumerTests));
+        var id = await SeedAsync(database, Text, true);
+        var controller = new DocumentContentController(new VerifiedDocumentContentReader(database.ConnectionString))
+        {
+            ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() }
+        };
+
+        var response = (FileStreamResult)await controller.ReadTextAsync(id, CancellationToken.None);
+        await using var stream = response.FileStream;
+        using var textReader = new StreamReader(stream);
+        Assert.That(await textReader.ReadToEndAsync(), Is.EqualTo(Text));
+        Assert.That(controller.Response.Headers.ETag.ToString(), Is.EqualTo("\"" + ContentFingerprint.ComputeSha256Hex(Text) + "\""));
+        Assert.That(await controller.ReadTextAsync("missing", CancellationToken.None), Is.TypeOf<NotFoundResult>());
+        Assert.That(await controller.ReadTextAsync("", CancellationToken.None), Is.TypeOf<BadRequestObjectResult>());
+        var limited = new DocumentContentController(new VerifiedDocumentContentReader(database.ConnectionString,
+            new ContentStorageOptions { MaximumDecodedBytes = 1 }));
+        Assert.That(((ObjectResult)await limited.ReadTextAsync(id, CancellationToken.None)).StatusCode, Is.EqualTo(413));
+        await using var db = await database.OpenConnectionAsync();
+        await using var command = db.CreateCommand();
+        command.CommandText = "DROP TRIGGER immutable_document_content_update; UPDATE document_content_payloads SET body=zeroblob(stored_byte_count)";
+        await command.ExecuteNonQueryAsync();
+        Assert.That(((ObjectResult)await controller.ReadTextAsync(id, CancellationToken.None)).StatusCode, Is.EqualTo(422));
     }
 
     private static async Task<string> SeedAsync(SqliteTestDatabase database, string text, bool external)

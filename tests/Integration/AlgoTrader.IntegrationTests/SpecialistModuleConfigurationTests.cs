@@ -15,6 +15,8 @@ public sealed class SpecialistModuleConfigurationTests
 
         Assert.That(catalog.Modules.Select(module => module.Name), Is.EquivalentTo(new[] { "Macro", "Equity", "News", "Risk", "Aggregation" }));
         Assert.That(catalog.Modules.All(module => !module.Enabled && module.PayloadSchema == module.Name + "/1"), Is.True);
+        var response = (Microsoft.AspNetCore.Mvc.OkObjectResult)new AlgoTrader.Host.Controllers.AgentModulesController(catalog).Read();
+        Assert.That(response.Value, Is.SameAs(catalog.Modules));
         object[] payloads = [new AlgoTrader.Macro.MacroResult("unknown", [], []), new AlgoTrader.Equity.EquityResult("SPY", [], []),
             new AlgoTrader.News.NewsResult([], [], [], []), new AlgoTrader.Risk.RiskResult(false, [], []),
             new AlgoTrader.Aggregation.AggregationResult([], [], ["Macro"], "No analysis has run")];

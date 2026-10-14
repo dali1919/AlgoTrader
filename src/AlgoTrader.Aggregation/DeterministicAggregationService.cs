@@ -31,7 +31,10 @@ public sealed class DeterministicAggregationService(AggregationOptions options) 
             if (current is null || baseline.Context.AsOfUtc >= context.AsOfUtc
                 || baseline.PayloadSchema != current.PayloadSchema || baseline.Context.AlgorithmVersion != current.Context.AlgorithmVersion
                 || baseline.Context.ConfigurationHash != current.Context.ConfigurationHash
-                || !SameWindow(current.Context with { AsOfUtc = baseline.Context.AsOfUtc }, baseline.Context)
+                || !SameWindow(current.Context with
+                {
+                    AsOfUtc = baseline.Context.AsOfUtc
+                }, baseline.Context)
                 || !current.Context.Scope.SequenceEqual(baseline.Context.Scope))
             {
                 throw new ArgumentException("Baseline must precede its matching specialist and preserve its scope, horizon and analytical policy.");
@@ -94,10 +97,13 @@ public sealed class DeterministicAggregationService(AggregationOptions options) 
         var missing = domains.Where(domain => domain.Coverage == 0).Select(domain => domain.Agent).ToArray();
         return new(results.Select(result => result.Id).ToArray(), conflicts, missing, "Deterministic research intensity; not a return forecast or trade instruction.")
         {
-            Parameters = scores.ToArray(), Domains = domains.ToArray(), Coverage = coverageTotal,
+            Parameters = scores.ToArray(),
+            Domains = domains.ToArray(),
+            Coverage = coverageTotal,
             ObservedStressContribution = observedTotal,
             StressScore = coverageTotal == 1 ? Math.Max(observedTotal, risk ?? 0) : null,
-            RiskGuardrail = risk, Scenarios = scenarios.ToArray(),
+            RiskGuardrail = risk,
+            Scenarios = scenarios.ToArray(),
             Warnings = ["uncalibrated-policy-scales:not-probabilities", "no-portfolio-exposure-or-causal-asset-mapping", "partial-contributions-are-not-complete-scores"]
         };
     }

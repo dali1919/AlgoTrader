@@ -2,7 +2,10 @@ namespace AlgoTrader.Aggregation;
 
 public sealed record AggregationOptions
 {
-    public ParameterScoringRule[] Parameters { get; init; } =
+    public ParameterScoringRule[] Parameters
+    {
+        get; init;
+    } =
     [
         new("Macro", "FEDFUNDS.change", "percentage_points", 0, 1),
         new("Macro", "CPIAUCSL.yoy", "percent", 2, 4),

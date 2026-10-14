@@ -17,7 +17,10 @@ public sealed class AggregationController(VerifiedAggregationRunner runner, IAgg
     {
         if (!configuration.GetValue<bool>("Agents:Aggregation:Enabled"))
         {
-            return Conflict(new { Reason = "Aggregation is disabled. Enable Agents:Aggregation:Enabled for manual execution." });
+            return Conflict(new
+            {
+                Reason = "Aggregation is disabled. Enable Agents:Aggregation:Enabled for manual execution."
+            });
         }
         try
         {
@@ -25,11 +28,17 @@ public sealed class AggregationController(VerifiedAggregationRunner runner, IAgg
         }
         catch (InvalidOperationException exception)
         {
-            return Conflict(new { Reason = exception.Message });
+            return Conflict(new
+            {
+                Reason = exception.Message
+            });
         }
         catch (Exception exception) when (exception is ArgumentException or InvalidDataException or KeyNotFoundException or JsonException)
         {
-            return UnprocessableEntity(new { Reason = exception.Message });
+            return UnprocessableEntity(new
+            {
+                Reason = exception.Message
+            });
         }
     }
 

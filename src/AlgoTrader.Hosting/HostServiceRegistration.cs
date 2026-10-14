@@ -109,7 +109,9 @@ internal static class HostServiceRegistration
         builder.Services.AddSingleton(options);
         builder.Services.TryAddSingleton<IAggregationStore>(new SqliteAggregationStore(new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder
         {
-            DataSource = canonical, ForeignKeys = true, Pooling = false
+            DataSource = canonical,
+            ForeignKeys = true,
+            Pooling = false
         }.ToString()));
         builder.Services.AddSingleton<AlgoTrader.Aggregation.IAggregationService, AlgoTrader.Aggregation.DeterministicAggregationService>();
         builder.Services.AddSingleton<AlgoTrader.Aggregation.VerifiedAggregationRunner>();

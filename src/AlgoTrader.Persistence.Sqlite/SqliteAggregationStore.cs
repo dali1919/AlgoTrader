@@ -34,7 +34,13 @@ public sealed class SqliteAggregationStore(string connectionString) : IAggregati
         if (await command.ExecuteNonQueryAsync(cancellationToken) == 0)
         {
             var existing = await ReadAsync(aggregation.Result.Context.RequestKey, cancellationToken);
-            var sameComputation = aggregation with { Result = aggregation.Result with { RecordedAtUtc = existing!.Result.RecordedAtUtc } };
+            var sameComputation = aggregation with
+            {
+                Result = aggregation.Result with
+                {
+                    RecordedAtUtc = existing!.Result.RecordedAtUtc
+                }
+            };
             if (JsonSerializer.Serialize(existing) != JsonSerializer.Serialize(sameComputation))
             {
                 throw new InvalidOperationException("Aggregation request keys and retained parents are immutable.");

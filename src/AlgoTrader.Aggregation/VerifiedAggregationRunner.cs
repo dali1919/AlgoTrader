@@ -61,7 +61,10 @@ public sealed class VerifiedAggregationRunner(IAgentContractStore results, IInpu
         });
         var requestHash = ContentFingerprint.ComputeSha256Hex(JsonSerializer.Serialize(new
         {
-            Context = frozenContext, CurrentResultIds = currentIds, BaselineResultIds = baselineIds, Options = options
+            Context = frozenContext,
+            CurrentResultIds = currentIds,
+            BaselineResultIds = baselineIds,
+            Options = options
         }));
         var existing = await store.ReadAsync(context.RequestKey, cancellationToken);
         if (existing is not null)

@@ -67,7 +67,7 @@ public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connec
         {
             var dates = market.Where(row => row.Symbol == symbol).Select(row => DateOnly.FromDateTime(row.At.UtcDateTime)).Order().ToArray();
             return new MarketBarCoverage(symbol, dates.Length == 0 ? null : dates[0], dates.Length == 0 ? null : dates[^1]);
-        }).ToArray();
+        }).ToDictionary(boundary => boundary.Symbol, StringComparer.OrdinalIgnoreCase);
         var endDate = DateOnly.FromDateTime(request.Cutoff.UtcDateTime);
         var sessions = symbols.ToDictionary(symbol => symbol,
             symbol => market.Where(item => item.Symbol == symbol)

@@ -1,6 +1,6 @@
 # Recherche reproductible et limites de validation
 
-Audit update (14 October 2026): chronological folds and embargo do not establish revision-aware source availability. The verified specialist path checks native versions/hashes and temporal modes, but stored discovery still reads the mutable MarketBars projection. Treat that path as reconstruction until [audit A02](ARCHITECTURE_AUDIT_2026-10-14.md) is resolved. No new financial guarantee is inferred from green CI.
+Update (14 October 2026): stored discovery now freezes immutable market revisions and defaults to StrictObservedAsOf for market inputs. Later-ingested backfills require explicit HistoricalReconstruction; IDs/hashes, known-by bounds and provider policy are retained in the input snapshot. See [ADR 0008](adr/0008-risk-market-routing-and-revision-aware-research.md). These market guarantees do not certify every legacy document/calendar path as strict observed-as-of; chronological folds and embargo remain insufficient on their own.
 
 ## Utilisation
 

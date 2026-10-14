@@ -46,7 +46,8 @@ public sealed class VerifiedRiskAgent(INativeSourceVersionReader sources, IInput
         var analysis = RiskCalculator.Calculate(series, snapshot.Context.AsOfUtc, options);
         var json = JsonSerializer.Serialize(analysis);
         await features.SaveAsync(id, snapshot.Id, json, cancellationToken);
-        await results.SaveResultAsync(new(id, "Risk", snapshot.Context, "complete", "Risk/2", json, DateTimeOffset.UtcNow, [], []), cancellationToken);
+        var status = analysis.Warnings.Length == 0 ? "complete" : "partial";
+        await results.SaveResultAsync(new(id, "Risk", snapshot.Context, status, "Risk/2", json, DateTimeOffset.UtcNow, analysis.Warnings, []), cancellationToken);
         return ToResult(analysis);
     }
 

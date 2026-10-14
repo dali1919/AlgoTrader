@@ -41,10 +41,11 @@ public sealed class VerifiedInputSnapshotTests
         var contracts = new SqliteAgentContractStore(database.ConnectionString);
         var unfrozen = context with { RequestKey = "unfrozen-native-input" };
         await contracts.SaveContextAsync(unfrozen, CancellationToken.None);
-        Assert.ThrowsAsync<ArgumentException>(() => contracts.SaveResultAsync(new("unfrozen-result", "News", unfrozen,
-            "complete", "news-v1", "{}", observed, [], []), CancellationToken.None));
+        var missingSnapshot = Assert.ThrowsAsync<ArgumentException>(() => contracts.SaveResultAsync(new("unfrozen-result", "News", unfrozen,
+            "complete", "News/v1", "{}", observed, [], []), CancellationToken.None));
+        Assert.That(missingSnapshot!.Message, Does.Contain("frozen"));
         var first = await snapshots.FreezeAsync(context, CancellationToken.None);
-        await contracts.SaveResultAsync(new("frozen-result", "News", context, "complete", "news-v1", "{}", observed, [], []), CancellationToken.None);
+        await contracts.SaveResultAsync(new("frozen-result", "News", context, "complete", "News/v1", "{}", observed, [], []), CancellationToken.None);
         var repeated = await snapshots.FreezeAsync(context, CancellationToken.None);
         var restarted = await new SqliteInputSnapshotStore(database.ConnectionString).ReadAsync(first.Id, CancellationToken.None);
 

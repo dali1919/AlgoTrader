@@ -60,6 +60,20 @@ public sealed class AggregationScoringTests
         Assert.That(result.Reasons, Does.Contain("metric-unavailable"));
     }
 
+    [TestCase(-0.1)]
+    [TestCase(1.1)]
+    [TestCase(double.NaN)]
+    public void Calculate_InvalidProbability_RejectsLikelihood(double probability)
+    {
+        Assert.Throws<ArgumentException>(() => ParameterScorer.Calculate(Rule with { ProbabilityMetric = "event.probability" }, 1, eventProbability: probability));
+    }
+
+    [Test]
+    public void Calculate_OverflowingDifference_RejectsNonfiniteIntensity()
+    {
+        Assert.Throws<ArgumentException>(() => ParameterScorer.Calculate(Rule with { Reference = -double.MaxValue }, double.MaxValue));
+    }
+
     [TestCase(0)]
     [TestCase(-1)]
     [TestCase(double.NaN)]

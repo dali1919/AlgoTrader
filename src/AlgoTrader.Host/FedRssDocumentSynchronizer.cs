@@ -686,7 +686,7 @@ public sealed class FedRssDocumentSynchronizer(
         if (fetch.NotModified && existing is not null)
         {
             var repairedDocumentType = GetDocumentType(item, isAsset: false, assetLabel: null);
-            var repairedText = CleanFedText(existing.Text, item.Title);
+            var repairedText = IsPdfDocument(fetch, item.SourceUrl) ? existing.Text : CleanFedText(existing.Text, item.Title);
             var repaired = await PersistDocumentAsync(
                 existing.Id,
                 item.SourceUrl,
@@ -730,9 +730,9 @@ public sealed class FedRssDocumentSynchronizer(
             ? fetch.Text
             : null;
         var hasPageText = !string.IsNullOrWhiteSpace(sourceText);
-        var text = hasPageText
-            ? CleanFedText(sourceText!, item.Title)
-            : BuildRssFallback(item);
+        var text = IsPdfDocument(fetch, item.SourceUrl)
+            ? sourceText ?? string.Empty
+            : hasPageText ? CleanFedText(sourceText!, item.Title) : BuildRssFallback(item);
 
         var documentType = GetDocumentType(item, isAsset: false, assetLabel: null);
         var assetCandidates = fetch.Success
@@ -838,7 +838,7 @@ public sealed class FedRssDocumentSynchronizer(
             var repairTitle = string.IsNullOrWhiteSpace(link.Label)
                 ? $"{parent.Title} — {assetType}"
                 : $"{parent.Title} — {link.Label}";
-            var cleanedText = CleanFedText(existing.Text, repairTitle);
+            var cleanedText = IsPdfDocument(fetch, link.Url) ? existing.Text : CleanFedText(existing.Text, repairTitle);
             var repaired = await PersistDocumentAsync(
                 existing.Id,
                 link.Url,
@@ -880,16 +880,17 @@ public sealed class FedRssDocumentSynchronizer(
             ? $"{parent.Title} — {assetType}"
             : $"{parent.Title} — {link.Label}";
         var text = hasText
-            ? assetType == "pdf" ? fetch.Text! : CleanFedText(fetch.Text!, title)
+            ? IsPdfDocument(fetch, link.Url) ? fetch.Text! : CleanFedText(fetch.Text!, title)
             : string.Empty;
 
-        if (!hasText)
+        if (!hasText && fetch.ExtractionManifest is null)
         {
             status = "failed";
         }
 
         var persisted = false;
-        if (hasText)
+        var hasExtraction = hasText || fetch.ExtractionManifest is not null;
+        if (hasExtraction)
         {
             var documentResult = await PersistDocumentAsync(
                 assetId,
@@ -910,7 +911,7 @@ public sealed class FedRssDocumentSynchronizer(
             persisted = documentResult.Changed;
         }
 
-        if (!hasText)
+        if (!hasExtraction)
         {
             await _provenance.CompleteAttemptAsync(new(tracked.AttemptId, tracked.CaptureId, DateTimeOffset.UtcNow,
                 "failed", fetch.Error ?? "NoExtractableText"), cancellationToken);
@@ -1193,7 +1194,10 @@ public sealed class FedRssDocumentSynchronizer(
         string publicationBasis,
         string? publicationCaptureId)
     {
-        text = string.Concat(text.Where(character => character != (char)0xFEFF));
+        if (!IsPdfDocument(tracked.Fetch, sourceUrl))
+        {
+            text = string.Concat(text.Where(character => character != (char)0xFEFF));
+        }
         var hash = ComputeHash(text);
         await using var db = new SqliteConnection(connection);
         await db.OpenAsync(cancellationToken);
@@ -1266,7 +1270,7 @@ public sealed class FedRssDocumentSynchronizer(
             : tracked.Fetch.RawBytes is null ? "text-only-fetch" : "live-capture";
         var versionId = await DocumentVersionWriter.AppendAsync(db, transaction, documentId, sourceUrl, publishedAt,
             retrievedAt, text, documentType, status, ExtractorVersion, tracked.CaptureId, tracked.AttemptId,
-            availabilityBasis, publicationBasis, publicationCaptureId, cancellationToken, storageOptions: textStorageOptions);
+            availabilityBasis, publicationBasis, publicationCaptureId, cancellationToken, storageOptions: textStorageOptions, extractionManifest: tracked.Fetch.ExtractionManifest);
         await SqliteDocumentProvenanceStore.CompleteInTransactionAsync(db, transaction,
             new(tracked.AttemptId, tracked.CaptureId, DateTimeOffset.UtcNow,
                 tracked.Fetch.NotModified ? "not_modified" : status, tracked.Fetch.Error, versionId), cancellationToken);
@@ -1471,6 +1475,10 @@ public sealed class FedRssDocumentSynchronizer(
 
         return candidates;
     }
+
+    private static bool IsPdfDocument(WebDocumentFetchResult fetch, string url) =>
+        fetch.ExtractionManifest?.Format == "pdf" || fetch.MediaType == "application/pdf"
+        || new Uri(url).AbsolutePath.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase);
 
     private static string GetDocumentType(
         NormalizedItem item,

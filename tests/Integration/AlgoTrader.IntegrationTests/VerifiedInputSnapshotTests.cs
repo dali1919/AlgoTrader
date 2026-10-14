@@ -5,6 +5,8 @@ using AlgoTrader.Infrastructure;
 using AlgoTrader.Testing;
 using Microsoft.Extensions.Logging.Abstractions;
 using System.Text.Json;
+using System.IO.Compression;
+using System.Text;
 
 namespace AlgoTrader.IntegrationTests;
 
@@ -17,12 +19,18 @@ public sealed class VerifiedInputSnapshotTests
         using var http = new HttpClient();
         await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var observed = new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);
-        await new SqliteDocumentProvenanceStore(database.ConnectionString).SaveCaptureAsync(new("archive", "https://data.gdeltproject.org/events/20250101.export.CSV.zip",
-            "https://data.gdeltproject.org/events/20250101.export.CSV.zip", observed, 200, "application/zip", null, null, [1], true, null), CancellationToken.None);
         var news = new SqliteNewsSourceStore(database.ConnectionString, new EvidenceTestClock(observed));
         await news.InitializeAsync(CancellationToken.None);
         var columns = Enumerable.Repeat("", 58).ToArray();
         columns[0] = "123"; columns[1] = "20240101"; columns[56] = "20250101"; columns[57] = "https://example.org/article";
+        using var archiveBytes = new MemoryStream();
+        using (var archive = new ZipArchive(archiveBytes, ZipArchiveMode.Create, true))
+        {
+            using var writer = new StreamWriter(archive.CreateEntry("20250101.export.CSV").Open(), Encoding.UTF8);
+            writer.WriteLine(string.Join('\t', columns));
+        }
+        await new SqliteDocumentProvenanceStore(database.ConnectionString).SaveCaptureAsync(new("archive", "https://data.gdeltproject.org/events/20250101.export.CSV.zip",
+            "https://data.gdeltproject.org/events/20250101.export.CSV.zip", observed, 200, "application/zip", null, null, archiveBytes.ToArray(), true, null), CancellationToken.None);
         await news.SaveGdeltAsync(string.Join('\t', columns), "archive", CancellationToken.None);
         var source = (await news.ReadEventsAsync(observed, "StrictObservedAsOf", 10, CancellationToken.None)).Single();
         var reference = new AnalysisDataReference("news-event", source.VersionId, ContentFingerprint.ComputeSha256Hex(JsonSerializer.Serialize(source)), source.AvailableAtUtc);

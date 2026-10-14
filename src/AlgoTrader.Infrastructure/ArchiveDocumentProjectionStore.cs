@@ -27,7 +27,7 @@ public sealed class ArchiveDocumentProjectionStore(string connectionString, Docu
         command.Parameters.AddWithValue("$publisher", publisher);
         var inserted = await command.ExecuteNonQueryAsync(cancellationToken);
         var isGdelt = provider == "gdelt-events";
-        if (inserted == 0 && !versioned)
+        if (inserted == 0 && (!versioned || isGdelt))
         {
             command.CommandText = """
                 SELECT COUNT(*) FROM historical_documents WHERE id=$id AND provider=$provider AND source_url=$url

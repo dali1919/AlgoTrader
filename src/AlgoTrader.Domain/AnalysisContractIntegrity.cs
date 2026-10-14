@@ -14,7 +14,7 @@ public static class AnalysisContractIntegrity
         Require(context.Scope is { Length: > 0 and <= 100 } && context.Scope.All(Identity)
             && context.Scope.Distinct(StringComparer.Ordinal).Count() == context.Scope.Length, "Invalid or duplicated analysis scope.");
         Require(context.Inputs is { Length: <= 10000 } && context.Inputs.All(input => input is not null
-            && input.Family is "document" or "macro" or "market" or "filing" or "agent-result"
+            && input.Family is "document" or "macro" or "market" or "filing" or "agent-result" or "news-event"
             && Identity(input.VersionId) && Hash(input.ContentHash) && input.AvailableAtUtc <= context.AsOfUtc), "Invalid or future analysis source reference.");
         Require(context.Inputs.Select(input => (input.Family, input.VersionId)).Distinct().Count() == context.Inputs.Length,
             "Duplicate analysis source version.");

@@ -25,6 +25,8 @@ public sealed class CompletePdfExtractionTests
 
         Assert.That(result.Text, Does.Contain("PAGE_501"));
         Assert.That(result.IsPartial, Is.False);
+        Assert.That(result.ExtractionManifest!.Pages, Has.Length.EqualTo(501));
+        Assert.That(result.ExtractionManifest.Truncated, Is.False);
     }
 
     [Test]

@@ -12,10 +12,10 @@ public static class DocumentVersionWriter
         string sourceUrl, DateTimeOffset publishedAt, DateTimeOffset capturedAt, string text, string documentType,
         string status, string extractorVersion, string captureId, string attemptId, string availabilityBasis, string publicationBasis, string? publicationCaptureId,
         CancellationToken cancellationToken, string provider = "fed-rss", string publisher = "Board of Governors of the Federal Reserve System",
-        DocumentTextStorageOptions? storageOptions = null)
+        DocumentTextStorageOptions? storageOptions = null, DocumentExtractionManifest? extractionManifest = null)
     {
         var hash = ContentFingerprint.ComputeSha256Hex(text);
-        var identity = ContentFingerprint.ComputeSha256Hex(JsonSerializer.Serialize(new
+        var identityJson = JsonSerializer.Serialize(new
         {
             sourceUrl,
             provider,
@@ -26,7 +26,9 @@ public static class DocumentVersionWriter
             status,
             extractorVersion,
             publicationBasis
-        }));
+        });
+        var identity = ContentFingerprint.ComputeSha256Hex(extractionManifest is null ? identityJson
+            : identityJson + "|manifest:" + JsonSerializer.Serialize(extractionManifest));
         await using var command = db.CreateCommand();
         command.Transaction = transaction;
         command.CommandText = DocumentProvenanceSql.LatestVersionSql;
@@ -39,6 +41,10 @@ public static class DocumentVersionWriter
                 priorVersion = reader.GetInt64(0);
                 if (!reader.IsDBNull(1) && reader.GetString(1) == identity)
                 {
+                    if (extractionManifest is not null)
+                    {
+                        await DocumentExtractionManifestWriter.SaveAsync(db, transaction, priorVersion.Value, text, extractionManifest, cancellationToken);
+                    }
                     await UpdateCurrentReferenceAsync(db, transaction, documentId, priorVersion.Value, cancellationToken);
                     return priorVersion.Value;
                 }
@@ -74,6 +80,10 @@ public static class DocumentVersionWriter
         command.Parameters.AddWithValue("$publication_basis", publicationBasis);
         command.Parameters.AddWithValue("$publication_capture", (object?)publicationCaptureId ?? DBNull.Value);
         var versionId = Convert.ToInt64(await command.ExecuteScalarAsync(cancellationToken));
+        if (extractionManifest is not null)
+        {
+            await DocumentExtractionManifestWriter.SaveAsync(db, transaction, versionId, text, extractionManifest, cancellationToken);
+        }
         await UpdateCurrentReferenceAsync(db, transaction, documentId, versionId, cancellationToken);
         return versionId;
     }

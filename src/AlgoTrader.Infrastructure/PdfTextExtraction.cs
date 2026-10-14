@@ -19,8 +19,6 @@ public sealed class PdfTextExtraction(PdfExtractionOptions? options = null, IPdf
         var pages = new List<DocumentExtractionPage>();
         long offset = 0;
         var truncated = document.NumberOfPages > profile.MaximumPages;
-        var failed = 0;
-        var pending = 0;
         for (var number = 1; number <= Math.Min(document.NumberOfPages, profile.MaximumPages); number++)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -43,7 +41,6 @@ public sealed class PdfTextExtraction(PdfExtractionOptions? options = null, IPdf
                     else
                     {
                         outcome = "ocr_required";
-                        pending++;
                     }
                 }
             }
@@ -51,7 +48,6 @@ public sealed class PdfTextExtraction(PdfExtractionOptions? options = null, IPdf
             {
                 pageText = "";
                 outcome = "failed";
-                failed++;
             }
             var size = Encoding.UTF8.GetByteCount(pageText);
             var separator = pages.Count == 0 ? 0 : 1;
@@ -75,6 +71,6 @@ public sealed class PdfTextExtraction(PdfExtractionOptions? options = null, IPdf
             Ocr = ocr?.Version ?? "none",
             Extractor = "pdf-full-v1"
         }));
-        return (text.ToString(), new("pdf", true, document.NumberOfPages, pages.Count, failed, pending, truncated, configuration, pages.ToArray()));
+        return (text.ToString(), new("pdf", true, document.NumberOfPages, pages.Count, pages.Count(page => page.Outcome == "failed"), pages.Count(page => page.Outcome == "ocr_required"), truncated, configuration, pages.ToArray()));
     }
 }

@@ -16,6 +16,7 @@ public sealed class SqliteDocumentProvenanceStore(string connectionString, Conte
         await SqliteDataModelMigration.ApplyAsync(connectionString, "document-content", 1, DocumentContentSql.PayloadSchema, cancellationToken);
         await SqliteDataModelMigration.ApplyAsync(connectionString, "document-provenance", 2, DocumentContentSql.VersionSchema, cancellationToken);
         await SqliteDataModelMigration.ApplyAsync(connectionString, "document-completeness", 1, DocumentContentSql.CompletenessSchema, cancellationToken);
+        await SqliteDataModelMigration.ApplyAsync(connectionString, "document-completeness", 2, ExtractionManifestSql.Schema, cancellationToken);
     }
 
     public async Task<string> BeginAttemptAsync(string sourceUrl, string extractorVersion, DateTimeOffset startedAt, CancellationToken cancellationToken)

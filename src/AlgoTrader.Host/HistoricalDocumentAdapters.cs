@@ -141,6 +141,12 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
                 skipped++;
                 await _ingestion.CompleteItemAsync(rowItem, "quarantined", exception.Message, cancellationToken);
             }
+            catch (Exception exception) when (exception is not OperationCanceledException)
+            {
+                // The projection transaction rolled back, but the retained row must not remain pending.
+                await _ingestion.CompleteItemAsync(rowItem, "quarantined", GetRejectionReason(exception), cancellationToken);
+                throw;
+            }
         }
         var capped = ordinal == maximumRows && await reader.ReadLineAsync(cancellationToken) is not null;
         await CompleteAsync(input, capped ? "capped" : "accepted", capped ? "MaxRowsReached" : null, cancellationToken);

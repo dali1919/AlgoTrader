@@ -1,4 +1,6 @@
 import sys
+import ast
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,6 +10,36 @@ from coverage_report import merge_production_coverage
 
 
 class CoverageReportTests(unittest.TestCase):
+    def test_changed_coverage_includes_identically_moved_production_source(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repository = Path(directory)
+            source = repository / "src" / "Old" / "Store.cs"
+            source.parent.mkdir(parents=True)
+            source.write_text("class Store { public int Read() => 42; }\n")
+            def git(*args):
+                return subprocess.run(["git", *args], cwd=repository, check=True,
+                                      capture_output=True, text=True).stdout
+            git("init")
+            git("add", ".")
+            git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-m", "Baseline")
+            baseline = git("rev-parse", "HEAD").strip()
+            target = repository / "src" / "New" / "Store.cs"
+            target.parent.mkdir(parents=True)
+            source.rename(target)
+            git("add", ".")
+            git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-m", "Move")
+            script = Path(__file__).resolve().parents[1] / "verify-test-results.py"
+            tree = ast.parse(script.read_text())
+            command = next(node for node in ast.walk(tree) if isinstance(node, ast.List)
+                           and any(isinstance(item, ast.Constant) and item.value == "--diff-filter=AM"
+                                   for item in node.elts))
+            options = [item.value for item in command.elts if isinstance(item, ast.Constant)]
+
+            diff = git(*options[1:-2], baseline + "...HEAD", "--", "src")
+
+            self.assertIn("+++ b/src/New/Store.cs", diff)
+            self.assertIn("+class Store { public int Read() => 42; }", diff)
+
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)

@@ -92,7 +92,7 @@ else:
                     stdout=subprocess.DEVNULL)
                 base = "FETCH_HEAD"
                 diff = subprocess.run(
-                    ["git", "diff", "--unified=0", "--diff-filter=AM", base + "...HEAD", "--", "src"],
+                    ["git", "diff", "--no-renames", "--unified=0", "--diff-filter=AM", base + "...HEAD", "--", "src"],
                     check=True,
                     capture_output=True,
                     text=True).stdout

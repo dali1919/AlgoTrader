@@ -12,15 +12,20 @@ namespace AlgoTrader.IntegrationTests;
 
 public sealed class PdfManifestIntegrationTests
 {
-    [Test]
-    public async Task SynchronizeAsync_PdfSource_PreservesNativeTextAndSealsPageManifestTransactionally()
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task SynchronizeAsync_PdfSource_PreservesNativeTextAndSealsPageManifestTransactionally(bool scanned)
     {
         await using var database = SqliteTestDatabase.Create(nameof(PdfManifestIntegrationTests));
         const string url = "https://www.federalreserve.gov/files/report.pdf";
         const string feed = "https://www.federalreserve.gov/feeds/test.xml";
         var builder = new PdfDocumentBuilder();
         var font = builder.AddStandard14Font(Standard14Font.Helvetica);
-        builder.AddPage(600, 600).AddText("Skip to main content Financial table FINAL_PAGE", 10, new PdfPoint(10, 100), font);
+                var page = builder.AddPage(600, 600);
+        if (!scanned)
+        {
+            page.AddText("Skip to main content Financial table FINAL_PAGE", 10, new PdfPoint(10, 100), font);
+        }
         var bytes = builder.Build();
         using var http = new HttpClient(new SourceHttpResponseHandler(request =>
         {
@@ -43,11 +48,12 @@ public sealed class PdfManifestIntegrationTests
         command.Parameters.AddWithValue("$url", url);
         var id = (string)(await command.ExecuteScalarAsync())!;
 
-        Assert.That(result.Errors, Is.Empty);
-        Assert.That(await new VerifiedDocumentContentReader(database.ConnectionString).ReadTextAsync(id, CancellationToken.None), Is.EqualTo(native.Text));
+        Assert.That(result.Errors.Length == 0, Is.EqualTo(!scanned));
+        Assert.That(await new VerifiedDocumentContentReader(database.ConnectionString).ReadTextAsync(id, CancellationToken.None), Is.EqualTo(native.Text ?? ""));
         command.CommandText = "SELECT COUNT(*) FROM document_extraction_manifests";
         Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(1));
-        command.CommandText = "SELECT COUNT(*) FROM document_extraction_pages WHERE outcome='text_extracted'";
+        command.CommandText = "SELECT COUNT(*) FROM document_extraction_pages WHERE outcome=$outcome";
+        command.Parameters.AddWithValue("$outcome", scanned ? "ocr_required" : "text_extracted");
         Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(1));
         command.CommandText = "SELECT COUNT(*) FROM document_extraction_manifest_seals";
         Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(1));

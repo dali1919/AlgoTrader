@@ -27,10 +27,14 @@ public sealed class PdfTextExtraction(PdfExtractionOptions? options = null, IPdf
             var method = "native";
             try
             {
-                pageText = ContentOrderTextExtractor.GetText(document.GetPage(number));
-                if (string.IsNullOrWhiteSpace(pageText))
+                var page = document.GetPage(number);
+                pageText = ContentOrderTextExtractor.GetText(page);
+                if (string.IsNullOrWhiteSpace(pageText) || page.GetImages().Any())
                 {
-                    pageText = "";
+                    if (string.IsNullOrWhiteSpace(pageText))
+                    {
+                        pageText = "";
+                    }
                     var recognized = ocr is null ? null : await ocr.ExtractPageAsync(bytes, number, cancellationToken);
                     if (recognized is { Complete: true } && !string.IsNullOrWhiteSpace(recognized.Text) && recognized.EngineVersion == ocr!.Version)
                     {
@@ -69,7 +73,7 @@ public sealed class PdfTextExtraction(PdfExtractionOptions? options = null, IPdf
         {
             Profile = profile,
             Ocr = ocr?.Version ?? "none",
-            Extractor = "pdf-full-v1"
+            Extractor = "pdf-full-v2"
         }));
         return (text.ToString(), new("pdf", true, document.NumberOfPages, pages.Count, pages.Count(page => page.Outcome == "failed"), pages.Count(page => page.Outcome == "ocr_required"), truncated, configuration, pages.ToArray()));
     }

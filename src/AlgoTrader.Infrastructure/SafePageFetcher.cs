@@ -1,3 +1,4 @@
+using AlgoTrader.DocumentProcessing;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text.RegularExpressions;
@@ -278,7 +279,8 @@ public sealed class SafePageFetcher(HttpClient http, PdfTextExtraction? pdfExtra
         return new(
             true, false, text, links, responseEntityTag, responseLastModified,
             mediaType ?? "text/html", string.IsNullOrWhiteSpace(text) || !rawComplete, null, bytes, responseUri.AbsoluteUri,
-            (int)response.StatusCode, rawComplete);
+            (int)response.StatusCode, rawComplete,
+            new("html", rawComplete, null, null, 0, 0, false, ContentFingerprint.ComputeSha256Hex("safe-html-full-v1"), []));
     }
 
     private async Task<WebDocumentFetchResult> ExtractPdfAsync(byte[] bytes, string? entityTag,

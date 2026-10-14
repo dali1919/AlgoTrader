@@ -29,6 +29,7 @@
     <ProjectReference Include="../../../src/AlgoTrader.Domain/AlgoTrader.Domain.csproj" />
     <ProjectReference Include="../../../src/AlgoTrader.Prediction/AlgoTrader.Prediction.csproj" />
     <ProjectReference Include="../../../src/AlgoTrader.Infrastructure/AlgoTrader.Infrastructure.csproj" />
+    <ProjectReference Include="../../../src/AlgoTrader.Persistence.Sqlite.Common/AlgoTrader.Persistence.Sqlite.Common.csproj" />
   </ItemGroup>
 
   <ItemGroup>

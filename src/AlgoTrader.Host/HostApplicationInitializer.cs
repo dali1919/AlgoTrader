@@ -1,5 +1,7 @@
 using System;
 using AlgoTrader.Application;
+using AlgoTrader.Application.Ports;
+using AlgoTrader.Domain;
 using AlgoTrader.HostV6;
 using AlgoTrader.Infrastructure;
 using AlgoTrader.Prediction;
@@ -17,11 +19,16 @@ internal static class HostApplicationInitializer
         await documentQuota.InitializeAsync(CancellationToken.None);
 
         await InitializeTradingDatabaseAsync(services);
+        var catalogStore = services.GetRequiredService<IInstrumentCatalogStore>();
+        await catalogStore.InitializeAsync(CancellationToken.None);
+        await catalogStore.SaveAsync(services.GetRequiredService<InstrumentCatalogSnapshot>(), CancellationToken.None);
+        await services.GetRequiredService<ITradingCalendarStore>().InitializeAsync(CancellationToken.None);
 
         var dataHubConnection = services.GetRequiredService<DataHubConnection>();
         var predictionStore = services.GetRequiredService<PredictionSqliteStore>();
 
         await predictionStore.InitializeAsync(CancellationToken.None);
+        await services.GetRequiredService<ITrainingDatasetStore>().InitializeAsync(CancellationToken.None);
 
         var dataHub = services.GetRequiredService<ExternalDataHub>();
         await dataHub.InitializeAsync(dataHubConnection.Value, CancellationToken.None);
@@ -34,6 +41,7 @@ internal static class HostApplicationInitializer
 
         var researchArchive = services.GetRequiredService<ResearchArchive>();
         await researchArchive.InitializeAsync(CancellationToken.None);
+        await services.GetRequiredService<IEventEvidenceStore>().InitializeAsync(CancellationToken.None);
     }
 
     private static async Task InitializeTradingDatabaseAsync(IServiceProvider services)
@@ -50,3 +58,4 @@ internal static class HostApplicationInitializer
         await database.Database.ExecuteSqlRawAsync("PRAGMA busy_timeout=30000;");
     }
 }
+

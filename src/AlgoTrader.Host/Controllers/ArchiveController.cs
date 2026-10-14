@@ -39,7 +39,17 @@ public sealed class ArchiveController(
         [FromBody] CrawlLookupRequest request,
         CancellationToken cancellationToken)
     {
-        return Ok(await adapter.FindCommonCrawlCapturesAsync(request, cancellationToken));
+        try
+        {
+            return Ok(await adapter.FindCommonCrawlCapturesAsync(request, cancellationToken));
+        }
+        catch (ArgumentException exception)
+        {
+            return BadRequest(new
+            {
+                error = exception.Message
+            });
+        }
     }
 
     [HttpGet("documents")]

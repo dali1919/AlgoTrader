@@ -161,7 +161,7 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
                 true, true, null, Array.Empty<WebDocumentLink>(),
                 responseEntityTag ?? entityTag,
                 responseLastModified ?? lastModified,
-                mediaType, false, null);
+                mediaType, false, null, ResponseUrl: responseUri.AbsoluteUri, HttpStatus: 304);
         }
 
         if (!response.IsSuccessStatusCode)
@@ -169,7 +169,7 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
             return new(
                 false, false, null, Array.Empty<WebDocumentLink>(),
                 responseEntityTag, responseLastModified, mediaType, false,
-                $"Http{(int)response.StatusCode}");
+                $"Http{(int)response.StatusCode}", ResponseUrl: responseUri.AbsoluteUri, HttpStatus: (int)response.StatusCode);
         }
 
         var isPdf = string.Equals(mediaType, "application/pdf", StringComparison.OrdinalIgnoreCase)
@@ -178,7 +178,11 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
         if (response.Content.Headers.ContentLength is long contentLength
             && contentLength > maximumBytes)
         {
-            return Failure("ResponseTooLarge", responseEntityTag, responseLastModified, mediaType);
+            return Failure("ResponseTooLarge", responseEntityTag, responseLastModified, mediaType) with
+            {
+                ResponseUrl = responseUri.AbsoluteUri,
+                HttpStatus = (int)response.StatusCode
+            };
         }
 
         await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
@@ -189,23 +193,45 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
         {
             if (memory.Length + read > maximumBytes)
             {
-                return Failure("ResponseTooLarge", responseEntityTag, responseLastModified, mediaType);
+                return Failure("ResponseTooLarge", responseEntityTag, responseLastModified, mediaType) with
+                {
+                    RawBytes = memory.ToArray(),
+                    ResponseUrl = responseUri.AbsoluteUri,
+                    HttpStatus = (int)response.StatusCode
+                };
             }
 
             await memory.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
         }
 
         var bytes = memory.ToArray();
+        var rawComplete = response.StatusCode != HttpStatusCode.PartialContent
+            && response.Content.Headers.ContentRange is null
+            && (response.Content.Headers.ContentLength is not { } expectedLength || expectedLength == bytes.Length);
         if (isPdf)
         {
-            return ExtractPdf(bytes, responseEntityTag, responseLastModified, mediaType);
+            var extraction = ExtractPdf(bytes, responseEntityTag, responseLastModified, mediaType);
+            return extraction with
+            {
+                RawBytes = bytes,
+                RawComplete = rawComplete,
+                IsPartial = extraction.IsPartial || !rawComplete,
+                ResponseUrl = responseUri.AbsoluteUri,
+                HttpStatus = (int)response.StatusCode
+            };
         }
 
         if (mediaType is not null
             && !mediaType.Contains("html", StringComparison.OrdinalIgnoreCase)
             && !mediaType.StartsWith("text/", StringComparison.OrdinalIgnoreCase))
         {
-            return Failure("UnsupportedMediaType", responseEntityTag, responseLastModified, mediaType);
+            return Failure("UnsupportedMediaType", responseEntityTag, responseLastModified, mediaType) with
+            {
+                RawBytes = bytes,
+                RawComplete = rawComplete,
+                ResponseUrl = responseUri.AbsoluteUri,
+                HttpStatus = (int)response.StatusCode
+            };
         }
 
         var html = System.Text.Encoding.UTF8.GetString(bytes);
@@ -247,7 +273,8 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
 
         return new(
             true, false, text, links, responseEntityTag, responseLastModified,
-            mediaType ?? "text/html", string.IsNullOrWhiteSpace(text), null);
+            mediaType ?? "text/html", string.IsNullOrWhiteSpace(text) || !rawComplete, null, bytes, responseUri.AbsoluteUri,
+            (int)response.StatusCode, rawComplete);
     }
 
     private static WebDocumentFetchResult ExtractPdf(
@@ -419,3 +446,4 @@ public sealed class SafePageFetcher(HttpClient http) : IWebDocumentFetcher
         return null;
     }
 }
+

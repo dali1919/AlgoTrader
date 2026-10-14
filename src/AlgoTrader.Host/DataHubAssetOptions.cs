@@ -1,9 +1,41 @@
+using AlgoTrader.Domain;
 using AlgoTrader.MarketData;
 
 namespace AlgoTrader.HostV6;
 
 public sealed class DataHubAssetOptions
 {
+    public InstrumentDefinition? Instrument
+    {
+        get;
+        set;
+    }
+    public bool IsProxy
+    {
+        get;
+        set;
+    }
+    public string? ProxyRationale
+    {
+        get;
+        set;
+    }
+    public ProviderInstrumentMapping[]? EffectiveProviderMappings
+    {
+        get;
+        set;
+    }
+    public DateOnly? CatalogValidFrom
+    {
+        get;
+        set;
+    }
+    public DateOnly? CatalogValidTo
+    {
+        get;
+        set;
+    }
+
     public string Symbol
     {
         get;
@@ -62,6 +94,12 @@ public sealed class DataHubAssetOptions
             AssetClass,
             ProviderSymbols,
             TradingCalendarId,
-            HistoryAvailableFrom);
+            HistoryAvailableFrom,
+            Instrument,
+            IsProxy,
+            ProxyRationale,
+            EffectiveProviderMappings,
+            CatalogValidFrom,
+            CatalogValidTo);
     }
 }

@@ -12,4 +12,6 @@ public sealed record FedRssSyncReport(
     int UnchangedDocuments = 0,
     int LinkedDocuments = 0,
     int PartialDocuments = 0,
-    int FailedDocuments = 0);
+    int FailedDocuments = 0,
+    string? RunId = null);
+

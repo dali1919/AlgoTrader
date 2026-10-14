@@ -1,6 +1,8 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using AlgoTrader.Application.Ports;
+using AlgoTrader.Domain;
 using AlgoTrader.Prediction;
 using AlgoTrader.MarketData;
 using AlgoTrader.Infrastructure;
@@ -8,7 +10,8 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
 
-public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connection, AlgoTrader.HostV6.DataHubOptions universe, AdoMarketBarRepository marketRepository, IReadOnlyList<MarketDataAsset> assets)
+public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connection, AlgoTrader.HostV6.DataHubOptions universe, AdoMarketBarRepository marketRepository, IReadOnlyList<MarketDataAsset> assets,
+    InstrumentCatalogSnapshot? catalog = null, ITradingCalendarStore? calendarStore = null)
 {
     public async Task<DiscoveryTrainResponse> RunFromStoredDataAsync(
         StoredDiscoveryTrainRequest request,
@@ -39,24 +42,39 @@ public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connec
                 100_000,
                 cancellationToken);
             market.AddRange(bars.Select(bar => new MarketObservation(
-                bar.Symbol,
+                symbol,
                 bar.TimestampUtc,
                 bar.Close)));
         }
 
         var boundaries = await marketRepository.GetCoverageAsync(symbols, cancellationToken);
         var endDate = DateOnly.FromDateTime(request.Cutoff.UtcDateTime);
-        var sessions = await marketRepository.GetSessionDatesAsync(
-            symbols,
-            request.From,
-            endDate,
-            cancellationToken);
+        var sessions = symbols.ToDictionary(symbol => symbol,
+            symbol => market.Where(item => item.Symbol == symbol)
+                .Select(item => DateOnly.FromDateTime(item.At.UtcDateTime)).ToHashSet(), StringComparer.OrdinalIgnoreCase);
+        var references = new Dictionary<string, HashSet<DateOnly>>(StringComparer.OrdinalIgnoreCase);
+        var calendarSnapshots = new List<TradingCalendarSnapshot>();
+        if (calendarStore is not null)
+        {
+            foreach (var calendarId in symbols.Select(symbol => configured[symbol].TradingCalendarId).Distinct(StringComparer.OrdinalIgnoreCase))
+            {
+                var snapshot = await calendarStore.GetCoveringAsync(calendarId, request.From, endDate, cancellationToken);
+                if (snapshot is not null)
+                {
+                    TradingCalendarIntegrity.Validate(snapshot);
+                    references[calendarId] = snapshot.Days.Where(day => day.CloseUtc is not null && day.CloseUtc <= request.Cutoff
+                        && day.Date >= request.From && day.Date <= endDate).Select(day => day.Date).ToHashSet();
+                    calendarSnapshots.Add(snapshot);
+                }
+            }
+        }
         var coverage = MarketCoverageEvaluator.Evaluate(
             symbols.Select(symbol => configured[symbol]).ToArray(),
             sessions,
             boundaries,
             request.From,
-            endDate);
+            endDate,
+            references);
         if (!request.AllowIncompleteCoverage && coverage.Any(item => !item.IsComplete || !item.HasReferenceCalendar))
         {
             throw new InvalidOperationException(
@@ -66,10 +84,12 @@ public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connec
         return await RunAsync(
             new DiscoveryTrainRequest(market.ToArray(), request.Cutoff, request.Settings, request.MaximumDocuments),
             cancellationToken,
-            coverage);
+            coverage,
+            calendarSnapshots.ToArray());
     }
 
-    public async Task<DiscoveryTrainResponse> RunAsync(DiscoveryTrainRequest request, CancellationToken cancellationToken, MarketAssetCoverage[]? marketCoverage = null)
+    public async Task<DiscoveryTrainResponse> RunAsync(DiscoveryTrainRequest request, CancellationToken cancellationToken, MarketAssetCoverage[]? marketCoverage = null,
+        TradingCalendarSnapshot[]? calendarSnapshots = null)
     {
         if (request.Cutoff > DateTimeOffset.UtcNow || request.MaximumDocuments is < 1 or > 10000 || request.Market.Length is < 1 or > 500000 || request.Market.Select(x => x.Symbol).Distinct(StringComparer.OrdinalIgnoreCase).Count() > universe.MaxAssets)
         {
@@ -82,6 +102,7 @@ public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connec
         }
 
         var effectiveSettings = request.Settings ?? new LearningSettings(MaxAssets: universe.MaxAssets);
+        var catalogSnapshot = catalog is null ? null : InstrumentCatalog.Canonicalize(catalog);
         var dataset = await archive.ReadWindowAsync(request.Market.Min(x => x.At).AddDays(-effectiveSettings.PrecursorDays), request.Cutoff, request.MaximumDocuments, cancellationToken);
         var docs = dataset.Documents;
         var inputJson = JsonSerializer.Serialize(new
@@ -89,7 +110,9 @@ public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connec
             request.Cutoff,
             Settings = effectiveSettings,
             Market = request.Market.OrderBy(x => x.Symbol).ThenBy(x => x.At),
-            Documents = docs.OrderBy(x => x.Id)
+            Documents = docs.OrderBy(x => x.Id),
+            Catalog = catalogSnapshot,
+            Calendars = calendarSnapshots?.OrderBy(snapshot => snapshot.Id, StringComparer.Ordinal).ToArray() ?? Array.Empty<TradingCalendarSnapshot>()
         });
         var inputHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(inputJson)));
         var clusters = SemanticEvidenceClustering.Cluster(docs, request.Cutoff);
@@ -117,6 +140,8 @@ public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connec
                 Settings = effectiveSettings,
                 Coverage = dataset.Coverage,
                 MarketCoverage = marketCoverage,
+                CatalogVersionId = catalogSnapshot?.Id,
+                CalendarVersionIds = calendarSnapshots?.Select(snapshot => snapshot.Id).Order(StringComparer.Ordinal).ToArray() ?? [],
                 Inputs = JsonSerializer.Deserialize<JsonElement>(inputJson)
             }));
             await cmd.ExecuteNonQueryAsync(cancellationToken);

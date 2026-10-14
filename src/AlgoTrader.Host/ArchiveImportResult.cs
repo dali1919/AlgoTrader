@@ -9,4 +9,5 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
 
-public sealed record ArchiveImportResult(int Days, int Imported, int Skipped, string[] Errors);
+public sealed record ArchiveImportResult(int Days, int Imported, int Skipped, string[] Errors, string? RunId = null);
+

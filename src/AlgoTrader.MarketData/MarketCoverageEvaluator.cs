@@ -11,7 +11,8 @@ public static class MarketCoverageEvaluator
         IReadOnlyDictionary<string, HashSet<DateOnly>> sessionDates,
         IReadOnlyDictionary<string, MarketBarCoverage> boundaries,
         DateOnly requestedFrom,
-        DateOnly requestedTo)
+        DateOnly requestedTo,
+        IReadOnlyDictionary<string, HashSet<DateOnly>>? referenceCalendars = null)
     {
         if (requestedTo < requestedFrom)
         {
@@ -25,7 +26,8 @@ public static class MarketCoverageEvaluator
                 sessionDates,
                 boundaries,
                 requestedFrom,
-                requestedTo))
+                requestedTo,
+                referenceCalendars))
             .OrderBy(coverage => coverage.Symbol, StringComparer.OrdinalIgnoreCase)
             .ToArray();
     }
@@ -35,13 +37,16 @@ public static class MarketCoverageEvaluator
         IReadOnlyDictionary<string, HashSet<DateOnly>> sessionDates,
         IReadOnlyDictionary<string, MarketBarCoverage> boundaries,
         DateOnly requestedFrom,
-        DateOnly requestedTo)
+        DateOnly requestedTo,
+        IReadOnlyDictionary<string, HashSet<DateOnly>>? referenceCalendars)
     {
-        var hasReferenceCalendar = assets.Length > 1;
-        var referenceSessions = assets
+        var declaredReference = referenceCalendars?.FirstOrDefault(entry =>
+            string.Equals(entry.Key, assets[0].TradingCalendarId, StringComparison.OrdinalIgnoreCase)).Value;
+        var hasReferenceCalendar = declaredReference is not null;
+        var referenceSessions = (declaredReference ?? assets
             .SelectMany(asset => sessionDates.TryGetValue(asset.Id, out var dates)
                 ? dates
-                : Enumerable.Empty<DateOnly>())
+                : Enumerable.Empty<DateOnly>()).ToHashSet())
             .Where(date => date >= requestedFrom && date <= requestedTo)
             .Distinct()
             .Order()
@@ -64,24 +69,31 @@ public static class MarketCoverageEvaluator
             var missingSessions = expectedSessions
                 .Where(date => !observedSessions.Contains(date))
                 .ToArray();
+            var unexpectedSessions = hasReferenceCalendar
+                ? observedSessions.Except(expectedSessions).Order().ToArray()
+                : Array.Empty<DateOnly>();
             boundaries.TryGetValue(asset.Id, out var boundary);
             var warnings = new List<string>();
 
-            if (!hasReferenceCalendar)
+            if (!hasReferenceCalendar && assets.Length == 1)
             {
                 warnings.Add("No peer symbol shares this calendar; internal missing sessions cannot be verified.");
             }
+            else if (!hasReferenceCalendar)
+            {
+                warnings.Add("Peer observations do not establish an independent exchange session calendar.");
+            }
 
-            if (expectedSessions.Length == 0)
+            if (expectedSessions.Length == 0 && !hasReferenceCalendar)
             {
                 warnings.Add("No observed calendar sessions are available in the requested range.");
             }
 
-            if (boundary?.FirstDate is null)
+            if (boundary?.FirstDate is null && (!hasReferenceCalendar || expectedSessions.Length > 0))
             {
                 warnings.Add("No market bars are stored for this symbol.");
             }
-            else if (expectedSessions.Length > 0 &&
+            else if (!hasReferenceCalendar && expectedSessions.Length > 0 &&
                 expectedSessions[0].DayNumber - expectedFrom.DayNumber > MaximumInitialHistoryDelayDays)
             {
                 warnings.Add("Stored history begins more than seven calendar days after the requested start.");
@@ -89,22 +101,28 @@ public static class MarketCoverageEvaluator
 
             if (missingSessions.Length > 0)
             {
-                warnings.Add($"Missing {missingSessions.Length} peer-calendar sessions.");
+                warnings.Add(hasReferenceCalendar
+                    ? $"Missing {missingSessions.Length} reference-calendar sessions."
+                    : $"Missing {missingSessions.Length} peer-calendar sessions.");
+            }
+            if (unexpectedSessions.Length > 0)
+            {
+                warnings.Add($"Observed {unexpectedSessions.Length} bars outside the declared reference sessions.");
             }
 
             var observedCount = expectedSessions.Length == 0
                 ? observedSessions.Count
                 : expectedSessions.Length - missingSessions.Length;
             var coverageRatio = expectedSessions.Length == 0
-                ? 0
+                ? hasReferenceCalendar ? 1 : 0
                 : (double)observedCount / expectedSessions.Length;
-            var startIsCovered = boundary?.FirstDate is not null &&
+            var startIsCovered = hasReferenceCalendar || boundary?.FirstDate is not null &&
                 (expectedSessions.Length == 0 ||
                     expectedSessions[0].DayNumber - expectedFrom.DayNumber <= MaximumInitialHistoryDelayDays);
-            var isComplete = expectedSessions.Length > 0 &&
+            var isComplete = (expectedSessions.Length > 0 || hasReferenceCalendar) &&
                 startIsCovered &&
-                boundary?.LastDate is not null &&
-                missingSessions.Length == 0;
+                (boundary?.LastDate is not null || expectedSessions.Length == 0) &&
+                missingSessions.Length == 0 && unexpectedSessions.Length == 0;
 
             yield return new MarketAssetCoverage(
                 asset.Id,
@@ -119,7 +137,8 @@ public static class MarketCoverageEvaluator
                 missingSessions,
                 hasReferenceCalendar,
                 isComplete,
-                warnings.ToArray());
+                warnings.ToArray(),
+                unexpectedSessions);
         }
     }
 }

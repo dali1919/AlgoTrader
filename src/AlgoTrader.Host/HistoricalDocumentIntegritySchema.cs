@@ -1,3 +1,4 @@
+using AlgoTrader.Infrastructure;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
@@ -338,5 +339,7 @@ public static class HistoricalDocumentIntegritySchema
         }
 
         await transaction.CommitAsync(cancellationToken);
+        await new SqliteDocumentProvenanceStore(connection).InitializeAsync(cancellationToken);
     }
 }
+

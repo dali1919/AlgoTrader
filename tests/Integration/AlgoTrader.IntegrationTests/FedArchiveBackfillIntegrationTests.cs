@@ -120,7 +120,7 @@ public sealed class FedArchiveBackfillIntegrationTests
                 Assert.That(Convert.ToInt32(await documents.ExecuteScalarAsync()), Is.EqualTo(2));
 
                 await using var versions = db.CreateCommand();
-                versions.CommandText = "SELECT COUNT(*) FROM historical_document_versions;";
+                versions.CommandText = "SELECT COUNT(*) FROM document_extraction_versions;";
                 Assert.That(Convert.ToInt32(await versions.ExecuteScalarAsync()), Is.EqualTo(2));
 
                 await using var dates = db.CreateCommand();
@@ -170,7 +170,7 @@ public sealed class FedArchiveBackfillIntegrationTests
             {
                 await db.OpenAsync();
                 await using var versions = db.CreateCommand();
-                versions.CommandText = "SELECT COUNT(*) FROM historical_document_versions;";
+                versions.CommandText = "SELECT COUNT(*) FROM document_extraction_versions;";
                 Assert.That(Convert.ToInt32(await versions.ExecuteScalarAsync()), Is.EqualTo(2));
 
                 await using var timestamps = db.CreateCommand();
@@ -528,3 +528,4 @@ public sealed class FedArchiveBackfillIntegrationTests
         }
     }
 }
+

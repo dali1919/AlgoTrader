@@ -277,6 +277,9 @@ internal static class HostServiceRegistration
             .ToArray();
 
         builder.Services.AddSingleton<IReadOnlyList<MarketDataAsset>>(marketDataAssets);
+        builder.Services.AddSingleton(InstrumentCatalogFactory.Create(marketDataAssets, dataHubOptions.InitialHistoryStart));
+        builder.Services.AddSingleton<IInstrumentCatalogStore>(new SqliteInstrumentCatalogStore(industrialConnection));
+        builder.Services.AddSingleton<ITradingCalendarStore>(new SqliteTradingCalendarStore(industrialConnection));
         builder.Services.AddSingleton(serviceProvider =>
             new MarketHistorySynchronizer(
                 serviceProvider.GetRequiredService<AdoMarketBarRepository>(),
@@ -284,7 +287,8 @@ internal static class HostServiceRegistration
                 marketDataAssets,
                 serviceProvider.GetServices<IMarketHistoryProvider>(),
                 dataHubOptions.InitialHistoryStart,
-                serviceProvider.GetRequiredService<ILogger<MarketHistorySynchronizer>>()));
+                serviceProvider.GetRequiredService<ILogger<MarketHistorySynchronizer>>(),
+                serviceProvider.GetRequiredService<InstrumentCatalogSnapshot>()));
 
         builder.Services.AddSingleton<IMarketDataProvider>(serviceProvider =>
             new AlphaVantageMarketDataProvider(
@@ -336,13 +340,20 @@ internal static class HostServiceRegistration
                 industrialConnection,
                 serviceProvider.GetRequiredService<ILogger<CommonCrawlWarcReader>>()));
 
+        builder.Services.AddSingleton<IDocumentIngestionStore>(new SqliteDocumentIngestionStore(industrialConnection));
+        builder.Services.AddSingleton<IDocumentProvenanceStore>(new SqliteDocumentProvenanceStore(industrialConnection));
+        builder.Services.AddSingleton(serviceProvider => new DocumentIngestionReplayService(industrialConnection,
+            serviceProvider.GetRequiredService<HistoricalDocumentAdapters>(), serviceProvider.GetRequiredService<CommonCrawlWarcReader>()));
+
         builder.Services.AddSingleton(serviceProvider =>
             new DiscoveryOrchestrator(
                 serviceProvider.GetRequiredService<ResearchArchive>(),
                 industrialConnection,
                 serviceProvider.GetRequiredService<DataHubOptions>(),
                 serviceProvider.GetRequiredService<AdoMarketBarRepository>(),
-                serviceProvider.GetRequiredService<IReadOnlyList<MarketDataAsset>>()));
+                serviceProvider.GetRequiredService<IReadOnlyList<MarketDataAsset>>(),
+                serviceProvider.GetRequiredService<InstrumentCatalogSnapshot>(),
+                serviceProvider.GetRequiredService<ITradingCalendarStore>()));
     }
 
     private static async Task RegisterFeatureStoresAsync(
@@ -370,6 +381,8 @@ internal static class HostServiceRegistration
 
         var predictionStore = new PredictionSqliteStore(industrialConnection);
         builder.Services.AddSingleton(predictionStore);
+        builder.Services.AddSingleton<ITrainingDatasetStore>(new SqliteTrainingDatasetStore(industrialConnection));
+        builder.Services.AddSingleton<IEventEvidenceStore>(new SqliteEventEvidenceStore(industrialConnection));
     }
 
     private static IHistoricalStore CreateHistoricalStore(

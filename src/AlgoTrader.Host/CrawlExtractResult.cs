@@ -8,4 +8,5 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
 
-public sealed record CrawlExtractResult(int Examined, int Imported, int Skipped, string[] Errors);
+public sealed record CrawlExtractResult(int Examined, int Imported, int Skipped, string[] Errors, string? RunId = null);
+

@@ -1,4 +1,5 @@
 using AlgoTrader.Application.Ports;
+using AlgoTrader.Domain;
 using AlgoTrader.HistoricalIntelligence;
 using AlgoTrader.Infrastructure;
 using Microsoft.Extensions.Logging;
@@ -11,7 +12,8 @@ public sealed class MarketHistorySynchronizer(
     IReadOnlyList<MarketDataAsset> assets,
     IEnumerable<IMarketHistoryProvider> providers,
     DateOnly initialHistoryStart,
-    ILogger<MarketHistorySynchronizer> logger)
+    ILogger<MarketHistorySynchronizer> logger,
+    InstrumentCatalogSnapshot? catalog = null)
 {
     private static readonly TimeSpan FreshnessWindow = TimeSpan.FromDays(4);
     private readonly IMarketHistoryProvider[] _providers = providers.ToArray();
@@ -54,7 +56,8 @@ public sealed class MarketHistorySynchronizer(
                 }
 
                 var mappedAssets = pendingAssets
-                    .Where(asset => asset.ProviderSymbols.ContainsKey(provider.Name))
+                    .Where(asset => asset.ProviderSymbols.ContainsKey(provider.Name)
+                        || asset.EffectiveProviderMappings?.Any(mapping => string.Equals(mapping.Provider, provider.Name, StringComparison.OrdinalIgnoreCase)) == true)
                     .ToArray();
                 if (mappedAssets.Length == 0)
                 {
@@ -66,14 +69,31 @@ public sealed class MarketHistorySynchronizer(
                     var earliestRequiredDate = mappedAssets
                         .Select(asset => GetRequiredStart(asset, coverage, coverageReport))
                         .Min();
-                    var response = await provider.GetDailyBarsAsync(
-                        new MarketHistoryRequest(mappedAssets, earliestRequiredDate, targetDate),
-                        cancellationToken);
-                    var accepted = response
-                        .Where(bar => mappedAssets.Any(asset =>
-                            string.Equals(asset.Id, bar.Symbol, StringComparison.OrdinalIgnoreCase)))
-                        .Select(bar => bar with { Provider = provider.Name })
-                        .ToArray();
+                    var requests = catalog is null
+                        ? new[] { new MarketHistoryRequest(mappedAssets, earliestRequiredDate, targetDate) }
+                        : CatalogMarketHistoryRequests.Create(catalog, mappedAssets, provider.Name, earliestRequiredDate, targetDate);
+                    var acceptedBars = new List<MarketBarInput>();
+                    foreach (var request in requests)
+                    {
+                        var response = await provider.GetDailyBarsAsync(request, cancellationToken);
+                        acceptedBars.AddRange(response.Where(bar => request.Assets.Any(asset =>
+                            string.Equals(asset.Id, bar.Symbol, StringComparison.OrdinalIgnoreCase))
+                            && DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime) >= request.From
+                            && DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime) <= request.To)
+                            .Select(bar =>
+                            {
+                                var asset = request.Assets.Single(item => string.Equals(item.Id, bar.Symbol, StringComparison.OrdinalIgnoreCase));
+                                return bar with
+                                {
+                                    Provider = provider.Name,
+                                    SourceInstrumentId = catalog is null ? null : asset.Instrument?.Id,
+                                    SourceProviderSymbol = catalog is null ? null : asset.ProviderSymbols[provider.Name],
+                                    CatalogVersionId = catalog?.Id
+                                };
+                            }));
+                    }
+
+                    var accepted = acceptedBars.ToArray();
 
                     if (accepted.Length > 0)
                     {

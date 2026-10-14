@@ -12,7 +12,7 @@ namespace AlgoTrader.IntegrationTests;
 public sealed class FedRssDocumentSynchronizerIntegrationTests
 {
     [Test]
-    public async Task SynchronizeAsync_ImportsLinkedMinutesAndDoesNotDuplicateVersions()
+    public async Task SynchronizeAsync_ImportsAndRepairsCachedDocuments_PreservesStatusRevisions()
     {
         const string feedUrl = "https://www.federalreserve.gov/feeds/press_monetary.xml";
         const string announcementUrl = "https://www.federalreserve.gov/monetarypolicy/announcement.htm";
@@ -121,6 +121,17 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
             Assert.That(first.NewDocuments, Is.EqualTo(3));
             Assert.That(first.LinkedDocuments, Is.EqualTo(1));
             Assert.That(first.Errors, Is.Empty);
+            await using (var journalDb = new SqliteConnection(connection))
+            {
+                await journalDb.OpenAsync();
+                await using var journal = journalDb.CreateCommand();
+                journal.CommandText = "SELECT COUNT(*) FROM document_ingestion_runs WHERE provider='fed'";
+                Assert.That(Convert.ToInt64(await journal.ExecuteScalarAsync()), Is.EqualTo(1));
+                journal.CommandText = "SELECT COUNT(*) FROM document_ingestion_outputs";
+                Assert.That(Convert.ToInt64(await journal.ExecuteScalarAsync()), Is.EqualTo(2));
+                journal.CommandText = "SELECT COUNT(*) FROM document_ingestion_outcomes o JOIN document_attempt_results r ON r.attempt_id=o.item_id WHERE o.status='quarantined' AND r.version_id IS NOT NULL";
+                Assert.That(Convert.ToInt64(await journal.ExecuteScalarAsync()), Is.EqualTo(1), "The landing-page version remains retained, not published as accepted output");
+            }
 
             await using (var db = new SqliteConnection(connection))
             {
@@ -138,7 +149,7 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
                 Assert.That(Convert.ToInt32(await command.ExecuteScalarAsync()), Is.EqualTo(3));
 
                 await using var versions = db.CreateCommand();
-                versions.CommandText = "SELECT COUNT(*) FROM historical_document_versions;";
+                versions.CommandText = "SELECT COUNT(*) FROM document_extraction_versions;";
                 Assert.That(Convert.ToInt32(await versions.ExecuteScalarAsync()), Is.EqualTo(3));
 
                 await using var quality = db.CreateCommand();
@@ -233,8 +244,24 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
             {
                 await db.OpenAsync();
                 await using var versions = db.CreateCommand();
-                versions.CommandText = "SELECT COUNT(*) FROM historical_document_versions;";
-                Assert.That(Convert.ToInt32(await versions.ExecuteScalarAsync()), Is.EqualTo(3));
+                versions.CommandText = "SELECT COUNT(*) FROM document_extraction_versions;";
+                Assert.That(Convert.ToInt32(await versions.ExecuteScalarAsync()), Is.EqualTo(4));
+                versions.CommandText = """
+                    SELECT extraction_status,availability_basis,input_version_id
+                    FROM document_extraction_versions WHERE source_url=$url ORDER BY id;
+                    """;
+                versions.Parameters.AddWithValue("$url", minutesUrl);
+                await using (var states = await versions.ExecuteReaderAsync())
+                {
+                    Assert.That(await states.ReadAsync(), Is.True);
+                    Assert.That(states.GetString(0), Is.EqualTo("complete"));
+                    Assert.That(states.GetString(1), Is.EqualTo("live-capture"));
+                    Assert.That(await states.ReadAsync(), Is.True);
+                    Assert.That(states.GetString(0), Is.EqualTo("landing_page_only"));
+                    Assert.That(states.GetString(1), Is.EqualTo("cached-reprocessing"));
+                    Assert.That(states.IsDBNull(2), Is.False);
+                    Assert.That(await states.ReadAsync(), Is.False);
+                }
 
                 await using var assetStatus = db.CreateCommand();
                 assetStatus.CommandText = """
@@ -297,3 +324,4 @@ public sealed class FedRssDocumentSynchronizerIntegrationTests
         }
     }
 }
+

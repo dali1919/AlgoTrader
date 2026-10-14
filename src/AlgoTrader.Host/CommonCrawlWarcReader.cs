@@ -1,124 +1,151 @@
+using System.Globalization;
 using System.IO.Compression;
-using System.Net;
-using System.Net.Http.Headers;
 using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
-using AlgoTrader.Prediction;
+using AlgoTrader.Domain;
+using AlgoTrader.DocumentProcessing;
+using AlgoTrader.Infrastructure;
 using Microsoft.Data.Sqlite;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace AlgoTrader.HostV6;
 
 public sealed class CommonCrawlWarcReader(HttpClient http, string connection, ILogger<CommonCrawlWarcReader> logger)
 {
+    internal const string ExtractorVersion = "commoncrawl-warc-v3";
+    private readonly SqliteDocumentIngestionStore _ingestion = new(connection);
+    private readonly DocumentArchiveFetcher _fetcher = new(http, connection);
+    private readonly HistoricalDocumentAdapters _adapter = new(http, connection, NullLogger<HistoricalDocumentAdapters>.Instance);
+
     public async Task<CrawlExtractResult> ImportAsync(CrawlExtractRequest request, CancellationToken cancellationToken)
     {
         if (request.MaxCaptures is < 1 or > 200 || request.MaxTextCharacters is < 1000 or > 100000)
         {
             throw new ArgumentOutOfRangeException(nameof(request));
         }
-
         var captures = new List<CrawlCapture>();
         await using (var db = new SqliteConnection(connection))
         {
             await db.OpenAsync(cancellationToken);
-            await using var cmd = db.CreateCommand();
-            cmd.CommandText = "SELECT url,captured_at,crawl,digest,warc_file,offset,length FROM commoncrawl_captures ORDER BY captured_at LIMIT $n";
-            cmd.Parameters.AddWithValue("$n", request.MaxCaptures);
-            await using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
+            await using var command = db.CreateCommand();
+            command.CommandText = "SELECT url,captured_at,crawl,digest,warc_file,offset,length FROM commoncrawl_captures ORDER BY captured_at LIMIT $n";
+            command.Parameters.AddWithValue("$n", request.MaxCaptures);
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
             while (await reader.ReadAsync(cancellationToken))
             {
-                captures.Add(new(reader.GetString(0), DateTimeOffset.Parse(reader.GetString(1)), reader.GetString(2), reader.GetString(3), reader.GetString(4), reader.GetInt64(5), reader.GetInt64(6)));
+                captures.Add(new(reader.GetString(0), DateTimeOffset.Parse(reader.GetString(1)), reader.GetString(2),
+                    reader.GetString(3), reader.GetString(4), reader.GetInt64(5), reader.GetInt64(6)));
             }
         }
-
+        var runId = await _ingestion.BeginRunAsync("commoncrawl", "extract", JsonSerializer.Serialize(request), cancellationToken);
         var errors = new List<string>();
         int imported = 0, skipped = 0;
-        foreach (var c in captures)
+        foreach (var capture in captures)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            DocumentArchiveInput? input = null;
             try
             {
-                if (c.Offset < 0 || c.Length is < 1 or > 8_000_000 || c.Offset > long.MaxValue - c.Length || !Regex.IsMatch(c.WarcFile, @"^crawl-data/[a-zA-Z0-9_./-]+\.warc\.gz$") || c.WarcFile.Contains(".."))
-                {
-                    throw new InvalidDataException("Invalid WARC range or path");
-                }
-
-                var url = new Uri("https://data.commoncrawl.org/" + c.WarcFile);
-                using var req = new HttpRequestMessage(HttpMethod.Get, url);
-                req.Headers.Range = new RangeHeaderValue(c.Offset, c.Offset + c.Length - 1);
-                using var response = await http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
-                if (response.StatusCode != HttpStatusCode.PartialContent || response.Content.Headers.ContentRange?.From != c.Offset || response.Content.Headers.ContentRange?.To != c.Offset + c.Length - 1)
-                {
-                    throw new InvalidDataException("Common Crawl did not honor byte range");
-                }
-
-                await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
-                using var bytes = new MemoryStream();
-                var buffer = new byte[16384];
-                int read;
-                while ((read = await stream.ReadAsync(buffer, cancellationToken)) > 0)
-                {
-                    if (bytes.Length + read > c.Length)
-                    {
-                        throw new InvalidDataException("WARC range exceeds limit");
-                    }
-
-                    await bytes.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
-                }
-
-                if (bytes.Length != c.Length)
-                {
-                    throw new InvalidDataException("Incomplete WARC range");
-                }
-
-                bytes.Position = 0;
-                using var gzip = new GZipStream(bytes, CompressionMode.Decompress);
-                using var expanded = new MemoryStream();
-                while ((read = await gzip.ReadAsync(buffer, cancellationToken)) > 0)
-                {
-                    if (expanded.Length + read > 12_000_000)
-                    {
-                        throw new InvalidDataException("Decompressed WARC too large");
-                    }
-
-                    await expanded.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
-                }
-
-                var raw = expanded.ToArray();
-                var content = ParseHtmlPayload(raw);
-                var text = ExtractReadableText(content, request.MaxTextCharacters);
-                if (text.Length < 80)
-                {
-                    skipped++;
-                    continue;
-                }
-
-                // Capture time is a conservative lower bound for when this snapshot is demonstrably available.
-                var doc = new ResearchDocument("cc:" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(c.Url + "|" + c.CapturedAt.ToString("O"))))[..32], c.Url, c.CapturedAt, c.CapturedAt, text, new Uri(c.Url).Host, false);
-                await using var db = new SqliteConnection(connection);
-                await db.OpenAsync(cancellationToken);
-                await using var cmd = db.CreateCommand();
-                cmd.CommandText = "INSERT OR IGNORE INTO historical_documents(id,provider,source_url,published_at,first_available_at,discovered_at,text,publisher,verified) VALUES($id,'commoncrawl-warc',$url,$at,$at,$now,$text,$publisher,0)";
-                cmd.Parameters.AddWithValue("$id", doc.Id);
-                cmd.Parameters.AddWithValue("$url", doc.Url);
-                cmd.Parameters.AddWithValue("$at", doc.FirstSeenAt.ToString("O"));
-                cmd.Parameters.AddWithValue("$now", DateTimeOffset.UtcNow.ToString("O"));
-                cmd.Parameters.AddWithValue("$text", doc.Text);
-                cmd.Parameters.AddWithValue("$publisher", doc.Publisher);
-                imported += await cmd.ExecuteNonQueryAsync(cancellationToken);
+                ValidateCapture(capture);
+                var url = "https://data.commoncrawl.org/" + capture.WarcFile;
+                input = await _fetcher.FetchAsync(runId, "cc-warc", url, JsonSerializer.Serialize(capture),
+                    ExtractorVersion, cancellationToken, capture.Offset, capture.Length);
+                var result = await ProcessAsync(input, request.MaxTextCharacters, cancellationToken);
+                imported += result.Imported;
+                skipped += result.Skipped;
             }
-            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            catch (Exception exception) when (exception is not OperationCanceledException)
             {
-                throw;
-            }
-            catch (Exception ex)
-            {
-                logger.LogWarning(ex, "WARC extraction failed for {Url}", c.Url);
-                errors.Add(c.Url + ": " + ex.GetType().Name);
+                if (input is null)
+                {
+                    var itemId = await _ingestion.BeginItemAsync(runId, "cc-invalid-capture", "https://data.commoncrawl.org/",
+                        JsonSerializer.Serialize(capture), cancellationToken);
+                    await _ingestion.CompleteItemAsync(itemId, "quarantined", HistoricalDocumentAdapters.GetRejectionReason(exception), cancellationToken);
+                }
+                else
+                {
+                    await _adapter.RejectAsync(input, HistoricalDocumentAdapters.GetRejectionReason(exception), cancellationToken);
+                }
+                logger.LogWarning(exception, "WARC extraction failed for {Url}", capture.Url);
+                errors.Add(capture.Url + ": " + exception.GetType().Name);
             }
         }
+        await _ingestion.FinishRunAsync(runId, cancellationToken);
+        return new(captures.Count, imported, skipped, errors.ToArray(), runId);
+    }
 
-        return new(captures.Count, imported, skipped, errors.ToArray());
+    internal async Task<CrawlExtractResult> ProcessAsync(DocumentArchiveInput input, int maxTextCharacters, CancellationToken cancellationToken)
+    {
+        HistoricalDocumentAdapters.RequireComplete(input);
+        var item = (await _ingestion.GetItemAsync(input.ItemId, cancellationToken))!;
+        var capture = JsonSerializer.Deserialize<CrawlCapture>(item.PayloadJson)
+            ?? throw new InvalidDataException("Missing WARC capture metadata");
+        ValidateCapture(capture);
+        if (input.Capture.SourceUrl != "https://data.commoncrawl.org/" + capture.WarcFile
+            || input.Capture.RawBytes!.LongLength != capture.Length)
+        {
+            throw new InvalidDataException("WARC input identity mismatch");
+        }
+        using var bytes = new MemoryStream(input.Capture.RawBytes);
+        using var gzip = new GZipStream(bytes, CompressionMode.Decompress);
+        using var expanded = new MemoryStream();
+        var buffer = new byte[16384];
+        int read;
+        while ((read = await gzip.ReadAsync(buffer, cancellationToken)) > 0)
+        {
+            if (expanded.Length + read > 12_000_000)
+            {
+                throw new InvalidDataException("Decompressed WARC too large");
+            }
+            await expanded.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
+        }
+        var expandedBytes = expanded.ToArray();
+        ValidateWarcIdentity(expandedBytes, capture);
+        var text = ExtractReadableText(ParseHtmlPayload(expandedBytes), maxTextCharacters);
+        if (text.Length < 80)
+        {
+            await _adapter.CompleteAsync(input, "quarantined", "InsufficientReadableText", cancellationToken);
+            return new(1, 0, 1, [], item.RunId);
+        }
+        var documentId = "cc:" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+            Encoding.UTF8.GetBytes(capture.Url + "|" + capture.CapturedAt.ToString("O"))))[..32];
+        var inserted = await new ArchiveDocumentProjectionStore(connection).SaveAsync(input, documentId, "commoncrawl-warc",
+            capture.Url, capture.CapturedAt, text, new Uri(capture.Url).Host, ExtractorVersion, true, cancellationToken);
+        return new(1, inserted, 0, [], item.RunId);
+    }
+
+    internal static void ValidateCapture(CrawlCapture capture)
+    {
+        if (capture.Offset < 0 || capture.Length is < 1 or > 8_000_000 || capture.Offset > long.MaxValue - capture.Length
+            || !Regex.IsMatch(capture.WarcFile, @"^crawl-data/[a-zA-Z0-9_./-]+\.warc\.gz$") || capture.WarcFile.Contains("..")
+            || !Uri.TryCreate(capture.Url, UriKind.Absolute, out var uri) || uri.Scheme is not ("http" or "https")
+            || uri.UserInfo.Length != 0 || capture.CapturedAt > DateTimeOffset.UtcNow)
+        {
+            throw new InvalidDataException("Invalid WARC range, path or metadata");
+        }
+    }
+
+    private static void ValidateWarcIdentity(byte[] raw, CrawlCapture capture)
+    {
+        var prefix = Encoding.UTF8.GetString(raw, 0, Math.Min(raw.Length, 20000));
+        var end = prefix.IndexOf("\r\n\r\n", StringComparison.Ordinal);
+        if (end < 0)
+        {
+            throw new InvalidDataException("Missing bounded WARC headers");
+        }
+        var headers = prefix[..end];
+        var targets = Regex.Matches(headers, @"(?im)^WARC-Target-URI:[ \t]*([^\r\n]+)", RegexOptions.None, TimeSpan.FromSeconds(2));
+        var dates = Regex.Matches(headers, @"(?im)^WARC-Date:[ \t]*([^\r\n]+)", RegexOptions.None, TimeSpan.FromSeconds(2));
+        if (targets.Count != 1 || dates.Count != 1
+            || !Uri.TryCreate(targets[0].Groups[1].Value.Trim(), UriKind.Absolute, out var target)
+            || target.AbsoluteUri != new Uri(capture.Url).AbsoluteUri
+            || !DateTimeOffset.TryParse(dates[0].Groups[1].Value.Trim(), CultureInfo.InvariantCulture,
+                DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var recordedAt)
+            || recordedAt.UtcTicks / TimeSpan.TicksPerSecond != capture.CapturedAt.UtcTicks / TimeSpan.TicksPerSecond)
+        {
+            throw new InvalidDataException("WARC target/date does not match the selected index capture");
+        }
     }
 
     public static string ParseHtmlPayload(byte[] raw)
@@ -156,17 +183,14 @@ public sealed class CommonCrawlWarcReader(HttpClient http, string connection, IL
         return s[(httpEnd + 4)..];
     }
 
-    public static string ExtractReadableText(string html, int maxChars)
+    public static string ExtractReadableText(string? html, int maxChars)
     {
         if (maxChars is < 1000 or > 100000)
         {
             throw new ArgumentOutOfRangeException(nameof(maxChars));
         }
 
-        html = Regex.Replace(html, @"(?is)<(script|style|noscript|svg|nav|footer|header)[^>]*>.*?</\1>", " ", RegexOptions.None, TimeSpan.FromSeconds(2));
-        html = Regex.Replace(html, @"(?is)<[^>]+>", " ", RegexOptions.None, TimeSpan.FromSeconds(2));
-        html = WebUtility.HtmlDecode(html);
-        html = Regex.Replace(html, @"\s+", " ", RegexOptions.None, TimeSpan.FromSeconds(2)).Trim();
-        return html.Length > maxChars ? html[..maxChars] : html;
+        var text = ArticleHtmlTextExtractor.ExtractText(html);
+        return text.Length > maxChars ? text[..maxChars] : text;
     }
 }

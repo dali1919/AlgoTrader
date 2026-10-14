@@ -33,6 +33,25 @@ public sealed class FullContentFoundationTests
         Assert.ThrowsAsync<InvalidOperationException>(() => store.SaveCaptureAsync(capture with { RawBytes = new byte[bytes.Length] }, CancellationToken.None));
     }
 
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task SaveCaptureAsync_PartialCaptureBodyPresenceChanged_RejectsMutationOfExistingCapture(bool originallyHasBody)
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(FullContentFoundationTests));
+        using var http = new HttpClient();
+        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        var store = new SqliteDocumentProvenanceStore(database.ConnectionString);
+        var bytes = new byte[20_000_001];
+        var capture = new DocumentFetchCapture("partial", "https://example.org/file.pdf", "https://example.org/file.pdf",
+            DateTimeOffset.UtcNow, 200, "application/pdf", null, null, originallyHasBody ? bytes : null, false, "Incomplete response");
+        await store.SaveCaptureAsync(capture, CancellationToken.None);
+
+        Assert.ThrowsAsync<InvalidOperationException>(() => store.SaveCaptureAsync(capture with
+        {
+            RawBytes = originallyHasBody ? null : bytes
+        }, CancellationToken.None));
+    }
+
     [Test]
     public async Task InitializeAsync_AdditiveContentMigration_PreservesVersionOneChecksumAndInstallsExternalStorage()
     {

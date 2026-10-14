@@ -76,6 +76,9 @@ public sealed class VerifiedNewsAgentTests
         Assert.That(httpPayload.RootElement.TryGetProperty("Analysis", out var deliveredAnalysis), Is.True,
             "The HTTP result must expose the reviewable typed analysis and its evidence.");
         Assert.That(deliveredAnalysis.ValueKind, Is.EqualTo(JsonValueKind.Object));
+        Assert.That(deliveredAnalysis.TryGetProperty("Options", out var frozenOptions), Is.True);
+        Assert.That(frozenOptions.GetRawText(), Is.EqualTo(JsonSerializer.Serialize(options)));
+        Assert.That(deliveredAnalysis.GetProperty("SelectorVersion").GetString(), Is.EqualTo(NewsPassageSelector.Version));
         var persisted = await contracts.GetResultAsync("News:" + context.RequestKey, CancellationToken.None);
 
         Assert.That(model.Calls, Is.EqualTo(1));

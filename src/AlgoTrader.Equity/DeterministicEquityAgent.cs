@@ -21,18 +21,15 @@ public sealed class DeterministicEquityAgent(IEquityEvidenceReader reader) : IEq
         var metrics = new List<AnalysisMetric>();
         var evidence = new List<EquityMetricEvidence>();
         var warnings = new List<string>();
-        var report = inputs.Where(x => x.IssuerId == issuer && x.Status == "complete" && x.PublishedAtUtc <= context.AsOfUtc
-            && (context.TemporalMode != "StrictObservedAsOf" || x.RecordedAtUtc <= context.AsOfUtc))
+        var admissible = inputs.Where(x => x.IssuerId == issuer && x.Status == "complete" && x.PublishedAtUtc <= context.AsOfUtc
+            && (context.TemporalMode != "StrictObservedAsOf" || x.RecordedAtUtc <= context.AsOfUtc)).ToArray();
+        var report = admissible.Where(x => x.Form is "10-K" or "10-K/A" or "20-F" or "20-F/A" or "40-F" or "40-F/A")
             .OrderByDescending(x => x.Facts.Select(f => f.EndDate).DefaultIfEmpty().Max())
             .ThenByDescending(x => x.PublishedAtUtc).ThenBy(x => x.Id, StringComparer.Ordinal).FirstOrDefault();
         if (report is null)
         {
-            warnings.Add("admissible complete official filing missing");
-        }
-        else if (report.Form is not ("10-K" or "10-K/A" or "20-F" or "20-F/A" or "40-F" or "40-F/A"))
-        {
-            warnings.Add("annual reported method does not support quarterly/TTM filings");
-            report = null;
+            warnings.Add(admissible.Length == 0 ? "admissible complete official filing missing" :
+                "annual reported method does not support quarterly/TTM filings");
         }
         var facts = report?.Facts.Where(f => f.Taxonomy == "us-gaap" && f.Accession == report.Accession
             && f.Value is not null && f.EndDate <= DateOnly.FromDateTime(context.AsOfUtc.UtcDateTime)

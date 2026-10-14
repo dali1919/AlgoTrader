@@ -58,6 +58,10 @@ public sealed class CorporateReportPersistenceTests
         var reports = await store.ReadReportsAsync(source.IssuerId, observed, "StrictObservedAsOf", CancellationToken.None);
 
         Assert.That(reports, Has.Length.EqualTo(1));
+        var exact = await new SqliteNativeSourceVersionReader(database.ConnectionString).GetFilingAsync(source.Id, CancellationToken.None);
+        Assert.That(exact.Accession, Is.EqualTo(source.Accession));
+        Assert.That(exact.Facts.Single().Value, Is.EqualTo(1000));
+        Assert.ThrowsAsync<KeyNotFoundException>(() => new SqliteNativeSourceVersionReader(database.ConnectionString).GetFilingAsync("missing", CancellationToken.None));
         var snapshots = new SqliteInputSnapshotStore(database.ConnectionString);
         await snapshots.InitializeAsync(CancellationToken.None);
         var reference = new AnalysisDataReference("filing", reports[0].Id, ContentFingerprint.ComputeSha256Hex(System.Text.Json.JsonSerializer.Serialize(reports[0])), published);

@@ -38,19 +38,31 @@ public sealed class MacroEquityAnalysisController(MacroEquityAnalysisRunner runn
         }
         catch (ArgumentException exception)
         {
-            return UnprocessableEntity(new { Error = exception.Message });
+            return UnprocessableEntity(new
+            {
+                Error = exception.Message
+            });
         }
         catch (KeyNotFoundException exception)
         {
-            return UnprocessableEntity(new { Error = exception.Message });
+            return UnprocessableEntity(new
+            {
+                Error = exception.Message
+            });
         }
         catch (InvalidOperationException exception)
         {
-            return Conflict(new { Error = exception.Message });
+            return Conflict(new
+            {
+                Error = exception.Message
+            });
         }
         catch (InvalidDataException exception)
         {
-            return UnprocessableEntity(new { Error = exception.Message });
+            return UnprocessableEntity(new
+            {
+                Error = exception.Message
+            });
         }
     }
 }

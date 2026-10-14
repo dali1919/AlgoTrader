@@ -22,13 +22,35 @@ internal static class HostServiceRegistration
     public static async Task RegisterAsync(WebApplicationBuilder builder)
     {
         LoadConfiguration(builder);
-        builder.Services.AddSingleton(new AgentModuleCatalog(builder.Configuration));
+        builder.Services.AddSingleton(serviceProvider =>
+        {
+            var registrations = serviceProvider.GetRequiredService<IServiceProviderIsService>();
+            var available = new List<string>();
+            if (registrations.IsService(typeof(AlgoTrader.Macro.IMacroAgent)))
+            {
+                available.Add("Macro");
+            }
+            if (registrations.IsService(typeof(AlgoTrader.Equity.IEquityAgent)))
+            {
+                available.Add("Equity");
+            }
+            if (registrations.IsService(typeof(AlgoTrader.News.INewsAgent)))
+            {
+                available.Add("News");
+            }
+            if (registrations.IsService(typeof(AlgoTrader.Risk.IRiskAgent)))
+            {
+                available.Add("Risk");
+            }
+            return new AgentModuleCatalog(builder.Configuration, available);
+        });
 
         var settings = GetResearchSettings(builder);
         var industrialConnection = CreateIndustrialConnection(settings.DatabasePath);
 
         await RegisterPlatformServicesAsync(builder, settings, industrialConnection);
         RegisterResearchServices(builder, settings, industrialConnection);
+        builder.Services.AddMacroEquityAnalysis(builder.Configuration);
         RegisterDataHubServices(builder, industrialConnection);
         await RegisterFeatureStoresAsync(builder, settings, industrialConnection);
         RegisterStrategyServices(builder);
@@ -202,6 +224,7 @@ internal static class HostServiceRegistration
         builder.Services.AddSingleton<INewsArticleReader>(new SqliteNewsArticleReader(industrialConnection));
         builder.Services.AddSingleton<ICorporateReportReader>(new SqliteCorporateReportStore(industrialConnection));
         builder.Services.AddSingleton<IInputSnapshotStore>(new SqliteInputSnapshotStore(industrialConnection));
+        builder.Services.AddSingleton<INativeSourceVersionReader>(new SqliteNativeSourceVersionReader(industrialConnection));
         var secOptions = builder.Configuration.GetSection("SecSources").Get<SecSourceOptions>() ?? new();
         builder.Services.AddHttpClient("sec-sources", client => client.Timeout = TimeSpan.FromMinutes(2))
             .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });

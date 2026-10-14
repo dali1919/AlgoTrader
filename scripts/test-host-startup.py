@@ -52,6 +52,11 @@ with tempfile.TemporaryDirectory() as folder:
                         headers={'X-Admin-Token': env['ALGOTRADER_ADMIN_TOKEN']})
                     return urllib.request.urlopen(request, timeout=2)
 
+                with authenticated_get('/api/agents/modules') as response:
+                    modules = json.loads(response.read())
+                assert len(modules) == 5
+                assert all(not module['enabled'] for module in modules)
+                assert next(module for module in modules if module['name'] == 'Aggregation')['payloadSchema'] == 'Aggregation/1'
                 with authenticated_get('/api/version') as response:
                     version = json.loads(response.read())
                 assert version['version'] != 'unknown'

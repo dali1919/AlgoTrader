@@ -24,12 +24,20 @@ public sealed class DeterministicMacroAgent(IMacroEvidenceReader reader) : IMacr
                 warnings.Add(series + ": unsupported series frequency/unit profile");
                 continue;
             }
-            var rows = inputs.Where(x => x.Series == series && double.IsFinite(x.Value)
+            var admissible = inputs.Where(x => x.Series == series && double.IsFinite(x.Value)
                 && x.ObservationDate.Day == 1 && x.ObservationDate <= DateOnly.FromDateTime(context.AsOfUtc.UtcDateTime)
                 && x.AvailableAtUtc <= context.AsOfUtc
                 && (context.TemporalMode != "StrictObservedAsOf" || x.RecordedAtUtc <= context.AsOfUtc))
-                .GroupBy(x => x.ObservationDate).Select(group => group.OrderByDescending(x => x.AvailableAtUtc)
-                    .ThenByDescending(x => x.RecordedAtUtc).ThenBy(x => x.VersionId, StringComparer.Ordinal).First())
+                .ToArray();
+            var grouped = admissible.GroupBy(x => x.ObservationDate).ToArray();
+            var ambiguous = grouped.Any(group => group.Where(x => x.AvailableAtUtc == group.Max(y => y.AvailableAtUtc))
+                .Select(x => x.Value).Distinct().Count() > 1);
+            if (ambiguous)
+            {
+                warnings.Add(series + ": conflicting values at the same vintage availability");
+            }
+            NativeMacroVintage[] rows = ambiguous ? [] : grouped.Select(group => group.OrderByDescending(x => x.AvailableAtUtc)
+                    .ThenBy(x => x.VersionId, StringComparer.Ordinal).First())
                 .OrderBy(x => x.ObservationDate).ToArray();
             var unit = series == "CPIAUCSL" ? "index:1982-1984=100" : "percent";
             Add(series + ".level", rows.LastOrDefault()?.Value, unit, "fred-monthly-profile-level-v1", rows.TakeLast(1).ToArray());

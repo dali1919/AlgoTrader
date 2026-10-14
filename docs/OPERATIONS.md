@@ -14,7 +14,7 @@ Worker registration is profile-specific: Data performs collection, Research perf
 
 ## Databases and upgrade
 
-Inventory the actual configured specialist paths (macro.db, equity.db, news.db, risk.db), Research:DatabasePath and the still-active algtrader-industrial.db. Research/industrial stores have platform duties beyond budget and migration history. Canonical market writes and native Risk reads now share the configured Risk connection. Startup transfers missing legacy versions/proofs read-only, preserving IDs/hashes/captured dates and rejecting conflicts. Existing Risk projections are not overwritten. Projection-only legacy rows do not gain invented historical availability. See ADR 0008; stop previous writers for transition.
+Inventory the actual configured specialist paths (macro.db, equity.db, news.db, risk.db), Research:DatabasePath and the still-active algtrader-industrial.db. Research/industrial stores have platform duties beyond budget and migration history. Canonical market writes and native Risk reads now share the configured Risk connection. Startup transfers missing legacy versions/proofs without modifying the source, preserving IDs/hashes/captured dates and rejecting conflicts. Existing Risk projections are not overwritten. Projection-only legacy rows do not gain invented historical availability. See ADR 0008; stop previous writers for transition.
 
 Shared bootstrap currently initializes every scope in each application. For a first upgrade, stop previous writers and designate one migration owner. The legacy migration uses SQLite backup, temporary sibling databases, integrity/FK checks and non-overwriting publication. It preserves the original source but does not coordinate concurrent cold starts or continuously replicate later writes.
 

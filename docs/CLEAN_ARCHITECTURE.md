@@ -23,7 +23,7 @@ This is a pragmatic modular architecture, not a fully uniform implementation of 
 
 Replacing ISpecialistPersistenceProvider changes specialist persistence, not the entire platform storage stack. A future provider migration needs actual ports/adapters for the remaining workflows and explicit transaction/migration semantics; empty placeholder adapters do not achieve this.
 
-The important next boundary is canonical market ownership: the market writer remains on the industrial connection while native Risk reads use risk.db. See audit A01 before interpreting the folder structure as complete data segregation.
+Canonical market writes and native market reads now share the configured Risk connection (ADR 0008). Startup transfers retained legacy market revisions without changing their identity or observation times. The industrial database still owns platform and trading persistence; the architecture audit tracks the remaining boundaries.
 
 ## Historical and documentary storage
 

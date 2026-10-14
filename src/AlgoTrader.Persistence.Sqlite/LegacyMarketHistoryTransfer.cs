@@ -21,7 +21,9 @@ public static class LegacyMarketHistoryTransfer
         db.CreateFunction("catalog_fingerprint", (string json) => ContentFingerprint.ComputeSha256Hex(json));
         await using var attach = db.CreateCommand();
         attach.CommandText = "ATTACH DATABASE $source AS legacy";
-        attach.Parameters.AddWithValue("$source", new UriBuilder(Uri.UriSchemeFile, string.Empty) { Path = source }.Uri.AbsoluteUri + "?mode=ro");
+        // Microsoft.Data.Sqlite treats ATTACH filenames as paths on this runtime.
+        // All transfer writes explicitly target main; legacy is only queried.
+        attach.Parameters.AddWithValue("$source", source);
         await attach.ExecuteNonQueryAsync(cancellationToken);
         await using var transaction = db.BeginTransaction();
         await using var command = db.CreateCommand();

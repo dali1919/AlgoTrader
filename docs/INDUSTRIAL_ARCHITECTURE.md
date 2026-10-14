@@ -16,8 +16,8 @@ AlgoTrader is a .NET 8 modular research platform, with independent Data, Analysi
 
 ## Financial and operational limits
 
-- Market writer/native Risk reader currently have different active database connections (audit A01).
-- Stored discovery still reads the mutable current bar projection; chronological validation alone does not prove strict observed-as-of source selection (A02).
+- Market writes and native Risk reads share the configured Risk database; startup transfers missing legacy revisions with their retained proofs (ADR 0008, remediation A01).
+- Stored discovery selects immutable market revisions under an explicit temporal cutoff and persists the selected proofs. StrictObservedAsOf is the default; HistoricalReconstruction must be explicit (ADR 0008, remediation A02). This guarantee concerns market inputs, not all research sources.
 - All business applications share broad initialization/dependencies; multi-process migration and repeated jobs need an explicit owner/lease (A03/A04).
 - Shared operator-token authentication has no per-principal business scopes; Benchmark has its own access boundary (A05).
 - Provider substitution is partial; concrete SQL remains in some older feature/runtime modules (A06).

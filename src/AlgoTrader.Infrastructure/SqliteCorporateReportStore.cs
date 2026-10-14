@@ -22,8 +22,17 @@ public sealed class SqliteCorporateReportStore(string connectionString, TimeProv
         {
             throw new ArgumentException("Invalid official corporate source.");
         }
-        var canonical = source with { PublishedAtUtc = source.PublishedAtUtc.ToUniversalTime(), Facts = source.Facts.OrderBy(fact => fact.EvidencePath, StringComparer.Ordinal).ToArray() };
-        var requestHash = ContentFingerprint.ComputeSha256Hex(JsonSerializer.Serialize(canonical with { RecordedAtUtc = DateTimeOffset.UnixEpoch, FactsCaptureId = "", SubmissionsCaptureId = "" }));
+        var canonical = source with
+        {
+            PublishedAtUtc = source.PublishedAtUtc.ToUniversalTime(),
+            Facts = source.Facts.OrderBy(fact => fact.EvidencePath, StringComparer.Ordinal).ToArray()
+        };
+        var requestHash = ContentFingerprint.ComputeSha256Hex(JsonSerializer.Serialize(canonical with
+        {
+            RecordedAtUtc = DateTimeOffset.UnixEpoch,
+            FactsCaptureId = "",
+            SubmissionsCaptureId = ""
+        }));
         await using var db = new SqliteConnection(new SqliteConnectionStringBuilder(connectionString) { ForeignKeys = true }.ToString());
         await db.OpenAsync(cancellationToken);
         await using var transaction = (SqliteTransaction)await db.BeginTransactionAsync(cancellationToken);
@@ -84,7 +93,10 @@ public sealed class SqliteCorporateReportStore(string connectionString, TimeProv
         {
             throw new ArgumentException("Corporate source capture has not yet been observed.");
         }
-        canonical = canonical with { RecordedAtUtc = now };
+        canonical = canonical with
+        {
+            RecordedAtUtc = now
+        };
         var json = JsonSerializer.Serialize(canonical);
         command.CommandText = "INSERT INTO equity_filing_versions VALUES($id,$issuer,$accession,$published,$recorded,$version,$facts,$submissions,$request,$json,$hash)";
         command.Parameters.AddWithValue("$issuer", canonical.IssuerId);

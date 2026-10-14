@@ -11,6 +11,11 @@ internal static class NativeSourceVerifier
     internal static async Task VerifyAsync(SqliteConnection db, SqliteTransaction transaction, string connectionString,
         AnalysisContext context, AnalysisDataReference input, CancellationToken cancellationToken)
     {
+        if (input.Family != "news-event")
+        {
+            await NativeDomainSourceVerifier.VerifyAsync(db, transaction, connectionString, context, input, cancellationToken);
+            return;
+        }
         if (input.Family == "news-event")
         {
             await using var command = db.CreateCommand();

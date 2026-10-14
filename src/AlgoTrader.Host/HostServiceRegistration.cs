@@ -52,6 +52,7 @@ internal static class HostServiceRegistration
         RegisterResearchServices(builder, settings, industrialConnection);
         builder.Services.AddMacroEquityAnalysis(builder.Configuration);
         RegisterDataHubServices(builder, industrialConnection);
+        builder.Services.AddNewsRiskAgents(industrialConnection, builder.Configuration);
         await RegisterFeatureStoresAsync(builder, settings, industrialConnection);
         RegisterStrategyServices(builder);
     }

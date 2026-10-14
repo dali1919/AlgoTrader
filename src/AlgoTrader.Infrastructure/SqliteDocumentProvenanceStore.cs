@@ -99,8 +99,16 @@ public sealed class SqliteDocumentProvenanceStore(string connectionString, Conte
         if (await command.ExecuteNonQueryAsync(cancellationToken) == 0)
         {
             command.CommandText = DocumentProvenanceSql.ReadCaptureSql;
-            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-            if (!await reader.ReadAsync(cancellationToken) || reader.GetString(0) != json || reader.GetString(2) != hash)
+            await using (var reader = await command.ExecuteReaderAsync(cancellationToken))
+            {
+                if (!await reader.ReadAsync(cancellationToken) || reader.GetString(0) != json || reader.GetString(2) != hash)
+                {
+                    throw new InvalidOperationException("Capture IDs are immutable; record a new fetch.");
+                }
+            }
+            command.CommandText = "SELECT payload_id FROM document_capture_payload_refs WHERE capture_id=$id";
+            var existingPayload = await command.ExecuteScalarAsync(cancellationToken) as string;
+            if (existingPayload != (externalRaw ? payloadHash : null))
             {
                 throw new InvalidOperationException("Capture IDs are immutable; record a new fetch.");
             }

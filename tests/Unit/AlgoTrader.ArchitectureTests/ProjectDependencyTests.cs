@@ -50,6 +50,22 @@ public sealed class ProjectDependencyTests
         Assert.That(references, Does.Not.Contain("../AlgoTrader.Host/AlgoTrader.Host.csproj"));
     }
 
+    [TestCase("Macro")]
+    [TestCase("Equity")]
+    [TestCase("News")]
+    [TestCase("Risk")]
+    [TestCase("Aggregation")]
+    public void SpecializedModule_IsIsolatedFromProvidersStorageAndOtherModules(string module)
+    {
+        var path = Path.Combine(RepositoryRoot, $"src/AlgoTrader.{module}/AlgoTrader.{module}.csproj");
+
+        Assert.That(File.Exists(path), Is.True, "Each specialist has an independent library.");
+        var project = XDocument.Load(path);
+        Assert.That(project.Descendants("PackageReference"), Is.Empty);
+        var references = GetProjectReferences($"src/AlgoTrader.{module}/AlgoTrader.{module}.csproj");
+        Assert.That(references.All(reference => reference.Contains("AlgoTrader.Domain/") || reference.Contains("AlgoTrader.Application/")), Is.True);
+    }
+
     private static string[] GetProjectReferences(string relativePath)
     {
         var projectPath = Path.Combine(RepositoryRoot, relativePath);

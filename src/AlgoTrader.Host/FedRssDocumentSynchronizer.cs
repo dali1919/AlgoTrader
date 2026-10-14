@@ -17,7 +17,7 @@ public sealed class FedRssDocumentSynchronizer(
     IWebDocumentFetcher documentFetcher,
     string connection,
     DataHubOptions options,
-    ILogger<FedRssDocumentSynchronizer> log) : IFedRssDocumentSynchronizer
+    ILogger<FedRssDocumentSynchronizer> log, DocumentTextStorageOptions? textStorageOptions = null) : IFedRssDocumentSynchronizer
 {
     private const int MaximumFeedBytes = 2_000_000;
     private const string ExtractorVersion = "fed-rss-v4";
@@ -1124,7 +1124,9 @@ public sealed class FedRssDocumentSynchronizer(
         command.CommandText = """
             SELECT id, text, content_hash, etag, last_modified,
                    extraction_status, document_type, parent_document_id,
-                   published_at, first_available_at, extractor_version
+                   published_at, first_available_at, extractor_version,
+                   (SELECT v.document_id || ':extraction:' || v.id FROM document_current_extraction_refs r
+                    JOIN document_extraction_versions v ON v.id=r.version_id WHERE r.document_id=historical_documents.id)
             FROM historical_documents
             WHERE provider = 'fed-rss' AND source_url = $url
             LIMIT 1;
@@ -1138,7 +1140,7 @@ public sealed class FedRssDocumentSynchronizer(
 
         return new(
             reader.GetString(0),
-            reader.GetString(1),
+            reader.IsDBNull(11) ? reader.GetString(1) : await new VerifiedDocumentContentReader(db.ConnectionString).ReadTextAsync(reader.GetString(11), cancellationToken),
             reader.GetString(2),
             reader.IsDBNull(3) ? null : reader.GetString(3),
             reader.IsDBNull(4) ? null : ParseTimestamp(reader.GetString(4)),
@@ -1264,7 +1266,7 @@ public sealed class FedRssDocumentSynchronizer(
             : tracked.Fetch.RawBytes is null ? "text-only-fetch" : "live-capture";
         var versionId = await DocumentVersionWriter.AppendAsync(db, transaction, documentId, sourceUrl, publishedAt,
             retrievedAt, text, documentType, status, ExtractorVersion, tracked.CaptureId, tracked.AttemptId,
-            availabilityBasis, publicationBasis, publicationCaptureId, cancellationToken);
+            availabilityBasis, publicationBasis, publicationCaptureId, cancellationToken, storageOptions: textStorageOptions);
         await SqliteDocumentProvenanceStore.CompleteInTransactionAsync(db, transaction,
             new(tracked.AttemptId, tracked.CaptureId, DateTimeOffset.UtcNow,
                 tracked.Fetch.NotModified ? "not_modified" : status, tracked.Fetch.Error, versionId), cancellationToken);
@@ -1284,7 +1286,9 @@ public sealed class FedRssDocumentSynchronizer(
         command.CommandText = """
             SELECT id, text, content_hash, etag, last_modified,
                    extraction_status, document_type, parent_document_id,
-                   published_at, first_available_at, extractor_version
+                   published_at, first_available_at, extractor_version,
+                   (SELECT v.document_id || ':extraction:' || v.id FROM document_current_extraction_refs r
+                    JOIN document_extraction_versions v ON v.id=r.version_id WHERE r.document_id=historical_documents.id)
             FROM historical_documents
             WHERE provider = 'fed-rss' AND source_url = $url
             LIMIT 1;
@@ -1298,7 +1302,7 @@ public sealed class FedRssDocumentSynchronizer(
 
         return new(
             reader.GetString(0),
-            reader.GetString(1),
+            reader.IsDBNull(11) ? reader.GetString(1) : await new VerifiedDocumentContentReader(db.ConnectionString).ReadTextAsync(reader.GetString(11), cancellationToken),
             reader.GetString(2),
             reader.IsDBNull(3) ? null : reader.GetString(3),
             reader.IsDBNull(4) ? null : ParseTimestamp(reader.GetString(4)),

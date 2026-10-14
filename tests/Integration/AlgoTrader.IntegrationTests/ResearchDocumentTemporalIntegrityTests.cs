@@ -1,3 +1,4 @@
+using AlgoTrader.DocumentProcessing;
 using AlgoTrader.HostV6;
 using AlgoTrader.Infrastructure;
 using AlgoTrader.Testing;
@@ -32,8 +33,8 @@ public sealed class ResearchDocumentTemporalIntegrityTests
     public async Task ReadWindowAsync_CorrectionAfterCutoffReturnsOriginalVersion()
     {
         await SeedDocumentAsync(CorrectionCapture);
-        await SeedVersionAsync("original-hash", FirstCapture, "Original inflation statement", "complete");
-        await SeedVersionAsync("corrected-hash", CorrectionCapture, "Corrected future inflation statement", "complete");
+        await SeedVersionAsync(FirstCapture, "Original inflation statement", "complete");
+        await SeedVersionAsync(CorrectionCapture, "Corrected future inflation statement", "complete");
 
         var result = await ReadAsync("2025-01-20T00:00:00+00:00");
 
@@ -46,7 +47,7 @@ public sealed class ResearchDocumentTemporalIntegrityTests
     public async Task ReadWindowAsync_BeforeFirstCaptureDoesNotBackdateModernText()
     {
         await SeedDocumentAsync(CorrectionCapture);
-        await SeedVersionAsync("original-hash", FirstCapture, "Original inflation statement", "complete");
+        await SeedVersionAsync(FirstCapture, "Original inflation statement", "complete");
 
         var result = await ReadAsync("2025-01-09T23:59:59+00:00");
 
@@ -58,8 +59,8 @@ public sealed class ResearchDocumentTemporalIntegrityTests
     public async Task ReadWindowAsync_AfterCorrectionRetainsVersionsForFoldLocalAvailability()
     {
         await SeedDocumentAsync(CorrectionCapture);
-        await SeedVersionAsync("original-hash", FirstCapture, "Original inflation statement", "complete");
-        await SeedVersionAsync("corrected-hash", CorrectionCapture, "Corrected future inflation statement", "complete");
+        await SeedVersionAsync(FirstCapture, "Original inflation statement", "complete");
+        await SeedVersionAsync(CorrectionCapture, "Corrected future inflation statement", "complete");
 
         var result = await ReadAsync("2025-02-20T00:00:00+00:00");
 
@@ -75,7 +76,7 @@ public sealed class ResearchDocumentTemporalIntegrityTests
     public async Task ReadWindowAsync_IncompleteExtractionDoesNotBecomeResearchEvidence(string status)
     {
         await SeedDocumentAsync(CorrectionCapture);
-        await SeedVersionAsync("bad-hash", FirstCapture, "Truncated inflation statement", status);
+        await SeedVersionAsync(FirstCapture, "Truncated inflation statement", status);
 
         var result = await ReadAsync("2025-02-20T00:00:00+00:00");
 
@@ -87,7 +88,7 @@ public sealed class ResearchDocumentTemporalIntegrityTests
     {
         const string capture = "2025-01-10T01:00:00+02:00";
         await SeedDocumentAsync(CorrectionCapture);
-        await SeedVersionAsync("offset-hash", capture, "Original inflation statement", "complete");
+        await SeedVersionAsync(capture, "Original inflation statement", "complete");
 
         var before = await ReadAsync("2025-01-09T22:59:59+00:00");
         var boundary = await ReadAsync("2025-01-09T23:00:00+00:00");
@@ -114,8 +115,8 @@ public sealed class ResearchDocumentTemporalIntegrityTests
     public async Task ReadDocumentsAsync_ArchiveEndpointDoesNotBypassVersionCutoff()
     {
         await SeedDocumentAsync(CorrectionCapture);
-        await SeedVersionAsync("original-hash", FirstCapture, "Original inflation statement", "complete");
-        await SeedVersionAsync("corrected-hash", CorrectionCapture, "Corrected future inflation statement", "complete");
+        await SeedVersionAsync(FirstCapture, "Original inflation statement", "complete");
+        await SeedVersionAsync(CorrectionCapture, "Corrected future inflation statement", "complete");
         using var http = new HttpClient();
         var adapters = new HistoricalDocumentAdapters(http, _database.ConnectionString,
             NullLogger<HistoricalDocumentAdapters>.Instance);
@@ -169,7 +170,7 @@ public sealed class ResearchDocumentTemporalIntegrityTests
     public async Task InitializeAsync_RepeatedUpgradePreservesVersionEvidence()
     {
         await SeedDocumentAsync(CorrectionCapture);
-        await SeedVersionAsync("original-hash", FirstCapture, "Original inflation statement", "complete");
+        await SeedVersionAsync(FirstCapture, "Original inflation statement", "complete");
 
         await HistoricalDocumentIntegritySchema.InitializeAsync(_database.ConnectionString, CancellationToken.None);
         await HistoricalDocumentIntegritySchema.InitializeAsync(_database.ConnectionString, CancellationToken.None);
@@ -183,7 +184,7 @@ public sealed class ResearchDocumentTemporalIntegrityTests
     public async Task ReadWindowAsync_VersionCapturedBeforePublicationCannotBeUsedBeforePublication()
     {
         await SeedDocumentAsync(CorrectionCapture);
-        await SeedVersionAsync("early-hash", "2024-12-31T23:00:00+00:00", "Inflation statement", "complete");
+        await SeedVersionAsync("2024-12-31T23:00:00+00:00", "Inflation statement", "complete");
 
         var before = await _archive.ReadWindowAsync(DateTimeOffset.Parse(JanuaryStart).AddDays(-1),
             DateTimeOffset.Parse(JanuaryStart).AddTicks(-1), 10, CancellationToken.None);
@@ -213,7 +214,7 @@ public sealed class ResearchDocumentTemporalIntegrityTests
         await command.ExecuteNonQueryAsync();
     }
 
-    private async Task SeedVersionAsync(string hash, string capturedAt, string text, string status)
+    private async Task SeedVersionAsync(string capturedAt, string text, string status)
     {
         await using var db = await _database.OpenConnectionAsync();
         HistoricalDocumentResearchSql.RegisterTimestampFunctions(db);
@@ -228,7 +229,7 @@ public sealed class ResearchDocumentTemporalIntegrityTests
             FROM historical_document_versions v JOIN historical_documents d ON d.id=v.document_id
             WHERE v.document_id='fed-document' AND v.content_hash=$hash;
             """;
-        command.Parameters.AddWithValue("$hash", hash);
+        command.Parameters.AddWithValue("$hash", ContentFingerprint.ComputeSha256Hex(text));
         command.Parameters.AddWithValue("$captured", DateTimeOffset.Parse(capturedAt).ToString("O"));
         command.Parameters.AddWithValue("$status", status);
         command.Parameters.AddWithValue("$text", text);

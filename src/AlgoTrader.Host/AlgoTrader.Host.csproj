@@ -2,6 +2,11 @@
 <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
 <ItemGroup><ProjectReference Include="../AlgoTrader.Domain/AlgoTrader.Domain.csproj" /><ProjectReference Include="../AlgoTrader.Application/AlgoTrader.Application.csproj" /><ProjectReference Include="../AlgoTrader.Infrastructure/AlgoTrader.Infrastructure.csproj" /><ProjectReference Include="../AlgoTrader.Quant/AlgoTrader.Quant.csproj"/><ProjectReference Include="../AlgoTrader.Trading/AlgoTrader.Trading.csproj"/><ProjectReference Include="../AlgoTrader.HistoricalIntelligence/AlgoTrader.HistoricalIntelligence.csproj"/><ProjectReference Include="../AlgoTrader.Prediction/AlgoTrader.Prediction.csproj"/>    <ProjectReference Include="../AlgoTrader.MarketData/AlgoTrader.MarketData.csproj" />
     <ProjectReference Include="../AlgoTrader.DocumentProcessing/AlgoTrader.DocumentProcessing.csproj" />
+    <ProjectReference Include="../AlgoTrader.Macro/AlgoTrader.Macro.csproj" />
+    <ProjectReference Include="../AlgoTrader.Equity/AlgoTrader.Equity.csproj" />
+    <ProjectReference Include="../AlgoTrader.News/AlgoTrader.News.csproj" />
+    <ProjectReference Include="../AlgoTrader.Risk/AlgoTrader.Risk.csproj" />
+    <ProjectReference Include="../AlgoTrader.Aggregation/AlgoTrader.Aggregation.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />

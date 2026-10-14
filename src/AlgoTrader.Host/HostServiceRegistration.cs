@@ -22,6 +22,7 @@ internal static class HostServiceRegistration
     public static async Task RegisterAsync(WebApplicationBuilder builder)
     {
         LoadConfiguration(builder);
+        builder.Services.AddSingleton(new AgentModuleCatalog(builder.Configuration));
 
         var settings = GetResearchSettings(builder);
         var industrialConnection = CreateIndustrialConnection(settings.DatabasePath);
@@ -188,6 +189,12 @@ internal static class HostServiceRegistration
         builder.Services.AddSingleton(filterOptions);
         builder.Services.AddSingleton<DocumentPreFilter>();
 
+        var contentOptions = builder.Configuration.GetSection("DocumentContent").Get<DocumentTextStorageOptions>() ?? new();
+        contentOptions.Validate();
+        builder.Services.AddSingleton(contentOptions);
+        builder.Services.AddSingleton(contentOptions.Storage);
+        builder.Services.AddSingleton<IDocumentContentReader>(new VerifiedDocumentContentReader(industrialConnection, contentOptions.Storage));
+        builder.Services.AddSingleton<IAgentContractStore>(new SqliteAgentContractStore(industrialConnection));
         var databaseConnection = $"Data Source={settings.DatabasePath}";
         builder.Services.AddSingleton(
             new MonthlyDocumentQuota(databaseConnection, filterOptions));
@@ -197,7 +204,7 @@ internal static class HostServiceRegistration
             new SqliteExtractionCache(databaseConnection));
         builder.Services.AddSingleton<DocumentAnalysisService>();
 
-        builder.Services.AddSingleton(new ResearchArchive(industrialConnection));
+        builder.Services.AddSingleton(new ResearchArchive(industrialConnection, contentOptions.Storage));
         builder.Services.AddSingleton(new MacroVintageStore(industrialConnection));
         builder.Services.AddSingleton<IAnalyzedDocumentSink, AnalyzedDocumentSink>();
         builder.Services.AddSingleton<ResearchPipeline>();
@@ -309,7 +316,8 @@ internal static class HostServiceRegistration
                 serviceProvider.GetRequiredService<IWebDocumentFetcher>(),
                 industrialConnection,
                 dataHubOptions,
-                serviceProvider.GetRequiredService<ILogger<FedRssDocumentSynchronizer>>()));
+                serviceProvider.GetRequiredService<ILogger<FedRssDocumentSynchronizer>>(),
+                serviceProvider.GetRequiredService<DocumentTextStorageOptions>()));
 
         builder.Services.AddSingleton<IFedRssDocumentSynchronizer>(serviceProvider =>
             serviceProvider.GetRequiredService<FedRssDocumentSynchronizer>());
@@ -331,17 +339,19 @@ internal static class HostServiceRegistration
                 serviceProvider.GetRequiredService<IHttpClientFactory>()
                     .CreateClient("data-hub"),
                 industrialConnection,
-                serviceProvider.GetRequiredService<ILogger<HistoricalDocumentAdapters>>()));
+                serviceProvider.GetRequiredService<ILogger<HistoricalDocumentAdapters>>(),
+                serviceProvider.GetRequiredService<DocumentTextStorageOptions>()));
 
         builder.Services.AddSingleton(serviceProvider =>
             new CommonCrawlWarcReader(
                 serviceProvider.GetRequiredService<IHttpClientFactory>()
                     .CreateClient("data-hub"),
                 industrialConnection,
-                serviceProvider.GetRequiredService<ILogger<CommonCrawlWarcReader>>()));
+                serviceProvider.GetRequiredService<ILogger<CommonCrawlWarcReader>>(),
+                serviceProvider.GetRequiredService<DocumentTextStorageOptions>()));
 
         builder.Services.AddSingleton<IDocumentIngestionStore>(new SqliteDocumentIngestionStore(industrialConnection));
-        builder.Services.AddSingleton<IDocumentProvenanceStore>(new SqliteDocumentProvenanceStore(industrialConnection));
+        builder.Services.AddSingleton<IDocumentProvenanceStore>(serviceProvider => new SqliteDocumentProvenanceStore(industrialConnection, serviceProvider.GetRequiredService<ContentStorageOptions>()));
         builder.Services.AddSingleton(serviceProvider => new DocumentIngestionReplayService(industrialConnection,
             serviceProvider.GetRequiredService<HistoricalDocumentAdapters>(), serviceProvider.GetRequiredService<CommonCrawlWarcReader>()));
 

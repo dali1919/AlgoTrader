@@ -7,12 +7,15 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.Infrastructure;
 
-public sealed class SqliteDocumentProvenanceStore(string connectionString) : IDocumentProvenanceStore
+public sealed class SqliteDocumentProvenanceStore(string connectionString, ContentStorageOptions? storageOptions = null) : IDocumentProvenanceStore
 {
     public async Task InitializeAsync(CancellationToken cancellationToken)
     {
         await SqliteDataModelMigration.ApplyAsync(connectionString, "document-provenance", 1, DocumentProvenanceSql.SchemaSql, cancellationToken);
         await new SqliteDocumentIngestionStore(connectionString).InitializeAsync(cancellationToken);
+        await SqliteDataModelMigration.ApplyAsync(connectionString, "document-content", 1, DocumentContentSql.PayloadSchema, cancellationToken);
+        await SqliteDataModelMigration.ApplyAsync(connectionString, "document-provenance", 2, DocumentContentSql.VersionSchema, cancellationToken);
+        await SqliteDataModelMigration.ApplyAsync(connectionString, "document-completeness", 1, DocumentContentSql.CompletenessSchema, cancellationToken);
     }
 
     public async Task<string> BeginAttemptAsync(string sourceUrl, string extractorVersion, DateTimeOffset startedAt, CancellationToken cancellationToken)
@@ -44,7 +47,7 @@ public sealed class SqliteDocumentProvenanceStore(string connectionString) : IDo
         ValidateUrl(capture.SourceUrl);
         ValidateUrl(capture.ResponseUrl);
         if (string.IsNullOrWhiteSpace(capture.Id) || capture.Id.Length > 128
-            || capture.RawBytes is { Length: > 20000000 } || capture.RawComplete && capture.RawBytes is null
+            || capture.RawComplete && capture.RawBytes is null
             || capture.HttpStatus is < 100 or > 599 || capture.HttpStatus == 304 && capture.RawBytes is not null
             || capture.Error is { Length: > 4000 })
         {
@@ -58,7 +61,15 @@ public sealed class SqliteDocumentProvenanceStore(string connectionString) : IDo
             RawBytes = null
         };
         var json = JsonSerializer.Serialize(metadata);
-        var rawHash = capture.RawBytes is null ? null : HashBytes(capture.RawBytes);
+        var limits = storageOptions ?? new ContentStorageOptions();
+        limits.Validate();
+        if (capture.RawBytes is not null && capture.RawBytes.Length > limits.MaximumStoredBytes)
+        {
+            throw new ContentReadLimitExceededException("Raw payload exceeds its configured storage limit.");
+        }
+        var externalRaw = capture.RawBytes is { Length: > 20000000 };
+        var payloadHash = capture.RawBytes is null ? null : HashBytes(capture.RawBytes);
+        var rawHash = externalRaw ? null : payloadHash;
         var hash = ContentFingerprint.ComputeSha256Hex(json + "|" + rawHash);
         var options = new SqliteConnectionStringBuilder(connectionString) { ForeignKeys = true };
         await using var db = new SqliteConnection(options.ToString());
@@ -68,8 +79,10 @@ public sealed class SqliteDocumentProvenanceStore(string connectionString) : IDo
         command.Transaction = transaction;
         if (capture.RawBytes is not null)
         {
-            command.CommandText = DocumentProvenanceSql.InsertBlobSql;
-            command.Parameters.AddWithValue("$raw", rawHash);
+            command.CommandText = externalRaw
+                ? "INSERT INTO document_raw_payloads VALUES($raw,$body,$size) ON CONFLICT(id) DO NOTHING"
+                : DocumentProvenanceSql.InsertBlobSql;
+            command.Parameters.AddWithValue("$raw", payloadHash);
             command.Parameters.AddWithValue("$body", capture.RawBytes);
             command.Parameters.AddWithValue("$size", capture.RawBytes.Length);
             await command.ExecuteNonQueryAsync(cancellationToken);
@@ -86,13 +99,38 @@ public sealed class SqliteDocumentProvenanceStore(string connectionString) : IDo
         if (await command.ExecuteNonQueryAsync(cancellationToken) == 0)
         {
             command.CommandText = DocumentProvenanceSql.ReadCaptureSql;
-            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-            if (!await reader.ReadAsync(cancellationToken) || reader.GetString(0) != json || reader.GetString(2) != hash)
+            await using (var reader = await command.ExecuteReaderAsync(cancellationToken))
+            {
+                if (!await reader.ReadAsync(cancellationToken) || reader.GetString(0) != json || reader.GetString(2) != hash)
+                {
+                    throw new InvalidOperationException("Capture IDs are immutable; record a new fetch.");
+                }
+            }
+            command.CommandText = "SELECT payload_id FROM document_capture_payload_refs WHERE capture_id=$id";
+            var existingPayload = await command.ExecuteScalarAsync(cancellationToken) as string;
+            if (existingPayload != (externalRaw ? payloadHash : null))
             {
                 throw new InvalidOperationException("Capture IDs are immutable; record a new fetch.");
             }
         }
 
+        if (externalRaw)
+        {
+            var linkHash = ContentFingerprint.ComputeSha256Hex(hash + "|" + payloadHash);
+            command.Parameters.Clear();
+            command.CommandText = "INSERT INTO document_capture_payload_refs VALUES($id,$payload,$link) ON CONFLICT(capture_id) DO NOTHING";
+            command.Parameters.AddWithValue("$id", capture.Id);
+            command.Parameters.AddWithValue("$payload", payloadHash);
+            command.Parameters.AddWithValue("$link", linkHash);
+            if (await command.ExecuteNonQueryAsync(cancellationToken) == 0)
+            {
+                command.CommandText = "SELECT link_hash FROM document_capture_payload_refs WHERE capture_id=$id";
+                if (await command.ExecuteScalarAsync(cancellationToken) as string != linkHash)
+                {
+                    throw new InvalidOperationException("Capture IDs are immutable; record a new fetch.");
+                }
+            }
+        }
         await transaction.CommitAsync(cancellationToken);
     }
 
@@ -118,6 +156,27 @@ public sealed class SqliteDocumentProvenanceStore(string connectionString) : IDo
             throw new InvalidDataException("Raw capture checksum mismatch.");
         }
 
+        if (bytes is null && rawHash is null)
+        {
+            await using var payload = db.CreateCommand();
+            payload.CommandText = "SELECT p.id,p.body,p.byte_count,r.link_hash FROM document_capture_payload_refs r JOIN document_raw_payloads p ON p.id=r.payload_id WHERE r.capture_id=$id";
+            payload.Parameters.AddWithValue("$id", id);
+            await using var body = await payload.ExecuteReaderAsync(cancellationToken);
+            if (await body.ReadAsync(cancellationToken))
+            {
+                var limits = storageOptions ?? new ContentStorageOptions();
+                if (body.GetInt64(2) > limits.MaximumMaterializedBytes)
+                {
+                    throw new ContentReadLimitExceededException("Raw capture exceeds the materialized response limit.");
+                }
+                bytes = (byte[])body.GetValue(1);
+                if (bytes.LongLength != body.GetInt64(2) || HashBytes(bytes) != body.GetString(0)
+                    || ContentFingerprint.ComputeSha256Hex(reader.GetString(2) + "|" + body.GetString(0)) != body.GetString(3))
+                {
+                    throw new InvalidDataException("External raw capture checksum mismatch.");
+                }
+            }
+        }
         var capture = JsonSerializer.Deserialize<DocumentFetchCapture>(json)
             ?? throw new InvalidDataException("Capture metadata is empty.");
         return capture with

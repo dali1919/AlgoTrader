@@ -9,7 +9,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
 
-public sealed class HistoricalDocumentAdapters(HttpClient http, string connection, ILogger<HistoricalDocumentAdapters> logger)
+public sealed class HistoricalDocumentAdapters(HttpClient http, string connection, ILogger<HistoricalDocumentAdapters> logger, AlgoTrader.Domain.DocumentTextStorageOptions? textStorageOptions = null)
 {
     internal const string GdeltExtractor = "gdelt-v1-journal-v3";
     private readonly SemaphoreSlim _gate = new(1, 1);
@@ -96,7 +96,7 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
         await using var stream = entry.Open();
         using var reader = new StreamReader(stream, Encoding.UTF8);
         var runId = (await _ingestion.GetItemAsync(input.ItemId, cancellationToken))!.RunId;
-        var projection = new ArchiveDocumentProjectionStore(connection);
+        var projection = new ArchiveDocumentProjectionStore(connection, textStorageOptions);
         int imported = 0, skipped = 0, ordinal = 0;
         string? line;
         while (ordinal < maximumRows && (line = await reader.ReadLineAsync(cancellationToken)) is not null)
@@ -198,7 +198,7 @@ public sealed class HistoricalDocumentAdapters(HttpClient http, string connectio
         while (await reader.ReadAsync(cancellationToken))
         {
             list.Add(new(reader.GetString(0), reader.GetString(1), DateTimeOffset.Parse(reader.GetString(2), CultureInfo.InvariantCulture),
-                DateTimeOffset.Parse(reader.GetString(3), CultureInfo.InvariantCulture), reader.GetString(4), reader.GetString(5), false,
+                DateTimeOffset.Parse(reader.GetString(3), CultureInfo.InvariantCulture), await new VerifiedDocumentContentReader(connection, textStorageOptions?.Storage).ReadTextAsync(reader.GetString(0), cancellationToken), reader.GetString(5), false,
                 Kind: reader.GetString(6)));
         }
         return list.ToArray();

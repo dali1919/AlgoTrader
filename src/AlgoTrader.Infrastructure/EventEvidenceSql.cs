@@ -52,6 +52,7 @@ internal static class EventEvidenceSql
                 (SELECT content_hash FROM document_extraction_versions v WHERE v.document_id || ':extraction:' || v.id=d.id),'')
         FROM docs d WHERE d.id=$document AND d.kind='article'
             AND utc_ticks(d.published_at) <= utc_ticks(d.available_at) AND utc_ticks(d.available_at) <= $reviewed
-            AND LENGTH(TRIM(d.text)) BETWEEN 1 AND 200000 LIMIT 2;
+            AND (LENGTH(TRIM(d.text))>0 OR EXISTS(SELECT 1 FROM document_extraction_versions x
+                WHERE x.document_id || ':extraction:' || x.id=d.id AND x.text_storage_mode='external')) LIMIT 2;
         """;
 }

@@ -4,7 +4,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.Infrastructure;
 
-public sealed class ArchiveDocumentProjectionStore(string connectionString)
+public sealed class ArchiveDocumentProjectionStore(string connectionString, DocumentTextStorageOptions? textStorageOptions = null)
 {
     public async Task<int> SaveAsync(DocumentArchiveInput input, string documentId, string provider, string url,
         DateTimeOffset availableAt, string text, string publisher, string extractor, bool versioned, CancellationToken cancellationToken)
@@ -46,7 +46,7 @@ public sealed class ArchiveDocumentProjectionStore(string connectionString)
                 availableAt, text, isGdelt ? "gdelt-metadata" : "article", "complete", extractor, input.Capture.Id, input.AttemptId,
                 isGdelt ? "gdelt-dateadded-end-of-day-reconstruction" : "archive-capture-reconstruction",
                 isGdelt ? "gdelt-dateadded-not-publication" : "archive-capture-not-publication", input.Capture.Id,
-                cancellationToken, provider, publisher);
+                cancellationToken, provider, publisher, textStorageOptions);
             // GDELT rows share an archive attempt, completed once after all row outcomes are written.
             if (!isGdelt)
             {
@@ -56,7 +56,7 @@ public sealed class ArchiveDocumentProjectionStore(string connectionString)
         }
         command.CommandText = """
             UPDATE historical_documents SET provider=$provider,source_url=$url,published_at=$at,first_available_at=$at,
-                text=$text,publisher=$publisher,content_hash=$hash,extraction_status='complete',document_type=$type,
+                text=CASE WHEN EXISTS(SELECT 1 FROM document_current_extraction_refs r JOIN document_extraction_versions v ON v.id=r.version_id WHERE r.document_id=$id AND v.text_storage_mode='external') THEN '' ELSE $text END,publisher=$publisher,content_hash=$hash,extraction_status='complete',document_type=$type,
                 extractor_version=$extractor,retrieved_at=$retrieved WHERE id=$id;
             """;
         command.Parameters.AddWithValue("$hash", ContentFingerprint.ComputeSha256Hex(text));

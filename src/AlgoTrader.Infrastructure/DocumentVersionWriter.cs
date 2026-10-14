@@ -9,7 +9,8 @@ public static class DocumentVersionWriter
     public static async Task<long> AppendAsync(SqliteConnection db, SqliteTransaction transaction, string documentId,
         string sourceUrl, DateTimeOffset publishedAt, DateTimeOffset capturedAt, string text, string documentType,
         string status, string extractorVersion, string captureId, string attemptId, string availabilityBasis, string publicationBasis, string? publicationCaptureId,
-        CancellationToken cancellationToken, string provider = "fed-rss", string publisher = "Board of Governors of the Federal Reserve System")
+        CancellationToken cancellationToken, string provider = "fed-rss", string publisher = "Board of Governors of the Federal Reserve System",
+        AlgoTrader.Domain.DocumentTextStorageOptions? storageOptions = null)
     {
         var hash = ContentFingerprint.ComputeSha256Hex(text);
         var identity = ContentFingerprint.ComputeSha256Hex(JsonSerializer.Serialize(new

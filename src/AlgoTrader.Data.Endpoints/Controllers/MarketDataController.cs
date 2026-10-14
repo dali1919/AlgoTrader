@@ -1,3 +1,4 @@
+using AlgoTrader.Application.Ports;
 using AlgoTrader.HostV6;
 using AlgoTrader.Infrastructure;
 using AlgoTrader.MarketData;
@@ -11,7 +12,7 @@ public sealed class MarketDataController(
     ExternalDataHub hub,
     DataHubConnection connection,
     NewsCandidateStore newsStore,
-    AdoMarketBarRepository marketBars,
+    IMarketBarRepository marketBars,
     MarketHistorySynchronizer marketHistory) : ControllerBase
 {
     [HttpPost("data/sync")]

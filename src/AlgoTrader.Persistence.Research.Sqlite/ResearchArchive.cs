@@ -8,7 +8,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
 
-public sealed class ResearchArchive(string connection, AlgoTrader.Domain.ContentStorageOptions? contentOptions = null, string[]? additionalConnections = null)
+public sealed class ResearchArchive(string connection, AlgoTrader.Domain.ContentStorageOptions? contentOptions = null, string[]? additionalConnections = null) : IResearchArchive
 {
     public async Task InitializeAsync(CancellationToken cancellationToken)
     {

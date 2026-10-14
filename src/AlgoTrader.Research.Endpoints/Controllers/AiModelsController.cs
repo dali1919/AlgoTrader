@@ -8,7 +8,7 @@ namespace AlgoTrader.Host.Controllers;
 
 [ApiController]
 [Route("api/ai")]
-public sealed class AiModelsController(PredictionSqliteStore store, ITrainingDatasetStore? datasets = null) : ControllerBase
+public sealed class AiModelsController(IPredictionStore store, ITrainingDatasetStore? datasets = null) : ControllerBase
 {
     [HttpPost("training-rows")]
     public async Task<IActionResult> UpsertTrainingRowsAsync(

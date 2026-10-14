@@ -187,6 +187,7 @@ internal static class HostServiceRegistration
             new AdoMarketBarRepository(
                 serviceProvider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Risk),
                 serviceProvider.GetRequiredService<ILogger<AdoMarketBarRepository>>()));
+        builder.Services.TryAddSingleton<IMarketBarRepository>(provider => provider.GetRequiredService<AdoMarketBarRepository>());
         if (BusinessApplicationCatalog.Includes(builder.Services, BusinessApplication.Trading))
         {
             builder.Services.AddHostedService<OutboxDispatcher>();
@@ -333,6 +334,7 @@ internal static class HostServiceRegistration
 
         builder.Services.AddSingleton(provider => new ResearchArchive(industrialConnection, contentOptions.Storage,
             [provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Macro), provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Equity)]));
+        builder.Services.TryAddSingleton<IResearchArchive>(provider => provider.GetRequiredService<ResearchArchive>());
         builder.Services.AddSingleton(provider => new MacroVintageStore(provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Macro)));
         builder.Services.AddSingleton<IAnalyzedDocumentSink, AnalyzedDocumentSink>();
         builder.Services.AddSingleton<ResearchPipeline>();
@@ -420,7 +422,7 @@ internal static class HostServiceRegistration
         builder.Services.AddSingleton<ITradingCalendarStore>(new SqliteTradingCalendarStore(industrialConnection));
         builder.Services.AddSingleton(serviceProvider =>
             new MarketHistorySynchronizer(
-                serviceProvider.GetRequiredService<AdoMarketBarRepository>(),
+                serviceProvider.GetRequiredService<IMarketBarRepository>(),
                 serviceProvider.GetRequiredService<IHistoricalStore>(),
                 marketDataAssets,
                 serviceProvider.GetServices<IMarketHistoryProvider>(),
@@ -491,10 +493,10 @@ internal static class HostServiceRegistration
 
         builder.Services.AddSingleton(serviceProvider =>
             new DiscoveryOrchestrator(
-                serviceProvider.GetRequiredService<ResearchArchive>(),
-                industrialConnection,
+                serviceProvider.GetRequiredService<IResearchArchive>(),
+                serviceProvider.GetRequiredService<IDiscoveryRunStore>(),
                 serviceProvider.GetRequiredService<DataHubOptions>(),
-                serviceProvider.GetRequiredService<AdoMarketBarRepository>(),
+                serviceProvider.GetRequiredService<IMarketBarRepository>(),
                 serviceProvider.GetRequiredService<IReadOnlyList<MarketDataAsset>>(),
                 serviceProvider.GetRequiredService<InstrumentCatalogSnapshot>(),
                 serviceProvider.GetRequiredService<ITradingCalendarStore>()));
@@ -516,15 +518,17 @@ internal static class HostServiceRegistration
         builder.Services.AddSingleton(provider => new NewsCandidateStore(provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.News)));
 
         var strategyConfigurationStore = new StrategyConfigurationStore(databaseConnection);
-        await strategyConfigurationStore.InitializeAsync();
         builder.Services.AddSingleton(strategyConfigurationStore);
+        builder.Services.TryAddSingleton<IStrategyConfigurationStore>(strategyConfigurationStore);
 
         var positionStateStore = new PositionStateStore(databaseConnection);
-        await positionStateStore.InitializeAsync();
         builder.Services.AddSingleton(positionStateStore);
+        builder.Services.TryAddSingleton<IPositionStateStore>(positionStateStore);
 
         var predictionStore = new PredictionSqliteStore(industrialConnection);
         builder.Services.AddSingleton(predictionStore);
+        builder.Services.TryAddSingleton<IPredictionStore>(predictionStore);
+        builder.Services.TryAddSingleton<IDiscoveryRunStore>(new SqliteDiscoveryRunStore(industrialConnection));
         builder.Services.AddSingleton<ITrainingDatasetStore>(new SqliteTrainingDatasetStore(industrialConnection));
         builder.Services.AddSingleton<IDocumentEvidenceResolver>(provider => new SpecialistDocumentEvidenceResolver(
             [industrialConnection, provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.News),

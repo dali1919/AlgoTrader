@@ -62,7 +62,7 @@ flowchart TB
 
 This is a responsibility overview. Some ingestion/research paths directly instantiate adapters. Shared startup registers and initializes all database scopes even in a specialized API; API route isolation does not establish data-access or failure isolation.
 
-Typical verified analysis: an explicit temporal context identifies native versions and configuration; sources are checksum/availability verified; inputs are frozen; the specialist produces a typed result; immutable contracts/results are stored in its own scope. Cross-domain readers reject conflicting hashes. There is no completed Aggregation implementation (PR E).
+Typical verified analysis: an explicit temporal context identifies native versions and configuration; sources are checksum/availability verified; inputs are frozen; the specialist produces a typed result; immutable contracts/results are stored in its own scope. Cross-domain readers reject conflicting hashes. PR #21 implements manual verified aggregation with immutable specialist outputs, retained scoring policy and a distinct aggregation database (ADR 0009).
 
 ## Storage topology: intended domain owners versus actual wiring
 
@@ -97,5 +97,5 @@ Default storage limits: 128 MiB stored, 512 MiB decoded, 64 MiB materialized. La
 
 The reviewed code has five passing GitHub workflows, Release/Debug builds, 563 discovered NUnit tests, additional architecture/smoke checks, and real startup/restart of all four APIs. Coverage is 89.1% global and 88.1% changed. These figures apply to the reviewed commit; no load/HA/restore certification is inferred.
 
-Prioritize market ownership and revision-aware discovery, then profile-specific initialization/migration ownership, operational access/recovery and PR E. See [audit](ARCHITECTURE_AUDIT_2026-10-14.md), [Clean Architecture](CLEAN_ARCHITECTURE.md), [operations](OPERATIONS.md), [host/API structure](HOST_MVC_STRUCTURE.md) and ADRs [0006](adr/0006-specialist-persistence.md)/[0007](adr/0007-business-applications.md).
+Market ownership and revision-aware discovery were corrected in PR #20; PR #21 implements aggregation. A06 now starts with injectable market/research/prediction/strategy ports (ADR 0010). Remaining work includes Data.Runtime transaction-oriented storage extraction, profile-specific initialization/migration ownership, operational access/recovery and bounded document IO. See [audit](ARCHITECTURE_AUDIT_2026-10-14.md), [Clean Architecture](CLEAN_ARCHITECTURE.md), [operations](OPERATIONS.md), [host/API structure](HOST_MVC_STRUCTURE.md) and ADRs [0006](adr/0006-specialist-persistence.md)/[0007](adr/0007-business-applications.md).
 

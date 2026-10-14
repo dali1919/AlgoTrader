@@ -5,7 +5,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.Trading;
 
-public sealed class PositionStateStore(string connectionString)
+public sealed class PositionStateStore(string connectionString) : IPositionStateStore
 {
     public async Task InitializeAsync(CancellationToken cancellationToken = default)
     {

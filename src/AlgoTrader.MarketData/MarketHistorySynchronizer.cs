@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 namespace AlgoTrader.MarketData;
 
 public sealed class MarketHistorySynchronizer(
-    AdoMarketBarRepository marketRepository,
+    IMarketBarRepository marketRepository,
     IHistoricalStore historicalStore,
     IReadOnlyList<MarketDataAsset> assets,
     IEnumerable<IMarketHistoryProvider> providers,

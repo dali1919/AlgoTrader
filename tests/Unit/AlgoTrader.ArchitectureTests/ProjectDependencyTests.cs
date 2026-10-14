@@ -114,6 +114,29 @@ public sealed class ProjectDependencyTests
             .Select(File.ReadAllText), Has.None.Contains("Microsoft.Data.Sqlite"));
     }
 
+    [TestCase("MarketData")]
+    [TestCase("Research.Runtime")]
+    [TestCase("Trading")]
+    [TestCase("Prediction")]
+    public void StorageIndependentWorkflow_HasNoSqlDriverAdapterReferenceOrSqlCommands(string module)
+    {
+        var directory = Path.Combine(RepositoryRoot, "src", "AlgoTrader." + module);
+        var project = XDocument.Load(Path.Combine(directory, "AlgoTrader." + module + ".csproj"));
+
+        Assert.That(project.Descendants("PackageReference").Select(reference => (string?)reference.Attribute("Include")),
+            Has.None.Contains("Sqlite"));
+        Assert.That(GetProjectReferences("src/AlgoTrader." + module + "/AlgoTrader." + module + ".csproj"),
+            Has.None.Contains(".Sqlite"));
+        var sources = Directory.GetFiles(directory, "*.cs", SearchOption.AllDirectories)
+            .Where(path => !path.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar))
+            .Select(File.ReadAllText).ToArray();
+        Assert.That(sources, Has.None.Contains("Microsoft.Data.Sqlite"));
+        Assert.That(sources, Has.None.Contains("CommandText"));
+        Assert.That(sources, Has.None.Contains("AdoMarketBarRepository"));
+        Assert.That(sources, Has.None.Contains("PredictionSqliteStore"));
+        Assert.That(sources, Has.None.Contains("new ResearchArchive"));
+    }
+
     private static string FindRepositoryRoot()
     {
         for (DirectoryInfo? directory = new DirectoryInfo(AppContext.BaseDirectory);

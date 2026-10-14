@@ -27,10 +27,10 @@ public sealed class ResearchCatalogManifestTests
             new DateTimeOffset(2025, 1, 1, 0, 0, 0, TimeSpan.Zero).AddDays(index), 100 + index)).ToArray();
         var request = new DiscoveryTrainRequest(prices, prices[^1].At);
 
-        var firstRunner = new DiscoveryOrchestrator(archive, database.ConnectionString, options, repository, [asset], catalog);
+        var firstRunner = new DiscoveryOrchestrator(archive, new SqliteDiscoveryRunStore(database.ConnectionString), options, repository, [asset], catalog);
         var first = await firstRunner.RunAsync(request, CancellationToken.None);
         var revisedCatalog = catalog with { Id = "catalog-revised" };
-        var second = await new DiscoveryOrchestrator(archive, database.ConnectionString, options, repository, [asset], revisedCatalog)
+        var second = await new DiscoveryOrchestrator(archive, new SqliteDiscoveryRunStore(database.ConnectionString), options, repository, [asset], revisedCatalog)
             .RunAsync(request, CancellationToken.None);
         using var report = JsonDocument.Parse((await firstRunner.GetReportAsync(first.RunId, CancellationToken.None))!);
         var inputs = report.RootElement.GetProperty("Inputs");

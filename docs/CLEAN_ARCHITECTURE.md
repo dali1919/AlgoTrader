@@ -6,7 +6,7 @@ Reference: audited PR #20 code. [Current overview](PROJECT_ARCHITECTURE_AND_DATA
 
 - Domain has no project dependency.
 - Application owns use cases/ports and reusable market/catalog contracts. It depends inward on Domain and pure document processing.
-- Macro, Equity, News, Risk and Aggregation specialist logic is separated from storage providers. Aggregation has no completed orchestrator.
+- Macro, Equity, News, Risk and Aggregation specialist logic is separated from storage providers. Aggregation uses a verified runner with isolated immutable lineage and scoring-policy persistence (ADR 0009).
 - Persistence.Common/Macro/Equity/News/Risk expose provider-independent contracts and scoped routers; no SQL driver is referenced there.
 - General Infrastructure contains external HTTP/model/extraction adapters and analysis support; architecture tests reject SQLite/EF packages, imports and adapter project references.
 - Concrete SQLite implementations live in Persistence.*.Sqlite, Persistence.Sqlite.Common and Persistence.Sqlite. Research/Historical/Trading have explicit adapter projects.
@@ -19,7 +19,7 @@ Existing namespaces are preserved for source compatibility; a namespace such as 
 
 ## Remaining coupling
 
-This is a pragmatic modular architecture, not a fully uniform implementation of Clean Architecture. MarketData synchronization uses concrete repositories. Data/Research runtime code contains SQL. Some Trading/Prediction stores still live in their feature libraries. Shared hosting initializes all scopes in every API, and its provider factory resolves concrete SQLite implementations during bootstrap.
+This is a pragmatic modular architecture, not a fully uniform implementation of Clean Architecture. MarketData synchronization and stored discovery use IMarketBarRepository. Research runtime uses IResearchArchive and IDiscoveryRunStore; model controllers use IPredictionStore and strategy controllers use their state/configuration ports. Their SQLite adapters now live in persistence projects (ADR 0010). Data.Runtime documentary/macro ingestion still contains concrete transaction-oriented SQL and requires a separate extraction. Shared hosting initializes all scopes in every API, and its provider factory resolves concrete SQLite implementations during bootstrap.
 
 Replacing ISpecialistPersistenceProvider changes specialist persistence, not the entire platform storage stack. A future provider migration needs actual ports/adapters for the remaining workflows and explicit transaction/migration semantics; empty placeholder adapters do not achieve this.
 

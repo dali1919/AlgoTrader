@@ -6,11 +6,10 @@ using AlgoTrader.Domain;
 using AlgoTrader.Prediction;
 using AlgoTrader.MarketData;
 using AlgoTrader.Infrastructure;
-using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
 
-public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connection, AlgoTrader.HostV6.DataHubOptions universe, AdoMarketBarRepository marketRepository, IReadOnlyList<MarketDataAsset> assets,
+public sealed class DiscoveryOrchestrator(IResearchArchive archive, IDiscoveryRunStore runs, AlgoTrader.HostV6.DataHubOptions universe, IMarketBarRepository marketRepository, IReadOnlyList<MarketDataAsset> assets,
     InstrumentCatalogSnapshot? catalog = null, ITradingCalendarStore? calendarStore = null)
 {
     public async Task<DiscoveryTrainResponse> RunFromStoredDataAsync(
@@ -143,34 +142,18 @@ public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connec
         // Phase B uses only fold-local training and evidence available at each fold.
         var report = DiscoveryLearningPipeline.Run(request.Market, docs, request.Cutoff, effectiveSettings);
         var runId = Guid.NewGuid().ToString("N");
-        await using var db = new SqliteConnection(connection);
-        await db.OpenAsync(cancellationToken);
-        await using (var cmd = db.CreateCommand())
+        await runs.SaveAsync(runId, request.Cutoff, JsonSerializer.Serialize(new
         {
-            cmd.CommandText = "CREATE TABLE IF NOT EXISTS discovery_runs (id TEXT PRIMARY KEY,cutoff TEXT NOT NULL,created_at TEXT NOT NULL,report_json TEXT NOT NULL)";
-            await cmd.ExecuteNonQueryAsync(cancellationToken);
-        }
-
-        await using (var cmd = db.CreateCommand())
-        {
-            cmd.CommandText = "INSERT INTO discovery_runs(id,cutoff,created_at,report_json) VALUES($id,$cutoff,$created,$json)";
-            cmd.Parameters.AddWithValue("$id", runId);
-            cmd.Parameters.AddWithValue("$cutoff", request.Cutoff.ToString("O"));
-            cmd.Parameters.AddWithValue("$created", DateTimeOffset.UtcNow.ToString("O"));
-            cmd.Parameters.AddWithValue("$json", JsonSerializer.Serialize(new
-            {
-                Report = report,
-                InputHash = inputHash,
-                Settings = effectiveSettings,
-                Coverage = dataset.Coverage,
-                MarketCoverage = marketCoverage,
-                MarketTemporalMode = marketInputSnapshot?.TemporalMode ?? "CallerSupplied",
-                CatalogVersionId = catalogSnapshot?.Id,
-                CalendarVersionIds = calendarSnapshots?.Select(snapshot => snapshot.Id).Order(StringComparer.Ordinal).ToArray() ?? [],
-                Inputs = JsonSerializer.Deserialize<JsonElement>(inputJson)
-            }));
-            await cmd.ExecuteNonQueryAsync(cancellationToken);
-        }
+            Report = report,
+            InputHash = inputHash,
+            Settings = effectiveSettings,
+            Coverage = dataset.Coverage,
+            MarketCoverage = marketCoverage,
+            MarketTemporalMode = marketInputSnapshot?.TemporalMode ?? "CallerSupplied",
+            CatalogVersionId = catalogSnapshot?.Id,
+            CalendarVersionIds = calendarSnapshots?.Select(snapshot => snapshot.Id).Order(StringComparer.Ordinal).ToArray() ?? [],
+            Inputs = JsonSerializer.Deserialize<JsonElement>(inputJson)
+        }), cancellationToken);
 
         var warnings = new[] { "Corroboration means multiple publisher labels, not factual verification.", "Historical GDELT metadata is not original article text; snapshot timestamps are conservative.", "Model quality and trading profitability require independent real-data validation.", dataset.Coverage.Truncated ? "Document cap reached: stratified monthly sample; not complete coverage." : "All eligible documents in the requested window selected." }
             .Concat(new[] { "Market temporal mode: " + (marketInputSnapshot?.TemporalMode ?? "CallerSupplied") + "; this describes market inputs, not a universal observed-as-of proof for documents or calendars." })
@@ -187,11 +170,6 @@ public sealed class DiscoveryOrchestrator(ResearchArchive archive, string connec
             return null;
         }
 
-        await using var db = new SqliteConnection(connection);
-        await db.OpenAsync(cancellationToken);
-        await using var cmd = db.CreateCommand();
-        cmd.CommandText = "SELECT report_json FROM discovery_runs WHERE id=$id";
-        cmd.Parameters.AddWithValue("$id", id);
-        return (string?)await cmd.ExecuteScalarAsync(cancellationToken);
+        return await runs.ReadAsync(id, cancellationToken);
     }
 }

@@ -10,4 +10,7 @@
         <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
         <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="8.0.1" />
     </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="../AlgoTrader.Trading/AlgoTrader.Trading.csproj" />
+    </ItemGroup>
 </Project>

@@ -34,7 +34,7 @@ The most urgent corrections are market-data write/read ownership and point-in-ti
 
 ## Findings and recommended acceptance criteria
 
-Remediation update: PR #20 subsequently implements A01 canonical Risk market routing and an additive legacy market-version transfer, plus A02 revision-aware stored market reads with a strict default and explicit reconstruction. The original findings below describe the audited 8e2d379 snapshot and are retained as evidence. See [ADR 0008](adr/0008-risk-market-routing-and-revision-aware-research.md) for changed contracts, regression evidence and the remaining market-only temporal qualification. A03–A09 remain separate work.
+Remediation update: PR #20 subsequently implements A01 canonical Risk market routing and an additive legacy market-version transfer, plus A02 revision-aware stored market reads with a strict default and explicit reconstruction. The original findings below describe the audited 8e2d379 snapshot and are retained as evidence. See [ADR 0008](adr/0008-risk-market-routing-and-revision-aware-research.md) for changed contracts, regression evidence and the remaining market-only temporal qualification. PR #21 subsequently implements versioned aggregation with retained parent lineage and scoring policy (ADR 0009). The A06 first increment extracts market, discovery/archive, prediction and strategy-state storage behind injected ports (ADR 0010); Data.Runtime documentary ingestion and its transaction boundaries remain open. A03–A08 still require their remaining acceptance work.
 
 Priority: P1 = correctness blocker for the affected financial workflow; P2 = important operational/architectural risk; P3 = maintainability or maturity gap. These are engineering priorities, not quantified loss estimates.
 
@@ -88,7 +88,7 @@ Evidence: `src/AlgoTrader.Hosting/ApiRequestAuthorization.cs`, `src/AlgoTrader.H
 
 ### A06 — P2: remaining concrete storage dependencies limit provider substitution
 
-The specialist ports/provider are injectable and general Infrastructure is provider-free. However, Data.Runtime, Research.Runtime, MarketData synchronization and portions of Trading/Prediction still directly use SQLite or concrete adapters. Switching the specialist provider does not switch the entire platform database stack.
+The specialist ports/provider are injectable and general Infrastructure is provider-free. However, Data.Runtime, Research.Runtime, MarketData synchronization and portions of Trading/Prediction still directly use SQLite or concrete adapters. Switching the specialist provider does not switch the entire platform database stack. The first A06 increment now injects market, archive/discovery, prediction and strategy-state storage ports and moves their adapters into persistence projects; Data.Runtime ingestion still needs its own transaction-oriented ports.
 
 Extract the remaining write/query ports along use-case boundaries; move schema/write details into their adapters. Avoid adding empty provider implementations. Acceptance should substitute one real use-case adapter without modifying its controller/orchestrator, preserve transaction guarantees, and add dependency tests for the intended boundary.
 
@@ -108,7 +108,7 @@ Define a quiesced backup set or a coordinated snapshot/version manifest, restore
 
 ### A09 — P3: analytical capability and aggregation must stay explicit
 
-Macro/Equity implementations are deterministic research agents, not a trained universal forecaster or complete equity valuation engine. News defaults to an offline lexical evidence model with explicit capability warnings. Risk uses quantitative calculations on frozen evidence. Aggregation currently has a contract/module placeholder; PR E is not implemented. Model validation does not establish trading alpha.
+Macro/Equity implementations are deterministic research agents, not a trained universal forecaster or complete equity valuation engine. News defaults to an offline lexical evidence model with explicit capability warnings. Risk uses quantitative calculations on frozen evidence. The audited snapshot had an Aggregation placeholder. PR #21 now implements manual verified aggregation, with full retained source lineage and scoring policy; see ADR 0009. Model validation does not establish trading alpha.
 
 Document algorithm/profile versions, source coverage, calibration/uncertainty and intended use. Build aggregation only after A01/A02 and ownership contracts are settled. A future aggregation result must reference immutable specialist outputs and enforce compatible cutoffs/scopes/configurations; it must not merely concatenate narratives.
 

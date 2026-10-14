@@ -36,9 +36,11 @@ internal static class HostApplicationInitializer
         await services.GetRequiredService<ITradingCalendarStore>().InitializeAsync(CancellationToken.None);
 
         var dataHubConnection = services.GetRequiredService<DataHubConnection>();
-        var predictionStore = services.GetRequiredService<PredictionSqliteStore>();
+        var predictionStore = services.GetRequiredService<IPredictionStore>();
 
         await predictionStore.InitializeAsync(CancellationToken.None);
+        await services.GetRequiredService<AlgoTrader.Trading.IStrategyConfigurationStore>().InitializeAsync(CancellationToken.None);
+        await services.GetRequiredService<AlgoTrader.Trading.IPositionStateStore>().InitializeAsync(CancellationToken.None);
         await services.GetRequiredService<ITrainingDatasetStore>().InitializeAsync(CancellationToken.None);
 
         var dataHub = services.GetRequiredService<ExternalDataHub>();
@@ -71,7 +73,7 @@ internal static class HostApplicationInitializer
             databases.Connection(PersistenceDomain.News),
             CancellationToken.None);
 
-        var researchArchive = services.GetRequiredService<ResearchArchive>();
+        var researchArchive = services.GetRequiredService<IResearchArchive>();
         await researchArchive.InitializeAsync(CancellationToken.None);
         await services.GetRequiredService<IEventEvidenceStore>().InitializeAsync(CancellationToken.None);
         await services.GetRequiredService<IAgentContractStore>().InitializeAsync(CancellationToken.None);

@@ -82,7 +82,7 @@ public sealed class MarketResearchRoutingRegressionTests
         await repository.UpsertAsync([bar], CancellationToken.None);
         var first = (await repository.ReadRevisionsAsync("A", DateTimeOffset.UtcNow, CancellationToken.None)).Single();
         var asset = new MarketDataAsset("A", "Fixture", "USD", "US", "ETF", new Dictionary<string, string>());
-        var runner = new DiscoveryOrchestrator(archive, database.ConnectionString, new DataHubOptions { MaxAssets = 1 }, repository, [asset]);
+        var runner = new DiscoveryOrchestrator(archive, new SqliteDiscoveryRunStore(database.ConnectionString), new DataHubOptions { MaxAssets = 1 }, repository, [asset]);
         var request = new StoredDiscoveryTrainRequest(["A"], DateOnly.FromDateTime(at.UtcDateTime), first.CapturedAt,
             AllowIncompleteCoverage: true);
         var before = await runner.RunFromStoredDataAsync(request, CancellationToken.None);

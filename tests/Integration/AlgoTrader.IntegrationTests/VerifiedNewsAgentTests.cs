@@ -82,6 +82,7 @@ public sealed class VerifiedNewsAgentTests
         Assert.That(await quota.GetUsedAsync(CancellationToken.None), Is.EqualTo(1));
         Assert.That(result.DocumentVersionIds, Is.EquivalentTo(references.Select(reference => reference.VersionId)));
         Assert.That(persisted, Is.Not.Null);
+        Assert.That(deliveredAnalysis.GetRawText(), Is.EqualTo(persisted!.PayloadJson));
         Assert.That(persisted!.Status, Is.EqualTo(malformed ? "partial" : "complete"));
         if (!malformed)
         {

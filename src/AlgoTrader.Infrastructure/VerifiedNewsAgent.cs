@@ -126,5 +126,5 @@ public sealed class VerifiedNewsAgent(INativeSourceVersionReader sources, IInput
     }
 
     private static NewsResult ToResult(NewsAnalysis analysis) => new(analysis.EventIds, analysis.DocumentVersionIds,
-        analysis.Findings.Select(finding => new AnalysisMetric("sentiment:" + finding.DocumentVersionId, finding.Sentiment, "lexical-or-model-score[-1,1]", analysis.ModelVersion)).ToArray(), analysis.Warnings);
+        analysis.Findings.Select(finding => new AnalysisMetric("sentiment:" + finding.DocumentVersionId, finding.Sentiment, "lexical-or-model-score[-1,1]", analysis.ModelVersion)).ToArray(), analysis.Warnings, analysis);
 }

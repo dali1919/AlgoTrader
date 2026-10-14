@@ -55,6 +55,7 @@ public sealed class VerifiedRiskAgentTests
         Assert.That(result.HasPortfolio, Is.False);
         Assert.That(result.Metrics.Single(x => x.Name == "SPY.price-stress").Value, Is.EqualTo(-0.2));
         Assert.That(persisted, Is.Not.Null);
+        Assert.That(deliveredAnalysis.GetRawText(), Is.EqualTo(persisted!.PayloadJson));
         Assert.That(persisted!.Status, Is.EqualTo(constant ? "partial" : "complete"));
         if (constant)
         {

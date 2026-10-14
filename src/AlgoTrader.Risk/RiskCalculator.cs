@@ -56,11 +56,10 @@ public static class RiskCalculator
         {
             throw new ArgumentException("Risk variance exceeds the finite numerical profile.");
         }
-        var matrix = new double?[ordered.Length][];
+        var matrix = Enumerable.Range(0, ordered.Length).Select(_ => new double?[ordered.Length]).ToArray();
         var metrics = new List<AnalysisMetric>();
         for (var row = 0; row < ordered.Length; row++)
         {
-            matrix[row] = new double?[ordered.Length];
             var symbol = ordered[row].Symbol;
             metrics.Add(new(symbol + ".annualized-volatility", Math.Sqrt(variances[row] * options.AnnualSessions), "fraction/year^0.5", "sample-variance(simple-close-returns,n-1)*annual-sessions:" + options.AnnualSessions));
             metrics.Add(new(symbol + ".mean-session-return", vectors[row].Average(), "fraction/session", "arithmetic-mean-identical-observed-intervals"));
@@ -71,7 +70,7 @@ public static class RiskCalculator
             }
             for (var column = 0; column < ordered.Length; column++)
             {
-                if (variances[row] > 0 && variances[column] > 0)
+                if (column >= row && variances[row] > 0 && variances[column] > 0)
                 {
                     // This complete-case normalized Gram matrix is symmetric and positive semidefinite by construction.
                     var covariance = centered[row].Zip(centered[column], (left, right) => left * right).Sum() / (intervals.Length - 1);
@@ -80,7 +79,8 @@ public static class RiskCalculator
                     {
                         throw new ArgumentException("Risk correlation exceeds the finite numerical profile.");
                     }
-                    matrix[row][column] = Math.Clamp(correlation, -1, 1);
+                    matrix[row][column] = row == column ? 1 : Math.Clamp(correlation, -1, 1);
+                    matrix[column][row] = matrix[row][column];
                 }
             }
         }

@@ -52,5 +52,5 @@ public sealed class VerifiedRiskAgent(INativeSourceVersionReader sources, IInput
     }
 
     private static RiskResult ToResult(RiskAnalysis analysis) => new(analysis.HasPortfolio, analysis.Metrics,
-        analysis.Warnings.Concat(["portfolio-exposure-unavailable:no-frozen-positions"]).ToArray());
+        analysis.Warnings.Concat(["portfolio-exposure-unavailable:no-frozen-positions"]).ToArray(), analysis);
 }

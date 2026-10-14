@@ -183,9 +183,10 @@ public sealed class ArchiveCorrectionsRegressionTests
         const string url = "https://example.org/policy";
         var at = new DateTimeOffset(2020, 1, 2, 0, 0, 0, TimeSpan.Zero);
         var prose = string.Join(" ", Enumerable.Repeat("Monetary policy affects inflation and employment.", 4));
+        var html = "<body><div role='navigation'>Skip to main content Facebook</div><main><p>" + prose + "</p></main></body>";
+        var block = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: " + Encoding.UTF8.GetByteCount(html) + "\r\n\r\n" + html;
         var raw = Encoding.UTF8.GetBytes("WARC/1.0\r\nWARC-Type: response\r\nWARC-Target-URI: " + url
-            + "\r\nWARC-Date: 2020-01-02T00:00:00Z\r\n\r\nHTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n"
-            + "<body><div role='navigation'>Skip to main content Facebook</div><main><p>" + prose + "</p></main></body>");
+            + "\r\nWARC-Date: 2020-01-02T00:00:00Z\r\nContent-Length: " + Encoding.UTF8.GetByteCount(block) + "\r\n\r\n" + block);
         using var compressed = new MemoryStream();
         using (var gzip = new GZipStream(compressed, CompressionMode.Compress, true))
         {

@@ -30,6 +30,8 @@ public sealed class SqliteSpecialistPersistenceProvider : ISpecialistPersistence
             Add<IDocumentCollectionStore>(domain, new SqliteDocumentCollectionStore(connection, textOptions, domain == PersistenceDomain.News));
             Add<IResearchArchive>(domain, new ResearchArchive(connection, textOptions?.Storage));
             Add<IAgentContractStore>(domain, new SqliteAgentContractStore(connection));
+            Add<IAnalysisInputVerifier>(domain, new SqliteAnalysisInputVerifier(connection));
+            Add<IInputSnapshotStoreFactory>(domain, new SqliteInputSnapshotStoreFactory(connection));
             Add<IInputSnapshotStore>(domain, new SqliteInputSnapshotStore(connection));
             Add<INativeSourceVersionReader>(domain, new SqliteNativeSourceVersionReader(connection));
         }

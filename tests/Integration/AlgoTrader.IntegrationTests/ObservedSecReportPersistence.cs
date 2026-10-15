@@ -7,6 +7,7 @@ public sealed class ObservedSecReportPersistence(ISecReportPersistence inner) : 
 {
     public int FilingWrites { get; private set; }
     public int ReportWrites { get; private set; }
+    public AlgoTrader.Persistence.IAnalysisInputVerifier InputVerifier => inner.InputVerifier;
     public IDocumentIngestionStore Ingestion => inner.Ingestion;
     public IDocumentProvenanceStore Provenance => inner.Provenance;
     public IDocumentContentReader Content => inner.Content;

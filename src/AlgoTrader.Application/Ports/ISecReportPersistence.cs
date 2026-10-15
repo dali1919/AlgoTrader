@@ -4,6 +4,10 @@ namespace AlgoTrader.Application.Ports;
 
 public interface ISecReportPersistence : ICorporateReportReader, ICorporateReportVersionReader
 {
+    AlgoTrader.Persistence.IAnalysisInputVerifier InputVerifier
+    {
+        get;
+    }
     IDocumentIngestionStore Ingestion
     {
         get;

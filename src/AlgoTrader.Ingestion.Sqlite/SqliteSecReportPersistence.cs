@@ -8,6 +8,7 @@ public sealed class SqliteSecReportPersistence(string connection, DocumentTextSt
     AlgoTrader.Persistence.Equity.ICorporateReportStore? reports = null) : ISecReportPersistence
 {
     private readonly AlgoTrader.Persistence.Equity.ICorporateReportStore _reports = reports ?? new SqliteCorporateReportStore(connection);
+    public AlgoTrader.Persistence.IAnalysisInputVerifier InputVerifier { get; } = new SqliteAnalysisInputVerifier(connection);
     public IDocumentIngestionStore Ingestion { get; } = new SqliteDocumentIngestionStore(connection);
     public IDocumentProvenanceStore Provenance { get; } = new SqliteDocumentProvenanceStore(connection);
     public IDocumentContentReader Content { get; } = new VerifiedDocumentContentReader(connection, textOptions?.Storage);

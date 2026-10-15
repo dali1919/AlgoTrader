@@ -30,6 +30,10 @@ public interface IDocumentCollectionStore
     {
         get;
     }
+    AlgoTrader.Persistence.IAnalysisInputVerifier InputVerifier
+    {
+        get;
+    }
     ISecReportPersistence SecReports
     {
         get;

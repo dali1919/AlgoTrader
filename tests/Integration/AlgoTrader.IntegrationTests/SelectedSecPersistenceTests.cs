@@ -1,4 +1,5 @@
 using System.Net;
+using AlgoTrader.Application;
 using AlgoTrader.Application.Ports;
 using AlgoTrader.Domain;
 using AlgoTrader.Host;
@@ -26,6 +27,7 @@ public sealed class SelectedSecPersistenceTests
         var options = new DocumentTextStorageOptions { EnableExternalTextWrites = externalStorage };
         var reportRequests = 0;
         string? reportId = null;
+        AnalysisContext? context = null;
         for (var restart = 0; restart < 2; restart++)
         {
             var builder = WebApplication.CreateBuilder();
@@ -82,6 +84,12 @@ public sealed class SelectedSecPersistenceTests
             Assert.That((await collection.Content.GetDescriptorAsync(report.TextVersionId, CancellationToken.None)).StorageMode,
                 Is.EqualTo(externalStorage ? "external" : "inline"));
             Assert.That(await app.Services.GetRequiredService<ICorporateReportReader>().ReadReportsAsync("sec:0000320193", DateTimeOffset.UtcNow, "HistoricalReconstruction", CancellationToken.None), Has.Length.EqualTo(1));
+            context ??= new AnalysisContext("selected-sec-snapshot", DateTimeOffset.UtcNow, 5, "days", "StrictObservedAsOf", "native-source-v1",
+                [report.IssuerId], [NativeSourceEnvelopeFactory.Create(report).Reference], "test-v1", new string('A', 64));
+            var snapshots = app.Services.GetRequiredService<IInputSnapshotStore>();
+            Assert.That((await snapshots.FreezeAsync(context, CancellationToken.None)).Context.Inputs, Is.EqualTo(context.Inputs));
+            Assert.That((await snapshots.ReadAsync(context.RequestKey, CancellationToken.None))!.Context.Inputs, Is.EqualTo(context.Inputs));
+            Assert.That(app.Services.GetRequiredService<AlgoTrader.Persistence.Equity.EquityPersistence>().Snapshots, Is.SameAs(snapshots));
             var sources = app.Services.GetRequiredService<INativeSourceVersionReader>();
             Assert.That((await sources.GetFilingAsync(report.Id, CancellationToken.None)).Id, Is.EqualTo(report.Id));
             Assert.That((await sources.GetDocumentAsync(report.TextVersionId, CancellationToken.None)).Text, Does.EndWith("RETAINED_SEC_REPORT"));

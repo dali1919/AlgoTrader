@@ -140,6 +140,17 @@ internal static class HostServiceRegistration
                 provider.GetRequiredKeyedService<IDocumentManifestReader>(PersistenceDomain.Equity),
                 provider.GetRequiredKeyedService<IDocumentManifestReader>(PersistenceDomain.Macro)]));
         services.TryAddSingleton<IAgentContractStore, SpecialistResultRouter>();
+        services.TryAddSingleton<IAnalysisInputVerifier>(provider => new SelectedAnalysisInputVerifier(
+            new Dictionary<string, IAnalysisInputVerifier>(StringComparer.Ordinal)
+            {
+                ["macro"] = provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IAnalysisInputVerifier>(PersistenceDomain.Macro),
+                ["market"] = provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IAnalysisInputVerifier>(PersistenceDomain.Risk),
+                ["news-event"] = provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IAnalysisInputVerifier>(PersistenceDomain.News),
+                ["filing"] = provider.GetRequiredService<ISecReportPersistence>().InputVerifier
+            },
+            [new(provider.GetRequiredService<IDocumentCollectionStore>().Sources, provider.GetRequiredService<IDocumentCollectionStore>().InputVerifier),
+                new(provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Macro).Sources, provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Macro).InputVerifier),
+                new(provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Equity).Sources, provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Equity).InputVerifier)]));
         services.TryAddSingleton<IInputSnapshotStore, SpecialistSnapshotRouter>();
         services.TryAddSingleton<IDocumentSourceReader>(provider => new FederatedDocumentSourceReader(
             [provider.GetRequiredService<IDocumentCollectionStore>().Sources,

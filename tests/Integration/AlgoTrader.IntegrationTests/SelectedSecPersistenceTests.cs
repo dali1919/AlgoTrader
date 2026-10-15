@@ -13,14 +13,16 @@ namespace AlgoTrader.IntegrationTests;
 
 public sealed class SelectedSecPersistenceTests
 {
-    [TestCase(false, false)]
-    [TestCase(false, true)]
-    [TestCase(true, false)]
-    [TestCase(true, true)]
-    public async Task ImportAsync_SelectedEquityOwner_RetainsReportJournalExactSourcesAndCacheAcrossRestart(bool replaceCollection, bool externalStorage)
+    [TestCase(false, false, false)]
+    [TestCase(false, true, false)]
+    [TestCase(true, false, false)]
+    [TestCase(true, true, false)]
+    [TestCase(false, false, true)]
+    [TestCase(false, true, true)]
+    public async Task ImportAsync_SelectedEquityOwner_RetainsReportJournalExactSourcesAndCacheAcrossRestart(bool replaceCollection, bool externalStorage, bool replaceProvider)
     {
         await using var database = SqliteTestDatabase.Create($"SecRoot/{Guid.NewGuid():N}");
-        await using var selected = SqliteTestDatabase.Create(nameof(SelectedSecPersistenceTests));
+        await using var selected = SqliteTestDatabase.Create($"SelectedSec/{Guid.NewGuid():N}");
         var options = new DocumentTextStorageOptions { EnableExternalTextWrites = externalStorage };
         var reportRequests = 0;
         string? reportId = null;
@@ -30,6 +32,11 @@ public sealed class SelectedSecPersistenceTests
             builder.Configuration["Research:DatabasePath"] = database.DatabasePath;
             builder.Configuration["SecSources:ContactUserAgent"] = "AlgoTrader/1.0 research@example.org";
             builder.Configuration["DocumentContent:EnableExternalTextWrites"] = externalStorage.ToString();
+            if (replaceProvider)
+            {
+                builder.Services.AddSingleton<ISpecialistPersistenceProvider>(new SqliteSpecialistPersistenceProvider(
+                    SpecialistDatabaseOptions.Create(Path.GetDirectoryName(selected.DatabasePath)!), null, options));
+            }
             if (replaceCollection)
             {
                 builder.Services.AddKeyedSingleton<IDocumentCollectionStore>(PersistenceDomain.Equity,
@@ -60,6 +67,16 @@ public sealed class SelectedSecPersistenceTests
             reportId ??= report.Id;
             Assert.That(report.Id, Is.EqualTo(reportId));
             var collection = app.Services.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Equity);
+            var expectedConnection = app.Services.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Equity);
+            if (replaceProvider)
+            {
+                expectedConnection = SpecialistDatabaseOptions.Create(Path.GetDirectoryName(selected.DatabasePath)!).Connection(PersistenceDomain.Equity);
+            }
+            else if (replaceCollection)
+            {
+                expectedConnection = selected.ConnectionString;
+            }
+            Assert.That(await new SqliteDocumentIngestionStore(expectedConnection).GetRunAsync(result.RunId, CancellationToken.None), Is.Not.Null);
             Assert.That((await collection.Ingestion.GetRunAsync(result.RunId, CancellationToken.None))!.Pending, Is.Zero);
             Assert.That(await collection.Content.ReadTextAsync(report.TextVersionId, CancellationToken.None), Does.EndWith("RETAINED_SEC_REPORT"));
             Assert.That((await collection.Content.GetDescriptorAsync(report.TextVersionId, CancellationToken.None)).StorageMode,

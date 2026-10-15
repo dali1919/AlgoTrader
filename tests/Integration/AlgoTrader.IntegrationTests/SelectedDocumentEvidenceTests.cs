@@ -13,6 +13,23 @@ namespace AlgoTrader.IntegrationTests;
 
 public sealed class SelectedDocumentEvidenceTests
 {
+    [Test]
+    public async Task ResolveAsync_CollectionWithoutArchiveOverride_MissingVersionUsesPortContract()
+    {
+        await using var database = SqliteTestDatabase.Create($"EvidenceRoot/{Guid.NewGuid():N}");
+        await using var selected = SqliteTestDatabase.Create(nameof(SelectedDocumentEvidenceTests));
+        var builder = WebApplication.CreateBuilder();
+        builder.Configuration["Research:DatabasePath"] = database.DatabasePath;
+        builder.Services.AddKeyedSingleton<IDocumentCollectionStore>(PersistenceDomain.Macro, new SqliteDocumentCollectionStore(selected.ConnectionString));
+        await HostServiceRegistration.RegisterAsync(builder);
+        await using var app = builder.Build();
+        await HostApplicationInitializer.InitializeAsync(app);
+        var reference = new EvidenceExcerptRequest("absent", new string('0', 64), "absent");
+
+        Assert.ThrowsAsync<ArgumentException>(() => app.Services.GetRequiredService<IDocumentEvidenceResolver>()
+            .ResolveAsync(reference, DateTimeOffset.UtcNow, CancellationToken.None));
+    }
+
     [TestCase(false)]
     [TestCase(true)]
     public async Task ResolveAsync_DefaultOrSelectedCollection_ResolvesValidEvidenceWithoutLegacySchemas(bool selectedOwner)

@@ -10,21 +10,8 @@ namespace AlgoTrader.HostV6;
 
 public sealed class ResearchArchive(string connection, AlgoTrader.Domain.ContentStorageOptions? contentOptions = null) : IResearchArchive
 {
-    public async Task InitializeAsync(CancellationToken cancellationToken)
-    {
-        await using var db = new SqliteConnection(connection);
-        await db.OpenAsync(cancellationToken);
-        await using var cmd = db.CreateCommand();
-        cmd.CommandText = """
-            CREATE TABLE IF NOT EXISTS document_snapshots(
-              id TEXT PRIMARY KEY,source_url TEXT NOT NULL,text TEXT NOT NULL,publisher TEXT NOT NULL,
-              published_at TEXT NOT NULL,available_at TEXT NOT NULL,collected_at TEXT NOT NULL,
-              availability_basis TEXT NOT NULL,content_hash TEXT NOT NULL,symbols_json TEXT NOT NULL,
-              claims_json TEXT NOT NULL,kind TEXT NOT NULL);
-            CREATE INDEX IF NOT EXISTS ix_snapshots_available ON document_snapshots(available_at);
-            """;
-        await cmd.ExecuteNonQueryAsync(cancellationToken);
-    }
+    public Task InitializeAsync(CancellationToken cancellationToken) =>
+        SqliteDocumentSnapshotSchema.InitializeAsync(connection, cancellationToken);
 
     public async Task SaveAnalyzedAsync(string id, AlgoTrader.Domain.SourceDocument document, EvidenceClaim[] claims, CancellationToken cancellationToken)
     {

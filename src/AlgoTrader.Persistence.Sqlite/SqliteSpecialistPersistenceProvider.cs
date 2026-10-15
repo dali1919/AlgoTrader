@@ -1,5 +1,8 @@
 using AlgoTrader.Application.Ports;
 using AlgoTrader.Persistence;
+using AlgoTrader.Domain;
+using AlgoTrader.Host;
+using AlgoTrader.HostV6;
 using AlgoTrader.Persistence.News;
 using AlgoTrader.Persistence.Risk;
 using Microsoft.EntityFrameworkCore;
@@ -16,7 +19,7 @@ public sealed class SqliteSpecialistPersistenceProvider : ISpecialistPersistence
     {
     }
 
-    public SqliteSpecialistPersistenceProvider(SpecialistDatabaseOptions options, string? legacyConnection)
+    public SqliteSpecialistPersistenceProvider(SpecialistDatabaseOptions options, string? legacyConnection, DocumentTextStorageOptions? textOptions = null)
     {
         options.Validate();
         _options = options;
@@ -24,10 +27,16 @@ public sealed class SqliteSpecialistPersistenceProvider : ISpecialistPersistence
         foreach (var domain in Enum.GetValues<PersistenceDomain>())
         {
             var connection = options.Connection(domain);
+            Add<IDocumentCollectionStore>(domain, new SqliteDocumentCollectionStore(connection, textOptions, domain == PersistenceDomain.News));
+            Add<IResearchArchive>(domain, new ResearchArchive(connection, textOptions?.Storage));
             Add<IAgentContractStore>(domain, new SqliteAgentContractStore(connection));
             Add<IInputSnapshotStore>(domain, new SqliteInputSnapshotStore(connection));
             Add<INativeSourceVersionReader>(domain, new SqliteNativeSourceVersionReader(connection));
         }
+        Add<IDataHubStore>(PersistenceDomain.Macro, new SqliteDataHubStore(options.Connection(PersistenceDomain.Macro), options.Connection(PersistenceDomain.News)));
+        Add<IMacroVintageStore>(PersistenceDomain.Macro, new MacroVintageStore(options.Connection(PersistenceDomain.Macro)));
+        Add<INewsCandidateStore>(PersistenceDomain.News, new NewsCandidateStore(options.Connection(PersistenceDomain.News)));
+        Add<INewsArticleReader>(PersistenceDomain.News, new SqliteNewsArticleReader(options.Connection(PersistenceDomain.News)));
         var macroStore = new SqliteMacroSourceStore(options.Connection(PersistenceDomain.Macro));
         Add<IMacroVintageReader>(PersistenceDomain.Macro, macroStore);
         Add<AlgoTrader.Persistence.Macro.IMacroSourceStore>(PersistenceDomain.Macro, macroStore);

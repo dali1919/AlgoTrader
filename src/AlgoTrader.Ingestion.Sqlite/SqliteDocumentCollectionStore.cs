@@ -37,6 +37,7 @@ public sealed class SqliteDocumentCollectionStore(string connection, DocumentTex
               length INTEGER NOT NULL, PRIMARY KEY(url,crawl,captured_at,digest));
             """;
         await command.ExecuteNonQueryAsync(cancellationToken);
+        await SqliteDocumentSnapshotSchema.InitializeAsync(connection, cancellationToken);
         await HistoricalDocumentIntegritySchema.InitializeAsync(connection, cancellationToken);
         if (initializeNewsSources)
         {

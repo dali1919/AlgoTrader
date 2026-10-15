@@ -5,6 +5,8 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
     <ItemGroup>
+        <ProjectReference Include="../AlgoTrader.Ingestion.Sqlite/AlgoTrader.Ingestion.Sqlite.csproj" />
+        <ProjectReference Include="../AlgoTrader.Persistence.Research.Sqlite/AlgoTrader.Persistence.Research.Sqlite.csproj" />
         <ProjectReference Include="../AlgoTrader.Persistence.Trading.Sqlite/AlgoTrader.Persistence.Trading.Sqlite.csproj" />
         <ProjectReference Include="../AlgoTrader.Persistence.Historical.Sqlite/AlgoTrader.Persistence.Historical.Sqlite.csproj" />
         <ProjectReference Include="../AlgoTrader.Persistence.Macro.Sqlite/AlgoTrader.Persistence.Macro.Sqlite.csproj" />

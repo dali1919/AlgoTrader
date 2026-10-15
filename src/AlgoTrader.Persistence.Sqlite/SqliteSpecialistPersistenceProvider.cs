@@ -2,18 +2,25 @@ using AlgoTrader.Application.Ports;
 using AlgoTrader.Persistence;
 using AlgoTrader.Persistence.News;
 using AlgoTrader.Persistence.Risk;
+using Microsoft.EntityFrameworkCore;
 
 namespace AlgoTrader.Infrastructure;
 
 public sealed class SqliteSpecialistPersistenceProvider : ISpecialistPersistenceProvider
 {
     private readonly SpecialistDatabaseOptions _options;
+    private readonly string? _legacyConnection;
     private readonly Dictionary<(PersistenceDomain Domain, Type Contract), object> _stores = new();
 
-    public SqliteSpecialistPersistenceProvider(SpecialistDatabaseOptions options)
+    public SqliteSpecialistPersistenceProvider(SpecialistDatabaseOptions options) : this(options, null)
+    {
+    }
+
+    public SqliteSpecialistPersistenceProvider(SpecialistDatabaseOptions options, string? legacyConnection)
     {
         options.Validate();
         _options = options;
+        _legacyConnection = legacyConnection;
         foreach (var domain in Enum.GetValues<PersistenceDomain>())
         {
             var connection = options.Connection(domain);
@@ -45,6 +52,10 @@ public sealed class SqliteSpecialistPersistenceProvider : ISpecialistPersistence
 
     public async Task InitializeAsync(CancellationToken cancellationToken)
     {
+        if (_legacyConnection is not null)
+        {
+            await LegacySpecialistMigration.MigrateAsync(_legacyConnection, _options, cancellationToken);
+        }
         foreach (var domain in Enum.GetValues<PersistenceDomain>())
         {
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(_options.Paths[domain]))!);
@@ -60,5 +71,13 @@ public sealed class SqliteSpecialistPersistenceProvider : ISpecialistPersistence
         await Resolve<IInstrumentCatalogStore>(PersistenceDomain.Risk).InitializeAsync(cancellationToken);
         await Resolve<ITradingCalendarStore>(PersistenceDomain.Risk).InitializeAsync(cancellationToken);
         await new MarketRevisionJournal(_options.Connection(PersistenceDomain.Risk)).InitializeAsync(cancellationToken);
+        var riskOptions = new DbContextOptionsBuilder<TradingDbContext>()
+            .UseSqlite(_options.Connection(PersistenceDomain.Risk)).Options;
+        await using var riskDatabase = new TradingDbContext(riskOptions);
+        await DatabaseBootstrap.InitializeAsync(riskDatabase, cancellationToken);
+        if (_legacyConnection is not null)
+        {
+            await LegacyMarketHistoryTransfer.CopyAsync(_legacyConnection, _options.Connection(PersistenceDomain.Risk), cancellationToken);
+        }
     }
 }

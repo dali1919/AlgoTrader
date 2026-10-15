@@ -24,7 +24,7 @@ namespace AlgoTrader.Host;
 
 internal static class HostServiceRegistration
 {
-    public static async Task RegisterAsync(WebApplicationBuilder builder)
+    public static Task RegisterAsync(WebApplicationBuilder builder)
     {
         LoadConfiguration(builder);
         builder.Services.AddSingleton(serviceProvider =>
@@ -74,20 +74,21 @@ internal static class HostServiceRegistration
         {
             throw new ArgumentException("Specialist databases must be separate from the shared budget/research database.");
         }
-        await LegacySpecialistMigration.MigrateAsync(legacyConnection, databases, CancellationToken.None);
         builder.Services.AddSingleton(databases);
-        builder.Services.TryAddSingleton<ISpecialistPersistenceProvider, SqliteSpecialistPersistenceProvider>();
+        builder.Services.TryAddSingleton<ISpecialistPersistenceProvider>(provider =>
+            new SqliteSpecialistPersistenceProvider(provider.GetRequiredService<SpecialistDatabaseOptions>(), legacyConnection));
         var industrialConnection = databases.Connection(PersistenceDomain.Risk);
 
-        await RegisterPlatformServicesAsync(builder, settings, legacyConnection);
+        RegisterPlatformServices(builder, settings, legacyConnection);
         RegisterResearchServices(builder, settings, databases.Connection(PersistenceDomain.News));
         builder.Services.AddMacroEquityAnalysis(builder.Configuration);
         RegisterDataHubServices(builder, industrialConnection);
         builder.Services.AddNewsRiskAgents(industrialConnection, builder.Configuration);
-        await RegisterFeatureStoresAsync(builder, settings, legacyConnection);
+        RegisterFeatureStores(builder, settings, legacyConnection);
         RegisterStrategyServices(builder);
         RegisterSpecialistStores(builder);
         RegisterAggregation(builder, directory, legacyConnection, settings.DatabasePath, databases);
+        return Task.CompletedTask;
     }
 
     private static void RegisterAggregation(WebApplicationBuilder builder, string directory, string legacyConnection,
@@ -175,7 +176,7 @@ internal static class HostServiceRegistration
         return $"Data Source={industrialPath};Cache=Shared;Default Timeout=30";
     }
 
-    private static async Task RegisterPlatformServicesAsync(
+    private static void RegisterPlatformServices(
         WebApplicationBuilder builder,
         ResearchOptions settings,
         string industrialConnection)
@@ -183,6 +184,7 @@ internal static class HostServiceRegistration
         builder.Services.AddDbContextFactory<TradingDbContext>(
             options => options.UseSqlite(industrialConnection));
         builder.Services.AddSingleton<EfTradingRepository>();
+        builder.Services.TryAddSingleton<ITradingStoreInitializer, SqliteTradingStoreInitializer>();
         builder.Services.AddSingleton(serviceProvider =>
             new AdoMarketBarRepository(
                 serviceProvider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Risk),
@@ -205,11 +207,11 @@ internal static class HostServiceRegistration
             DailyLimitUsd = settings.DailyBudgetUsd
         };
 
-        await database.InitializeAsync(CancellationToken.None);
-
         builder.Services.AddSingleton(database);
-        builder.Services.AddSingleton<IRepository>(database);
-        builder.Services.AddSingleton<IBudgetGuard>(database);
+        builder.Services.TryAddSingleton<IRepository>(database);
+        builder.Services.TryAddSingleton<IBudgetGuard>(provider =>
+            provider.GetRequiredService<IRepository>() as IBudgetGuard
+            ?? throw new InvalidOperationException("Register IBudgetGuard explicitly when the selected repository does not provide budget operations."));
     }
 
     private static void RegisterApiServices(WebApplicationBuilder builder)
@@ -326,7 +328,7 @@ internal static class HostServiceRegistration
         var databaseConnection = $"Data Source={settings.DatabasePath}";
         builder.Services.AddSingleton(
             new MonthlyDocumentQuota(databaseConnection, filterOptions));
-        builder.Services.AddSingleton<IMonthlyDocumentQuota>(
+        builder.Services.TryAddSingleton<IMonthlyDocumentQuota>(
             serviceProvider => serviceProvider.GetRequiredService<MonthlyDocumentQuota>());
         builder.Services.AddSingleton<IExtractionCache>(
             new SqliteExtractionCache(databaseConnection));
@@ -334,7 +336,14 @@ internal static class HostServiceRegistration
 
         builder.Services.AddSingleton(provider => new ResearchArchive(industrialConnection, contentOptions.Storage,
             [provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Macro), provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Equity)]));
-        builder.Services.TryAddSingleton<IResearchArchive>(provider => provider.GetRequiredService<ResearchArchive>());
+        builder.Services.TryAddKeyedSingleton<IResearchArchive>(PersistenceDomain.News,
+            (provider, _) => provider.GetRequiredService<ResearchArchive>());
+        builder.Services.TryAddSingleton<IResearchArchive>(provider => provider.GetRequiredKeyedService<IResearchArchive>(PersistenceDomain.News));
+        foreach (var domain in new[] { PersistenceDomain.Macro, PersistenceDomain.Equity, PersistenceDomain.Risk })
+        {
+            builder.Services.TryAddKeyedSingleton<IResearchArchive>(domain, (provider, key) =>
+                new ResearchArchive(provider.GetRequiredService<SpecialistDatabaseOptions>().Connection((PersistenceDomain)key!)));
+        }
         builder.Services.AddSingleton(provider => new MacroVintageStore(provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Macro)));
         builder.Services.TryAddSingleton<IMacroVintageStore>(provider => provider.GetRequiredService<MacroVintageStore>());
         builder.Services.AddSingleton<IAnalyzedDocumentSink, AnalyzedDocumentSink>();
@@ -443,7 +452,7 @@ internal static class HostServiceRegistration
                     .CreateClient("data-hub"),
                 builder.Configuration["FRED_API_KEY"] ?? string.Empty));
 
-        foreach (var domain in new[] { PersistenceDomain.Macro, PersistenceDomain.News })
+        foreach (var domain in Enum.GetValues<PersistenceDomain>())
         {
             builder.Services.TryAddKeyedSingleton<IDocumentCollectionStore>(domain, (provider, key) =>
                 new SqliteDocumentCollectionStore(provider.GetRequiredService<SpecialistDatabaseOptions>().Connection((PersistenceDomain)key!),
@@ -484,8 +493,8 @@ internal static class HostServiceRegistration
             new CommonCrawlWarcReader(serviceProvider.GetRequiredService<IHttpClientFactory>()
                     .CreateClient("data-hub"), serviceProvider.GetRequiredService<IDocumentCollectionStore>(), serviceProvider.GetRequiredService<ILogger<CommonCrawlWarcReader>>()));
 
-        builder.Services.AddSingleton<IDocumentIngestionStore>(serviceProvider => new SqliteDocumentIngestionStore(serviceProvider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.News)));
-        builder.Services.AddSingleton<IDocumentProvenanceStore>(serviceProvider => new SqliteDocumentProvenanceStore(serviceProvider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.News), serviceProvider.GetRequiredService<ContentStorageOptions>()));
+        builder.Services.AddSingleton<IDocumentIngestionStore>(provider => provider.GetRequiredService<IDocumentCollectionStore>().Ingestion);
+        builder.Services.AddSingleton<IDocumentProvenanceStore>(provider => provider.GetRequiredService<IDocumentCollectionStore>().Provenance);
         builder.Services.AddSingleton(serviceProvider => new DocumentIngestionReplayService(serviceProvider.GetRequiredService<IDocumentCollectionStore>(), serviceProvider.GetRequiredService<HistoricalDocumentAdapters>(), serviceProvider.GetRequiredService<CommonCrawlWarcReader>()));
 
         builder.Services.AddSingleton(serviceProvider =>
@@ -499,16 +508,14 @@ internal static class HostServiceRegistration
                 serviceProvider.GetRequiredService<ITradingCalendarStore>()));
     }
 
-    private static async Task RegisterFeatureStoresAsync(
+    private static void RegisterFeatureStores(
         WebApplicationBuilder builder,
         ResearchOptions settings,
         string industrialConnection)
     {
         var databaseConnection = $"Data Source={settings.DatabasePath}";
 
-        var historicalStore = CreateHistoricalStore(builder.Configuration, databaseConnection);
-        await historicalStore.InitializeAsync();
-        builder.Services.AddSingleton<IHistoricalStore>(historicalStore);
+        builder.Services.TryAddSingleton<IHistoricalStore>(_ => CreateHistoricalStore(builder.Configuration, databaseConnection));
 
         builder.Configuration["DataHub:ConnectionString"] = industrialConnection;
         builder.Services.AddSingleton(new DataHubConnection(industrialConnection));

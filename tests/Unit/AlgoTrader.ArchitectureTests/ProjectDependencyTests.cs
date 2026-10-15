@@ -168,6 +168,8 @@ public sealed class ProjectDependencyTests
     public void SecCollector_LivesInProviderIndependentRuntime()
     {
         Assert.That(File.Exists(Path.Combine(RepositoryRoot, "src/AlgoTrader.Data.Runtime/SecCorporateReportImporter.cs")), Is.True);
+        Assert.That(File.Exists(Path.Combine(RepositoryRoot, "src/AlgoTrader.Equity/SecSubmissionsParser.cs")), Is.True);
+        Assert.That(File.Exists(Path.Combine(RepositoryRoot, "src/AlgoTrader.Equity/SecCompanyFactsParser.cs")), Is.True);
     }
 
     private static string FindRepositoryRoot()
@@ -198,6 +200,8 @@ public sealed class ProjectDependencyTests
         Assert.That((string?)project.Root?.Attribute("Sdk"), Is.EqualTo("Microsoft.NET.Sdk.Web"));
         Assert.That(project.Descendants("ProjectReference").Select(reference => (string?)reference.Attribute("Include")),
             Has.None.Contains(".Api/"));
+        Assert.That(project.Descendants("ProjectReference").Select(reference => (string?)reference.Attribute("Include")),
+            Does.Contain("../AlgoTrader.Hosting/AlgoTrader.Hosting.csproj"));
     }
 
     [Test]

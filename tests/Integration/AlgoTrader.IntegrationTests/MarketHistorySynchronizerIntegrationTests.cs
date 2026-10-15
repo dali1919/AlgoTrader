@@ -88,6 +88,84 @@ public sealed class MarketHistorySynchronizerIntegrationTests
         Assert.That(historicalBars[0].Provider, Is.EqualTo("Backup"));
     }
 
+    [TestCase(21)]
+    [TestCase(28)]
+    [TestCase(500)]
+    public async Task SynchronizeAsync_LargeUniverse_SplitsProviderBatchesWithoutLosingAssets(int assetCount)
+    {
+        // Arrange
+        await using var database = SqliteTestDatabase.Create("UniverseBatching");
+        await using (var connection = await database.OpenConnectionAsync())
+        {
+            await using var command = connection.CreateCommand();
+            command.CommandText = CreateMarketBarsTableSql;
+            await command.ExecuteNonQueryAsync();
+        }
+        var history = new SqliteHistoricalStore(database.ConnectionString);
+        await history.InitializeAsync();
+        var day = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(-1));
+        var assets = Enumerable.Range(1, assetCount).Select(index => new MarketDataAsset("QA" + index, "Synthetic", "USD", "US", "ETF",
+            new Dictionary<string, string> { ["Bounded"] = "QA" + index }, "TEST", day)).ToArray();
+        var provider = new StubHistoryProvider("Bounded", request =>
+        {
+            Assert.That(request.Assets.Count, Is.LessThanOrEqualTo(20));
+            return request.Assets.Select(asset => Bar(asset.Id, day)).ToArray();
+        });
+        var sync = new MarketHistorySynchronizer(new AdoMarketBarRepository(database.ConnectionString, NullLogger<AdoMarketBarRepository>.Instance),
+            history, assets, [provider], day, NullLogger<MarketHistorySynchronizer>.Instance);
+
+        // Act
+        var result = await sync.SynchronizeAsync(CancellationToken.None);
+        var repeated = await sync.SynchronizeAsync(CancellationToken.None);
+
+        // Assert
+        Assert.That(result.NewlyAddedRows, Is.EqualTo(assetCount));
+        Assert.That(result.NewlyAddedHistoricalRows, Is.EqualTo(assetCount));
+        Assert.That(result.Errors, Is.Empty);
+        Assert.That(repeated.NewlyAddedRows, Is.Zero);
+        Assert.That(provider.CallCount, Is.EqualTo((assetCount + 19) / 20));
+    }
+
+    [Test]
+    public async Task SynchronizeAsync_StartBeforeAdapterPolicy_LoadsSupportedHistoryWithoutCertifyingEarlierScope()
+    {
+        // Arrange
+        await using var database = SqliteTestDatabase.Create("ProviderRequestFloor");
+        await using (var connection = await database.OpenConnectionAsync())
+        {
+            await using var command = connection.CreateCommand();
+            command.CommandText = CreateMarketBarsTableSql;
+            await command.ExecuteNonQueryAsync();
+        }
+        var history = new SqliteHistoricalStore(database.ConnectionString);
+        await history.InitializeAsync();
+        var starts = new List<DateOnly>();
+        using var http = new HttpClient(new SourceHttpResponseHandler(message =>
+        {
+            var query = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(message.RequestUri!.Query);
+            var from = DateOnly.Parse(query["start_date"].ToString());
+            var end = DateOnly.Parse(query["end_date"].ToString());
+            starts.Add(from);
+            var observed = new DateOnly(2020, 1, 2);
+            var values = observed >= from && observed < end
+                ? new[] { new { datetime = "2020-01-02", open = "100", high = "100", low = "100", close = "100", volume = "1" } } : [];
+            return new(System.Net.HttpStatusCode.OK) { Content = new StringContent(System.Text.Json.JsonSerializer.Serialize(new { values })) };
+        }));
+        var asset = new MarketDataAsset("QA", "Synthetic", "USD", "US", "ETF", new Dictionary<string, string> { ["TwelveData"] = "QA" });
+        var sync = new MarketHistorySynchronizer(new AdoMarketBarRepository(database.ConnectionString, NullLogger<AdoMarketBarRepository>.Instance),
+            history, [asset], [new TwelveDataMarketHistoryProvider(http, "fixture")], new(1980, 1, 1), NullLogger<MarketHistorySynchronizer>.Instance);
+
+        // Act
+        var result = await sync.SynchronizeAsync(CancellationToken.None);
+
+        // Assert
+        Assert.That(result.NewlyAddedRows, Is.EqualTo(1));
+        Assert.That(starts, Has.All.GreaterThanOrEqualTo(new DateOnly(1990, 1, 1)));
+        Assert.That(result.Coverage!.Single().RequestedFrom, Is.EqualTo(new DateOnly(1980, 1, 1)));
+        Assert.That(result.Coverage!.Single().IsComplete, Is.False);
+        Assert.That(result.Coverage!.Single().Warnings, Has.Some.Contains("request policy"));
+    }
+
     private static MarketBarInput Bar(string symbol, DateOnly date)
     {
         var timestamp = new DateTimeOffset(date.ToDateTime(new TimeOnly(23, 0)), TimeSpan.Zero);

@@ -239,6 +239,11 @@ internal static class HostServiceRegistration
             .AddCheck<TradingDbHealthCheck>("trading-database")
             .AddCheck<BudgetHealthCheck>("budget");
 
+        if (BusinessApplicationCatalog.Includes(builder.Services, BusinessApplication.Data))
+        {
+            builder.Services.AddHealthChecks().AddCheck<DataStoresHealthCheck>("data-stores");
+        }
+
         RegisterApiServices(builder);
 
         var database = new SqliteStore(settings.DatabasePath)
@@ -473,6 +478,8 @@ internal static class HostServiceRegistration
         builder.Services.AddSingleton(InstrumentCatalogFactory.Create(marketDataAssets, dataHubOptions.InitialHistoryStart));
         builder.Services.TryAddSingleton<IInstrumentCatalogStore>(provider =>
             provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IInstrumentCatalogStore>(PersistenceDomain.Risk));
+        builder.Services.TryAddSingleton<IMarketHistoryProbeStore>(provider =>
+            provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IMarketHistoryProbeStore>(PersistenceDomain.Risk));
         builder.Services.TryAddSingleton<ITradingCalendarStore>(provider =>
             provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<ITradingCalendarStore>(PersistenceDomain.Risk));
         builder.Services.TryAddSingleton<IMarketBarRejectionStore>(provider =>
@@ -487,7 +494,8 @@ internal static class HostServiceRegistration
                 serviceProvider.GetRequiredService<ILogger<MarketHistorySynchronizer>>(),
                 serviceProvider.GetRequiredService<InstrumentCatalogSnapshot>(),
                 serviceProvider.GetRequiredService<ITradingCalendarStore>(),
-                serviceProvider.GetRequiredService<IMarketBarRejectionStore>()));
+                serviceProvider.GetRequiredService<IMarketBarRejectionStore>(),
+                probeStore: serviceProvider.GetRequiredService<IMarketHistoryProbeStore>()));
 
         builder.Services.AddSingleton<IMarketDataProvider>(serviceProvider =>
             new AlphaVantageMarketDataProvider(

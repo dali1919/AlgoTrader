@@ -1,3 +1,4 @@
+using System.Globalization;
 using AlgoTrader.Application.Ports;
 using AlgoTrader.HostV6;
 using AlgoTrader.Infrastructure;
@@ -45,6 +46,10 @@ public sealed class MarketDataController(
         [FromBody] MarketBarInput[] bars,
         CancellationToken cancellationToken)
     {
+        if (bars.Length > 100000)
+        {
+            return Problem(statusCode: StatusCodes.Status413PayloadTooLarge, title: "A market batch cannot exceed 100000 bars.");
+        }
         return Ok(new
         {
             inserted = await marketBars.UpsertAsync(
@@ -56,11 +61,25 @@ public sealed class MarketDataController(
     [HttpGet("market/bars/{symbol}")]
     public async Task<IActionResult> ReadBarsAsync(
         string symbol,
-        [FromQuery] DateTimeOffset from,
-        [FromQuery] DateTimeOffset to,
+        [FromQuery] string from,
+        [FromQuery] string to,
         [FromQuery] int? limit,
         CancellationToken cancellationToken)
     {
-        return Ok(await marketBars.ReadAsync(symbol, from, to, limit ?? 1000, cancellationToken));
+        return Ok(await marketBars.ReadAsync(symbol, ParseBoundary(from), ParseBoundary(to), limit ?? 1000, cancellationToken));
+    }
+    private static DateTimeOffset ParseBoundary(string value)
+    {
+        // A date alone denotes UTC midnight. Intraday timestamps must carry an explicit offset.
+        if (DateOnly.TryParseExact(value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var day))
+        {
+            return new(day.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero);
+        }
+        if (value is not null && System.Text.RegularExpressions.Regex.IsMatch(value, @"T.*(Z|[+-]\d{2}:\d{2})$", System.Text.RegularExpressions.RegexOptions.IgnoreCase)
+            && DateTimeOffset.TryParse(value, CultureInfo.InvariantCulture, DateTimeStyles.None, out var timestamp))
+        {
+            return timestamp.ToUniversalTime();
+        }
+        throw new ArgumentException("Use yyyy-MM-dd (UTC midnight) or an ISO timestamp with an explicit UTC offset.");
     }
 }

@@ -109,9 +109,9 @@ public sealed class HostHttpWorkflowIntegrationTests
             Assert.That(implied.GetProperty("volatility").GetDouble(), Is.EqualTo(0.2).Within(1e-5));
 
             using var invalidRisk = await client.PostAsJsonAsync("/api/quant/risk", new RiskRequest([]));
-            Assert.That(invalidRisk.StatusCode, Is.EqualTo(HttpStatusCode.InternalServerError));
+            Assert.That(invalidRisk.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
             var problem = await invalidRisk.Content.ReadFromJsonAsync<JsonElement>();
-            Assert.That(problem.GetProperty("title").GetString(), Is.EqualTo("Unexpected server error"));
+            Assert.That(problem.GetProperty("title").GetString(), Is.EqualTo("Request rejected"));
             Assert.That(problem.GetProperty("traceId").GetString(), Is.Not.Empty);
             Assert.That(await invalidRisk.Content.ReadAsStringAsync(), Does.Not.Contain("StackTrace"));
 

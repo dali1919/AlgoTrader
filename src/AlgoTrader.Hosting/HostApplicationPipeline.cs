@@ -96,17 +96,24 @@ internal static class HostApplicationPipeline
                 .GetRequiredService<ILoggerFactory>()
                 .CreateLogger("UnhandledException");
 
-            logger.LogError(
+            var status = exception switch
+            {
+                ArgumentException => StatusCodes.Status400BadRequest,
+                AlgoTrader.Application.OperationInProgressException => StatusCodes.Status409Conflict,
+                AlgoTrader.Domain.ContentReadLimitExceededException => StatusCodes.Status413PayloadTooLarge,
+                _ => StatusCodes.Status500InternalServerError
+            };
+            logger.Log(status == StatusCodes.Status500InternalServerError ? LogLevel.Error : LogLevel.Warning,
                 exception,
                 "Unhandled request error {TraceId}",
                 context.TraceIdentifier);
 
-            context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+            context.Response.StatusCode = status;
 
             var problem = Results.Problem(
-                title: "Unexpected server error",
-                detail: "See server logs with trace identifier",
-                statusCode: StatusCodes.Status500InternalServerError,
+                title: status == 500 ? "Unexpected server error" : "Request rejected",
+                detail: status == 500 ? "See server logs with trace identifier" : exception?.Message,
+                statusCode: status,
                 extensions: new Dictionary<string, object?>
                 {
                     ["traceId"] = context.TraceIdentifier

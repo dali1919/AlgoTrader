@@ -19,6 +19,9 @@ internal static class SqliteHistoricalStatements
             close REAL NOT NULL CHECK(close > 0),
             provider TEXT NOT NULL DEFAULT 'Unknown',
             PRIMARY KEY(symbol, ts));
+        CREATE TABLE IF NOT EXISTS historical_bar_quarantine(
+            payload_json TEXT NOT NULL, reason TEXT NOT NULL, observed_at TEXT NOT NULL,
+            PRIMARY KEY(payload_json, reason));
         CREATE TABLE IF NOT EXISTS historical_contexts(
             event_id TEXT PRIMARY KEY,
             inflation REAL,

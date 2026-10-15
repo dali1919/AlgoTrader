@@ -13,8 +13,12 @@ public sealed class MarketHistorySynchronizer(
     IEnumerable<IMarketHistoryProvider> providers,
     DateOnly initialHistoryStart,
     ILogger<MarketHistorySynchronizer> logger,
-    InstrumentCatalogSnapshot? catalog = null)
+    InstrumentCatalogSnapshot? catalog = null,
+    ITradingCalendarStore? calendarStore = null,
+    IMarketBarRejectionStore? rejectionStore = null,
+    TimeProvider? clock = null)
 {
+    private readonly TimeProvider _clock = clock ?? TimeProvider.System;
     private static readonly TimeSpan FreshnessWindow = TimeSpan.FromDays(4);
     private readonly IMarketHistoryProvider[] _providers = providers.ToArray();
     private readonly SemaphoreSlim _syncGate = new(1, 1);
@@ -28,8 +32,9 @@ public sealed class MarketHistorySynchronizer(
 
         try
         {
-            var targetDate = DateOnly.FromDateTime(DateTime.UtcNow.Date.AddDays(-1));
-            var symbolIds = assets.Select(asset => asset.Id).ToArray();
+            var targetDate = DateOnly.FromDateTime(_clock.GetUtcNow().UtcDateTime.AddDays(-1));
+            var quarantinedBars = await QuarantineExistingAsync(targetDate, cancellationToken);
+            var reconciled = await ReconcileHistoricalAsync(targetDate, cancellationToken);
             var coverageState = await ReadCoverageAsync(targetDate, cancellationToken);
             var coverage = coverageState.Boundaries;
             var coverageReport = coverageState.Coverage;
@@ -39,14 +44,14 @@ public sealed class MarketHistorySynchronizer(
 
             if (pendingAssets.Count == 0)
             {
-                return new MarketHistorySyncResult(0, 0, 0, [], [], coverageReport);
+                return new MarketHistorySyncResult(0, 0, reconciled.Added, [], [], coverageReport, reconciled.Repaired, quarantinedBars);
             }
 
             var providersUsed = new List<string>();
             var errors = new List<string>();
             var processedBars = 0;
             var newlyAddedRows = 0;
-            var newlyAddedHistoricalRows = 0;
+            var newlyAddedHistoricalRows = reconciled.Added;
 
             foreach (var provider in _providers)
             {
@@ -66,17 +71,24 @@ public sealed class MarketHistorySynchronizer(
 
                 try
                 {
+                    var calendars = new Dictionary<string, TradingCalendarSnapshot?>();
+                    foreach (var asset in mappedAssets)
+                    {
+                        calendars[asset.Id] = await ReadCalendarAsync(asset, targetDate, cancellationToken);
+                    }
+                    var calendarSessions = calendars.ToDictionary(entry => entry.Key,
+                        entry => entry.Value?.Days.Where(day => day.CloseUtc is { } close && close <= _clock.GetUtcNow())
+                            .Select(day => day.Date).ToHashSet());
                     var earliestRequiredDate = mappedAssets
                         .Select(asset => GetRequiredStart(asset, coverage, coverageReport))
                         .Min();
-                    var requests = catalog is null
+                    var sourceRequests = catalog is null
                         ? new[] { new MarketHistoryRequest(mappedAssets, earliestRequiredDate, targetDate) }
                         : CatalogMarketHistoryRequests.Create(catalog, mappedAssets, provider.Name, earliestRequiredDate, targetDate);
-                    var acceptedBars = new List<MarketBarInput>();
-                    foreach (var request in requests)
+                    foreach (var request in sourceRequests.SelectMany(SplitRequest))
                     {
                         var response = await provider.GetDailyBarsAsync(request, cancellationToken);
-                        acceptedBars.AddRange(response.Where(bar => request.Assets.Any(asset =>
+                        var acceptedBars = response.Where(bar => request.Assets.Any(asset =>
                             string.Equals(asset.Id, bar.Symbol, StringComparison.OrdinalIgnoreCase))
                             && DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime) >= request.From
                             && DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime) <= request.To)
@@ -90,18 +102,35 @@ public sealed class MarketHistorySynchronizer(
                                     SourceProviderSymbol = catalog is null ? null : asset.ProviderSymbols[provider.Name],
                                     CatalogVersionId = catalog?.Id
                                 };
-                            }));
-                    }
-
-                    var accepted = acceptedBars.ToArray();
-
-                    if (accepted.Length > 0)
-                    {
-                        var persisted = await PersistMissingAsync(accepted, cancellationToken);
-                        processedBars += accepted.Length;
-                        newlyAddedRows += persisted.MarketRows;
-                        newlyAddedHistoricalRows += persisted.HistoricalRows;
-                        providersUsed.Add(provider.Name);
+                            }).ToArray();
+                        var accepted = new List<MarketBarInput>();
+                        foreach (var bar in acceptedBars)
+                        {
+                            var asset = request.Assets.Single(item => string.Equals(item.Id, bar.Symbol, StringComparison.OrdinalIgnoreCase));
+                            var calendar = calendars[asset.Id];
+                            var date = DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime);
+                            if (calendar is not null && !calendarSessions[asset.Id]!.Contains(date))
+                            {
+                                if (rejectionStore is null)
+                                {
+                                    throw new InvalidOperationException("A durable quarantine store is required to reject off-calendar bars.");
+                                }
+                                await rejectionStore.SaveAsync(new(bar, "OutsideReferenceSession:" + calendar.Id, _clock.GetUtcNow()), cancellationToken);
+                                quarantinedBars++;
+                                continue;
+                            }
+                            accepted.Add(bar);
+                        }
+                        if (accepted.Count > 0)
+                        {
+                            // Commit each bounded window so a later network failure does not lose earlier progress.
+                            processedBars += accepted.Count;
+                            providersUsed.Add(provider.Name);
+                            await PersistMissingAsync(accepted,
+                                count => newlyAddedRows += count,
+                                count => newlyAddedHistoricalRows += count,
+                                cancellationToken);
+                        }
                     }
 
                     coverageState = await ReadCoverageAsync(targetDate, cancellationToken);
@@ -142,7 +171,9 @@ public sealed class MarketHistorySynchronizer(
                 newlyAddedHistoricalRows,
                 providersUsed.Distinct(StringComparer.OrdinalIgnoreCase).ToArray(),
                 errors.ToArray(),
-                coverageReport);
+                coverageReport,
+                reconciled.Repaired,
+                quarantinedBars);
         }
         finally
         {
@@ -163,13 +194,44 @@ public sealed class MarketHistorySynchronizer(
             initialHistoryStart,
             targetDate,
             cancellationToken);
+        var referenceCalendars = new Dictionary<string, HashSet<DateOnly>>(StringComparer.OrdinalIgnoreCase);
+        foreach (var asset in assets)
+        {
+            var calendar = await ReadCalendarAsync(asset, targetDate, cancellationToken);
+            if (calendar is not null)
+            {
+                referenceCalendars[asset.TradingCalendarId] = calendar.Days
+                    .Where(day => day.CloseUtc is { } close && close <= _clock.GetUtcNow())
+                    .Select(day => day.Date).ToHashSet();
+            }
+        }
         var coverage = MarketCoverageEvaluator.Evaluate(
             assets,
             sessionDates,
             boundaries,
             initialHistoryStart,
-            targetDate);
-
+            targetDate,
+            referenceCalendars);
+        for (var index = 0; index < coverage.Length; index++)
+        {
+            var item = coverage[index];
+            var riskBars = await ReadRiskAsync(item.Symbol, targetDate, cancellationToken);
+            var historical = (await historicalStore.BarsAsync(item.Symbol, EndOfDay(targetDate).AddTicks(1), cancellationToken))
+                .Where(bar => DateOnly.FromDateTime(bar.Timestamp.UtcDateTime) >= item.RequestedFrom).ToArray();
+            var riskDates = riskBars.Select(bar => DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime)).ToHashSet();
+            var missingRisk = historical.Select(bar => DateOnly.FromDateTime(bar.Timestamp.UtcDateTime))
+                .Where(date => !riskDates.Contains(date)).Distinct().Order().ToArray();
+            var historicalByTimestamp = historical.ToDictionary(bar => bar.Timestamp);
+            var reconciled = missingRisk.Length == 0 && riskBars.Count == historical.Length && riskBars.All(bar => historicalByTimestamp.TryGetValue(bar.TimestampUtc, out var history)
+                && history.Close == bar.Close && history.Provider == bar.Provider);
+            coverage[index] = item with
+            {
+                ProjectionMissingSessions = missingRisk,
+                ProjectionsReconciled = reconciled,
+                IsComplete = item.IsComplete && reconciled,
+                Warnings = reconciled ? item.Warnings : [.. item.Warnings, "Risk and historical projections are not reconciled."]
+            };
+        }
         return (boundaries, coverage);
     }
 
@@ -179,6 +241,11 @@ public sealed class MarketHistorySynchronizer(
         IReadOnlyList<MarketAssetCoverage> coverage,
         DateOnly targetDate)
     {
+        var verified = coverage.FirstOrDefault(item => string.Equals(item.Symbol, assetId, StringComparison.OrdinalIgnoreCase));
+        if (verified is { HasReferenceCalendar: true, IsComplete: true })
+        {
+            return false;
+        }
         if (!boundaries.TryGetValue(assetId, out var value)
             || value.FirstDate is null
             || value.LastDate is null)
@@ -188,13 +255,19 @@ public sealed class MarketHistorySynchronizer(
 
         var assetCoverage = coverage.FirstOrDefault(item =>
             string.Equals(item.Symbol, assetId, StringComparison.OrdinalIgnoreCase));
-        if (assetCoverage is null || !assetCoverage.IsComplete)
+        if (assetCoverage is null || !assetCoverage.ProjectionsReconciled || assetCoverage.MissingSessions.Length > 0
+            || assetCoverage.HasReferenceCalendar && !assetCoverage.IsComplete
+            || value.FirstDate.Value.DayNumber - assetCoverage.RequestedFrom.DayNumber > 7)
         {
             return true;
         }
+        if (assetCoverage.HasReferenceCalendar)
+        {
+            return false;
+        }
 
         var latestUtc = value.LastDate.Value.ToDateTime(TimeOnly.MaxValue, DateTimeKind.Utc);
-        return DateTime.UtcNow - latestUtc > FreshnessWindow && value.LastDate.Value < targetDate;
+        return _clock.GetUtcNow().UtcDateTime - latestUtc > FreshnessWindow && value.LastDate.Value < targetDate;
     }
 
     private DateOnly GetRequiredStart(
@@ -204,16 +277,22 @@ public sealed class MarketHistorySynchronizer(
     {
         var assetCoverage = coverage.FirstOrDefault(item =>
             string.Equals(item.Symbol, asset.Id, StringComparison.OrdinalIgnoreCase));
-        if (assetCoverage is not null && assetCoverage.MissingSessions.Length > 0)
-        {
-            return assetCoverage.MissingSessions[0];
-        }
-
         var requestedStart = asset.HistoryAvailableFrom is { } historyStart &&
             historyStart > initialHistoryStart
                 ? historyStart
                 : initialHistoryStart;
-        if (assetCoverage is { IsComplete: false } ||
+        if (boundaries.TryGetValue(asset.Id, out var existing) && existing.FirstDate is { } first
+            && first.DayNumber - requestedStart.DayNumber > 7)
+        {
+            return requestedStart;
+        }
+        var missing = assetCoverage is null ? [] : assetCoverage.MissingSessions
+            .Concat(assetCoverage.ProjectionMissingSessions ?? []).Order().ToArray();
+        if (missing.Length > 0)
+        {
+            return missing[0];
+        }
+        if (assetCoverage is { HasReferenceCalendar: true, IsComplete: false } ||
             !boundaries.TryGetValue(asset.Id, out var value) ||
             value.FirstDate is null ||
             value.LastDate is null)
@@ -223,6 +302,96 @@ public sealed class MarketHistorySynchronizer(
 
         var overlapStart = value.LastDate.Value.AddDays(-5);
         return overlapStart < requestedStart ? requestedStart : overlapStart;
+    }
+
+    private static DateTimeOffset EndOfDay(DateOnly day) =>
+        new(day.ToDateTime(TimeOnly.MaxValue), TimeSpan.Zero);
+
+    private Task<TradingCalendarSnapshot?> ReadCalendarAsync(MarketDataAsset asset, DateOnly targetDate, CancellationToken cancellationToken)
+    {
+        return calendarStore?.GetCoveringAsync(asset.TradingCalendarId, initialHistoryStart, targetDate, cancellationToken)
+            ?? Task.FromResult<TradingCalendarSnapshot?>(null);
+    }
+
+    private async Task<IReadOnlyList<MarketBarInput>> ReadRiskAsync(string symbol, DateOnly targetDate, CancellationToken cancellationToken)
+    {
+        var bars = await marketRepository.ReadAsync(symbol,
+            new(initialHistoryStart.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero), EndOfDay(targetDate), 100000, cancellationToken);
+        if (bars.Count == 100000)
+        {
+            throw new InvalidDataException("Risk reconciliation exceeds the daily-bar profile; coverage cannot be certified.");
+        }
+        return bars;
+    }
+
+    private async Task<int> QuarantineExistingAsync(DateOnly targetDate, CancellationToken cancellationToken)
+    {
+        var rejected = 0;
+        foreach (var asset in assets)
+        {
+            var calendar = await ReadCalendarAsync(asset, targetDate, cancellationToken);
+            if (calendar is null)
+            {
+                continue;
+            }
+            var sessions = calendar.Days.Where(day => day.CloseUtc is { } close && close <= _clock.GetUtcNow())
+                .Select(day => day.Date).ToHashSet();
+            var risk = await ReadRiskAsync(asset.Id, targetDate, cancellationToken);
+            var invalid = risk.Where(bar => !sessions.Contains(DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime))).ToArray();
+            if (invalid.Length > 0 && rejectionStore is null)
+            {
+                throw new InvalidOperationException("A durable quarantine store is required to reject existing off-calendar bars.");
+            }
+            foreach (var bar in invalid)
+            {
+                await rejectionStore!.SaveAsync(new(bar, "OutsideReferenceSession:" + calendar.Id, _clock.GetUtcNow()), cancellationToken);
+                rejected++;
+            }
+            // Historical quarantine is independently retryable if the process stops after the Risk commit.
+            var historical = await historicalStore.BarsAsync(asset.Id, EndOfDay(targetDate).AddTicks(1), cancellationToken);
+            var invalidHistorical = historical.Where(bar => DateOnly.FromDateTime(bar.Timestamp.UtcDateTime) >= initialHistoryStart
+                && !sessions.Contains(DateOnly.FromDateTime(bar.Timestamp.UtcDateTime))).ToArray();
+            if (invalidHistorical.Length > 0)
+            {
+                await historicalStore.QuarantineBarsAsync(invalidHistorical, "OutsideReferenceSession:" + calendar.Id, cancellationToken);
+            }
+        }
+        return rejected;
+    }
+
+    private async Task<(int Added, int Repaired)> ReconcileHistoricalAsync(DateOnly targetDate, CancellationToken cancellationToken)
+    {
+        var added = 0;
+        var repaired = 0;
+        foreach (var asset in assets)
+        {
+            var risk = await ReadRiskAsync(asset.Id, targetDate, cancellationToken);
+            var history = (await historicalStore.BarsAsync(asset.Id, EndOfDay(targetDate).AddTicks(1), cancellationToken))
+                .ToDictionary(bar => bar.Timestamp);
+            var missing = risk.Where(bar => !history.ContainsKey(bar.TimestampUtc)).Select(ToHistoricalBar).ToArray();
+            added += await historicalStore.InsertMissingBarsAsync(missing, cancellationToken);
+            var changed = risk.Where(bar => history.TryGetValue(bar.TimestampUtc, out var prior)
+                && (prior.Close != bar.Close || prior.Provider != bar.Provider)).Select(ToHistoricalBar).ToArray();
+            await historicalStore.UpsertBarsAsync(changed, cancellationToken);
+            repaired += missing.Length + changed.Length;
+        }
+        return (added, repaired);
+    }
+
+    private static IEnumerable<MarketHistoryRequest> SplitRequest(MarketHistoryRequest request)
+    {
+        // A daily series cannot exceed 3,650 rows in this calendar-day window, below the 5,000-row provider cap.
+        var from = request.From;
+        while (from <= request.To)
+        {
+            var to = request.To.DayNumber - from.DayNumber >= 3650 ? from.AddDays(3649) : request.To;
+            yield return request with { From = from, To = to };
+            if (to == request.To)
+            {
+                yield break;
+            }
+            from = to.AddDays(1);
+        }
     }
 
     public async Task<MarketHistoryClearResult> ClearAsync(CancellationToken cancellationToken)
@@ -244,25 +413,24 @@ public sealed class MarketHistorySynchronizer(
         }
     }
 
-    private async Task<(int MarketRows, int HistoricalRows)> PersistMissingAsync(
+    private async Task PersistMissingAsync(
         IReadOnlyList<MarketBarInput> bars,
+        Action<int> recordMarketRows,
+        Action<int> recordHistoricalRows,
         CancellationToken cancellationToken)
     {
-        var marketRows = 0;
-        var historicalRows = 0;
 
         foreach (var batch in bars.Chunk(2_000))
         {
             var dailyBars = batch
                 .Select(NormalizeDailyBarTimestamp)
                 .ToArray();
-            marketRows += await marketRepository.InsertMissingAsync(dailyBars, cancellationToken);
-            historicalRows += await historicalStore.InsertMissingBarsAsync(
+            recordMarketRows(await marketRepository.InsertMissingAsync(dailyBars, cancellationToken));
+            recordHistoricalRows(await historicalStore.InsertMissingBarsAsync(
                 dailyBars.Select(ToHistoricalBar),
-                cancellationToken);
+                cancellationToken));
         }
 
-        return (marketRows, historicalRows);
     }
 
     private static HistoricalBar ToHistoricalBar(MarketBarInput bar)

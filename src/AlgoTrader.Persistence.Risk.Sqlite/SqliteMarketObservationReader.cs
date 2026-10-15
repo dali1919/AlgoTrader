@@ -18,7 +18,7 @@ public sealed class SqliteMarketObservationReader(string connectionString) : IMa
         await using var db = new SqliteConnection(connectionString);
         await db.OpenAsync(cancellationToken);
         await using var command = db.CreateCommand();
-        command.CommandText = "SELECT id,payload_json,data_hash,captured_ticks FROM market_bar_revisions WHERE symbol=$symbol AND bar_ticks BETWEEN $from AND $at AND ($strict=0 OR captured_ticks<=$at) ORDER BY sequence LIMIT 100001";
+        command.CommandText = "SELECT id,payload_json,data_hash,captured_ticks FROM market_bar_revisions r WHERE symbol=$symbol AND bar_ticks BETWEEN $from AND $at AND ($strict=0 OR captured_ticks<=$at) AND NOT EXISTS (SELECT 1 FROM market_bar_quarantine q WHERE q.symbol=r.symbol AND q.bar_ticks=r.bar_ticks AND ($strict=0 OR q.observed_ticks<=$at)) ORDER BY sequence LIMIT 100001";
         command.Parameters.AddWithValue("$symbol", symbol.ToUpperInvariant());
         command.Parameters.AddWithValue("$from", fromUtc.UtcTicks);
         command.Parameters.AddWithValue("$at", asOfUtc.UtcTicks);

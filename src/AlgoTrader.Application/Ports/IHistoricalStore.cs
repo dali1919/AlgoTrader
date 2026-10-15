@@ -18,6 +18,8 @@ public interface IHistoricalStore
         IEnumerable<HistoricalBar> bars,
         CancellationToken cancellationToken = default);
 
+    Task<int> QuarantineBarsAsync(IEnumerable<HistoricalBar> bars, string reason, CancellationToken cancellationToken = default);
+
     Task<int> DeleteAllBarsAsync(CancellationToken cancellationToken = default);
 
     Task UpsertContextAsync(

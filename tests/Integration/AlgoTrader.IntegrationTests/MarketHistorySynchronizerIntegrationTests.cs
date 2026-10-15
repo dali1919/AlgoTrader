@@ -80,7 +80,8 @@ public sealed class MarketHistorySynchronizerIntegrationTests
         Assert.That(result.NewlyAddedHistoricalRows, Is.EqualTo(1));
         Assert.That(result.ProvidersUsed, Is.EqualTo(new[] { "Backup" }));
         Assert.That(result.Errors, Has.Some.Contains("Primary: temporary outage"));
-        Assert.That(result.Coverage!.Single().IsComplete, Is.True);
+        Assert.That(result.Coverage!.Single().IsComplete, Is.False);
+        Assert.That(result.CoverageStatus, Is.EqualTo("partial"));
         Assert.That(marketBars, Has.Count.EqualTo(1));
         Assert.That(marketBars[0].Provider, Is.EqualTo("Backup"));
         Assert.That(historicalBars, Has.Count.EqualTo(1));

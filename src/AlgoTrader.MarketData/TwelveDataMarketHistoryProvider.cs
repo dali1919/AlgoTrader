@@ -35,6 +35,7 @@ public sealed class TwelveDataMarketHistoryProvider(HttpClient http, string apiK
             {
                 ["symbol"] = string.Join(",", symbols),
                 ["interval"] = "1day",
+                ["outputsize"] = "5000",
                 ["start_date"] = request.From.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
                 ["end_date"] = request.To.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
                 ["adjust"] = "all",

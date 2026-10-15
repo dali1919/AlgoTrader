@@ -16,6 +16,7 @@ internal sealed class MarketRevisionJournal(string connectionString)
         {
             if (!_initialized)
             {
+                await new SqliteMarketBarRejectionStore(connectionString).InitializeAsync(cancellationToken);
                 await new SqliteInstrumentCatalogStore(connectionString).InitializeAsync(cancellationToken);
                 await SqliteDataModelMigration.ApplyAsync(connectionString, "market-revisions", 1,
                     MarketRevisionSql.SchemaSql, cancellationToken);

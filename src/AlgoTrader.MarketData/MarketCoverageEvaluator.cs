@@ -119,7 +119,7 @@ public static class MarketCoverageEvaluator
             var startIsCovered = hasReferenceCalendar || boundary?.FirstDate is not null &&
                 (expectedSessions.Length == 0 ||
                     expectedSessions[0].DayNumber - expectedFrom.DayNumber <= MaximumInitialHistoryDelayDays);
-            var isComplete = (expectedSessions.Length > 0 || hasReferenceCalendar) &&
+            var isComplete = hasReferenceCalendar &&
                 startIsCovered &&
                 (boundary?.LastDate is not null || expectedSessions.Length == 0) &&
                 missingSessions.Length == 0 && unexpectedSessions.Length == 0;

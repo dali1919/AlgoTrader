@@ -17,6 +17,40 @@ namespace AlgoTrader.IntegrationTests;
 
 public sealed class CommonCrawlWorkflowIntegrationTests
 {
+    [TestCase("before-minimum")]
+    [TestCase("future")]
+    [TestCase("reversed")]
+    [TestCase("too-many-days")]
+    [TestCase("zero-days")]
+    [TestCase("oversized-days")]
+    [TestCase("zero-rows")]
+    [TestCase("oversized-rows")]
+    public async Task ImportGdeltDailyAsync_InvalidBounds_ReturnsBadRequest(string failure)
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(CommonCrawlWorkflowIntegrationTests));
+        using var http = new HttpClient();
+        var documents = new SqliteDocumentCollectionStore(database.ConnectionString);
+        var adapter = new HistoricalDocumentAdapters(http, documents, NullLogger<HistoricalDocumentAdapters>.Instance);
+        var reader = new CommonCrawlWarcReader(http, documents, NullLogger<CommonCrawlWarcReader>.Instance);
+        var controller = new ArchiveController(new ResearchArchive(database.ConnectionString), adapter, reader);
+
+        var request = failure switch
+        {
+            "future" => new ArchiveImportRequest(DateOnly.FromDateTime(DateTime.UtcNow.AddDays(2)), DateOnly.FromDateTime(DateTime.UtcNow.AddDays(2))),
+            "reversed" => new(new(2020, 1, 2), new(2020, 1, 1)),
+            "too-many-days" => new(new(2020, 1, 1), new(2020, 1, 8)),
+            "zero-days" => new(new(2020, 1, 1), new(2020, 1, 1), MaxDays: 0),
+            "oversized-days" => new(new(2020, 1, 1), new(2020, 1, 1), MaxDays: 32),
+            "zero-rows" => new(new(2020, 1, 1), new(2020, 1, 1), MaxRowsPerDay: 0),
+            "oversized-rows" => new(new(2020, 1, 1), new(2020, 1, 1), MaxRowsPerDay: 100001),
+            _ => new(new(2012, 1, 1), new(2012, 1, 1))
+        };
+        var result = await controller.ImportGdeltDailyAsync(request, CancellationToken.None);
+
+        Assert.That(result, Is.InstanceOf<BadRequestObjectResult>());
+        Assert.That(await controller.ImportCommonCrawlAsync(new(MaxCaptures: 0), CancellationToken.None), Is.InstanceOf<BadRequestObjectResult>());
+    }
+
     [TestCase("target")]
     [TestCase("date")]
     [TestCase("missing")]
@@ -81,6 +115,9 @@ public sealed class CommonCrawlWorkflowIntegrationTests
             .ReplayAsync(new(item.Id, "output-recovery"), CancellationToken.None);
 
         Assert.That(replayed.Quarantined, Is.Zero);
+        var afterReplay = await reader.ImportAsync(new(), CancellationToken.None);
+        Assert.That(afterReplay.Remaining, Is.Zero, "Successful raw replay must acknowledge the durable queue");
+        Assert.That(afterReplay.Examined, Is.Zero);
         command.CommandText = "SELECT COUNT(*) FROM historical_documents";
         Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(1));
         command.CommandText = "PRAGMA foreign_key_check";
@@ -131,11 +168,11 @@ public sealed class CommonCrawlWorkflowIntegrationTests
         {
             await using var command = db.CreateCommand();
             command.CommandText = "SELECT COUNT(*) FROM document_fetch_captures";
-            Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(2));
+            Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(1));
             command.CommandText = "SELECT COUNT(*) FROM document_ingestion_outputs";
-            Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(2));
+            Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(1));
         }
-        handler.Protected().Verify("SendAsync", Times.Exactly(2),
+        handler.Protected().Verify("SendAsync", Times.Once(),
             ItExpr.Is<HttpRequestMessage>(request => request.RequestUri!.Host == "data.commoncrawl.org"
                 && request.Headers.Range!.Ranges.Single().From == CaptureOffset
                 && request.Headers.Range.Ranges.Single().To == CaptureOffset + payload.Length - 1),
@@ -148,7 +185,35 @@ public sealed class CommonCrawlWorkflowIntegrationTests
         Assert.That(replayed.Quarantined, Is.Zero);
         Assert.That(await adapters.ReadDocumentsAsync(CapturedAt, 10, CancellationToken.None), Has.Length.EqualTo(1));
         Assert.That((await ingestion.ReadItemsAsync(replayed.Id, false, 10, CancellationToken.None)).Single().CaptureId, Is.EqualTo(item.CaptureId));
-        handler.Protected().Verify("SendAsync", Times.Exactly(2), ItExpr.IsAny<HttpRequestMessage>(), ItExpr.IsAny<CancellationToken>());
+        handler.Protected().Verify("SendAsync", Times.Once(), ItExpr.IsAny<HttpRequestMessage>(), ItExpr.IsAny<CancellationToken>());
+    }
+
+    [Test]
+    public async Task ImportAsync_MultipleBatchesAcrossRestart_FailedCaptureDoesNotStarveTheNextCapture()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(CommonCrawlWorkflowIntegrationTests));
+        var handler = new Mock<HttpMessageHandler>();
+        var payload = CompressHtml("<p>" + new string('x', 200) + "</p>");
+        SetResponse(handler, payload, payload.Length, HttpStatusCode.PartialContent);
+        using var http = new HttpClient(handler.Object);
+        await new SqliteDocumentCollectionStore(database.ConnectionString).InitializeAsync(CancellationToken.None);
+        await InsertCaptureAsync(database, payload.Length, "https://example.org/0-invalid", "crawl-data/../invalid.warc.gz");
+        await InsertCaptureAsync(database, payload.Length);
+        var firstReader = new CommonCrawlWarcReader(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<CommonCrawlWarcReader>.Instance);
+
+        var failed = await firstReader.ImportAsync(new(MaxCaptures: 1), CancellationToken.None);
+        var restartedReader = new CommonCrawlWarcReader(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<CommonCrawlWarcReader>.Instance);
+        var next = await restartedReader.ImportAsync(new(MaxCaptures: 1), CancellationToken.None);
+        var repeated = await restartedReader.ImportAsync(new(MaxCaptures: 1), CancellationToken.None);
+
+        Assert.That(failed.Errors, Has.Length.EqualTo(1));
+        Assert.That(failed.HasMore, Is.True);
+        Assert.That(next.Imported, Is.EqualTo(1));
+        Assert.That(next.Remaining, Is.EqualTo(1), "The unresolved failure must remain visible");
+        Assert.That(next.UsabilityStatus, Is.EqualTo("partial"));
+        Assert.That(repeated.Examined, Is.Zero);
+        Assert.That(repeated.RetrievalStatus, Is.EqualTo("partial"));
+        handler.Protected().Verify("SendAsync", Times.Once(), ItExpr.IsAny<HttpRequestMessage>(), ItExpr.IsAny<CancellationToken>());
     }
 
     [TestCase("ignored-range")]

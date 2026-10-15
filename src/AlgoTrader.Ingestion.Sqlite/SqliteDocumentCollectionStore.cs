@@ -10,6 +10,7 @@ namespace AlgoTrader.HostV6;
 public sealed class SqliteDocumentCollectionStore(string connection, DocumentTextStorageOptions? textStorageOptions = null,
     bool initializeNewsSources = true) : IDocumentCollectionStore
 {
+    public IArchiveProgressStore Progress { get; } = new SqliteArchiveProgressStore(connection);
     public AlgoTrader.Persistence.IAnalysisInputVerifier InputVerifier { get; } = new SqliteAnalysisInputVerifier(connection);
     public ISecReportPersistence SecReports { get; } = new SqliteSecReportPersistence(connection, textStorageOptions);
     public IDocumentEvidenceReader Evidence { get; } = new SqliteDocumentEvidenceReader(connection);
@@ -23,6 +24,7 @@ public sealed class SqliteDocumentCollectionStore(string connection, DocumentTex
     public async Task InitializeAsync(CancellationToken cancellationToken)
     {
         await SqliteDocumentCollectionSchema.InitializeAsync(connection, cancellationToken);
+        await new SqliteArchiveProgressStore(connection).InitializeAsync(cancellationToken);
         if (initializeNewsSources)
         {
             await new SqliteNewsSourceStore(connection).InitializeAsync(cancellationToken);

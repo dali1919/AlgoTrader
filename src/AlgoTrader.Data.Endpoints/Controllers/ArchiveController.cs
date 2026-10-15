@@ -31,7 +31,17 @@ public sealed class ArchiveController(
         [FromBody] ArchiveImportRequest request,
         CancellationToken cancellationToken)
     {
-        return Ok(await adapter.ImportGdeltDailyAsync(request, cancellationToken));
+        try
+        {
+            return Ok(await adapter.ImportGdeltDailyAsync(request, cancellationToken));
+        }
+        catch (ArgumentException exception)
+        {
+            return BadRequest(new
+            {
+                error = exception.Message
+            });
+        }
     }
 
     [HttpPost("commoncrawl/lookup")]
@@ -69,6 +79,16 @@ public sealed class ArchiveController(
         [FromBody] CrawlExtractRequest request,
         CancellationToken cancellationToken)
     {
-        return Ok(await reader.ImportAsync(request, cancellationToken));
+        try
+        {
+            return Ok(await reader.ImportAsync(request, cancellationToken));
+        }
+        catch (ArgumentException exception)
+        {
+            return BadRequest(new
+            {
+                error = exception.Message
+            });
+        }
     }
 }

@@ -56,7 +56,7 @@ public sealed class DocumentIngestionWorkflowTests
         await adapter.ImportGdeltDailyAsync(new(new(2020, 1, 2), new(2020, 1, 2)), CancellationToken.None);
         handler.Payload = CreateArchive(1, "Changed actor");
 
-        var conflicting = await adapter.ImportGdeltDailyAsync(new(new(2020, 1, 2), new(2020, 1, 2)), CancellationToken.None);
+        var conflicting = await adapter.ImportGdeltDailyAsync(new(new(2020, 1, 2), new(2020, 1, 2), RefreshArchive: true), CancellationToken.None);
 
         Assert.That(conflicting.Imported, Is.Zero);
         Assert.That(conflicting.Skipped, Is.EqualTo(1));

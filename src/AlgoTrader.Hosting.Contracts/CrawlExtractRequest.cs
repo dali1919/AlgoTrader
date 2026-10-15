@@ -1,10 +1,4 @@
-using System.IO.Compression;
-using System.Net;
-using System.Net.Http.Headers;
-using System.Text;
-using System.Text.RegularExpressions;
-using AlgoTrader.Prediction;
-
 namespace AlgoTrader.HostV6;
 
-public sealed record CrawlExtractRequest(int MaxCaptures = 20, int MaxTextCharacters = 40000);
+/// <param name="MaxTextCharacters">Legacy validation-only parameter. Extraction and persistence preserve full text.</param>
+public sealed record CrawlExtractRequest(int MaxCaptures = 20, int MaxTextCharacters = 40000, bool RetryFailures = false);

@@ -23,12 +23,23 @@ public sealed class CommonCrawlWarcReader(HttpClient http, IDocumentCollectionSt
         {
             throw new ArgumentOutOfRangeException(nameof(request));
         }
-        var captures = await documents.ReadCrawlCapturesAsync(request.MaxCaptures, cancellationToken);
+        if (request.RetryFailures)
+        {
+            await documents.Progress.RetryExhaustedCapturesAsync(ExtractorVersion, cancellationToken);
+        }
         var runId = await _ingestion.BeginRunAsync("commoncrawl", "extract", JsonSerializer.Serialize(request), cancellationToken);
         var errors = new List<string>();
-        int imported = 0, skipped = 0;
-        foreach (var capture in captures)
+        int imported = 0, skipped = 0, examined = 0;
+        for (var index = 0; index < request.MaxCaptures; index++)
         {
+            var lease = Guid.NewGuid().ToString("N");
+            var capture = await documents.Progress.ClaimCaptureAsync(ExtractorVersion, lease, cancellationToken);
+            if (capture is null)
+            {
+                break;
+            }
+            examined++;
+            var success = false;
             cancellationToken.ThrowIfCancellationRequested();
             DocumentArchiveInput? input = null;
             try
@@ -40,6 +51,7 @@ public sealed class CommonCrawlWarcReader(HttpClient http, IDocumentCollectionSt
                 var result = await ProcessAsync(input, request.MaxTextCharacters, cancellationToken);
                 imported += result.Imported;
                 skipped += result.Skipped;
+                success = result.Skipped == 0;
             }
             catch (Exception exception) when (exception is not OperationCanceledException)
             {
@@ -56,9 +68,20 @@ public sealed class CommonCrawlWarcReader(HttpClient http, IDocumentCollectionSt
                 logger.LogWarning(exception, "WARC extraction failed for {Url}", capture.Url);
                 errors.Add(capture.Url + ": " + exception.GetType().Name);
             }
+            finally
+            {
+                await documents.Progress.CompleteCaptureAsync(capture, ExtractorVersion, lease, success, CancellationToken.None);
+            }
         }
         await _ingestion.FinishRunAsync(runId, cancellationToken);
-        return new(captures.Length, imported, skipped, errors.ToArray(), runId);
+        var remaining = await documents.Progress.CountUnfinishedCapturesAsync(ExtractorVersion, cancellationToken);
+        var retrieval = remaining > 0 ? "partial" : "complete";
+        if (remaining == 0 && examined == 0)
+        {
+            retrieval = "empty";
+        }
+        return new(examined, imported, skipped, errors.ToArray(), runId, remaining, retrieval, remaining == 0 && errors.Count == 0 && skipped == 0 ? "complete" : "partial",
+            await documents.Progress.CountExhaustedCapturesAsync(ExtractorVersion, cancellationToken));
     }
 
     internal async Task<CrawlExtractResult> ProcessAsync(DocumentArchiveInput input, int maxTextCharacters, CancellationToken cancellationToken)

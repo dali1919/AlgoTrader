@@ -67,7 +67,13 @@ public sealed class DocumentIngestionReplayService(IDocumentCollectionStore docu
             }
             else if (original.Kind == "cc-warc")
             {
-                await reader.ProcessAsync(input, request.MaxTextCharacters, cancellationToken);
+                var result = await reader.ProcessAsync(input, request.MaxTextCharacters, cancellationToken);
+                if (result.Skipped == 0)
+                {
+                    var replayedCapture = JsonSerializer.Deserialize<CrawlCapture>(original.PayloadJson)
+                        ?? throw new InvalidDataException("Missing replayed capture identity");
+                    await documents.Progress.AcknowledgeCaptureAsync(replayedCapture, CommonCrawlWarcReader.ExtractorVersion, cancellationToken);
+                }
             }
             else
             {

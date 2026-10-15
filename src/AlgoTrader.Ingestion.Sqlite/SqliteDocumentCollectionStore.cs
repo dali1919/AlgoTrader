@@ -10,6 +10,8 @@ namespace AlgoTrader.HostV6;
 public sealed class SqliteDocumentCollectionStore(string connection, DocumentTextStorageOptions? textStorageOptions = null,
     bool initializeNewsSources = true) : IDocumentCollectionStore
 {
+    public IDocumentContentReader Content { get; } = new VerifiedDocumentContentReader(connection, textStorageOptions?.Storage);
+    public IDocumentManifestReader Manifests { get; } = new SqliteDocumentManifestReader(connection);
     public IDocumentIngestionStore Ingestion { get; } = new SqliteDocumentIngestionStore(connection);
     public IDocumentProvenanceStore Provenance { get; } = new SqliteDocumentProvenanceStore(connection);
     public IArchiveDocumentProjectionStore Projection { get; } = new ArchiveDocumentProjectionStore(connection, textStorageOptions);

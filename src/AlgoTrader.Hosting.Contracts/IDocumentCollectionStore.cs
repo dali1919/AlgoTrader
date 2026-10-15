@@ -22,6 +22,14 @@ public interface IDocumentCollectionStore
     {
         get;
     }
+    IDocumentContentReader Content
+    {
+        get;
+    }
+    IDocumentManifestReader Manifests
+    {
+        get;
+    }
     Task InitializeAsync(CancellationToken cancellationToken);
     Task CompleteArchiveAsync(DocumentArchiveInput input, string status, string? reason, CancellationToken cancellationToken);
     Task SaveCrawlCaptureAsync(CrawlCapture capture, string rowItemId, CancellationToken cancellationToken);

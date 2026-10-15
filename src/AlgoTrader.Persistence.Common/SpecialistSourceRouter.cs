@@ -25,7 +25,7 @@ public sealed class SpecialistSourceRouter(ISpecialistPersistenceProvider provid
             try
             {
                 var row = await Reader(domain).GetDocumentAsync(versionId, cancellationToken);
-                if (found is not null && (found.ContentHash != row.ContentHash || found.SourceUrl != row.SourceUrl))
+                if (found is not null && found != row)
                 {
                     throw new InvalidDataException("Document ID is ambiguous across specialists.");
                 }

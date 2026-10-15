@@ -6,6 +6,7 @@ using AlgoTrader.Infrastructure;
 using AlgoTrader.Persistence;
 using AlgoTrader.Testing;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace AlgoTrader.IntegrationTests;
@@ -40,5 +41,29 @@ public sealed class SelectedSnapshotVerificationTests
         Assert.ThrowsAsync<ArgumentException>(() => snapshots.FreezeAsync(context with { RequestKey = "future", AsOfUtc = document.AvailableAtUtc.AddTicks(-1) }, CancellationToken.None));
         Assert.CatchAsync<OperationCanceledException>(() => snapshots.FreezeAsync(context with { RequestKey = "canceled" }, new CancellationToken(true)));
         Assert.ThrowsAsync<InvalidOperationException>(() => snapshots.FreezeAsync(context with { Horizon = 10 }, CancellationToken.None));
+        var newsConnection = app.Services.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.News);
+        await using (var db = new SqliteConnection(newsConnection))
+        {
+            await db.OpenAsync();
+            await using var command = db.CreateCommand();
+            command.CommandText = "CREATE TRIGGER fail_selected_snapshot BEFORE INSERT ON agent_input_manifests WHEN NEW.id='failed-write' BEGIN SELECT RAISE(ABORT,'forced snapshot failure'); END";
+            await command.ExecuteNonQueryAsync();
+            Assert.ThrowsAsync<SqliteException>(() => snapshots.FreezeAsync(context with { RequestKey = "failed-write" }, CancellationToken.None));
+            command.CommandText = "SELECT COUNT(*) FROM analysis_workflows WHERE id='failed-write'";
+            Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.Zero);
+            Assert.That(await snapshots.ReadAsync("failed-write", CancellationToken.None), Is.Null);
+            command.CommandText = "DROP TRIGGER fail_selected_snapshot";
+            await command.ExecuteNonQueryAsync();
+        }
+        Assert.That((await snapshots.FreezeAsync(context with { RequestKey = "failed-write" }, CancellationToken.None)).Id, Is.EqualTo("failed-write"));
+        await using (var db = await selected.OpenConnectionAsync())
+        {
+            await using var command = db.CreateCommand();
+            command.CommandText = "DROP TRIGGER immutable_extraction_seal_delete; DELETE FROM document_extraction_manifest_seals";
+            await command.ExecuteNonQueryAsync();
+        }
+        Assert.ThrowsAsync<ArgumentException>(() => snapshots.FreezeAsync(context with { RequestKey = "unsealed" }, CancellationToken.None));
+        Assert.That(await snapshots.ReadAsync("unsealed", CancellationToken.None), Is.Null);
+        Assert.That((await snapshots.FreezeAsync(context, CancellationToken.None)).ContentHash, Is.EqualTo(frozen.ContentHash));
     }
 }

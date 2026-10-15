@@ -193,8 +193,17 @@ public sealed class ResearchDocumentTemporalIntegrityTests
         Assert.That(boundary.Documents[0].FirstSeenAt, Is.EqualTo(DateTimeOffset.Parse(JanuaryStart)));
     }
 
-    private Task<ArchiveDataset> ReadAsync(string cutoff) =>
-        _archive.ReadWindowAsync(DateTimeOffset.Parse(JanuaryStart), DateTimeOffset.Parse(cutoff), 100, CancellationToken.None);
+    private async Task<ArchiveDataset> ReadAsync(string cutoff)
+    {
+        var from = DateTimeOffset.Parse(JanuaryStart);
+        var to = DateTimeOffset.Parse(cutoff);
+        var local = await _archive.ReadWindowAsync(from, to, 100, CancellationToken.None);
+        var federated = await new FederatedResearchArchive(_archive, []).ReadWindowAsync(from, to, 100, CancellationToken.None);
+        Assert.That(federated.Documents.Select(document => ArchiveDocumentIdentity.Create(document)),
+            Is.EqualTo(local.Documents.Select(document => ArchiveDocumentIdentity.Create(document))));
+        Assert.That(federated.Coverage.Available, Is.EqualTo(local.Coverage.Available));
+        return local;
+    }
 
     private async Task SeedDocumentAsync(string collectedAt)
     {

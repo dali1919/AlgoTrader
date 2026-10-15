@@ -8,7 +8,7 @@ namespace AlgoTrader.IntegrationTests;
 
 public static class DocumentSourceFixture
 {
-    public static async Task<AnalysisDocumentSource> SeedAsync(string connection, DateTimeOffset at)
+    public static async Task<AnalysisDocumentSource> SeedAsync(string connection, DateTimeOffset at, DocumentTextStorageOptions? storageOptions = null)
     {
         await new SqliteDocumentCollectionStore(connection).InitializeAsync(CancellationToken.None);
         const string url = "https://example.org/report";
@@ -28,7 +28,7 @@ public static class DocumentSourceFixture
         await seed.ExecuteNonQueryAsync();
         var version = await DocumentVersionWriter.AppendAsync(db, transaction, "document", url, at, at, text, "article", "complete", "fixture-v1", "capture", attempt,
             "live-capture", "document-extracted", "capture", CancellationToken.None,
-            extractionManifest: new("html", true, null, null, 0, 0, false, new string('A', 64), []));
+            storageOptions: storageOptions, extractionManifest: new("html", true, null, null, 0, 0, false, new string('A', 64), []));
         await transaction.CommitAsync();
         return await new SqliteDocumentSourceReader(connection).GetDocumentAsync("document:extraction:" + version, CancellationToken.None);
     }

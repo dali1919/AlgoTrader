@@ -8,6 +8,7 @@ namespace AlgoTrader.MarketData;
 public sealed class TwelveDataMarketHistoryProvider(HttpClient http, string apiKey, ILogger<TwelveDataMarketHistoryProvider>? logger = null) : IMarketHistoryProvider
 {
     // The Basic plan allows 8 credits per minute; one daily series consumes one credit.
+    private static readonly DateOnly MinimumRequestDate = new(1990, 1, 1);
     private const int MaximumSymbolsPerRequest = 8;
     private const int MaximumAssetsPerSync = 20;
     private static readonly TimeSpan BasicQuotaWindow = TimeSpan.FromMinutes(1);
@@ -15,6 +16,7 @@ public sealed class TwelveDataMarketHistoryProvider(HttpClient http, string apiK
     private readonly Queue<DateTimeOffset> _creditReservations = new();
 
     public string Name => "TwelveData";
+    public DateOnly? EarliestRequestDate => MinimumRequestDate;
 
     public async Task<IReadOnlyList<MarketBarInput>> GetDailyBarsAsync(
         MarketHistoryRequest request,
@@ -149,7 +151,7 @@ public sealed class TwelveDataMarketHistoryProvider(HttpClient http, string apiK
     {
         if (request.Assets.Count is < 1 or > MaximumAssetsPerSync
             || request.To < request.From
-            || request.From < new DateOnly(1990, 1, 1))
+            || request.From < MinimumRequestDate)
         {
             throw new ArgumentException("Invalid Twelve Data history request.", nameof(request));
         }

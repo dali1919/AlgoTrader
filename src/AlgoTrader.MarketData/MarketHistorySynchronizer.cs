@@ -20,6 +20,7 @@ public sealed class MarketHistorySynchronizer(
     TimeProvider? clock = null,
     IMarketHistoryProbeStore? probeStore = null)
 {
+    private readonly Dictionary<string, string> _sourceWarnings = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, DateTimeOffset> _deferredUntil = new(StringComparer.OrdinalIgnoreCase);
     private readonly TimeProvider _clock = clock ?? TimeProvider.System;
     private static readonly TimeSpan FreshnessWindow = TimeSpan.FromDays(4);
@@ -36,6 +37,7 @@ public sealed class MarketHistorySynchronizer(
         try
         {
             _deferredUntil.Clear();
+            _sourceWarnings.Clear();
             var targetDate = DateOnly.FromDateTime(_clock.GetUtcNow().UtcDateTime.AddDays(-1));
             var quarantinedBars = await QuarantineExistingAsync(targetDate, cancellationToken);
             var reconciled = await ReconcileHistoricalAsync(targetDate, cancellationToken);
@@ -83,7 +85,7 @@ public sealed class MarketHistorySynchronizer(
                     var calendarSessions = calendars.ToDictionary(entry => entry.Key,
                         entry => entry.Value?.Days.Where(day => day.CloseUtc is { } close && close <= _clock.GetUtcNow())
                             .Select(day => day.Date).ToHashSet());
-                    var sourceRequests = await PlanRequestsAsync(mappedAssets, provider.Name, coverage, coverageReport, targetDate, cancellationToken);
+                    var sourceRequests = await PlanRequestsAsync(mappedAssets, provider, coverage, coverageReport, targetDate, cancellationToken);
                     foreach (var request in sourceRequests.SelectMany(SplitRequest))
                     {
                         var response = await provider.GetDailyBarsAsync(request, cancellationToken);
@@ -230,6 +232,7 @@ public sealed class MarketHistorySynchronizer(
                 ProjectionsReconciled = reconciled,
                 IsComplete = item.IsComplete && reconciled,
                 Warnings = [.. item.Warnings,
+                    .. (_sourceWarnings.TryGetValue(item.Symbol, out var sourceWarning) ? new[] { sourceWarning } : Array.Empty<string>()),
                     .. (reconciled ? Array.Empty<string>() : ["Risk and historical projections are not reconciled."]),
                     .. (_deferredUntil.TryGetValue(item.Symbol, out var retryAfter)
                         ? new[] { $"Previously searched empty source prefix deferred until {retryAfter:O}; availability is not certified." }
@@ -407,7 +410,7 @@ public sealed class MarketHistorySynchronizer(
     }
 
     private async Task<MarketHistoryRequest[]> PlanRequestsAsync(
-        MarketDataAsset[] mappedAssets, string provider,
+        MarketDataAsset[] mappedAssets, IMarketHistoryProvider provider,
         IReadOnlyDictionary<string, MarketBarCoverage> boundaries,
         IReadOnlyList<MarketAssetCoverage> coverage, DateOnly targetDate, CancellationToken cancellationToken)
     {
@@ -415,9 +418,18 @@ public sealed class MarketHistorySynchronizer(
         foreach (var asset in mappedAssets)
         {
             var from = GetRequiredStart(asset, boundaries, coverage);
+            if (provider.EarliestRequestDate is { } floor && from < floor)
+            {
+                _sourceWarnings[asset.Id] = $"{provider.Name} request policy begins {floor:yyyy-MM-dd}; earlier requested history remains unverified.";
+                from = floor;
+            }
+            if (from > targetDate)
+            {
+                continue;
+            }
             if (probeStore is not null)
             {
-                var probes = (await probeStore.ReadAsync(ProbeKey(asset, provider), cancellationToken))
+                var probes = (await probeStore.ReadAsync(ProbeKey(asset, provider.Name), cancellationToken))
                     .Where(probe => probe.RetryAfterUtc > _clock.GetUtcNow()).ToArray();
                 if (probes.Length > 0)
                 {
@@ -437,9 +449,9 @@ public sealed class MarketHistorySynchronizer(
                         else if (boundary?.LastDate is { } last && last < targetDate)
                         {
                             from = last.AddDays(-5);
-                            if (first is { } floor && from < floor)
+                            if (first is { } firstAvailable && from < firstAvailable)
                             {
-                                from = floor;
+                                from = firstAvailable;
                             }
                         }
                         else
@@ -459,7 +471,7 @@ public sealed class MarketHistorySynchronizer(
         {
             var members = group.Select(item => item.Asset).ToArray();
             return catalog is null ? new[] { new MarketHistoryRequest(members, group.Key, targetDate) }
-                : CatalogMarketHistoryRequests.Create(catalog, members, provider, group.Key, targetDate);
+                : CatalogMarketHistoryRequests.Create(catalog, members, provider.Name, group.Key, targetDate);
         }).ToArray();
     }
 

@@ -1,0 +1,186 @@
+{
+  "baseCommit": "a195005dc296c9aa1248dddffb6ed740193ce50e",
+  "scope": "QA01-QA09",
+  "localValidation": {
+    "mode": "Roslyn warnings-as-errors and retained NUnit runner; real isolated SQLite; external HTTP controlled where specified",
+    "integration": {
+      "total": "483",
+      "passed": "483",
+      "failed": "0",
+      "result": "Passed"
+    },
+    "unit": {
+      "total": "281",
+      "passed": "281",
+      "failed": "0",
+      "result": "Passed"
+    },
+    "architecture": {
+      "total": "30",
+      "passed": "30",
+      "failed": "0",
+      "result": "Passed"
+    },
+    "ingestion": {
+      "total": "22",
+      "passed": "22",
+      "failed": "0",
+      "result": "Passed"
+    },
+    "documents": {
+      "total": "5",
+      "passed": "5",
+      "failed": "0",
+      "result": "Passed"
+    },
+    "productionWhitespace": "passed",
+    "standardBuildAndTest": "NETSDK1064: missing local NuGet packages; standard builds verified on first published head CI"
+  },
+  "redChecks": {
+    "providers": {
+      "total": "9",
+      "passed": "0",
+      "failed": "9",
+      "result": "Failed"
+    },
+    "http": {
+      "total": "4",
+      "passed": "0",
+      "failed": "4",
+      "result": "Failed"
+    },
+    "planning": {
+      "total": "5",
+      "passed": "1",
+      "failed": "4",
+      "result": "Failed"
+    },
+    "missingMetadata": {
+      "total": "1",
+      "passed": "0",
+      "failed": "1",
+      "result": "Failed"
+    },
+    "transientRetry": {
+      "total": "3",
+      "passed": "0",
+      "failed": "3",
+      "result": "Failed"
+    },
+    "adapterFloor": {
+      "total": "1",
+      "passed": "0",
+      "failed": "1",
+      "result": "Failed"
+    },
+    "clippedBaseline": {
+      "total": "1",
+      "passed": "0",
+      "failed": "1",
+      "result": "Failed"
+    },
+    "vintagePredatesObservation": {
+      "total": "1",
+      "passed": "0",
+      "failed": "1",
+      "result": "Failed"
+    }
+  },
+  "marketGapRecheck": {
+    "mode": "fresh official TwelveData via diagnostic Python HTTP transport; production C# adapter and real SQLite",
+    "results": [
+      {
+        "day": "1999-12-29",
+        "expected": 4,
+        "returned": 4,
+        "symbols": [
+          "SPX",
+          "NDX",
+          "NIKKEI225",
+          "HSI"
+        ],
+        "inserted": 4,
+        "repeated": 0,
+        "historical": 4
+      },
+      {
+        "day": "2019-12-24",
+        "expected": 8,
+        "returned": 8,
+        "symbols": [
+          "SPX",
+          "NDX",
+          "STOXX600",
+          "NIKKEI225",
+          "HSI",
+          "UST_SHORT",
+          "UST_LONG",
+          "GOLD"
+        ],
+        "inserted": 8,
+        "repeated": 0,
+        "historical": 8
+      }
+    ]
+  },
+  "macroRecheck": {
+    "mode": "official FRED pages fetched during this campaign and replayed through final C# adapter; fresh real SQLite",
+    "results": [
+      {
+        "series": "DGS10",
+        "rows": 16185,
+        "inserted": 16185,
+        "repeated": 0,
+        "first": "1962-01-02",
+        "last": "2026-10-14",
+        "seconds": 9.5332966
+      },
+      {
+        "series": "VIXCLS",
+        "rows": 9314,
+        "inserted": 9314,
+        "repeated": 0,
+        "first": "1990-01-02",
+        "last": "2026-10-14",
+        "seconds": 12.1067036
+      }
+    ],
+    "availabilityPolicy": "Conservative derived usage eligibility; not an exact publication timestamp. Holiday carry-forwards cannot be used before their observation date.",
+    "batchPolicy": "Actual vintage dates; repeated unchanged clipped baselines removed; genuine changes retained."
+  },
+  "integrity": {
+    "qa-fixed-fred-accepted": {
+      "integrity": "ok",
+      "foreignKeyViolations": 0,
+      "native": [
+        [
+          "DGS10",
+          16185
+        ],
+        [
+          "VIXCLS",
+          9314
+        ]
+      ],
+      "projectionMismatches": 0
+    },
+    "qa-fixed-market-gaps": {
+      "integrity": "ok",
+      "foreignKeyViolations": 0,
+      "riskRows": 12,
+      "historicalRows": 12
+    }
+  },
+  "firstPublishedHeadCi": {
+    "commit": "413bfe7aa10f719a7f21c1f130d932a8c9f6774e",
+    "allFiveWorkflows": "success",
+    "globalLineCoveragePercent": 91.3,
+    "changedSourceLineCoveragePercent": 94.7,
+    "note": "Final-head CI must be checked independently."
+  },
+  "limits": [
+    "No certification of universal historical completeness or profitability.",
+    "SEC historical traversal, Fed OCR, legacy Common Crawl and GDELT named-source policy remain separate work.",
+    "No diagnostic Python transport or private credentials are added to production."
+  ]
+}

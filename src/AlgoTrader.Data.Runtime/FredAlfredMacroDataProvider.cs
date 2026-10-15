@@ -38,7 +38,9 @@ public sealed class FredAlfredMacroDataProvider(HttpClient http, string apiKey) 
                 rows.AddRange(await ReadObservationPagesAsync(series, "&output_type=1&vintage_dates=" + selected, cancellationToken));
             }
 
-            return Merge(rows);
+            // A scoped response can clip an unchanged period to the first requested vintage.
+            // Do not publish these repeated batch baselines as new economic releases.
+            return Merge(rows).GroupBy(row => row.ObservationDate).SelectMany(KeepValueChanges).ToArray();
         }
     }
 
@@ -98,7 +100,7 @@ public sealed class FredAlfredMacroDataProvider(HttpClient http, string apiKey) 
             + "?series_id=" + Uri.EscapeDataString(series) + parameters
             + "&file_type=json&sort_order=asc&limit=" + limit.ToString(InvariantCulture)
             + "&offset=" + offset.ToString(InvariantCulture) + "&api_key=" + Uri.EscapeDataString(apiKey);
-        using var response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+        using var response = await SendWithRetryAsync(url, cancellationToken);
         var payload = await response.Content.ReadAsStringAsync(cancellationToken);
         if (response.StatusCode == System.Net.HttpStatusCode.BadRequest
             && payload.Contains("vintage", StringComparison.OrdinalIgnoreCase)
@@ -108,6 +110,50 @@ public sealed class FredAlfredMacroDataProvider(HttpClient http, string apiKey) 
         }
         response.EnsureSuccessStatusCode();
         return JsonDocument.Parse(payload);
+    }
+
+    private async Task<HttpResponseMessage> SendWithRetryAsync(string url, CancellationToken cancellationToken)
+    {
+        for (var attempt = 0; ; attempt++)
+        {
+            HttpResponseMessage response;
+            try
+            {
+                response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+            }
+            catch (HttpRequestException) when (attempt < 2)
+            {
+                await Task.Delay(TimeSpan.FromSeconds(attempt + 1), cancellationToken);
+                continue;
+            }
+            catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested && attempt < 2)
+            {
+                await Task.Delay(TimeSpan.FromSeconds(attempt + 1), cancellationToken);
+                continue;
+            }
+            var throttled = response.StatusCode == System.Net.HttpStatusCode.TooManyRequests;
+            if (attempt >= 2 || (!throttled && (int)response.StatusCode < 500))
+            {
+                return response;
+            }
+            var retryAfter = response.Headers.RetryAfter;
+            var delay = TimeSpan.FromSeconds(throttled ? 60 : attempt + 1);
+            if (retryAfter?.Delta is { } duration)
+            {
+                delay = duration;
+            }
+            else if (retryAfter?.Date is { } date)
+            {
+                delay = date - DateTimeOffset.UtcNow;
+            }
+            if (delay > TimeSpan.FromMinutes(1))
+            {
+                // Do not violate a longer upstream cooling-off period with an early retry.
+                return response;
+            }
+            response.Dispose();
+            await Task.Delay(delay > TimeSpan.Zero ? delay : TimeSpan.Zero, cancellationToken);
+        }
     }
 
     private static bool Advance(JsonElement page, int rawRows, ref int offset, ref int? expectedCount)
@@ -127,6 +173,19 @@ public sealed class FredAlfredMacroDataProvider(HttpClient http, string apiKey) 
         expectedCount = total;
         offset = checked(offset + rawRows);
         return offset < total;
+    }
+
+    private static IEnumerable<MacroDataObservation> KeepValueChanges(IEnumerable<MacroDataObservation> observations)
+    {
+        double? previous = null;
+        foreach (var observation in observations)
+        {
+            if (previous is null || observation.Value != previous)
+            {
+                yield return observation;
+            }
+            previous = observation.Value;
+        }
     }
 
     private static MacroDataObservation[] Merge(IEnumerable<MacroDataObservation> observations)
@@ -160,7 +219,14 @@ public sealed class FredAlfredMacroDataProvider(HttpClient http, string apiKey) 
 
             // ALFRED reports the vintage date without an intraday release time.
             // Applying it from the following UTC day avoids using a revision too early.
-            var availableAt = new DateTimeOffset(vintageDate.AddDays(1).ToDateTime(new TimeOnly(23, 59)), TimeSpan.Zero);
+            var eligibilityDate = vintageDate.AddDays(1);
+            if (eligibilityDate < observationDate)
+            {
+                // Some upstream holiday carry-forwards are dated before their observation.
+                // Eligibility is conservative usage time, not a claimed publication timestamp.
+                eligibilityDate = observationDate;
+            }
+            var availableAt = new DateTimeOffset(eligibilityDate.ToDateTime(new TimeOnly(23, 59)), TimeSpan.Zero);
             parsed.Add(new MacroDataObservation(
                 series,
                 observationDate,

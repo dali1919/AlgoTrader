@@ -28,6 +28,9 @@ in charge; deferred prefixes do not turn a partial result into complete.
 Coverage warnings expose the retry deadline. Unsuccessful transport/persistence
 operations and cancellation do not create a successful probe. Internal gaps at
 or after the first stored session are never recorded as empty prefixes.
+An adapter may additionally declare a request-policy floor. The synchronizer
+loads the supported range while preserving the original requested scope and
+an explicit warning; it never treats that floor as an instrument's inception.
 
 Probe keys include immutable catalog identity when a catalog is selected, so
 resolved historical ticker variants and configured assets use the same scoped
@@ -41,14 +44,22 @@ The calendar reference and source availability assertions remain independent.
 The normal all-period request remains available for smaller series. Only the
 specific vintage-limit failure selects the inventory/batch path. JSON batches
 use 250 vintage dates to bound query length below common proxy limits, below
-the upstream 2,000-vintage ceiling. Requests are sequential and cancellable.
+the upstream 2,000-vintage ceiling. Requests are sequential and cancellable. Transport failures, timeouts, 429 and
+5xx receive at most two retries. Retry-After is respected up to one minute;
+a longer cooling-off period fails explicitly without retrying early.
 Both inventory and observation pages validate pagination independently.
 
-Output type 1 with explicit vintage dates returns the original real-time
-periods that contain those dates. Combining batches deduplicates those original
-periods without assigning unchanged values a synthetic release date.
-Availability remains the existing conservative ALFRED convention; local
-observation timestamps are not backdated. Provider or page failure aborts the
+Live FRED output can clip an unchanged real-time period to the first requested
+vintage of a batch. Combining batches therefore retains consecutive value
+changes for each observation date, rather than publishing repeated baseline
+values as new releases. A genuine revision, including a return to an earlier
+value, remains a distinct vintage. A regression exercises this exact boundary.
+Availability remains conservative. A reported vintage can predate its own
+observation date in real VIX holiday carry-forwards. Effective usage is held
+until at least the observation date at 23:59 UTC; this derived eligibility is
+not represented as an exact publication timestamp. Local observation timestamps
+are never backdated. A retained VIX regression verifies historical and strict
+cutoffs without weakening the native store's chronology guard. Provider or page failure aborts the
 fetch rather than persisting a falsely complete partial set; replay uses the
 existing idempotent transactional Macro persistence.
 
@@ -68,8 +79,8 @@ Meaningful red checks were executed before production changes:
 
 Subsequent tests extend readiness to all four stores, verify concurrency and
 exercise catalog-backed search evidence, expiry and failure classification.
-The latest complete local integration run passed **473/473**, alongside
-**281/281 unit** and **30/30 architecture** tests. Verification used local
+The latest complete local integration run passed **483/483**, alongside
+**281/281 unit**, **30/30 architecture**, **22/22 ingestion** and **5/5 document-processing** tests. Verification used local
 Roslyn compilation with warnings treated as errors and the retained NUnit
 runner. Production whitespace verification passes.
 
@@ -79,8 +90,21 @@ test discovery, startup/restart and both unchanged blocking **80% global and
 80% changed-source** coverage gates. No gate or production-source denominator
 is weakened by this increment.
 
-Live upstream rechecks and final CI outcomes are recorded separately in the PR
-and associated evidence; controlled tests do not substitute for those results.
+Fresh TwelveData probes recovered all 12 previously missing asset/session pairs:
+four on 1999-12-29 and eight on 2019-12-24. Each was persisted in both isolated
+projections; repeating persistence inserted zero.
+
+Official FRED pages were collected during this campaign, using a diagnostic
+Python transport because direct local .NET HTTP calls timed out. Replaying the
+retained complete pages through the final C# adapter and a fresh SQLite store
+imports 16,185 numeric DGS10 vintages (1962-01-02 onward) and 9,314 VIXCLS
+vintages (1990-01-02 onward), both through 2026-10-14. A repeated persistence
+adds zero; native/projection values agree, integrity is OK and foreign-key
+checks are clean. This is retained-source validation of the final adapter,
+not a claim that the diagnostic transport was added to production.
+
+Final CI outcomes are recorded in the PR. Controlled tests do not substitute
+for upstream availability or a new all-source completeness audit.
 A new all-source completeness audit is required after deployment. SEC historical
 file traversal, Fed OCR, legacy Common Crawl formats and the GDELT named-source
 policy remain separate functional work from QA01–QA09.

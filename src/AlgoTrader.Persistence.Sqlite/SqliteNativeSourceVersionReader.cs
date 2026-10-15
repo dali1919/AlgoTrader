@@ -20,16 +20,8 @@ public sealed class SqliteNativeSourceVersionReader(string connectionString) : I
         return source;
     }
 
-    public async Task<CorporateReportSource> GetFilingAsync(string versionId, CancellationToken cancellationToken)
-    {
-        var row = await ReadPayloadAsync("SELECT payload_json,content_hash FROM equity_filing_versions WHERE id=$id", versionId, cancellationToken);
-        var source = JsonSerializer.Deserialize<CorporateReportSource>(row.Json) ?? throw new InvalidDataException("Corporate source payload is absent.");
-        if (source.Id != versionId)
-        {
-            throw new InvalidDataException("Corporate payload identity differs from its exact version.");
-        }
-        return source;
-    }
+    public Task<CorporateReportSource> GetFilingAsync(string versionId, CancellationToken cancellationToken) =>
+        new SqliteCorporateReportStore(connectionString).GetFilingAsync(versionId, cancellationToken);
 
     public async Task<NativeNewsEvent> GetNewsEventAsync(string versionId, CancellationToken cancellationToken)
     {

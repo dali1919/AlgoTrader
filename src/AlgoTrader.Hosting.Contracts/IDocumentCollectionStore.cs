@@ -30,6 +30,10 @@ public interface IDocumentCollectionStore
     {
         get;
     }
+    ISecReportPersistence SecReports
+    {
+        get;
+    }
     IDocumentEvidenceReader Evidence
     {
         get;

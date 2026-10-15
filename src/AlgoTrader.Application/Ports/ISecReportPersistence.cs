@@ -2,7 +2,7 @@ using AlgoTrader.Domain;
 
 namespace AlgoTrader.Application.Ports;
 
-public interface ISecReportPersistence
+public interface ISecReportPersistence : ICorporateReportReader, ICorporateReportVersionReader
 {
     IDocumentIngestionStore Ingestion
     {
@@ -16,7 +16,7 @@ public interface ISecReportPersistence
     {
         get;
     }
-    Task<CorporateReportSource[]> ReadReportsAsync(string issuerId, DateTimeOffset asOfUtc, string temporalMode, CancellationToken cancellationToken);
+    Task InitializeAsync(CancellationToken cancellationToken);
     Task SaveReportAsync(CorporateReportSource report, CancellationToken cancellationToken);
     // Projection, immutable text version, provenance and journal completion commit together.
     Task<string> SaveFilingAsync(DocumentArchiveInput input, SecFilingDescriptor filing, string text,

@@ -146,7 +146,8 @@ internal static class HostServiceRegistration
                 provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Equity).Sources]));
         services.TryAddSingleton<INativeSourceVersionReader, SpecialistSourceRouter>();
         services.TryAddSingleton(provider => provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IMacroVintageReader>(PersistenceDomain.Macro));
-        services.TryAddSingleton(provider => provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<ICorporateReportReader>(PersistenceDomain.Equity));
+        services.TryAddSingleton<ICorporateReportReader>(provider => provider.GetRequiredService<ISecReportPersistence>());
+        services.TryAddSingleton<ICorporateReportVersionReader>(provider => provider.GetRequiredService<ISecReportPersistence>());
         services.TryAddSingleton(provider => provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<INewsEventReader>(PersistenceDomain.News));
         services.TryAddSingleton(provider => provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IMarketObservationReader>(PersistenceDomain.Risk));
         services.TryAddSingleton<AlgoTrader.Persistence.Macro.MacroPersistence>();
@@ -332,10 +333,8 @@ internal static class HostServiceRegistration
         var secOptions = builder.Configuration.GetSection("SecSources").Get<SecSourceOptions>() ?? new();
         builder.Services.AddHttpClient("sec-sources", client => client.Timeout = TimeSpan.FromMinutes(2))
             .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
-        builder.Services.TryAddSingleton<ISecReportPersistence>(provider => new SqliteSecReportPersistence(
-            provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Equity),
-            provider.GetRequiredService<DocumentTextStorageOptions>(),
-            provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<AlgoTrader.Persistence.Equity.ICorporateReportStore>(PersistenceDomain.Equity)));
+        builder.Services.TryAddSingleton<ISecReportPersistence>(provider =>
+            provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Equity).SecReports);
         builder.Services.TryAddSingleton<ISecReportImporter>(provider => new SecCorporateReportImporter(
             provider.GetRequiredService<IHttpClientFactory>().CreateClient("sec-sources"),
             provider.GetRequiredService<ISecReportPersistence>(), secOptions));

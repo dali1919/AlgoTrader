@@ -40,6 +40,8 @@ internal static class HostApplicationInitializer
             await services.GetRequiredKeyedService<IResearchArchive>(domain).InitializeAsync(CancellationToken.None);
         }
 
+        await services.GetRequiredService<ISecReportPersistence>().InitializeAsync(CancellationToken.None);
+
         var researchArchive = services.GetRequiredService<IResearchArchive>();
         await researchArchive.InitializeAsync(CancellationToken.None);
         await services.GetRequiredService<IEventEvidenceStore>().InitializeAsync(CancellationToken.None);

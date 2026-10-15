@@ -14,6 +14,27 @@ public sealed class SqliteCorporateReportStore(string connectionString, TimeProv
     public Task InitializeAsync(CancellationToken cancellationToken) =>
         SqliteDataModelMigration.ApplyAsync(connectionString, "equity-sources", 1, CorporateSourceSql.Schema, cancellationToken);
 
+    public async Task<CorporateReportSource> GetFilingAsync(string versionId, CancellationToken cancellationToken)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(versionId);
+        await using var db = new SqliteConnection(connectionString);
+        await db.OpenAsync(cancellationToken);
+        await using var command = db.CreateCommand();
+        command.CommandText = "SELECT payload_json,content_hash FROM equity_filing_versions WHERE id=$id";
+        command.Parameters.AddWithValue("$id", versionId);
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        if (!await reader.ReadAsync(cancellationToken))
+        {
+            throw new KeyNotFoundException("Exact corporate source version is absent.");
+        }
+        var source = Decode(reader.GetString(0), reader.GetString(1));
+        if (source.Id != versionId)
+        {
+            throw new InvalidDataException("Corporate payload identity differs from its exact version.");
+        }
+        return source;
+    }
+
     public async Task SaveAsync(CorporateReportSource source, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(source.Id) || !Regex.IsMatch(source.IssuerId, "^sec:[0-9]{10}$")

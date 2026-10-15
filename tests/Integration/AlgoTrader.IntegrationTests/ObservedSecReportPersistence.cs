@@ -10,6 +10,8 @@ public sealed class ObservedSecReportPersistence(ISecReportPersistence inner) : 
     public IDocumentIngestionStore Ingestion => inner.Ingestion;
     public IDocumentProvenanceStore Provenance => inner.Provenance;
     public IDocumentContentReader Content => inner.Content;
+    public Task InitializeAsync(CancellationToken cancellationToken) => inner.InitializeAsync(cancellationToken);
+    public Task<CorporateReportSource> GetFilingAsync(string versionId, CancellationToken cancellationToken) => inner.GetFilingAsync(versionId, cancellationToken);
     public Task<CorporateReportSource[]> ReadReportsAsync(string issuerId, DateTimeOffset asOfUtc, string temporalMode, CancellationToken cancellationToken) =>
         inner.ReadReportsAsync(issuerId, asOfUtc, temporalMode, cancellationToken);
     public Task SaveReportAsync(CorporateReportSource report, CancellationToken cancellationToken)

@@ -77,6 +77,35 @@ public sealed class SqliteHistoricalStore(string connectionString) : IHistorical
         return PersistBarsAsync(bars, insertOnly: true, cancellationToken);
     }
 
+    public async Task<int> QuarantineBarsAsync(IEnumerable<HistoricalBar> bars, string reason, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(reason);
+        await using var db = new SqliteConnection(connectionString);
+        await db.OpenAsync(cancellationToken);
+        await using var transaction = (SqliteTransaction)await db.BeginTransactionAsync(cancellationToken);
+        var removed = 0;
+        foreach (var bar in bars)
+        {
+            await using var command = db.CreateCommand();
+            command.Transaction = transaction;
+            command.CommandText = """
+                INSERT OR IGNORE INTO historical_bar_quarantine VALUES($payload,$reason,$observed);
+                """;
+            command.Parameters.AddWithValue("$payload", System.Text.Json.JsonSerializer.Serialize(bar));
+            command.Parameters.AddWithValue("$reason", reason);
+            command.Parameters.AddWithValue("$observed", DateTimeOffset.UtcNow.ToString("O"));
+            command.Parameters.AddWithValue("$symbol", bar.Symbol);
+            command.Parameters.AddWithValue("$timestamp", bar.Timestamp.ToString("O"));
+            command.Parameters.AddWithValue("$close", bar.Close);
+            command.Parameters.AddWithValue("$provider", bar.Provider);
+            await command.ExecuteNonQueryAsync(cancellationToken);
+            command.CommandText = "DELETE FROM historical_bars WHERE symbol=$symbol AND ts=$timestamp AND close=$close AND provider=$provider";
+            removed += await command.ExecuteNonQueryAsync(cancellationToken);
+        }
+        await transaction.CommitAsync(cancellationToken);
+        return removed;
+    }
+
     private async Task<int> PersistBarsAsync(
         IEnumerable<HistoricalBar> bars,
         bool insertOnly,

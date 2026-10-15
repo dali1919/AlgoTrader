@@ -25,8 +25,10 @@ internal static class MarketRevisionSql
             ORDER BY sequence DESC LIMIT 1),'') != $hash;
         """;
     public const string ReadSql = """
-        SELECT id,payload_json,data_hash,captured_ticks FROM market_bar_revisions
+        SELECT id,payload_json,data_hash,captured_ticks FROM market_bar_revisions r
         WHERE symbol=$symbol AND captured_ticks<=$known AND bar_ticks<=$known AND bar_ticks>=$from
+            AND NOT EXISTS (SELECT 1 FROM market_bar_quarantine q
+                WHERE q.symbol=r.symbol AND q.bar_ticks=r.bar_ticks AND q.observed_ticks<=$known)
         ORDER BY sequence LIMIT 100001;
         """;
     public const string DeleteAllSql = "DELETE FROM market_bar_revisions;";

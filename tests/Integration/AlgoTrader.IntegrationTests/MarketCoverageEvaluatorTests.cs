@@ -51,7 +51,7 @@ public sealed class MarketCoverageEvaluatorTests
         var result = MarketCoverageEvaluator.Evaluate(assets, sessions, boundaries, Start, End);
 
         Assert.That(result.Single().HasReferenceCalendar, Is.False);
-        Assert.That(result.Single().IsComplete, Is.True);
+        Assert.That(result.Single().IsComplete, Is.False);
         Assert.That(result.Single().Warnings, Does.Contain(
             "No peer symbol shares this calendar; internal missing sessions cannot be verified."));
     }
@@ -85,7 +85,7 @@ public sealed class MarketCoverageEvaluatorTests
         var spy = result.Single(item => item.Symbol == "SPY");
         Assert.That(spy.RequestedFrom, Is.EqualTo(new DateOnly(2026, 10, 4)));
         Assert.That(spy.ExpectedSessions, Is.EqualTo(1));
-        Assert.That(spy.IsComplete, Is.True);
+        Assert.That(spy.IsComplete, Is.False);
         Assert.That(result.Single(item => item.Symbol == "EURO").HasReferenceCalendar, Is.False);
     }
 

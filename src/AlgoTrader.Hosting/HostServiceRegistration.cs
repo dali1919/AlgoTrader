@@ -455,6 +455,8 @@ internal static class HostServiceRegistration
             provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IInstrumentCatalogStore>(PersistenceDomain.Risk));
         builder.Services.TryAddSingleton<ITradingCalendarStore>(provider =>
             provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<ITradingCalendarStore>(PersistenceDomain.Risk));
+        builder.Services.TryAddSingleton<IMarketBarRejectionStore>(provider =>
+            provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IMarketBarRejectionStore>(PersistenceDomain.Risk));
         builder.Services.AddSingleton(serviceProvider =>
             new MarketHistorySynchronizer(
                 serviceProvider.GetRequiredService<IMarketBarRepository>(),
@@ -463,7 +465,9 @@ internal static class HostServiceRegistration
                 serviceProvider.GetServices<IMarketHistoryProvider>(),
                 dataHubOptions.InitialHistoryStart,
                 serviceProvider.GetRequiredService<ILogger<MarketHistorySynchronizer>>(),
-                serviceProvider.GetRequiredService<InstrumentCatalogSnapshot>()));
+                serviceProvider.GetRequiredService<InstrumentCatalogSnapshot>(),
+                serviceProvider.GetRequiredService<ITradingCalendarStore>(),
+                serviceProvider.GetRequiredService<IMarketBarRejectionStore>()));
 
         builder.Services.AddSingleton<IMarketDataProvider>(serviceProvider =>
             new AlphaVantageMarketDataProvider(

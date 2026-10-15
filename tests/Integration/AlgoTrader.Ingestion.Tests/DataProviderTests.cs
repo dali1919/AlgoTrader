@@ -271,7 +271,7 @@ public sealed class DataProviderTests
 
 
     [Test]
-    public async Task TwelveDataHistoryRequest_UsesBatchedSymbolsAndInclusiveRangeWithoutOutputsize()
+    public async Task TwelveDataHistoryRequest_UsesBatchedSymbolsAndInclusiveRangeWithExplicitOutputsize()
     {
         const string json = """
             {
@@ -312,7 +312,7 @@ public sealed class DataProviderTests
         Assert.That(handler.RequestUri.Query, Does.Contain("start_date=2019-01-01"));
         Assert.That(handler.RequestUri.Query, Does.Contain("end_date=2024-01-03"));
         Assert.That(handler.RequestUri.Query, Does.Contain("interval=1day"));
-        Assert.That(handler.RequestUri.Query, Does.Not.Contain("outputsize="));
+        Assert.That(handler.RequestUri.Query, Does.Contain("outputsize=5000"));
         Assert.That(bars.Single().Symbol, Is.EqualTo("asset-0"));
     }
 
@@ -366,6 +366,8 @@ public sealed class DataProviderTests
             var historyStore = new SqliteHistoricalStore(connectionString);
             await historyStore.InitializeAsync();
 
+            // Keep normalization within one window; long backfills have separate acceptance tests.
+            var initialDate = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-1));
             var asset = new MarketDataAsset(
                 "SPX",
                 "S&P 500 ETF proxy",
@@ -379,7 +381,7 @@ public sealed class DataProviderTests
                 });
             var primary = new StubMarketHistoryProvider("TwelveData", request =>
             [
-                Bar("SPX", new DateOnly(2015, 1, 2)),
+                Bar("SPX", initialDate.AddDays(1)),
                 BarAt("SPX", request.To, new TimeOnly(4, 0)),
                 BarAt("SPX", request.To, new TimeOnly(23, 0))
             ]);
@@ -393,20 +395,22 @@ public sealed class DataProviderTests
                 historyStore,
                 [asset],
                 [primary, fallback],
-                new DateOnly(2015, 1, 1),
+                initialDate,
                 NullLogger<MarketHistorySynchronizer>.Instance);
 
             var result = await synchronizer.SynchronizeAsync(CancellationToken.None);
             var storedBars = await repository.ReadAsync(
                 "SPX",
-                new DateTimeOffset(2015, 1, 1, 0, 0, 0, TimeSpan.Zero),
-                DateTimeOffset.UtcNow.Date,
+                new DateTimeOffset(initialDate.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero),
+                new DateTimeOffset(DateTime.UtcNow.Date, TimeSpan.Zero),
                 100,
                 CancellationToken.None);
 
             Assert.That(result.ProcessedBars, Is.EqualTo(3));
             Assert.That(result.ProvidersUsed, Is.EqualTo(new[] { "TwelveData" }));
             Assert.That(result.Errors, Is.Empty);
+            Assert.That(result.CoverageStatus, Is.EqualTo("partial"));
+            Assert.That(result.Coverage!.Single().CoverageBasis, Is.EqualTo("inferred"));
             Assert.That(primary.CallCount, Is.EqualTo(1));
             Assert.That(fallback.CallCount, Is.Zero);
             Assert.That(storedBars, Has.Count.EqualTo(2));
@@ -427,7 +431,7 @@ public sealed class DataProviderTests
             Assert.That(clearResult.HistoricalBarsDeleted, Is.EqualTo(2));
             Assert.That(await repository.ReadAsync(
                 "SPX",
-                new DateTimeOffset(2015, 1, 1, 0, 0, 0, TimeSpan.Zero),
+                new DateTimeOffset(initialDate.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero),
                 DateTimeOffset.UtcNow,
                 100,
                 CancellationToken.None), Is.Empty);
@@ -532,7 +536,8 @@ public sealed class DataProviderTests
             Assert.That(observedRequest.Assets.Select(asset => asset.Id), Is.EqualTo(new[] { "QQQ" }));
             Assert.That(result.NewlyAddedRows, Is.EqualTo(1));
             Assert.That(result.Errors, Is.Empty);
-            Assert.That(result.Coverage!.Single(item => item.Symbol == "QQQ").IsComplete, Is.True);
+            Assert.That(result.Coverage!.Single(item => item.Symbol == "QQQ").IsComplete, Is.False);
+            Assert.That(result.Coverage!.Single(item => item.Symbol == "QQQ").CoverageBasis, Is.EqualTo("inferred"));
             Assert.That(repaired, Has.Count.EqualTo(1));
             Assert.That(rerun.NewlyAddedRows, Is.Zero);
             Assert.That(provider.CallCount, Is.EqualTo(1));
@@ -714,7 +719,8 @@ public sealed class DataProviderTests
             Assert.That(fallback.CallCount, Is.EqualTo(1));
             Assert.That(result.ProvidersUsed, Is.EqualTo(new[] { "Backup" }));
             Assert.That(result.Errors, Has.Some.Contains("Primary: temporary provider outage"));
-            Assert.That(result.Coverage!.Single().IsComplete, Is.True);
+            Assert.That(result.Coverage!.Single().IsComplete, Is.False);
+            Assert.That(result.CoverageStatus, Is.EqualTo("partial"));
             Assert.That(stored, Has.Count.EqualTo(1));
             Assert.That(stored[0].Provider, Is.EqualTo("Backup"));
         }

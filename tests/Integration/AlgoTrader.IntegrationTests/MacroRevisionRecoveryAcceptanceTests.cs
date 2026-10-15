@@ -18,7 +18,7 @@ public sealed class MacroRevisionRecoveryAcceptanceTests
         var revised = false;
         using var http = new HttpClient(new SourceHttpResponseHandler(_ => new(System.Net.HttpStatusCode.OK)
         {
-            Content = new StringContent("{\"observations\":[{\"date\":\"2020-01-01\",\"realtime_start\":\"2020-02-01\",\"value\":\"100\"}"
+            Content = new StringContent("{\"count\":" + (revised ? 2 : 1) + ",\"offset\":0,\"limit\":100000,\"observations\":[{\"date\":\"2020-01-01\",\"realtime_start\":\"2020-02-01\",\"value\":\"100\"}"
                 + (revised ? ",{\"date\":\"2020-01-01\",\"realtime_start\":\"2020-03-01\",\"value\":\"102\"}" : "") + "]}")
         }));
         var provider = new FredAlfredMacroDataProvider(http, "fixture-key");

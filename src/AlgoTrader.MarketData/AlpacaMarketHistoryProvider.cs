@@ -43,8 +43,8 @@ public sealed class AlpacaMarketHistoryProvider(
             {
                 ["symbols"] = string.Join(",", providerSymbols.Keys),
                 ["timeframe"] = "1Day",
-                ["start"] = request.From.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-                ["end"] = request.To.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                ["start"] = request.From.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + "T00:00:00Z",
+                ["end"] = request.To.AddDays(1).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + "T00:00:00Z",
                 ["limit"] = PageSize.ToString(CultureInfo.InvariantCulture),
                 ["adjustment"] = "all",
                 ["feed"] = "iex"
@@ -86,7 +86,9 @@ public sealed class AlpacaMarketHistoryProvider(
         }
         while (!string.IsNullOrWhiteSpace(pageToken));
 
-        return output.OrderBy(bar => bar.Symbol).ThenBy(bar => bar.TimestampUtc).ToArray();
+        return output.Where(bar => DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime) >= request.From
+            && DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime) <= request.To)
+            .OrderBy(bar => bar.Symbol).ThenBy(bar => bar.TimestampUtc).ToArray();
     }
 
     public static IReadOnlyList<MarketBarInput> ParseResponse(

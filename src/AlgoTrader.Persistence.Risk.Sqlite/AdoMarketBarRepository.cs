@@ -9,7 +9,8 @@ namespace AlgoTrader.Infrastructure;
 
 public sealed class AdoMarketBarRepository(
     string connectionString,
-    ILogger<AdoMarketBarRepository> log) : AlgoTrader.Application.Ports.IMarketBarRepository
+    ILogger<AdoMarketBarRepository> log,
+    TimeProvider? clock = null) : AlgoTrader.Application.Ports.IMarketBarRepository
 {
     private readonly MarketRevisionJournal _revisionJournal = new(connectionString);
 
@@ -48,9 +49,10 @@ public sealed class AdoMarketBarRepository(
             throw new ArgumentOutOfRangeException(nameof(bars));
         }
 
+        var latestAllowed = (clock ?? TimeProvider.System).GetUtcNow().AddMinutes(5);
         foreach (var bar in bars)
         {
-            if (IsInvalidBar(bar))
+            if (IsInvalidBar(bar) || bar.TimestampUtc > latestAllowed)
             {
                 throw new ArgumentException("Invalid OHLCV bar");
             }

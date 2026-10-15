@@ -88,6 +88,44 @@ public sealed class MarketHistorySynchronizerIntegrationTests
         Assert.That(historicalBars[0].Provider, Is.EqualTo("Backup"));
     }
 
+    [TestCase(21)]
+    [TestCase(28)]
+    [TestCase(500)]
+    public async Task SynchronizeAsync_LargeUniverse_SplitsProviderBatchesWithoutLosingAssets(int assetCount)
+    {
+        // Arrange
+        await using var database = SqliteTestDatabase.Create("UniverseBatching");
+        await using (var connection = await database.OpenConnectionAsync())
+        {
+            await using var command = connection.CreateCommand();
+            command.CommandText = CreateMarketBarsTableSql;
+            await command.ExecuteNonQueryAsync();
+        }
+        var history = new SqliteHistoricalStore(database.ConnectionString);
+        await history.InitializeAsync();
+        var day = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(-1));
+        var assets = Enumerable.Range(1, assetCount).Select(index => new MarketDataAsset("QA" + index, "Synthetic", "USD", "US", "ETF",
+            new Dictionary<string, string> { ["Bounded"] = "QA" + index }, "TEST", day)).ToArray();
+        var provider = new StubHistoryProvider("Bounded", request =>
+        {
+            Assert.That(request.Assets.Count, Is.LessThanOrEqualTo(20));
+            return request.Assets.Select(asset => Bar(asset.Id, day)).ToArray();
+        });
+        var sync = new MarketHistorySynchronizer(new AdoMarketBarRepository(database.ConnectionString, NullLogger<AdoMarketBarRepository>.Instance),
+            history, assets, [provider], day, NullLogger<MarketHistorySynchronizer>.Instance);
+
+        // Act
+        var result = await sync.SynchronizeAsync(CancellationToken.None);
+        var repeated = await sync.SynchronizeAsync(CancellationToken.None);
+
+        // Assert
+        Assert.That(result.NewlyAddedRows, Is.EqualTo(assetCount));
+        Assert.That(result.NewlyAddedHistoricalRows, Is.EqualTo(assetCount));
+        Assert.That(result.Errors, Is.Empty);
+        Assert.That(repeated.NewlyAddedRows, Is.Zero);
+        Assert.That(provider.CallCount, Is.EqualTo((assetCount + 19) / 20));
+    }
+
     private static MarketBarInput Bar(string symbol, DateOnly date)
     {
         var timestamp = new DateTimeOffset(date.ToDateTime(new TimeOnly(23, 0)), TimeSpan.Zero);

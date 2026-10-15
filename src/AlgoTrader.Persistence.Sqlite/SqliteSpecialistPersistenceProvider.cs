@@ -57,6 +57,7 @@ public sealed class SqliteSpecialistPersistenceProvider : ISpecialistPersistence
         Add<IMarketObservationReader>(PersistenceDomain.Risk, new SqliteMarketObservationReader(options.Connection(PersistenceDomain.Risk)));
         Add<IInstrumentCatalogStore>(PersistenceDomain.Risk, new SqliteInstrumentCatalogStore(options.Connection(PersistenceDomain.Risk)));
         Add<IMarketBarRejectionStore>(PersistenceDomain.Risk, new SqliteMarketBarRejectionStore(options.Connection(PersistenceDomain.Risk)));
+        Add<IMarketHistoryProbeStore>(PersistenceDomain.Risk, new SqliteMarketHistoryProbeStore(options.Connection(PersistenceDomain.Risk)));
         Add<ITradingCalendarStore>(PersistenceDomain.Risk, new SqliteTradingCalendarStore(options.Connection(PersistenceDomain.Risk)));
         Add<IRiskFeatureStore>(PersistenceDomain.Risk, new SqliteRiskFeatureStore(options.Connection(PersistenceDomain.Risk)));
     }
@@ -87,6 +88,7 @@ public sealed class SqliteSpecialistPersistenceProvider : ISpecialistPersistence
         await Resolve<IRiskFeatureStore>(PersistenceDomain.Risk).InitializeAsync(cancellationToken);
         await Resolve<IInstrumentCatalogStore>(PersistenceDomain.Risk).InitializeAsync(cancellationToken);
         await Resolve<IMarketBarRejectionStore>(PersistenceDomain.Risk).InitializeAsync(cancellationToken);
+        await Resolve<IMarketHistoryProbeStore>(PersistenceDomain.Risk).InitializeAsync(cancellationToken);
         await Resolve<ITradingCalendarStore>(PersistenceDomain.Risk).InitializeAsync(cancellationToken);
         await new MarketRevisionJournal(_options.Connection(PersistenceDomain.Risk)).InitializeAsync(cancellationToken);
         var riskOptions = new DbContextOptionsBuilder<TradingDbContext>()

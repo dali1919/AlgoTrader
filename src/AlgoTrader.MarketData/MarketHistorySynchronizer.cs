@@ -1,3 +1,4 @@
+using System.Text.Json;
 using AlgoTrader.Application.Ports;
 using AlgoTrader.Domain;
 using AlgoTrader.HistoricalIntelligence;
@@ -16,8 +17,10 @@ public sealed class MarketHistorySynchronizer(
     InstrumentCatalogSnapshot? catalog = null,
     ITradingCalendarStore? calendarStore = null,
     IMarketBarRejectionStore? rejectionStore = null,
-    TimeProvider? clock = null)
+    TimeProvider? clock = null,
+    IMarketHistoryProbeStore? probeStore = null)
 {
+    private readonly Dictionary<string, DateTimeOffset> _deferredUntil = new(StringComparer.OrdinalIgnoreCase);
     private readonly TimeProvider _clock = clock ?? TimeProvider.System;
     private static readonly TimeSpan FreshnessWindow = TimeSpan.FromDays(4);
     private readonly IMarketHistoryProvider[] _providers = providers.ToArray();
@@ -27,11 +30,12 @@ public sealed class MarketHistorySynchronizer(
     {
         if (!await _syncGate.WaitAsync(0, cancellationToken))
         {
-            throw new InvalidOperationException("A market history synchronization is already running.");
+            throw new AlgoTrader.Application.OperationInProgressException("A market history synchronization is already running.");
         }
 
         try
         {
+            _deferredUntil.Clear();
             var targetDate = DateOnly.FromDateTime(_clock.GetUtcNow().UtcDateTime.AddDays(-1));
             var quarantinedBars = await QuarantineExistingAsync(targetDate, cancellationToken);
             var reconciled = await ReconcileHistoricalAsync(targetDate, cancellationToken);
@@ -79,12 +83,7 @@ public sealed class MarketHistorySynchronizer(
                     var calendarSessions = calendars.ToDictionary(entry => entry.Key,
                         entry => entry.Value?.Days.Where(day => day.CloseUtc is { } close && close <= _clock.GetUtcNow())
                             .Select(day => day.Date).ToHashSet());
-                    var earliestRequiredDate = mappedAssets
-                        .Select(asset => GetRequiredStart(asset, coverage, coverageReport))
-                        .Min();
-                    var sourceRequests = catalog is null
-                        ? new[] { new MarketHistoryRequest(mappedAssets, earliestRequiredDate, targetDate) }
-                        : CatalogMarketHistoryRequests.Create(catalog, mappedAssets, provider.Name, earliestRequiredDate, targetDate);
+                    var sourceRequests = await PlanRequestsAsync(mappedAssets, provider.Name, coverage, coverageReport, targetDate, cancellationToken);
                     foreach (var request in sourceRequests.SelectMany(SplitRequest))
                     {
                         var response = await provider.GetDailyBarsAsync(request, cancellationToken);
@@ -131,6 +130,7 @@ public sealed class MarketHistorySynchronizer(
                                 count => newlyAddedHistoricalRows += count,
                                 cancellationToken);
                         }
+                        await RecordEmptyPrefixesAsync(request, provider.Name, accepted, cancellationToken);
                     }
 
                     coverageState = await ReadCoverageAsync(targetDate, cancellationToken);
@@ -229,7 +229,11 @@ public sealed class MarketHistorySynchronizer(
                 ProjectionMissingSessions = missingRisk,
                 ProjectionsReconciled = reconciled,
                 IsComplete = item.IsComplete && reconciled,
-                Warnings = reconciled ? item.Warnings : [.. item.Warnings, "Risk and historical projections are not reconciled."]
+                Warnings = [.. item.Warnings,
+                    .. (reconciled ? Array.Empty<string>() : ["Risk and historical projections are not reconciled."]),
+                    .. (_deferredUntil.TryGetValue(item.Symbol, out var retryAfter)
+                        ? new[] { $"Previously searched empty source prefix deferred until {retryAfter:O}; availability is not certified." }
+                        : Array.Empty<string>())]
             };
         }
         return (boundaries, coverage);
@@ -380,33 +384,160 @@ public sealed class MarketHistorySynchronizer(
 
     private static IEnumerable<MarketHistoryRequest> SplitRequest(MarketHistoryRequest request)
     {
-        // A daily series cannot exceed 3,650 rows in this calendar-day window, below the 5,000-row provider cap.
-        var from = request.From;
-        while (from <= request.To)
+        // Bound both dimensions: adapter asset caps and daily output caps are independent.
+        foreach (var batch in request.Assets.Chunk(20))
         {
-            var to = request.To.DayNumber - from.DayNumber >= 3650 ? from.AddDays(3649) : request.To;
-            yield return request with
+            var from = request.From;
+            while (from <= request.To)
             {
-                From = from,
-                To = to
-            };
-            if (to == request.To)
-            {
-                yield break;
+                var to = request.To.DayNumber - from.DayNumber >= 3650 ? from.AddDays(3649) : request.To;
+                yield return request with
+                {
+                    Assets = batch,
+                    From = from,
+                    To = to
+                };
+                if (to == request.To)
+                {
+                    break;
+                }
+                from = to.AddDays(1);
             }
-            from = to.AddDays(1);
         }
     }
+
+    private async Task<MarketHistoryRequest[]> PlanRequestsAsync(
+        MarketDataAsset[] mappedAssets, string provider,
+        IReadOnlyDictionary<string, MarketBarCoverage> boundaries,
+        IReadOnlyList<MarketAssetCoverage> coverage, DateOnly targetDate, CancellationToken cancellationToken)
+    {
+        var starts = new List<(MarketDataAsset Asset, DateOnly From)>();
+        foreach (var asset in mappedAssets)
+        {
+            var from = GetRequiredStart(asset, boundaries, coverage);
+            if (probeStore is not null)
+            {
+                var probes = (await probeStore.ReadAsync(ProbeKey(asset, provider), cancellationToken))
+                    .Where(probe => probe.RetryAfterUtc > _clock.GetUtcNow()).ToArray();
+                if (probes.Length > 0)
+                {
+                    _deferredUntil[asset.Id] = probes.Max(probe => probe.RetryAfterUtc);
+                    var item = coverage.Single(row => row.Symbol == asset.Id);
+                    var first = boundaries.TryGetValue(asset.Id, out var boundary) ? boundary.FirstDate : null;
+                    var prefixEnd = first is { } firstDate ? firstDate.AddDays(-1) : targetDate;
+                    var unsearched = FirstUnsearched(from, prefixEnd, probes);
+                    if (unsearched is null)
+                    {
+                        var missing = item.MissingSessions.Concat(item.ProjectionMissingSessions ?? [])
+                            .Where(day => first is null || day >= first).Order().ToArray();
+                        if (missing.Length > 0)
+                        {
+                            from = missing[0];
+                        }
+                        else if (boundary?.LastDate is { } last && last < targetDate)
+                        {
+                            from = last.AddDays(-5);
+                            if (first is { } floor && from < floor)
+                            {
+                                from = floor;
+                            }
+                        }
+                        else
+                        {
+                            continue;
+                        }
+                    }
+                    else
+                    {
+                        from = unsearched.Value;
+                    }
+                }
+            }
+            starts.Add((asset, from));
+        }
+        return starts.GroupBy(item => item.From).SelectMany(group =>
+        {
+            var members = group.Select(item => item.Asset).ToArray();
+            return catalog is null ? new[] { new MarketHistoryRequest(members, group.Key, targetDate) }
+                : CatalogMarketHistoryRequests.Create(catalog, members, provider, group.Key, targetDate);
+        }).ToArray();
+    }
+
+    private static DateOnly? FirstUnsearched(DateOnly from, DateOnly to, MarketHistoryProbe[] probes)
+    {
+        foreach (var probe in probes.OrderBy(probe => probe.From))
+        {
+            if (from > to)
+            {
+                return null;
+            }
+            if (probe.From <= from && probe.To >= from)
+            {
+                if (probe.To >= to)
+                {
+                    return null;
+                }
+                from = probe.To.AddDays(1);
+            }
+        }
+        return from <= to ? from : null;
+    }
+
+    private async Task RecordEmptyPrefixesAsync(MarketHistoryRequest request, string provider, List<MarketBarInput> bars,
+        CancellationToken cancellationToken)
+    {
+        if (probeStore is null)
+        {
+            return;
+        }
+        var boundaries = await marketRepository.GetCoverageAsync(request.Assets.Select(asset => asset.Id).ToArray(), cancellationToken);
+        foreach (var asset in request.Assets)
+        {
+            var first = bars.Where(bar => string.Equals(bar.Symbol, asset.Id, StringComparison.OrdinalIgnoreCase))
+                .Select(bar => (DateOnly?)DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime)).Min();
+            if (boundaries.TryGetValue(asset.Id, out var boundary) && boundary.FirstDate is { } stored
+                && (first is null || stored < first))
+            {
+                first = stored;
+            }
+            var to = first is { } observed ? observed.AddDays(-1) : request.To;
+            if (to > request.To)
+            {
+                to = request.To;
+            }
+            if (to >= request.From)
+            {
+                // Negative search evidence expires; it is never an instrument inception assertion.
+                var now = _clock.GetUtcNow();
+                await probeStore.SaveAsync(new(ProbeKey(asset, provider), request.From, to, now, now.AddDays(1)), cancellationToken);
+            }
+        }
+    }
+
+    private string ProbeKey(MarketDataAsset asset, string provider) =>
+        Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new
+        {
+            Provider = provider,
+            asset.Id,
+            ProviderSymbol = catalog is null ? asset.ProviderSymbols.GetValueOrDefault(provider) : null,
+            Instrument = catalog is null ? asset.Instrument : null,
+            EffectiveProviderMappings = catalog is null ? asset.EffectiveProviderMappings : null,
+            CatalogId = catalog?.Id
+        })));
 
     public async Task<MarketHistoryClearResult> ClearAsync(CancellationToken cancellationToken)
     {
         if (!await _syncGate.WaitAsync(0, cancellationToken))
         {
-            throw new InvalidOperationException("A market history synchronization or cleanup is already running.");
+            throw new AlgoTrader.Application.OperationInProgressException("A market history synchronization or cleanup is already running.");
         }
 
         try
         {
+            if (probeStore is not null)
+            {
+                await probeStore.ClearAsync(cancellationToken);
+            }
             var marketBarsDeleted = await marketRepository.DeleteAllAsync(cancellationToken);
             var historicalBarsDeleted = await historicalStore.DeleteAllBarsAsync(cancellationToken);
             return new MarketHistoryClearResult(marketBarsDeleted, historicalBarsDeleted);

@@ -271,7 +271,7 @@ public sealed class DataProviderTests
 
 
     [Test]
-    public async Task TwelveDataHistoryRequest_UsesBatchedSymbolsAndInclusiveRangeWithExplicitOutputsize()
+    public async Task TwelveDataHistoryRequest_UsesBatchedSymbolsAndExclusiveEndForInclusiveScope()
     {
         const string json = """
             {
@@ -310,7 +310,7 @@ public sealed class DataProviderTests
         Assert.That(handler.RequestUri.AbsolutePath, Is.EqualTo("/time_series"));
         Assert.That(handler.RequestUri.Query, Does.Contain("symbol=SPY%2CETF1"));
         Assert.That(handler.RequestUri.Query, Does.Contain("start_date=2019-01-01"));
-        Assert.That(handler.RequestUri.Query, Does.Contain("end_date=2024-01-03"));
+        Assert.That(handler.RequestUri.Query, Does.Contain("end_date=2024-01-04"));
         Assert.That(handler.RequestUri.Query, Does.Contain("interval=1day"));
         Assert.That(handler.RequestUri.Query, Does.Contain("outputsize=5000"));
         Assert.That(bars.Single().Symbol, Is.EqualTo("asset-0"));

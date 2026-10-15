@@ -37,7 +37,7 @@ public sealed class TwelveDataMarketHistoryProvider(HttpClient http, string apiK
                 ["interval"] = "1day",
                 ["outputsize"] = "5000",
                 ["start_date"] = request.From.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-                ["end_date"] = request.To.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                ["end_date"] = request.To.AddDays(1).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
                 ["adjust"] = "all",
                 ["apikey"] = apiKey,
                 ["format"] = "JSON"
@@ -70,7 +70,8 @@ public sealed class TwelveDataMarketHistoryProvider(HttpClient http, string apiK
             results.AddRange(ParseResponse(document.RootElement, chunk, DateTimeOffset.UtcNow));
         }
 
-        return results;
+        return results.Where(bar => DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime) >= request.From
+            && DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime) <= request.To).ToArray();
     }
 
     public static IReadOnlyList<MarketBarInput> ParseResponse(

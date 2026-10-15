@@ -6,14 +6,15 @@ namespace AlgoTrader.Host.Controllers;
 
 [ApiController]
 [Route("api/document-versions")]
-public sealed class DocumentManifestController(IDocumentManifestReader manifests) : ControllerBase
+public sealed class DocumentManifestController(IDocumentManifestReader manifests, IDocumentReaderScopeResolver? scopes = null) : ControllerBase
 {
     [HttpGet("{id}/manifest")]
-    public async Task<IActionResult> ReadAsync(string id, CancellationToken cancellationToken)
+    public async Task<IActionResult> ReadAsync(string id, CancellationToken cancellationToken, [FromQuery] string? scope = null)
     {
         try
         {
-            var manifest = await manifests.ReadManifestAsync(id, cancellationToken);
+            var reader = scope is null ? manifests : (scopes ?? throw new ArgumentException("Scoped document readers are unavailable")).ResolveManifest(scope);
+            var manifest = await reader.ReadManifestAsync(id, cancellationToken);
             return manifest is null ? NotFound() : Ok(manifest);
         }
         catch (ArgumentException exception)

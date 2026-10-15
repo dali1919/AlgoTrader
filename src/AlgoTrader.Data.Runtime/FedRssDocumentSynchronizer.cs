@@ -19,7 +19,7 @@ public sealed class FedRssDocumentSynchronizer(
     ILogger<FedRssDocumentSynchronizer> log) : IFedRssDocumentSynchronizer
 {
     private const int MaximumFeedBytes = 2_000_000;
-    private const string ExtractorVersion = "fed-rss-v5-full-pdf";
+    private const string ExtractorVersion = "fed-rss-v6-reviewed-pdf";
     private readonly AlgoTrader.Application.Ports.IDocumentProvenanceStore _provenance = documents.Provenance;
     private readonly AlgoTrader.Application.Ports.IDocumentIngestionStore _ingestion = documents.Ingestion;
     private string? _runId;
@@ -608,7 +608,7 @@ public sealed class FedRssDocumentSynchronizer(
     }
 
     private async Task<FedTrackedDocumentFetch> FetchTrackedAsync(string sourceUrl, string? entityTag,
-        DateTimeOffset? lastModified, CancellationToken cancellationToken)
+        DateTimeOffset? lastModified, CancellationToken cancellationToken, bool requireFullBody = false)
     {
         var attemptId = await BeginTrackedAttemptAsync(sourceUrl, ExtractorVersion, cancellationToken);
         WebDocumentFetchResult fetch;
@@ -633,6 +633,12 @@ public sealed class FedRssDocumentSynchronizer(
         await _provenance.SaveCaptureAsync(new(captureId, sourceUrl, fetch.ResponseUrl ?? sourceUrl, capturedAt,
             fetch.HttpStatus, fetch.MediaType, fetch.EntityTag, fetch.LastModified, fetch.RawBytes, fetch.RawComplete, fetch.Error), cancellationToken);
         await _ingestion.AttachCaptureAsync(attemptId, captureId, cancellationToken);
+        if (requireFullBody && fetch.NotModified)
+        {
+            const string reason = "ExtractorUpgradeRequiresFullBody";
+            await _provenance.CompleteAttemptAsync(new(attemptId, captureId, capturedAt, "failed", reason), cancellationToken);
+            throw new InvalidDataException(reason);
+        }
         return new(attemptId, captureId, capturedAt, fetch);
     }
 
@@ -651,11 +657,12 @@ public sealed class FedRssDocumentSynchronizer(
         var id = CreateDocumentId(item.SourceUrl);
         var existing = await FindExistingAsync(item.SourceUrl, cancellationToken);
 
+        var requiresReextraction = existing is not null && existing.ExtractorVersion != ExtractorVersion;
         var tracked = await FetchTrackedAsync(
             item.SourceUrl,
-            existing?.EntityTag,
-            existing?.LastModified,
-            cancellationToken);
+            requiresReextraction ? null : existing?.EntityTag,
+            requiresReextraction ? null : existing?.LastModified,
+            cancellationToken, requiresReextraction);
         var fetch = tracked.Fetch;
         var fetchedAt = tracked.CapturedAt;
         var publishedAt = item.PublishedAt;
@@ -822,11 +829,12 @@ public sealed class FedRssDocumentSynchronizer(
     {
         var errors = new List<string>();
         var existing = await FindExistingAsync(link.Url, cancellationToken);
+        var requiresReextraction = existing is not null && existing.ExtractorVersion != ExtractorVersion;
         var tracked = await FetchTrackedAsync(
             link.Url,
-            existing?.EntityTag,
-            existing?.LastModified,
-            cancellationToken);
+            requiresReextraction ? null : existing?.EntityTag,
+            requiresReextraction ? null : existing?.LastModified,
+            cancellationToken, requiresReextraction);
         var fetch = tracked.Fetch;
         var fetchedAt = tracked.CapturedAt;
         var assetType = GetDocumentType(parent, isAsset: true, link.Label);

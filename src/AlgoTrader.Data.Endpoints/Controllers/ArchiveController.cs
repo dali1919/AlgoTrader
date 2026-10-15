@@ -68,6 +68,10 @@ public sealed class ArchiveController(
         [FromQuery] int? limit,
         CancellationToken cancellationToken)
     {
+        if (HttpContext is not null)
+        {
+            Response.Headers["X-Document-Scope"] = "news";
+        }
         return Ok(await adapter.ReadDocumentsAsync(
             asOf ?? DateTimeOffset.UtcNow,
             limit ?? 500,

@@ -6,6 +6,10 @@ namespace AlgoTrader.HostV6;
 
 public interface IDocumentCollectionStore
 {
+    IDocumentCatalogReader Catalog
+    {
+        get;
+    }
     IArchiveProgressStore Progress
     {
         get;

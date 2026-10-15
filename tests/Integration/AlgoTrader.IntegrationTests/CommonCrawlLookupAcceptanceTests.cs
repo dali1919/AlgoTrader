@@ -97,6 +97,7 @@ public sealed class CommonCrawlLookupAcceptanceTests
     [TestCase("truncated-404")]
     [TestCase("oversized-404")]
     [TestCase("invalid-pages")]
+    [TestCase("past-last-page")]
     [TestCase("data-504")]
     [TestCase("invalid-collections")]
     public async Task FindAsync_UnusableRemoteEvidence_NeverReportsConfirmedAbsence(string failure)
@@ -124,7 +125,7 @@ public sealed class CommonCrawlLookupAcceptanceTests
         var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
 
-        var result = await adapter.FindCommonCrawlCapturesAsync(new("https://example.org/policy"), CancellationToken.None);
+        var result = await adapter.FindCommonCrawlCapturesAsync(new("https://example.org/policy", Page: failure == "past-last-page" ? 1 : 0), CancellationToken.None);
 
         Assert.That(result.RetrievalStatus, Is.EqualTo("failed"));
         Assert.That(result.Captures, Is.Empty);
@@ -182,6 +183,47 @@ public sealed class CommonCrawlLookupAcceptanceTests
         Assert.That(unknown.RetrievalStatus, Is.EqualTo("failed"));
         Assert.That(unknown.Errors.Single(), Does.StartWith("UnknownOrExcludedIndex:"));
         Assert.That(invalidOffset.Errors, Does.Contain("IndexOffsetExceedsSelection"));
+    }
+
+    [TestCase("null")]
+    [TestCase("[]")]
+    [TestCase("42")]
+    public async Task FindAsync_NonObjectIndexRow_QuarantinesTheRowAndFinishesTheRun(string row)
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(CommonCrawlLookupAcceptanceTests));
+        using var http = new HttpClient(new CommonCrawlIndexResponseHandler(row, false));
+        var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
+        await adapter.InitializeAsync(CancellationToken.None);
+
+        var result = await adapter.FindCommonCrawlCapturesAsync(new("https://example.org/policy", 1), CancellationToken.None);
+
+        Assert.That(result.Indexes.Single().Status, Is.EqualTo("partial"));
+        Assert.That(result.Indexes.Single().Reason, Is.EqualTo("QuarantinedIndexRows:1"));
+        Assert.That(result.UsabilityStatus, Is.EqualTo("partial"));
+        Assert.That((await new AlgoTrader.Infrastructure.SqliteDocumentIngestionStore(database.ConnectionString).GetRunAsync(result.RunId, CancellationToken.None))!.Pending, Is.Zero);
+    }
+
+    [Test]
+    public async Task FindAsync_CapturePersistenceFailure_QuarantinesTheAttemptWithoutLeavingPendingRows()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(CommonCrawlLookupAcceptanceTests));
+        using var http = new HttpClient(new ArchiveLookupResponseHandler(request => request.RequestUri!.AbsolutePath == "/collinfo.json"
+            ? Reply(200, Collections) : request.RequestUri.Query.Contains("showNumPages=true", StringComparison.Ordinal)
+                ? Reply(200, "{\"pages\":1}") : Reply(200, Row("failure"))));
+        var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
+        await adapter.InitializeAsync(CancellationToken.None);
+        await using var db = await database.OpenConnectionAsync();
+        await using var command = db.CreateCommand();
+        command.CommandText = "CREATE TRIGGER fail_capture BEFORE INSERT ON commoncrawl_captures BEGIN SELECT RAISE(ABORT,'Injected persistence failure'); END";
+        await command.ExecuteNonQueryAsync();
+
+        var result = await adapter.FindCommonCrawlCapturesAsync(new("https://example.org/policy", 1), CancellationToken.None);
+
+        Assert.That(result.RetrievalStatus, Is.EqualTo("failed"));
+        Assert.That(result.Indexes.Single().NextPage, Is.Zero);
+        var run = await new AlgoTrader.Infrastructure.SqliteDocumentIngestionStore(database.ConnectionString).GetRunAsync(result.RunId, CancellationToken.None);
+        Assert.That(run!.Pending, Is.Zero);
+        Assert.That(run.Quarantined, Is.EqualTo(2), "Both the row and page retain their failure outcome");
     }
 
     private const string Collections = "[{\"id\":\"CC-MAIN-2020\",\"cdx-api\":\"https://index.commoncrawl.org/CC-MAIN-2020-index\"}]";

@@ -38,7 +38,7 @@ A complete lookup applies only to the selected catalog collections and queried p
 
 ## Common Crawl extraction
 
-`POST /api/archive/commoncrawl/extract` processes a durable queue keyed by capture identity and extractor profile. Successful captures are excluded from subsequent batches, including after restart. Separate workers claim different captures. Failed captures do not block new work, wait at least one minute between attempts, and stop automatic retry after three claims. `remaining` includes unresolved/in-flight work and `retryExhausted` identifies exhausted captures. `hasMore` indicates incomplete work, not immediate retry eligibility. An abandoned active claim expires after 30 minutes.
+`POST /api/archive/commoncrawl/extract` processes a durable queue keyed by capture identity and extractor profile. Successful captures are excluded from subsequent batches, including after restart. A versioned migration restores completed work from pre-upgrade accepted journal outputs only when the full capture identity and extractor profile match. Separate workers claim different captures. Failed captures do not block new work, wait at least one minute between attempts, and stop automatic retry after three claims. `remaining` includes unresolved/in-flight work and `retryExhausted` identifies exhausted captures. `hasMore` indicates incomplete work, not immediate retry eligibility. An abandoned active claim expires after 30 minutes.
 
 ```json
 {"maxCaptures":20,"maxTextCharacters":40000,"retryFailures":false}

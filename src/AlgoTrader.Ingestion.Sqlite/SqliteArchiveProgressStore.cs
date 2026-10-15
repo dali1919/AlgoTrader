@@ -1,16 +1,14 @@
 using System.Globalization;
+using AlgoTrader.Infrastructure;
 using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
 
 public sealed class SqliteArchiveProgressStore(string connection) : IArchiveProgressStore
 {
-    public async Task InitializeAsync(CancellationToken cancellationToken)
-    {
-        await using var db = new SqliteConnection(connection);
-        await db.OpenAsync(cancellationToken);
-        await using var command = db.CreateCommand();
-        command.CommandText = """
+    public Task InitializeAsync(CancellationToken cancellationToken) =>
+        SqliteDataModelMigration.ApplyAsync(connection, "archive-progress", 1,
+            """
             CREATE TABLE IF NOT EXISTS archive_progress (
                 key TEXT PRIMARY KEY, capture_id TEXT, next_row INTEGER NOT NULL DEFAULT 0,
                 rejected INTEGER NOT NULL DEFAULT 0, complete INTEGER NOT NULL DEFAULT 0,
@@ -20,9 +18,26 @@ public sealed class SqliteArchiveProgressStore(string connection) : IArchiveProg
                 profile TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, complete INTEGER NOT NULL DEFAULT 0,
                 lease TEXT, lease_until INTEGER NOT NULL DEFAULT 0,
                 PRIMARY KEY(url,crawl,captured_at,digest,profile));
-            """;
-        await command.ExecuteNonQueryAsync(cancellationToken);
-    }
+            """, cancellationToken);
+
+    internal Task RestoreCompletedCapturesAsync(CancellationToken cancellationToken) =>
+        SqliteDataModelMigration.ApplyAsync(connection, "archive-progress", 2,
+            """
+            INSERT OR IGNORE INTO crawl_extraction_work(url,crawl,captured_at,digest,profile,complete)
+            SELECT c.url,c.crawl,c.captured_at,c.digest,v.extractor_version,1
+            FROM commoncrawl_captures c JOIN document_ingestion_items i
+              ON i.kind='cc-warc' AND json_extract(i.payload_json,'$.Url')=c.url
+              AND json_extract(i.payload_json,'$.Crawl')=c.crawl
+              AND utc_ticks(json_extract(i.payload_json,'$.CapturedAt'))=utc_ticks(c.captured_at)
+              AND json_extract(i.payload_json,'$.Digest')=c.digest
+              AND json_extract(i.payload_json,'$.WarcFile')=c.warc_file
+              AND json_extract(i.payload_json,'$.Offset')=c.offset
+              AND json_extract(i.payload_json,'$.Length')=c.length
+            JOIN document_ingestion_outcomes outcome ON outcome.item_id=i.id AND outcome.status='accepted'
+            JOIN document_ingestion_outputs output ON output.item_id=i.id
+            JOIN document_extraction_versions v ON v.id=output.version_id AND v.extraction_status='complete'
+              AND v.provider='commoncrawl-warc';
+            """, cancellationToken);
 
     public async Task<ArchiveWork?> ClaimAsync(string key, CancellationToken cancellationToken)
     {
@@ -54,7 +69,7 @@ public sealed class SqliteArchiveProgressStore(string connection) : IArchiveProg
             Rejected = reset ? 0 : work.Rejected,
             Complete = !reset && work.Complete
         };
-        await SaveAsync(updated, cancellationToken);
+        await SaveAsync(work, updated, cancellationToken);
         return updated;
     }
 
@@ -70,18 +85,19 @@ public sealed class SqliteArchiveProgressStore(string connection) : IArchiveProg
             Rejected = rejected,
             Complete = complete
         };
-        await SaveAsync(updated, cancellationToken);
+        await SaveAsync(work, updated, cancellationToken);
         return updated;
     }
 
-    private async Task SaveAsync(ArchiveWork work, CancellationToken cancellationToken)
+    private async Task SaveAsync(ArchiveWork expected, ArchiveWork work, CancellationToken cancellationToken)
     {
         await using var db = new SqliteConnection(connection);
         await db.OpenAsync(cancellationToken);
         await using var command = db.CreateCommand();
         command.CommandText = """
             UPDATE archive_progress SET capture_id=$capture,next_row=$row,rejected=$rejected,complete=$complete,lease_until=$until
-            WHERE key=$key AND lease=$lease AND lease_until>$now;
+            WHERE key=$key AND lease=$lease AND lease_until>$now AND capture_id IS $expected_capture
+                AND next_row=$expected_row AND rejected=$expected_rejected AND complete=$expected_complete;
             """;
         command.Parameters.AddWithValue("$key", work.Key);
         command.Parameters.AddWithValue("$lease", work.Lease);
@@ -89,10 +105,14 @@ public sealed class SqliteArchiveProgressStore(string connection) : IArchiveProg
         command.Parameters.AddWithValue("$row", work.NextRow);
         command.Parameters.AddWithValue("$rejected", work.Rejected);
         command.Parameters.AddWithValue("$complete", work.Complete);
+        command.Parameters.AddWithValue("$expected_capture", (object?)expected.CaptureId ?? DBNull.Value);
+        command.Parameters.AddWithValue("$expected_row", expected.NextRow);
+        command.Parameters.AddWithValue("$expected_rejected", expected.Rejected);
+        command.Parameters.AddWithValue("$expected_complete", expected.Complete);
         AddLeaseTimes(command);
         if (await command.ExecuteNonQueryAsync(cancellationToken) != 1)
         {
-            throw new InvalidOperationException("Archive lease expired or was replaced");
+            throw new InvalidOperationException("Archive progress changed or lease expired");
         }
     }
 

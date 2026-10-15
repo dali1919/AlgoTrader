@@ -15,7 +15,9 @@ public sealed class ArchiveProgressAcceptanceTests
         var first = (await store.ClaimAsync("gdelt-day", CancellationToken.None))!;
         Assert.That(await new SqliteArchiveProgressStore(database.ConnectionString).ClaimAsync("gdelt-day", CancellationToken.None), Is.Null);
         first = await store.AttachCaptureAsync(first, "capture-1", true, CancellationToken.None);
+        var stale = first;
         first = await store.AdvanceAsync(first, 3, 1, false, CancellationToken.None);
+        Assert.ThrowsAsync<InvalidOperationException>(() => store.AdvanceAsync(stale, 1, 0, false, CancellationToken.None));
         Assert.ThrowsAsync<ArgumentException>(() => store.AdvanceAsync(first, 2, 1, false, CancellationToken.None));
         Assert.ThrowsAsync<ArgumentException>(() => store.AdvanceAsync(first, 3, 0, false, CancellationToken.None));
         await store.ReleaseAsync(first, CancellationToken.None);

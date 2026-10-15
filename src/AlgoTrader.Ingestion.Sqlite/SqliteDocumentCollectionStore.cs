@@ -24,7 +24,9 @@ public sealed class SqliteDocumentCollectionStore(string connection, DocumentTex
     public async Task InitializeAsync(CancellationToken cancellationToken)
     {
         await SqliteDocumentCollectionSchema.InitializeAsync(connection, cancellationToken);
-        await new SqliteArchiveProgressStore(connection).InitializeAsync(cancellationToken);
+        var progress = new SqliteArchiveProgressStore(connection);
+        await progress.InitializeAsync(cancellationToken);
+        await progress.RestoreCompletedCapturesAsync(cancellationToken);
         if (initializeNewsSources)
         {
             await new SqliteNewsSourceStore(connection).InitializeAsync(cancellationToken);

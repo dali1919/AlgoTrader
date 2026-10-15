@@ -106,7 +106,7 @@ public sealed class CommonCrawlIndexImporter(HttpClient http, IDocumentCollectio
                         totalPages = pages.RootElement.ValueKind == JsonValueKind.Number
                             ? pages.RootElement.GetInt32() : pages.RootElement.GetProperty("pages").GetInt32();
                     }
-                    if (totalPages < 0 || page > totalPages)
+                    if (totalPages < 0 || totalPages == 0 && page != 0 || totalPages > 0 && page >= totalPages)
                     {
                         throw new InvalidDataException("InvalidIndexPageBounds");
                     }
@@ -229,6 +229,10 @@ public sealed class CommonCrawlIndexImporter(HttpClient http, IDocumentCollectio
                     throw new InvalidDataException("Index row exceeds limit");
                 }
                 using var row = JsonDocument.Parse(line);
+                if (row.RootElement.ValueKind != JsonValueKind.Object)
+                {
+                    throw new InvalidDataException("InvalidIndexRowShape");
+                }
                 string Get(string key) => row.RootElement.TryGetProperty(key, out var value) ? value.ToString() : "";
                 if (!DateTimeOffset.TryParseExact(Get("timestamp"), "yyyyMMddHHmmss", CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var captured)
                     || captured > DateTimeOffset.UtcNow || !long.TryParse(Get("offset"), out var offset)
@@ -247,7 +251,15 @@ public sealed class CommonCrawlIndexImporter(HttpClient http, IDocumentCollectio
                 rejected++;
                 continue;
             }
-            await documents.SaveCrawlCaptureAsync(capture, rowId, cancellationToken);
+            try
+            {
+                await documents.SaveCrawlCaptureAsync(capture, rowId, cancellationToken);
+            }
+            catch (Exception exception) when (exception is not OperationCanceledException)
+            {
+                await _ingestion.CompleteItemAsync(rowId, "quarantined", HistoricalDocumentAdapters.GetRejectionReason(exception), cancellationToken);
+                throw;
+            }
             captures.Add(capture);
         }
         await _adapter.CompleteAsync(input, "accepted", null, cancellationToken);

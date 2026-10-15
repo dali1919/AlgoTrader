@@ -189,6 +189,37 @@ public sealed class CommonCrawlWorkflowIntegrationTests
     }
 
     [Test]
+    public async Task InitializeAsync_PreexistingSuccessfulJournal_BootstrapsCompletedQueueWithoutDownloadingAgain()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(CommonCrawlWorkflowIntegrationTests));
+        var handler = new Mock<HttpMessageHandler>();
+        var payload = CompressHtml("<p>" + new string('x', 200) + "</p>");
+        SetResponse(handler, payload, payload.Length, HttpStatusCode.PartialContent);
+        using var http = new HttpClient(handler.Object);
+        var documents = new SqliteDocumentCollectionStore(database.ConnectionString);
+        await documents.InitializeAsync(CancellationToken.None);
+        await InsertCaptureAsync(database, payload.Length);
+        var reader = new CommonCrawlWarcReader(http, documents, NullLogger<CommonCrawlWarcReader>.Instance);
+        Assert.That((await reader.ImportAsync(new(), CancellationToken.None)).Imported, Is.EqualTo(1));
+        await using (var db = await database.OpenConnectionAsync())
+        {
+            await using var command = db.CreateCommand();
+            // Recreate the pre-upgrade database: completed immutable lineage, no work tables.
+            command.CommandText = "DROP TABLE archive_progress; DROP TABLE crawl_extraction_work; DELETE FROM data_model_migrations WHERE component='archive-progress';";
+            await command.ExecuteNonQueryAsync();
+        }
+        var restarted = new SqliteDocumentCollectionStore(database.ConnectionString);
+
+        await restarted.InitializeAsync(CancellationToken.None);
+        await restarted.InitializeAsync(CancellationToken.None);
+        var result = await new CommonCrawlWarcReader(http, restarted, NullLogger<CommonCrawlWarcReader>.Instance).ImportAsync(new(), CancellationToken.None);
+
+        Assert.That(result.Examined, Is.Zero);
+        Assert.That(result.Remaining, Is.Zero);
+        handler.Protected().Verify("SendAsync", Times.Once(), ItExpr.IsAny<HttpRequestMessage>(), ItExpr.IsAny<CancellationToken>());
+    }
+
+    [Test]
     public async Task ImportAsync_MultipleBatchesAcrossRestart_FailedCaptureDoesNotStarveTheNextCapture()
     {
         await using var database = SqliteTestDatabase.Create(nameof(CommonCrawlWorkflowIntegrationTests));

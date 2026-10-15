@@ -51,7 +51,7 @@ public sealed class SqliteDocumentCatalogReader(string connectionString) : IDocu
         command.CommandText = SelectionSql + """
             SELECT s.document_id,s.version_id,s.provider,s.source_url,s.publisher,s.published_at,s.captured_at,
                 s.first_available_at,s.available_ticks,s.document_type,s.extraction_status,s.content_hash,s.extractor_version,
-                s.position,m.version_id,m.ocr_pending_pages,m.failed_pages,m.truncated,m.source_capture_complete
+                s.position,m.version_id,m.ocr_pending_pages,m.failed_pages,m.truncated,m.source_capture_complete,s.availability_basis,s.publication_basis
             FROM selected s LEFT JOIN document_extraction_manifests m ON m.version_id=s.id
             ORDER BY s.available_ticks DESC,s.version_id COLLATE BINARY LIMIT $limit OFFSET $offset;
             """;
@@ -67,7 +67,7 @@ public sealed class SqliteDocumentCatalogReader(string connectionString) : IDocu
                 entries.Add(new("", reader.GetString(0), reader.GetString(1), reader.GetString(2), reader.GetString(3), reader.GetString(4),
                     DateTimeOffset.Parse(reader.GetString(5), CultureInfo.InvariantCulture), DateTimeOffset.Parse(reader.GetString(6), CultureInfo.InvariantCulture),
                     DateTimeOffset.Parse(reader.GetString(7), CultureInfo.InvariantCulture), new(reader.GetInt64(8), TimeSpan.Zero),
-                    reader.GetString(9), status, reader.GetString(11), reader.GetString(12), reader.GetInt32(13) == 1, reasons));
+                    reader.GetString(9), status, reader.GetString(11), reader.GetString(12), reader.GetInt32(13) == 1, reasons, reader.GetString(19), reader.GetString(20)));
             }
         }
         await transaction.CommitAsync(cancellationToken);

@@ -27,9 +27,9 @@ Use `GET /api/archive/document-versions` for the federated version catalog. Supp
 | `includeHistory` | Defaults to false; true includes older eligible versions |
 | `offset`, `limit` | Offset 0–10000; page size 1–200, default 50 |
 
-Invalid filters return HTTP 400. The response contains `documents`, `total`, `offset`, `limit`, `hasMore` and durable `qualityCounts`. Every document exposes its `scope`, provider, source URL, document/version IDs, publication/observation/availability timestamps, extraction status, policy, text hash and quality reasons. The catalog reads immutable extraction versions and does not load full document bodies. It does not include unversioned legacy projections or research snapshots.
+Invalid filters return HTTP 400. The response contains `documents`, `total`, `offset`, `limit`, `hasMore` and durable `qualityCounts`. Every document exposes its `scope`, provider, source URL, document/version IDs, publication/capture/availability timestamps and their provenance bases, extraction status, policy, text hash and quality reasons. The catalog reads immutable extraction versions and does not load full document bodies. It does not include unversioned legacy projections or research snapshots.
 
-Availability uses the maximum of publication time, stored first-availability time and version observation time. With `includeHistory=false`, the latest available version is selected **before** applying quality filters: a newer partial revision cannot cause an older complete version to reappear as current. Pages are ordered by descending availability, then scope and exact version ID. Counts and rows share a local read transaction per owner; federation does not assert a distributed transaction across databases.
+Availability uses the maximum of publication time, stored first-availability time and recorded version capture time. With `includeHistory=false`, the latest available version is selected **before** applying quality filters: a newer partial revision cannot cause an older complete version to reappear as current. Pages are ordered by descending availability, then scope and exact version ID. The availability/publication bases distinguish live captures from archival reconstruction; catalog discovery is not proof of strict-observed research eligibility. Fed re-extraction is not backdated. Counts and rows share a local read transaction per owner; federation does not assert a distributed transaction across databases.
 
 ### Durable quality and exact reads
 
@@ -49,3 +49,5 @@ The existing `GET /api/archive/documents` remains the News research-document lis
 ## Acceptance checks
 
 NUnit tests use real isolated SQLite stores and fake external HTTP. They cover known-decoration native extraction, unresolved mixed/empty pages, profile upgrades and unexpected 304, retained old partial versions, unchanged-version idempotence, source/date/quality filters, global pagination, selected Macro DI, matching version IDs across stores, exact scoped text/manifest reads and public page bounds. Red checks reproduced the logo/OCR false positive, missing discovery route, profile-upgrade bypass and selected-reader page-limit bypass before their fixes.
+
+After merging, rerun `POST /api/fed/backfill?startYear=2026` for the tested cohort, then inspect `GET /api/fed/documents`. Older versions are requalified only by actual new extraction; startup does not bulk-promote stored partial PDFs.

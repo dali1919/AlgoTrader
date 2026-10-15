@@ -38,6 +38,9 @@ public sealed class FedDocumentDiscoveryAcceptanceTests
         var row = json.RootElement.GetProperty("documents")[0];
         Assert.That(row.GetProperty("scope").GetString(), Is.EqualTo("macro"));
         Assert.That(row.GetProperty("provider").GetString(), Is.EqualTo("fed-rss"));
+        Assert.That(row.GetProperty("availabilityBasis").GetString(), Is.EqualTo("live-capture"));
+        Assert.That(row.GetProperty("publicationBasis").GetString(), Is.EqualTo("archive-or-url-inferred"));
+        Assert.That(row.GetProperty("capturedAt").GetDateTimeOffset(), Is.EqualTo(new DateTimeOffset(2025, 1, 2, 0, 0, 0, TimeSpan.Zero)));
         var version = Uri.EscapeDataString(row.GetProperty("versionId").GetString()!);
         Assert.That(await http.GetStringAsync("/api/document-versions/" + version + "/text?scope=macro"), Is.EqualTo("Discovered native Fed document"));
         Assert.That((await http.GetAsync("/api/document-versions/" + version + "/manifest?scope=macro")).StatusCode, Is.EqualTo(HttpStatusCode.OK));

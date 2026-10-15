@@ -58,9 +58,12 @@ public sealed class SecCorporateReportImporter(HttpClient http, ISecReportPersis
                             reports.Add(cached);
                             continue;
                         }
+                        DocumentArchiveInput? input = null;
+                        string? projectionItem = null;
+                        var filingSaved = false;
                         try
                         {
-                            var input = await FetchAsync(run, filing.PrimaryUrl, cancellationToken);
+                            input = await FetchAsync(run, filing.PrimaryUrl, cancellationToken);
                             string text;
                             DocumentExtractionManifest manifest;
                             try
@@ -87,6 +90,7 @@ public sealed class SecCorporateReportImporter(HttpClient http, ISecReportPersis
                             var textComplete = !string.IsNullOrWhiteSpace(text) && !manifest.Truncated && manifest.OcrPendingPages == 0 && manifest.FailedPages == 0;
                             var version = await persistence.SaveFilingAsync(input, filing, text, manifest,
                                 textComplete ? "complete" : "partial", cancellationToken);
+                            filingSaved = true;
                             var status = textComplete && financialFacts.Length > 0 ? "complete" : "partial";
                             var id = ContentFingerprint.ComputeSha256Hex(JsonSerializer.Serialize(new
                             {
@@ -97,12 +101,33 @@ public sealed class SecCorporateReportImporter(HttpClient http, ISecReportPersis
                                 TextVersion = version,
                                 Facts = financialFacts
                             }));
+                            projectionItem = await _journal.BeginItemAsync(run, "sec-report-projection", filing.PrimaryUrl,
+                                JsonSerializer.Serialize(new
+                                {
+                                    TextVersion = version,
+                                    FactsCapture = facts.Input.Capture.Id,
+                                    SubmissionsCapture = submissions.Input.Capture.Id
+                                }), cancellationToken);
+                            await _journal.AttachCaptureAsync(projectionItem, input.Capture.Id, cancellationToken);
                             await persistence.SaveReportAsync(new(id, "sec:" + cik, filing.Accession, filing.Form, filing.PublishedAtUtc,
                                 DateTimeOffset.UtcNow, version, status, facts.Input.Capture.Id, financialFacts, submissions.Input.Capture.Id), cancellationToken);
+                            await _journal.CompleteItemAsync(projectionItem, "accepted", null, cancellationToken);
                             reports.Add((await persistence.ReadReportsAsync("sec:" + cik, DateTimeOffset.UtcNow, "StrictObservedAsOf", cancellationToken)).Single(report => report.Id == id));
                         }
                         catch (Exception exception) when (exception is not OperationCanceledException)
                         {
+                            if (projectionItem is not null)
+                            {
+                                await _journal.CompleteItemAsync(projectionItem, "quarantined", "ReportPersistence:" + exception.GetType().Name, cancellationToken);
+                            }
+                            else if (input is not null && !filingSaved)
+                            {
+                                var item = await _journal.GetItemAsync(input.ItemId, cancellationToken);
+                                if (item?.Status == "pending")
+                                {
+                                    await RejectAsync(input, exception.GetType().Name, cancellationToken);
+                                }
+                            }
                             errors.Add(filing.Accession + ":" + exception.GetType().Name);
                         }
                     }

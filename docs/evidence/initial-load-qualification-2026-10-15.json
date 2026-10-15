@@ -1,0 +1,335 @@
+{
+  "baseCommit": "e9b48e48c390148466242c5628720888691fb223",
+  "dateUtc": "2026-10-15",
+  "suites": {
+    "integration": {
+      "total": "446",
+      "passed": "446",
+      "failed": "0",
+      "result": "Passed"
+    },
+    "unit": {
+      "total": "281",
+      "passed": "281",
+      "failed": "0",
+      "result": "Passed"
+    },
+    "architecture": {
+      "total": "30",
+      "passed": "30",
+      "failed": "0",
+      "result": "Passed"
+    },
+    "ingestion": {
+      "total": "22",
+      "passed": "22",
+      "failed": "0",
+      "result": "Passed"
+    }
+  },
+  "gdeltRetainedSource": {
+    "source": "https://data.gdeltproject.org/events/20200312.export.CSV.zip",
+    "sha256": "985F5F274D0836D8B9EB261DD442BA637D5ED6DB38730042001F2DD7D786B54D",
+    "lines": 169538,
+    "bytes": 11469708
+  },
+  "gdeltReplay": {
+    "source": "retained-official-20200312.export.CSV.zip",
+    "expectedLines": 169538,
+    "imported": 169538,
+    "skipped": 0,
+    "native": 169538,
+    "batches": 170,
+    "cursor": 169538,
+    "rejected": 0,
+    "complete": true,
+    "repeatImported": 0,
+    "requests": 1,
+    "integrity": "ok",
+    "seconds": 211.4700534
+  },
+  "fedPdfReplay": [
+    {
+      "file": "fomcminutes20260429.pdf",
+      "sha256": "34F96DA38DEAC31C9EDA9E5D9F41FA3F81C45F36F9E15AEA0712F295FB4F55ED",
+      "textBytes": 46926,
+      "TotalPages": 18,
+      "ProcessedPages": 18,
+      "FailedPages": 0,
+      "OcrPendingPages": 0,
+      "Truncated": false,
+      "ConfigurationHash": "F5A72EF76BD4439EAE364EEEF0F45FBBAB2F3EFCE506CCE4D655C9ADA5386714"
+    },
+    {
+      "file": "fomcminutes20260729.pdf",
+      "sha256": "189025C537BFB7DED81C198EF96FA1E5D8A8DEB02BA279180822163B3CC5F035",
+      "textBytes": 40375,
+      "TotalPages": 16,
+      "ProcessedPages": 16,
+      "FailedPages": 0,
+      "OcrPendingPages": 0,
+      "Truncated": false,
+      "ConfigurationHash": "F5A72EF76BD4439EAE364EEEF0F45FBBAB2F3EFCE506CCE4D655C9ADA5386714"
+    },
+    {
+      "file": "fomcminutes20260318.pdf",
+      "sha256": "65374F93191D43D9F94F0A2CD03A47F23598CF75250E789997722D195679566A",
+      "textBytes": 41394,
+      "TotalPages": 16,
+      "ProcessedPages": 16,
+      "FailedPages": 0,
+      "OcrPendingPages": 0,
+      "Truncated": false,
+      "ConfigurationHash": "F5A72EF76BD4439EAE364EEEF0F45FBBAB2F3EFCE506CCE4D655C9ADA5386714"
+    },
+    {
+      "file": "fomcminutes20260617.pdf",
+      "sha256": "B0D1F6C9B42173100F3D4E55E3AF2DA50826BDCD65F8026974992C24A291FCBF",
+      "textBytes": 36946,
+      "TotalPages": 15,
+      "ProcessedPages": 15,
+      "FailedPages": 0,
+      "OcrPendingPages": 0,
+      "Truncated": false,
+      "ConfigurationHash": "F5A72EF76BD4439EAE364EEEF0F45FBBAB2F3EFCE506CCE4D655C9ADA5386714"
+    },
+    {
+      "file": "fomcminutes20260916.pdf",
+      "sha256": "23DC424809BE0FDC12817CC2BEEA970F973279AB46C406B45A5C929B2D28A414",
+      "textBytes": 36788,
+      "TotalPages": 15,
+      "ProcessedPages": 15,
+      "FailedPages": 0,
+      "OcrPendingPages": 0,
+      "Truncated": false,
+      "ConfigurationHash": "F5A72EF76BD4439EAE364EEEF0F45FBBAB2F3EFCE506CCE4D655C9ADA5386714"
+    },
+    {
+      "file": "fomcminutes20260128.pdf",
+      "sha256": "B3BB7ADB76FCFEDCD576E7CB1AA8F389045B9255F5387C521769F679DB3ADE2A",
+      "textBytes": 45396,
+      "TotalPages": 18,
+      "ProcessedPages": 18,
+      "FailedPages": 0,
+      "OcrPendingPages": 0,
+      "Truncated": false,
+      "ConfigurationHash": "F5A72EF76BD4439EAE364EEEF0F45FBBAB2F3EFCE506CCE4D655C9ADA5386714"
+    }
+  ],
+  "secFresh": [
+    {
+      "cik": "0000320193",
+      "reports": [
+        {
+          "Id": "1339EDFC38B0436D180111101983E6D5C6A38AF022DC47BFD1CDD512E492F7D9",
+          "Form": "10-Q",
+          "Accession": "0000320193-26-000020",
+          "Status": "complete",
+          "PublishedAtUtc": "2026-07-31T14:01:02+00:00",
+          "RecordedAtUtc": "2026-10-15T19:09:16.712532+00:00",
+          "FactCount": 283,
+          "Taxonomies": [
+            "dei",
+            "us-gaap"
+          ],
+          "TextVersionId": "sec:0000320193:0000320193-26-000020:extraction:1"
+        },
+        {
+          "Id": "D980A95EF34BF5CBB7624989C8DCBCC9D61753B6A6715CF081A4F1E20FEA3EA6",
+          "Form": "10-Q",
+          "Accession": "0000320193-26-000013",
+          "Status": "complete",
+          "PublishedAtUtc": "2026-05-01T14:01:00+00:00",
+          "RecordedAtUtc": "2026-10-15T19:09:17.2251604+00:00",
+          "FactCount": 273,
+          "Taxonomies": [
+            "dei",
+            "us-gaap"
+          ],
+          "TextVersionId": "sec:0000320193:0000320193-26-000013:extraction:2"
+        },
+        {
+          "Id": "F373EB22148E099050A568B0A8A64CCA779A1BB2866DC6122302051B8583B644",
+          "Form": "10-Q",
+          "Accession": "0000320193-26-000006",
+          "Status": "complete",
+          "PublishedAtUtc": "2026-01-30T16:01:32+00:00",
+          "RecordedAtUtc": "2026-10-15T19:09:17.6653401+00:00",
+          "FactCount": 203,
+          "Taxonomies": [
+            "dei",
+            "us-gaap"
+          ],
+          "TextVersionId": "sec:0000320193:0000320193-26-000006:extraction:3"
+        },
+        {
+          "Id": "9BAFAE59729FCCBBC64F9A03B5292400EAC3DD2C06A075D1CBD32834D94A95CE",
+          "Form": "10-K",
+          "Accession": "0000320193-25-000079",
+          "Status": "complete",
+          "PublishedAtUtc": "2025-10-31T14:01:26+00:00",
+          "RecordedAtUtc": "2026-10-15T19:09:18.1532096+00:00",
+          "FactCount": 427,
+          "Taxonomies": [
+            "dei",
+            "us-gaap"
+          ],
+          "TextVersionId": "sec:0000320193:0000320193-25-000079:extraction:4"
+        }
+      ],
+      "errors": [],
+      "repeatErrors": [],
+      "repeatIds": [
+        "1339EDFC38B0436D180111101983E6D5C6A38AF022DC47BFD1CDD512E492F7D9",
+        "D980A95EF34BF5CBB7624989C8DCBCC9D61753B6A6715CF081A4F1E20FEA3EA6",
+        "F373EB22148E099050A568B0A8A64CCA779A1BB2866DC6122302051B8583B644",
+        "9BAFAE59729FCCBBC64F9A03B5292400EAC3DD2C06A075D1CBD32834D94A95CE"
+      ],
+      "journalPending": 0
+    },
+    {
+      "cik": "0001046179",
+      "reports": [
+        {
+          "Id": "7A291A5C48C4C526303396CEADA9634316F3A64A6DD40B3E5EE75721B2CD4A9D",
+          "Form": "20-F",
+          "Accession": "0001628280-26-025362",
+          "Status": "complete",
+          "PublishedAtUtc": "2026-04-16T14:05:49+00:00",
+          "RecordedAtUtc": "2026-10-15T19:09:21.1258586+00:00",
+          "FactCount": 2,
+          "Taxonomies": [
+            "dei",
+            "srt"
+          ],
+          "TextVersionId": "sec:0001046179:0001628280-26-025362:extraction:1"
+        }
+      ],
+      "errors": [],
+      "repeatErrors": [],
+      "repeatIds": [
+        "7A291A5C48C4C526303396CEADA9634316F3A64A6DD40B3E5EE75721B2CD4A9D"
+      ],
+      "journalPending": 0
+    }
+  ],
+  "fed2020Fresh": {
+    "source": "fresh-official-Fed-direct-extraction",
+    "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20200129.htm",
+    "Success": true,
+    "HttpStatus": 200,
+    "IsPartial": false,
+    "Error": null,
+    "RawComplete": true,
+    "textCharacters": 88059,
+    "rawSha256": "B3B5414F3C74DA4D8C2ABBF88D96486F920C65EEAA409FE5D214721B3166D1DF",
+    "textSha256": "2B1732680EC7ECE94A17BC326F0B5A3A431CA528037ACE5960A9113C9E62AB6C",
+    "ExtractionManifest": {
+      "Format": "html",
+      "SourceCaptureComplete": true,
+      "TotalPages": null,
+      "ProcessedPages": null,
+      "FailedPages": 0,
+      "OcrPendingPages": 0,
+      "Truncated": false,
+      "ConfigurationHash": "84FB8F329D27C719F23BCB205483499B73B9255D06C2F565327918B7C7D9E797",
+      "Pages": []
+    }
+  },
+  "upstreamAccess": [
+    {
+      "source": "sec-apple",
+      "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+      "status": 200,
+      "bytes": 163882
+    },
+    {
+      "source": "sec-foreign",
+      "url": "https://data.sec.gov/submissions/CIK0001046179.json",
+      "status": 200,
+      "bytes": 162520
+    },
+    {
+      "source": "fed-2025",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2025.htm",
+      "status": 404
+    },
+    {
+      "source": "commoncrawl-catalog",
+      "url": "https://index.commoncrawl.org/collinfo.json",
+      "status": 200,
+      "bytes": 35226
+    }
+  ],
+  "articleIndexAccess": [
+    {
+      "name": "nytimes.com",
+      "status": 503
+    },
+    {
+      "name": "reuters.com",
+      "status": 200,
+      "body": "{\"pages\": 0, \"pageSize\": 1, \"blocks\": 0}"
+    },
+    {
+      "name": "bbc.com",
+      "status": 503
+    },
+    {
+      "name": "theguardian.com",
+      "status": 200,
+      "body": "{\"pages\": 0, \"pageSize\": 1, \"blocks\": 0}"
+    },
+    {
+      "name": "bbc.com",
+      "index": "2020-24",
+      "status": 200,
+      "body": "{\"pages\": 0, \"pageSize\": 1, \"blocks\": 0}"
+    },
+    {
+      "name": "bbc.com",
+      "index": "2020-29",
+      "status": 503
+    },
+    {
+      "name": "bbc.com",
+      "index": "2020-34",
+      "status": 502
+    },
+    {
+      "name": "nytimes.com",
+      "index": "2020-24",
+      "status": 200,
+      "body": "{\"pages\": 0, \"pageSize\": 1, \"blocks\": 0}"
+    },
+    {
+      "name": "nytimes.com",
+      "index": "2020-29",
+      "status": 200,
+      "body": "{\"pages\": 0, \"pageSize\": 1, \"blocks\": 0}"
+    },
+    {
+      "name": "nytimes.com",
+      "index": "2020-34",
+      "status": 502
+    }
+  ],
+  "limitations": [
+    "No fresh remote FRED revision or remote SEC amendment occurred during this run; deterministic retained-source HTTP fixtures exercise those transitions.",
+    "The GDELT-to-WARC chain passes end to end with controlled HTTP; fresh candidate lookups returned zero-page results or 502/503, so no successful live article chain is claimed.",
+    "An initial GDELT run in the workspace stopped with SQLite error 11 after roughly 51000 rows. Its database was preserved. A separate temporary database completed all 169538 rows with integrity_check=ok; the initial corruption cause is undetermined.",
+    "Standard local dotnet build exited 1 with Build FAILED and zero emitted warnings/errors. Local Roslyn/NUnit checks passed; standard solution validation is delegated to CI."
+  ],
+  "additionalEwjHolidayRegression": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "date": "2025-12-25",
+    "researchAsset": "NIKKEI225",
+    "providerInstrument": "EWJ",
+    "basis": "original retained Twelve Data OHLCV with explicit reference-calendar fixture",
+    "quarantineRows": 1,
+    "retainedRevisionRows": 2,
+    "repeatQuarantined": 0
+  }
+}

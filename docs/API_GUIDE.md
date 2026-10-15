@@ -38,3 +38,5 @@ See [Archives News initial loads](ARCHIVE_NEWS_LOADS.md) for durable GDELT batch
 ## Fed document qualification and discovery
 
 See [Fed documents: BA09 and BA10](FED_DOCUMENTS_ACCEPTANCE.md) for PDF image qualification, profile upgrades, the Fed/federated version catalogs, persistent quality diagnostics and scoped exact reads.
+
+See [initial-load qualification](INITIAL_LOAD_QUALIFICATION.md) for the BA01–BA11 validation matrix, Q01–Q03 revision/recovery tests, live-source evidence and the Fed coverage response fields.

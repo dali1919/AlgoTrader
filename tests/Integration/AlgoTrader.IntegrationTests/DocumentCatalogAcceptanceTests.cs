@@ -146,6 +146,65 @@ public sealed class DocumentCatalogAcceptanceTests
         Assert.That(result, Is.InstanceOf<BadRequestObjectResult>());
     }
 
+    [Test]
+    public async Task ReadAsync_CursorAcrossEqualDatesAndOwners_ReachesEveryVersionWithoutOffsetGrowth()
+    {
+        await using var macro = SqliteTestDatabase.Create(nameof(DocumentCatalogAcceptanceTests));
+        await using var news = SqliteTestDatabase.Create(nameof(DocumentCatalogAcceptanceTests));
+        var m = new SqliteDocumentCollectionStore(macro.ConnectionString);
+        var n = new SqliteDocumentCollectionStore(news.ConnectionString);
+        await m.InitializeAsync(CancellationToken.None);
+        await n.InitializeAsync(CancellationToken.None);
+        await DocumentCatalogFixture.SaveAsync(m, "a", Url + "?a", "First", Published, Published.AddDays(1));
+        await DocumentCatalogFixture.SaveAsync(m, "z", Url + "?z", "Second", Published, Published.AddDays(1));
+        await DocumentCatalogFixture.SaveAsync(n, "a", Url + "?a", "Third", Published, Published.AddDays(1));
+        var catalog = Catalog(("macro", m), ("news", n));
+        var seen = new List<string>();
+        string? cursor = null;
+        do
+        {
+            var page = await catalog.ReadAsync(new(Published.AddDays(2), Limit: 1, Cursor: cursor), CancellationToken.None);
+            Assert.That(page.Documents, Has.Length.EqualTo(1));
+            Assert.That(page.Total, Is.EqualTo(3));
+            seen.Add(page.Documents[0].Scope + "/" + page.Documents[0].DocumentId);
+            Assert.That(page.HasMore, Is.EqualTo(page.NextCursor is not null));
+            cursor = page.NextCursor;
+            Assert.That(seen.Count, Is.LessThanOrEqualTo(3));
+        } while (cursor is not null);
+
+        Assert.That(seen, Is.EqualTo(new[] { "macro/a", "macro/z", "news/a" }));
+    }
+
+    [TestCase("syntax")]
+    [TestCase("json")]
+    [TestCase("scope")]
+    [TestCase("negative")]
+    [TestCase("reversed")]
+    [TestCase("empty-id")]
+    [TestCase("too-long")]
+    [TestCase("offset")]
+    public async Task ReadAsync_InvalidCursor_Returns400(string failure)
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(DocumentCatalogAcceptanceTests));
+        await new SqliteDocumentCollectionStore(database.ConnectionString).InitializeAsync(CancellationToken.None);
+        var controller = new DocumentCatalogController(new SqliteDocumentCatalogReader(database.ConnectionString));
+        var cursor = failure switch
+        {
+            "syntax" => "!invalid!",
+            "json" => "bm90LWpzb24",
+            "scope" => new DocumentCatalogCursor(0, "missing", "id", 1).Encode(),
+            "negative" => new DocumentCatalogCursor(-1, "macro", "id", 1).Encode(),
+            "reversed" => new DocumentCatalogCursor(2, "macro", "id", 1).Encode(),
+            "empty-id" => new DocumentCatalogCursor(0, "macro", "", 1).Encode(),
+            "too-long" => new string('A', 4097),
+            _ => new DocumentCatalogCursor(0, "macro", "id", 1).Encode()
+        };
+
+        var result = await controller.ReadAsync(cursor: cursor, offset: failure == "offset" ? 1 : 0);
+
+        Assert.That(result, Is.InstanceOf<BadRequestObjectResult>());
+    }
+
     private static FederatedDocumentCatalogReader Catalog(params (string Scope, SqliteDocumentCollectionStore Store)[] owners) =>
         new(owners.ToDictionary(owner => owner.Scope, owner => owner.Store.Catalog, StringComparer.Ordinal));
 }

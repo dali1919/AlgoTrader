@@ -26,9 +26,18 @@ public sealed class SqliteDocumentCatalogReader(string connectionString) : IDocu
     public async Task<DocumentCatalogPage> ReadAsync(DocumentCatalogQuery query, CancellationToken cancellationToken)
     {
         query.Validate(10200);
+        var cursor = query.Cursor is null ? null : DocumentCatalogCursor.Decode(query.Cursor);
+        if (cursor is not null)
+        {
+            query = query with
+            {
+                AsOfUtc = new(cursor.AsOfTicks, TimeSpan.Zero)
+            };
+        }
         await using var db = new SqliteConnection(connectionString);
         await db.OpenAsync(cancellationToken);
         HistoricalDocumentResearchSql.RegisterTimestampFunctions(db);
+        db.CreateCollation("document_version_id", string.CompareOrdinal);
         await using var transaction = (SqliteTransaction)await db.BeginTransactionAsync(cancellationToken);
         await using var command = db.CreateCommand();
         command.Transaction = transaction;
@@ -53,9 +62,16 @@ public sealed class SqliteDocumentCatalogReader(string connectionString) : IDocu
                 s.first_available_at,s.available_ticks,s.document_type,s.extraction_status,s.content_hash,s.extractor_version,
                 s.position,m.version_id,m.ocr_pending_pages,m.failed_pages,m.truncated,m.source_capture_complete,s.availability_basis,s.publication_basis
             FROM selected s LEFT JOIN document_extraction_manifests m ON m.version_id=s.id
-            ORDER BY s.available_ticks DESC,s.version_id COLLATE BINARY LIMIT $limit OFFSET $offset;
+            WHERE $cursor_ticks IS NULL OR s.available_ticks<$cursor_ticks
+                OR (s.available_ticks=$cursor_ticks AND ($owner>$cursor_scope
+                    OR ($owner=$cursor_scope AND s.version_id COLLATE document_version_id>$cursor_id)))
+            ORDER BY s.available_ticks DESC,s.version_id COLLATE document_version_id LIMIT $limit OFFSET $offset;
             """;
-        command.Parameters.AddWithValue("$limit", query.Limit);
+        command.Parameters.AddWithValue("$cursor_ticks", (object?)cursor?.AvailableTicks ?? DBNull.Value);
+        command.Parameters.AddWithValue("$cursor_scope", (object?)cursor?.Scope ?? DBNull.Value);
+        command.Parameters.AddWithValue("$cursor_id", (object?)cursor?.VersionId ?? DBNull.Value);
+        command.Parameters.AddWithValue("$owner", query.Scope ?? "");
+        command.Parameters.AddWithValue("$limit", query.Limit + 1);
         command.Parameters.AddWithValue("$offset", query.Offset);
         var entries = new List<DocumentCatalogEntry>();
         await using (var reader = await command.ExecuteReaderAsync(cancellationToken))
@@ -71,7 +87,12 @@ public sealed class SqliteDocumentCatalogReader(string connectionString) : IDocu
             }
         }
         await transaction.CommitAsync(cancellationToken);
-        return new(entries.ToArray(), counts.Values.Sum(), query.Offset, query.Limit, counts);
+        var more = entries.Count > query.Limit;
+        var page = entries.Take(query.Limit).ToArray();
+        var last = page.LastOrDefault();
+        var next = more && last is not null && query.Scope is not null
+            ? new DocumentCatalogCursor(last.AvailableAt.UtcTicks, query.Scope, last.VersionId, query.AsOfUtc.UtcTicks).Encode() : null;
+        return new(page, counts.Values.Sum(), query.Offset, query.Limit, counts, more, next);
     }
 
     private static string[] ReadReasons(SqliteDataReader reader, string status)

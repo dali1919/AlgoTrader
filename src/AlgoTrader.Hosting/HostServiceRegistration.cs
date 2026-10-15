@@ -335,11 +335,12 @@ internal static class HostServiceRegistration
             new SqliteExtractionCache(databaseConnection));
         builder.Services.AddSingleton<DocumentAnalysisService>();
 
-        builder.Services.AddSingleton(provider => new ResearchArchive(industrialConnection, contentOptions.Storage,
-            [provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Macro), provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Equity)]));
+        builder.Services.AddSingleton(new ResearchArchive(industrialConnection, contentOptions.Storage));
         builder.Services.TryAddKeyedSingleton<IResearchArchive>(PersistenceDomain.News,
             (provider, _) => provider.GetRequiredService<ResearchArchive>());
-        builder.Services.TryAddSingleton<IResearchArchive>(provider => provider.GetRequiredKeyedService<IResearchArchive>(PersistenceDomain.News));
+        builder.Services.TryAddSingleton<IResearchArchive>(provider => new FederatedResearchArchive(
+            provider.GetRequiredKeyedService<IResearchArchive>(PersistenceDomain.News),
+            [provider.GetRequiredKeyedService<IResearchArchive>(PersistenceDomain.Macro), provider.GetRequiredKeyedService<IResearchArchive>(PersistenceDomain.Equity)]));
         foreach (var domain in new[] { PersistenceDomain.Macro, PersistenceDomain.Equity, PersistenceDomain.Risk })
         {
             builder.Services.TryAddKeyedSingleton<IResearchArchive>(domain, (provider, key) =>

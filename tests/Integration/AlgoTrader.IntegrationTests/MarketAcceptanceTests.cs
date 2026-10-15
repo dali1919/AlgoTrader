@@ -11,6 +11,54 @@ namespace AlgoTrader.IntegrationTests;
 public sealed class MarketAcceptanceTests
 {
     [Test]
+    public async Task SynchronizeAsync_RetainedEwjChristmasBar_QuarantinesBothProjectionsAndRetainsAudit()
+    {
+        // Arrange
+        await using var risk = SqliteTestDatabase.Create("EwjHolidayRisk");
+        await using var history = SqliteTestDatabase.Create("EwjHolidayHistory");
+        var repository = await RepositoryAsync(risk.ConnectionString);
+        var store = new SqliteHistoricalStore(history.ConnectionString);
+        await store.InitializeAsync();
+        var start = new DateOnly(2025, 12, 24);
+        var holiday = new DateOnly(2025, 12, 25);
+        // Values retained in the original Twelve Data acceptance response for EWJ.
+        var bars = new[]
+        {
+            new MarketBarInput("NIKKEI225", new(2025, 12, 24, 23, 59, 59, TimeSpan.Zero), 80.42539, 80.69393, 80.32593, 80.56463, 1767600, "Test"),
+            new MarketBarInput("NIKKEI225", new(2025, 12, 25, 23, 59, 59, TimeSpan.Zero), 80.42539, 80.56463, 80.42539, 80.56463, 1767593, "Test")
+        };
+        await repository.InsertMissingAsync(bars, CancellationToken.None);
+        await store.InsertMissingBarsAsync(bars.Select(bar => new HistoricalBar(bar.Symbol, bar.TimestampUtc, bar.Close, bar.Provider)));
+        var calendar = await CalendarAsync(risk.ConnectionString, start, holiday, [holiday]);
+        var quarantine = new SqliteMarketBarRejectionStore(risk.ConnectionString);
+        await quarantine.InitializeAsync(CancellationToken.None);
+        var provider = new WindowProvider(_ => throw new HttpRequestException("Retained valid session is sufficient"));
+        var asset = new MarketDataAsset("NIKKEI225", "EWJ proxy", "USD", "Japan", "ETF",
+            new Dictionary<string, string> { ["Test"] = "EWJ" }, "US_ETF", start);
+        var sync = new MarketHistorySynchronizer(repository, store, [asset], [provider], start,
+            NullLogger<MarketHistorySynchronizer>.Instance, calendarStore: calendar, rejectionStore: quarantine,
+            clock: new EvidenceTestClock(new(2025, 12, 26, 12, 0, 0, TimeSpan.Zero)));
+
+        // Act
+        var result = await sync.SynchronizeAsync(CancellationToken.None);
+        var replay = await sync.SynchronizeAsync(CancellationToken.None);
+
+        // Assert
+        Assert.That(result.QuarantinedBars, Is.EqualTo(1));
+        Assert.That(replay.QuarantinedBars, Is.Zero);
+        Assert.That(result.CoverageStatus, Is.EqualTo("complete"));
+        Assert.That((await repository.GetSessionDatesAsync(["NIKKEI225"], start, holiday, CancellationToken.None))["NIKKEI225"], Is.EqualTo(new[] { start }));
+        Assert.That(await store.BarsAsync("NIKKEI225", DateTimeOffset.UtcNow), Has.Count.EqualTo(1));
+        Assert.That(provider.Requests, Is.Empty);
+        await using var db = await risk.OpenConnectionAsync();
+        await using var command = db.CreateCommand();
+        command.CommandText = "SELECT COUNT(*) FROM market_bar_quarantine WHERE reason LIKE 'OutsideReferenceSession:%'";
+        Assert.That(await command.ExecuteScalarAsync(), Is.EqualTo(1));
+        command.CommandText = "SELECT COUNT(*) FROM market_bar_revisions";
+        Assert.That(await command.ExecuteScalarAsync(), Is.EqualTo(2));
+    }
+
+    [Test]
     public async Task SynchronizeAsync_HistoryExceedsProviderLimit_CollectsEveryWindow()
     {
         // Arrange

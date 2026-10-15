@@ -35,6 +35,7 @@ public sealed class FedRssDocumentSynchronizer(
 
         var startedAt = DateTimeOffset.UtcNow;
         var discoveredItems = 0;
+        var deferredItems = 0;
         var newDocuments = 0;
         var skippedItems = 0;
         var refreshedDocuments = 0;
@@ -65,6 +66,7 @@ public sealed class FedRssDocumentSynchronizer(
                 {
                     items = await ReadFeedAsync(feed, cancellationToken);
                     discoveredItems += items.Count;
+                    deferredItems += Math.Max(0, items.Count - options.MaxFedRssItemsPerFeed);
                 }
                 catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
                 {
@@ -158,7 +160,8 @@ public sealed class FedRssDocumentSynchronizer(
                 linkedDocuments,
                 partialDocuments,
                 failedDocuments,
-                _runId);
+                _runId,
+                deferredItems);
         }
         finally
         {
@@ -304,6 +307,11 @@ public sealed class FedRssDocumentSynchronizer(
 
                     discovered.TryAdd(canonicalUrl, item);
                 }
+            }
+
+            if (pendingIndexes.Any(index => !visitedIndexes.Contains(index)))
+            {
+                errors.Add("ArchiveIndexBudgetReached");
             }
 
             foreach (var item in discovered.Values.OrderBy(item => item.PublishedAt))

@@ -48,15 +48,20 @@ public sealed class SqliteDataHubStore(string macroConnection, string newsConnec
         await using var vintageCommand = db.CreateCommand();
         vintageCommand.Transaction = (SqliteTransaction)transaction;
         vintageCommand.CommandText = """
-            INSERT OR IGNORE INTO macro_vintages(series, observation_date, value, available_at, source)
-            VALUES($series, $date, $value, $available, $source);
+            INSERT INTO macro_vintages(series, observation_date, value, available_at, source)
+            VALUES($series, $date, $value, $available, $source)
+            ON CONFLICT(series, observation_date, available_at) DO UPDATE SET
+                value=excluded.value, source=excluded.source
+            WHERE macro_vintages.value<>excluded.value OR macro_vintages.source<>excluded.source;
             """;
 
         await using var currentCommand = db.CreateCommand();
         currentCommand.Transaction = (SqliteTransaction)transaction;
         currentCommand.CommandText = """
             INSERT INTO external_macro_observations(series, observation_date, value, ingested_at_utc)
-            VALUES($series, $date, $value, $ingested)
+            SELECT series, observation_date, value, $ingested FROM macro_vintages
+            WHERE series=$series AND observation_date=$date
+            ORDER BY available_at DESC LIMIT 1
             ON CONFLICT(series, observation_date) DO UPDATE SET
                 value = excluded.value,
                 ingested_at_utc = excluded.ingested_at_utc;
@@ -70,7 +75,6 @@ public sealed class SqliteDataHubStore(string macroConnection, string newsConnec
 
         var currentSeriesParameter = currentCommand.Parameters.Add("$series", SqliteType.Text);
         var currentDateParameter = currentCommand.Parameters.Add("$date", SqliteType.Text);
-        var currentValueParameter = currentCommand.Parameters.Add("$value", SqliteType.Real);
         var ingestedParameter = currentCommand.Parameters.Add("$ingested", SqliteType.Text);
 
         var observedAt = DateTimeOffset.UtcNow;
@@ -92,7 +96,6 @@ public sealed class SqliteDataHubStore(string macroConnection, string newsConnec
 
             currentSeriesParameter.Value = observation.Series;
             currentDateParameter.Value = observationDate;
-            currentValueParameter.Value = observation.Value;
             ingestedParameter.Value = ingestedAt;
             await currentCommand.ExecuteNonQueryAsync(cancellationToken);
         }

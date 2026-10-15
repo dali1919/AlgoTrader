@@ -53,8 +53,6 @@ public sealed class FederatedArchiveTests
         builder.Configuration["DataHub:Enabled"] = "false";
         builder.Services.AddKeyedSingleton<IResearchArchive>(PersistenceDomain.Macro, new ResearchArchive(macro.ConnectionString));
         builder.Services.AddKeyedSingleton<IResearchArchive>(PersistenceDomain.Equity, new ResearchArchive(equity.ConnectionString));
-        await new SqliteDocumentCollectionStore(macro.ConnectionString).InitializeAsync(CancellationToken.None);
-        await new SqliteDocumentCollectionStore(equity.ConnectionString).InitializeAsync(CancellationToken.None);
         await HostServiceRegistration.RegisterAsync(builder);
         await using var app = builder.Build();
         await HostApplicationInitializer.InitializeAsync(app);

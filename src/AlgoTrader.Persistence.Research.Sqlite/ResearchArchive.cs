@@ -11,7 +11,7 @@ namespace AlgoTrader.HostV6;
 public sealed class ResearchArchive(string connection, AlgoTrader.Domain.ContentStorageOptions? contentOptions = null) : IResearchArchive
 {
     public Task InitializeAsync(CancellationToken cancellationToken) =>
-        SqliteDocumentSnapshotSchema.InitializeAsync(connection, cancellationToken);
+        SqliteDocumentCollectionSchema.InitializeAsync(connection, cancellationToken);
 
     public async Task SaveAnalyzedAsync(string id, AlgoTrader.Domain.SourceDocument document, EvidenceClaim[] claims, CancellationToken cancellationToken)
     {

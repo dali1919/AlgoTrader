@@ -10,7 +10,7 @@ public sealed class SelectedAnalysisInputVerifier(
     {
         cancellationToken.ThrowIfCancellationRequested();
         context = AnalysisContractIntegrity.Canonicalize(context);
-        var groups = new Dictionary<IAnalysisInputVerifier, List<AnalysisDataReference>>(ReferenceEqualityComparer.Instance);
+        var groups = new Dictionary<IAnalysisInputVerifier, HashSet<AnalysisDataReference>>(ReferenceEqualityComparer.Instance);
         foreach (var input in context.Inputs)
         {
             if (input.Family != "document")
@@ -56,7 +56,7 @@ public sealed class SelectedAnalysisInputVerifier(
         }
     }
 
-    private static void Add(Dictionary<IAnalysisInputVerifier, List<AnalysisDataReference>> groups,
+    private static void Add(Dictionary<IAnalysisInputVerifier, HashSet<AnalysisDataReference>> groups,
         IAnalysisInputVerifier verifier, AnalysisDataReference input)
     {
         if (!groups.TryGetValue(verifier, out var inputs))

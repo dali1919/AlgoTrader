@@ -6,6 +6,8 @@ using AlgoTrader.HostV6;
 using AlgoTrader.Persistence.News;
 using AlgoTrader.Persistence.Risk;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace AlgoTrader.Infrastructure;
 
@@ -19,7 +21,8 @@ public sealed class SqliteSpecialistPersistenceProvider : ISpecialistPersistence
     {
     }
 
-    public SqliteSpecialistPersistenceProvider(SpecialistDatabaseOptions options, string? legacyConnection, DocumentTextStorageOptions? textOptions = null)
+    public SqliteSpecialistPersistenceProvider(SpecialistDatabaseOptions options, string? legacyConnection, DocumentTextStorageOptions? textOptions = null,
+        ILoggerFactory? loggerFactory = null)
     {
         options.Validate();
         _options = options;
@@ -49,6 +52,8 @@ public sealed class SqliteSpecialistPersistenceProvider : ISpecialistPersistence
         Add<INewsEventReader>(PersistenceDomain.News, newsStore);
         Add<AlgoTrader.Persistence.News.INewsSourceStore>(PersistenceDomain.News, newsStore);
         Add<INewsModelCache>(PersistenceDomain.News, new SqliteNewsModelCache(options.Connection(PersistenceDomain.News)));
+        Add<IMarketBarRepository>(PersistenceDomain.Risk, new AdoMarketBarRepository(options.Connection(PersistenceDomain.Risk),
+            (loggerFactory ?? NullLoggerFactory.Instance).CreateLogger<AdoMarketBarRepository>()));
         Add<IMarketObservationReader>(PersistenceDomain.Risk, new SqliteMarketObservationReader(options.Connection(PersistenceDomain.Risk)));
         Add<IInstrumentCatalogStore>(PersistenceDomain.Risk, new SqliteInstrumentCatalogStore(options.Connection(PersistenceDomain.Risk)));
         Add<ITradingCalendarStore>(PersistenceDomain.Risk, new SqliteTradingCalendarStore(options.Connection(PersistenceDomain.Risk)));

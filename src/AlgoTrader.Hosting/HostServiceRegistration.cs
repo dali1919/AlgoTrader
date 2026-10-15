@@ -77,7 +77,7 @@ internal static class HostServiceRegistration
         builder.Services.AddSingleton(databases);
         builder.Services.TryAddSingleton<ISpecialistPersistenceProvider>(provider =>
             new SqliteSpecialistPersistenceProvider(provider.GetRequiredService<SpecialistDatabaseOptions>(), legacyConnection,
-                provider.GetRequiredService<DocumentTextStorageOptions>()));
+                provider.GetRequiredService<DocumentTextStorageOptions>(), provider.GetRequiredService<ILoggerFactory>()));
         RegisterSpecialistStores(builder);
         var industrialConnection = databases.Connection(PersistenceDomain.Risk);
 
@@ -208,11 +208,8 @@ internal static class HostServiceRegistration
         builder.Services.TryAddSingleton<IOrderStore>(provider => provider.GetRequiredService<ITradingPersistence>().Orders);
         builder.Services.TryAddSingleton<IOrderOutboxStore>(provider => provider.GetRequiredService<ITradingPersistence>().Outbox);
         builder.Services.TryAddSingleton<ITradingStoreInitializer>(provider => provider.GetRequiredService<ITradingPersistence>().Initializer);
-        builder.Services.AddSingleton(serviceProvider =>
-            new AdoMarketBarRepository(
-                serviceProvider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Risk),
-                serviceProvider.GetRequiredService<ILogger<AdoMarketBarRepository>>()));
-        builder.Services.TryAddSingleton<IMarketBarRepository>(provider => provider.GetRequiredService<AdoMarketBarRepository>());
+        builder.Services.TryAddSingleton<IMarketBarRepository>(provider =>
+            provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IMarketBarRepository>(PersistenceDomain.Risk));
         if (BusinessApplicationCatalog.Includes(builder.Services, BusinessApplication.Trading))
         {
             builder.Services.AddHostedService<OutboxDispatcher>();
@@ -454,8 +451,10 @@ internal static class HostServiceRegistration
 
         builder.Services.AddSingleton<IReadOnlyList<MarketDataAsset>>(marketDataAssets);
         builder.Services.AddSingleton(InstrumentCatalogFactory.Create(marketDataAssets, dataHubOptions.InitialHistoryStart));
-        builder.Services.TryAddSingleton<IInstrumentCatalogStore>(new SqliteInstrumentCatalogStore(industrialConnection));
-        builder.Services.TryAddSingleton<ITradingCalendarStore>(new SqliteTradingCalendarStore(industrialConnection));
+        builder.Services.TryAddSingleton<IInstrumentCatalogStore>(provider =>
+            provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IInstrumentCatalogStore>(PersistenceDomain.Risk));
+        builder.Services.TryAddSingleton<ITradingCalendarStore>(provider =>
+            provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<ITradingCalendarStore>(PersistenceDomain.Risk));
         builder.Services.AddSingleton(serviceProvider =>
             new MarketHistorySynchronizer(
                 serviceProvider.GetRequiredService<IMarketBarRepository>(),

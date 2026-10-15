@@ -1,14 +1,10 @@
-using System.Net;
-using System.Net.Http.Headers;
-using System.Security.Cryptography;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
+using AlgoTrader.Trading;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
 namespace AlgoTrader.Infrastructure;
 
-public sealed class OutboxDispatcher(IServiceScopeFactory scopes, ILogger<OutboxDispatcher> log) : BackgroundService
+public sealed class OutboxDispatcher(IOrderOutboxStore outbox, ILogger<OutboxDispatcher> log) : BackgroundService
 {
     // Default handler records dispatch for internal consumers; replace with broker publisher for distributed deployments.
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -34,19 +30,14 @@ public sealed class OutboxDispatcher(IServiceScopeFactory scopes, ILogger<Outbox
 
     public async Task<int> DispatchOnceAsync(CancellationToken cancellationToken)
     {
-        using var scope = scopes.CreateScope();
-        var factory = scope.ServiceProvider.GetRequiredService<IDbContextFactory<TradingDbContext>>();
-        await using var db = await factory.CreateDbContextAsync(cancellationToken);
-        var pending = await db.Outbox.Where(x => x.ProcessedUtc == null && x.Attempts < 10).OrderBy(x => x.CreatedUtc).Take(50).ToListAsync(cancellationToken);
+        var pending = await outbox.ReadPendingAsync(50, cancellationToken);
         foreach (var item in pending)
         {
             // At-least-once internal event log. Not a durable external broker acknowledgment.
             log.LogInformation("Outbox event {EventId} type {EventType}", item.Id, item.EventType);
-            item.Attempts++;
-            item.ProcessedUtc = DateTime.UtcNow;
         }
 
-        await db.SaveChangesAsync(cancellationToken);
+        await outbox.AcknowledgeAsync(pending.Select(item => item.Id).ToArray(), DateTime.UtcNow, cancellationToken);
         return pending.Count;
     }
 }

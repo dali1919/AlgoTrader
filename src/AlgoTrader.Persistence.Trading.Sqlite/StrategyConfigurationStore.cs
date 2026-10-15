@@ -5,7 +5,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.Trading;
 
-public sealed class StrategyConfigurationStore(string connectionString)
+public sealed class StrategyConfigurationStore(string connectionString) : IStrategyConfigurationStore
 {
     private SqliteConnection Open() => new(connectionString);
     public async Task InitializeAsync(CancellationToken cancellationToken = default)

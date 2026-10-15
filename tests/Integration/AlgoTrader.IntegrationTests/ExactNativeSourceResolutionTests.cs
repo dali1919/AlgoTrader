@@ -66,7 +66,7 @@ public sealed class ExactNativeSourceResolutionTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(ExactNativeSourceResolutionTests));
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var captured = DateTimeOffset.UtcNow;
         const string url = "https://example.org/report";
         const string archive = "https://data.gdeltproject.org/events/20250101.export.CSV.zip";

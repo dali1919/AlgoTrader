@@ -5,6 +5,7 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
     <ItemGroup>
+        <ProjectReference Include="../AlgoTrader.Hosting/AlgoTrader.Hosting.csproj" />
         <ProjectReference Include="../AlgoTrader.Research.Endpoints/AlgoTrader.Research.Endpoints.csproj" />
     </ItemGroup>
     <ItemGroup>

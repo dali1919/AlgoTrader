@@ -13,7 +13,7 @@ public sealed class NativeNewsSourceTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(NativeNewsSourceTests));
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var observed = new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);
         await new SqliteDocumentProvenanceStore(database.ConnectionString).SaveCaptureAsync(new("archive", "https://data.gdeltproject.org/events/20250101.export.CSV.zip",
             "https://data.gdeltproject.org/events/20250101.export.CSV.zip", observed, 200, "application/zip", null, null, [1], true, null), CancellationToken.None);
@@ -45,7 +45,7 @@ public sealed class NativeNewsSourceTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(NativeNewsSourceTests));
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var observed = DateTimeOffset.UtcNow;
         var url = "https://data.gdeltproject.org/events/20250101.export.CSV.zip";
         await new SqliteDocumentProvenanceStore(database.ConnectionString).SaveCaptureAsync(new("future-archive", url, url,

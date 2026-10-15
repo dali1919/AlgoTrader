@@ -1,14 +1,11 @@
-using AlgoTrader.Infrastructure;
-using System.Text.Json;
+using AlgoTrader.Trading;
 using Microsoft.AspNetCore.Mvc;
-
-using AlgoTrader.HostV6;
 
 namespace AlgoTrader.Host.Controllers;
 
 [ApiController]
 [Route("api/orders")]
-public sealed class OrdersController(EfTradingRepository repository) : ControllerBase
+public sealed class OrdersController(IOrderStore repository) : ControllerBase
 {
     [HttpGet("recent")]
     public async Task<IActionResult> ReadRecentAsync(
@@ -20,12 +17,11 @@ public sealed class OrdersController(EfTradingRepository repository) : Controlle
 
     [HttpPost("intent")]
     public async Task<IActionResult> CreateIntentAsync(
-        [FromBody] OrderEntity order,
+        [FromBody] TradingOrder order,
         CancellationToken cancellationToken)
     {
         var created = await repository.InsertOrderIntentAsync(
             order,
-            JsonSerializer.Serialize(order),
             cancellationToken);
         return Ok(new
         {

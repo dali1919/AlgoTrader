@@ -67,7 +67,7 @@ public class IngestionSmokeTests
         try
         {
             using var client = new System.Net.Http.HttpClient(new StaticHandler(zipBytes.ToArray()));
-            var adapter = new HistoricalDocumentAdapters(client, "Data Source=" + dbPath, NullLogger<HistoricalDocumentAdapters>.Instance);
+            var adapter = new HistoricalDocumentAdapters(client, new SqliteDocumentCollectionStore("Data Source=" + dbPath), NullLogger<HistoricalDocumentAdapters>.Instance);
             await adapter.InitializeAsync(CancellationToken.None);
 
             await using (var context = new TradingDbContext(new DbContextOptionsBuilder<TradingDbContext>().UseSqlite("Data Source=" + dbPath).Options))

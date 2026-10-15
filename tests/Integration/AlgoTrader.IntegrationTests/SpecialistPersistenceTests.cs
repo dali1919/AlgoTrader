@@ -26,7 +26,7 @@ public sealed class SpecialistPersistenceTests
             using var http = new HttpClient();
             foreach (var connection in new[] { source, target })
             {
-                await new HistoricalDocumentAdapters(http, connection, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+                await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(connection), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
                 await new ResearchArchive(connection).InitializeAsync(CancellationToken.None);
             }
             const string text = "The committee announced a rate decision.";
@@ -88,7 +88,7 @@ public sealed class SpecialistPersistenceTests
             using var http = new HttpClient();
             foreach (var domain in new[] { PersistenceDomain.Macro, PersistenceDomain.Equity, PersistenceDomain.News })
             {
-                await new HistoricalDocumentAdapters(http, options.Connection(domain), NullLogger<HistoricalDocumentAdapters>.Instance, initializeNewsSources: false).InitializeAsync(CancellationToken.None);
+                await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(options.Connection(domain), initializeNewsSources: false), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
             }
             Assert.That(await new SpecialistDocumentManifestReader(options).ReadManifestAsync("absent", CancellationToken.None), Is.Null);
             Assert.ThrowsAsync<KeyNotFoundException>(() => new SpecialistDocumentContentReader(options, new ContentStorageOptions()).GetDescriptorAsync("absent", CancellationToken.None));

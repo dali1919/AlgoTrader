@@ -15,7 +15,7 @@ public sealed class CorporateReportPersistenceTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(CorporateReportPersistenceTests));
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var observed = DateTimeOffset.UtcNow.AddMinutes(1);
         var published = new DateTimeOffset(2024, 11, 1, 20, 0, 0, TimeSpan.Zero);
         const string accession = "0000320193-24-000123";

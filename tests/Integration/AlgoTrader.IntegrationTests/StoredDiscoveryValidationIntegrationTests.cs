@@ -24,7 +24,7 @@ public sealed class StoredDiscoveryValidationIntegrationTests
         }
 
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance)
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance)
             .InitializeAsync(CancellationToken.None);
         var archive = new ResearchArchive(database.ConnectionString);
         await archive.InitializeAsync(CancellationToken.None);
@@ -43,7 +43,7 @@ public sealed class StoredDiscoveryValidationIntegrationTests
         await calendars.SaveAsync(new TradingCalendarSnapshot("lowercase-fixture", "TEST", "UTC", "Independent fixture",
             start, start.AddDays(3), days), CancellationToken.None);
         var asset = new MarketDataAsset("index", "Research exposure", "USD", "US", "ETF", new Dictionary<string, string>(), "TEST");
-        var runner = new DiscoveryOrchestrator(archive, database.ConnectionString, new DataHubOptions { MaxAssets = 1 },
+        var runner = new DiscoveryOrchestrator(archive, new SqliteDiscoveryRunStore(database.ConnectionString), new DataHubOptions { MaxAssets = 1 },
             repository, [asset], calendarStore: calendars);
 
         var result = await new DiscoveryController(runner).RunFromStoredDataAsync(new StoredDiscoveryTrainRequest(
@@ -78,10 +78,7 @@ public sealed class StoredDiscoveryValidationIntegrationTests
             [new MarketBarInput(symbol, observedAt, 100, 100, 100, 100, 1000, "IntegrationFixture")],
             CancellationToken.None);
 
-        var adapters = new HistoricalDocumentAdapters(
-            new HttpClient(),
-            database.ConnectionString,
-            NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapters = new HistoricalDocumentAdapters(new HttpClient(), new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapters.InitializeAsync(CancellationToken.None);
         var archive = new ResearchArchive(database.ConnectionString);
         await archive.InitializeAsync(CancellationToken.None);
@@ -89,7 +86,7 @@ public sealed class StoredDiscoveryValidationIntegrationTests
             symbol, "S&P 500 proxy", "USD", "US", "ETF", new Dictionary<string, string>(), "US_ETF");
         var runner = new DiscoveryOrchestrator(
             archive,
-            database.ConnectionString,
+            new SqliteDiscoveryRunStore(database.ConnectionString),
             new DataHubOptions { MaxAssets = 1 },
             repository,
             [asset]);
@@ -122,7 +119,7 @@ public sealed class StoredDiscoveryValidationIntegrationTests
     {
         var runner = new DiscoveryOrchestrator(
             new ResearchArchive("Data Source=:memory:"),
-            "Data Source=:memory:",
+            new SqliteDiscoveryRunStore("Data Source=:memory:"),
             new DataHubOptions(),
             new AdoMarketBarRepository("Data Source=:memory:", NullLogger<AdoMarketBarRepository>.Instance),
             Array.Empty<MarketDataAsset>());
@@ -157,7 +154,7 @@ public sealed class StoredDiscoveryValidationIntegrationTests
             "US_ETF");
         var runner = new DiscoveryOrchestrator(
             new ResearchArchive(database.ConnectionString),
-            database.ConnectionString,
+            new SqliteDiscoveryRunStore(database.ConnectionString),
             new DataHubOptions { MaxAssets = 1 },
             new AdoMarketBarRepository(database.ConnectionString, NullLogger<AdoMarketBarRepository>.Instance),
             new[] { asset });
@@ -212,10 +209,7 @@ public sealed class StoredDiscoveryValidationIntegrationTests
             })).ToArray();
         await repository.InsertMissingAsync(bars, CancellationToken.None);
 
-        var adapters = new HistoricalDocumentAdapters(
-            new HttpClient(),
-            database.ConnectionString,
-            NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapters = new HistoricalDocumentAdapters(new HttpClient(), new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapters.InitializeAsync(CancellationToken.None);
         var archive = new ResearchArchive(database.ConnectionString);
         await archive.InitializeAsync(CancellationToken.None);
@@ -252,7 +246,7 @@ public sealed class StoredDiscoveryValidationIntegrationTests
             "Independent integration fixture schedule", start, calendarEnd, days), CancellationToken.None);
         var runner = new DiscoveryOrchestrator(
             archive,
-            database.ConnectionString,
+            new SqliteDiscoveryRunStore(database.ConnectionString),
             universe,
             repository,
             assets,

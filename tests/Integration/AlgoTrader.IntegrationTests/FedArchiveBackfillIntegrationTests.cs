@@ -72,10 +72,7 @@ public sealed class FedArchiveBackfillIntegrationTests
         try
         {
             using var client = new HttpClient(new StubHandler());
-            var adapters = new HistoricalDocumentAdapters(
-                client,
-                connection,
-                NullLogger<HistoricalDocumentAdapters>.Instance);
+            var adapters = new HistoricalDocumentAdapters(client, new SqliteDocumentCollectionStore(connection), NullLogger<HistoricalDocumentAdapters>.Instance);
             await adapters.InitializeAsync(CancellationToken.None);
             await HistoricalDocumentIntegritySchema.InitializeAsync(
                 connection,
@@ -94,12 +91,7 @@ public sealed class FedArchiveBackfillIntegrationTests
                     Content = new StringContent(body, Encoding.UTF8, "text/html")
                 };
             }));
-            var synchronizer = new FedRssDocumentSynchronizer(
-                client,
-                new SafePageFetcher(pageClient),
-                connection,
-                new DataHubOptions(),
-                NullLogger<FedRssDocumentSynchronizer>.Instance);
+            var synchronizer = new FedRssDocumentSynchronizer(client, new SafePageFetcher(pageClient), new SqliteDocumentCollectionStore(connection), new DataHubOptions(), NullLogger<FedRssDocumentSynchronizer>.Instance);
 
             var first = await synchronizer.BackfillArchivesAsync(year, CancellationToken.None);
 
@@ -245,19 +237,11 @@ public sealed class FedArchiveBackfillIntegrationTests
         try
         {
             using var client = new HttpClient(new StubHandler());
-            var adapters = new HistoricalDocumentAdapters(
-                client,
-                connection,
-                NullLogger<HistoricalDocumentAdapters>.Instance);
+            var adapters = new HistoricalDocumentAdapters(client, new SqliteDocumentCollectionStore(connection), NullLogger<HistoricalDocumentAdapters>.Instance);
             await adapters.InitializeAsync(CancellationToken.None);
             await HistoricalDocumentIntegritySchema.InitializeAsync(connection, CancellationToken.None);
 
-            var synchronizer = new FedRssDocumentSynchronizer(
-                client,
-                new StubDocumentFetcher(documents),
-                connection,
-                new DataHubOptions(),
-                NullLogger<FedRssDocumentSynchronizer>.Instance);
+            var synchronizer = new FedRssDocumentSynchronizer(client, new StubDocumentFetcher(documents), new SqliteDocumentCollectionStore(connection), new DataHubOptions(), NullLogger<FedRssDocumentSynchronizer>.Instance);
 
             var result = await synchronizer.BackfillArchivesAsync(2020, CancellationToken.None);
 
@@ -341,10 +325,7 @@ public sealed class FedArchiveBackfillIntegrationTests
         try
         {
             using var client = new HttpClient(new StubHandler());
-            var adapters = new HistoricalDocumentAdapters(
-                client,
-                connection,
-                NullLogger<HistoricalDocumentAdapters>.Instance);
+            var adapters = new HistoricalDocumentAdapters(client, new SqliteDocumentCollectionStore(connection), NullLogger<HistoricalDocumentAdapters>.Instance);
             await adapters.InitializeAsync(CancellationToken.None);
             await HistoricalDocumentIntegritySchema.InitializeAsync(connection, CancellationToken.None);
 
@@ -360,12 +341,7 @@ public sealed class FedArchiveBackfillIntegrationTests
                     Content = new StringContent(body, Encoding.UTF8, "text/html")
                 };
             }));
-            var synchronizer = new FedRssDocumentSynchronizer(
-                client,
-                new SafePageFetcher(pageClient),
-                connection,
-                new DataHubOptions(),
-                NullLogger<FedRssDocumentSynchronizer>.Instance);
+            var synchronizer = new FedRssDocumentSynchronizer(client, new SafePageFetcher(pageClient), new SqliteDocumentCollectionStore(connection), new DataHubOptions(), NullLogger<FedRssDocumentSynchronizer>.Instance);
 
             var result = await synchronizer.BackfillArchivesAsync(1996, CancellationToken.None);
 
@@ -442,8 +418,7 @@ public sealed class FedArchiveBackfillIntegrationTests
             {
                 Content = new StringContent(feedXml, Encoding.UTF8, "application/xml")
             }));
-            var adapters = new HistoricalDocumentAdapters(
-                http, connection, NullLogger<HistoricalDocumentAdapters>.Instance);
+            var adapters = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(connection), NullLogger<HistoricalDocumentAdapters>.Instance);
             await adapters.InitializeAsync(CancellationToken.None);
             await HistoricalDocumentIntegritySchema.InitializeAsync(connection, CancellationToken.None);
 
@@ -452,12 +427,7 @@ public sealed class FedArchiveBackfillIntegrationTests
                 FedRssFeeds = [feed],
                 MaxFedRssItemsPerFeed = 10
             };
-            var synchronizer = new FedRssDocumentSynchronizer(
-                http,
-                new StubDocumentFetcher(fetchResults),
-                connection,
-                options,
-                NullLogger<FedRssDocumentSynchronizer>.Instance);
+            var synchronizer = new FedRssDocumentSynchronizer(http, new StubDocumentFetcher(fetchResults), new SqliteDocumentCollectionStore(connection), options, NullLogger<FedRssDocumentSynchronizer>.Instance);
 
             var result = await synchronizer.SynchronizeAsync(CancellationToken.None);
 

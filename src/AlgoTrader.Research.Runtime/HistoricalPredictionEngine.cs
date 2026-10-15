@@ -7,7 +7,6 @@ using System.Xml.Linq;
 using AlgoTrader.Application.Ports;
 using AlgoTrader.HistoricalIntelligence;
 using AlgoTrader.Infrastructure;
-using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
 

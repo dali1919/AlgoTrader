@@ -19,10 +19,7 @@ public sealed class HistoricalDocumentIntegritySchemaTests
         try
         {
             using var http = new HttpClient(new StubHandler());
-            var adapters = new HistoricalDocumentAdapters(
-                http,
-                connection,
-                NullLogger<HistoricalDocumentAdapters>.Instance);
+            var adapters = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(connection), NullLogger<HistoricalDocumentAdapters>.Instance);
             await adapters.InitializeAsync(CancellationToken.None);
 
             await using (var db = new SqliteConnection(connection))
@@ -114,10 +111,7 @@ public sealed class HistoricalDocumentIntegritySchemaTests
         try
         {
             using var http = new HttpClient(new StubHandler());
-            var adapters = new HistoricalDocumentAdapters(
-                http,
-                connection,
-                NullLogger<HistoricalDocumentAdapters>.Instance);
+            var adapters = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(connection), NullLogger<HistoricalDocumentAdapters>.Instance);
             await adapters.InitializeAsync(CancellationToken.None);
             await HistoricalDocumentIntegritySchema.InitializeAsync(connection, CancellationToken.None);
 

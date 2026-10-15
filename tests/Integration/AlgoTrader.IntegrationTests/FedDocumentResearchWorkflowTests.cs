@@ -18,8 +18,7 @@ public sealed class FedDocumentResearchWorkflowTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(FedDocumentResearchWorkflowTests));
         using var http = new HttpClient(new FeedHandler());
-        await new HistoricalDocumentAdapters(http, database.ConnectionString,
-            NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var archive = new ResearchArchive(database.ConnectionString);
         await archive.InitializeAsync(CancellationToken.None);
         var text = "Speech on monetary policy. Original inflation outlook and economic conditions.";
@@ -28,8 +27,7 @@ public sealed class FedDocumentResearchWorkflowTests
                 It.IsAny<string?>(), It.IsAny<DateTimeOffset?>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(() => new WebDocumentFetchResult(true, false, text, [], null, null,
                 "text/html", false, null));
-        var synchronizer = new FedRssDocumentSynchronizer(http, fetcher.Object, database.ConnectionString,
-            new DataHubOptions { FedRssFeeds = [FeedUrl] }, NullLogger<FedRssDocumentSynchronizer>.Instance);
+        var synchronizer = new FedRssDocumentSynchronizer(http, fetcher.Object, new SqliteDocumentCollectionStore(database.ConnectionString), new DataHubOptions { FedRssFeeds = [FeedUrl] }, NullLogger<FedRssDocumentSynchronizer>.Instance);
 
         var first = await synchronizer.SynchronizeAsync(CancellationToken.None);
         var initial = await archive.ReadWindowAsync(PublishedAt, DateTimeOffset.UtcNow, 10, CancellationToken.None);

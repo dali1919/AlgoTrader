@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -8,23 +9,17 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
 
-public sealed class ResearchArchive(string connection, AlgoTrader.Domain.ContentStorageOptions? contentOptions = null, string[]? additionalConnections = null)
+public sealed class ResearchArchive(string connection, AlgoTrader.Domain.ContentStorageOptions? contentOptions = null) : IResearchArchive
 {
-    public async Task InitializeAsync(CancellationToken cancellationToken)
-    {
-        await using var db = new SqliteConnection(connection);
-        await db.OpenAsync(cancellationToken);
-        await using var cmd = db.CreateCommand();
-        cmd.CommandText = """
-            CREATE TABLE IF NOT EXISTS document_snapshots(
-              id TEXT PRIMARY KEY,source_url TEXT NOT NULL,text TEXT NOT NULL,publisher TEXT NOT NULL,
-              published_at TEXT NOT NULL,available_at TEXT NOT NULL,collected_at TEXT NOT NULL,
-              availability_basis TEXT NOT NULL,content_hash TEXT NOT NULL,symbols_json TEXT NOT NULL,
-              claims_json TEXT NOT NULL,kind TEXT NOT NULL);
-            CREATE INDEX IF NOT EXISTS ix_snapshots_available ON document_snapshots(available_at);
-            """;
-        await cmd.ExecuteNonQueryAsync(cancellationToken);
-    }
+    private const string EligiblePredicate = """
+        utc_ticks(published_at)<=utc_ticks(available_at)
+        AND (LENGTH(TRIM(text))>0 OR EXISTS(SELECT 1 FROM document_extraction_versions x
+            WHERE x.document_id || ':extraction:' || x.id=docs.id AND x.text_storage_mode='external'))
+        AND kind!='gdelt-metadata' AND source_url LIKE 'https://%'
+        """;
+
+    public Task InitializeAsync(CancellationToken cancellationToken) =>
+        SqliteDocumentCollectionSchema.InitializeAsync(connection, cancellationToken);
 
     public async Task SaveAnalyzedAsync(string id, AlgoTrader.Domain.SourceDocument document, EvidenceClaim[] claims, CancellationToken cancellationToken)
     {
@@ -93,30 +88,88 @@ public sealed class ResearchArchive(string connection, AlgoTrader.Domain.Content
         }
     }
 
-    public async Task<ArchiveDataset> ReadWindowAsync(DateTimeOffset from, DateTimeOffset to, int limit, CancellationToken cancellationToken)
+    public async IAsyncEnumerable<ArchiveDocumentIdentity> ReadIdentitiesAsync(DateTimeOffset from, DateTimeOffset to,
+        [EnumeratorCancellation] CancellationToken cancellationToken)
     {
-        var datasets = new List<ArchiveDataset> { await ReadLocalWindowAsync(from, to, limit, cancellationToken) };
-        foreach (var other in additionalConnections ?? [])
+        if (from > to)
         {
-            datasets.Add(await new ResearchArchive(other, contentOptions).ReadLocalWindowAsync(from, to, limit, cancellationToken));
+            throw new ArgumentException("Invalid research window");
         }
-        var all = datasets.SelectMany(dataset => dataset.Documents).GroupBy(document => document.Id, StringComparer.Ordinal).ToArray();
-        foreach (var group in all)
+        cancellationToken.ThrowIfCancellationRequested();
+        await using var db = new SqliteConnection(connection);
+        await db.OpenAsync(cancellationToken);
+        HistoricalDocumentResearchSql.RegisterTimestampFunctions(db);
+        db.CreateFunction("research_sha256", (string text) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text))), isDeterministic: true);
+        db.CreateFunction("research_version_id", (string id) => long.TryParse(id.AsSpan(id.LastIndexOf(':') + 1), out var version)
+            ? (long?)version : null, isDeterministic: true);
+        await using var command = db.CreateCommand();
+        command.CommandText = $"""
+            WITH docs AS ({HistoricalDocumentResearchSql.ResearchDocumentsSql})
+            SELECT id,source_url,published_at,available_at,'' AS text,publisher,kind,symbols_json,claims_json,
+                COALESCE((SELECT content_hash FROM document_snapshots s WHERE s.id=docs.id),
+                    (SELECT content_hash FROM document_extraction_versions x WHERE x.id=research_version_id(docs.id)
+                        AND x.document_id || ':extraction:' || x.id=docs.id),
+                    (SELECT content_hash FROM historical_document_versions v WHERE v.id=research_version_id(docs.id)
+                        AND v.document_id || ':version:' || v.id=docs.id),
+                    research_sha256(text))
+            FROM docs WHERE utc_ticks(available_at) BETWEEN $from AND $to
+                AND (kind='gdelt-metadata' OR ({EligiblePredicate}))
+            ORDER BY id
+            """;
+        command.Parameters.AddWithValue("$from", from.UtcTicks);
+        command.Parameters.AddWithValue("$to", to.UtcTicks);
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
         {
-            if (group.Select(document => document.Text).Distinct(StringComparer.Ordinal).Count() > 1)
-            {
-                throw new InvalidDataException("Cross-domain document identity has conflicting content.");
-            }
+            yield return ArchiveDocumentIdentity.Create(ReadMetadata(reader, string.Empty), reader.GetString(9));
         }
-        var documents = all.Select(group => group.First()).OrderBy(document => document.FirstSeenAt).ThenBy(document => document.Id, StringComparer.Ordinal).Take(limit).ToArray();
-        var duplicateCount = datasets.Sum(dataset => dataset.Documents.Length) - all.Length;
-        var available = datasets.Sum(dataset => dataset.Coverage.Available) - duplicateCount;
-        var emptyMonths = datasets.Select(dataset => dataset.Coverage.EmptyMonths.AsEnumerable()).Aggregate((left, right) => left.Intersect(right, StringComparer.Ordinal)).ToArray();
-        return new(documents, new(available, documents.Length, emptyMonths,
-            datasets.Any(dataset => dataset.Coverage.Truncated) || all.Length > limit, datasets.Sum(dataset => dataset.Coverage.MetadataExcluded)));
     }
 
-    private async Task<ArchiveDataset> ReadLocalWindowAsync(DateTimeOffset from, DateTimeOffset to, int limit, CancellationToken cancellationToken)
+    public async Task<ResearchDocument[]> ReadDocumentsAsync(IReadOnlyList<string> ids, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (ids.Count > 100000 || ids.Any(string.IsNullOrWhiteSpace) || ids.Distinct(StringComparer.Ordinal).Count() != ids.Count)
+        {
+            throw new ArgumentException("Invalid exact document identities.");
+        }
+        if (ids.Count == 0)
+        {
+            return [];
+        }
+        await using var db = new SqliteConnection(connection);
+        await db.OpenAsync(cancellationToken);
+        HistoricalDocumentResearchSql.RegisterTimestampFunctions(db);
+        var documents = new Dictionary<string, ResearchDocument>(StringComparer.Ordinal);
+        var content = new VerifiedDocumentContentReader(connection, contentOptions);
+        foreach (var batch in ids.Chunk(256))
+        {
+            await using var command = db.CreateCommand();
+            var parameters = batch.Select((_, index) => "$id" + index).ToArray();
+            command.CommandText = $"""
+                WITH docs AS ({HistoricalDocumentResearchSql.ResearchDocumentsSql})
+                SELECT id,source_url,published_at,available_at,'' AS text,publisher,kind,symbols_json,claims_json
+                FROM docs WHERE id IN ({string.Join(',', parameters)})
+                """;
+            for (var index = 0; index < batch.Length; index++)
+            {
+                command.Parameters.AddWithValue(parameters[index], batch[index]);
+            }
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                var document = ReadMetadata(reader, await content.ReadTextAsync(reader.GetString(0), cancellationToken));
+                documents.Add(document.Id, document);
+            }
+        }
+        return ids.Where(documents.ContainsKey).Select(id => documents[id]).ToArray();
+    }
+
+    private static ResearchDocument ReadMetadata(SqliteDataReader reader, string text) =>
+        new(reader.GetString(0), reader.GetString(1), DateTimeOffset.Parse(reader.GetString(2), CultureInfo.InvariantCulture),
+            DateTimeOffset.Parse(reader.GetString(3), CultureInfo.InvariantCulture), text, reader.GetString(5), false,
+            JsonSerializer.Deserialize<string[]>(reader.GetString(7)), reader.GetString(6), JsonSerializer.Deserialize<EvidenceClaim[]>(reader.GetString(8)));
+
+    public async Task<ArchiveDataset> ReadWindowAsync(DateTimeOffset from, DateTimeOffset to, int limit, CancellationToken cancellationToken)
     {
         if (from > to || limit is < 1 or > 100000)
         {
@@ -133,9 +186,7 @@ public sealed class ResearchArchive(string connection, AlgoTrader.Domain.Content
             WITH docs AS ({union}), eligible AS (
               SELECT *,substr(utc_timestamp(utc_ticks(available_at)),1,7) AS month FROM docs
               WHERE utc_ticks(available_at)>=$from AND utc_ticks(available_at)<=$to
-                AND utc_ticks(published_at)<=utc_ticks(available_at)
-                AND (LENGTH(TRIM(text))>0 OR EXISTS(SELECT 1 FROM document_extraction_versions x WHERE x.document_id || ':extraction:' || x.id=docs.id AND x.text_storage_mode='external'))
-                AND kind!='gdelt-metadata' AND source_url LIKE 'https://%'), ranked AS (
+                AND ({EligiblePredicate})), ranked AS (
               SELECT *,ROW_NUMBER() OVER(PARTITION BY month ORDER BY utc_ticks(available_at),id) AS rank FROM eligible)
             SELECT id,source_url,published_at,available_at,text,publisher,kind,symbols_json,claims_json,
               (SELECT COUNT(*) FROM eligible) FROM ranked ORDER BY rank,month,id LIMIT $limit

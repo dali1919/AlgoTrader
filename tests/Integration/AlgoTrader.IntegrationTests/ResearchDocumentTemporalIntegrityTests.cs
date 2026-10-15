@@ -19,8 +19,7 @@ public sealed class ResearchDocumentTemporalIntegrityTests
     {
         _database = SqliteTestDatabase.Create(nameof(ResearchDocumentTemporalIntegrityTests));
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, _database.ConnectionString,
-            NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(_database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         await HistoricalDocumentIntegritySchema.InitializeAsync(_database.ConnectionString, CancellationToken.None);
         _archive = new ResearchArchive(_database.ConnectionString);
         await _archive.InitializeAsync(CancellationToken.None);
@@ -118,8 +117,7 @@ public sealed class ResearchDocumentTemporalIntegrityTests
         await SeedVersionAsync(FirstCapture, "Original inflation statement", "complete");
         await SeedVersionAsync(CorrectionCapture, "Corrected future inflation statement", "complete");
         using var http = new HttpClient();
-        var adapters = new HistoricalDocumentAdapters(http, _database.ConnectionString,
-            NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapters = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(_database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
 
         var documents = await adapters.ReadDocumentsAsync(DateTimeOffset.Parse("2025-01-20T00:00:00+00:00"),
             100, CancellationToken.None);
@@ -195,8 +193,17 @@ public sealed class ResearchDocumentTemporalIntegrityTests
         Assert.That(boundary.Documents[0].FirstSeenAt, Is.EqualTo(DateTimeOffset.Parse(JanuaryStart)));
     }
 
-    private Task<ArchiveDataset> ReadAsync(string cutoff) =>
-        _archive.ReadWindowAsync(DateTimeOffset.Parse(JanuaryStart), DateTimeOffset.Parse(cutoff), 100, CancellationToken.None);
+    private async Task<ArchiveDataset> ReadAsync(string cutoff)
+    {
+        var from = DateTimeOffset.Parse(JanuaryStart);
+        var to = DateTimeOffset.Parse(cutoff);
+        var local = await _archive.ReadWindowAsync(from, to, 100, CancellationToken.None);
+        var federated = await new FederatedResearchArchive(_archive, []).ReadWindowAsync(from, to, 100, CancellationToken.None);
+        Assert.That(federated.Documents.Select(document => ArchiveDocumentIdentity.Create(document)),
+            Is.EqualTo(local.Documents.Select(document => ArchiveDocumentIdentity.Create(document))));
+        Assert.That(federated.Coverage.Available, Is.EqualTo(local.Coverage.Available));
+        return local;
+    }
 
     private async Task SeedDocumentAsync(string collectedAt)
     {

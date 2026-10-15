@@ -31,9 +31,8 @@ public sealed class VerifiedNewsAgentTests
                     + (duplicate ? "<item><title>Report copy</title><link>" + secondUrl + "</link><pubDate>Wed, 01 Jan 2025 00:00:00 GMT</pubDate></item>" : "") + "</channel></rss>")
                 : new StringContent("<html><body><main><article><p>" + text + "</p></article></main></body></html>")
         }));
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
-        var sync = new FedRssDocumentSynchronizer(http, new SafePageFetcher(http), database.ConnectionString,
-            new DataHubOptions { FedRssFeeds = [feed] }, NullLogger<FedRssDocumentSynchronizer>.Instance);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        var sync = new FedRssDocumentSynchronizer(http, new SafePageFetcher(http), new SqliteDocumentCollectionStore(database.ConnectionString), new DataHubOptions { FedRssFeeds = [feed] }, NullLogger<FedRssDocumentSynchronizer>.Instance);
         await sync.SynchronizeAsync(CancellationToken.None);
         await using var db = await database.OpenConnectionAsync();
         await using var command = db.CreateCommand();

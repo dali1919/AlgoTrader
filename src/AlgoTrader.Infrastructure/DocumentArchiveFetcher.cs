@@ -1,14 +1,15 @@
+using AlgoTrader.Application.Ports;
 using System.Net;
 using System.Net.Http.Headers;
 using AlgoTrader.Domain;
 
 namespace AlgoTrader.Infrastructure;
 
-public sealed class DocumentArchiveFetcher(HttpClient http, string connectionString)
+public sealed class DocumentArchiveFetcher(HttpClient http, IDocumentProvenanceStore provenance, IDocumentIngestionStore ingestion)
 {
     public const int MaximumBytes = 20_000_000;
-    private readonly SqliteDocumentProvenanceStore _provenance = new(connectionString);
-    private readonly SqliteDocumentIngestionStore _ingestion = new(connectionString);
+    private readonly IDocumentProvenanceStore _provenance = provenance;
+    private readonly IDocumentIngestionStore _ingestion = ingestion;
 
     public async Task<DocumentArchiveInput> FetchAsync(string runId, string kind, string url, string payloadJson,
         string extractorVersion, CancellationToken cancellationToken, long? offset = null, long? length = null)

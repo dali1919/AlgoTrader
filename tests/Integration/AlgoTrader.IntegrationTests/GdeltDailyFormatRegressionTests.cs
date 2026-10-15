@@ -23,7 +23,7 @@ public sealed class GdeltDailyFormatRegressionTests
         var bytes = CreateArchive(FirstRow, SecondRow);
         var handler = new DocumentIngestionResponseHandler(bytes);
         using var http = new HttpClient(handler);
-        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
         var request = new ArchiveImportRequest(new(2025, 1, 6), new(2025, 1, 6));
         Assert.That(FirstRow.Split('\t'), Has.Length.EqualTo(58));
@@ -63,7 +63,7 @@ public sealed class GdeltDailyFormatRegressionTests
         var bytes = CreateArchive(FirstRow, SecondRow);
         var handler = new DocumentIngestionResponseHandler(bytes);
         using var http = new HttpClient(handler);
-        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
         var ingestion = new SqliteDocumentIngestionStore(database.ConnectionString);
         var provenance = new SqliteDocumentProvenanceStore(database.ConnectionString);
@@ -78,8 +78,7 @@ public sealed class GdeltDailyFormatRegressionTests
         await ingestion.CompleteItemAsync(rejectedRow, "quarantined", "InvalidGdeltRow", CancellationToken.None);
         await ingestion.CompleteItemAsync(archiveItem, "capped", "MaxRowsReached", CancellationToken.None);
         await ingestion.FinishRunAsync(originalRun, CancellationToken.None);
-        var replay = new DocumentIngestionReplayService(database.ConnectionString, adapter,
-            new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance));
+        var replay = new DocumentIngestionReplayService(new SqliteDocumentCollectionStore(database.ConnectionString), adapter, new CommonCrawlWarcReader(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<CommonCrawlWarcReader>.Instance));
 
         var result = await replay.ReplayAsync(new(rejectedRow, "daily-format-recovery", MaxRows: 100), CancellationToken.None);
         var repeated = await replay.ReplayAsync(new(rejectedRow, "daily-format-recovery", MaxRows: 100), CancellationToken.None);
@@ -131,7 +130,7 @@ public sealed class GdeltDailyFormatRegressionTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(GdeltDailyFormatRegressionTests));
         using var http = new HttpClient(new DocumentIngestionResponseHandler(CreateArchive(line)));
-        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
 
         var result = await adapter.ImportGdeltDailyAsync(new(new(2025, 1, 6), new(2025, 1, 6)), CancellationToken.None);

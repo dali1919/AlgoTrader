@@ -7,7 +7,6 @@ using AlgoTrader.Prediction;
 using AlgoTrader.Quant;
 using AlgoTrader.Trading;
 using Microsoft.AspNetCore.Diagnostics;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
 public sealed class ResearchWorker(ResearchPipeline pipeline, IOptions<ResearchOptions> options, ILogger<ResearchWorker> log) : BackgroundService

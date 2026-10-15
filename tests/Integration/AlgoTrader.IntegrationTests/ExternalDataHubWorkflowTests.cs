@@ -60,7 +60,7 @@ public sealed class ExternalDataHubWorkflowTests
         _http = new HttpClient(_handler.Object);
         _options = new DataHubOptions { FredSeries = ["CPIAUCSL"], NewsQueries = ["policy rates"] };
         _hub = CreateHub([_macro.Object]);
-        await _hub.InitializeAsync(_database.ConnectionString, CancellationToken.None);
+        await _hub.InitializeAsync( CancellationToken.None);
     }
 
     [TearDown]
@@ -88,11 +88,10 @@ public sealed class ExternalDataHubWorkflowTests
         SetNewsPayload(json);
         _macro.Setup(provider => provider.GetObservationsAsync("CPIAUCSL", It.IsAny<CancellationToken>()))
             .ReturnsAsync(new[] { Observation(1.2, FirstRelease), Observation(1.3, RevisionRelease) });
-        var controller = new MarketDataController(_hub, new DataHubConnection(_database.ConnectionString),
-            new NewsCandidateStore(_database.ConnectionString), _bars, _market);
+        var controller = new MarketDataController(_hub, new NewsCandidateStore(_database.ConnectionString), _bars, _market);
 
         var first = (DataSyncReport)((OkObjectResult)await controller.SynchronizeAsync(CancellationToken.None)).Value!;
-        var replay = await _hub.SynchronizeAsync(_database.ConnectionString, CancellationToken.None);
+        var replay = await _hub.SynchronizeAsync( CancellationToken.None);
         var vintageStore = new MacroVintageStore(_database.ConnectionString);
         var beforeRelease = await vintageStore.ReadAsync("CPIAUCSL", FirstRelease.AddTicks(-1), CancellationToken.None);
         var originalVintage = await vintageStore.ReadAsync("CPIAUCSL", FirstRelease, CancellationToken.None);
@@ -129,7 +128,7 @@ public sealed class ExternalDataHubWorkflowTests
         _macro.Setup(provider => provider.GetObservationsAsync("CPIAUCSL", It.IsAny<CancellationToken>()))
             .ReturnsAsync(new[] { Observation(1.2, FirstRelease) });
 
-        var report = await _hub.SynchronizeMacroAsync(_database.ConnectionString, CancellationToken.None);
+        var report = await _hub.SynchronizeMacroAsync( CancellationToken.None);
         var persisted = await new MacroVintageStore(_database.ConnectionString)
             .ReadAsync("CPIAUCSL", RevisionRelease, CancellationToken.None);
 
@@ -145,7 +144,7 @@ public sealed class ExternalDataHubWorkflowTests
         _macro.Setup(provider => provider.GetObservationsAsync("CPIAUCSL", It.IsAny<CancellationToken>()))
             .ReturnsAsync(new[] { Observation(1.2, FirstRelease), Observation(1.3, RevisionRelease) with { Source = null! } });
 
-        var report = await _hub.SynchronizeMacroAsync(_database.ConnectionString, CancellationToken.None);
+        var report = await _hub.SynchronizeMacroAsync( CancellationToken.None);
         var persisted = await new MacroVintageStore(_database.ConnectionString)
             .ReadAsync("CPIAUCSL", RevisionRelease, CancellationToken.None);
 
@@ -166,16 +165,16 @@ public sealed class ExternalDataHubWorkflowTests
                 await Task.Delay(Timeout.Infinite, token);
                 return Array.Empty<MacroDataObservation>();
             });
-        var running = _hub.SynchronizeMacroAsync(_database.ConnectionString, cancellation.Token);
+        var running = _hub.SynchronizeMacroAsync( cancellation.Token);
         await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
 
-        Assert.ThrowsAsync<InvalidOperationException>(() => _hub.SynchronizeAsync(_database.ConnectionString, CancellationToken.None));
-        Assert.ThrowsAsync<InvalidOperationException>(() => _hub.SynchronizeMacroAsync(_database.ConnectionString, CancellationToken.None));
+        Assert.ThrowsAsync<InvalidOperationException>(() => _hub.SynchronizeAsync( CancellationToken.None));
+        Assert.ThrowsAsync<InvalidOperationException>(() => _hub.SynchronizeMacroAsync( CancellationToken.None));
         cancellation.Cancel();
         Assert.CatchAsync<OperationCanceledException>(async () => await running);
         _macro.Setup(provider => provider.GetObservationsAsync("CPIAUCSL", It.IsAny<CancellationToken>()))
             .ReturnsAsync(Array.Empty<MacroDataObservation>());
-        var next = await _hub.SynchronizeMacroAsync(_database.ConnectionString, CancellationToken.None);
+        var next = await _hub.SynchronizeMacroAsync( CancellationToken.None);
 
         Assert.That(next.Errors, Is.Empty);
         Assert.That(next.NewVintageRows, Is.Zero);
@@ -188,7 +187,7 @@ public sealed class ExternalDataHubWorkflowTests
     {
         SetNewsPayload(payload);
 
-        var report = await _hub.SynchronizeAsync(_database.ConnectionString, CancellationToken.None);
+        var report = await _hub.SynchronizeAsync( CancellationToken.None);
 
         Assert.That(report.NewsCandidates, Is.Zero);
         Assert.That(report.Errors, Is.Empty);
@@ -208,7 +207,7 @@ public sealed class ExternalDataHubWorkflowTests
         _fed.Setup(provider => provider.SynchronizeAsync(It.IsAny<CancellationToken>()))
             .ThrowsAsync(new HttpRequestException("secret-api-key"));
 
-        var report = await _hub.SynchronizeAsync(_database.ConnectionString, CancellationToken.None);
+        var report = await _hub.SynchronizeAsync( CancellationToken.None);
 
         Assert.That(report.NewsCandidates, Is.Zero);
         Assert.That(report.FedDocuments, Is.Zero);
@@ -225,7 +224,7 @@ public sealed class ExternalDataHubWorkflowTests
     }
 
     private ExternalDataHub CreateHub(IEnumerable<IMacroDataProvider> providers) =>
-        new(_http, _options, providers, _market, _fed.Object, NullLogger<ExternalDataHub>.Instance);
+        new(_http, _options, providers, _market, _fed.Object, NullLogger<ExternalDataHub>.Instance, new SqliteDataHubStore(_database.ConnectionString, _database.ConnectionString));
 
     private static MacroDataObservation Observation(double value, DateTimeOffset available) =>
         new("CPIAUCSL", new DateOnly(2020, 1, 1), value, available, "FredAlfred");

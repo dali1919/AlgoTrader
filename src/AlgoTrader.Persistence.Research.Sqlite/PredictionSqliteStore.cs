@@ -4,7 +4,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.HostV6;
 
-public sealed class PredictionSqliteStore(string connection)
+public sealed class PredictionSqliteStore(string connection) : IPredictionStore
 {
     public async Task InitializeAsync(CancellationToken cancellationToken)
     {

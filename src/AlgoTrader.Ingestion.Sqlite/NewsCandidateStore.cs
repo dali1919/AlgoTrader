@@ -3,7 +3,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgoTrader.Host;
 
-public sealed class NewsCandidateStore(string connectionString)
+public sealed class NewsCandidateStore(string connectionString) : INewsCandidateStore
 {
     public async Task<IReadOnlyList<NewsCandidate>> ReadAsync(
         int requestedLimit,

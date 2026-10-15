@@ -71,8 +71,7 @@ public sealed class MarketResearchRoutingRegressionTests
         {
             await DatabaseBootstrap.InitializeAsync(db, CancellationToken.None);
         }
-        var adapters = new HistoricalDocumentAdapters(new HttpClient(), database.ConnectionString,
-            NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapters = new HistoricalDocumentAdapters(new HttpClient(), new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapters.InitializeAsync(CancellationToken.None);
         var archive = new ResearchArchive(database.ConnectionString);
         await archive.InitializeAsync(CancellationToken.None);
@@ -82,7 +81,7 @@ public sealed class MarketResearchRoutingRegressionTests
         await repository.UpsertAsync([bar], CancellationToken.None);
         var first = (await repository.ReadRevisionsAsync("A", DateTimeOffset.UtcNow, CancellationToken.None)).Single();
         var asset = new MarketDataAsset("A", "Fixture", "USD", "US", "ETF", new Dictionary<string, string>());
-        var runner = new DiscoveryOrchestrator(archive, database.ConnectionString, new DataHubOptions { MaxAssets = 1 }, repository, [asset]);
+        var runner = new DiscoveryOrchestrator(archive, new SqliteDiscoveryRunStore(database.ConnectionString), new DataHubOptions { MaxAssets = 1 }, repository, [asset]);
         var request = new StoredDiscoveryTrainRequest(["A"], DateOnly.FromDateTime(at.UtcDateTime), first.CapturedAt,
             AllowIncompleteCoverage: true);
         var before = await runner.RunFromStoredDataAsync(request, CancellationToken.None);

@@ -14,8 +14,7 @@ public sealed class ResearchCatalogManifestTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(ResearchCatalogManifestTests));
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, database.ConnectionString,
-            NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var archive = new ResearchArchive(database.ConnectionString);
         await archive.InitializeAsync(CancellationToken.None);
         var asset = new MarketDataAsset("INDEX", "Research exposure", "USD", "US", "Index",
@@ -27,10 +26,10 @@ public sealed class ResearchCatalogManifestTests
             new DateTimeOffset(2025, 1, 1, 0, 0, 0, TimeSpan.Zero).AddDays(index), 100 + index)).ToArray();
         var request = new DiscoveryTrainRequest(prices, prices[^1].At);
 
-        var firstRunner = new DiscoveryOrchestrator(archive, database.ConnectionString, options, repository, [asset], catalog);
+        var firstRunner = new DiscoveryOrchestrator(archive, new SqliteDiscoveryRunStore(database.ConnectionString), options, repository, [asset], catalog);
         var first = await firstRunner.RunAsync(request, CancellationToken.None);
         var revisedCatalog = catalog with { Id = "catalog-revised" };
-        var second = await new DiscoveryOrchestrator(archive, database.ConnectionString, options, repository, [asset], revisedCatalog)
+        var second = await new DiscoveryOrchestrator(archive, new SqliteDiscoveryRunStore(database.ConnectionString), options, repository, [asset], revisedCatalog)
             .RunAsync(request, CancellationToken.None);
         using var report = JsonDocument.Parse((await firstRunner.GetReportAsync(first.RunId, CancellationToken.None))!);
         var inputs = report.RootElement.GetProperty("Inputs");

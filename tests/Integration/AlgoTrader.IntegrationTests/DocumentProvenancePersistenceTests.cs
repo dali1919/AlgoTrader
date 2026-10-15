@@ -20,7 +20,7 @@ public sealed class DocumentProvenancePersistenceTests
     {
         _database = SqliteTestDatabase.Create(nameof(DocumentProvenancePersistenceTests));
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, _database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(_database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         _store = new(_database.ConnectionString);
         await _store.InitializeAsync(CancellationToken.None);
     }

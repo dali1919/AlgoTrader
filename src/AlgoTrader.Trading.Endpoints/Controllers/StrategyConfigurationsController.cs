@@ -8,7 +8,7 @@ namespace AlgoTrader.Host.Controllers;
 [ApiController]
 [Route("api/strategy-configurations")]
 public sealed class StrategyConfigurationsController(
-    StrategyConfigurationStore configStore,
+    IStrategyConfigurationStore configStore,
     StrategyRegistry strategyRegistry) : ControllerBase
 {
     [HttpGet]

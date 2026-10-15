@@ -8,4 +8,8 @@
         <ProjectReference Include="../AlgoTrader.Application/AlgoTrader.Application.csproj" />
         <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />
     </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="../AlgoTrader.Prediction/AlgoTrader.Prediction.csproj" />
+        <ProjectReference Include="../AlgoTrader.Persistence.Sqlite.Common/AlgoTrader.Persistence.Sqlite.Common.csproj" />
+    </ItemGroup>
 </Project>

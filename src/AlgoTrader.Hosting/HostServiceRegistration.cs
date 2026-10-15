@@ -24,7 +24,7 @@ namespace AlgoTrader.Host;
 
 internal static class HostServiceRegistration
 {
-    public static async Task RegisterAsync(WebApplicationBuilder builder)
+    public static Task RegisterAsync(WebApplicationBuilder builder)
     {
         LoadConfiguration(builder);
         builder.Services.AddSingleton(serviceProvider =>
@@ -74,20 +74,22 @@ internal static class HostServiceRegistration
         {
             throw new ArgumentException("Specialist databases must be separate from the shared budget/research database.");
         }
-        await LegacySpecialistMigration.MigrateAsync(legacyConnection, databases, CancellationToken.None);
         builder.Services.AddSingleton(databases);
-        builder.Services.TryAddSingleton<ISpecialistPersistenceProvider, SqliteSpecialistPersistenceProvider>();
+        builder.Services.TryAddSingleton<ISpecialistPersistenceProvider>(provider =>
+            new SqliteSpecialistPersistenceProvider(provider.GetRequiredService<SpecialistDatabaseOptions>(), legacyConnection,
+                provider.GetRequiredService<DocumentTextStorageOptions>(), provider.GetRequiredService<ILoggerFactory>()));
+        RegisterSpecialistStores(builder);
         var industrialConnection = databases.Connection(PersistenceDomain.Risk);
 
-        await RegisterPlatformServicesAsync(builder, settings, legacyConnection);
+        RegisterPlatformServices(builder, settings, legacyConnection);
         RegisterResearchServices(builder, settings, databases.Connection(PersistenceDomain.News));
         builder.Services.AddMacroEquityAnalysis(builder.Configuration);
         RegisterDataHubServices(builder, industrialConnection);
         builder.Services.AddNewsRiskAgents(industrialConnection, builder.Configuration);
-        await RegisterFeatureStoresAsync(builder, settings, legacyConnection);
+        RegisterFeatureStores(builder, settings, legacyConnection);
         RegisterStrategyServices(builder);
-        RegisterSpecialistStores(builder);
         RegisterAggregation(builder, directory, legacyConnection, settings.DatabasePath, databases);
+        return Task.CompletedTask;
     }
 
     private static void RegisterAggregation(WebApplicationBuilder builder, string directory, string legacyConnection,
@@ -120,30 +122,50 @@ internal static class HostServiceRegistration
     private static void RegisterSpecialistStores(WebApplicationBuilder builder)
     {
         var services = builder.Services;
-        services.RemoveAll<IAgentContractStore>();
-        services.RemoveAll<IInputSnapshotStore>();
-        services.RemoveAll<INativeSourceVersionReader>();
-        services.RemoveAll<IMacroVintageReader>();
-        services.RemoveAll<ICorporateReportReader>();
-        services.RemoveAll<INewsEventReader>();
-        services.RemoveAll<IMarketObservationReader>();
-        services.RemoveAll<AlgoTrader.Macro.IMacroEvidenceReader>();
-        services.RemoveAll<AlgoTrader.Equity.IEquityEvidenceReader>();
-        services.RemoveAll<IDocumentContentReader>();
-        services.RemoveAll<IDocumentManifestReader>();
-        services.AddSingleton<IDocumentContentReader, SpecialistDocumentContentReader>();
-        services.AddSingleton<IDocumentManifestReader, SpecialistDocumentManifestReader>();
-        services.AddSingleton<IAgentContractStore, SpecialistResultRouter>();
-        services.AddSingleton<IInputSnapshotStore, SpecialistSnapshotRouter>();
-        services.AddSingleton<INativeSourceVersionReader, SpecialistSourceRouter>();
-        services.AddSingleton(provider => provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IMacroVintageReader>(PersistenceDomain.Macro));
-        services.AddSingleton(provider => provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<ICorporateReportReader>(PersistenceDomain.Equity));
-        services.AddSingleton(provider => provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<INewsEventReader>(PersistenceDomain.News));
-        services.AddSingleton(provider => provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IMarketObservationReader>(PersistenceDomain.Risk));
-        services.AddSingleton<AlgoTrader.Persistence.Macro.MacroPersistence>();
-        services.AddSingleton<AlgoTrader.Persistence.Equity.EquityPersistence>();
-        services.AddSingleton<AlgoTrader.Macro.IMacroEvidenceReader>(provider => new NativeMacroEvidenceReader(provider.GetRequiredService<AlgoTrader.Persistence.Macro.MacroPersistence>().Sources));
-        services.AddSingleton<AlgoTrader.Equity.IEquityEvidenceReader>(provider => new NativeEquityEvidenceReader(provider.GetRequiredService<AlgoTrader.Persistence.Equity.EquityPersistence>().Sources));
+        foreach (var domain in new[] { PersistenceDomain.News, PersistenceDomain.Equity, PersistenceDomain.Macro })
+        {
+            services.TryAddKeyedSingleton<IDocumentContentReader>(domain, (provider, key) =>
+                (Equals(key, PersistenceDomain.News) ? provider.GetRequiredService<IDocumentCollectionStore>()
+                    : provider.GetRequiredKeyedService<IDocumentCollectionStore>(key)).Content);
+            services.TryAddKeyedSingleton<IDocumentManifestReader>(domain, (provider, key) =>
+                (Equals(key, PersistenceDomain.News) ? provider.GetRequiredService<IDocumentCollectionStore>()
+                    : provider.GetRequiredKeyedService<IDocumentCollectionStore>(key)).Manifests);
+        }
+        services.TryAddSingleton<IDocumentContentReader>(provider => new FederatedDocumentContentReader(
+            [provider.GetRequiredKeyedService<IDocumentContentReader>(PersistenceDomain.News),
+                provider.GetRequiredKeyedService<IDocumentContentReader>(PersistenceDomain.Equity),
+                provider.GetRequiredKeyedService<IDocumentContentReader>(PersistenceDomain.Macro)]));
+        services.TryAddSingleton<IDocumentManifestReader>(provider => new FederatedDocumentManifestReader(
+            [provider.GetRequiredKeyedService<IDocumentManifestReader>(PersistenceDomain.News),
+                provider.GetRequiredKeyedService<IDocumentManifestReader>(PersistenceDomain.Equity),
+                provider.GetRequiredKeyedService<IDocumentManifestReader>(PersistenceDomain.Macro)]));
+        services.TryAddSingleton<IAgentContractStore, SpecialistResultRouter>();
+        services.TryAddSingleton<IAnalysisInputVerifier>(provider => new SelectedAnalysisInputVerifier(
+            new Dictionary<string, IAnalysisInputVerifier>(StringComparer.Ordinal)
+            {
+                ["macro"] = provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IAnalysisInputVerifier>(PersistenceDomain.Macro),
+                ["market"] = provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IAnalysisInputVerifier>(PersistenceDomain.Risk),
+                ["news-event"] = provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IAnalysisInputVerifier>(PersistenceDomain.News),
+                ["filing"] = provider.GetRequiredService<ISecReportPersistence>().InputVerifier
+            },
+            [new(provider.GetRequiredService<IDocumentCollectionStore>().Sources, provider.GetRequiredService<IDocumentCollectionStore>().InputVerifier),
+                new(provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Macro).Sources, provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Macro).InputVerifier),
+                new(provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Equity).Sources, provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Equity).InputVerifier)]));
+        services.TryAddSingleton<IInputSnapshotStore, SpecialistSnapshotRouter>();
+        services.TryAddSingleton<IDocumentSourceReader>(provider => new FederatedDocumentSourceReader(
+            [provider.GetRequiredService<IDocumentCollectionStore>().Sources,
+                provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Macro).Sources,
+                provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Equity).Sources]));
+        services.TryAddSingleton<INativeSourceVersionReader, SpecialistSourceRouter>();
+        services.TryAddSingleton(provider => provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IMacroVintageReader>(PersistenceDomain.Macro));
+        services.TryAddSingleton<ICorporateReportReader>(provider => provider.GetRequiredService<ISecReportPersistence>());
+        services.TryAddSingleton<ICorporateReportVersionReader>(provider => provider.GetRequiredService<ISecReportPersistence>());
+        services.TryAddSingleton(provider => provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<INewsEventReader>(PersistenceDomain.News));
+        services.TryAddSingleton(provider => provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IMarketObservationReader>(PersistenceDomain.Risk));
+        services.TryAddSingleton<AlgoTrader.Persistence.Macro.MacroPersistence>();
+        services.TryAddSingleton<AlgoTrader.Persistence.Equity.EquityPersistence>();
+        services.TryAddSingleton<AlgoTrader.Macro.IMacroEvidenceReader>(provider => new NativeMacroEvidenceReader(provider.GetRequiredService<AlgoTrader.Persistence.Macro.MacroPersistence>().Sources));
+        services.TryAddSingleton<AlgoTrader.Equity.IEquityEvidenceReader>(provider => new NativeEquityEvidenceReader(provider.GetRequiredService<AlgoTrader.Persistence.Equity.EquityPersistence>().Sources));
     }
 
     private static void LoadConfiguration(WebApplicationBuilder builder)
@@ -175,18 +197,19 @@ internal static class HostServiceRegistration
         return $"Data Source={industrialPath};Cache=Shared;Default Timeout=30";
     }
 
-    private static async Task RegisterPlatformServicesAsync(
+    private static void RegisterPlatformServices(
         WebApplicationBuilder builder,
         ResearchOptions settings,
         string industrialConnection)
     {
         builder.Services.AddDbContextFactory<TradingDbContext>(
             options => options.UseSqlite(industrialConnection));
-        builder.Services.AddSingleton<EfTradingRepository>();
-        builder.Services.AddSingleton(serviceProvider =>
-            new AdoMarketBarRepository(
-                serviceProvider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Risk),
-                serviceProvider.GetRequiredService<ILogger<AdoMarketBarRepository>>()));
+        builder.Services.TryAddSingleton<ITradingPersistence, SqliteTradingPersistence>();
+        builder.Services.TryAddSingleton<IOrderStore>(provider => provider.GetRequiredService<ITradingPersistence>().Orders);
+        builder.Services.TryAddSingleton<IOrderOutboxStore>(provider => provider.GetRequiredService<ITradingPersistence>().Outbox);
+        builder.Services.TryAddSingleton<ITradingStoreInitializer>(provider => provider.GetRequiredService<ITradingPersistence>().Initializer);
+        builder.Services.TryAddSingleton<IMarketBarRepository>(provider =>
+            provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IMarketBarRepository>(PersistenceDomain.Risk));
         if (BusinessApplicationCatalog.Includes(builder.Services, BusinessApplication.Trading))
         {
             builder.Services.AddHostedService<OutboxDispatcher>();
@@ -204,11 +227,11 @@ internal static class HostServiceRegistration
             DailyLimitUsd = settings.DailyBudgetUsd
         };
 
-        await database.InitializeAsync(CancellationToken.None);
-
         builder.Services.AddSingleton(database);
-        builder.Services.AddSingleton<IRepository>(database);
-        builder.Services.AddSingleton<IBudgetGuard>(database);
+        builder.Services.TryAddSingleton<IRepository>(database);
+        builder.Services.TryAddSingleton<IBudgetGuard>(provider =>
+            provider.GetRequiredService<IRepository>() as IBudgetGuard
+            ?? throw new InvalidOperationException("Register IBudgetGuard explicitly when the selected repository does not provide budget operations."));
     }
 
     private static void RegisterApiServices(WebApplicationBuilder builder)
@@ -315,25 +338,37 @@ internal static class HostServiceRegistration
         contentOptions.Validate();
         builder.Services.AddSingleton(contentOptions);
         builder.Services.AddSingleton(contentOptions.Storage);
-        builder.Services.AddSingleton<IDocumentContentReader>(new VerifiedDocumentContentReader(industrialConnection, contentOptions.Storage));
-        builder.Services.AddSingleton<INewsArticleReader>(new SqliteNewsArticleReader(industrialConnection));
+        builder.Services.TryAddSingleton<INewsArticleReader>(provider =>
+            provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<INewsArticleReader>(PersistenceDomain.News));
         var secOptions = builder.Configuration.GetSection("SecSources").Get<SecSourceOptions>() ?? new();
         builder.Services.AddHttpClient("sec-sources", client => client.Timeout = TimeSpan.FromMinutes(2))
             .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
-        builder.Services.AddSingleton(serviceProvider => new SecCorporateReportImporter(
-            serviceProvider.GetRequiredService<IHttpClientFactory>().CreateClient("sec-sources"), serviceProvider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Equity), secOptions, serviceProvider.GetRequiredService<DocumentTextStorageOptions>(), serviceProvider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<AlgoTrader.Persistence.Equity.ICorporateReportStore>(PersistenceDomain.Equity)));
+        builder.Services.TryAddSingleton<ISecReportPersistence>(provider =>
+            provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Equity).SecReports);
+        builder.Services.TryAddSingleton<ISecReportImporter>(provider => new SecCorporateReportImporter(
+            provider.GetRequiredService<IHttpClientFactory>().CreateClient("sec-sources"),
+            provider.GetRequiredService<ISecReportPersistence>(), secOptions));
         var databaseConnection = $"Data Source={settings.DatabasePath}";
         builder.Services.AddSingleton(
             new MonthlyDocumentQuota(databaseConnection, filterOptions));
-        builder.Services.AddSingleton<IMonthlyDocumentQuota>(
+        builder.Services.TryAddSingleton<IMonthlyDocumentQuota>(
             serviceProvider => serviceProvider.GetRequiredService<MonthlyDocumentQuota>());
-        builder.Services.AddSingleton<IExtractionCache>(
+        builder.Services.TryAddSingleton<IExtractionCache>(
             new SqliteExtractionCache(databaseConnection));
         builder.Services.AddSingleton<DocumentAnalysisService>();
 
-        builder.Services.AddSingleton(provider => new ResearchArchive(industrialConnection, contentOptions.Storage,
-            [provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Macro), provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Equity)]));
-        builder.Services.AddSingleton(provider => new MacroVintageStore(provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Macro)));
+        builder.Services.TryAddKeyedSingleton<IResearchArchive>(PersistenceDomain.News,
+            (provider, _) => provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IResearchArchive>(PersistenceDomain.News));
+        builder.Services.TryAddSingleton<IResearchArchive>(provider => new FederatedResearchArchive(
+            provider.GetRequiredKeyedService<IResearchArchive>(PersistenceDomain.News),
+            [provider.GetRequiredKeyedService<IResearchArchive>(PersistenceDomain.Macro), provider.GetRequiredKeyedService<IResearchArchive>(PersistenceDomain.Equity)]));
+        foreach (var domain in new[] { PersistenceDomain.Macro, PersistenceDomain.Equity, PersistenceDomain.Risk })
+        {
+            builder.Services.TryAddKeyedSingleton<IResearchArchive>(domain, (provider, key) =>
+                provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IResearchArchive>((PersistenceDomain)key!));
+        }
+        builder.Services.TryAddSingleton<IMacroVintageStore>(provider =>
+            provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IMacroVintageStore>(PersistenceDomain.Macro));
         builder.Services.AddSingleton<IAnalyzedDocumentSink, AnalyzedDocumentSink>();
         builder.Services.AddSingleton<ResearchPipeline>();
         builder.Services.AddSingleton<AutonomousResearchAgent>();
@@ -416,11 +451,13 @@ internal static class HostServiceRegistration
 
         builder.Services.AddSingleton<IReadOnlyList<MarketDataAsset>>(marketDataAssets);
         builder.Services.AddSingleton(InstrumentCatalogFactory.Create(marketDataAssets, dataHubOptions.InitialHistoryStart));
-        builder.Services.AddSingleton<IInstrumentCatalogStore>(new SqliteInstrumentCatalogStore(industrialConnection));
-        builder.Services.AddSingleton<ITradingCalendarStore>(new SqliteTradingCalendarStore(industrialConnection));
+        builder.Services.TryAddSingleton<IInstrumentCatalogStore>(provider =>
+            provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IInstrumentCatalogStore>(PersistenceDomain.Risk));
+        builder.Services.TryAddSingleton<ITradingCalendarStore>(provider =>
+            provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<ITradingCalendarStore>(PersistenceDomain.Risk));
         builder.Services.AddSingleton(serviceProvider =>
             new MarketHistorySynchronizer(
-                serviceProvider.GetRequiredService<AdoMarketBarRepository>(),
+                serviceProvider.GetRequiredService<IMarketBarRepository>(),
                 serviceProvider.GetRequiredService<IHistoricalStore>(),
                 marketDataAssets,
                 serviceProvider.GetServices<IMarketHistoryProvider>(),
@@ -440,15 +477,18 @@ internal static class HostServiceRegistration
                     .CreateClient("data-hub"),
                 builder.Configuration["FRED_API_KEY"] ?? string.Empty));
 
+        foreach (var domain in Enum.GetValues<PersistenceDomain>())
+        {
+            builder.Services.TryAddKeyedSingleton<IDocumentCollectionStore>(domain, (provider, key) =>
+                provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IDocumentCollectionStore>((PersistenceDomain)key!));
+        }
+        builder.Services.TryAddSingleton<IDocumentCollectionStore>(provider => provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.News));
+        builder.Services.TryAddSingleton<IDataHubStore>(provider =>
+            provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IDataHubStore>(PersistenceDomain.Macro));
+
         builder.Services.AddSingleton(serviceProvider =>
-            new FedRssDocumentSynchronizer(
-                serviceProvider.GetRequiredService<IHttpClientFactory>()
-                    .CreateClient("data-hub"),
-                serviceProvider.GetRequiredService<IWebDocumentFetcher>(),
-                serviceProvider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Macro),
-                dataHubOptions,
-                serviceProvider.GetRequiredService<ILogger<FedRssDocumentSynchronizer>>(),
-                serviceProvider.GetRequiredService<DocumentTextStorageOptions>()));
+            new FedRssDocumentSynchronizer(serviceProvider.GetRequiredService<IHttpClientFactory>()
+                    .CreateClient("data-hub"), serviceProvider.GetRequiredService<IWebDocumentFetcher>(), serviceProvider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Macro), dataHubOptions, serviceProvider.GetRequiredService<ILogger<FedRssDocumentSynchronizer>>()));
 
         builder.Services.AddSingleton<IFedRssDocumentSynchronizer>(serviceProvider =>
             serviceProvider.GetRequiredService<FedRssDocumentSynchronizer>());
@@ -461,7 +501,7 @@ internal static class HostServiceRegistration
                 serviceProvider.GetServices<IMacroDataProvider>(),
                 serviceProvider.GetRequiredService<MarketHistorySynchronizer>(),
                 serviceProvider.GetRequiredService<IFedRssDocumentSynchronizer>(),
-                serviceProvider.GetRequiredService<ILogger<ExternalDataHub>>(), serviceProvider.GetRequiredService<SpecialistDatabaseOptions>()));
+                serviceProvider.GetRequiredService<ILogger<ExternalDataHub>>(), serviceProvider.GetRequiredService<IDataHubStore>()));
 
         if (BusinessApplicationCatalog.Includes(builder.Services, BusinessApplication.Data))
         {
@@ -469,68 +509,60 @@ internal static class HostServiceRegistration
         }
 
         builder.Services.AddSingleton(serviceProvider =>
-            new HistoricalDocumentAdapters(
-                serviceProvider.GetRequiredService<IHttpClientFactory>()
-                    .CreateClient("data-hub"),
-                serviceProvider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.News),
-                serviceProvider.GetRequiredService<ILogger<HistoricalDocumentAdapters>>(),
-                serviceProvider.GetRequiredService<DocumentTextStorageOptions>()));
+            new HistoricalDocumentAdapters(serviceProvider.GetRequiredService<IHttpClientFactory>()
+                    .CreateClient("data-hub"), serviceProvider.GetRequiredService<IDocumentCollectionStore>(), serviceProvider.GetRequiredService<ILogger<HistoricalDocumentAdapters>>()));
 
         builder.Services.AddSingleton(serviceProvider =>
-            new CommonCrawlWarcReader(
-                serviceProvider.GetRequiredService<IHttpClientFactory>()
-                    .CreateClient("data-hub"),
-                serviceProvider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.News),
-                serviceProvider.GetRequiredService<ILogger<CommonCrawlWarcReader>>(),
-                serviceProvider.GetRequiredService<DocumentTextStorageOptions>()));
+            new CommonCrawlWarcReader(serviceProvider.GetRequiredService<IHttpClientFactory>()
+                    .CreateClient("data-hub"), serviceProvider.GetRequiredService<IDocumentCollectionStore>(), serviceProvider.GetRequiredService<ILogger<CommonCrawlWarcReader>>()));
 
-        builder.Services.AddSingleton<IDocumentIngestionStore>(serviceProvider => new SqliteDocumentIngestionStore(serviceProvider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.News)));
-        builder.Services.AddSingleton<IDocumentProvenanceStore>(serviceProvider => new SqliteDocumentProvenanceStore(serviceProvider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.News), serviceProvider.GetRequiredService<ContentStorageOptions>()));
-        builder.Services.AddSingleton(serviceProvider => new DocumentIngestionReplayService(serviceProvider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.News),
-            serviceProvider.GetRequiredService<HistoricalDocumentAdapters>(), serviceProvider.GetRequiredService<CommonCrawlWarcReader>()));
+        builder.Services.AddSingleton<IDocumentIngestionStore>(provider => provider.GetRequiredService<IDocumentCollectionStore>().Ingestion);
+        builder.Services.AddSingleton<IDocumentProvenanceStore>(provider => provider.GetRequiredService<IDocumentCollectionStore>().Provenance);
+        builder.Services.AddSingleton(serviceProvider => new DocumentIngestionReplayService(serviceProvider.GetRequiredService<IDocumentCollectionStore>(), serviceProvider.GetRequiredService<HistoricalDocumentAdapters>(), serviceProvider.GetRequiredService<CommonCrawlWarcReader>()));
 
         builder.Services.AddSingleton(serviceProvider =>
             new DiscoveryOrchestrator(
-                serviceProvider.GetRequiredService<ResearchArchive>(),
-                industrialConnection,
+                serviceProvider.GetRequiredService<IResearchArchive>(),
+                serviceProvider.GetRequiredService<IDiscoveryRunStore>(),
                 serviceProvider.GetRequiredService<DataHubOptions>(),
-                serviceProvider.GetRequiredService<AdoMarketBarRepository>(),
+                serviceProvider.GetRequiredService<IMarketBarRepository>(),
                 serviceProvider.GetRequiredService<IReadOnlyList<MarketDataAsset>>(),
                 serviceProvider.GetRequiredService<InstrumentCatalogSnapshot>(),
                 serviceProvider.GetRequiredService<ITradingCalendarStore>()));
     }
 
-    private static async Task RegisterFeatureStoresAsync(
+    private static void RegisterFeatureStores(
         WebApplicationBuilder builder,
         ResearchOptions settings,
         string industrialConnection)
     {
         var databaseConnection = $"Data Source={settings.DatabasePath}";
 
-        var historicalStore = CreateHistoricalStore(builder.Configuration, databaseConnection);
-        await historicalStore.InitializeAsync();
-        builder.Services.AddSingleton<IHistoricalStore>(historicalStore);
+        builder.Services.TryAddSingleton<IHistoricalStore>(_ => CreateHistoricalStore(builder.Configuration, databaseConnection));
 
         builder.Configuration["DataHub:ConnectionString"] = industrialConnection;
         builder.Services.AddSingleton(new DataHubConnection(industrialConnection));
-        builder.Services.AddSingleton(provider => new NewsCandidateStore(provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.News)));
+        builder.Services.TryAddSingleton<INewsCandidateStore>(provider =>
+            provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<INewsCandidateStore>(PersistenceDomain.News));
 
         var strategyConfigurationStore = new StrategyConfigurationStore(databaseConnection);
-        await strategyConfigurationStore.InitializeAsync();
         builder.Services.AddSingleton(strategyConfigurationStore);
+        builder.Services.TryAddSingleton<IStrategyConfigurationStore>(strategyConfigurationStore);
 
         var positionStateStore = new PositionStateStore(databaseConnection);
-        await positionStateStore.InitializeAsync();
         builder.Services.AddSingleton(positionStateStore);
+        builder.Services.TryAddSingleton<IPositionStateStore>(positionStateStore);
 
         var predictionStore = new PredictionSqliteStore(industrialConnection);
         builder.Services.AddSingleton(predictionStore);
-        builder.Services.AddSingleton<ITrainingDatasetStore>(new SqliteTrainingDatasetStore(industrialConnection));
-        builder.Services.AddSingleton<IDocumentEvidenceResolver>(provider => new SpecialistDocumentEvidenceResolver(
-            [industrialConnection, provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.News),
-                provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Macro),
-                provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Equity)]));
-        builder.Services.AddSingleton<IEventEvidenceStore>(provider => new SqliteEventEvidenceStore(industrialConnection,
+        builder.Services.TryAddSingleton<IPredictionStore>(predictionStore);
+        builder.Services.TryAddSingleton<IDiscoveryRunStore>(new SqliteDiscoveryRunStore(industrialConnection));
+        builder.Services.TryAddSingleton<ITrainingDatasetStore>(new SqliteTrainingDatasetStore(industrialConnection));
+        builder.Services.TryAddSingleton<IDocumentEvidenceResolver>(provider => new FederatedDocumentEvidenceResolver(
+            [provider.GetRequiredService<IDocumentCollectionStore>().Evidence,
+                provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Macro).Evidence,
+                provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Equity).Evidence]));
+        builder.Services.TryAddSingleton<IEventEvidenceStore>(provider => new SqliteEventEvidenceStore(industrialConnection,
             documentaryEvidence: provider.GetRequiredService<IDocumentEvidenceResolver>()));
     }
 

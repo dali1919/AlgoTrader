@@ -9,7 +9,7 @@ namespace AlgoTrader.Infrastructure;
 
 public sealed class AdoMarketBarRepository(
     string connectionString,
-    ILogger<AdoMarketBarRepository> log)
+    ILogger<AdoMarketBarRepository> log) : AlgoTrader.Application.Ports.IMarketBarRepository
 {
     private readonly MarketRevisionJournal _revisionJournal = new(connectionString);
 

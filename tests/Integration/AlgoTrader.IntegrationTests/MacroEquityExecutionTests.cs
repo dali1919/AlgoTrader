@@ -75,9 +75,9 @@ public sealed class MacroEquityExecutionTests
                 request.RequestUri.AbsoluteUri.Contains("companyfacts/") ? facts : "<html><body><article>Full annual financial statement and report.</article></body></html>",
                 System.Text.Encoding.UTF8, request.RequestUri.AbsoluteUri.EndsWith("json") ? "application/json" : "text/html")
         }));
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         await new SqliteCorporateReportStore(database.ConnectionString).InitializeAsync(CancellationToken.None);
-        var imported = await new SecCorporateReportImporter(http, database.ConnectionString,
+        var imported = await new SecCorporateReportImporter(http, new SqliteSecReportPersistence(database.ConnectionString),
             new SecSourceOptions { ContactUserAgent = "AlgoTrader research@example.org" }).ImportAsync("0000320193", CancellationToken.None);
         var filing = imported.Reports.Single();
         var snapshots = new SqliteInputSnapshotStore(database.ConnectionString);

@@ -8,7 +8,7 @@ namespace AlgoTrader.Host.Controllers;
 [ApiController]
 [Route("api/strategy-state")]
 public sealed class StrategyStateController(
-    PositionStateStore stateStore,
+    IPositionStateStore stateStore,
     EventDrivenStateMachine stateMachine) : ControllerBase
 {
     [HttpPost("{portfolio}/{symbol}")]

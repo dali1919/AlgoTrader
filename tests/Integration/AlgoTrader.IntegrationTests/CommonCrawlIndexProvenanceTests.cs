@@ -21,7 +21,7 @@ public sealed class CommonCrawlIndexProvenanceTests
             offset = "100", length = "500", digest = "digest", filename = "crawl-data/CC-MAIN-2020/policy.warc.gz"
         });
         using var http = new HttpClient(new CommonCrawlIndexResponseHandler(row, false));
-        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
 
         var captures = await adapter.FindCommonCrawlCapturesAsync(new("https://example.org/policy", 1), CancellationToken.None);
@@ -41,7 +41,7 @@ public sealed class CommonCrawlIndexProvenanceTests
             offset = "100", length = "500", digest = "digest", filename = "crawl-data/CC-MAIN-2020/policy.warc.gz"
         });
         using var http = new HttpClient(new CommonCrawlIndexResponseHandler(row + "\nnot-json\n", missing));
-        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
 
         var captures = await adapter.FindCommonCrawlCapturesAsync(new("https://example.org/policy", 2), CancellationToken.None);
@@ -59,8 +59,7 @@ public sealed class CommonCrawlIndexProvenanceTests
         var ingestion = new SqliteDocumentIngestionStore(database.ConnectionString);
         var run = (await ingestion.ReadRunsAsync(1, CancellationToken.None)).Single();
         var items = await ingestion.ReadItemsAsync(run.Id, false, 20, CancellationToken.None);
-        var service = new DocumentIngestionReplayService(database.ConnectionString, adapter,
-            new CommonCrawlWarcReader(http, database.ConnectionString, NullLogger<CommonCrawlWarcReader>.Instance));
+        var service = new DocumentIngestionReplayService(new SqliteDocumentCollectionStore(database.ConnectionString), adapter, new CommonCrawlWarcReader(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<CommonCrawlWarcReader>.Instance));
         Assert.ThrowsAsync<InvalidOperationException>(() => service.ReplayAsync(new(items.Single(i => i.Kind == "cc-collections").Id, "collections"), CancellationToken.None));
         if (!missing)
         {
@@ -77,11 +76,11 @@ public sealed class CommonCrawlIndexProvenanceTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(CommonCrawlIndexProvenanceTests));
         using var http = new HttpClient(new CommonCrawlIndexResponseHandler("partial", false));
-        var adapter = new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance);
+        var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
         await adapter.InitializeAsync(CancellationToken.None);
         var store = new SqliteDocumentIngestionStore(database.ConnectionString);
         var runId = await store.BeginRunAsync("fixture", "fetch", "{}", CancellationToken.None);
-        var fetcher = new DocumentArchiveFetcher(http, database.ConnectionString);
+        var fetcher = new DocumentArchiveFetcher(http, new SqliteDocumentProvenanceStore(database.ConnectionString), new SqliteDocumentIngestionStore(database.ConnectionString));
 
         var partial = await fetcher.FetchAsync(runId, "fixture", "https://index.commoncrawl.org/partial", "{}", "fixture", CancellationToken.None);
         var failed = await fetcher.FetchAsync(runId, "fixture", "https://index.commoncrawl.org/fail", "{}", "fixture", CancellationToken.None);

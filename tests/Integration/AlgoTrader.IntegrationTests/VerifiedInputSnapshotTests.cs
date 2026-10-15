@@ -17,7 +17,7 @@ public sealed class VerifiedInputSnapshotTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(VerifiedInputSnapshotTests));
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var observed = new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);
         var news = new SqliteNewsSourceStore(database.ConnectionString, new EvidenceTestClock(observed));
         await news.InitializeAsync(CancellationToken.None);

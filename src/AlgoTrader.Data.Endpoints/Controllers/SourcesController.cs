@@ -9,7 +9,7 @@ namespace AlgoTrader.Host.Controllers;
 [ApiController]
 [Route("api/sources")]
 public sealed class SourcesController(IMacroVintageReader macro, IMarketObservationReader market, INewsEventReader events,
-    INewsArticleReader articles, ICorporateReportReader equity, IInputSnapshotStore snapshots, SecCorporateReportImporter importer) : ControllerBase
+    INewsArticleReader articles, ICorporateReportReader equity, IInputSnapshotStore snapshots, ISecReportImporter importer) : ControllerBase
 {
     [HttpGet("macro/{series}")]
     public Task<IActionResult> ReadMacroAsync(string series, DateTimeOffset? asOfUtc = null, string temporalMode = "StrictObservedAsOf", CancellationToken cancellationToken = default) =>

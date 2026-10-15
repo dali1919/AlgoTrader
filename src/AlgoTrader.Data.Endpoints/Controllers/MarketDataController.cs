@@ -1,3 +1,4 @@
+using AlgoTrader.Application.Ports;
 using AlgoTrader.HostV6;
 using AlgoTrader.Infrastructure;
 using AlgoTrader.MarketData;
@@ -9,15 +10,14 @@ namespace AlgoTrader.Host.Controllers;
 [Route("api")]
 public sealed class MarketDataController(
     ExternalDataHub hub,
-    DataHubConnection connection,
-    NewsCandidateStore newsStore,
-    AdoMarketBarRepository marketBars,
+    INewsCandidateStore newsStore,
+    IMarketBarRepository marketBars,
     MarketHistorySynchronizer marketHistory) : ControllerBase
 {
     [HttpPost("data/sync")]
     public async Task<IActionResult> SynchronizeAsync(CancellationToken cancellationToken)
     {
-        return Ok(await hub.SynchronizeAsync(connection.Value, cancellationToken));
+        return Ok(await hub.SynchronizeAsync(cancellationToken));
     }
 
     [HttpPost("data/market/bootstrap")]

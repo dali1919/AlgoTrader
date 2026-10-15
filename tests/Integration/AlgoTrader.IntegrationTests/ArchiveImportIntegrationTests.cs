@@ -40,7 +40,7 @@ public class ArchiveImportIntegrationTests
                 Content = new System.Net.Http.ByteArrayContent(zipBytes.ToArray())
             }));
 
-            var adapter = new HistoricalDocumentAdapters(client, "Data Source=" + dbPath, Microsoft.Extensions.Logging.Abstractions.NullLogger<HistoricalDocumentAdapters>.Instance);
+            var adapter = new HistoricalDocumentAdapters(client, new SqliteDocumentCollectionStore("Data Source=" + dbPath), Microsoft.Extensions.Logging.Abstractions.NullLogger<HistoricalDocumentAdapters>.Instance);
             await adapter.InitializeAsync(System.Threading.CancellationToken.None);
 
             await using (var context = new TradingDbContext(new DbContextOptionsBuilder<TradingDbContext>().UseSqlite("Data Source=" + dbPath).Options))

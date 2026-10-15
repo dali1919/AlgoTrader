@@ -16,7 +16,7 @@ public sealed class NativeSourceApiTests
     {
         await using var database = SqliteTestDatabase.Create(nameof(NativeSourceApiTests));
         using var http = new HttpClient();
-        await new HistoricalDocumentAdapters(http, database.ConnectionString, NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
+        await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var macro = new SqliteMacroSourceStore(database.ConnectionString);
         await macro.InitializeAsync(CancellationToken.None);
         var equity = new SqliteCorporateReportStore(database.ConnectionString);
@@ -27,7 +27,7 @@ public sealed class NativeSourceApiTests
         await macro.SaveAsync("GDP", DateOnly.FromDateTime(now.AddYears(-1).UtcDateTime), 100, now.AddDays(-1), "ALFRED-vintage", CancellationToken.None);
         var controller = new SourcesController(macro, new SqliteMarketObservationReader(database.ConnectionString),
             new SqliteNewsSourceStore(database.ConnectionString), new SqliteNewsArticleReader(database.ConnectionString), equity, snapshots,
-            new SecCorporateReportImporter(http, database.ConnectionString, new SecSourceOptions()));
+            new SecCorporateReportImporter(http, new SqliteSecReportPersistence(database.ConnectionString), new SecSourceOptions()));
 
         var read = (OkObjectResult)await controller.ReadMacroAsync("GDP");
         var source = ((NativeSourceEnvelope<NativeMacroVintage>[])read.Value!).Single();

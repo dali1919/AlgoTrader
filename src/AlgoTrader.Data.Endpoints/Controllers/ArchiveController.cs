@@ -8,7 +8,7 @@ namespace AlgoTrader.Host.Controllers;
 [ApiController]
 [Route("api/archive")]
 public sealed class ArchiveController(
-    ResearchArchive archive,
+    IResearchArchive archive,
     HistoricalDocumentAdapters adapter,
     CommonCrawlWarcReader reader) : ControllerBase
 {

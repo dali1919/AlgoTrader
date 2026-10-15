@@ -36,3 +36,7 @@ Immutable documentary versions/raw captures and inline or encoded database text 
 Tests use isolated disposable real SQLite databases for persistence workflows. Architecture checks protect project references and independent business entry points. Integration checks validate MVC discovery, controller DI and worker selection; CI also starts/restarts each executable and verifies owning/foreign routes.
 
 Keep 80% global and changed-source production coverage gates blocking. Source moves are counted with git --no-renames. Passing coverage is not proof of financial point-in-time correctness: test the source-selection cutoff with revisions and corrections through the actual use case.
+
+## Persistence composition follow-up
+
+ADR 0014 closes the remaining archive federation, explicit DI override, SEC orchestration, Trading backend and endpoint project-reference gaps. Federated archives/content/manifest readers consume selected ports. SEC runtime is provider-free. ITradingPersistence selects matching order, bootstrap, outbox and readiness owners. Business endpoint libraries no longer reference Hosting or any transitive SQLite project; executable APIs remain composition roots. Shared per-business initialization and operational coordination remain separate findings.

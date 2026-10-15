@@ -5,7 +5,8 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
     <ItemGroup>
-        <ProjectReference Include="../AlgoTrader.Hosting/AlgoTrader.Hosting.csproj" />
+        <ProjectReference Include="../AlgoTrader.Hosting.Contracts/AlgoTrader.Hosting.Contracts.csproj" />
+        <ProjectReference Include="../AlgoTrader.Research.Runtime/AlgoTrader.Research.Runtime.csproj" />
         <FrameworkReference Include="Microsoft.AspNetCore.App" />
     </ItemGroup>
 </Project>

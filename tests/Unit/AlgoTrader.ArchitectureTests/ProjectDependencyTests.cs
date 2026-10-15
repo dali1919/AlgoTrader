@@ -138,6 +138,38 @@ public sealed class ProjectDependencyTests
         Assert.That(sources, Has.None.Contains("new ResearchArchive"));
     }
 
+    [TestCase("Data")]
+    [TestCase("Analysis")]
+    [TestCase("Research")]
+    [TestCase("Trading")]
+    public void EndpointProjects_DoNotReferenceCompositionOrTransitiveSqlProviders(string business)
+    {
+        var pending = new Queue<string>();
+        var visited = new HashSet<string>();
+        pending.Enqueue($"src/AlgoTrader.{business}.Endpoints/AlgoTrader.{business}.Endpoints.csproj");
+        while (pending.TryDequeue(out var project))
+        {
+            if (!visited.Add(project))
+            {
+                continue;
+            }
+            Assert.That(project, Does.Not.Contain("AlgoTrader.Hosting/"));
+            Assert.That(project, Does.Not.Contain(".Sqlite/"));
+            var absolute = Path.Combine(RepositoryRoot, project);
+            foreach (var reference in GetProjectReferences(project))
+            {
+                var target = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(absolute)!, reference));
+                pending.Enqueue(Path.GetRelativePath(RepositoryRoot, target).Replace('\\', '/'));
+            }
+        }
+    }
+
+    [Test]
+    public void SecCollector_LivesInProviderIndependentRuntime()
+    {
+        Assert.That(File.Exists(Path.Combine(RepositoryRoot, "src/AlgoTrader.Data.Runtime/SecCorporateReportImporter.cs")), Is.True);
+    }
+
     private static string FindRepositoryRoot()
     {
         for (DirectoryInfo? directory = new DirectoryInfo(AppContext.BaseDirectory);

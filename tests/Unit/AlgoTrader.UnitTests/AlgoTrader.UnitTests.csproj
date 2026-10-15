@@ -46,4 +46,5 @@
     <ProjectReference Include="../../../src/AlgoTrader.Risk/AlgoTrader.Risk.csproj" />
     <ProjectReference Include="../../../src/AlgoTrader.Aggregation/AlgoTrader.Aggregation.csproj" />
 </ItemGroup>
+<ItemGroup><None Update="Fixtures/FedSeal.jpg" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 </Project>

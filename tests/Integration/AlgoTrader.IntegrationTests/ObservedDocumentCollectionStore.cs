@@ -7,6 +7,7 @@ namespace AlgoTrader.IntegrationTests;
 
 public sealed class ObservedDocumentCollectionStore(IDocumentCollectionStore inner) : IDocumentCollectionStore
 {
+    public IDocumentCatalogReader Catalog => inner.Catalog;
     public IArchiveProgressStore Progress => inner.Progress;
     public ISecReportPersistence SecReports => inner.SecReports;
     public AlgoTrader.Persistence.IAnalysisInputVerifier InputVerifier => inner.InputVerifier;

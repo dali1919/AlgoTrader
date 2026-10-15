@@ -29,7 +29,7 @@ public sealed class PdfTextExtraction(PdfExtractionOptions? options = null, IPdf
             {
                 var page = document.GetPage(number);
                 pageText = ContentOrderTextExtractor.GetText(page);
-                if (string.IsNullOrWhiteSpace(pageText) || page.GetImages().Any())
+                if (string.IsNullOrWhiteSpace(pageText) || page.GetImages().Any(image => !KnownPdfDecorations.IsRecognized(image)))
                 {
                     if (string.IsNullOrWhiteSpace(pageText))
                     {
@@ -73,7 +73,8 @@ public sealed class PdfTextExtraction(PdfExtractionOptions? options = null, IPdf
         {
             Profile = profile,
             Ocr = ocr?.Version ?? "none",
-            Extractor = "pdf-full-v2"
+            Extractor = "pdf-full-v3",
+            DecorationPolicy = KnownPdfDecorations.PolicyIdentity
         }));
         return (text.ToString(), new("pdf", true, document.NumberOfPages, pages.Count, pages.Count(page => page.Outcome == "failed"), pages.Count(page => page.Outcome == "ocr_required"), truncated, configuration, pages.ToArray()));
     }

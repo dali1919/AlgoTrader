@@ -152,6 +152,26 @@ internal static class HostServiceRegistration
                 new(provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Macro).Sources, provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Macro).InputVerifier),
                 new(provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Equity).Sources, provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Equity).InputVerifier)]));
         services.TryAddSingleton<IInputSnapshotStore, SpecialistSnapshotRouter>();
+        services.TryAddSingleton<IDocumentCatalogReader>(provider => new FederatedDocumentCatalogReader(
+            new Dictionary<string, IDocumentCatalogReader>(StringComparer.Ordinal)
+            {
+                ["news"] = provider.GetRequiredService<IDocumentCollectionStore>().Catalog,
+                ["macro"] = provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Macro).Catalog,
+                ["equity"] = provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Equity).Catalog
+            }));
+        services.TryAddSingleton<IDocumentReaderScopeResolver>(provider => new DocumentReaderScopeResolver(
+            new Dictionary<string, IDocumentContentReader>(StringComparer.Ordinal)
+            {
+                ["news"] = provider.GetRequiredService<IDocumentCollectionStore>().Content,
+                ["macro"] = provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Macro).Content,
+                ["equity"] = provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Equity).Content
+            },
+            new Dictionary<string, IDocumentManifestReader>(StringComparer.Ordinal)
+            {
+                ["news"] = provider.GetRequiredService<IDocumentCollectionStore>().Manifests,
+                ["macro"] = provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Macro).Manifests,
+                ["equity"] = provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Equity).Manifests
+            }));
         services.TryAddSingleton<IDocumentSourceReader>(provider => new FederatedDocumentSourceReader(
             [provider.GetRequiredService<IDocumentCollectionStore>().Sources,
                 provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Macro).Sources,

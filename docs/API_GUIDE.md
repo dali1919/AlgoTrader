@@ -34,3 +34,7 @@ Optional environment variables: `OPENAI_API_KEY` for paid extraction, `BRAVE_API
 ## Archives News initial loads
 
 See [Archives News initial loads](ARCHIVE_NEWS_LOADS.md) for durable GDELT batches, Common Crawl historical selection/pagination, queue retry policy, and the new Common Crawl lookup response envelope.
+
+## Fed document qualification and discovery
+
+See [Fed documents: BA09 and BA10](FED_DOCUMENTS_ACCEPTANCE.md) for PDF image qualification, profile upgrades, the Fed/federated version catalogs, persistent quality diagnostics and scoped exact reads.

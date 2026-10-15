@@ -60,6 +60,30 @@ public sealed class CompletePdfExtractionTests
         Assert.That(result.IsPartial, Is.True);
         Assert.That(result.ExtractionManifest!.OcrPendingPages, Is.EqualTo(1));
     }
+    [TestCase(true, false, 0)]
+    [TestCase(false, false, 1)]
+    [TestCase(true, true, 1)]
+    public async Task ExtractAsync_RecognizedFedSeal_OnlyNativeTextAndKnownDecorationsCanBeComplete(bool nativeText, bool unknownImage, int expectedPending)
+    {
+        var builder = new PdfDocumentBuilder();
+        var font = builder.AddStandard14Font(Standard14Font.Helvetica);
+        var page = builder.AddPage(600, 800);
+        if (nativeText)
+        {
+            page.AddText("Complete native monetary policy announcement.", 10, new PdfPoint(20, 500), font);
+        }
+        page.AddJpeg(File.ReadAllBytes(Path.Combine(TestContext.CurrentContext.TestDirectory, "Fixtures", "FedSeal.jpg")), new PdfRectangle(20, 600, 80, 660));
+        if (unknownImage)
+        {
+            page.AddPng(Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAADElEQVR4nGNgIB0AAAA0AAF2Xq7DAAAAAElFTkSuQmCC"), new PdfRectangle(20, 100, 80, 160));
+        }
+
+        var result = await new PdfTextExtraction().ExtractAsync(builder.Build(), CancellationToken.None);
+
+        Assert.That(result.Manifest.OcrPendingPages, Is.EqualTo(expectedPending));
+        Assert.That(result.Text.Contains("monetary policy", StringComparison.Ordinal), Is.EqualTo(nativeText));
+    }
+
     [TestCase(true, "engine-v1", "ocr_extracted")]
     [TestCase(false, "engine-v1", "ocr_required")]
     [TestCase(true, "unproven-engine", "ocr_required")]

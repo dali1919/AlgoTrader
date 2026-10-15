@@ -1,0 +1,48 @@
+using System.Net;
+using AlgoTrader.Host;
+using AlgoTrader.Host.Controllers;
+using AlgoTrader.HostV6;
+using AlgoTrader.Persistence;
+using AlgoTrader.Testing;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace AlgoTrader.IntegrationTests;
+
+public sealed class FedDocumentDiscoveryAcceptanceTests
+{
+    [Test]
+    public async Task GetFedDocuments_WithoutAnInternalIdentifier_ExposesTheMacroCatalog()
+    {
+        await using var database = SqliteTestDatabase.Create($"FedCatalogRoot/{Guid.NewGuid():N}");
+        await using var macro = SqliteTestDatabase.Create(nameof(FedDocumentDiscoveryAcceptanceTests));
+        var builder = WebApplication.CreateBuilder();
+        builder.Configuration["Research:DatabasePath"] = database.DatabasePath;
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
+        builder.Services.AddKeyedSingleton<IDocumentCollectionStore>(PersistenceDomain.Macro, new SqliteDocumentCollectionStore(macro.ConnectionString));
+        await HostServiceRegistration.RegisterAsync(builder);
+        await using var app = builder.Build();
+        await HostApplicationInitializer.InitializeAsync(app);
+        await DocumentCatalogFixture.SaveAsync(app.Services.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Macro),
+            "discovered-fed", "https://www.federalreserve.gov/discovered.htm", "Discovered native Fed document", new(2025, 1, 1, 0, 0, 0, TimeSpan.Zero), new(2025, 1, 2, 0, 0, 0, TimeSpan.Zero));
+        app.MapControllers();
+        await app.StartAsync();
+        using var http = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+
+        var result = await http.GetAsync("/api/fed/documents");
+
+        Assert.That(result.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        using var json = System.Text.Json.JsonDocument.Parse(await result.Content.ReadAsStringAsync());
+        Assert.That(json.RootElement.GetProperty("total").GetInt32(), Is.EqualTo(1));
+        var row = json.RootElement.GetProperty("documents")[0];
+        Assert.That(row.GetProperty("scope").GetString(), Is.EqualTo("macro"));
+        Assert.That(row.GetProperty("provider").GetString(), Is.EqualTo("fed-rss"));
+        var version = Uri.EscapeDataString(row.GetProperty("versionId").GetString()!);
+        Assert.That(await http.GetStringAsync("/api/document-versions/" + version + "/text?scope=macro"), Is.EqualTo("Discovered native Fed document"));
+        Assert.That((await http.GetAsync("/api/document-versions/" + version + "/manifest?scope=macro")).StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        Assert.That((await http.GetAsync("/api/archive/document-versions?scope=macro&provider=fed-rss")).StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        var legacy = await http.GetAsync("/api/archive/documents");
+        Assert.That(legacy.Headers.GetValues("X-Document-Scope").Single(), Is.EqualTo("news"));
+    }
+}

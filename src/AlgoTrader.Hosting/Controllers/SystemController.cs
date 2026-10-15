@@ -2,7 +2,6 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using AlgoTrader.Application;
 using AlgoTrader.HostV6;
-using AlgoTrader.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 
@@ -13,7 +12,7 @@ namespace AlgoTrader.Host.Controllers;
 public sealed class SystemController(
     IConfiguration configuration,
     DocumentFilterOptions filterOptions,
-    MonthlyDocumentQuota quota,
+    IMonthlyDocumentQuota quota,
     DataHubOptions dataHubOptions) : ControllerBase
 {
     [HttpGet("version")]

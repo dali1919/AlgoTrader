@@ -24,3 +24,7 @@ Before the correction, four real-host regression cases failed: keyed/unkeyed New
 HostPersistenceSubstitutionTests exercises the real registration, initializer and authenticated HTTP pipeline with real isolated SQLite owners. It imports a retained GDELT archive through the unchanged collector, reads runs/items/raw bytes through HTTP, replays the stored archive, reads the replay through HTTP and verifies the persisted result after reopening the selected owner. Only upstream HTTP is stubbed.
 
 Additional scenarios verify all selected collection/archive scopes receive their schemas without creating the corresponding default schemas, and replacement specialist/Trading/repository/quota/historical owners initialize without default Risk EF bootstrap or legacy specialist copying. Default host startup/restart and market revision/migration regressions remain required. No database IO is mocked and no new SQL migration or package is introduced.
+
+## Subsequent update
+
+ADR 0013 removes the deferred order/quota endpoint coupling. Shared per-business initialization and migration/job coordination remain separate work.

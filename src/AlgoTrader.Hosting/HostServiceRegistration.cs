@@ -184,6 +184,7 @@ internal static class HostServiceRegistration
         builder.Services.AddDbContextFactory<TradingDbContext>(
             options => options.UseSqlite(industrialConnection));
         builder.Services.AddSingleton<EfTradingRepository>();
+        builder.Services.TryAddSingleton<IOrderStore>(provider => provider.GetRequiredService<EfTradingRepository>());
         builder.Services.TryAddSingleton<ITradingStoreInitializer, SqliteTradingStoreInitializer>();
         builder.Services.AddSingleton(serviceProvider =>
             new AdoMarketBarRepository(

@@ -61,7 +61,7 @@ public sealed class OrderHttpPortTests
             await using var db = await factory.CreateDbContextAsync();
             Assert.That(await db.Orders.CountAsync(), Is.EqualTo(1));
             Assert.That(await db.Outbox.CountAsync(), Is.EqualTo(1));
-            var dispatcher = new OutboxDispatcher(app.Services.GetRequiredService<IServiceScopeFactory>(),
+            var dispatcher = new OutboxDispatcher(app.Services.GetRequiredService<IOrderOutboxStore>(),
                 Microsoft.Extensions.Logging.Abstractions.NullLogger<OutboxDispatcher>.Instance);
             await dispatcher.DispatchOnceAsync(CancellationToken.None);
             Assert.That((await db.Outbox.AsNoTracking().SingleAsync()).ProcessedUtc, Is.Not.Null);

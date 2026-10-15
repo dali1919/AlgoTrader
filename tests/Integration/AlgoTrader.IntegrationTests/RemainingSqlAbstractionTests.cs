@@ -76,4 +76,9 @@ public sealed class RemainingSqlAbstractionTests
         });
     }
 
+    [Test]
+    public void OutboxDispatcher_RuntimeAssembly_DoesNotDependOnSqliteAdapter()
+    {
+        Assert.That(typeof(OutboxDispatcher).Assembly.GetName().Name, Does.Not.Contain(".Sqlite"));
+    }
 }

@@ -187,9 +187,10 @@ internal static class HostServiceRegistration
     {
         builder.Services.AddDbContextFactory<TradingDbContext>(
             options => options.UseSqlite(industrialConnection));
-        builder.Services.AddSingleton<EfTradingRepository>();
-        builder.Services.TryAddSingleton<IOrderStore>(provider => provider.GetRequiredService<EfTradingRepository>());
-        builder.Services.TryAddSingleton<ITradingStoreInitializer, SqliteTradingStoreInitializer>();
+        builder.Services.TryAddSingleton<ITradingPersistence, SqliteTradingPersistence>();
+        builder.Services.TryAddSingleton<IOrderStore>(provider => provider.GetRequiredService<ITradingPersistence>().Orders);
+        builder.Services.TryAddSingleton<IOrderOutboxStore>(provider => provider.GetRequiredService<ITradingPersistence>().Outbox);
+        builder.Services.TryAddSingleton<ITradingStoreInitializer>(provider => provider.GetRequiredService<ITradingPersistence>().Initializer);
         builder.Services.AddSingleton(serviceProvider =>
             new AdoMarketBarRepository(
                 serviceProvider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Risk),

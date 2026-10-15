@@ -7,6 +7,8 @@ namespace AlgoTrader.IntegrationTests;
 
 public sealed class ObservedDocumentCollectionStore(IDocumentCollectionStore inner) : IDocumentCollectionStore
 {
+    public IDocumentEvidenceReader Evidence => inner.Evidence;
+    public IDocumentSourceReader Sources => inner.Sources;
     public IDocumentContentReader Content => inner.Content;
     public IDocumentManifestReader Manifests => inner.Manifests;
     public int ArchiveCommits { get; private set; }

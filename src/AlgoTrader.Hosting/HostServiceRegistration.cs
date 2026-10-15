@@ -140,6 +140,10 @@ internal static class HostServiceRegistration
                 provider.GetRequiredKeyedService<IDocumentManifestReader>(PersistenceDomain.Macro)]));
         services.TryAddSingleton<IAgentContractStore, SpecialistResultRouter>();
         services.TryAddSingleton<IInputSnapshotStore, SpecialistSnapshotRouter>();
+        services.TryAddSingleton<IDocumentSourceReader>(provider => new FederatedDocumentSourceReader(
+            [provider.GetRequiredService<IDocumentCollectionStore>().Sources,
+                provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Macro).Sources,
+                provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Equity).Sources]));
         services.TryAddSingleton<INativeSourceVersionReader, SpecialistSourceRouter>();
         services.TryAddSingleton(provider => provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<IMacroVintageReader>(PersistenceDomain.Macro));
         services.TryAddSingleton(provider => provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<ICorporateReportReader>(PersistenceDomain.Equity));
@@ -547,10 +551,10 @@ internal static class HostServiceRegistration
         builder.Services.TryAddSingleton<IPredictionStore>(predictionStore);
         builder.Services.TryAddSingleton<IDiscoveryRunStore>(new SqliteDiscoveryRunStore(industrialConnection));
         builder.Services.TryAddSingleton<ITrainingDatasetStore>(new SqliteTrainingDatasetStore(industrialConnection));
-        builder.Services.TryAddSingleton<IDocumentEvidenceResolver>(provider => new SpecialistDocumentEvidenceResolver(
-            [industrialConnection, provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.News),
-                provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Macro),
-                provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Equity)]));
+        builder.Services.TryAddSingleton<IDocumentEvidenceResolver>(provider => new FederatedDocumentEvidenceResolver(
+            [provider.GetRequiredService<IDocumentCollectionStore>().Evidence,
+                provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Macro).Evidence,
+                provider.GetRequiredKeyedService<IDocumentCollectionStore>(PersistenceDomain.Equity).Evidence]));
         builder.Services.TryAddSingleton<IEventEvidenceStore>(provider => new SqliteEventEvidenceStore(industrialConnection,
             documentaryEvidence: provider.GetRequiredService<IDocumentEvidenceResolver>()));
     }

@@ -3,7 +3,7 @@ using AlgoTrader.Domain;
 
 namespace AlgoTrader.Persistence;
 
-public sealed class SpecialistSourceRouter(ISpecialistPersistenceProvider provider) : INativeSourceVersionReader
+public sealed class SpecialistSourceRouter(ISpecialistPersistenceProvider provider, IDocumentSourceReader? documents = null) : INativeSourceVersionReader
 {
     private INativeSourceVersionReader Reader(PersistenceDomain domain) => provider.Resolve<INativeSourceVersionReader>(domain);
     public Task<NativeMacroVintage> GetMacroAsync(string versionId, CancellationToken cancellationToken) => Reader(PersistenceDomain.Macro).GetMacroAsync(versionId, cancellationToken);
@@ -13,6 +13,10 @@ public sealed class SpecialistSourceRouter(ISpecialistPersistenceProvider provid
 
     public async Task<AnalysisDocumentSource> GetDocumentAsync(string versionId, CancellationToken cancellationToken)
     {
+        if (documents is not null)
+        {
+            return await documents.GetDocumentAsync(versionId, cancellationToken);
+        }
         AnalysisDocumentSource? found = null;
         foreach (var domain in new[] { PersistenceDomain.News, PersistenceDomain.Equity, PersistenceDomain.Macro })
         {

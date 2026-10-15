@@ -30,6 +30,14 @@ public interface IDocumentCollectionStore
     {
         get;
     }
+    IDocumentEvidenceReader Evidence
+    {
+        get;
+    }
+    IDocumentSourceReader Sources
+    {
+        get;
+    }
     Task InitializeAsync(CancellationToken cancellationToken);
     Task CompleteArchiveAsync(DocumentArchiveInput input, string status, string? reason, CancellationToken cancellationToken);
     Task SaveCrawlCaptureAsync(CrawlCapture capture, string rowItemId, CancellationToken cancellationToken);

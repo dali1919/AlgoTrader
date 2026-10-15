@@ -385,7 +385,11 @@ public sealed class MarketHistorySynchronizer(
         while (from <= request.To)
         {
             var to = request.To.DayNumber - from.DayNumber >= 3650 ? from.AddDays(3649) : request.To;
-            yield return request with { From = from, To = to };
+            yield return request with
+            {
+                From = from,
+                To = to
+            };
             if (to == request.To)
             {
                 yield break;

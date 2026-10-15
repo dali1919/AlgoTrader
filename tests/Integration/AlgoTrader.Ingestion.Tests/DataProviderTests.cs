@@ -402,7 +402,7 @@ public sealed class DataProviderTests
             var storedBars = await repository.ReadAsync(
                 "SPX",
                 new DateTimeOffset(initialDate.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero),
-                DateTimeOffset.UtcNow.Date,
+                new DateTimeOffset(DateTime.UtcNow.Date, TimeSpan.Zero),
                 100,
                 CancellationToken.None);
 

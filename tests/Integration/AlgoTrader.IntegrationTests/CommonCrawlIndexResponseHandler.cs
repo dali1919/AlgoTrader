@@ -16,6 +16,10 @@ internal sealed class CommonCrawlIndexResponseHandler(string rows, bool missing)
         var body = path == "/collinfo.json"
             ? "[{\"id\":\"CC-MAIN-2020\",\"cdx-api\":\"https://index.commoncrawl.org/CC-MAIN-2020-index\"},{\"id\":\"unsafe\",\"cdx-api\":\"https://example.org/index\"}]"
             : rows;
+        if (!missing && request.RequestUri.Query.Contains("showNumPages=true", StringComparison.Ordinal))
+        {
+            body = "{\"pages\":1}";
+        }
         return Task.FromResult(new HttpResponseMessage(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") });
     }
 }

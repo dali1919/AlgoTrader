@@ -57,6 +57,62 @@ public sealed class GdeltDailyFormatRegressionTests
     }
 
     [Test]
+    public async Task ImportGdeltDailyAsync_BatchesAcrossNewInstances_ConsumesSuffixAfterRestart()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(GdeltDailyFormatRegressionTests));
+        var handler = new DocumentIngestionResponseHandler(CreateArchive(FirstRow, "invalid", SecondRow));
+        using var http = new HttpClient(handler);
+        var request = new ArchiveImportRequest(new(2025, 1, 6), new(2025, 1, 6), MaxRowsPerDay: 1);
+        var results = new List<ArchiveImportResult>();
+        for (var batch = 0; batch < 4; batch++)
+        {
+            var adapter = new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance);
+            await adapter.InitializeAsync(CancellationToken.None);
+            results.Add(await adapter.ImportGdeltDailyAsync(request, CancellationToken.None));
+        }
+
+        Assert.That(results.Sum(result => result.Imported), Is.EqualTo(2));
+        Assert.That(results.Sum(result => result.Skipped), Is.EqualTo(1));
+        Assert.That(handler.Requests, Is.EqualTo(1), "Resume must use the retained immutable archive");
+        Assert.That(results.Select(result => result.Progress!.Single().NextRow), Is.EqualTo(new[] { 1, 2, 3, 3 }));
+        Assert.That(results.Select(result => result.HasMore), Is.EqualTo(new[] { true, true, false, false }));
+        Assert.That(results.Last().Progress!.Single().Rejected, Is.EqualTo(1));
+        Assert.That(results.Last().RetrievalStatus, Is.EqualTo("complete"));
+        Assert.That(results.All(result => result.UsabilityStatus == "partial"), Is.True);
+    }
+
+    [Test]
+    public async Task ImportGdeltDailyAsync_ProjectionFailureAfterFirstRow_ResumesFailedRowWithoutLosingCommittedCounters()
+    {
+        await using var database = SqliteTestDatabase.Create(nameof(GdeltDailyFormatRegressionTests));
+        var handler = new DocumentIngestionResponseHandler(CreateArchive(FirstRow, SecondRow));
+        using var http = new HttpClient(handler);
+        var documents = new SqliteDocumentCollectionStore(database.ConnectionString);
+        var adapter = new HistoricalDocumentAdapters(http, documents, NullLogger<HistoricalDocumentAdapters>.Instance);
+        await adapter.InitializeAsync(CancellationToken.None);
+        await using var db = await database.OpenConnectionAsync();
+        await using var command = db.CreateCommand();
+        command.CommandText = "CREATE TRIGGER fail_second BEFORE INSERT ON historical_documents WHEN NEW.id='1218993683' BEGIN SELECT RAISE(ABORT,'Injected failure'); END";
+        await command.ExecuteNonQueryAsync();
+
+        var failed = await adapter.ImportGdeltDailyAsync(new(new(2025, 1, 6), new(2025, 1, 6)), CancellationToken.None);
+        command.CommandText = "DROP TRIGGER fail_second";
+        await command.ExecuteNonQueryAsync();
+        var resumed = await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance)
+            .ImportGdeltDailyAsync(new(new(2025, 1, 6), new(2025, 1, 6)), CancellationToken.None);
+
+        Assert.That(failed.Imported, Is.EqualTo(1));
+        Assert.That(failed.Progress!.Single().NextRow, Is.EqualTo(1));
+        Assert.That(failed.Errors, Has.Length.EqualTo(1));
+        Assert.That(resumed.Imported, Is.EqualTo(1));
+        Assert.That(resumed.Errors, Is.Empty);
+        Assert.That(resumed.Progress!.Single().NextRow, Is.EqualTo(2));
+        Assert.That(resumed.HasMore, Is.False);
+        Assert.That(resumed.UsabilityStatus, Is.EqualTo("complete"));
+        Assert.That(handler.Requests, Is.EqualTo(1));
+    }
+
+    [Test]
     public async Task ReplayAsync_PreviouslyQuarantinedDailyRow_RecoversStoredArchiveOfflineWithoutChangingOriginalOutcome()
     {
         await using var database = SqliteTestDatabase.Create(nameof(GdeltDailyFormatRegressionTests));
@@ -114,6 +170,7 @@ public sealed class GdeltDailyFormatRegressionTests
         await AssertRejectedAsync(string.Join('\t', columns));
     }
 
+    [TestCase(56, "99991231")]
     [TestCase(56, "20251306")]
     [TestCase(1, "20241307")]
     [TestCase(1, "20250107")]

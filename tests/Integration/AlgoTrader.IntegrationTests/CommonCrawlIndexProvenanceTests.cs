@@ -26,8 +26,8 @@ public sealed class CommonCrawlIndexProvenanceTests
 
         var captures = await adapter.FindCommonCrawlCapturesAsync(new("https://example.org/policy", 1), CancellationToken.None);
 
-        Assert.That(captures, Has.Length.EqualTo(1));
-        Assert.That(captures[0].Url, Is.EqualTo(indexedUrl), "The lookup URL must not replace the actual indexed source identity");
+        Assert.That(captures.Captures, Has.Length.EqualTo(1));
+        Assert.That(captures.Captures[0].Url, Is.EqualTo(indexedUrl), "The lookup URL must not replace the actual indexed source identity");
     }
 
     [TestCase(false)]
@@ -46,11 +46,11 @@ public sealed class CommonCrawlIndexProvenanceTests
 
         var captures = await adapter.FindCommonCrawlCapturesAsync(new("https://example.org/policy", 2), CancellationToken.None);
 
-        Assert.That(captures, Has.Length.EqualTo(missing ? 0 : 1));
+        Assert.That(captures.Captures, Has.Length.EqualTo(missing ? 0 : 1));
         await using var db = await database.OpenConnectionAsync();
         await using var command = db.CreateCommand();
         command.CommandText = "SELECT COUNT(*) FROM document_fetch_captures";
-        Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(2));
+        Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(missing ? 2 : 3));
         command.CommandText = "SELECT COUNT(*) FROM document_ingestion_outcomes WHERE status='quarantined'";
         Assert.That(Convert.ToInt64(await command.ExecuteScalarAsync()), Is.EqualTo(missing ? 1 : 2));
         command.CommandText = "SELECT COUNT(*) FROM document_ingestion_run_results";

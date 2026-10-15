@@ -33,7 +33,7 @@ public sealed class ArchiveCorrectionsRegressionTests
         var result = await controller.FindCommonCrawlCapturesAsync(new("http://example.org/policy", 1), CancellationToken.None);
 
         Assert.That(result, Is.TypeOf<OkObjectResult>());
-        Assert.That(((CrawlCapture[])((OkObjectResult)result).Value!).Single().Url, Is.EqualTo("http://example.org/policy"));
+        Assert.That(((CrawlLookupResult)((OkObjectResult)result).Value!).Captures.Single().Url, Is.EqualTo("http://example.org/policy"));
     }
 
     [TestCase("file:///tmp/article", 1)]

@@ -1,18 +1,18 @@
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using AlgoTrader.Application.Ports;
 using AlgoTrader.DocumentProcessing;
 using AlgoTrader.Domain;
 
 namespace AlgoTrader.Infrastructure;
 
-public sealed class SecCorporateReportImporter(HttpClient http, string connectionString, SecSourceOptions options, DocumentTextStorageOptions? textStorageOptions = null, AlgoTrader.Persistence.Equity.ICorporateReportStore? reports = null)
+public sealed class SecCorporateReportImporter(HttpClient http, ISecReportPersistence persistence, SecSourceOptions options) : ISecReportImporter
 {
     private static readonly SemaphoreSlim ImportGate = new(1, 1);
-    private readonly SqliteDocumentIngestionStore _journal = new(connectionString);
-    private readonly SqliteDocumentProvenanceStore _provenance = new(connectionString);
-    private readonly AlgoTrader.Persistence.Equity.ICorporateReportStore _reports = reports ?? new SqliteCorporateReportStore(connectionString);
-    private readonly DocumentArchiveFetcher _fetcher = new(http, new SqliteDocumentProvenanceStore(connectionString), new SqliteDocumentIngestionStore(connectionString));
+    private readonly IDocumentIngestionStore _journal = persistence.Ingestion;
+    private readonly IDocumentProvenanceStore _provenance = persistence.Provenance;
+    private readonly DocumentArchiveFetcher _fetcher = new(http, persistence.Provenance, persistence.Ingestion);
     private const string Coverage = "SEC recent submissions only; 10-K/10-Q/20-F/40-F and amendments; no global issuer coverage";
 
     public async Task<CorporateImportResult> ImportAsync(string cik, CancellationToken cancellationToken)
@@ -43,7 +43,7 @@ public sealed class SecCorporateReportImporter(HttpClient http, string connectio
                 {
                     var facts = await FetchJsonAsync(run, "https://data.sec.gov/api/xbrl/companyfacts/CIK" + cik + ".json",
                         json => submissions.Value.ToDictionary(report => report.Accession, report => SecCompanyFactsParser.Parse(json, cik, report.Accession)), cancellationToken);
-                    var previous = await _reports.ReadReportsAsync("sec:" + cik, DateTimeOffset.UtcNow, "HistoricalReconstruction", cancellationToken);
+                    var previous = await persistence.ReadReportsAsync("sec:" + cik, DateTimeOffset.UtcNow, "HistoricalReconstruction", cancellationToken);
                     foreach (var filing in submissions.Value)
                     {
                         cancellationToken.ThrowIfCancellationRequested();
@@ -53,7 +53,7 @@ public sealed class SecCorporateReportImporter(HttpClient http, string connectio
                             && JsonSerializer.Serialize(report.Facts) == JsonSerializer.Serialize(financialFacts));
                         if (cached is not null)
                         {
-                            await using var verifiedText = await new VerifiedDocumentContentReader(connectionString).OpenFullTextUtf8Async(cached.TextVersionId, cancellationToken);
+                            await using var verifiedText = await persistence.Content.OpenFullTextUtf8Async(cached.TextVersionId, cancellationToken);
                             await verifiedText.CopyToAsync(Stream.Null, cancellationToken);
                             reports.Add(cached);
                             continue;
@@ -85,8 +85,8 @@ public sealed class SecCorporateReportImporter(HttpClient http, string connectio
                                 throw;
                             }
                             var textComplete = !string.IsNullOrWhiteSpace(text) && !manifest.Truncated && manifest.OcrPendingPages == 0 && manifest.FailedPages == 0;
-                            var version = await OfficialFilingDocumentWriter.SaveAsync(connectionString, input, filing, text, manifest,
-                                textComplete ? "complete" : "partial", cancellationToken, textStorageOptions);
+                            var version = await persistence.SaveFilingAsync(input, filing, text, manifest,
+                                textComplete ? "complete" : "partial", cancellationToken);
                             var status = textComplete && financialFacts.Length > 0 ? "complete" : "partial";
                             var id = ContentFingerprint.ComputeSha256Hex(JsonSerializer.Serialize(new
                             {
@@ -97,9 +97,9 @@ public sealed class SecCorporateReportImporter(HttpClient http, string connectio
                                 TextVersion = version,
                                 Facts = financialFacts
                             }));
-                            await _reports.SaveAsync(new(id, "sec:" + cik, filing.Accession, filing.Form, filing.PublishedAtUtc,
+                            await persistence.SaveReportAsync(new(id, "sec:" + cik, filing.Accession, filing.Form, filing.PublishedAtUtc,
                                 DateTimeOffset.UtcNow, version, status, facts.Input.Capture.Id, financialFacts, submissions.Input.Capture.Id), cancellationToken);
-                            reports.Add((await _reports.ReadReportsAsync("sec:" + cik, DateTimeOffset.UtcNow, "StrictObservedAsOf", cancellationToken)).Single(report => report.Id == id));
+                            reports.Add((await persistence.ReadReportsAsync("sec:" + cik, DateTimeOffset.UtcNow, "StrictObservedAsOf", cancellationToken)).Single(report => report.Id == id));
                         }
                         catch (Exception exception) when (exception is not OperationCanceledException)
                         {

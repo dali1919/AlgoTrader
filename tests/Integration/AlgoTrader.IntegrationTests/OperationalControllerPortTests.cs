@@ -16,6 +16,7 @@ public sealed class OperationalControllerPortTests
 {
     [TestCase(typeof(OrdersController))]
     [TestCase(typeof(SystemController))]
+    [TestCase(typeof(SourcesController))]
     public void Controller_StorageDependenciesAndHttpInputs_DoNotExposeProviderTypes(Type controller)
     {
         var types = controller.GetConstructors().SelectMany(constructor => constructor.GetParameters())

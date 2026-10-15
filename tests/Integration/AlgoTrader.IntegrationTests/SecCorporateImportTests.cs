@@ -1,3 +1,5 @@
+using AlgoTrader.Application.Ports;
+using Microsoft.Extensions.DependencyInjection;
 using System.Net;
 using AlgoTrader.Domain;
 using AlgoTrader.HostV6;
@@ -33,9 +35,12 @@ public sealed class SecCorporateImportTests
         await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         var source = new SqliteCorporateReportStore(database.ConnectionString);
         await source.InitializeAsync(CancellationToken.None);
-        var importer = new SecCorporateReportImporter(http, database.ConnectionString,
-            new SecSourceOptions { ContactUserAgent = "AlgoTrader/1.0 research@example.org" },
-            new DocumentTextStorageOptions { EnableExternalTextWrites = externalStorage });
+        var observed = new ObservedSecReportPersistence(new SqliteSecReportPersistence(database.ConnectionString,
+            new DocumentTextStorageOptions { EnableExternalTextWrites = externalStorage }));
+        using var services = new ServiceCollection().AddSingleton<ISecReportPersistence>(observed)
+            .AddSingleton(http).AddSingleton(new SecSourceOptions { ContactUserAgent = "AlgoTrader/1.0 research@example.org" })
+            .AddTransient<SecCorporateReportImporter>().BuildServiceProvider();
+        var importer = services.GetRequiredService<SecCorporateReportImporter>();
 
         var imported = await importer.ImportAsync("0000320193", CancellationToken.None);
         var replayed = await importer.ImportAsync("0000320193", CancellationToken.None);
@@ -48,10 +53,12 @@ public sealed class SecCorporateImportTests
             Is.EqualTo(externalStorage ? "external" : "inline"));
         Assert.That(await new VerifiedDocumentContentReader(database.ConnectionString).ReadTextAsync(imported.Reports[0].TextVersionId, CancellationToken.None), Does.EndWith("FINAL_FINANCIAL_TABLE"));
         Assert.That(reportRequests, Is.EqualTo(1));
+        Assert.That(observed.FilingWrites, Is.EqualTo(1));
+        Assert.That(observed.ReportWrites, Is.EqualTo(1));
         Assert.That(replayed.Reports[0].Id, Is.EqualTo(imported.Reports[0].Id));
         Assert.That((await new SqliteDocumentIngestionStore(database.ConnectionString).GetRunAsync(imported.RunId, CancellationToken.None))!.Pending, Is.Zero);
         Assert.ThrowsAsync<ArgumentException>(() => importer.ImportAsync("320193", CancellationToken.None));
-        Assert.ThrowsAsync<ArgumentException>(() => new SecCorporateReportImporter(http, database.ConnectionString, new SecSourceOptions()).ImportAsync("0000320193", CancellationToken.None));
+        Assert.ThrowsAsync<ArgumentException>(() => new SecCorporateReportImporter(http, new SqliteSecReportPersistence(database.ConnectionString), new SecSourceOptions()).ImportAsync("0000320193", CancellationToken.None));
     }
 
     [TestCase(429)]
@@ -62,7 +69,7 @@ public sealed class SecCorporateImportTests
         using var http = new HttpClient(new SourceHttpResponseHandler(_ => new((HttpStatusCode)status) { Content = new StringContent("unavailable") }));
         await new HistoricalDocumentAdapters(http, new SqliteDocumentCollectionStore(database.ConnectionString), NullLogger<HistoricalDocumentAdapters>.Instance).InitializeAsync(CancellationToken.None);
         await new SqliteCorporateReportStore(database.ConnectionString).InitializeAsync(CancellationToken.None);
-        var importer = new SecCorporateReportImporter(http, database.ConnectionString, new SecSourceOptions { ContactUserAgent = "AlgoTrader/1.0 research@example.org" });
+        var importer = new SecCorporateReportImporter(http, new SqliteSecReportPersistence(database.ConnectionString), new SecSourceOptions { ContactUserAgent = "AlgoTrader/1.0 research@example.org" });
 
         var result = await importer.ImportAsync("0000320193", CancellationToken.None);
 

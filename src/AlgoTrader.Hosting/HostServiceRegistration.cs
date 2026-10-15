@@ -327,8 +327,13 @@ internal static class HostServiceRegistration
         var secOptions = builder.Configuration.GetSection("SecSources").Get<SecSourceOptions>() ?? new();
         builder.Services.AddHttpClient("sec-sources", client => client.Timeout = TimeSpan.FromMinutes(2))
             .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
-        builder.Services.AddSingleton(serviceProvider => new SecCorporateReportImporter(
-            serviceProvider.GetRequiredService<IHttpClientFactory>().CreateClient("sec-sources"), serviceProvider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Equity), secOptions, serviceProvider.GetRequiredService<DocumentTextStorageOptions>(), serviceProvider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<AlgoTrader.Persistence.Equity.ICorporateReportStore>(PersistenceDomain.Equity)));
+        builder.Services.TryAddSingleton<ISecReportPersistence>(provider => new SqliteSecReportPersistence(
+            provider.GetRequiredService<SpecialistDatabaseOptions>().Connection(PersistenceDomain.Equity),
+            provider.GetRequiredService<DocumentTextStorageOptions>(),
+            provider.GetRequiredService<ISpecialistPersistenceProvider>().Resolve<AlgoTrader.Persistence.Equity.ICorporateReportStore>(PersistenceDomain.Equity)));
+        builder.Services.TryAddSingleton<ISecReportImporter>(provider => new SecCorporateReportImporter(
+            provider.GetRequiredService<IHttpClientFactory>().CreateClient("sec-sources"),
+            provider.GetRequiredService<ISecReportPersistence>(), secOptions));
         var databaseConnection = $"Data Source={settings.DatabasePath}";
         builder.Services.AddSingleton(
             new MonthlyDocumentQuota(databaseConnection, filterOptions));

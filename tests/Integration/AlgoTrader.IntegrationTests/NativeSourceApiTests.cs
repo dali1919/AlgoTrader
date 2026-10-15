@@ -27,7 +27,7 @@ public sealed class NativeSourceApiTests
         await macro.SaveAsync("GDP", DateOnly.FromDateTime(now.AddYears(-1).UtcDateTime), 100, now.AddDays(-1), "ALFRED-vintage", CancellationToken.None);
         var controller = new SourcesController(macro, new SqliteMarketObservationReader(database.ConnectionString),
             new SqliteNewsSourceStore(database.ConnectionString), new SqliteNewsArticleReader(database.ConnectionString), equity, snapshots,
-            new SecCorporateReportImporter(http, database.ConnectionString, new SecSourceOptions()));
+            new SecCorporateReportImporter(http, new SqliteSecReportPersistence(database.ConnectionString), new SecSourceOptions()));
 
         var read = (OkObjectResult)await controller.ReadMacroAsync("GDP");
         var source = ((NativeSourceEnvelope<NativeMacroVintage>[])read.Value!).Single();

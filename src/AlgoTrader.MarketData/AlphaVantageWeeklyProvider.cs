@@ -7,6 +7,7 @@ namespace AlgoTrader.MarketData;
 public sealed class AlphaVantageWeeklyProvider(HttpClient http, string apiKey) : IWeeklyMarketDataProvider
 {
     private const string WeeklySeriesProperty = "Weekly Time Series";
+    private const string AdjustedWeeklySeriesProperty = "Weekly Adjusted Time Series";
 
     public string Name => "AlphaVantage";
 
@@ -41,7 +42,8 @@ public sealed class AlphaVantageWeeklyProvider(HttpClient http, string apiKey) :
     {
         ProviderResponseParser.ThrowIfProviderError(root, "Alpha Vantage");
 
-        if (!root.TryGetProperty(WeeklySeriesProperty, out var series)
+        var adjusted = root.TryGetProperty(AdjustedWeeklySeriesProperty, out var series);
+        if ((!adjusted && !root.TryGetProperty(WeeklySeriesProperty, out series))
             || series.ValueKind != JsonValueKind.Object)
         {
             throw new MarketDataProviderException(
@@ -61,16 +63,27 @@ public sealed class AlphaVantageWeeklyProvider(HttpClient http, string apiKey) :
                 || !ProviderResponseParser.TryReadDouble(point.Value, "2. high", out var high)
                 || !ProviderResponseParser.TryReadDouble(point.Value, "3. low", out var low)
                 || !ProviderResponseParser.TryReadDouble(point.Value, "4. close", out var close)
-                || !ProviderResponseParser.TryReadDouble(point.Value, "5. volume", out var volume)
+                || !ProviderResponseParser.TryReadDouble(point.Value, adjusted ? "6. volume" : "5. volume", out var volume)
                 || !ProviderResponseParser.IsValidBar(open, high, low, close, volume))
             {
                 continue;
             }
 
+            double? adjustedClose = null;
+            if (adjusted)
+            {
+                if (!ProviderResponseParser.TryReadDouble(point.Value, "5. adjusted close", out var value) || value <= 0)
+                {
+                    continue;
+                }
+                adjustedClose = value;
+            }
+
             var timestamp = new DateTimeOffset(
                 sessionDate.ToDateTime(new TimeOnly(23, 0)),
                 TimeSpan.Zero);
-            bars.Add(new MarketBarInput(assetId, timestamp, open, high, low, close, volume));
+            bars.Add(new MarketBarInput(assetId, timestamp, open, high, low, close, volume,
+                AdjustedClose: adjustedClose, AdjustedCloseBasis: adjusted ? "SplitAndDividendAdjusted" : null));
         }
 
         if (bars.Count == 0)

@@ -95,9 +95,24 @@ public static class LegacyMarketHistoryTransfer
         }
         if (tables.Contains("MarketBars"))
         {
-            command.CommandText = """
-                INSERT INTO main.MarketBars(Symbol,TimestampUtc,Open,High,Low,Close,Volume,Provider)
-                SELECT l.Symbol,l.TimestampUtc,l.Open,l.High,l.Low,l.Close,l.Volume,l.Provider FROM legacy.MarketBars l
+            command.CommandText = "PRAGMA legacy.table_info('MarketBars')";
+            var columns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            await using (var reader = await command.ExecuteReaderAsync(cancellationToken))
+            {
+                while (await reader.ReadAsync(cancellationToken))
+                {
+                    columns.Add(reader.GetString(1));
+                }
+            }
+            if (columns.Contains("AdjustedClose") != columns.Contains("AdjustedCloseBasis"))
+            {
+                throw new InvalidDataException("Legacy adjusted-price schema is incomplete.");
+            }
+            // Only these two fixed SQL fragments can be selected; legacy files are not altered.
+            var adjusted = columns.Contains("AdjustedClose") ? "l.AdjustedClose,l.AdjustedCloseBasis" : "NULL,NULL";
+            command.CommandText = $"""
+                INSERT INTO main.MarketBars(Symbol,TimestampUtc,Open,High,Low,Close,Volume,Provider,AdjustedClose,AdjustedCloseBasis)
+                SELECT l.Symbol,l.TimestampUtc,l.Open,l.High,l.Low,l.Close,l.Volume,l.Provider,{adjusted} FROM legacy.MarketBars l
                 WHERE NOT EXISTS(SELECT 1 FROM main.MarketBars r WHERE r.Symbol=l.Symbol AND r.TimestampUtc=l.TimestampUtc)
                 """;
             await command.ExecuteNonQueryAsync(cancellationToken);

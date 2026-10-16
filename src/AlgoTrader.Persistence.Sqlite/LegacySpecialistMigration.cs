@@ -168,7 +168,7 @@ public static class LegacySpecialistMigration
         }
         if (tables.Contains("data_model_migrations"))
         {
-            command.CommandText = "DELETE FROM data_model_migrations WHERE component NOT IN ('analysis-contracts','agent-input-manifests',$source,$feature,$market,$catalog,$calendar,$documents,$content,$completeness,$ingestion)";
+            command.CommandText = "DELETE FROM data_model_migrations WHERE component NOT IN ('analysis-contracts','agent-input-manifests',$source,$feature,$market,$adjusted,$catalog,$calendar,$documents,$content,$completeness,$ingestion)";
             command.Parameters.AddWithValue("$source", domain switch
             {
                 PersistenceDomain.Macro => "macro-sources",
@@ -183,6 +183,7 @@ public static class LegacySpecialistMigration
                 _ => ""
             });
             command.Parameters.AddWithValue("$market", domain == PersistenceDomain.Risk ? "market-revisions" : "");
+            command.Parameters.AddWithValue("$adjusted", domain == PersistenceDomain.Risk ? "market-adjusted-close" : "");
             command.Parameters.AddWithValue("$catalog", domain == PersistenceDomain.Risk ? "instrument-catalog" : "");
             command.Parameters.AddWithValue("$calendar", domain == PersistenceDomain.Risk ? "trading-calendar" : "");
             command.Parameters.AddWithValue("$documents", domain == PersistenceDomain.Risk ? "" : "document-provenance");

@@ -44,6 +44,7 @@ public sealed class SqliteMarketObservationReader(string connectionString) : IMa
             throw new InvalidDataException("Market source checksum mismatch.");
         }
         return new(id, bar.Symbol, bar.Provider, bar.TimestampUtc, new(ticks, TimeSpan.Zero), bar.Open, bar.High, bar.Low,
-            bar.Close, bar.Volume, bar.SourceInstrumentId, bar.CatalogVersionId, bar.BarSize, bar.Adjustment, hash, bar.SourceProviderSymbol);
+            bar.Close, bar.Volume, bar.SourceInstrumentId, bar.CatalogVersionId, bar.BarSize, bar.Adjustment, hash, bar.SourceProviderSymbol,
+            bar.AdjustedClose, bar.AdjustedCloseBasis);
     }
 }

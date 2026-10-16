@@ -1,0 +1,90 @@
+{
+  "baseMaster": "b26f4f1e811d8bf545bcb77e4606677e9c4a72e2",
+  "nunit": [
+    {
+      "assembly": "AlgoTrader.IntegrationTests",
+      "exit": 0,
+      "total": "545",
+      "passed": "545",
+      "failed": "0",
+      "result": "Passed"
+    },
+    {
+      "assembly": "AlgoTrader.UnitTests",
+      "exit": 0,
+      "total": "281",
+      "passed": "281",
+      "failed": "0",
+      "result": "Passed"
+    },
+    {
+      "assembly": "AlgoTrader.ArchitectureTests",
+      "exit": 0,
+      "total": "30",
+      "passed": "30",
+      "failed": "0",
+      "result": "Passed"
+    },
+    {
+      "assembly": "AlgoTrader.Ingestion.Tests",
+      "exit": 0,
+      "total": "22",
+      "passed": "22",
+      "failed": "0",
+      "result": "Passed"
+    },
+    {
+      "assembly": "AlgoTrader.DocumentProcessing.Tests",
+      "exit": 0,
+      "total": "5",
+      "passed": "5",
+      "failed": "0",
+      "result": "Passed"
+    }
+  ],
+  "totalPassed": 883,
+  "additionalNUnitCases": 31,
+  "coverageToolTestsPassed": 5,
+  "redPhase": {
+    "cases": 21,
+    "failedAsExpected": 17,
+    "alreadyPassed": 4
+  },
+  "legacyTransferRedCases": 2,
+  "http": {
+    "rows": 100000,
+    "assets": 100,
+    "firstDate": "1900-01-01",
+    "requestBytes": 21890001,
+    "initial": {
+      "inserted": 100000,
+      "updated": 0,
+      "unchanged": 0,
+      "affected": 100000
+    },
+    "repeat": {
+      "inserted": 0,
+      "updated": 0,
+      "unchanged": 100000,
+      "affected": 0
+    },
+    "correction": {
+      "inserted": 0,
+      "updated": 1,
+      "unchanged": 0,
+      "affected": 1
+    },
+    "overLimitStatus": 413,
+    "initialSeconds": 5.662624747999871,
+    "repeatSeconds": 3.3238644339999155,
+    "persistedAdjustedQuotes": 100000,
+    "nativeRevisionRows": 100001,
+    "integrity": "ok",
+    "foreignKeys": []
+  },
+  "normalSdkBuild": "failed without actionable diagnostics",
+  "normalSdkTest": "CLI Process.GetStat Win32Exception",
+  "coverageMeasuredLocally": false,
+  "providerRequestsChanged": false,
+  "automaticAdjustedPriceSelection": false
+}

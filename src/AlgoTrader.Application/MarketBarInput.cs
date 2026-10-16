@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace AlgoTrader.Infrastructure;
 
 public sealed record MarketBarInput(
@@ -13,5 +15,7 @@ public sealed record MarketBarInput(
     string? SourceProviderSymbol = null,
     string? CatalogVersionId = null,
     string Adjustment = "Unspecified",
-    string BarSize = "1d");
+    string BarSize = "1d",
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? AdjustedClose = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? AdjustedCloseBasis = null);
 

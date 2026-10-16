@@ -14,6 +14,7 @@ public sealed class AdoMarketBarRepository(
     TimeProvider? clock = null) : AlgoTrader.Application.Ports.IMarketBarRepository
 {
     private readonly MarketRevisionJournal _revisionJournal = new(connectionString);
+    private readonly MarketAdjustedCloseSchema _adjustedCloseSchema = new(connectionString);
 
     public Task<NativeMarketObservation[]> ReadNativeObservationsAsync(string symbol, DateTimeOffset fromUtc,
         DateTimeOffset cutoff, string temporalMode, CancellationToken cancellationToken) =>
@@ -69,6 +70,7 @@ public sealed class AdoMarketBarRepository(
         }
 
         await _revisionJournal.InitializeAsync(cancellationToken);
+        await _adjustedCloseSchema.InitializeAsync(cancellationToken);
         var connectionOptions = new SqliteConnectionStringBuilder(connectionString) { ForeignKeys = true };
         await using var connection = new SqliteConnection(connectionOptions.ToString());
         await connection.OpenAsync(cancellationToken);
@@ -79,9 +81,9 @@ public sealed class AdoMarketBarRepository(
         await using var revisionCommand = MarketRevisionJournal.CreateAppendCommand(connection, (SqliteTransaction)transaction);
         command.CommandText = """
                 INSERT INTO MarketBars (
-                    Symbol, TimestampUtc, Open, High, Low, Close, Volume, Provider)
+                    Symbol, TimestampUtc, Open, High, Low, Close, Volume, Provider, AdjustedClose, AdjustedCloseBasis)
                 VALUES (
-                    $symbol, $timestamp, $open, $high, $low, $close, $volume, $provider)
+                    $symbol, $timestamp, $open, $high, $low, $close, $volume, $provider, $adjustedClose, $adjustedCloseBasis)
                 ON CONFLICT(Symbol, TimestampUtc) DO NOTHING;
                 """;
 
@@ -93,15 +95,19 @@ public sealed class AdoMarketBarRepository(
         var closeParameter = command.Parameters.Add("$close", SqliteType.Real);
         var volumeParameter = command.Parameters.Add("$volume", SqliteType.Real);
         var providerParameter = command.Parameters.Add("$provider", SqliteType.Text);
+        var adjustedCloseParameter = command.Parameters.Add("$adjustedClose", SqliteType.Real);
+        var adjustedCloseBasisParameter = command.Parameters.Add("$adjustedCloseBasis", SqliteType.Text);
 
         command.Prepare();
         await using var updateCommand = connection.CreateCommand();
         updateCommand.Transaction = (SqliteTransaction)transaction;
         updateCommand.CommandText = """
-            UPDATE MarketBars SET Open=$open, High=$high, Low=$low, Close=$close, Volume=$volume, Provider=$provider
+            UPDATE MarketBars SET Open=$open, High=$high, Low=$low, Close=$close, Volume=$volume, Provider=$provider,
+                AdjustedClose=$adjustedClose, AdjustedCloseBasis=$adjustedCloseBasis
             WHERE Symbol=$symbol AND TimestampUtc=$timestamp
                 AND (Open IS NOT $open OR High IS NOT $high OR Low IS NOT $low
-                    OR Close IS NOT $close OR Volume IS NOT $volume OR Provider IS NOT $provider);
+                    OR Close IS NOT $close OR Volume IS NOT $volume OR Provider IS NOT $provider
+                    OR AdjustedClose IS NOT $adjustedClose OR AdjustedCloseBasis IS NOT $adjustedCloseBasis);
             """;
         foreach (SqliteParameter parameter in command.Parameters)
         {
@@ -124,6 +130,8 @@ public sealed class AdoMarketBarRepository(
             closeParameter.Value = bar.Close;
             volumeParameter.Value = bar.Volume;
             providerParameter.Value = NormalizeProvider(bar.Provider);
+            adjustedCloseParameter.Value = (object?)bar.AdjustedClose ?? DBNull.Value;
+            adjustedCloseBasisParameter.Value = (object?)bar.AdjustedCloseBasis ?? DBNull.Value;
             await MarketRevisionJournal.AppendAsync(revisionCommand, bar, capturedTicks, cancellationToken);
 
             // Classify under the same write transaction; no racy pre-read or update of an exact replay.
@@ -176,12 +184,13 @@ public sealed class AdoMarketBarRepository(
             throw new ArgumentException("Invalid query");
         }
 
+        await _adjustedCloseSchema.InitializeAsync(cancellationToken);
         await using var connection = new SqliteConnection(connectionString);
         await connection.OpenAsync(cancellationToken);
 
         await using var command = connection.CreateCommand();
         command.CommandText = """
-            SELECT Symbol, TimestampUtc, Open, High, Low, Close, Volume, Provider
+            SELECT Symbol, TimestampUtc, Open, High, Low, Close, Volume, Provider, AdjustedClose, AdjustedCloseBasis
             FROM MarketBars
             WHERE Symbol = $symbol
                 AND TimestampUtc >= $from
@@ -206,7 +215,9 @@ public sealed class AdoMarketBarRepository(
                 reader.GetDouble(4),
                 reader.GetDouble(5),
                 reader.GetDouble(6),
-                reader.GetString(7)));
+                reader.GetString(7),
+                AdjustedClose: reader.IsDBNull(8) ? null : reader.GetDouble(8),
+                AdjustedCloseBasis: reader.IsDBNull(9) ? null : reader.GetString(9)));
         }
 
         return results;
@@ -373,7 +384,11 @@ public sealed class AdoMarketBarRepository(
             || !double.IsFinite(bar.High)
             || !double.IsFinite(bar.Low)
             || !double.IsFinite(bar.Close)
-            || !double.IsFinite(bar.Volume);
+            || !double.IsFinite(bar.Volume)
+            || (bar.AdjustedClose is null
+                ? bar.AdjustedCloseBasis is not null
+                : !double.IsFinite(bar.AdjustedClose.Value) || bar.AdjustedClose <= 0
+                    || bar.AdjustedCloseBasis is not ("SplitAdjusted" or "SplitAndDividendAdjusted"));
     }
 }
 

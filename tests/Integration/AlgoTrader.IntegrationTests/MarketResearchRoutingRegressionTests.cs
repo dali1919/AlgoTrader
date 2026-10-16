@@ -63,8 +63,9 @@ public sealed class MarketResearchRoutingRegressionTests
         }
     }
 
-    [Test]
-    public async Task RunFromStoredDataAsync_LaterCorrection_PreservesMarketValueKnownAtCutoff()
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task RunFromStoredDataAsync_LaterCorrection_PreservesMarketValueKnownAtCutoff(bool suppliedAdjustedClose)
     {
         await using var database = SqliteTestDatabase.Create($"DiscoveryRevisions/{Guid.NewGuid():N}");
         await using (var db = new TradingDbContext(new DbContextOptionsBuilder<TradingDbContext>().UseSqlite(database.ConnectionString).Options))
@@ -77,7 +78,9 @@ public sealed class MarketResearchRoutingRegressionTests
         await archive.InitializeAsync(CancellationToken.None);
         var repository = new AdoMarketBarRepository(database.ConnectionString, NullLogger<AdoMarketBarRepository>.Instance);
         var at = DateTimeOffset.UtcNow.AddDays(-2);
-        var bar = new MarketBarInput("A", at, 100, 100, 100, 100, 1000, "Fixture");
+        var bar = new MarketBarInput("A", at, 100, 100, 100, 100, 1000, "Fixture",
+            AdjustedClose: suppliedAdjustedClose ? 50 : null,
+            AdjustedCloseBasis: suppliedAdjustedClose ? "SplitAndDividendAdjusted" : null);
         await repository.UpsertAsync([bar], CancellationToken.None);
         var first = (await repository.ReadRevisionsAsync("A", DateTimeOffset.UtcNow, CancellationToken.None)).Single();
         var asset = new MarketDataAsset("A", "Fixture", "USD", "US", "ETF", new Dictionary<string, string>());

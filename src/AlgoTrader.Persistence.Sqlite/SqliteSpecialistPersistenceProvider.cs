@@ -101,6 +101,7 @@ public sealed class SqliteSpecialistPersistenceProvider : ISpecialistPersistence
             .UseSqlite(_options.Connection(PersistenceDomain.Risk)).Options;
         await using var riskDatabase = new TradingDbContext(riskOptions);
         await DatabaseBootstrap.InitializeAsync(riskDatabase, cancellationToken);
+        await new MarketAdjustedCloseSchema(_options.Connection(PersistenceDomain.Risk)).InitializeAsync(cancellationToken);
         if (_legacyConnection is not null)
         {
             await LegacyMarketHistoryTransfer.CopyAsync(_legacyConnection, _options.Connection(PersistenceDomain.Risk), cancellationToken);

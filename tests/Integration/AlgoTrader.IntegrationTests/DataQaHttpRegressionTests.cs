@@ -21,6 +21,31 @@ namespace AlgoTrader.IntegrationTests;
 public sealed class DataQaHttpRegressionTests
 {
     [Test]
+    public async Task UpsertBarsAsync_AdjustedClose_RoundTripsAndLegacyRequestStillWorks()
+    {
+        await using var database = SqliteTestDatabase.Create($"AdjustedHttp/{Guid.NewGuid():N}");
+        await using var app = await StartAsync(database.DatabasePath);
+        using var client = Client(app);
+        var at = new DateTimeOffset(1900, 1, 2, 0, 0, 0, TimeSpan.Zero);
+        var payload = new { symbol = "ADJ", timestampUtc = at, open = 100, high = 102, low = 99,
+            close = 101, volume = 1000, provider = "QA", adjustedClose = 50,
+            adjustedCloseBasis = "SplitAndDividendAdjusted" };
+
+        using var written = await client.PostAsJsonAsync("/api/market/bars/bulk", new[] { payload });
+        using var read = await client.GetAsync("/api/market/bars/ADJ?from=1900-01-01&to=1900-01-03");
+        var rows = await read.Content.ReadFromJsonAsync<JsonElement>();
+
+        Assert.That(written.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        Assert.That(read.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        Assert.That(rows[0].GetProperty("close").GetDouble(), Is.EqualTo(101));
+        Assert.That(rows[0].GetProperty("adjustedClose").GetDouble(), Is.EqualTo(50));
+        Assert.That(rows[0].GetProperty("adjustedCloseBasis").GetString(), Is.EqualTo("SplitAndDividendAdjusted"));
+
+        using var legacy = await client.PostAsJsonAsync("/api/market/bars/bulk", new[] { Bar(at) });
+        Assert.That(legacy.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+    }
+
+    [Test]
     public async Task UpsertBarsAsync_ReplayCorrectionAndDuplicateInputs_ReportsCanonicalChangesAndPreservesRevisions()
     {
         await using var database = SqliteTestDatabase.Create($"BulkCounters/{Guid.NewGuid():N}");

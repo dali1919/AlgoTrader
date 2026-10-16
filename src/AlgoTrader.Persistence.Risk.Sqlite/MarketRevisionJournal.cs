@@ -35,6 +35,7 @@ internal sealed class MarketRevisionJournal(string connectionString)
         {
             Provider = bar.Provider.Trim().ToUpperInvariant()
         };
+        // Optional adjusted fields omit nulls: legacy payloads retain their exact checksum.
         return ContentFingerprint.ComputeSha256Hex(JsonSerializer.Serialize(normalized));
     }
 

@@ -28,6 +28,11 @@ internal static class TradingCalendarSql
         WHERE calendar_id=$calendar AND window_from<=$from AND window_to>=$to
         ORDER BY created_at DESC, id DESC LIMIT 1;
         """;
+    public const string ReadIntersectingSql = """
+        SELECT payload_json, content_hash FROM trading_calendar_versions
+        WHERE calendar_id=$calendar AND window_from<=$to AND window_to>=$from
+        ORDER BY created_at DESC, id DESC;
+        """;
     public const string InsertDaysSql = """
         INSERT INTO trading_calendar_days
         SELECT $id, json_extract(value,'$.Date'), json_extract(value,'$.OpenUtc'),

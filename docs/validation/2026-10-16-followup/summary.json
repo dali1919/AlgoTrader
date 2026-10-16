@@ -1,0 +1,273 @@
+{
+  "date": "2026-10-16",
+  "baselineCommit": "9f8d97965f79a860e155a6dacdabd9ab96d8b9c4",
+  "testExecution": "Current-source direct .NET 8 compiler; retained dependency assemblies; NUnit runner. Not a standard NuGet-backed build.",
+  "tests": {
+    "integration": {
+      "total": 500,
+      "passed": 500,
+      "failed": 0
+    },
+    "unit": {
+      "total": 281,
+      "passed": 281,
+      "failed": 0
+    },
+    "architecture": {
+      "total": 30,
+      "passed": 30,
+      "failed": 0
+    },
+    "ingestion": {
+      "total": 22,
+      "passed": 22,
+      "failed": 0
+    },
+    "documents": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    }
+  },
+  "totalPassed": 838,
+  "standardBuild": {
+    "status": "blocked",
+    "reason": "NETSDK1064: missing local NuGet packages including HtmlAgilityPack 1.12.4, Configuration.Binder 8.0.2 and EntityFrameworkCore.Analyzers 8.0.11"
+  },
+  "standardDotnetTest": {
+    "status": "blocked",
+    "reason": "NETSDK1064: missing Microsoft.EntityFrameworkCore.Analyzers 8.0.11"
+  },
+  "coverage": {
+    "status": "not measured",
+    "gatesChanged": false,
+    "globalRequiredPercent": 80,
+    "changedSourceRequiredPercent": 80
+  },
+  "calendarRetainedEightAssets": {
+    "mode": "Isolated SQLite backups of real QA data; no source network calls",
+    "results": [
+      {
+        "start": "1980-01-01",
+        "QuarantinedBars": 1,
+        "ReconciledHistoricalRows": 0,
+        "coverage": [
+          {
+            "Symbol": "GOLD",
+            "HasReferenceCalendar": true,
+            "ReferenceCalendarComplete": false,
+            "CoverageBasis": "partial-reference-calendar",
+            "IsComplete": false,
+            "missing": 3754,
+            "unexpected": 0,
+            "ProjectionsReconciled": true
+          },
+          {
+            "Symbol": "HSI",
+            "HasReferenceCalendar": true,
+            "ReferenceCalendarComplete": false,
+            "CoverageBasis": "partial-reference-calendar",
+            "IsComplete": false,
+            "missing": 1570,
+            "unexpected": 0,
+            "ProjectionsReconciled": true
+          },
+          {
+            "Symbol": "NDX",
+            "HasReferenceCalendar": true,
+            "ReferenceCalendarComplete": false,
+            "CoverageBasis": "partial-reference-calendar",
+            "IsComplete": false,
+            "missing": 2321,
+            "unexpected": 0,
+            "ProjectionsReconciled": true
+          },
+          {
+            "Symbol": "NIKKEI225",
+            "HasReferenceCalendar": true,
+            "ReferenceCalendarComplete": false,
+            "CoverageBasis": "partial-reference-calendar",
+            "IsComplete": false,
+            "missing": 1570,
+            "unexpected": 0,
+            "ProjectionsReconciled": true
+          },
+          {
+            "Symbol": "SPX",
+            "HasReferenceCalendar": true,
+            "ReferenceCalendarComplete": false,
+            "CoverageBasis": "partial-reference-calendar",
+            "IsComplete": false,
+            "missing": 779,
+            "unexpected": 0,
+            "ProjectionsReconciled": true
+          },
+          {
+            "Symbol": "STOXX600",
+            "HasReferenceCalendar": true,
+            "ReferenceCalendarComplete": false,
+            "CoverageBasis": "partial-reference-calendar",
+            "IsComplete": false,
+            "missing": 3830,
+            "unexpected": 0,
+            "ProjectionsReconciled": true
+          },
+          {
+            "Symbol": "UST_LONG",
+            "HasReferenceCalendar": true,
+            "ReferenceCalendarComplete": false,
+            "CoverageBasis": "partial-reference-calendar",
+            "IsComplete": false,
+            "missing": 3172,
+            "unexpected": 0,
+            "ProjectionsReconciled": true
+          },
+          {
+            "Symbol": "UST_SHORT",
+            "HasReferenceCalendar": true,
+            "ReferenceCalendarComplete": false,
+            "CoverageBasis": "partial-reference-calendar",
+            "IsComplete": false,
+            "missing": 3172,
+            "unexpected": 0,
+            "ProjectionsReconciled": true
+          }
+        ]
+      },
+      {
+        "start": "1990-01-01",
+        "QuarantinedBars": 1,
+        "ReconciledHistoricalRows": 0,
+        "coverage": [
+          {
+            "Symbol": "GOLD",
+            "HasReferenceCalendar": true,
+            "ReferenceCalendarComplete": true,
+            "CoverageBasis": "reference-calendar",
+            "IsComplete": false,
+            "missing": 3754,
+            "unexpected": 0,
+            "ProjectionsReconciled": true
+          },
+          {
+            "Symbol": "HSI",
+            "HasReferenceCalendar": true,
+            "ReferenceCalendarComplete": true,
+            "CoverageBasis": "reference-calendar",
+            "IsComplete": false,
+            "missing": 1570,
+            "unexpected": 0,
+            "ProjectionsReconciled": true
+          },
+          {
+            "Symbol": "NDX",
+            "HasReferenceCalendar": true,
+            "ReferenceCalendarComplete": true,
+            "CoverageBasis": "reference-calendar",
+            "IsComplete": false,
+            "missing": 2321,
+            "unexpected": 0,
+            "ProjectionsReconciled": true
+          },
+          {
+            "Symbol": "NIKKEI225",
+            "HasReferenceCalendar": true,
+            "ReferenceCalendarComplete": true,
+            "CoverageBasis": "reference-calendar",
+            "IsComplete": false,
+            "missing": 1570,
+            "unexpected": 0,
+            "ProjectionsReconciled": true
+          },
+          {
+            "Symbol": "SPX",
+            "HasReferenceCalendar": true,
+            "ReferenceCalendarComplete": true,
+            "CoverageBasis": "reference-calendar",
+            "IsComplete": false,
+            "missing": 779,
+            "unexpected": 0,
+            "ProjectionsReconciled": true
+          },
+          {
+            "Symbol": "STOXX600",
+            "HasReferenceCalendar": true,
+            "ReferenceCalendarComplete": true,
+            "CoverageBasis": "reference-calendar",
+            "IsComplete": false,
+            "missing": 3830,
+            "unexpected": 0,
+            "ProjectionsReconciled": true
+          },
+          {
+            "Symbol": "UST_LONG",
+            "HasReferenceCalendar": true,
+            "ReferenceCalendarComplete": true,
+            "CoverageBasis": "reference-calendar",
+            "IsComplete": false,
+            "missing": 3172,
+            "unexpected": 0,
+            "ProjectionsReconciled": true
+          },
+          {
+            "Symbol": "UST_SHORT",
+            "HasReferenceCalendar": true,
+            "ReferenceCalendarComplete": true,
+            "CoverageBasis": "reference-calendar",
+            "IsComplete": false,
+            "missing": 3172,
+            "unexpected": 0,
+            "ProjectionsReconciled": true
+          }
+        ]
+      }
+    ]
+  },
+  "marketStress": {
+    "mode": "Synthetic provider and real SQLite, fresh stores on /tmp and workspace; same overlayfs type",
+    "assets": 500,
+    "from": "2026-01-01",
+    "to": "2026-10-14",
+    "rowsPerProjection": 143500,
+    "providerRequests": 25,
+    "assetsPerRequest": 20,
+    "replayInsertedRows": 0,
+    "replayProviderRequests": 0,
+    "historicalRowsRepairedWithoutNetwork": 1000,
+    "integrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "gdeltRetainedArchiveReplay": {
+    "source": "retained-official-20130401.export.CSV.zip",
+    "expectedLines": 27758,
+    "imported": 25427,
+    "skipped": 2331,
+    "native": 25427,
+    "batches": 1,
+    "cursor": 27758,
+    "rejected": 2331,
+    "complete": true,
+    "repeatImported": 0,
+    "requests": 1,
+    "integrity": "ok",
+    "seconds": 28.2932551
+  },
+  "legacyCommonCrawl": {
+    "fixtureRows": 11,
+    "fixtureSha256": "103e2dd37eac1d7b2f1064362516d92f60ab0fcf87d86cfaf0f83f6deacd0e75",
+    "outcome": "UnsupportedLegacyArcFormat; partial; raw replay retained; no ARC extraction"
+  },
+  "openReleaseGates": [
+    "DV01 root cause and independent Windows/local-disk qualification",
+    "standard solution build and test",
+    "fresh coverage measurement"
+  ],
+  "notImplemented": [
+    "DV05 OCR functional expansion",
+    "DV06 historical SEC traversal functional expansion"
+  ],
+  "notMeasured": [
+    "fresh eight-asset production-provider reimport timing"
+  ],
+  "remoteChanges": "None; no push or PR created for this increment"
+}

@@ -64,6 +64,18 @@ public sealed class SqliteTradingCalendarStore(string connectionString) : ITradi
 
     public async Task<TradingCalendarSnapshot?> GetCoveringAsync(string calendarId, DateOnly from, DateOnly to, CancellationToken cancellationToken)
     {
+        var snapshots = await ReadAsync(calendarId, from, to, TradingCalendarSql.ReadCoveringSql, cancellationToken);
+        return snapshots.FirstOrDefault();
+    }
+
+    public Task<IReadOnlyList<TradingCalendarSnapshot>> GetIntersectingAsync(string calendarId, DateOnly from, DateOnly to, CancellationToken cancellationToken)
+    {
+        return ReadAsync(calendarId, from, to, TradingCalendarSql.ReadIntersectingSql, cancellationToken);
+    }
+
+    private async Task<IReadOnlyList<TradingCalendarSnapshot>> ReadAsync(string calendarId, DateOnly from, DateOnly to,
+        string sql, CancellationToken cancellationToken)
+    {
         if (from > to)
         {
             throw new ArgumentException("Invalid calendar window.");
@@ -72,25 +84,25 @@ public sealed class SqliteTradingCalendarStore(string connectionString) : ITradi
         await using var db = new SqliteConnection(connectionString);
         await db.OpenAsync(cancellationToken);
         await using var command = db.CreateCommand();
-        command.CommandText = TradingCalendarSql.ReadCoveringSql;
+        command.CommandText = sql;
         command.Parameters.AddWithValue("$calendar", calendarId);
         command.Parameters.AddWithValue("$from", from.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
         command.Parameters.AddWithValue("$to", to.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-        if (!await reader.ReadAsync(cancellationToken))
+        var snapshots = new List<TradingCalendarSnapshot>();
+        while (await reader.ReadAsync(cancellationToken))
         {
-            return null;
-        }
+            var json = reader.GetString(0);
+            if (ContentFingerprint.ComputeSha256Hex(json) != reader.GetString(1))
+            {
+                throw new InvalidDataException("Calendar checksum mismatch.");
+            }
 
-        var json = reader.GetString(0);
-        if (ContentFingerprint.ComputeSha256Hex(json) != reader.GetString(1))
-        {
-            throw new InvalidDataException("Calendar checksum mismatch.");
+            var snapshot = JsonSerializer.Deserialize<TradingCalendarSnapshot>(json)
+                ?? throw new InvalidDataException("Calendar snapshot is empty.");
+            TradingCalendarIntegrity.Validate(snapshot);
+            snapshots.Add(snapshot);
         }
-
-        var snapshot = JsonSerializer.Deserialize<TradingCalendarSnapshot>(json)
-            ?? throw new InvalidDataException("Calendar snapshot is empty.");
-        TradingCalendarIntegrity.Validate(snapshot);
-        return snapshot;
+        return snapshots;
     }
 }

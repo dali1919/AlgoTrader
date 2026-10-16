@@ -1,0 +1,176 @@
+{
+  "operatingSystem": "Unix 6.18.44.0",
+  "managedSqlite": "8.0.11.0",
+  "synchronousScope": "New read-only diagnostic connections; not the writer's historical setting",
+  "reports": [
+    {
+      "files": [
+        {
+          "path": "news.db",
+          "length": 10899456,
+          "sha256": "5BB554FE070A2D0582E979C4C970FB587CE7D3F3EA7E9C60450BCA702A4F93BA"
+        }
+      ],
+      "settings": {
+        "SELECT sqlite_version()": "3.41.2",
+        "SELECT sqlite_source_id()": "2023-03-22 11:56:21 0d1fc92f94cb6b76bffe3ec34d69cffde2924203304e8ffc4155597af0c191da",
+        "PRAGMA journal_mode": "delete",
+        "PRAGMA synchronous": 2,
+        "PRAGMA foreign_keys": 1,
+        "PRAGMA integrity_check": [
+          "*** in database main ***\nOn tree page 72 cell 376: 2nd reference to page 2633",
+          "row 434 missing from index sqlite_autoindex_news_event_versions_1",
+          "non-unique entry in index sqlite_autoindex_news_event_versions_1",
+          "row 939 missing from index sqlite_autoindex_news_event_versions_1",
+          "row 1661 missing from index news_events_cutoff",
+          "row 1662 missing from index news_events_cutoff",
+          "row 1663 missing from index news_events_cutoff",
+          "row 1664 missing from index news_events_cutoff",
+          "row 1665 missing from index news_events_cutoff",
+          "row 1666 missing from index news_events_cutoff"
+        ],
+        "PRAGMA foreign_key_check": [
+          "news_event_versions | 1904 | document_fetch_captures | 0",
+          "news_event_versions | 1905 | document_fetch_captures | 0",
+          "news_event_versions | 1906 | document_fetch_captures | 0",
+          "news_event_versions | 1908 | document_fetch_captures | 0",
+          "news_event_versions | 1909 | document_fetch_captures | 0",
+          "news_event_versions | 1910 | document_fetch_captures | 0",
+          "news_event_article_links | 434 | news_event_versions | 1",
+          "news_event_article_links | 939 | news_event_versions | 1",
+          "news_event_article_links | 1776 | news_article_refs | 0",
+          "news_event_article_links | 1776 | news_event_versions | 1"
+        ]
+      },
+      "case": "original-news-incident"
+    },
+    {
+      "files": [
+        {
+          "path": "risk.db",
+          "length": 58560512,
+          "sha256": "4A4BBD19F6DC6F83EB6C4FE7A9BEAE7C86BDDC0C4540A544C4D44692BC80E4B1"
+        }
+      ],
+      "settings": {
+        "SELECT sqlite_version()": "3.41.2",
+        "SELECT sqlite_source_id()": "2023-03-22 11:56:21 0d1fc92f94cb6b76bffe3ec34d69cffde2924203304e8ffc4155597af0c191da",
+        "PRAGMA journal_mode": "delete",
+        "PRAGMA synchronous": 2,
+        "PRAGMA foreign_keys": 1,
+        "PRAGMA integrity_check": [
+          "*** in database main ***\nOn tree page 47 cell 0: invalid page number 24240\nOn tree page 47 cell 38: invalid page number 23646\nOn tree page 47 cell 37: invalid page number 23027\nOn tree page 47 cell 36: invalid page number 22430\nOn tree page 47 cell 35: invalid page number 21819\nOn tree page 47 cell 34: invalid page number 21214\nOn tree page 47 cell 33: invalid page number 20598\nOn tree page 47 cell 32: invalid page number 19998\nOn tree page 47 cell 31: invalid page number 19380\nOn tree page 47 cell 30: invalid page number 18775\nOn tree page 47 cell 29: invalid page number 18164\nOn tree page 47 cell 28: invalid page number 17567\nOn tree page 47 cell 27: invalid page number 16967\nOn tree page 47 cell 26: invalid page number 16358\nOn tree page 47 cell 25: invalid page number 15744\nOn tree page 47 cell 24: invalid page number 15144\nOn tree page 47 cell 23: invalid page number 14532\nOn tree page 14297 cell 2: Rowid 84360 out of order\nOn tree page 47 cell 22: Child page depth differs\nOn tree page 51 cell 0: invalid page number 23120\nOn tree page 51 cell 5: invalid page number 19572\nOn tree page 51 cell 4: invalid page number 16038\nOn tree page 51 cell 3: Child page depth differs\nOn tree page 8482 cell 2: 2nd reference to page 11043\nOn tree page 8482 cell 132: 2nd reference to page 11018\nOn tree page 8482 cell 131: 2nd reference to page 10988\nOn tree page 8482 cell 130: 2nd reference to page 10961\nOn tree page 8482 cell 129: 2nd reference to page 10933\nOn tree page 8482 cell 128: 2n"
+        ],
+        "PRAGMA foreign_key_check": "SQLite Error 11: 'database disk image is malformed'."
+      },
+      "case": "original-risk-incident"
+    },
+    {
+      "files": [
+        {
+          "path": "risk.db",
+          "length": 99590144,
+          "sha256": "4B4638D37831A824D7828243DC8A9B081957030EF826C293D3479B5017FC6492"
+        }
+      ],
+      "settings": {
+        "SELECT sqlite_version()": "3.41.2",
+        "SELECT sqlite_source_id()": "2023-03-22 11:56:21 0d1fc92f94cb6b76bffe3ec34d69cffde2924203304e8ffc4155597af0c191da",
+        "PRAGMA journal_mode": "delete",
+        "PRAGMA synchronous": 2,
+        "PRAGMA foreign_keys": 1,
+        "PRAGMA integrity_check": [
+          "ok"
+        ],
+        "PRAGMA foreign_key_check": []
+      },
+      "case": "tmp-stress-risk"
+    },
+    {
+      "files": [
+        {
+          "path": "historical.db",
+          "length": 16396288,
+          "sha256": "A20747204E079209D71DE3CAFF99009E98D5DFDF69897701B1AC24D51AEB42A7"
+        }
+      ],
+      "settings": {
+        "SELECT sqlite_version()": "3.41.2",
+        "SELECT sqlite_source_id()": "2023-03-22 11:56:21 0d1fc92f94cb6b76bffe3ec34d69cffde2924203304e8ffc4155597af0c191da",
+        "PRAGMA journal_mode": "delete",
+        "PRAGMA synchronous": 2,
+        "PRAGMA foreign_keys": 1,
+        "PRAGMA integrity_check": [
+          "ok"
+        ],
+        "PRAGMA foreign_key_check": []
+      },
+      "case": "tmp-stress-historical"
+    },
+    {
+      "files": [
+        {
+          "path": "dv01-current-gdelt.db",
+          "length": 124743680,
+          "sha256": "C92D68164A544BE9D16D6442AE50EE94730F9980995DE168460B7EF32ECFC74C"
+        }
+      ],
+      "settings": {
+        "SELECT sqlite_version()": "3.41.2",
+        "SELECT sqlite_source_id()": "2023-03-22 11:56:21 0d1fc92f94cb6b76bffe3ec34d69cffde2924203304e8ffc4155597af0c191da",
+        "PRAGMA journal_mode": "delete",
+        "PRAGMA synchronous": 2,
+        "PRAGMA foreign_keys": 1,
+        "PRAGMA integrity_check": [
+          "ok"
+        ],
+        "PRAGMA foreign_key_check": []
+      },
+      "case": "retained-gdelt"
+    },
+    {
+      "files": [
+        {
+          "path": "risk.db",
+          "length": 99622912,
+          "sha256": "AB21E6BD08FF965A4E8D457E3F1E595E0D0480300D1F9D605669E4B2B05341EF"
+        }
+      ],
+      "settings": {
+        "SELECT sqlite_version()": "3.41.2",
+        "SELECT sqlite_source_id()": "2023-03-22 11:56:21 0d1fc92f94cb6b76bffe3ec34d69cffde2924203304e8ffc4155597af0c191da",
+        "PRAGMA journal_mode": "delete",
+        "PRAGMA synchronous": 2,
+        "PRAGMA foreign_keys": 1,
+        "PRAGMA integrity_check": [
+          "ok"
+        ],
+        "PRAGMA foreign_key_check": []
+      },
+      "case": "workspace-stress-risk"
+    },
+    {
+      "files": [
+        {
+          "path": "historical.db",
+          "length": 16396288,
+          "sha256": "A20747204E079209D71DE3CAFF99009E98D5DFDF69897701B1AC24D51AEB42A7"
+        }
+      ],
+      "settings": {
+        "SELECT sqlite_version()": "3.41.2",
+        "SELECT sqlite_source_id()": "2023-03-22 11:56:21 0d1fc92f94cb6b76bffe3ec34d69cffde2924203304e8ffc4155597af0c191da",
+        "PRAGMA journal_mode": "delete",
+        "PRAGMA synchronous": 2,
+        "PRAGMA foreign_keys": 1,
+        "PRAGMA integrity_check": [
+          "ok"
+        ],
+        "PRAGMA foreign_key_check": []
+      },
+      "case": "workspace-stress-historical"
+    }
+  ],
+  "foreignKeyDiagnosticsLimit": 10,
+  "filesystem": "overlayfs for both /tmp and workspace; no Windows qualification"
+}

@@ -16,8 +16,9 @@ public sealed record MarketAssetCoverage(
     string[] Warnings,
     DateOnly[]? UnexpectedSessions = null,
     DateOnly[]? ProjectionMissingSessions = null,
-    bool ProjectionsReconciled = true)
+    bool ProjectionsReconciled = true,
+    bool ReferenceCalendarComplete = true)
 {
     public string CoverageStatus => IsComplete && ProjectionsReconciled ? "complete" : "partial";
-    public string CoverageBasis => HasReferenceCalendar ? "reference-calendar" : "inferred";
+    public string CoverageBasis => HasReferenceCalendar ? ReferenceCalendarComplete ? "reference-calendar" : "partial-reference-calendar" : "inferred";
 }

@@ -50,12 +50,7 @@ public sealed class MarketDataController(
         {
             return Problem(statusCode: StatusCodes.Status413PayloadTooLarge, title: "A market batch cannot exceed 100000 bars.");
         }
-        return Ok(new
-        {
-            inserted = await marketBars.UpsertAsync(
-                bars,
-                cancellationToken)
-        });
+        return Ok(await marketBars.UpsertWithResultAsync(bars, cancellationToken));
     }
 
     [HttpGet("market/bars/{symbol}")]

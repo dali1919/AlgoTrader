@@ -45,6 +45,43 @@ public sealed class MarketRevisionPersistenceTests
     }
 
     [Test]
+    public async Task UpsertWithResultAsync_UpdateFailure_RollsBackEarlierInsertAndEveryRevision()
+    {
+        await _repository.UpsertAsync([Bar(100)], CancellationToken.None);
+        await using (var db = await _database.OpenConnectionAsync())
+        {
+            await using var command = db.CreateCommand();
+            command.CommandText = "CREATE TRIGGER reject_update BEFORE UPDATE ON MarketBars BEGIN SELECT RAISE(ABORT, 'Injected update failure'); END;";
+            await command.ExecuteNonQueryAsync();
+        }
+
+        Assert.ThrowsAsync<SqliteException>(() => _repository.UpsertWithResultAsync([Bar(100) with { Symbol = "B" }, Bar(101)], CancellationToken.None));
+
+        var canonical = await _repository.ReadAsync("A", At.AddDays(-1), At.AddDays(1), 10, CancellationToken.None);
+        Assert.That(canonical.Single().Close, Is.EqualTo(100));
+        Assert.That(await _repository.ReadAsync("B", At.AddDays(-1), At.AddDays(1), 10, CancellationToken.None), Is.Empty);
+        Assert.That(await _repository.ReadRevisionsAsync("B", DateTimeOffset.UtcNow, CancellationToken.None), Is.Empty);
+        Assert.That(await _repository.ReadRevisionsAsync("A", DateTimeOffset.UtcNow, CancellationToken.None), Has.Length.EqualTo(1));
+    }
+
+    [Test]
+    public async Task UpsertWithResultAsync_ConcurrentIdenticalBatches_CountsInsertionOnlyOnce()
+    {
+        await _repository.ReadRevisionsAsync("A", DateTimeOffset.UtcNow, CancellationToken.None);
+        var workers = Enumerable.Range(0, 4).Select(_ => Task.Run(() =>
+            new AdoMarketBarRepository(_database.ConnectionString, NullLogger<AdoMarketBarRepository>.Instance)
+                .UpsertWithResultAsync([Bar(100), Bar(100)], CancellationToken.None))).ToArray();
+
+        var results = await Task.WhenAll(workers);
+
+        Assert.That(results.Sum(r => r.Inserted), Is.EqualTo(1));
+        Assert.That(results.Sum(r => r.Updated), Is.Zero);
+        Assert.That(results.Sum(r => r.Unchanged), Is.EqualTo(7));
+        Assert.That(results.Sum(r => r.Affected), Is.EqualTo(1));
+        Assert.That(await _repository.ReadRevisionsAsync("A", DateTimeOffset.UtcNow, CancellationToken.None), Has.Length.EqualTo(1));
+    }
+
+    [Test]
     public async Task InsertMissingAsync_PreservesProviderDisagreementWhileKeepingCanonicalPriority()
     {
         await _repository.InsertMissingAsync([Bar(100)], CancellationToken.None);

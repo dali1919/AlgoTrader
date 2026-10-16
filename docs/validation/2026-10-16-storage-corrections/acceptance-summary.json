@@ -1,0 +1,114 @@
+{
+  "durabilityScenarios": [
+    {
+      "scenario": "concurrent-writers-reader-live-backup",
+      "journalMode": "delete",
+      "passed": true,
+      "canonicalRows": 48000,
+      "revisionRows": 48000,
+      "snapshotRowCounts": [
+        1000,
+        2000,
+        3500
+      ],
+      "readTransactions": 100
+    },
+    {
+      "scenario": "concurrent-identical-overlap",
+      "journalMode": "delete",
+      "passed": true,
+      "canonicalRows": 2000,
+      "revisionRows": 2000
+    },
+    {
+      "scenario": "SIGKILL-mid-transaction-and-replay",
+      "journalMode": "delete",
+      "passed": true,
+      "startupExit": 0,
+      "replayCanonicalRows": 100000,
+      "replayRevisionRows": 100000
+    },
+    {
+      "scenario": "SIGKILL-after-acknowledged-commits",
+      "journalMode": "delete",
+      "passed": true,
+      "canonicalRows": 1500,
+      "revisionRows": 1500,
+      "startupExit": 0
+    },
+    {
+      "scenario": "revision-replay-reversion-temporal-restart",
+      "journalMode": "delete",
+      "passed": true,
+      "canonicalRows": 1,
+      "revisionRows": 3
+    },
+    {
+      "scenario": "concurrent-writers-reader-live-backup",
+      "journalMode": "wal",
+      "passed": true,
+      "canonicalRows": 48000,
+      "revisionRows": 48000,
+      "snapshotRowCounts": [
+        1500,
+        3500,
+        6000
+      ],
+      "readTransactions": 100
+    },
+    {
+      "scenario": "concurrent-identical-overlap",
+      "journalMode": "wal",
+      "passed": true,
+      "canonicalRows": 2000,
+      "revisionRows": 2000
+    },
+    {
+      "scenario": "SIGKILL-mid-transaction-and-replay",
+      "journalMode": "wal",
+      "passed": true,
+      "startupExit": 0,
+      "replayCanonicalRows": 100000,
+      "replayRevisionRows": 100000
+    },
+    {
+      "scenario": "SIGKILL-after-acknowledged-commits",
+      "journalMode": "wal",
+      "passed": true,
+      "canonicalRows": 1500,
+      "revisionRows": 1500,
+      "startupExit": 0
+    },
+    {
+      "scenario": "revision-replay-reversion-temporal-restart",
+      "journalMode": "wal",
+      "passed": true,
+      "canonicalRows": 1,
+      "revisionRows": 3
+    },
+    {
+      "scenario": "explicit-lock-timeout-and-retry",
+      "journalMode": null,
+      "passed": true,
+      "canonicalRows": 500,
+      "revisionRows": 500
+    }
+  ],
+  "httpBulk": {
+    "acceptedRows": 100000,
+    "replayInserted": 0,
+    "replayUpdated": 0,
+    "replayUnchanged": 100000,
+    "correctionUpdated": 1,
+    "overflowStatus": 413
+  },
+  "forensicRejection": {
+    "scopes": [
+      "Macro",
+      "News",
+      "Risk"
+    ],
+    "originalsUnchanged": true,
+    "copiesUnchanged": true
+  }
+}

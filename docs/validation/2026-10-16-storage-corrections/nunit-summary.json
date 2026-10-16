@@ -1,0 +1,32 @@
+{
+  "integration": {
+    "total": "514",
+    "passed": "514",
+    "failed": "0",
+    "result": "Passed"
+  },
+  "unit": {
+    "total": "281",
+    "passed": "281",
+    "failed": "0",
+    "result": "Passed"
+  },
+  "architecture": {
+    "total": "30",
+    "passed": "30",
+    "failed": "0",
+    "result": "Passed"
+  },
+  "ingestion": {
+    "total": "22",
+    "passed": "22",
+    "failed": "0",
+    "result": "Passed"
+  },
+  "documents": {
+    "total": "5",
+    "passed": "5",
+    "failed": "0",
+    "result": "Passed"
+  }
+}

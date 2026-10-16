@@ -4,6 +4,7 @@ using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Logging;
 
 using AlgoTrader.Domain;
+using AlgoTrader.Application;
 
 namespace AlgoTrader.Infrastructure;
 
@@ -25,21 +26,24 @@ public sealed class AdoMarketBarRepository(
         return _revisionJournal.ReadAsync(symbol, knownBy, earliestBar, cancellationToken);
     }
 
-    public Task<int> UpsertAsync(
+    public async Task<int> UpsertAsync(
         IReadOnlyList<MarketBarInput> bars,
         CancellationToken cancellationToken)
     {
-        return WriteBarsAsync(bars, insertOnly: false, cancellationToken);
+        return (await UpsertWithResultAsync(bars, cancellationToken)).Affected;
     }
 
-    public Task<int> InsertMissingAsync(
+    public Task<MarketBarWriteResult> UpsertWithResultAsync(IReadOnlyList<MarketBarInput> bars, CancellationToken cancellationToken) =>
+        WriteBarsAsync(bars, insertOnly: false, cancellationToken);
+
+    public async Task<int> InsertMissingAsync(
         IReadOnlyList<MarketBarInput> bars,
         CancellationToken cancellationToken)
     {
-        return WriteBarsAsync(bars, insertOnly: true, cancellationToken);
+        return (await WriteBarsAsync(bars, insertOnly: true, cancellationToken)).Inserted;
     }
 
-    private async Task<int> WriteBarsAsync(
+    private async Task<MarketBarWriteResult> WriteBarsAsync(
         IReadOnlyList<MarketBarInput> bars,
         bool insertOnly,
         CancellationToken cancellationToken)
@@ -73,26 +77,12 @@ public sealed class AdoMarketBarRepository(
         await using var command = connection.CreateCommand();
         command.Transaction = (SqliteTransaction)transaction;
         await using var revisionCommand = MarketRevisionJournal.CreateAppendCommand(connection, (SqliteTransaction)transaction);
-        command.CommandText = insertOnly
-            ? """
+        command.CommandText = """
                 INSERT INTO MarketBars (
                     Symbol, TimestampUtc, Open, High, Low, Close, Volume, Provider)
                 VALUES (
                     $symbol, $timestamp, $open, $high, $low, $close, $volume, $provider)
                 ON CONFLICT(Symbol, TimestampUtc) DO NOTHING;
-                """
-            : """
-                INSERT INTO MarketBars (
-                    Symbol, TimestampUtc, Open, High, Low, Close, Volume, Provider)
-                VALUES (
-                    $symbol, $timestamp, $open, $high, $low, $close, $volume, $provider)
-                ON CONFLICT(Symbol, TimestampUtc) DO UPDATE SET
-                    Open = excluded.Open,
-                    High = excluded.High,
-                    Low = excluded.Low,
-                    Close = excluded.Close,
-                    Volume = excluded.Volume,
-                    Provider = excluded.Provider;
                 """;
 
         var symbolParameter = command.Parameters.Add("$symbol", SqliteType.Text);
@@ -105,7 +95,21 @@ public sealed class AdoMarketBarRepository(
         var providerParameter = command.Parameters.Add("$provider", SqliteType.Text);
 
         command.Prepare();
-        var affectedRows = 0;
+        await using var updateCommand = connection.CreateCommand();
+        updateCommand.Transaction = (SqliteTransaction)transaction;
+        updateCommand.CommandText = """
+            UPDATE MarketBars SET Open=$open, High=$high, Low=$low, Close=$close, Volume=$volume, Provider=$provider
+            WHERE Symbol=$symbol AND TimestampUtc=$timestamp
+                AND (Open IS NOT $open OR High IS NOT $high OR Low IS NOT $low
+                    OR Close IS NOT $close OR Volume IS NOT $volume OR Provider IS NOT $provider);
+            """;
+        foreach (SqliteParameter parameter in command.Parameters)
+        {
+            updateCommand.Parameters.Add(parameter.ParameterName, parameter.SqliteType);
+        }
+        updateCommand.Prepare();
+        var insertedRows = 0;
+        var updatedRows = 0;
         var capturedTicks = DateTimeOffset.UtcNow.UtcDateTime.Ticks;
 
         foreach (var bar in bars)
@@ -122,15 +126,24 @@ public sealed class AdoMarketBarRepository(
             providerParameter.Value = NormalizeProvider(bar.Provider);
             await MarketRevisionJournal.AppendAsync(revisionCommand, bar, capturedTicks, cancellationToken);
 
-            affectedRows += await command.ExecuteNonQueryAsync(cancellationToken);
+            // Classify under the same write transaction; no racy pre-read or update of an exact replay.
+            var inserted = await command.ExecuteNonQueryAsync(cancellationToken);
+            insertedRows += inserted;
+            if (inserted == 0 && !insertOnly)
+            {
+                foreach (SqliteParameter parameter in command.Parameters)
+                {
+                    updateCommand.Parameters[parameter.ParameterName].Value = parameter.Value;
+                }
+                updatedRows += await updateCommand.ExecuteNonQueryAsync(cancellationToken);
+            }
         }
 
         await transaction.CommitAsync(cancellationToken);
-        log.LogInformation(
-            "Processed {BarCount} OHLCV rows; {AffectedRows} rows affected",
-            bars.Count,
-            affectedRows);
-        return affectedRows;
+        var result = new MarketBarWriteResult(insertedRows, updatedRows, bars.Count - insertedRows - updatedRows);
+        log.LogInformation("Processed {BarCount} OHLCV rows; {InsertedRows} inserted, {UpdatedRows} updated, {UnchangedRows} unchanged",
+            bars.Count, result.Inserted, result.Updated, result.Unchanged);
+        return result;
     }
 
     public async Task<int> DeleteAllAsync(CancellationToken cancellationToken)

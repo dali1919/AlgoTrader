@@ -26,6 +26,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../../Shared/AlgoTrader.Testing/AlgoTrader.Testing.csproj" />
+    <ProjectReference Include="../../Shared/AlgoTrader.SqliteCrashWorker/AlgoTrader.SqliteCrashWorker.csproj" />
     <ProjectReference Include="../../../src/AlgoTrader.Application/AlgoTrader.Application.csproj" />
     <ProjectReference Include="../../../src/AlgoTrader.Domain/AlgoTrader.Domain.csproj" />
     <ProjectReference Include="../../../src/AlgoTrader.Prediction/AlgoTrader.Prediction.csproj" />

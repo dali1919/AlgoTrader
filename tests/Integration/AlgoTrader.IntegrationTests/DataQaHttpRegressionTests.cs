@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.Json;
 using AlgoTrader.Application.Ports;
 using AlgoTrader.Host;
 using AlgoTrader.Hosting;
@@ -19,6 +20,34 @@ namespace AlgoTrader.IntegrationTests;
 
 public sealed class DataQaHttpRegressionTests
 {
+    [Test]
+    public async Task UpsertBarsAsync_ReplayCorrectionAndDuplicateInputs_ReportsCanonicalChangesAndPreservesRevisions()
+    {
+        await using var database = SqliteTestDatabase.Create($"BulkCounters/{Guid.NewGuid():N}");
+        await using var app = await StartAsync(database.DatabasePath);
+        using var client = Client(app);
+        var original = Bar(DateTimeOffset.UtcNow.AddDays(-2));
+        var corrected = original with { High = 102, Close = 101 };
+        var batches = new[] { new[] { original, original }, new[] { original }, new[] { corrected }, new[] { corrected }, new[] { original }, Array.Empty<MarketBarInput>() };
+        var expected = new[] { (1, 0, 1), (0, 0, 1), (0, 1, 0), (0, 0, 1), (0, 1, 0), (0, 0, 0) };
+
+        for (var index = 0; index < batches.Length; index++)
+        {
+            using var response = await client.PostAsJsonAsync("/api/market/bars/bulk", batches[index]);
+
+            Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            var result = await response.Content.ReadFromJsonAsync<JsonElement>();
+            Assert.That(result.GetProperty("inserted").GetInt32(), Is.EqualTo(expected[index].Item1));
+            Assert.That(result.GetProperty("updated").GetInt32(), Is.EqualTo(expected[index].Item2));
+            Assert.That(result.GetProperty("unchanged").GetInt32(), Is.EqualTo(expected[index].Item3));
+            Assert.That(result.GetProperty("affected").GetInt32(), Is.EqualTo(expected[index].Item1 + expected[index].Item2));
+        }
+        var repository = app.Services.GetRequiredService<IMarketBarRepository>();
+        var revisions = await repository.ReadRevisionsAsync("QA", DateTimeOffset.UtcNow, CancellationToken.None);
+        Assert.That(revisions.Select(r => r.Bar.Close), Is.EqualTo(new[] { 100d, 101d, 100d }));
+        Assert.That(await repository.ReadAsync("QA", DateTimeOffset.MinValue, DateTimeOffset.MaxValue, 10, CancellationToken.None), Has.Count.EqualTo(1));
+    }
+
     [Test]
     public async Task WriteBarsAsync_FutureObservationInMixedBatch_RejectsWholeBatch()
     {

@@ -39,6 +39,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Ingestion.Tests"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlgoTrader.Testing", "tests\Shared\AlgoTrader.Testing\AlgoTrader.Testing.csproj", "{9F2D510C-75D2-476F-A79D-211E30533CE0}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.SqliteCrashWorker", "tests\Shared\AlgoTrader.SqliteCrashWorker\AlgoTrader.SqliteCrashWorker.csproj", "{4504BBE1-142B-4DB4-BBD3-19D765236103}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlgoTrader.UnitTests", "tests\Unit\AlgoTrader.UnitTests\AlgoTrader.UnitTests.csproj", "{92111983-6D85-482B-92B2-6F5D23142ABD}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlgoTrader.IntegrationTests", "tests\Integration\AlgoTrader.IntegrationTests\AlgoTrader.IntegrationTests.csproj", "{14634847-D9B5-4111-8108-2975432D228A}"
@@ -149,6 +151,18 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4504BBE1-142B-4DB4-BBD3-19D765236103}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4504BBE1-142B-4DB4-BBD3-19D765236103}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4504BBE1-142B-4DB4-BBD3-19D765236103}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{4504BBE1-142B-4DB4-BBD3-19D765236103}.Debug|x64.Build.0 = Debug|Any CPU
+		{4504BBE1-142B-4DB4-BBD3-19D765236103}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{4504BBE1-142B-4DB4-BBD3-19D765236103}.Debug|x86.Build.0 = Debug|Any CPU
+		{4504BBE1-142B-4DB4-BBD3-19D765236103}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4504BBE1-142B-4DB4-BBD3-19D765236103}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4504BBE1-142B-4DB4-BBD3-19D765236103}.Release|x64.ActiveCfg = Release|Any CPU
+		{4504BBE1-142B-4DB4-BBD3-19D765236103}.Release|x64.Build.0 = Release|Any CPU
+		{4504BBE1-142B-4DB4-BBD3-19D765236103}.Release|x86.ActiveCfg = Release|Any CPU
+		{4504BBE1-142B-4DB4-BBD3-19D765236103}.Release|x86.Build.0 = Release|Any CPU
 		{60CB4BF1-B2C8-41C5-91BC-10AC7BF9D2E0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{60CB4BF1-B2C8-41C5-91BC-10AC7BF9D2E0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{60CB4BF1-B2C8-41C5-91BC-10AC7BF9D2E0}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -698,6 +712,7 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{4504BBE1-142B-4DB4-BBD3-19D765236103} = {490F2172-0979-408B-B9F2-0206DB0A5962}
 		{9DC02A7A-4947-55BB-BD5F-2294F2B3C4BB} = {2F781537-8108-4B33-BDD6-5A375DDC7984}
 		{29B3576B-8B4D-52E2-BBB6-511BAEE60723} = {BF63BF80-B1E3-4395-A29C-F47DD2CD73CF}
 		{F8D34E8D-0FCE-5FB6-9733-A486A1458EB4} = {1D72F607-8C2B-40C7-A310-B9C27FA2CBD8}

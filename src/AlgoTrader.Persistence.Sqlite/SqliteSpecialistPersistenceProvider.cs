@@ -70,14 +70,8 @@ public sealed class SqliteSpecialistPersistenceProvider : ISpecialistPersistence
 
     public async Task InitializeAsync(CancellationToken cancellationToken)
     {
-        // Check every existing scope before migration or initialization changes any scope.
-        foreach (var domain in Enum.GetValues<PersistenceDomain>())
-        {
-            await SqliteDatabaseIntegrity.VerifyExistingAsync(_options.Connection(domain), domain.ToString(), cancellationToken);
-        }
         if (_legacyConnection is not null)
         {
-            await SqliteDatabaseIntegrity.VerifyExistingAsync(_legacyConnection, "Legacy", cancellationToken);
             await LegacySpecialistMigration.MigrateAsync(_legacyConnection, _options, cancellationToken);
         }
         foreach (var domain in Enum.GetValues<PersistenceDomain>())

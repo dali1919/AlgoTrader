@@ -12,7 +12,8 @@ public static class MarketCoverageEvaluator
         IReadOnlyDictionary<string, MarketBarCoverage> boundaries,
         DateOnly requestedFrom,
         DateOnly requestedTo,
-        IReadOnlyDictionary<string, HashSet<DateOnly>>? referenceCalendars = null)
+        IReadOnlyDictionary<string, HashSet<DateOnly>>? referenceCalendars = null,
+        IReadOnlyDictionary<string, HashSet<DateOnly>>? referenceDates = null)
     {
         if (requestedTo < requestedFrom)
         {
@@ -27,7 +28,8 @@ public static class MarketCoverageEvaluator
                 boundaries,
                 requestedFrom,
                 requestedTo,
-                referenceCalendars))
+                referenceCalendars,
+                referenceDates))
             .OrderBy(coverage => coverage.Symbol, StringComparer.OrdinalIgnoreCase)
             .ToArray();
     }
@@ -38,11 +40,14 @@ public static class MarketCoverageEvaluator
         IReadOnlyDictionary<string, MarketBarCoverage> boundaries,
         DateOnly requestedFrom,
         DateOnly requestedTo,
-        IReadOnlyDictionary<string, HashSet<DateOnly>>? referenceCalendars)
+        IReadOnlyDictionary<string, HashSet<DateOnly>>? referenceCalendars,
+        IReadOnlyDictionary<string, HashSet<DateOnly>>? referenceDates)
     {
         var declaredReference = referenceCalendars?.FirstOrDefault(entry =>
             string.Equals(entry.Key, assets[0].TradingCalendarId, StringComparison.OrdinalIgnoreCase)).Value;
         var hasReferenceCalendar = declaredReference is not null;
+        var knownDates = referenceDates?.FirstOrDefault(entry =>
+            string.Equals(entry.Key, assets[0].TradingCalendarId, StringComparison.OrdinalIgnoreCase)).Value;
         var referenceSessions = (declaredReference ?? assets
             .SelectMany(asset => sessionDates.TryGetValue(asset.Id, out var dates)
                 ? dates
@@ -70,10 +75,16 @@ public static class MarketCoverageEvaluator
                 .Where(date => !observedSessions.Contains(date))
                 .ToArray();
             var unexpectedSessions = hasReferenceCalendar
-                ? observedSessions.Except(expectedSessions).Order().ToArray()
+                ? observedSessions.Where(date => knownDates is null || knownDates.Contains(date)).Except(expectedSessions).Order().ToArray()
                 : Array.Empty<DateOnly>();
             boundaries.TryGetValue(asset.Id, out var boundary);
             var warnings = new List<string>();
+            var calendarComplete = hasReferenceCalendar && (knownDates is null ||
+                knownDates.Count(date => date >= expectedFrom && date <= requestedTo) == requestedTo.DayNumber - expectedFrom.DayNumber + 1);
+            if (hasReferenceCalendar && !calendarComplete)
+            {
+                warnings.Add("Reference calendar covers only part of the requested range; dates outside its declared windows remain unverified.");
+            }
 
             if (!hasReferenceCalendar && assets.Length == 1)
             {
@@ -119,7 +130,7 @@ public static class MarketCoverageEvaluator
             var startIsCovered = hasReferenceCalendar || boundary?.FirstDate is not null &&
                 (expectedSessions.Length == 0 ||
                     expectedSessions[0].DayNumber - expectedFrom.DayNumber <= MaximumInitialHistoryDelayDays);
-            var isComplete = hasReferenceCalendar &&
+            var isComplete = calendarComplete &&
                 startIsCovered &&
                 (boundary?.LastDate is not null || expectedSessions.Length == 0) &&
                 missingSessions.Length == 0 && unexpectedSessions.Length == 0;
@@ -138,7 +149,8 @@ public static class MarketCoverageEvaluator
                 hasReferenceCalendar,
                 isComplete,
                 warnings.ToArray(),
-                unexpectedSessions);
+                unexpectedSessions,
+                ReferenceCalendarComplete: calendarComplete);
         }
     }
 }

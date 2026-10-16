@@ -77,14 +77,11 @@ public sealed class MarketHistorySynchronizer(
 
                 try
                 {
-                    var calendars = new Dictionary<string, TradingCalendarSnapshot?>();
+                    var calendars = new Dictionary<string, TradingCalendarKnowledge?>();
                     foreach (var asset in mappedAssets)
                     {
-                        calendars[asset.Id] = await ReadCalendarAsync(asset, targetDate, cancellationToken);
+                        calendars[asset.Id] = await ReadCalendarKnowledgeAsync(asset, targetDate, cancellationToken);
                     }
-                    var calendarSessions = calendars.ToDictionary(entry => entry.Key,
-                        entry => entry.Value?.Days.Where(day => day.CloseUtc is { } close && close <= _clock.GetUtcNow())
-                            .Select(day => day.Date).ToHashSet());
                     var sourceRequests = await PlanRequestsAsync(mappedAssets, provider, coverage, coverageReport, targetDate, cancellationToken);
                     foreach (var request in sourceRequests.SelectMany(SplitRequest))
                     {
@@ -110,13 +107,13 @@ public sealed class MarketHistorySynchronizer(
                             var asset = request.Assets.Single(item => string.Equals(item.Id, bar.Symbol, StringComparison.OrdinalIgnoreCase));
                             var calendar = calendars[asset.Id];
                             var date = DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime);
-                            if (calendar is not null && !calendarSessions[asset.Id]!.Contains(date))
+                            if (calendar?.RejectionReason(date, _clock.GetUtcNow()) is { } reason)
                             {
                                 if (rejectionStore is null)
                                 {
                                     throw new InvalidOperationException("A durable quarantine store is required to reject off-calendar bars.");
                                 }
-                                await rejectionStore.SaveAsync(new(bar, "OutsideReferenceSession:" + calendar.Id, _clock.GetUtcNow()), cancellationToken);
+                                await rejectionStore.SaveAsync(new(bar, reason, _clock.GetUtcNow()), cancellationToken);
                                 quarantinedBars++;
                                 continue;
                             }
@@ -197,14 +194,14 @@ public sealed class MarketHistorySynchronizer(
             targetDate,
             cancellationToken);
         var referenceCalendars = new Dictionary<string, HashSet<DateOnly>>(StringComparer.OrdinalIgnoreCase);
+        var referenceDates = new Dictionary<string, HashSet<DateOnly>>(StringComparer.OrdinalIgnoreCase);
         foreach (var asset in assets)
         {
-            var calendar = await ReadCalendarAsync(asset, targetDate, cancellationToken);
+            var calendar = await ReadCalendarKnowledgeAsync(asset, targetDate, cancellationToken);
             if (calendar is not null)
             {
-                referenceCalendars[asset.TradingCalendarId] = calendar.Days
-                    .Where(day => day.CloseUtc is { } close && close <= _clock.GetUtcNow())
-                    .Select(day => day.Date).ToHashSet();
+                referenceCalendars[asset.TradingCalendarId] = calendar.CompletedSessions(_clock.GetUtcNow());
+                referenceDates[asset.TradingCalendarId] = calendar.KnownDates;
             }
         }
         var coverage = MarketCoverageEvaluator.Evaluate(
@@ -213,7 +210,8 @@ public sealed class MarketHistorySynchronizer(
             boundaries,
             initialHistoryStart,
             targetDate,
-            referenceCalendars);
+            referenceCalendars,
+            referenceDates);
         for (var index = 0; index < coverage.Length; index++)
         {
             var item = coverage[index];
@@ -293,6 +291,12 @@ public sealed class MarketHistorySynchronizer(
         {
             return requestedStart;
         }
+        if (assetCoverage is { HasReferenceCalendar: true, ReferenceCalendarComplete: false }
+            && (!boundaries.TryGetValue(asset.Id, out var partialBoundary) || partialBoundary.FirstDate is null))
+        {
+            // Known missing sessions must not hide an older, still unsearched prefix.
+            return requestedStart;
+        }
         var missing = assetCoverage is null ? [] : assetCoverage.MissingSessions
             .Concat(assetCoverage.ProjectionMissingSessions ?? []).Order().ToArray();
         if (missing.Length > 0)
@@ -314,10 +318,14 @@ public sealed class MarketHistorySynchronizer(
     private static DateTimeOffset EndOfDay(DateOnly day) =>
         new(day.ToDateTime(TimeOnly.MaxValue), TimeSpan.Zero);
 
-    private Task<TradingCalendarSnapshot?> ReadCalendarAsync(MarketDataAsset asset, DateOnly targetDate, CancellationToken cancellationToken)
+    private async Task<TradingCalendarKnowledge?> ReadCalendarKnowledgeAsync(MarketDataAsset asset, DateOnly targetDate, CancellationToken cancellationToken)
     {
-        return calendarStore?.GetCoveringAsync(asset.TradingCalendarId, initialHistoryStart, targetDate, cancellationToken)
-            ?? Task.FromResult<TradingCalendarSnapshot?>(null);
+        if (calendarStore is null)
+        {
+            return null;
+        }
+        var snapshots = await calendarStore.GetIntersectingAsync(asset.TradingCalendarId, initialHistoryStart, targetDate, cancellationToken);
+        return snapshots.Count == 0 ? null : new TradingCalendarKnowledge(snapshots, initialHistoryStart, targetDate);
     }
 
     private async Task<IReadOnlyList<MarketBarInput>> ReadRiskAsync(string symbol, DateOnly targetDate, CancellationToken cancellationToken)
@@ -336,31 +344,32 @@ public sealed class MarketHistorySynchronizer(
         var rejected = 0;
         foreach (var asset in assets)
         {
-            var calendar = await ReadCalendarAsync(asset, targetDate, cancellationToken);
+            var calendar = await ReadCalendarKnowledgeAsync(asset, targetDate, cancellationToken);
             if (calendar is null)
             {
                 continue;
             }
-            var sessions = calendar.Days.Where(day => day.CloseUtc is { } close && close <= _clock.GetUtcNow())
-                .Select(day => day.Date).ToHashSet();
             var risk = await ReadRiskAsync(asset.Id, targetDate, cancellationToken);
-            var invalid = risk.Where(bar => !sessions.Contains(DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime))).ToArray();
+            var invalid = risk.Where(bar => calendar.RejectionReason(DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime), _clock.GetUtcNow()) is not null).ToArray();
             if (invalid.Length > 0 && rejectionStore is null)
             {
                 throw new InvalidOperationException("A durable quarantine store is required to reject existing off-calendar bars.");
             }
             foreach (var bar in invalid)
             {
-                await rejectionStore!.SaveAsync(new(bar, "OutsideReferenceSession:" + calendar.Id, _clock.GetUtcNow()), cancellationToken);
+                await rejectionStore!.SaveAsync(new(bar, calendar.RejectionReason(DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime), _clock.GetUtcNow())!, _clock.GetUtcNow()), cancellationToken);
                 rejected++;
             }
             // Historical quarantine is independently retryable if the process stops after the Risk commit.
             var historical = await historicalStore.BarsAsync(asset.Id, EndOfDay(targetDate).AddTicks(1), cancellationToken);
             var invalidHistorical = historical.Where(bar => DateOnly.FromDateTime(bar.Timestamp.UtcDateTime) >= initialHistoryStart
-                && !sessions.Contains(DateOnly.FromDateTime(bar.Timestamp.UtcDateTime))).ToArray();
+                && calendar.RejectionReason(DateOnly.FromDateTime(bar.Timestamp.UtcDateTime), _clock.GetUtcNow()) is not null).ToArray();
             if (invalidHistorical.Length > 0)
             {
-                await historicalStore.QuarantineBarsAsync(invalidHistorical, "OutsideReferenceSession:" + calendar.Id, cancellationToken);
+                foreach (var group in invalidHistorical.GroupBy(bar => calendar.RejectionReason(DateOnly.FromDateTime(bar.Timestamp.UtcDateTime), _clock.GetUtcNow())))
+                {
+                    await historicalStore.QuarantineBarsAsync(group, group.Key!, cancellationToken);
+                }
             }
         }
         return rejected;
@@ -467,11 +476,48 @@ public sealed class MarketHistorySynchronizer(
             }
             starts.Add((asset, from));
         }
-        return starts.GroupBy(item => item.From).SelectMany(group =>
+        var windows = new List<(MarketDataAsset Asset, DateOnly From, DateOnly To)>();
+        foreach (var (asset, from) in starts)
+        {
+            var calendar = await ReadCalendarKnowledgeAsync(asset, targetDate, cancellationToken);
+            var known = calendar?.KnownDates;
+            var sessions = calendar?.CompletedSessions(_clock.GetUtcNow());
+            var item = coverage.Single(row => row.Symbol == asset.Id);
+            if (calendar is null || item.ReferenceCalendarComplete ||
+                !boundaries.TryGetValue(asset.Id, out var stored) || stored.FirstDate is null)
+            {
+                windows.Add((asset, from, targetDate));
+                continue;
+            }
+            var missing = item.MissingSessions.Concat(item.ProjectionMissingSessions ?? []).ToHashSet();
+            DateOnly? windowStart = null;
+            DateOnly? lastRequired = null;
+            for (var dayNumber = from.DayNumber; dayNumber <= targetDate.DayNumber; dayNumber++)
+            {
+                var day = DateOnly.FromDayNumber(dayNumber);
+                var requiresFetch = known is null || !known.Contains(day) || missing.Contains(day);
+                if (requiresFetch)
+                {
+                    windowStart ??= day;
+                    lastRequired = day;
+                }
+                else if (sessions!.Contains(day) && windowStart is { } beginning)
+                {
+                    windows.Add((asset, beginning, lastRequired!.Value));
+                    windowStart = null;
+                    lastRequired = null;
+                }
+            }
+            if (windowStart is { } finalStart)
+            {
+                windows.Add((asset, finalStart, lastRequired!.Value));
+            }
+        }
+        return windows.GroupBy(item => (item.From, item.To)).SelectMany(group =>
         {
             var members = group.Select(item => item.Asset).ToArray();
-            return catalog is null ? new[] { new MarketHistoryRequest(members, group.Key, targetDate) }
-                : CatalogMarketHistoryRequests.Create(catalog, members, provider.Name, group.Key, targetDate);
+            return catalog is null ? new[] { new MarketHistoryRequest(members, group.Key.From, group.Key.To) }
+                : CatalogMarketHistoryRequests.Create(catalog, members, provider.Name, group.Key.From, group.Key.To);
         }).ToArray();
     }
 

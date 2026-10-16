@@ -9,7 +9,7 @@ namespace AlgoTrader.HostV6;
 
 public sealed class CommonCrawlIndexImporter(HttpClient http, IDocumentCollectionStore documents)
 {
-    internal const string ExtractorVersion = "commoncrawl-index-v1";
+    internal const string ExtractorVersion = "commoncrawl-index-v2-legacy-diagnostics";
     private readonly AlgoTrader.Application.Ports.IDocumentIngestionStore _ingestion = documents.Ingestion;
     private readonly DocumentArchiveFetcher _fetcher = new(http, documents.Provenance, documents.Ingestion);
     private readonly HistoricalDocumentAdapters _adapter = new(http, documents, NullLogger<HistoricalDocumentAdapters>.Instance);
@@ -92,6 +92,7 @@ public sealed class CommonCrawlIndexImporter(HttpClient http, IDocumentCollectio
                 var found = 0;
                 var page = request.Page;
                 var rejected = 0;
+                var unsupported = 0;
                 try
                 {
                     if (IsConfirmedEmpty(metadata))
@@ -120,6 +121,7 @@ public sealed class CommonCrawlIndexImporter(HttpClient http, IDocumentCollectio
                             captures.AddRange(result.Captures);
                             found += result.Captures.Length;
                             rejected += result.Rejected;
+                            unsupported += result.Unsupported;
                         }
                         catch (Exception exception) when (exception is not OperationCanceledException)
                         {
@@ -129,7 +131,8 @@ public sealed class CommonCrawlIndexImporter(HttpClient http, IDocumentCollectio
                     }
                     var more = page < totalPages;
                     diagnostics.Add(new(index.Id, more || rejected > 0 ? "partial" : found == 0 ? "empty" : "complete",
-                        request.Page, more ? page : null, totalPages, found, rejected > 0 ? "QuarantinedIndexRows:" + rejected : null));
+                        request.Page, more ? page : null, totalPages, found, rejected > 0 ? "QuarantinedIndexRows:" + rejected
+                            + (unsupported > 0 ? ";UnsupportedLegacyArcFormat:" + unsupported : "") : null));
                 }
                 catch (Exception exception) when (exception is not OperationCanceledException)
                 {
@@ -198,12 +201,12 @@ public sealed class CommonCrawlIndexImporter(HttpClient http, IDocumentCollectio
     internal async Task<CrawlCapture[]> ProcessAsync(DocumentArchiveInput input, CancellationToken cancellationToken) =>
         (await ParsePageAsync(input, cancellationToken)).Captures;
 
-    private async Task<(CrawlCapture[] Captures, int Rejected)> ParsePageAsync(DocumentArchiveInput input, CancellationToken cancellationToken)
+    private async Task<(CrawlCapture[] Captures, int Rejected, int Unsupported)> ParsePageAsync(DocumentArchiveInput input, CancellationToken cancellationToken)
     {
         if (IsConfirmedEmpty(input))
         {
             await _adapter.CompleteAsync(input, "empty", "NoCapturesForIndex", cancellationToken);
-            return ([], 0);
+            return ([], 0, 0);
         }
         HistoricalDocumentAdapters.RequireComplete(input);
         var parent = (await _ingestion.GetItemAsync(input.ItemId, cancellationToken))!;
@@ -212,6 +215,7 @@ public sealed class CommonCrawlIndexImporter(HttpClient http, IDocumentCollectio
         var captures = new List<CrawlCapture>();
         var lines = Encoding.UTF8.GetString(input.Capture.RawBytes!).Split('\n', StringSplitOptions.RemoveEmptyEntries);
         var rejected = 0;
+        var unsupported = 0;
         foreach (var line in lines)
         {
             var rowId = await _ingestion.BeginItemAsync(parent.RunId, "cc-index-row", input.Capture.SourceUrl,
@@ -243,12 +247,24 @@ public sealed class CommonCrawlIndexImporter(HttpClient http, IDocumentCollectio
                 }
                 // CDX searches use canonical keys; retain the actual indexed URL, not the lookup spelling.
                 capture = new(Get("url"), captured, crawl, Get("digest"), Get("filename"), offset, length);
+                if (System.Text.RegularExpressions.Regex.IsMatch(capture.WarcFile,
+                    @"^(?:parse-output/segment/[0-9]+|crawl-[0-9]+/[0-9]{4}/[0-9]{2}/[0-9]{2}/[0-9]{2})/[a-zA-Z0-9_-]+\.arc\.gz$")
+                    && Uri.TryCreate(capture.Url, UriKind.Absolute, out var legacyUrl)
+                    && legacyUrl.Scheme is "http" or "https" && legacyUrl.UserInfo.Length == 0)
+                {
+                    // Retain the raw descriptor for replay; ARC requires a separate bounded reader.
+                    throw new InvalidDataException("UnsupportedLegacyArcFormat");
+                }
                 CommonCrawlWarcReader.ValidateCapture(capture);
             }
             catch (Exception exception) when (exception is JsonException or InvalidDataException)
             {
                 await _ingestion.CompleteItemAsync(rowId, "quarantined", HistoricalDocumentAdapters.GetRejectionReason(exception), cancellationToken);
                 rejected++;
+                if (exception.Message == "UnsupportedLegacyArcFormat")
+                {
+                    unsupported++;
+                }
                 continue;
             }
             try
@@ -263,6 +279,6 @@ public sealed class CommonCrawlIndexImporter(HttpClient http, IDocumentCollectio
             captures.Add(capture);
         }
         await _adapter.CompleteAsync(input, "accepted", null, cancellationToken);
-        return (captures.ToArray(), rejected);
+        return (captures.ToArray(), rejected, unsupported);
     }
 }

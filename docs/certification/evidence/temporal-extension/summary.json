@@ -1,0 +1,374 @@
+{
+  "baseCommit": "644021b50ad1f96c9b5b187498d16df880f015c8",
+  "productionBaseline": "404b79c37d588e0f3a23825a51cdb5bed71e968b",
+  "runner": "NUnitLite 3.14.0",
+  "sdk": "8.0.426",
+  "result": "Passed",
+  "total": "68",
+  "passed": "68",
+  "failed": "0",
+  "skipped": "0",
+  "temporalScenarios": 17,
+  "temporalCases": 32,
+  "additionalExistingRegression": {
+    "id": "2",
+    "name": "AlgoTrader.IntegrationTests.dll",
+    "fullname": "/tmp/algotrader-nunit-runner/bin/Release/net8.0/AlgoTrader.IntegrationTests.dll",
+    "testcasecount": "545",
+    "result": "Passed",
+    "start-time": "2026-10-18T16:18:34.4782320Z",
+    "end-time": "2026-10-18T16:18:36.3063507Z",
+    "duration": "1.828088",
+    "total": "22",
+    "passed": "22",
+    "failed": "0",
+    "inconclusive": "0",
+    "skipped": "0",
+    "warnings": "0",
+    "asserts": "95",
+    "random-seed": "392873620"
+  },
+  "pythonGateTests": 10,
+  "cases": [
+    {
+      "caseId": null,
+      "name": "AlgoTrader.Tests.DataCertification.Tests.CertificationCatalogTests.Catalog_AllCasesHavePriorityAndExpectedEvidence",
+      "result": "Passed"
+    },
+    {
+      "caseId": null,
+      "name": "AlgoTrader.Tests.DataCertification.Tests.CertificationCatalogTests.Catalog_AllRequiredCasesExistExactlyOnce",
+      "result": "Passed"
+    },
+    {
+      "caseId": null,
+      "name": "AlgoTrader.Tests.DataCertification.Tests.CertificationCatalogTests.Catalog_NoCaseIsPrematurelyCertified",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-DOC-006",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.ReadWindowAsync_EquivalentOffsetCapture_UsesSameInstantAtBoundary",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-DOC-003",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.ReadWindowAsync_LaterCorrection_PreservesOriginalTextAtEarlierCutoff",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-DOC-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.ReadWindowAsync_LiveCaptureBoundary_UsesCollectionInsteadOfPublication(-1,0)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-DOC-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.ReadWindowAsync_LiveCaptureBoundary_UsesCollectionInsteadOfPublication(0,1)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-DOC-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.ReadWindowAsync_LiveCaptureBoundary_UsesCollectionInsteadOfPublication(1,1)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-DOC-007",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.ReadWindowAsync_MetadataOnlyEvent_IsExcludedFromTextEvidence",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-DOC-008",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.ReadWindowAsync_SnapshotTextTampering_RejectsUnverifiedEvidence",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-DOC-004",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.SaveAsync_ConflictingIdentity_RejectsTextOrMetadataRewrite(\"text\")",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-DOC-004",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.SaveAsync_ConflictingIdentity_RejectsTextOrMetadataRewrite(\"publisher\")",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-DOC-004",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.SaveAsync_ConflictingIdentity_RejectsTextOrMetadataRewrite(\"publication\")",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-DOC-002",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.SaveAsync_ExactSnapshotReplay_RetainsOneIdentityAndPayload",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-DOC-005",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.SaveAsync_InvalidProvenance_RejectsWithoutResearchEvidence(\"before-publication\")",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-DOC-005",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.SaveAsync_InvalidProvenance_RejectsWithoutResearchEvidence(\"after-collection\")",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-DOC-005",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.SaveAsync_InvalidProvenance_RejectsWithoutResearchEvidence(\"backdated-live\")",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-DOC-005",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.SaveAsync_InvalidProvenance_RejectsWithoutResearchEvidence(\"unproven-basis\")",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-MACRO-003",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.ReadVintagesAsync_LaterRevision_DoesNotRewriteEarlierKnowledge",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-MACRO-006",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.ReadVintagesAsync_OtherSeries_IsExcludedFromRequestedSeries",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-MACRO-007",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.ReadVintagesAsync_PayloadTampering_RejectsChecksumMismatch",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-MACRO-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.ReadVintagesAsync_PublicationAndObservationBoundaries_ApplyDeclaredTemporalMode(\"StrictObservedAsOf\",0,-1,0)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-MACRO-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.ReadVintagesAsync_PublicationAndObservationBoundaries_ApplyDeclaredTemporalMode(\"HistoricalReconstruction\",0,-1,0)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-MACRO-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.ReadVintagesAsync_PublicationAndObservationBoundaries_ApplyDeclaredTemporalMode(\"StrictObservedAsOf\",0,0,0)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-MACRO-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.ReadVintagesAsync_PublicationAndObservationBoundaries_ApplyDeclaredTemporalMode(\"HistoricalReconstruction\",0,0,1)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-MACRO-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.ReadVintagesAsync_PublicationAndObservationBoundaries_ApplyDeclaredTemporalMode(\"StrictObservedAsOf\",1,-1,0)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-MACRO-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.ReadVintagesAsync_PublicationAndObservationBoundaries_ApplyDeclaredTemporalMode(\"StrictObservedAsOf\",1,0,1)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-MACRO-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.ReadVintagesAsync_PublicationAndObservationBoundaries_ApplyDeclaredTemporalMode(\"StrictObservedAsOf\",1,1,1)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-MACRO-004",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.ReadVintagesAsync_SameReleaseCorrectedAfterCapture_RetainsBothObservedValues",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-MACRO-009",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.SaveAsync_EquivalentOffsetRelease_DoesNotCreateAnotherVintage",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-MACRO-005",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.SaveAsync_NonFiniteObservation_RejectsWithoutRetainingVersion(double.NaN)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-MACRO-005",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.SaveAsync_NonFiniteObservation_RejectsWithoutRetainingVersion(double.PositiveInfinity)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-MACRO-005",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.SaveAsync_NonFiniteObservation_RejectsWithoutRetainingVersion(double.NegativeInfinity)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-MACRO-008",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.SaveAsync_ReleaseBeforeObservation_RejectsImpossibleChronology",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-MACRO-002",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.SaveAsync_ReplayAtLaterCapture_PreservesFirstObservedIdentity",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PIT-006",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPersistenceCertificationTests.ReadNativeObservationsAsync_HistoricalBackfill_StrictModeExcludesLateCapture",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-STORE-003",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPersistenceCertificationTests.ReadRevisionsAsync_TamperedPayload_RejectsChecksumMismatch",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-REPLAY-002",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPersistenceCertificationTests.UpsertAsync_AdjustmentCorrection_PreservesOriginalRevisionAndRawClose",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-REPLAY-003",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPersistenceCertificationTests.UpsertAsync_ConflictingBatch_IsRejectedBeforeCanonicalOrRevisionWrite",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-STORE-002",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPersistenceCertificationTests.UpsertAsync_DatabaseFailure_RollsBackCanonicalRowsAndRevisionJournal",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-REPLAY-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPersistenceCertificationTests.UpsertAsync_ExactReplay_DoesNotDuplicateRowsOrRevisions",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PRICE-003",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPersistenceCertificationTests.UpsertAsync_InvalidAdjustedPrice_RejectsBatchWithoutPartialWrite(0,\"SplitAdjusted\")",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PRICE-003",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPersistenceCertificationTests.UpsertAsync_InvalidAdjustedPrice_RejectsBatchWithoutPartialWrite(-1,\"SplitAdjusted\")",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PRICE-003",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPersistenceCertificationTests.UpsertAsync_InvalidAdjustedPrice_RejectsBatchWithoutPartialWrite(double.NaN,\"SplitAdjusted\")",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PRICE-003",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPersistenceCertificationTests.UpsertAsync_InvalidAdjustedPrice_RejectsBatchWithoutPartialWrite(double.PositiveInfinity,\"SplitAdjusted\")",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PRICE-003",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPersistenceCertificationTests.UpsertAsync_InvalidAdjustedPrice_RejectsBatchWithoutPartialWrite(50,null)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PRICE-003",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPersistenceCertificationTests.UpsertAsync_InvalidAdjustedPrice_RejectsBatchWithoutPartialWrite(null,\"SplitAdjusted\")",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PRICE-003",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPersistenceCertificationTests.UpsertAsync_InvalidAdjustedPrice_RejectsBatchWithoutPartialWrite(50,\"Raw\")",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-STORE-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPersistenceCertificationTests.UpsertAsync_OldMultiAssetSession_RestartPreservesRawAndAdjustedPrices(\"SPY\",1993,1,29)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-STORE-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPersistenceCertificationTests.UpsertAsync_OldMultiAssetSession_RestartPreservesRawAndAdjustedPrices(\"QQQ\",2000,3,10)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-STORE-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPersistenceCertificationTests.UpsertAsync_OldMultiAssetSession_RestartPreservesRawAndAdjustedPrices(\"EWJ\",2008,9,15)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PRICE-002",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_AdjustedPriceRevision_PreservesRawPriceAndHistoricalAdjustment",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PIT-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_AvailabilityBoundary_UsesInclusiveCutoff(-1,0)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PIT-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_AvailabilityBoundary_UsesInclusiveCutoff(0,1)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PIT-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_AvailabilityBoundary_UsesInclusiveCutoff(1,1)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-ID-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_CaseDifferences_PreservesAssetAndProviderIdentity(\"SPY\",\"Primary\")",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-ID-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_CaseDifferences_PreservesAssetAndProviderIdentity(\"spy\",\"primary\")",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-ID-002",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_DifferentInstrument_RejectsMixedAssetInput",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PIT-004",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_HistoricalBackfill_IsAbsentBeforeFirstCapture",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PRICE-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_IncompatibleProfiles_RejectsMixedTimeSeries(\"1wk\",\"Raw\")",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PRICE-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_IncompatibleProfiles_RejectsMixedTimeSeries(\"1d\",\"SplitAdjusted\")",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PIT-005",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_InputPermutation_ProducesSameOrderedVersions",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PIT-002",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_KnowledgeBoundary_UsesInclusiveCaptureCutoff(-1,0)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PIT-002",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_KnowledgeBoundary_UsesInclusiveCaptureCutoff(0,1)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PIT-002",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_KnowledgeBoundary_UsesInclusiveCaptureCutoff(1,1)",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-PIT-003",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_LaterCorrection_PreservesEarlierKnowledgeSnapshot",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-SRC-002",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_PrimaryNotYetKnown_UsesEligibleBackup",
+      "result": "Passed"
+    },
+    {
+      "caseId": "LC-SRC-001",
+      "name": "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_ProviderConflict_UsesConfiguredPriorityBeforeRecency",
+      "result": "Passed"
+    }
+  ]
+}

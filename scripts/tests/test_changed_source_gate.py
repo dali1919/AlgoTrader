@@ -6,7 +6,7 @@ import unittest
 
 
 class ChangedSourceGateTests(unittest.TestCase):
-    def verify(self, production_change=False, changed_hits=1, instrument_changed=True):
+    def verify(self, production_change=False, changed_hits=1, instrument_changed=True, unchanged_hits=1):
         with tempfile.TemporaryDirectory() as directory:
             repository = Path(directory)
 
@@ -40,7 +40,7 @@ class ChangedSourceGateTests(unittest.TestCase):
                 folder.mkdir(parents=True)
                 (folder / (project + ".trx")).write_text(
                     '<TestRun><Counters total="1" executed="1" /></TestRun>')
-            lines = ''.join(f'<line number="{number}" hits="{changed_hits if number == 2 else 1}" />'
+            lines = ''.join(f'<line number="{number}" hits="{changed_hits if number == 2 else unchanged_hits}" />'
                             for number in range(1, 11) if number != 2 or instrument_changed)
             (repository / "TestResults/coverage.cobertura.xml").write_text(
                 '<coverage><packages><package><classes><class filename="src/Example/Store.cs">'
@@ -60,6 +60,12 @@ class ChangedSourceGateTests(unittest.TestCase):
 
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("changed C# source line coverage is below 80.0%", result.stderr)
+
+    def test_test_only_change_below_global_threshold_still_fails(self):
+        result = self.verify(unchanged_hits=0)
+
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("production C# line coverage is below 80.0%", result.stderr)
 
     def test_uninstrumented_changed_production_source_still_fails(self):
         result = self.verify(production_change=True, instrument_changed=False)

@@ -5,7 +5,7 @@ namespace AlgoTrader.HostV6;
 
 public static class StoredMarketRevisionSelector
 {
-    public const string PolicyVersion = "configured-provider-order-latest-known-reconciled-catalog-v5";
+    public const string PolicyVersion = "configured-provider-order-latest-known-reconciled-catalog-v6";
 
     public static NativeMarketObservation[] Select(NativeMarketObservation[] revisions, MarketDataAsset asset,
         DateTimeOffset cutoff, DateTimeOffset knownBy, InstrumentCatalogSnapshot? catalog = null)

@@ -146,6 +146,7 @@ class CertificationProviderTests(unittest.TestCase):
         self.assertEqual(len(data['Assets']),10)
         self.assertTrue(all(asset['PriceReconciliation']['MinimumProviderCount']==2 for asset in data['Assets']))
         self.assertTrue(all(asset['Instrument']['Currency']=='USD' for asset in data['Assets']))
+        self.assertTrue(all(asset['PriceReconciliation']['RequireKnownCloseConvention'] for asset in data['Assets']))
 
 
 if __name__ == '__main__': unittest.main()

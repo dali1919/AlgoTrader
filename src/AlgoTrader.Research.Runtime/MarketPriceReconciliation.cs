@@ -42,6 +42,12 @@ internal static class MarketPriceReconciliation
             {
                 throw new InvalidDataException("Provider reconciliation requires comparable instrument, catalog, bar-size and adjustment evidence with finite positive prices.");
             }
+            if (row.CloseConvention != reference.CloseConvention
+                || policy.RequireKnownCloseConvention && row.CloseConvention is null
+                || row.CloseConvention is not (null or "ConsolidatedDaily" or "ExchangeEndOfDay" or "PrimaryExchangeAuction"))
+            {
+                throw new InvalidDataException("Provider reconciliation requires the same explicit financial closing-price convention.");
+            }
             Compare(reference.Close, row.Close, reference.Provider, row.Provider, policy);
             if (policy.CompareAdjustedClose)
             {

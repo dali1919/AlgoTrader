@@ -71,7 +71,10 @@ def build_plan(configuration):
 
 
 def http_get(endpoint, parameters, headers):
-    request = urllib.request.Request(endpoint + '?' + urllib.parse.urlencode(parameters),
+    query = urllib.parse.urlencode(parameters)
+    separator = '&' if '?' in endpoint else '?'
+    url = endpoint + separator + query if query else endpoint
+    request = urllib.request.Request(url,
                                      headers={'User-Agent': 'AlgoTrader-DataCertification/1.0', **headers})
     try:
         with urllib.request.urlopen(request, timeout=30) as response:

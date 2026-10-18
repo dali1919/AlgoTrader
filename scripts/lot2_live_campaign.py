@@ -9,6 +9,7 @@ import math
 import sys
 import time
 from certification_providers import build_plan, http_get, load_credentials
+from lot2_close_reference import close_conventions_comparable
 
 
 def compact_requests(requests):
@@ -177,6 +178,8 @@ def run(configuration, credentials, output, offline=False):
     calendar_knowledge,calendar_receipts=read_calendar_references(configuration)
     quarantine=[];candidate_rows=0
     policy=plan['ReconciliationPolicy']
+    conventions={'TwelveData':'ExchangeEndOfDay','Alpaca':'ConsolidatedDaily'}
+    definitions_comparable=close_conventions_comparable(list(conventions.values()),policy.get('RequireKnownCloseConvention',False))
     for instrument in instruments:
         symbol=instrument['Symbol']
         for provider in ('TwelveData','Alpaca'):
@@ -194,7 +197,7 @@ def run(configuration, credentials, output, offline=False):
         candidate_rows+=len(candidates)*2
         (candidate_directory/(symbol+'.json')).write_text(json.dumps({'InstrumentId':instrument['InstrumentId'],'ReleaseEligible':False,'Rows':candidates},separators=(',',':'))+'\n')
     report={'Scope':plan['Scope'],'ScopeLimits':plan['ScopeLimits'],'CapturedAtUtc':datetime.now(timezone.utc).isoformat(),'Comparisons':comparisons,'CollectionFailures':failures,
-            'Captures':client.captures,'CalendarReferences':calendar_receipts,'CalendarCoverageComplete':False,'QuarantineFindings':len(quarantine),'CandidateObservations':candidate_rows,'Policy':policy,'TotalNormalizedRows':sum(len(rows) for rows in series.values()),'AllPairwiseComparisonsAccepted':not failures and not quarantine and all(row['Accepted'] for row in comparisons),
+            'Captures':client.captures,'CalendarReferences':calendar_receipts,'CalendarCoverageComplete':False,'QuarantineFindings':len(quarantine),'CandidateObservations':candidate_rows,'Policy':policy,'CloseConventions':conventions,'CloseDefinitionsComparable':definitions_comparable,'TotalNormalizedRows':sum(len(rows) for rows in series.values()),'AllPairwiseComparisonsAccepted':definitions_comparable and not failures and not quarantine and all(row['Accepted'] for row in comparisons),
             'ToleranceRationale':'Existing production allowance: USD 0.01 plus one basis point of primary close, with four machine-epsilon price-scale roundoff only; original parameters are unchanged',
             'ReleaseEligible':False,'UnqualifiedEvidence':['Independent full-window calendars and lifecycle/universe references','Complete corporate-action/return and historical factor-vintage evidence','Full operational recovery and incident qualification']}
     report['NormalizedHashes']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in normalized.glob('*.json')}

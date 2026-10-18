@@ -23,6 +23,7 @@ public sealed class CertificationProviderConventionTests
         var result = await provider.GetDailyBarsAsync(Request(), CancellationToken.None);
 
         Assert.That(result.Single().Adjustment, Is.EqualTo(expected));
+        Assert.That(result.Single().CloseConvention, Is.EqualTo("ConsolidatedDaily"));
         Assert.That(result.Single().Close, Is.EqualTo(255.24), "Source quotes must not be silently corrected.");
     }
 
@@ -42,6 +43,7 @@ public sealed class CertificationProviderConventionTests
         var result = await provider.GetDailyBarsAsync(Request(), CancellationToken.None);
 
         Assert.That(result.Single().Adjustment, Is.EqualTo(expected));
+        Assert.That(result.Single().CloseConvention, Is.EqualTo("ExchangeEndOfDay"));
         Assert.That(result.Single().Close, Is.EqualTo(248.11));
     }
 

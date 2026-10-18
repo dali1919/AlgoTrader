@@ -176,7 +176,15 @@
       ],
       "Currency": "USD",
       "Exchange": "XNMS",
-      "TimeZoneId": "America/New_York"
+      "TimeZoneId": "America/New_York",
+      "PrimaryVenueTransitions": [
+        {
+          "EffectiveFrom": "2017-08-02",
+          "Before": "ARCX",
+          "After": "XNMS",
+          "Source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2017-175"
+        }
+      ]
     },
     {
       "InstrumentId": "US-ETF-TLT",
@@ -190,7 +198,15 @@
       ],
       "Currency": "USD",
       "Exchange": "XNMS",
-      "TimeZoneId": "America/New_York"
+      "TimeZoneId": "America/New_York",
+      "PrimaryVenueTransitions": [
+        {
+          "EffectiveFrom": "2016-02-02",
+          "Before": "ARCX",
+          "After": "XNMS",
+          "Source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2016-20"
+        }
+      ]
     },
     {
       "InstrumentId": "US-ETF-GLD",
@@ -218,7 +234,8 @@
     "AbsoluteTolerance": 0.01,
     "RelativeTolerance": 0.0001,
     "CompareAdjustedClose": false,
-    "MinimumProviderCount": 2
+    "MinimumProviderCount": 2,
+    "RequireKnownCloseConvention": true
   },
   "CalendarReferences": [
     {

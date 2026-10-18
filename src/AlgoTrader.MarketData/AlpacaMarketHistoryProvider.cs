@@ -94,7 +94,7 @@ public sealed class AlpacaMarketHistoryProvider(
             await using var body = await response.Content.ReadAsStreamAsync(cancellationToken);
             using var document = await JsonDocument.ParseAsync(body, cancellationToken: cancellationToken);
             output.AddRange(ParseResponse(document.RootElement, providerSymbols)
-                .Select(bar => bar with { Adjustment = adjustmentBasis }));
+                .Select(bar => bar with { Adjustment = adjustmentBasis, CloseConvention = "ConsolidatedDaily" }));
             pageToken = document.RootElement.TryGetProperty("next_page_token", out var token)
                 && token.ValueKind == JsonValueKind.String
                     ? token.GetString()

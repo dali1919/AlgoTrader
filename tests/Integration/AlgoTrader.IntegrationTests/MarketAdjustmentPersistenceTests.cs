@@ -63,6 +63,10 @@ public sealed class MarketAdjustmentPersistenceTests
         var revisions = await new AdoMarketBarRepository(database.ConnectionString, NullLogger<AdoMarketBarRepository>.Instance)
             .ReadRevisionsAsync("QA", DateTimeOffset.UtcNow.AddMinutes(1), CancellationToken.None);
         Assert.That(revisions.Single().Bar.Adjustment, Is.EqualTo(expectedBasis));
+        Assert.That(revisions.Single().Bar.CloseConvention, Is.EqualTo("ExchangeEndOfDay"));
+        var native = await new AdoMarketBarRepository(database.ConnectionString, NullLogger<AdoMarketBarRepository>.Instance)
+            .ReadNativeObservationsAsync("QA", DateTimeOffset.Parse("2019-01-01T00:00:00Z"), DateTimeOffset.UtcNow.AddMinutes(1), "HistoricalReconstruction", CancellationToken.None);
+        Assert.That(native.Single().CloseConvention, Is.EqualTo("ExchangeEndOfDay"));
         Assert.That(result.NewlyAddedRows, Is.EqualTo(1));
         Assert.That(starts, Has.All.GreaterThanOrEqualTo(new DateOnly(1990, 1, 1)));
         Assert.That(result.Coverage!.Single().RequestedFrom, Is.EqualTo(new DateOnly(1980, 1, 1)));

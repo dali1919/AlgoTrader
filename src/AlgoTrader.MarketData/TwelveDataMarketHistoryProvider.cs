@@ -80,7 +80,7 @@ public sealed class TwelveDataMarketHistoryProvider(HttpClient http, string apiK
             await using var body = await response.Content.ReadAsStreamAsync(cancellationToken);
             using var document = await JsonDocument.ParseAsync(body, cancellationToken: cancellationToken);
             results.AddRange(ParseResponse(document.RootElement, chunk, DateTimeOffset.UtcNow)
-                .Select(bar => bar with { Adjustment = adjustmentBasis }));
+                .Select(bar => bar with { Adjustment = adjustmentBasis, CloseConvention = "ExchangeEndOfDay" }));
         }
 
         return results.Where(bar => DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime) >= request.From

@@ -1,0 +1,37 @@
+EEEE......
+======================================================================
+ERROR: test_ambiguous_listing_transfer_is_rejected (test_lot2_close_reference.CalendarReferenceTests.test_ambiguous_listing_transfer_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_close_reference.py", line 48, in test_ambiguous_listing_transfer_is_rejected
+    from lot2_close_reference import primary_exchange
+ImportError: cannot import name 'primary_exchange' from 'lot2_close_reference' (/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/lot2_close_reference.py)
+
+======================================================================
+ERROR: test_dst_and_early_close_are_normalized_in_new_york (test_lot2_close_reference.CalendarReferenceTests.test_dst_and_early_close_are_normalized_in_new_york)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_close_reference.py", line 32, in test_dst_and_early_close_are_normalized_in_new_york
+    from lot2_close_reference import calendar_days
+ImportError: cannot import name 'calendar_days' from 'lot2_close_reference' (/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/lot2_close_reference.py)
+
+======================================================================
+ERROR: test_duplicate_and_reversed_sessions_are_rejected (test_lot2_close_reference.CalendarReferenceTests.test_duplicate_and_reversed_sessions_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_close_reference.py", line 38, in test_duplicate_and_reversed_sessions_are_rejected
+    from lot2_close_reference import calendar_days
+ImportError: cannot import name 'calendar_days' from 'lot2_close_reference' (/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/lot2_close_reference.py)
+
+======================================================================
+ERROR: test_listing_transfer_is_effective_from_its_published_date (test_lot2_close_reference.CalendarReferenceTests.test_listing_transfer_is_effective_from_its_published_date)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_close_reference.py", line 43, in test_listing_transfer_is_effective_from_its_published_date
+    from lot2_close_reference import primary_exchange
+ImportError: cannot import name 'primary_exchange' from 'lot2_close_reference' (/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/lot2_close_reference.py)
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+FAILED (errors=4)

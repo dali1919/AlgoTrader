@@ -1,0 +1,83 @@
+{
+  "Certification": {
+    "Times": {
+      "creation": "2026-10-19T00:36:40.5444295+02:00",
+      "queuing": "2026-10-19T00:36:40.5444295+02:00",
+      "start": "2026-10-19T00:36:39.4166678+02:00",
+      "finish": "2026-10-19T00:36:43.9529400+02:00"
+    },
+    "Counters": {
+      "total": "217",
+      "executed": "217",
+      "passed": "217",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "Sha256": "b48e03d0321c4c0d8d116a450d677479158d26dacf8d517bad21eba090ce44fe"
+  },
+  "Integration": {
+    "Times": {
+      "creation": "2026-10-19T00:35:13.1540706+02:00",
+      "queuing": "2026-10-19T00:35:13.1540707+02:00",
+      "start": "2026-10-19T00:35:11.3731228+02:00",
+      "finish": "2026-10-19T00:36:24.6574715+02:00"
+    },
+    "Counters": {
+      "total": "561",
+      "executed": "561",
+      "passed": "561",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "Sha256": "eea421e158af54c086cceae0b64aa899edf1383d2198d51eedac23a3c1af2a81"
+  },
+  "Unit": {
+    "Times": {
+      "creation": "2026-10-19T00:37:01.2675216+02:00",
+      "queuing": "2026-10-19T00:37:01.2675216+02:00",
+      "start": "2026-10-19T00:37:00.7281687+02:00",
+      "finish": "2026-10-19T00:37:02.5019247+02:00"
+    },
+    "Counters": {
+      "total": "281",
+      "executed": "281",
+      "passed": "281",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "Sha256": "a1b62f03e12201025901745a3c40a50f861afd8cdb47d76283f6aad99d3b3868"
+  }
+}

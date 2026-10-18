@@ -1,0 +1,148 @@
+{
+  "SchemaVersion": 1,
+  "ScopeStatus": "QA target; not certified; observed dates and full inventory require independent reconciliation",
+  "UserAuthorized": true,
+  "Window": {
+    "From": "2000-01-01",
+    "To": "2026-10-16",
+    "ToRationale": "Last completed trading date before the Sunday campaign start"
+  },
+  "TemporalMode": "HistoricalReconstruction",
+  "UniverseId": "qa-multiasset-2000-v1",
+  "UniverseMeaning": "Retrospectively chosen QA test panel; not a historically investable strategy universe or historical S&P/Nasdaq constituent list",
+  "Instruments": [
+    {
+      "InstrumentId": "US-EQUITY-AAPL",
+      "Symbol": "AAPL",
+      "Name": "Apple",
+      "AssetClass": "Equity",
+      "Currency": "USD",
+      "CoverageFrom": "2000-01-01",
+      "CoverageToExclusive": null,
+      "DateStatus": "Campaign coverage bound, not asserted original listing date",
+      "Qualified": false
+    },
+    {
+      "InstrumentId": "US-EQUITY-XOM",
+      "Symbol": "XOM",
+      "Name": "Exxon Mobil",
+      "AssetClass": "Equity",
+      "Currency": "USD",
+      "CoverageFrom": "2000-01-01",
+      "CoverageToExclusive": null,
+      "DateStatus": "Campaign coverage bound, not asserted original listing date",
+      "Qualified": false
+    },
+    {
+      "InstrumentId": "US-EQUITY-LEH-NYSE",
+      "Symbol": "LEH",
+      "Name": "Lehman Brothers NYSE common stock",
+      "AssetClass": "Equity",
+      "Currency": "USD",
+      "CoverageFrom": "2000-01-01",
+      "CoverageToExclusive": "2008-09-18",
+      "DateStatus": "Reviewed campaign coverage bound; precise intraday suspension and venue history remain to reconcile",
+      "Qualified": false
+    },
+    {
+      "InstrumentId": "US-INDEX-SPX",
+      "Symbol": "SPX",
+      "Name": "S&P 500 price index",
+      "AssetClass": "Index",
+      "Currency": "USD",
+      "CoverageFrom": "2000-01-01",
+      "CoverageToExclusive": null,
+      "DateStatus": "Campaign coverage bound, not asserted original listing date",
+      "Qualified": false
+    },
+    {
+      "InstrumentId": "US-INDEX-NDX",
+      "Symbol": "NDX",
+      "Name": "Nasdaq-100 price index",
+      "AssetClass": "Index",
+      "Currency": "USD",
+      "CoverageFrom": "2000-01-01",
+      "CoverageToExclusive": null,
+      "DateStatus": "Campaign coverage bound, not asserted original listing date",
+      "Qualified": false
+    },
+    {
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "Name": "SPDR S&P 500 ETF",
+      "AssetClass": "ETF",
+      "Currency": "USD",
+      "CoverageFrom": "2000-01-01",
+      "CoverageToExclusive": null,
+      "DateStatus": "Campaign coverage bound, not asserted original listing date",
+      "Qualified": false
+    },
+    {
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "Name": "Invesco QQQ",
+      "AssetClass": "ETF",
+      "Currency": "USD",
+      "CoverageFrom": "2000-01-01",
+      "CoverageToExclusive": null,
+      "DateStatus": "Campaign coverage bound, not asserted original listing date",
+      "Qualified": false
+    },
+    {
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "Name": "SPDR Gold Shares",
+      "AssetClass": "ETF",
+      "Currency": "USD",
+      "CoverageFrom": "2004-11-18",
+      "CoverageToExclusive": null,
+      "DateStatus": "Campaign coverage bound, not asserted original listing date",
+      "Qualified": false
+    },
+    {
+      "InstrumentId": "US-BOND-912810FJ2",
+      "Symbol": "912810FJ2",
+      "Name": "US Treasury 6.125% 2029-08-15",
+      "AssetClass": "Bond",
+      "Currency": "USD",
+      "CoverageFrom": "2000-01-01",
+      "CoverageToExclusive": null,
+      "DateStatus": "Campaign coverage bound, not asserted original listing date",
+      "Qualified": false
+    },
+    {
+      "InstrumentId": "US-BOND-912810FM5",
+      "Symbol": "912810FM5",
+      "Name": "US Treasury 6.25% 2030-05-15",
+      "AssetClass": "Bond",
+      "Currency": "USD",
+      "CoverageFrom": "2000-02-15",
+      "CoverageToExclusive": null,
+      "DateStatus": "Campaign coverage bound, not asserted original listing date",
+      "Qualified": false
+    }
+  ],
+  "RecoveryPolicy": {
+    "Target": "Windows 11 x64, .NET 8, local NTFS; actual CI OS/filesystem recorded separately",
+    "MaximumDataLossSeconds": 900,
+    "MaximumRecoverySeconds": 300,
+    "BackupIntervalSeconds": 300,
+    "MaximumAcknowledgedTransactionLossAfterCrash": 0,
+    "RequiredSuccessfulRecoveryCycles": 3,
+    "JournalModes": [
+      "DELETE",
+      "WAL"
+    ],
+    "ActiveDatabasePlacement": "Local non-synchronized filesystem; preserve originals and restore into a separate directory",
+    "BudgetDecision": "QA baseline selected under explicit user delegation; measured attainment still required"
+  },
+  "QualificationNotes": [
+    "No ETF is used as an individual bond, and no constant-maturity yield is treated as an individual bond price.",
+    "Bond coupons, accrued interest, clean/dirty price, maturity/redemption and settlement conventions must be qualified before any bond total-return claim.",
+    "Price indexes are kept separate from ETFs and total-return indexes.",
+    "The ten-instrument QA panel does not prove complete historical index constituents.",
+    "Data captured in 2026 does not prove observed availability in 2000; current adjusted snapshots cannot be used as point-in-time factor vintages."
+  ],
+  "Review": null,
+  "ReleaseEligible": false
+}

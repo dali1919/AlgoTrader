@@ -2,7 +2,7 @@
   "BaselineCommit": "d74e774e207bc7d14b550fb7f9a4e86e01b62ff9",
   "ReleaseEligible": false,
   "Files": {
-    "docs/certification/LOT2_DIVERGENCE_REMEDIATION.md": "ff747bc50590bbdacce1b905b7b82644cb0a0e57a2f417460cea478329e3915f",
+    "docs/certification/LOT2_DIVERGENCE_REMEDIATION.md": "9b1754620de675a51f8dc2c9a68df9b6fcd6f5188136515465390f89499266cb",
     "docs/certification/LOT2_INTEGRITY.json": "4c8ada1629829a2db4303e88286c2096617393bf50cd53e9374654b87b0bcfe6",
     "docs/certification/LOT2_INTEGRITY.md": "f2ee144ff19432fad50e5c36ea2a640beae96ee8ff1bf705a5b4641086e51838",
     "docs/certification/LOT2_PROVIDERS.json": "a999cb0b25ca50c4a93822ac4cf14db429c197679f6ee79670e16489263aee1f",
@@ -40,6 +40,7 @@
     "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs": "21f33ac5544707893f689701a0df2a670e185648cede1e9118c469ce35018ab0",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketProviderQuorumCertificationTests.cs": "6cdc7854da7d6b672da202574d54febe6b90ef9df92e3cf240a93fb302820ab2",
     "tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs": "ffc919be618afcf0be9d1fc8c41266a35591db365a4eeb98834dc08758a59a4c",
-    "tests/Integration/AlgoTrader.IntegrationTests/MarketAdjustmentPersistenceTests.cs": "0f9cab63c5fa8ba8d219b3f7f55edcbf529c59a8d033381f6ce2051337d44739"
+    "tests/Integration/AlgoTrader.IntegrationTests/MarketAdjustmentPersistenceTests.cs": "0f9cab63c5fa8ba8d219b3f7f55edcbf529c59a8d033381f6ce2051337d44739",
+    "docs/certification/evidence/lot2/divergence-remediation/validation-results.json": "7c42ddf1afbca0d73207697867ea97fa666cb6fd52853a9de1ad706587569540"
   }
 }

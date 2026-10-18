@@ -24,7 +24,7 @@ The generated `appsettings.Certification.json` belongs beside the built/publishe
 
 ## Validation and limits
 
-Red checks cover missing quorum, adapter request conventions, quarantine boundaries, zero-tolerance behavior, and SQLite rejection of valid adjustment conventions. Green local checks include 208 certification tests, 281 unit tests, the full integration suite, 101 Python tests, source traceability and whitespace verification. Exact execution logs are retained alongside this report's evidence.
+Red checks cover missing quorum, adapter request conventions, quarantine boundaries, zero-tolerance behavior, and SQLite rejection of valid adjustment conventions. Green local checks include 208 certification tests, 281 unit tests, 561 integration tests, 101 Python tests, source traceability and whitespace verification. Exact execution logs are retained alongside this report's evidence.
 
 The affected integration project builds with zero warnings/errors. A full local Release solution build was attempted but fails in unrelated smoke projects and Benchmark API because the local dependency cache lacks NUnit/OpenAPI compile references; it is not reported as passing. GitHub full builds and both unchanged 80% coverage gates remain required.
 

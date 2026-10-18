@@ -11,7 +11,9 @@ internal static class MarketPriceReconciliation
         {
             return;
         }
-        if (!double.IsFinite(policy.AbsoluteTolerance) || policy.AbsoluteTolerance < 0
+        var minimumProviders = policy.MinimumProviderCount ?? 1;
+        if (minimumProviders < 1 || minimumProviders > asset.ProviderSymbols.Count
+            || !double.IsFinite(policy.AbsoluteTolerance) || policy.AbsoluteTolerance < 0
             || !double.IsFinite(policy.RelativeTolerance) || policy.RelativeTolerance < 0
             || asset.Instrument is null || !string.Equals(asset.Currency, asset.Instrument.Currency, StringComparison.Ordinal))
         {
@@ -24,6 +26,10 @@ internal static class MarketPriceReconciliation
         if (asset.PriceReconciliation is not { } policy)
         {
             return;
+        }
+        if (latest.Select(row => row.Provider).Distinct(StringComparer.OrdinalIgnoreCase).Count() < (policy.MinimumProviderCount ?? 1))
+        {
+            throw new InvalidDataException("Independent provider quorum is not satisfied for this market session.");
         }
         var reference = latest[0];
         foreach (var row in latest)
@@ -61,7 +67,12 @@ internal static class MarketPriceReconciliation
         MarketPriceReconciliationPolicy policy)
     {
         var allowance = policy.AbsoluteTolerance + policy.RelativeTolerance * Math.Abs(expected);
-        if (!double.IsFinite(allowance) || Math.Abs(actual - expected) > allowance)
+        // Bound binary representation noise only; this does not change the declared financial tolerance.
+        const double machineEpsilon = 2.2204460492503131e-16;
+        var roundoff = allowance > 0
+            ? 4 * machineEpsilon * Math.Max(1, Math.Max(Math.Abs(expected), Math.Abs(actual)))
+            : 0;
+        if (!double.IsFinite(allowance) || Math.Abs(actual - expected) > allowance + roundoff)
         {
             throw new InvalidDataException($"Provider price discrepancy between {referenceProvider} and {provider} exceeds the declared tolerance.");
         }

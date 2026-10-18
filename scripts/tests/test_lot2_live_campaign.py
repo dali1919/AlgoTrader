@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from lot2_live_campaign import normalize_twelve, normalize_alpaca, compare_prices, compact_requests
+from lot2_live_campaign import normalize_twelve, normalize_alpaca, compare_prices, compact_requests, partition_calendar, partition_pairs
 
 
 class Lot2LiveCampaignTests(unittest.TestCase):
@@ -35,6 +35,38 @@ class Lot2LiveCampaignTests(unittest.TestCase):
         rows=[{'Session':'2016-01-04','Close':100}]
         self.assertTrue(compare_prices(rows,rows,0,0)['Accepted'])
         self.assertFalse(compare_prices([],[],0,0)['Accepted'])
+
+    def test_comparison_uses_the_existing_additive_runtime_allowance(self):
+        primary=[{'Session':'2020-01-02','Close':1000}]
+        reference=[{'Session':'2020-01-02','Close':1000.105}]
+        self.assertTrue(compare_prices(primary,reference,0.01,0.0001)['Accepted'])
+
+    def test_cent_boundary_accepts_roundoff_but_not_real_excess(self):
+        primary=[{'Session':'2020-01-02','Close':100}]
+        self.assertTrue(compare_prices(primary,[{'Session':'2020-01-02','Close':100.01}],0.01,0)['Accepted'])
+        self.assertFalse(compare_prices(primary,[{'Session':'2020-01-02','Close':100.0100001}],0.01,0)['Accepted'])
+
+    def test_closed_calendar_bar_is_preserved_in_quarantine_and_unknown_days_are_not_invented(self):
+        rows=[{'Session':'2025-12-25','Close':81},{'Session':'2020-01-02','Close':100}]
+        accepted,quarantine=partition_calendar(rows,{'2025-12-25':{'Date':'2025-12-25','CloseUtc':None,'ClosureReason':'Christmas'}})
+        self.assertEqual(accepted,[rows[1]])
+        self.assertEqual(quarantine[0]['Observation'],rows[0])
+        self.assertEqual(quarantine[0]['Reason'],'ClosedReferenceSession')
+
+    def test_conflict_quarantine_preserves_both_sources_and_never_selects_primary_alone(self):
+        primary=[{'Session':'2020-01-02','Close':248.11}]
+        reference=[{'Session':'2020-01-02','Close':255.24}]
+        candidates,findings=partition_pairs(primary,reference,0.01,0.0001)
+        self.assertEqual(candidates,[])
+        self.assertEqual(findings[0]['Observations'],{'TwelveData':primary[0],'Alpaca':reference[0]})
+        self.assertEqual(findings[0]['Reason'],'ProviderCloseDiscrepancy')
+        self.assertEqual(partition_pairs(primary,[],0.01,0.0001)[1][0]['Reason'],'MissingIndependentProvider')
+
+    def test_zero_tolerance_does_not_allow_a_representable_price_difference(self):
+        import math
+        primary=[{'Session':'2020-01-02','Close':100}]
+        reference=[{'Session':'2020-01-02','Close':math.nextafter(100,math.inf)}]
+        self.assertFalse(compare_prices(primary,reference,0,0)['Accepted'])
 
 
 if __name__=='__main__':unittest.main()

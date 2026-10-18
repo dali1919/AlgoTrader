@@ -8,6 +8,8 @@
     "src/AlgoTrader.Application/MarketBarInput.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Application/MarketBarInput.cs",
     "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs",
     "src/AlgoTrader.Domain/TradingCalendarIntegrity.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Domain/TradingCalendarIntegrity.cs",
-    "src/AlgoTrader.MarketData/MarketCoverageEvaluator.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.MarketData/MarketCoverageEvaluator.cs"
+    "src/AlgoTrader.MarketData/MarketCoverageEvaluator.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.MarketData/MarketCoverageEvaluator.cs",
+    "src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs",
+    "src/AlgoTrader.MarketData/TwelveDataMarketHistoryProvider.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.MarketData/TwelveDataMarketHistoryProvider.cs"
   }
 }

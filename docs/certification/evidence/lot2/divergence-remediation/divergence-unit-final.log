@@ -1,0 +1,8 @@
+Test run for /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Unit/AlgoTrader.UnitTests/bin/Release/net8.0/AlgoTrader.UnitTests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+Results File: /workspace/scratch/b1dc752b6e9b/AlgoTrader/TestResults/DivergenceFixes/Unit.trx
+
+Passed!  - Failed:     0, Passed:   281, Skipped:     0, Total:   281, Duration: 1 s - AlgoTrader.UnitTests.dll (net8.0)

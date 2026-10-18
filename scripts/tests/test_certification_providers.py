@@ -132,5 +132,20 @@ class CertificationProviderTests(unittest.TestCase):
         self.assertIsNone(profile['Review'])
         self.assertEqual(len(profile['Scope']['Instruments']), 10)
 
+    def test_generated_runtime_configuration_enforces_two_sources_and_raw_sip(self):
+        import tempfile
+        root = Path(__file__).resolve().parents[2]
+        template = json.loads((root/'docs/certification/LOT2_QUALIFICATION_PROFILE.template.json').read_text())
+        with tempfile.TemporaryDirectory() as temporary:
+            configure(self.configuration,template,temporary,{},probe=False)
+            runtime = json.loads((Path(temporary)/'appsettings.Certification.json').read_text())
+        data = runtime['DataHub']
+        self.assertFalse(data['Enabled'])
+        self.assertEqual(data['AlpacaHistory'],{'Feed':'sip','Adjustment':'raw'})
+        self.assertEqual(data['TwelveDataHistory'],{'Adjustment':'none'})
+        self.assertEqual(len(data['Assets']),10)
+        self.assertTrue(all(asset['PriceReconciliation']['MinimumProviderCount']==2 for asset in data['Assets']))
+        self.assertTrue(all(asset['Instrument']['Currency']=='USD' for asset in data['Assets']))
+
 
 if __name__ == '__main__': unittest.main()

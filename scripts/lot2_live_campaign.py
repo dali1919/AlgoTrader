@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import math
+import sys
 import time
 from certification_providers import build_plan, http_get, load_credentials
 
@@ -53,8 +54,9 @@ def compare_prices(primary, reference, absolute_tolerance, relative_tolerance):
     first={row['Session']:row['Close'] for row in primary}; second={row['Session']:row['Close'] for row in reference}
     discrepancies=[];maximum=0
     for session in sorted(first.keys() & second.keys()):
-        difference=abs(first[session]-second[session]);tolerance=max(absolute_tolerance,relative_tolerance*abs(second[session]));maximum=max(maximum,difference)
-        if difference>tolerance+1e-10:discrepancies.append({'Session':session,'PrimaryClose':first[session],'ReferenceClose':second[session],'Difference':difference,'Tolerance':tolerance})
+        difference=abs(first[session]-second[session]);tolerance=absolute_tolerance+relative_tolerance*abs(first[session]);maximum=max(maximum,difference)
+        roundoff=4*sys.float_info.epsilon*max(1,abs(first[session]),abs(second[session])) if tolerance>0 else 0
+        if difference>tolerance+roundoff:discrepancies.append({'Session':session,'PrimaryClose':first[session],'ReferenceClose':second[session],'Difference':difference,'Tolerance':tolerance})
     missing=sorted(first.keys()-second.keys());extra=sorted(second.keys()-first.keys())
     return {'Accepted':bool(first) and bool(second) and not discrepancies and not missing and not extra,
             'PrimarySessions':len(first),'ReferenceSessions':len(second),'CommonSessions':len(first.keys() & second.keys()),
@@ -63,9 +65,56 @@ def compare_prices(primary, reference, absolute_tolerance, relative_tolerance):
             'Scope':'Pairwise raw close comparison; independent exchange-calendar completeness is not inferred'}
 
 
+def partition_calendar(rows, days):
+    accepted, findings = [], []
+    for row in rows:
+        day = days.get(row['Session'])
+        if day is not None and day.get('CloseUtc') is None:
+            findings.append({'Reason':'ClosedReferenceSession','Session':row['Session'],'Observation':row,'CalendarReference':day})
+        else:
+            accepted.append(row)
+    return accepted, findings
+
+
+def partition_pairs(primary, reference, absolute, relative):
+    comparison = compare_prices(primary, reference, absolute, relative)
+    first = {row['Session']:row for row in primary}; second = {row['Session']:row for row in reference}
+    conflicts = {row['Session']:row for row in comparison['Discrepancies']}
+    accepted, findings = [], []
+    for session in sorted(first.keys() | second.keys()):
+        observations = {provider:rows[session] for provider,rows in [('TwelveData',first),('Alpaca',second)] if session in rows}
+        if len(observations) < 2 or session in conflicts:
+            finding = {'Session':session,'Reason':'MissingIndependentProvider' if len(observations)<2 else 'ProviderCloseDiscrepancy','Observations':observations}
+            if session in conflicts: finding['Comparison'] = conflicts[session]
+            finding['Id'] = hashlib.sha256(json.dumps(finding,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+            findings.append(finding)
+        else:
+            accepted.append({'Session':session,'Observations':observations})
+    return accepted, findings
+
+
+def read_calendar_references(configuration):
+    root = Path(__file__).resolve().parents[1]
+    knowledge, receipts = {}, []
+    for record in configuration.get('CalendarReferences',[]):
+        path = (root/record['Path']).resolve()
+        if not path.is_relative_to(root): raise ValueError('Calendar reference escapes repository')
+        raw = path.read_bytes();digest = hashlib.sha256(raw).hexdigest()
+        if digest != record['Sha256']: raise ValueError('Calendar reference hash mismatch')
+        snapshot = json.loads(raw)
+        for symbol in record['Symbols']:
+            days = knowledge.setdefault(symbol,{})
+            for day in snapshot['Days']:
+                if day['Date'] in days and days[day['Date']]['CloseUtc'] != day['CloseUtc']:
+                    raise ValueError('Conflicting calendar knowledge')
+                days[day['Date']] = {**day,'ReferenceId':snapshot['Id'],'ReferenceSha256':digest}
+        receipts.append(record)
+    return knowledge, receipts
+
+
 class CaptureClient:
-    def __init__(self, directory, credentials):
-        self.directory=Path(directory);self.directory.mkdir(parents=True,exist_ok=True);self.credentials=credentials;self.captures=[]
+    def __init__(self, directory, credentials, offline=False):
+        self.directory=Path(directory);self.directory.mkdir(parents=True,exist_ok=True);self.credentials=credentials;self.captures=[];self.offline=offline
 
     def get(self, name, endpoint, params, headers=None):
         path=self.directory/(name+'.json');receipt=self.directory/(name+'.receipt.json')
@@ -75,6 +124,7 @@ class CaptureClient:
             record=json.loads(receipt.read_text());content=path.read_bytes()
             if record['Request']!=specification or hashlib.sha256(content).hexdigest()!=record['Sha256']:raise ValueError('Cached capture mismatch')
         else:
+            if self.offline: raise ValueError('Offline replay requires a retained capture and receipt')
             status,content=http_get(endpoint,params,headers or {})
             if status!=200:raise ValueError('HTTP status '+str(status))
             for secret in self.credentials.values():
@@ -87,13 +137,13 @@ class CaptureClient:
         return json.loads(content)
 
 
-def run(configuration, credentials, output):
+def run(configuration, credentials, output, offline=False):
     plan=build_plan(configuration); compact_requests(plan['Requests'])
-    output=Path(output);output.mkdir(parents=True,exist_ok=True);client=CaptureClient(output/'captures',credentials)
+    output=Path(output);output.mkdir(parents=True,exist_ok=True);client=CaptureClient(output/'captures',credentials,offline=offline)
     start,end=plan['Scope']['From'],plan['Scope']['To'];following=(date.fromisoformat(end)+timedelta(days=1)).isoformat()
     instruments=plan['Instruments'];symbols=[row['Symbol'] for row in instruments];series={};failures=[]
     for offset in range(0,len(symbols),8):
-        if offset:
+        if offset and not offline:
             print('Waiting for next Twelve Data quota window',flush=True)
             for _ in range(3):time.sleep(20)
             time.sleep(1)
@@ -123,25 +173,40 @@ def run(configuration, credentials, output):
         for symbol,rows in alpaca.items():series[('Alpaca',symbol)]=normalize_alpaca(rows,start,end)
     except (OSError,ValueError,KeyError,TypeError) as error:failures.append({'Provider':'Alpaca','ErrorType':type(error).__name__})
     normalized=output/'normalized';normalized.mkdir(exist_ok=True);comparisons=[]
+    candidate_directory=output/'candidates';candidate_directory.mkdir(exist_ok=True)
+    calendar_knowledge,calendar_receipts=read_calendar_references(configuration)
+    quarantine=[];candidate_rows=0
+    policy=plan['ReconciliationPolicy']
     for instrument in instruments:
         symbol=instrument['Symbol']
         for provider in ('TwelveData','Alpaca'):
             rows=series.get((provider,symbol),[])
             (normalized/(provider+'-'+symbol+'.json')).write_text(json.dumps({'InstrumentId':instrument['InstrumentId'],'Provider':provider,'Currency':'USD','Adjustment':'Raw','BarSize':'1d','Rows':rows},separators=(',',':'))+'\n')
-        comparisons.append({'InstrumentId':instrument['InstrumentId'],'Symbol':symbol,**compare_prices(series.get(('TwelveData',symbol),[]),series.get(('Alpaca',symbol),[]),0.01,0.0001)})
+        eligible={}
+        for provider in ('TwelveData','Alpaca'):
+            accepted,rejected=partition_calendar(series.get((provider,symbol),[]),calendar_knowledge.get(symbol,{}))
+            eligible[provider]=accepted
+            quarantine.extend({'Symbol':symbol,'Provider':provider,**row} for row in rejected)
+        comparison=compare_prices(eligible['TwelveData'],eligible['Alpaca'],policy['AbsoluteTolerance'],policy['RelativeTolerance'])
+        comparisons.append({'InstrumentId':instrument['InstrumentId'],'Symbol':symbol,**comparison})
+        candidates,findings=partition_pairs(eligible['TwelveData'],eligible['Alpaca'],policy['AbsoluteTolerance'],policy['RelativeTolerance'])
+        quarantine.extend({'Symbol':symbol,**row} for row in findings)
+        candidate_rows+=len(candidates)*2
+        (candidate_directory/(symbol+'.json')).write_text(json.dumps({'InstrumentId':instrument['InstrumentId'],'ReleaseEligible':False,'Rows':candidates},separators=(',',':'))+'\n')
     report={'Scope':plan['Scope'],'ScopeLimits':plan['ScopeLimits'],'CapturedAtUtc':datetime.now(timezone.utc).isoformat(),'Comparisons':comparisons,'CollectionFailures':failures,
-            'Captures':client.captures,'TotalNormalizedRows':sum(len(rows) for rows in series.values()),'AllPairwiseComparisonsAccepted':not failures and all(row['Accepted'] for row in comparisons),
-            'ToleranceRationale':'QA screening threshold: maximum of USD 0.01 and one basis point of reference close; every exceedance is retained, never auto-waived',
+            'Captures':client.captures,'CalendarReferences':calendar_receipts,'CalendarCoverageComplete':False,'QuarantineFindings':len(quarantine),'CandidateObservations':candidate_rows,'Policy':policy,'TotalNormalizedRows':sum(len(rows) for rows in series.values()),'AllPairwiseComparisonsAccepted':not failures and not quarantine and all(row['Accepted'] for row in comparisons),
+            'ToleranceRationale':'Existing production allowance: USD 0.01 plus one basis point of primary close, with four machine-epsilon price-scale roundoff only; original parameters are unchanged',
             'ReleaseEligible':False,'UnqualifiedEvidence':['Independent full-window calendars and lifecycle/universe references','Complete corporate-action/return and historical factor-vintage evidence','Full operational recovery and incident qualification']}
     report['NormalizedHashes']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in normalized.glob('*.json')}
+    (output/'quarantine.json').write_text(json.dumps({'ReleaseEligible':False,'Findings':quarantine},indent=2)+'\n')
     (output/'campaign.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({'Rows':report['TotalNormalizedRows'],'ComparisonsAccepted':report['AllPairwiseComparisonsAccepted'],'Failures':failures,'Discrepancies':{x['Symbol']:len(x['Discrepancies']) for x in comparisons},'ReleaseEligible':False}),flush=True)
     return report
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--configuration',type=Path,default=Path(__file__).resolve().parents[1]/'docs/certification/LOT2_PROVIDERS.json');parser.add_argument('--secrets-file',type=Path,required=True);parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
-    report=run(json.loads(args.configuration.read_text()),load_credentials(json.loads(args.secrets_file.read_text())),args.output)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--configuration',type=Path,default=Path(__file__).resolve().parents[1]/'docs/certification/LOT2_PROVIDERS.json');parser.add_argument('--secrets-file',type=Path,required=True);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--offline',action='store_true',help='Replay only retained captures; no network calls or quota waits');args=parser.parse_args()
+    report=run(json.loads(args.configuration.read_text()),load_credentials(json.loads(args.secrets_file.read_text())),args.output,offline=args.offline)
     return 0 if report['AllPairwiseComparisonsAccepted'] else 2
 
 

@@ -55,6 +55,15 @@ class HistoricalSourceBindingTests(unittest.TestCase):
             self.write(self.registry_path, json.dumps(registry).encode())
             self.assertTrue(validate_source_bindings(self.catalog, self.root))
 
+    def test_generated_report_binds_every_archived_source_to_the_current_file(self):
+        from lot2_certification import build_report
+        repository = Path(__file__).resolve().parents[2]
+        registry = json.loads((repository / self.registry_path).read_text())
+        report = build_report(repository)
+        for original, archive in registry['SourceArchives'].items():
+            self.assertTrue(original in report['FileHashes'], 'Missing current source binding: '+original)
+            self.assertTrue(archive in report['FileHashes'], 'Missing historical archive binding: '+archive)
+
 
 if __name__ == "__main__":
     unittest.main()

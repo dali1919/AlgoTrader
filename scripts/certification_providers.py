@@ -3,6 +3,7 @@ from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
 import os
+import math
 from pathlib import Path
 import urllib.error
 import urllib.parse
@@ -34,6 +35,10 @@ def build_plan(configuration):
             or policies['TwelveData']['Adjustment'] != 'none'
             or policies['AlphaVantage']['DailySubstitutionAllowed'] is not False):
         raise ValueError('Certification requires raw daily comparisons, SIP and no weekly substitution')
+    reconciliation = configuration.get('ReconciliationPolicy', {'AbsoluteTolerance':0.01,'RelativeTolerance':0.0001,'CompareAdjustedClose':False,'MinimumProviderCount':2})
+    if (reconciliation.get('MinimumProviderCount') != 2
+            or any(not isinstance(reconciliation.get(key),(int,float)) or not math.isfinite(reconciliation[key]) or reconciliation[key]<0 for key in ('AbsoluteTolerance','RelativeTolerance'))):
+        raise ValueError('Certification requires finite tolerances and two independent providers')
     requests, unresolved = [], []
     for instrument in instruments:
         if instrument.get('UnresolvedReason'):
@@ -61,7 +66,7 @@ def build_plan(configuration):
                       'InstrumentCalendars': {x['InstrumentId']: x['Calendar'] for x in instruments}},
             'Instruments': instruments, 'DailyPricePriority': configuration['DailyPricePriority'], 'Requests': requests,
             'Unresolved': unresolved, 'RequiresCompletePagination': True, 'RequiresIndependentDailyPair': True,
-            'Recovery': configuration['Recovery'], 'ScopeLimits': configuration.get('ScopeLimits', []), 'ReleaseEligible': False,
+            'Recovery': configuration['Recovery'], 'ReconciliationPolicy': reconciliation, 'CalendarReferences': configuration.get('CalendarReferences', []), 'ScopeLimits': configuration.get('ScopeLimits', []), 'ReleaseEligible': False,
             'Status': 'AcquisitionPlanOnly; access probes do not qualify full historical coverage or factor vintages'}
 
 
@@ -121,6 +126,17 @@ def configure(configuration, template, output, credentials, probe=False):
     profile = {**template, 'Scope': plan['Scope'], 'ScopeLimits': plan['ScopeLimits'], 'Review': None}
     for key, value in (('acquisition-plan.json', plan), ('qualification-profile.json', profile)):
         (output / key).write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8')
+    if all(len(row['Providers'])==2 and all(key in row for key in ('Currency','Exchange','TimeZoneId')) for row in configuration['Instruments']):
+        runtime_assets=[]
+        for row in configuration['Instruments']:
+            runtime_assets.append({'Symbol':row['Symbol'],'Name':row.get('Exposure',row['Symbol']),'Currency':row['Currency'],'Region':'US listed',
+                'AssetClass':row['Kind'],'TradingCalendarId':row['Calendar'],'ProviderSymbols':{provider:row['Symbol'] for provider in row['Providers']},
+                'Instrument':{'Id':row['InstrumentId'],'Symbol':row['Symbol'],'Name':row.get('Exposure',row['Symbol']),'Currency':row['Currency'],
+                    'Exchange':row['Exchange'],'TimeZoneId':row['TimeZoneId'],'AssetClass':row['Kind'],'TradingCalendarId':row['Calendar']},
+                'PriceReconciliation':plan['ReconciliationPolicy']})
+        runtime={'DataHub':{'Enabled':False,'InitialHistoryStart':plan['Scope']['From'],'MaxAssets':len(runtime_assets),
+            'MarketDataProvider':'TwelveData','AlpacaHistory':{'Feed':'sip','Adjustment':'raw'},'TwelveDataHistory':{'Adjustment':'none'},'Assets':runtime_assets}}
+        (output/'appsettings.Certification.json').write_text(json.dumps(runtime,indent=2)+'\n',encoding='utf-8')
     results = [probe_provider(name, credentials) for name in CREDENTIALS] if probe else []
     report = {'ConfigurationSha256': hashlib.sha256(json.dumps(configuration, sort_keys=True).encode()).hexdigest(),
               'CredentialsPresent': {name: all(bool(credentials.get(key)) for key in keys) for name, keys in CREDENTIALS.items()},

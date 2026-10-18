@@ -371,7 +371,7 @@ public sealed class AdoMarketBarRepository(
             || string.IsNullOrWhiteSpace(bar.Provider)
             || bar.Provider.Length > 64
             || bar.BarSize != "1d"
-            || bar.Adjustment is not ("Unspecified" or "Raw" or "SplitAdjusted" or "TotalReturn")
+            || bar.Adjustment is not ("Unspecified" or "Raw" or "SplitAdjusted" or "DividendAdjusted" or "SplitAndDividendAdjusted" or "TotalReturn")
             || ((bar.SourceInstrumentId is not null || bar.SourceProviderSymbol is not null || bar.CatalogVersionId is not null)
                 && (string.IsNullOrWhiteSpace(bar.SourceInstrumentId) || string.IsNullOrWhiteSpace(bar.SourceProviderSymbol)
                     || string.IsNullOrWhiteSpace(bar.CatalogVersionId)))

@@ -1,0 +1,6 @@
+Twelve Data batch completed: AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY
+Twelve Data batch completed: TLT,GLD
+Alpaca page completed: 0
+Alpaca page completed: 1
+Alpaca page completed: 2
+{"Rows": 54261, "ComparisonsAccepted": false, "Failures": [], "Discrepancies": {"AAPL": 32, "XOM": 5, "SPY": 585, "QQQ": 17, "VGK": 71, "EWJ": 80, "EWH": 16, "SHY": 3, "TLT": 26, "GLD": 98}, "ReleaseEligible": false}

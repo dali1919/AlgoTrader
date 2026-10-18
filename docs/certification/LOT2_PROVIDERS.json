@@ -75,7 +75,10 @@
       "Providers": [
         "TwelveData",
         "Alpaca"
-      ]
+      ],
+      "Currency": "USD",
+      "Exchange": "XNGS",
+      "TimeZoneId": "America/New_York"
     },
     {
       "InstrumentId": "US-XOM",
@@ -86,7 +89,10 @@
       "Providers": [
         "TwelveData",
         "Alpaca"
-      ]
+      ],
+      "Currency": "USD",
+      "Exchange": "XNYS",
+      "TimeZoneId": "America/New_York"
     },
     {
       "InstrumentId": "US-ETF-SPY",
@@ -97,7 +103,10 @@
       "Providers": [
         "TwelveData",
         "Alpaca"
-      ]
+      ],
+      "Currency": "USD",
+      "Exchange": "ARCX",
+      "TimeZoneId": "America/New_York"
     },
     {
       "InstrumentId": "US-ETF-QQQ",
@@ -108,7 +117,10 @@
       "Providers": [
         "TwelveData",
         "Alpaca"
-      ]
+      ],
+      "Currency": "USD",
+      "Exchange": "XNMS",
+      "TimeZoneId": "America/New_York"
     },
     {
       "InstrumentId": "US-ETF-VGK",
@@ -119,7 +131,10 @@
       "Providers": [
         "TwelveData",
         "Alpaca"
-      ]
+      ],
+      "Currency": "USD",
+      "Exchange": "ARCX",
+      "TimeZoneId": "America/New_York"
     },
     {
       "InstrumentId": "US-ETF-EWJ",
@@ -130,7 +145,10 @@
       "Providers": [
         "TwelveData",
         "Alpaca"
-      ]
+      ],
+      "Currency": "USD",
+      "Exchange": "ARCX",
+      "TimeZoneId": "America/New_York"
     },
     {
       "InstrumentId": "US-ETF-EWH",
@@ -141,7 +159,10 @@
       "Providers": [
         "TwelveData",
         "Alpaca"
-      ]
+      ],
+      "Currency": "USD",
+      "Exchange": "ARCX",
+      "TimeZoneId": "America/New_York"
     },
     {
       "InstrumentId": "US-ETF-SHY",
@@ -152,7 +173,10 @@
       "Providers": [
         "TwelveData",
         "Alpaca"
-      ]
+      ],
+      "Currency": "USD",
+      "Exchange": "XNMS",
+      "TimeZoneId": "America/New_York"
     },
     {
       "InstrumentId": "US-ETF-TLT",
@@ -163,7 +187,10 @@
       "Providers": [
         "TwelveData",
         "Alpaca"
-      ]
+      ],
+      "Currency": "USD",
+      "Exchange": "XNMS",
+      "TimeZoneId": "America/New_York"
     },
     {
       "InstrumentId": "US-ETF-GLD",
@@ -174,7 +201,10 @@
       "Providers": [
         "TwelveData",
         "Alpaca"
-      ]
+      ],
+      "Currency": "USD",
+      "Exchange": "ARCX",
+      "TimeZoneId": "America/New_York"
     }
   ],
   "ScopeLimits": [
@@ -183,5 +213,39 @@
     "No claim before 2016; the original mixed 2000 scope is preserved separately",
     "Current historical snapshots do not establish as-known factor vintages",
     "All ten Lot 2 requirement artifacts and Windows full-corpus recovery qualification remain required"
+  ],
+  "ReconciliationPolicy": {
+    "AbsoluteTolerance": 0.01,
+    "RelativeTolerance": 0.0001,
+    "CompareAdjustedClose": false,
+    "MinimumProviderCount": 2
+  },
+  "CalendarReferences": [
+    {
+      "Path": "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/nyse-2025-snapshot.json",
+      "Sha256": "05dec464b9d648c40ee86fdd3531b0d205244e2703acfd10479006eec1ba9e29",
+      "Symbols": [
+        "XOM",
+        "SPY",
+        "VGK",
+        "EWJ",
+        "EWH",
+        "GLD"
+      ],
+      "Scope": "Retained NYSE-family calendar only; other years and Nasdaq venues remain unqualified"
+    },
+    {
+      "Path": "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/nyse-2026-snapshot.json",
+      "Sha256": "17f6aa2af03c7c42a2ff882c2d3cc98786eff84fa66477d7d9ae58522487d4b6",
+      "Symbols": [
+        "XOM",
+        "SPY",
+        "VGK",
+        "EWJ",
+        "EWH",
+        "GLD"
+      ],
+      "Scope": "Retained NYSE-family calendar only; other years and Nasdaq venues remain unqualified"
+    }
   ]
 }

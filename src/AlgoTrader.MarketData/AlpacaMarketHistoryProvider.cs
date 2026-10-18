@@ -10,7 +10,8 @@ public sealed class AlpacaMarketHistoryProvider(
     HttpClient http,
     string apiKeyId,
     string apiSecretKey,
-    ILogger<AlpacaMarketHistoryProvider>? logger = null) : IMarketHistoryProvider
+    ILogger<AlpacaMarketHistoryProvider>? logger = null,
+    AlpacaMarketHistoryOptions? options = null) : IMarketHistoryProvider
 {
     private const int MaximumSymbolsPerRequest = 20;
     private const int PageSize = 10_000;
@@ -31,6 +32,20 @@ public sealed class AlpacaMarketHistoryProvider(
             throw new ArgumentException("Invalid Alpaca history request.", nameof(request));
         }
 
+        var settings = options ?? new AlpacaMarketHistoryOptions();
+        if (settings.Feed is not ("iex" or "sip"))
+        {
+            throw new ArgumentException("Alpaca history feed must be iex or sip.", nameof(options));
+        }
+        var adjustmentBasis = settings.Adjustment switch
+        {
+            "raw" => "Raw",
+            "split" => "SplitAdjusted",
+            "dividend" => "DividendAdjusted",
+            "all" => "SplitAndDividendAdjusted",
+            _ => throw new ArgumentException("Unsupported Alpaca history adjustment.", nameof(options))
+        };
+
         var providerSymbols = request.Assets.ToDictionary(
             asset => TwelveDataMarketHistoryProvider.GetProviderSymbol(asset, Name),
             asset => asset.Id,
@@ -46,8 +61,8 @@ public sealed class AlpacaMarketHistoryProvider(
                 ["start"] = request.From.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + "T00:00:00Z",
                 ["end"] = request.To.AddDays(1).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + "T00:00:00Z",
                 ["limit"] = PageSize.ToString(CultureInfo.InvariantCulture),
-                ["adjustment"] = "all",
-                ["feed"] = "iex"
+                ["adjustment"] = settings.Adjustment,
+                ["feed"] = settings.Feed
             };
             if (!string.IsNullOrWhiteSpace(pageToken))
             {
@@ -78,7 +93,8 @@ public sealed class AlpacaMarketHistoryProvider(
                 requestId ?? "unavailable");
             await using var body = await response.Content.ReadAsStreamAsync(cancellationToken);
             using var document = await JsonDocument.ParseAsync(body, cancellationToken: cancellationToken);
-            output.AddRange(ParseResponse(document.RootElement, providerSymbols));
+            output.AddRange(ParseResponse(document.RootElement, providerSymbols)
+                .Select(bar => bar with { Adjustment = adjustmentBasis }));
             pageToken = document.RootElement.TryGetProperty("next_page_token", out var token)
                 && token.ValueKind == JsonValueKind.String
                     ? token.GetString()

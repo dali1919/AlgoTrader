@@ -5,7 +5,7 @@ namespace AlgoTrader.HostV6;
 
 public static class StoredMarketRevisionSelector
 {
-    public const string PolicyVersion = "configured-provider-order-latest-known-reconciled-catalog-v4";
+    public const string PolicyVersion = "configured-provider-order-latest-known-reconciled-catalog-v5";
 
     public static NativeMarketObservation[] Select(NativeMarketObservation[] revisions, MarketDataAsset asset,
         DateTimeOffset cutoff, DateTimeOffset knownBy, InstrumentCatalogSnapshot? catalog = null)
@@ -64,6 +64,10 @@ public static class StoredMarketRevisionSelector
                 return latest[0];
             })
             .OrderBy(row => row.AvailableAtUtc).ToArray();
+        if (selected.Length == 0 && asset.PriceReconciliation?.MinimumProviderCount is > 1)
+        {
+            throw new InvalidDataException("Independent provider quorum requires eligible market observations.");
+        }
         if (selected.Select(row => (row.BarSize, row.Adjustment)).Distinct().Count() > 1)
         {
             throw new InvalidDataException("Market revisions have incompatible bar-size or adjustment profiles.");

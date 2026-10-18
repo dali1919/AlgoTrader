@@ -298,6 +298,19 @@
               "Result": "Passed"
             }
           ]
+        },
+        {
+          "File": "tests/Integration/AlgoTrader.IntegrationTests/InstrumentCatalogPersistenceTests.cs",
+          "Class": "AlgoTrader.IntegrationTests.InstrumentCatalogPersistenceTests",
+          "Method": "SaveAsync_ReplayRestartAndNewSnapshotPreserveHistoricalIdentity",
+          "Evidence": [
+            {
+              "File": "docs/certification/evidence/closure/audit-regression.nunit.xml",
+              "Sha256": "3c10906781724f623e964bd95ea0f0b0a3dd880cd25a27304f4114a387066674",
+              "CaseCount": 1,
+              "Result": "Passed"
+            }
+          ]
         }
       ],
       "GapIds": [],
@@ -3597,7 +3610,7 @@
       "Then": "Identify the source/environment/schema behind each outcome and detect changed evidence bytes",
       "Scope": "SyntheticOfflineContract",
       "Assessment": "VerifiedOffline",
-      "Rationale": "All linked methods have directly retained passing NUnit cases for this stated offline oracle; this is not live-source financial qualification.",
+      "Rationale": "The executed schema probe and retained source/environment/CI metadata jointly identify this auditable offline baseline. This does not qualify a portable complete corpus or independent financial truth.",
       "SourcePaths": [
         "src/AlgoTrader.Persistence.Sqlite.Common/SqliteSnapshotPersistence.cs",
         "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteTrainingDatasetStore.cs",
@@ -3766,6 +3779,19 @@
           "File": "tests/Integration/AlgoTrader.IntegrationTests/InstrumentCatalogConfigurationTests.cs",
           "Class": "AlgoTrader.IntegrationTests.InstrumentCatalogConfigurationTests",
           "Method": "Create_ReorderedAssetsKeepVersionIdWhileProviderChangeCreatesNewSnapshot",
+          "Evidence": [
+            {
+              "File": "docs/certification/evidence/closure/audit-regression.nunit.xml",
+              "Sha256": "3c10906781724f623e964bd95ea0f0b0a3dd880cd25a27304f4114a387066674",
+              "CaseCount": 1,
+              "Result": "Passed"
+            }
+          ]
+        },
+        {
+          "File": "tests/Integration/AlgoTrader.IntegrationTests/ResearchCatalogManifestTests.cs",
+          "Class": "AlgoTrader.IntegrationTests.ResearchCatalogManifestTests",
+          "Method": "RunAsync_CatalogChangeChangesInputHashAndKeepsEarlierPersistedManifest",
           "Evidence": [
             {
               "File": "docs/certification/evidence/closure/audit-regression.nunit.xml",
@@ -4379,6 +4405,7 @@
     "tests/Integration/AlgoTrader.IntegrationTests/TrainingDatasetPersistenceTests.cs": "699b18a3f61b89d0652dbe8ed089880e5af9712c013c183d242e543bcdaf7a1d",
     "tests/Integration/AlgoTrader.IntegrationTests/VerifiedInputSnapshotTests.cs": "b0c59ae79dc7a83302f9d3ce49566b73affa35a1158c07b22c16d780e6863eb1",
     "tests/Unit/AlgoTrader.UnitTests/InstrumentCatalogTests.cs": "d7d4969fd3183e02b7383bb73d88cefa1e2386d93686449fe1b6e58cc8c1a477",
-    "tests/Unit/AlgoTrader.UnitTests/TrainingDatasetIntegrityTests.cs": "21db9cf58cda6467c52c1d6f24311af303c95acd7d70212feb949ba2972de254"
+    "tests/Unit/AlgoTrader.UnitTests/TrainingDatasetIntegrityTests.cs": "21db9cf58cda6467c52c1d6f24311af303c95acd7d70212feb949ba2972de254",
+    "tests/Integration/AlgoTrader.IntegrationTests/ResearchCatalogManifestTests.cs": "d6dad9e4429644804748daa01278546319425b580a3c493d92a2e2e0e719e323"
   }
 }

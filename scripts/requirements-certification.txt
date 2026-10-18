@@ -1,0 +1,2 @@
+# Python zoneinfo uses this IANA database on Windows, which has no system IANA zoneinfo directory.
+tzdata==2025.2 ; sys_platform == "win32"

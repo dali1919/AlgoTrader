@@ -1,4 +1,5 @@
 """Exercise the release evidence gate with bounded files and real backup packages."""
+from contextlib import closing
 import copy
 import hashlib
 import json
@@ -161,7 +162,7 @@ class Lot2QualificationTests(unittest.TestCase):
         databases = {}
         for domain in ("Equity", "Macro", "News", "Risk"):
             path = self.root / (domain + ".db")
-            with sqlite3.connect(path) as database:
+            with closing(sqlite3.connect(path)) as database, database:
                 if domain == "Risk":
                     database.execute("CREATE TABLE market_bar_revisions(id TEXT PRIMARY KEY,data_hash TEXT)")
                     database.execute("INSERT INTO market_bar_revisions VALUES (?,?)", ("native-v1", "a" * 64))

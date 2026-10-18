@@ -1,4 +1,5 @@
 """Exercise backup/recovery acceptance against real temporary SQLite databases and files."""
+from contextlib import closing
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
@@ -19,7 +20,7 @@ class SqliteRecoveryTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
         self.databases = {name: self.root / (name.lower() + ".db") for name in ("Equity", "Macro", "News", "Risk")}
         for name, path in self.databases.items():
-            with sqlite3.connect(path) as db:
+            with closing(sqlite3.connect(path)) as db, db:
                 db.executescript("PRAGMA journal_mode=WAL; CREATE TABLE inputs(id INTEGER PRIMARY KEY, payload BLOB NOT NULL);"
                                  "CREATE TABLE links(id INTEGER REFERENCES inputs(id)); CREATE INDEX payload_index ON inputs(payload);")
                 db.execute("INSERT INTO inputs VALUES(1,?)", (b"immutable:\x00\xff" + name.encode(),))
@@ -40,7 +41,7 @@ class SqliteRecoveryTests(unittest.TestCase):
         content = self.root / "document-content"
         content.mkdir()
         (content / "retained.txt").write_text("A retained document: é €")
-        with sqlite3.connect(self.databases["Risk"]) as writer:
+        with closing(sqlite3.connect(self.databases["Risk"])) as writer, writer:
             writer.execute("INSERT INTO inputs VALUES(2,?)", (b"WAL committed",))
             writer.commit()
             manifest = self.backup_now(content_roots={"documents": content})
@@ -50,7 +51,7 @@ class SqliteRecoveryTests(unittest.TestCase):
         self.assertEqual((self.root / "restored/content/documents/retained.txt").read_text(), "A retained document: é €")
         for name in self.databases:
             relative = manifest["Databases"][name]["File"]
-            with sqlite3.connect(self.root / "restored" / relative) as restored, sqlite3.connect(self.databases[name]) as source:
+            with closing(sqlite3.connect(self.root / "restored" / relative)) as restored, closing(sqlite3.connect(self.databases[name])) as source, restored, source:
                 self.assertEqual(restored.execute("SELECT * FROM inputs ORDER BY id").fetchall(), source.execute("SELECT * FROM inputs ORDER BY id").fetchall())
                 self.assertEqual(restored.execute("PRAGMA integrity_check").fetchall(), [("ok",)])
                 self.assertEqual(restored.execute("PRAGMA foreign_key_check").fetchall(), [])
@@ -61,7 +62,7 @@ class SqliteRecoveryTests(unittest.TestCase):
         self.assertFalse(self.backup.exists())
 
     def test_pending_writer_prevents_publication_and_does_not_lose_its_transaction(self):
-        with sqlite3.connect(self.databases["News"]) as writer:
+        with closing(sqlite3.connect(self.databases["News"])) as writer, writer:
             writer.execute("INSERT INTO inputs VALUES(2,?)", (b"pending",))
             with self.assertRaises(sqlite3.OperationalError):
                 self.backup_now()
@@ -83,7 +84,7 @@ class SqliteRecoveryTests(unittest.TestCase):
                 create_backup(databases, self.backup, writers_stopped=True)
 
     def test_foreign_key_violation_blocks_backup(self):
-        with sqlite3.connect(self.databases["Equity"]) as db:
+        with closing(sqlite3.connect(self.databases["Equity"])) as db, db:
             db.execute("INSERT INTO links VALUES(999)")
         with self.assertRaises(ValueError):
             self.backup_now()

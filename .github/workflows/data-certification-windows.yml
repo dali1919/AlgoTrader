@@ -10,6 +10,8 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 25
     steps:
+      - name: Preserve committed evidence bytes
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
@@ -17,6 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install IANA time zone data required by Python on Windows
+        run: python -m pip install -r scripts/requirements-certification.txt
       - name: Make the recovery CLI interpreter available to .NET tests
         shell: pwsh
         run: |

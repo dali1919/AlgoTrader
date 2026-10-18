@@ -19,7 +19,7 @@
     "scripts/lot2_qualification.py": "a05df1863a2266ce02b7ec0853d40e42a2b6a3241609fbe34303452cd7255a6b",
     "scripts/qualify-lot2.py": "400fe8f7ee361abcfe935a2db9a92555e22daad22e617789bbb2209f00ea58b3",
     "scripts/test-lot2-qualification.py": "72ddb5e1739cb5c0de7685d1138eb33a4493f9409cadde93ca6e3ad6a0e2ab4f",
-    "scripts/tests/test_lot2_qualification.py": "965bbfe734bb6147da5f7396f13e3d63e4d6d50da963478634ffe586eb92c0f0",
+    "scripts/tests/test_lot2_qualification.py": "ae9695f355522139cd90f283521f7b9ec44bc983f39aab1d3ad203881a538452",
     "docs/certification/LOT2_QUALIFICATION_PROFILE.template.json": "fd2211b1e8bc3ae68323d45b19a1fe51b899f6f0373ba5f0d6dd0c1eca33877f"
   }
 }

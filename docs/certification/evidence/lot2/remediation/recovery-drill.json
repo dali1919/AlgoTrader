@@ -3,13 +3,13 @@
   "FixtureBudgetsOnly": true,
   "Recovery": {
     "Accepted": true,
-    "BackupCapturedAtUtc": "2026-10-18T20:24:37.218625+00:00",
-    "RecoveryTimeUtc": "2026-10-18T20:24:37.269303+00:00",
-    "DataLossSeconds": 0.050678,
-    "RestoreDurationSeconds": 0.028248528000403894,
+    "BackupCapturedAtUtc": "2026-10-18T20:41:53.434854+00:00",
+    "RecoveryTimeUtc": "2026-10-18T20:41:53.476157+00:00",
+    "DataLossSeconds": 0.041303,
+    "RestoreDurationSeconds": 0.018908109000221884,
     "MaximumDataLossSeconds": 900.0,
     "MaximumRestoreDurationSeconds": 60.0,
-    "BackupManifestSha256": "8a844765b45dfbf90719bc3c39524bf3172db3ef4bd09f50c2e73d0e001cb9b4",
+    "BackupManifestSha256": "399f3e8cd9ab46201e2b4f6197e96c0f53bb0a519124a56b5ecfb9d8954bd9ae",
     "Scope": "Declared database and external content files only"
   },
   "Databases": {

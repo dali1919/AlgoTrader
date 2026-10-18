@@ -50,6 +50,13 @@ class MarketReturnReferenceTests(unittest.TestCase):
         doc["Prices"][1]["AdjustedClose"] = "30"
         self.assertFalse(verify_return_reference(doc)["Accepted"])
 
+    def test_cutoff_with_nonzero_offset_is_compared_as_utc(self):
+        doc = fixture()
+        doc["CutoffUtc"] = "2020-01-06T00:30:00+14:00"
+
+        with self.assertRaises(ValueError):
+            verify_return_reference(doc)
+
     def test_invalid_or_ambiguous_evidence_rejected(self):
         changes = [
             lambda d: d.update(Convention="Unspecified"),

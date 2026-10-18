@@ -121,10 +121,10 @@ Prices declare a stable document-level instrument and currency, unique ordered
 sessions, raw `Close`, `AdjustedClose`, separate `Source` and `AdjustedSource`.
 Actions declare `ExSession`, ratio, cash amount/currency/FX and `Source`; foreign
 currency requires `FxSource`. Each source requires version, SHA-256, publication
-and capture instants with explicit offsets. Inputs are bounded, prices must be
+and capture instants with explicit offsets normalized to UTC before session/cutoff comparison. Inputs are bounded, prices must be
 positive/finite, and reference vintages must be eligible at cutoff/known-by.
 Absolute/relative tolerances are caller-declared and must be reviewed for use on
-real instruments. The five retained Python tests qualify this synthetic oracle
+real instruments. The six retained Python tests qualify this synthetic oracle
 contract; they do not supply missing independent real-world price captures.
 
 ## Extended calendar and recovery qualification

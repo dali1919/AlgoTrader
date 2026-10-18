@@ -4,7 +4,7 @@ Cash amounts are per share held immediately before the action. A same-session
 split and distribution must be supplied as one combined action in those units.
 This convention does not model withholding taxes, fees or net total-return indexes.
 """
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from decimal import Decimal, InvalidOperation, localcontext
 import re
 
@@ -26,7 +26,7 @@ def _instant(value):
         raise ValueError("Invalid reference timestamp") from None
     if result.tzinfo is None:
         raise ValueError("Reference timestamps require an explicit UTC offset")
-    return result
+    return result.astimezone(timezone.utc)
 
 
 def _source(source, cutoff, known_by):

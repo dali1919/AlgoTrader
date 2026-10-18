@@ -84,7 +84,7 @@ def build_report(repository):
         raise ValueError("All 82 remediation acceptance cases must pass")
     oracle_path = f"{EVIDENCE}/remediation/financial-oracle.json"
     financial_oracle = json.loads((repository / oracle_path).read_text())
-    if not financial_oracle["Accepted"] or financial_oracle["Executed"] != 5 or any(
+    if not financial_oracle["Accepted"] or financial_oracle["Executed"] != 6 or any(
             sha256(repository / path) != expected for path, expected in financial_oracle["SourceHashes"].items()):
         raise ValueError("Financial return oracle is stale or did not pass")
     files.add(oracle_path)
@@ -204,7 +204,7 @@ def render_report(report):
     lines += ["", "DBR-004, DBR-068 and DBR-069 now have retained per-case proof and are closed for their offline acceptance scope.",
               "The Lot 1 assessment and its historical gap register are preserved; current Lot 2 dispositions are in LOT2_INTEGRITY.json.", "",
               "## Engineering remediation", "",
-              "82 additional NUnit acceptance cases cover dated catalog/lifetimes, factor vintages, provider reconciliation, NYSE 2025/2026 references and production persistence recovery/reopen. Five additional Python oracle tests cover split/dividend/reinvestment/FX arithmetic and source eligibility.",
+              "82 additional NUnit acceptance cases cover dated catalog/lifetimes, factor vintages, provider reconciliation, NYSE 2025/2026 references and production persistence recovery/reopen. Six additional Python oracle tests cover split/dividend/reinvestment/FX arithmetic and source eligibility.",
               "The operational recovery drill restored four domains, 166 tables and 73 rows plus external content with all byte/schema/content hashes, integrity checks and foreign keys verified. Its RPO/RTO budgets apply to the synthetic drill, not a production SLO.",
               "DBR-018 remains partial pending independent numeric financial evidence. DBR-023/026 are partially qualified for NYSE core 2025/2026 only. DBR-070 now includes two production persistence initializations, native market/macro and four raw-capture rereads after restore; deployed-corpus and full host-service qualification remain open. See LOT2_REMEDIATION.md for configuration and operation.", "",
               "## Independent SQL and negative controls", "",

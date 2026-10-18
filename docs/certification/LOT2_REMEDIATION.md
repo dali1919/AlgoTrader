@@ -150,3 +150,20 @@ TDD proof: lifecycle red 7/9 failures -> green; catalog-aware selection red 5/5
 failures -> green; adjustment eligibility red 6/7 failures -> green; malformed
 factor persistence red 4/5 failures -> green; independent arithmetic red -> green.
 The current retained certification run replaces the earlier 131-case evidence.
+
+## Final implementation of the ten remaining controls
+
+The ten requirements now have executable artifact-bound comparison contracts in
+`qualify-lot2.py`; see LOT2_QUALIFICATION.md for exact schemas and operation. Nineteen
+Python cases cover every remaining requirement, positive comparisons, missing or
+tampered evidence, the reviewed scope/package lease, and rejection of synthetic or
+unreviewed inputs as operational certificates. Runtime source-vintage eligibility,
+historical removed-asset resolution, membership-aware coverage and rejection of
+unconverted currency/calendar transitions are additionally exercised through real
+SQLite stores and the actual stored-research orchestrator.
+
+The provided operational profile is intentionally unpopulated and unapproved.
+No actual deployment corpus or incident files were supplied. Its failing intake
+result is retained so implementation completion cannot be confused with release
+qualification. All ten release blockers remain until their operational evidence
+passes the exact reviewed scope; no acceptance criterion is waived.

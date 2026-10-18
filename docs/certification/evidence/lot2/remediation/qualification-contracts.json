@@ -1,0 +1,25 @@
+{
+  "Scope": "Synthetic requirement-specific qualification contracts; no operational certificate",
+  "Accepted": true,
+  "Executed": 19,
+  "Contracts": {
+    "DBR-006": "test_lifetimes_compare_every_instrument_against_independent_reference",
+    "DBR-007": "test_membership_compares_effective_intervals_and_rejects_current_survivors",
+    "DBR-015": "test_split_dividend_oracle_requires_retained_sources_and_complete_action_inventory",
+    "DBR-016": "test_split_dividend_oracle_requires_retained_sources_and_complete_action_inventory",
+    "DBR-017": "test_factor_vintages_exclude_future_publication_and_capture_and_retain_corrections",
+    "DBR-018": "test_prices_compare_full_exchange_sessions_and_reject_unresolved_discrepancy",
+    "DBR-023": "test_calendar_compares_all_days_offsets_and_exceptional_closures",
+    "DBR-026": "test_calendar_compares_all_days_offsets_and_exceptional_closures",
+    "DBR-070": "test_recovery_recomputes_database_and_native_hashes_and_includes_startup_in_rto",
+    "DBR-074": "test_incident_preserves_originals_and_retains_unknown_cause_with_missing_log_reasons"
+  },
+  "OperationalReleaseAuthorized": false,
+  "SourceHashes": {
+    "scripts/lot2_qualification.py": "a05df1863a2266ce02b7ec0853d40e42a2b6a3241609fbe34303452cd7255a6b",
+    "scripts/qualify-lot2.py": "400fe8f7ee361abcfe935a2db9a92555e22daad22e617789bbb2209f00ea58b3",
+    "scripts/test-lot2-qualification.py": "72ddb5e1739cb5c0de7685d1138eb33a4493f9409cadde93ca6e3ad6a0e2ab4f",
+    "scripts/tests/test_lot2_qualification.py": "965bbfe734bb6147da5f7396f13e3d63e4d6d50da963478634ffe586eb92c0f0",
+    "docs/certification/LOT2_QUALIFICATION_PROFILE.template.json": "fd2211b1e8bc3ae68323d45b19a1fe51b899f6f0373ba5f0d6dd0c1eca33877f"
+  }
+}

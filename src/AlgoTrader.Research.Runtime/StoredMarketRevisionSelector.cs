@@ -5,7 +5,7 @@ namespace AlgoTrader.HostV6;
 
 public static class StoredMarketRevisionSelector
 {
-    public const string PolicyVersion = "configured-provider-order-latest-known-reconciled-catalog-v3";
+    public const string PolicyVersion = "configured-provider-order-latest-known-reconciled-catalog-v4";
 
     public static NativeMarketObservation[] Select(NativeMarketObservation[] revisions, MarketDataAsset asset,
         DateTimeOffset cutoff, DateTimeOffset knownBy, InstrumentCatalogSnapshot? catalog = null)
@@ -32,6 +32,11 @@ public static class StoredMarketRevisionSelector
                 {
                     foreach (var row in latest)
                     {
+                        if (catalog.ReferenceSources is not null)
+                        {
+                            var date = DateOnly.FromDateTime(row.AvailableAtUtc.UtcDateTime);
+                            ReferenceSourceIntegrity.RequireEligible(catalog.ReferenceSources, date, date, row.AvailableAtUtc, knownBy);
+                        }
                         ResolvedResearchInstrument resolved;
                         try
                         {
@@ -62,6 +67,12 @@ public static class StoredMarketRevisionSelector
         if (selected.Select(row => (row.BarSize, row.Adjustment)).Distinct().Count() > 1)
         {
             throw new InvalidDataException("Market revisions have incompatible bar-size or adjustment profiles.");
+        }
+        if (catalog is not null && selected.Select(row => catalog.Instruments.Single(instrument =>
+                string.Equals(instrument.Id, row.InstrumentId, StringComparison.OrdinalIgnoreCase)))
+            .Select(instrument => (instrument.Currency, instrument.TradingCalendarId)).Distinct().Count() > 1)
+        {
+            throw new InvalidDataException("Historical market series changes currency/calendar; explicit conversion or roll policy is required.");
         }
         return selected;
     }

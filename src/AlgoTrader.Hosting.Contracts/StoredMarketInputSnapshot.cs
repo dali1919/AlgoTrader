@@ -6,6 +6,13 @@ public sealed record StoredMarketInputSnapshot(string TemporalMode, DateTimeOffs
     string SelectionPolicy, NativeMarketObservation[] Revisions, IReadOnlyDictionary<string, string[]> ProviderPriority)
 {
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? ReferenceEligibilityPolicy
+    {
+        get;
+        init;
+    }
+
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyDictionary<string, MarketPriceReconciliationPolicy>? ReconciliationPolicies
     {
         get;

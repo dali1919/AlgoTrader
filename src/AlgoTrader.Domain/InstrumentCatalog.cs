@@ -5,6 +5,10 @@ public static class InstrumentCatalog
     public static void Validate(InstrumentCatalogSnapshot snapshot)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
+        if (snapshot.ReferenceSources is not null)
+        {
+            ReferenceSourceIntegrity.Validate(snapshot.ReferenceSources);
+        }
         Require(ValidText(snapshot.Id, 128), "Invalid catalog version ID.");
         Require(snapshot.Instruments is { Length: > 0 and <= 500 }
             && snapshot.ResearchAssets is { Length: > 0 and <= 500 }
@@ -97,6 +101,7 @@ public static class InstrumentCatalog
         Validate(snapshot);
         return snapshot with
         {
+            ReferenceSources = ReferenceSourceIntegrity.Canonicalize(snapshot.ReferenceSources),
             Instruments = snapshot.Instruments.OrderBy(item => item.Id, StringComparer.Ordinal).ToArray(),
             ResearchAssets = snapshot.ResearchAssets.OrderBy(item => item.Id, StringComparer.Ordinal).ToArray(),
             ProviderMappings = snapshot.ProviderMappings.OrderBy(item => item.InstrumentId, StringComparer.Ordinal)

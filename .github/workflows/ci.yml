@@ -40,6 +40,8 @@ jobs:
         run: dotnet test tests/Certification/AlgoTrader.Tests.DataCertification/AlgoTrader.Tests.DataCertification.csproj --configuration Release --no-build --results-directory TestResults/DataCertification --logger "trx;LogFileName=DataCertification.trx" --collect:"XPlat Code Coverage"
       - name: Verify independent financial return oracle
         run: python3 scripts/test-market-return-reference.py
+      - name: Verify every remaining Lot 2 qualification contract
+        run: python3 scripts/test-lot2-qualification.py
       - name: Verify offline recovery against production-schema fixtures
         run: python3 scripts/test-recovery-drill.py
       - name: Verify NUnit test discovery
@@ -64,6 +66,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: recovery-drill-evidence
-          path: TestResults/RecoveryDrill/drill.json
+          path: |
+            TestResults/RecoveryDrill/drill.json
+            TestResults/RecoveryReopen/reopen.json
+            TestResults/FinancialReference/oracle.json
+            TestResults/Lot2Qualification/*.json
           if-no-files-found: error
           retention-days: 14

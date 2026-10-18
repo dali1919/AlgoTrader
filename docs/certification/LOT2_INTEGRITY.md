@@ -5,13 +5,12 @@ Verdict: **NotCertified**. Full Data Backtest-Ready certification remains blocke
 Scope: campaigns A, B, C, H and I; DBR-001–026 and DBR-065–082 (44 P0 requirements).
 Baseline: `dfde5963352261094e062d8df61c18b10ece3a9e` (merged PR #32); remediation changes provider reconciliation and rejects ambiguous equal-capture revisions.
 
-Executed: **274 passing NUnit cases**, including 13 new independent SQL/backup cases; no failures or skips.
+Executed: **304 passing NUnit cases**, including 13 new independent SQL/backup cases; no failures or skips.
 These include broader fixture regressions; passing case counts do not equal independently qualified requirements.
 
 | Assessment | Requirements |
 |---|---:|
-| Gap | 1 |
-| Partial | 9 |
+| Partial | 10 |
 | VerifiedOffline | 34 |
 
 DBR-004, DBR-068 and DBR-069 now have retained per-case proof and are closed for their offline acceptance scope.
@@ -19,7 +18,7 @@ The Lot 1 assessment and its historical gap register are preserved; current Lot 
 
 ## Engineering remediation
 
-82 additional NUnit acceptance cases cover dated catalog/lifetimes, factor vintages, provider reconciliation, NYSE 2025/2026 references and production persistence recovery/reopen. Six additional Python oracle tests cover split/dividend/reinvestment/FX arithmetic and source eligibility.
+112 additional NUnit acceptance cases cover dated catalog/lifetimes, factor vintages, provider reconciliation, NYSE 2025/2026 references and production persistence recovery/reopen. Six additional Python oracle tests cover split/dividend/reinvestment/FX arithmetic and source eligibility.
 The operational recovery drill restored four domains, 166 tables and 73 rows plus external content with all byte/schema/content hashes, integrity checks and foreign keys verified. Its RPO/RTO budgets apply to the synthetic drill, not a production SLO.
 DBR-018 remains partial pending independent numeric financial evidence. DBR-023/026 are partially qualified for NYSE core 2025/2026 only. DBR-070 now includes two production persistence initializations, native market/macro and four raw-capture rereads after restore; deployed-corpus and full host-service qualification remain open. See LOT2_REMEDIATION.md for configuration and operation.
 
@@ -34,6 +33,8 @@ DBR-018 remains partial pending independent numeric financial evidence. DBR-023/
 
 The injected invalid rows are negative oracle controls in disposable fixtures, not observed production incidents.
 
+All ten remaining controls are implemented and tested; LOT2_QUALIFICATION.md describes the executable, hash-bound operational evidence gate. Implementation completion does not replace the missing operational evidence.
+
 ## Remaining release blockers
 
 | Requirement | Owner | Required evidence/action |
@@ -47,12 +48,12 @@ The injected invalid rows are negative oracle controls in disposable fixtures, n
 | DBR-023 — Real exchange timezone and DST oracle | Market data engineer | Extend NYSE core 2025/2026 (including the January 9 exceptional closure) to every required venue/year and historical source revision. |
 | DBR-026 — Independent calendar source qualification | Market data engineer | Qualify complete calendar source publications, revisions and capture dates for every configured research window. |
 | DBR-070 — Operational backup and restore acceptance | Persistence engineer / QA | Declare the deployed database/content inventory and approved RPO/RTO; drill a representative corpus with application startup and immutable-input verification. |
-| DBR-074 — Physical corruption root cause has operational evidence | Persistence engineer / QA | Preserve a real incident's original files, workload, host/storage-health logs; document the cause or explicitly unknown cause and verified recovery. |
+| DBR-074 — Physical corruption root cause has operational evidence | Persistence engineer / QA | Supply the actual preserved incident package, available workload/host/storage evidence or explicit unavailable reasons, unresolved-cause tracking and a verified recovery receipt. |
 
 ## Evidence and reproduction
 
 LOT2_INTEGRITY.json binds every mapped method/parameter case, the source/test hashes and the three fresh NUnit XML files under evidence/lot2/.
-274 cases = 167 certification + 94 selected integration + 13 selected unit cases. Filtered discovery totals are recorded separately.
+304 cases = 197 certification + 94 selected integration + 13 selected unit cases. Filtered discovery totals are recorded separately.
 The retained run used NUnitLite; affected adapter executions also ran locally. Normal solution builds, adapter regressions and both coverage gates run in CI.
 
 ```sh

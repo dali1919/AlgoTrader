@@ -1,4 +1,5 @@
 using AlgoTrader.Infrastructure;
+using AlgoTrader.Domain;
 
 namespace AlgoTrader.MarketData;
 
@@ -13,13 +14,18 @@ public static class MarketCoverageEvaluator
         DateOnly requestedFrom,
         DateOnly requestedTo,
         IReadOnlyDictionary<string, HashSet<DateOnly>>? referenceCalendars = null,
-        IReadOnlyDictionary<string, HashSet<DateOnly>>? referenceDates = null)
+        IReadOnlyDictionary<string, HashSet<DateOnly>>? referenceDates = null,
+        InstrumentCatalogSnapshot? catalog = null)
     {
         if (requestedTo < requestedFrom)
         {
             throw new ArgumentException("The market coverage window is invalid.");
         }
 
+        if (catalog is not null)
+        {
+            InstrumentCatalog.Validate(catalog);
+        }
         return assets
             .GroupBy(asset => asset.TradingCalendarId, StringComparer.OrdinalIgnoreCase)
             .SelectMany(calendarGroup => EvaluateCalendarGroup(
@@ -29,7 +35,7 @@ public static class MarketCoverageEvaluator
                 requestedFrom,
                 requestedTo,
                 referenceCalendars,
-                referenceDates))
+                referenceDates, catalog))
             .OrderBy(coverage => coverage.Symbol, StringComparer.OrdinalIgnoreCase)
             .ToArray();
     }
@@ -41,7 +47,7 @@ public static class MarketCoverageEvaluator
         DateOnly requestedFrom,
         DateOnly requestedTo,
         IReadOnlyDictionary<string, HashSet<DateOnly>>? referenceCalendars,
-        IReadOnlyDictionary<string, HashSet<DateOnly>>? referenceDates)
+        IReadOnlyDictionary<string, HashSet<DateOnly>>? referenceDates, InstrumentCatalogSnapshot? catalog)
     {
         var declaredReference = referenceCalendars?.FirstOrDefault(entry =>
             string.Equals(entry.Key, assets[0].TradingCalendarId, StringComparison.OrdinalIgnoreCase)).Value;
@@ -66,7 +72,7 @@ public static class MarketCoverageEvaluator
             }
 
             var expectedSessions = referenceSessions
-                .Where(date => date >= expectedFrom)
+                .Where(date => date >= expectedFrom && (catalog is null || IsEligibleMember(catalog, asset.Id, date)))
                 .ToArray();
             var observedSessions = sessionDates.TryGetValue(asset.Id, out var observedDates)
                 ? observedDates.Where(date => date >= expectedFrom && date <= requestedTo).ToHashSet()
@@ -153,4 +159,14 @@ public static class MarketCoverageEvaluator
                 ReferenceCalendarComplete: calendarComplete);
         }
     }
+    private static bool IsEligibleMember(InstrumentCatalogSnapshot catalog, string assetId, DateOnly date)
+    {
+        var binding = catalog.Bindings.SingleOrDefault(item => string.Equals(item.ResearchAssetId, assetId, StringComparison.OrdinalIgnoreCase)
+            && InstrumentCatalog.Includes(item.ValidFrom, item.ValidTo, date));
+        return binding is not null && catalog.Memberships.Any(item => string.Equals(item.UniverseId, "default", StringComparison.OrdinalIgnoreCase)
+            && string.Equals(item.ResearchAssetId, assetId, StringComparison.OrdinalIgnoreCase)
+            && InstrumentCatalog.Includes(item.ValidFrom, item.ValidTo, date))
+            && InstrumentCatalog.IsTradable(catalog.Instruments.Single(item => string.Equals(item.Id, binding.InstrumentId, StringComparison.OrdinalIgnoreCase)), date);
+    }
+
 }

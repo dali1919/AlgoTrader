@@ -1,0 +1,54 @@
+  AlgoTrader.Domain -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Domain/bin/Release/net8.0/AlgoTrader.Domain.dll
+  AlgoTrader.Quant -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Quant/bin/Release/net8.0/AlgoTrader.Quant.dll
+  AlgoTrader.HistoricalIntelligence -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.HistoricalIntelligence/bin/Release/net8.0/AlgoTrader.HistoricalIntelligence.dll
+  AlgoTrader.DocumentProcessing -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.DocumentProcessing/bin/Release/net8.0/AlgoTrader.DocumentProcessing.dll
+  AlgoTrader.Application -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Application/bin/Release/net8.0/AlgoTrader.Application.dll
+  AlgoTrader.Macro -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Macro/bin/Release/net8.0/AlgoTrader.Macro.dll
+  AlgoTrader.Aggregation -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Aggregation/bin/Release/net8.0/AlgoTrader.Aggregation.dll
+  AlgoTrader.Equity -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Equity/bin/Release/net8.0/AlgoTrader.Equity.dll
+  AlgoTrader.News -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.News/bin/Release/net8.0/AlgoTrader.News.dll
+  AlgoTrader.Risk -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Risk/bin/Release/net8.0/AlgoTrader.Risk.dll
+  AlgoTrader.Trading -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Trading/bin/Release/net8.0/AlgoTrader.Trading.dll
+  AlgoTrader.Prediction -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Prediction/bin/Release/net8.0/AlgoTrader.Prediction.dll
+  AlgoTrader.Hosting.Contracts -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Hosting.Contracts/bin/Release/net8.0/AlgoTrader.Hosting.Contracts.dll
+  AlgoTrader.Persistence.Common -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Common/bin/Release/net8.0/AlgoTrader.Persistence.Common.dll
+  AlgoTrader.Persistence.Macro -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Macro/bin/Release/net8.0/AlgoTrader.Persistence.Macro.dll
+  AlgoTrader.Persistence.Equity -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Equity/bin/Release/net8.0/AlgoTrader.Persistence.Equity.dll
+  AlgoTrader.Persistence.News -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.News/bin/Release/net8.0/AlgoTrader.Persistence.News.dll
+  AlgoTrader.Persistence.Risk -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Risk/bin/Release/net8.0/AlgoTrader.Persistence.Risk.dll
+  AlgoTrader.Infrastructure -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Infrastructure/bin/Release/net8.0/AlgoTrader.Infrastructure.dll
+  AlgoTrader.MarketData -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/bin/Release/net8.0/AlgoTrader.MarketData.dll
+  AlgoTrader.Research.Runtime -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Runtime/bin/Release/net8.0/AlgoTrader.Research.Runtime.dll
+  AlgoTrader.Research.Endpoints -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Endpoints/bin/Release/net8.0/AlgoTrader.Research.Endpoints.dll
+  AlgoTrader.Persistence.Sqlite.Common -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Sqlite.Common/bin/Release/net8.0/AlgoTrader.Persistence.Sqlite.Common.dll
+  AlgoTrader.Persistence.Risk.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Risk.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Risk.Sqlite.dll
+  AlgoTrader.Persistence.Macro.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Macro.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Macro.Sqlite.dll
+  AlgoTrader.Persistence.Research.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Research.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Research.Sqlite.dll
+  AlgoTrader.Persistence.News.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.News.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.News.Sqlite.dll
+  AlgoTrader.Persistence.Historical.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Historical.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Historical.Sqlite.dll
+  AlgoTrader.Persistence.Equity.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Equity.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Equity.Sqlite.dll
+  AlgoTrader.Ingestion.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Ingestion.Sqlite/bin/Release/net8.0/AlgoTrader.Ingestion.Sqlite.dll
+  AlgoTrader.Persistence.Trading.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Trading.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Trading.Sqlite.dll
+  AlgoTrader.Persistence.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Sqlite.dll
+  AlgoTrader.Testing -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Shared/AlgoTrader.Testing/bin/Release/net8.0/AlgoTrader.Testing.dll
+/workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs(56,21): warning CS8604: Possible null reference argument for parameter 'source' in 'MarketAssetCoverage Enumerable.Single<MarketAssetCoverage>(IEnumerable<MarketAssetCoverage> source)'. [/workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/AlgoTrader.Tests.DataCertification.csproj]
+  AlgoTrader.Tests.DataCertification -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/bin/Release/net8.0/AlgoTrader.Tests.DataCertification.dll
+Test run for /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/bin/Release/net8.0/AlgoTrader.Tests.DataCertification.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Failed Select_CurrencyChangesAcrossHistoricalBindings_RejectsUnconvertedPriceSeries [51 ms]
+  Error Message:
+     Expected: <System.IO.InvalidDataException>
+  But was:  null
+
+  Stack Trace:
+     at AlgoTrader.Tests.DataCertification.Tests.ReferenceSourceIntegrityCertificationTests.Select_CurrencyChangesAcrossHistoricalBindings_RejectsUnconvertedPriceSeries() in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/ReferenceSourceIntegrityCertificationTests.cs:line 128
+
+1)    at AlgoTrader.Tests.DataCertification.Tests.ReferenceSourceIntegrityCertificationTests.Select_CurrencyChangesAcrossHistoricalBindings_RejectsUnconvertedPriceSeries() in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/ReferenceSourceIntegrityCertificationTests.cs:line 128
+
+
+Results File: /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/TestResults/currency-series-red.trx
+
+Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 51 ms - AlgoTrader.Tests.DataCertification.dll (net8.0)

@@ -1,0 +1,16 @@
+{
+  "ReleaseEligible": false,
+  "Blockers": [
+    "DBR-006",
+    "DBR-007",
+    "DBR-015",
+    "DBR-016",
+    "DBR-017",
+    "DBR-018",
+    "DBR-023",
+    "DBR-026",
+    "DBR-070",
+    "DBR-074"
+  ],
+  "InputError": "Operational scope requires an exact reviewed scope hash"
+}

@@ -4031,7 +4031,7 @@
     }
   ],
   "FileHashes": {
-    ".github/workflows/ci.yml": "103268ca9e3a5cd60145d77b3d1d92d139418019c46581eb0c43032768e5d77d",
+    ".github/workflows/ci.yml": "f19c73f062e7f2aed2a60ff2de663769050bf74f8872a054603e1ebbf3823ca7",
     "docs/certification/LOT1_GAPS.json": "bff929274b5e1d56831a450c5b80b8a38715b046b21b736d7dcdbf4893370e72",
     "docs/certification/LOT2_QUALIFICATION.md": "91dfa53a8c783b605363c45d768db103cb585bac5f82426f1e72980db7e84c72",
     "docs/certification/LOT2_QUALIFICATION_PROFILE.template.json": "fd2211b1e8bc3ae68323d45b19a1fe51b899f6f0373ba5f0d6dd0c1eca33877f",

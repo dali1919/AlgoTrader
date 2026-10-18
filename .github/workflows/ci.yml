@@ -13,6 +13,8 @@ jobs:
         with:
           dotnet-version: '8.0.x'
       - run: dotnet restore AlgoTrader.sln
+      - name: Generate scoped provider configuration offline
+        run: python3 scripts/configure-lot2-providers.py --output TestResults/Lot2Providers
       - name: Verify coverage aggregation
         run: python3 -m unittest discover -s scripts/tests -v
       - name: Verify certification requirement traceability
@@ -71,5 +73,6 @@ jobs:
             TestResults/RecoveryReopen/reopen.json
             TestResults/FinancialReference/oracle.json
             TestResults/Lot2Qualification/*.json
+            TestResults/Lot2Providers/**
           if-no-files-found: error
           retention-days: 14

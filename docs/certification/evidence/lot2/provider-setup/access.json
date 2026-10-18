@@ -1,0 +1,61 @@
+{
+  "ConfigurationSha256": "bf0d88000b22331e6ba1e2229d405b82fe6bdfc587d9b2bf7ebb28e8b4ec35ac",
+  "CredentialsPresent": {
+    "TwelveData": true,
+    "Alpaca": true,
+    "AlphaVantage": true,
+    "FRED": true
+  },
+  "Probes": [
+    {
+      "Provider": "TwelveData",
+      "CapturedAtUtc": "2026-10-18T21:06:22.877800+00:00",
+      "ReleaseEligible": false,
+      "Endpoint": "https://api.twelvedata.com/time_series",
+      "HttpStatus": 200,
+      "ProviderCode": null,
+      "Accepted": true,
+      "Status": "AccessibleProbeOnly",
+      "Message": null,
+      "RawResponseSha256": "ba56db0f67ce58615fcd630d292ad539ed488e967418877db06db8790c259d0a"
+    },
+    {
+      "Provider": "Alpaca",
+      "CapturedAtUtc": "2026-10-18T21:06:28.520920+00:00",
+      "ReleaseEligible": false,
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+      "HttpStatus": 200,
+      "ProviderCode": null,
+      "Accepted": true,
+      "Status": "AccessibleProbeOnly",
+      "Message": null,
+      "RawResponseSha256": "74c3852205dcf57a0b277811bc166e58a74e3da4a7f69eb4cb5c4577a7627186"
+    },
+    {
+      "Provider": "AlphaVantage",
+      "CapturedAtUtc": "2026-10-18T21:06:34.087860+00:00",
+      "ReleaseEligible": false,
+      "Endpoint": "https://www.alphavantage.co/query",
+      "HttpStatus": 200,
+      "ProviderCode": null,
+      "Accepted": true,
+      "Status": "AccessibleProbeOnly",
+      "Message": null,
+      "RawResponseSha256": "bd328f448414625da61702f2172953d6f1686cbba864b508d1ef6eb002517249"
+    },
+    {
+      "Provider": "FRED",
+      "CapturedAtUtc": "2026-10-18T21:06:39.993457+00:00",
+      "ReleaseEligible": false,
+      "Endpoint": "https://api.stlouisfed.org/fred/series/observations",
+      "HttpStatus": 200,
+      "ProviderCode": null,
+      "Accepted": true,
+      "Status": "AccessibleProbeOnly",
+      "Message": null,
+      "RawResponseSha256": "53668fb59ad258b8abc74a32a3021602192ced47559c4aa24b206cf5b05e311b"
+    }
+  ],
+  "ReleaseEligible": false,
+  "RequestsPlanned": 190
+}

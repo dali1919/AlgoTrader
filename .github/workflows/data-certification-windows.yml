@@ -37,6 +37,8 @@ jobs:
           dotnet --info | Out-File TestResults/Windows/dotnet-info.txt
           Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, OSArchitecture | ConvertTo-Json | Out-File TestResults/Windows/operating-system.json
           Get-Volume | Select-Object DriveLetter, FileSystem, HealthStatus | ConvertTo-Json | Out-File TestResults/Windows/volumes.json
+      - name: Generate scoped provider configuration offline
+        run: python scripts/configure-lot2-providers.py --output TestResults/Lot2Providers
       - name: Run Python verification on Windows
         run: python -m unittest discover -s scripts/tests -v
       - name: Restore and build certification tests
@@ -54,6 +56,7 @@ jobs:
           name: windows-data-certification-evidence
           path: |
             TestResults/Windows/**
+            TestResults/Lot2Providers/**
             TestResults/RecoveryDrill/drill.json
             TestResults/RecoveryReopen/reopen.json
             TestResults/Lot2Qualification/*.json

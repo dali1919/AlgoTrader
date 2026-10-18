@@ -53,8 +53,9 @@
   "FileHashes": {
     "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/certification-requirements.json": "2d7c9299d296c9cc534e63bafca1bad5d85d26a88d01ca3483d9050d24a4cc76",
     "docs/certification/LOT1_GAPS.json": "bff929274b5e1d56831a450c5b80b8a38715b046b21b736d7dcdbf4893370e72",
-    "docs/certification/LOT1_TRACEABILITY.csv": "be50c2eab1d9707454b286e2873762dcc8e5c1ff61a2ba99df362b9100921766",
+    "docs/certification/LOT1_TRACEABILITY.csv": "e4f0f5b736d8ffaf7acbc5af4b57db2e9f700dfc1ede61b8b7184e9b18adb300",
     "docs/certification/evidence/closure/schema-baseline.json": "d6d3728fef4633a8de0fabeb7f6b4e86dc9e902abaa796348794a157db1dd8eb",
     "docs/certification/evidence/closure/source-inventory.json": "a5dd5c246593e934553c0a41c85de998b8f0476f06847bd0e4746e89057f19d8"
-  }
+  },
+  "TextArtifactLineEndings": "LF"
 }

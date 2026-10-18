@@ -32,7 +32,7 @@ def export_assessment(repository, catalog):
     } for row in rows if row["Assessment"] != "VerifiedOffline"]
     (directory / "LOT1_GAPS.json").write_text(json.dumps({"Gaps": gaps}, indent=2) + "\n")
     with (directory / "LOT1_TRACEABILITY.csv").open("w", newline="") as output:
-        writer = csv.writer(output)
+        writer = csv.writer(output, lineterminator="\n")
         writer.writerow(["Id", "Campaign", "Priority", "Requirement", "Given", "When", "Then",
                          "Assessment", "Scope", "SourcePaths", "TestMethods", "ExecutionEvidence",
                          "GapIds", "Rationale", "NextAction", "FollowUpLot"])

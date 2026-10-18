@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "404b79c37d588e0f3a23825a51cdb5bed71e968b",
+  "fixtureType": "Synthetic deterministic OHLCV; no live financial price oracle",
+  "selectorSession": "2008-09-15T20:00:00Z",
+  "selectorFirstCapture": "2026-10-01T12:00:00Z",
+  "rawClose": 100,
+  "adjustedClose": 50,
+  "correctedAdjustedClose": 49,
+  "fixtureSourceSha256": {
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPersistenceCertificationTests.cs": "1dcf0bb5efccc4ed4aba5ca524b9241d39525269457ceee743f80515adbe71d4",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/CertificationCatalogTests.cs": "8c8d0bc00c6927aa906103c7eb85e79b7b73b1a41e06507c0a537c0d398aa9c0",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPointInTimeCertificationTests.cs": "422aaf97e636750f91e4848bc7bb462678f21acdc26ca094806abc6006c713a4"
+  }
+}

@@ -1,0 +1,3812 @@
+{
+  "ProductionSourceCommit": "404b79c37d588e0f3a23825a51cdb5bed71e968b",
+  "CandidateBeforeClosureCommit": "239560082566c98702422f2e5256cfd0b48bacab",
+  "ProductionProjects": 43,
+  "ProductionCSharpFiles": 608,
+  "TestSourceFiles": 183,
+  "ProductionBaselineBlobMismatches": [],
+  "SourceFiles": [
+    {
+      "File": "src/AlgoTrader.Aggregation/AggregationOptions.cs",
+      "Sha256": "18b89b7061ca87f417ab5b8c92ee87c6afe0c6db5f786cf2b166f6141dd0055e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Aggregation/AggregationRequest.cs",
+      "Sha256": "2f946d83c21c69fd950e87c97407ed4d9a1e552a47d50fd95fcfb4f03fece2e1",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Aggregation/AggregationResult.cs",
+      "Sha256": "a77ef226bf6406bc4aa6065966cf09e9572a29e465997e45e4b2543be81fef63",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Aggregation/AlgoTrader.Aggregation.csproj",
+      "Sha256": "7a3309d658875c7c7fa8ee8a4699cc76f59db31dc8b641b7328fce88ce90df41",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Aggregation/DeterministicAggregationService.cs",
+      "Sha256": "7b9b0f823b12bce915ecd2c572c32e47d606b1f854f915e340fa61831294584e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Aggregation/DomainScore.cs",
+      "Sha256": "e94e862e17ba0ca59bd1c5683c45594bd19240ee19e865739343c89b59a8c8f7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Aggregation/IAggregationService.cs",
+      "Sha256": "b27e8fb426558a3f70595daf228967ed17b349930a261ff264ac18194611e3c5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Aggregation/ParameterScore.cs",
+      "Sha256": "64d7da2660750438d3482a85fad046e9c564019aa2fd627c264f53699f022bfe",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Aggregation/ParameterScorer.cs",
+      "Sha256": "582b8b080dda87368c5c9f106f2ec5cb9bf4b217fd2f7ef01b4abf976f8341bb",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Aggregation/ParameterScoringRule.cs",
+      "Sha256": "af409523113feecb379bcbfed8b64c84fc38881466a428852ef4a8248624e22c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Aggregation/VerifiedAggregationRunner.cs",
+      "Sha256": "e37faa2c8c9f840f8fa8469a597303f913edb422949342eae8962c39efb3186c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Analysis.Api/AlgoTrader.Analysis.Api.csproj",
+      "Sha256": "a081c4c9901fa2a7d191c9a7a1d33ba85ca9908655cc220c3454c56c4248ccbb",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Analysis.Api/Program.cs",
+      "Sha256": "f2b9fc8c2b7193e1b02ef5d6447f4f469084c29ba8f71277063fdf53595c76a4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Analysis.Endpoints/AlgoTrader.Analysis.Endpoints.csproj",
+      "Sha256": "79a7604317779b13febd7597560a9791ea4228eb5a7523b214a6a61f4600682c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Analysis.Endpoints/Controllers/AgentModulesController.cs",
+      "Sha256": "7c51d3622741c18513598f89d0f20a2bb2b8fe7e2ec1467afdbacfff1d2140af",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Analysis.Endpoints/Controllers/AggregationController.cs",
+      "Sha256": "83df9dd30de11931b862a01ecb129ada5d6ced82dd8cfd08b25d50abc5a21dcc",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Analysis.Endpoints/Controllers/MacroEquityAnalysisController.cs",
+      "Sha256": "8471456c277c6ce4f3817c228c7e3120d7d6125ef86b64d0190ae0f28f7914c9",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Analysis.Endpoints/Controllers/NewsAgentController.cs",
+      "Sha256": "7392fad3d4d24cba89a70b15618da2bed3cbd4fd6943700e1a7a1db378b177e0",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Analysis.Endpoints/Controllers/RiskAgentController.cs",
+      "Sha256": "ac9e2abc62e692beb1fae361f1ba8e38430dd32576051e157dad979224536919",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Analysis.Endpoints/GlobalUsings.cs",
+      "Sha256": "2b307eeb4f3a9b92a7c4e2677712b7560025c3a9f91a6bc0904eef8662e4f7b7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/AgentRunReport.cs",
+      "Sha256": "c4fc8e992aa189431b7db05dc6be4fa11085acfea7407e5df89a27113a9ad21c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/AlgoTrader.Application.csproj",
+      "Sha256": "d249e8bb1cf28dbda22cb25c7b996ac6d4db9b57d23b1cf0a5dafba831c3004d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/AutonomousResearchAgent.cs",
+      "Sha256": "916dc0881af9520be77c11fb045df3a91152741197bb3287f7a0d687b4e77a92",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/DocumentAnalysisService.cs",
+      "Sha256": "3ad605cb3d89c151b7dc9fee5963aa1e203ec2e6eee6ca17b8066a2daee0fc5c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/DocumentFilterOptions.cs",
+      "Sha256": "1d5a9d25f4de846163ebeaed0ce8b7f97dea030f4546ba7d6fe34c91a61ebc93",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/DocumentPreFilter.cs",
+      "Sha256": "00cc7df9aa01bea90988822dcb567ed8966739b0b392fa8f468759834044ceb6",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/FedArchiveBackfillReport.cs",
+      "Sha256": "6e844087edd37839e285cfc0f912685c4cd60475d36dd43fe37b36a6ae5b6ab0",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/FedRssSyncReport.cs",
+      "Sha256": "ccd8d4c96e07d0e0b8353fbf28e54c055c03a159afb03cad42a828866cd2898e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/FilterDecision.cs",
+      "Sha256": "017c8ea69afa5a8a8c79f33d36f605993086acdddb91bcd582367b5bf163a8ef",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/IAiExtractor.cs",
+      "Sha256": "f4938ffc77bff410c687f9c7248d63e33f00bdf6d5d1d0a738e9a56b85c4eeb0",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/IAnalyzedDocumentSink.cs",
+      "Sha256": "417b68377107eaa5e06dee38427967d5848d29d88066bf6acad0cadb1ade539e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/IBudgetGuard.cs",
+      "Sha256": "8c9597d36088e904581044cc6fe3f2f6d35efb41ea8671c10663a5b3d84f5932",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/IExtractionCache.cs",
+      "Sha256": "05d05688a504570a5e220da8092083d57eb36ff3b7e01d4c9c211ed58f160ae9",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/IFedRssDocumentSynchronizer.cs",
+      "Sha256": "a9bd0d15297cf65d79f888aeffc982c876e3a5f8f0a1372caaaface72597bd2c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/IMonthlyDocumentQuota.cs",
+      "Sha256": "5a57b9593bed27745d05c17d85bd76d7a3a998281d3a23cc1557a26a5f1174f3",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/IRepository.cs",
+      "Sha256": "fd5847b8cd7701bd7671d9176e196ca143bc4d9897f047a4d5c160ce2db99bc1",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/IWebDocumentFetcher.cs",
+      "Sha256": "26025d4afa087c20bd6bcf03a8b8ebf42a4152350a84de41c25f76c5599e9f26",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/IWebSearch.cs",
+      "Sha256": "1de1f09bac088cad9fa0427c8ae075a03f09967606ef75ec33659bc2f1b88031",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/InstrumentCatalogFactory.cs",
+      "Sha256": "8c1cde89f3ec23aa6584089622d5eed2ab287c018bed3669afe31ac721644505",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/MarketAssetCoverage.cs",
+      "Sha256": "ef26be3ccd9613fcda3413a92eab44e76c50dd6afb6a4cac41807d4d53c51afa",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/MarketBarCoverage.cs",
+      "Sha256": "6eec5ce0bc1bd2d614e6ea7deb7c640718f70e7ff4b1bfbbdbc38af282edac56",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/MarketBarInput.cs",
+      "Sha256": "561b965f5aabdaf7f60e362c503463c9e40754b1d76d09024e51e5facc0e6b6a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/MarketBarRejection.cs",
+      "Sha256": "c1a11f0fc522a5b1889998cc2169f7d07a81be2ff4fb9469d137eb98898f6e41",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/MarketBarRevision.cs",
+      "Sha256": "e57875c49846a691d97914cc8ac135ab79d84f241b136ef03a2c78411f2268fc",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/MarketBarWriteResult.cs",
+      "Sha256": "8bb7c8d399733c4fa9b5fd395095c2e011d234e13eb31413173965927f9bf35d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/MarketDataAsset.cs",
+      "Sha256": "e188342d205de2739537ef0f086d55c32d550688b3401b5b8571eea70487fe7e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/NativeSourceEnvelopeFactory.cs",
+      "Sha256": "86506c55c673853c6df031e78507947db61a4e4da7aed0bbf0447b732e19301e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/OperationInProgressException.cs",
+      "Sha256": "ab04381a57b2d3c9cae68fac1f4dc30bc3b464b561440e966e0d4113ee665f51",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/PipelineRunReport.cs",
+      "Sha256": "fb62af6b0507e636cb46949a8c7cc896644192c5d83a1258c922e3182323d4bc",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IAgentContractStore.cs",
+      "Sha256": "be4fcfa5565c75fb06de6260e5656ea7181d7a6662a9cc646eefedd84e0779f2",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IAggregationStore.cs",
+      "Sha256": "803a7dc63c35d0cdb79225bf7c91ddfe0171baee53d5b0eb39e288509d1ac22f",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IAnalysisInputVerifier.cs",
+      "Sha256": "e391e7accff3648fea83681a83a8ed57df1eaf03a1a60b9cf27e08fff989acf9",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IArchiveDocumentProjectionStore.cs",
+      "Sha256": "69280bae8f7152be539b57709199894299b903fa9eee5f1af3e6713ca9fe887a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/ICorporateReportReader.cs",
+      "Sha256": "3bd223e3bb28eb97e3168a17d1a8b2cfc9a9bf2630624e06f0fdec54888e4f1b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/ICorporateReportVersionReader.cs",
+      "Sha256": "26b4c8c9bb0210801f34a50f6c54bdf8e29827dad7efe526364a6c57143377cd",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IDiscoveryRunStore.cs",
+      "Sha256": "eb5493403782b31851aa589a403764ae7e2d79d9b326a40f19335fd90667a3d5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IDocumentCatalogReader.cs",
+      "Sha256": "39f2c03358cf2d3ca8224a54cce82134760f01974a582a307adb704ca29017a0",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IDocumentContentReader.cs",
+      "Sha256": "18c643979c15aff5648bd36698616694caebe67c9876062d151a597f850c2b38",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IDocumentEvidenceReader.cs",
+      "Sha256": "8d1906f1dd498b29e5edf59fb3df60faa94a8353f63064c89c492609472d5038",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IDocumentEvidenceResolver.cs",
+      "Sha256": "afaf353ac3995fbc69c509716caca99553e89b1620185a68f562bf47ad3f91f6",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IDocumentIngestionStore.cs",
+      "Sha256": "fe94097d6c2a99d9009fe3c2e1e064eac7f9bd8d85f0d97cc70c35d04f4a52d1",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IDocumentManifestReader.cs",
+      "Sha256": "96497f7fe10282e635bb4d2c00a5248473a933deded64706b0bfafacbd224f98",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IDocumentProvenanceStore.cs",
+      "Sha256": "aeaad61da27b0887e4cc49eed348e26f08b9d3b2898f1f46ec6c442edf48d4cb",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IDocumentReaderScopeResolver.cs",
+      "Sha256": "37e7216cbeb613354bdc92f14619a19deafc8a1b4964f8f6e52ea22ed8bf6767",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IDocumentSourceReader.cs",
+      "Sha256": "626a7dd7811aaaaa6f7468e9bf9836dced9876b05fff0c5bda0a04e9485736a7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IEventEvidenceStore.cs",
+      "Sha256": "aecf9b9bd5b2883a599e5241ec275937d6cdf097db1f0be4874c364bc0dc42ce",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IHistoricalStore.cs",
+      "Sha256": "ff31a0ed8f3f742cae1adf5447ac04b6e8fb64b3051211e643636ec2afe682ea",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IInputSnapshotStore.cs",
+      "Sha256": "09429de7c077988b3ba4e356142345524cd8331a32e061f054eff15b6c3ae7cb",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IInstrumentCatalogStore.cs",
+      "Sha256": "eae57b36af587a9ef12f1bc466c3c202c4013c167d6c0e83887e693f5b9fc18e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IMacroVintageReader.cs",
+      "Sha256": "1b9928216554fba23ffb74d7af9a9a05140fe93a0de5866804b0ebf1f73262d6",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IMarketBarRejectionStore.cs",
+      "Sha256": "4b2843d9663c27dddf12ed79f59e3e8da2c3c644a355ea9e845405d2d80a1f43",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IMarketBarRepository.cs",
+      "Sha256": "dd60bdd15bf7a268daad65fd2391aed6dbf6b3a61fc0c43b2cff511aa61692c5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IMarketHistoryProbeStore.cs",
+      "Sha256": "f25977442e76d94bfd7aff8bacbe81e574d9040a92817517624d06f366fdb1d0",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IMarketObservationReader.cs",
+      "Sha256": "76cfe5740c196c90ac9f0d910b9c74f4066e56d3a462520193aeef6cd325074e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/INativeSourceVersionReader.cs",
+      "Sha256": "8e45a5ec3770a766851559059778a67ac2d7579a5e40edff134b00ef1afce21a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/INewsArticleReader.cs",
+      "Sha256": "0b99ebedbc95c76c3b93d11c72214e1dd25b9a00a80ed83daf5889f521a22542",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/INewsEventReader.cs",
+      "Sha256": "1c314e8ebb0f350ec9326327c1341d8c22139a131e46d4f5558f6098a6afd580",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/IPdfPageOcr.cs",
+      "Sha256": "8312f3226b404e735aeba3bb13988978731a40f3872a0db5e60c44e2f5a7b5e9",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/ISecReportImporter.cs",
+      "Sha256": "777ff34b7600706afd1d87e930efbfff271f7c6fcd8993d3c89e810b662b092e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/ISecReportPersistence.cs",
+      "Sha256": "d2712b4f63f121302e1af8c8340911be449a734615b15f5497c569b867498e62",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/ITradingCalendarStore.cs",
+      "Sha256": "802593ea2c1818bd529dbaca656974cc3fe585815ff3ecf82ce71d00321afc4c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Ports/ITrainingDatasetStore.cs",
+      "Sha256": "6ff7442e5015f2488f2ded0c9f40ede159df5e7de8b1abcd40498702681126c2",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/Properties/InternalsVisibleTo.cs",
+      "Sha256": "6520d84e94f55d61800eba0728d238d4683ba42167ae3ee22b09612bf5000764",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/ResearchAgentPolicy.cs",
+      "Sha256": "6dacfcb73d719b60839bc241bcb878079e5f77fbe934212c4e9577c7b54f48e5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/ResearchPipeline.cs",
+      "Sha256": "944b554c33ed5397d76659e3eddb0d7bb584cd7e236f84a2777a6edf8a0f786b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/ResearchPipelineTelemetry.cs",
+      "Sha256": "526ac7ea8b7814349a5a56bb2191b52b45e9efe7d4dcb39acf218cd68aa98183",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Application/ResearchPipelineTelemetrySnapshot.cs",
+      "Sha256": "6790a73b6d7929164ecfa6f932acde795d9d4c92154ee57809235992321bb9f9",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Benchmark.Api/AlgoTrader.Benchmark.Api.csproj",
+      "Sha256": "c61ecf8a97d26364efd1efc82c36eba4462ef3f8eb33529691932be83af57683",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Benchmark.Api/BenchmarkAssetCatalog.cs",
+      "Sha256": "376a91a544b7c81058692449e1c7fe1b253048f04d8a6a58f8d05a642d9ef1e5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Benchmark.Api/Controllers/AlpacaBenchmarkController.cs",
+      "Sha256": "d31436ff60da96bee320a5c0a68f8ea3c51c952a238aafbe8a74c67249e93bd7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Benchmark.Api/Controllers/AlphaVantageBenchmarkController.cs",
+      "Sha256": "54ba3e4fba1e149bd9d1fa74b1a637603bf99a192be53df324706e67f7bb16fc",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Benchmark.Api/Controllers/BenchmarkControllerBase.cs",
+      "Sha256": "33f4bc8d248d4c89343ca00e270d3fa739f964565d8a22cc58bc31361da92d91",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Benchmark.Api/Controllers/TwelveDataBenchmarkController.cs",
+      "Sha256": "2171aee7d6f3880101a699a550f27bca976ec992aab84b32136431b866a22a18",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Benchmark.Api/Program.cs",
+      "Sha256": "242d1f375cffc460bd1eef2b8c2d4e46ede3a5108e58d5a397b87083f47b6026",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Api/AlgoTrader.Data.Api.csproj",
+      "Sha256": "05094e034e395a39f252d46651b520327a5b56a5637ab71bea30d4e29416dfc3",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Api/Program.cs",
+      "Sha256": "7e51785a7f56fa4aa2c042c9be3a70d5a6548cf3e71f20ebd771f46f96f6207b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Endpoints/AlgoTrader.Data.Endpoints.csproj",
+      "Sha256": "51f47c3f18d7bdf648b9dcb370e139c602541cd3b9823535e19ff05cd27d0c90",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Endpoints/Controllers/ArchiveController.cs",
+      "Sha256": "a2cead87bc40d4d09b3ad40309e98322d1e28338a53df53d3d5ccd76cc360c18",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Endpoints/Controllers/CalendarsController.cs",
+      "Sha256": "aacab8d2a693ed86887b43adccdd6d449a87fbbb328d998d1281767f2f1f2a43",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Endpoints/Controllers/DocumentCatalogController.cs",
+      "Sha256": "43196068b98b35c8ecadfca2de2be1d5c442519054ad4382463c33c9282f2f32",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Endpoints/Controllers/DocumentContentController.cs",
+      "Sha256": "37514643ffca9b03bfbd47dc90f397889902338f9ce4e3489d9fa80af5b8542a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Endpoints/Controllers/DocumentIngestionController.cs",
+      "Sha256": "d5a1207dd38d90db7151db212b14b7529aa7baa6b9948542a6710b7d92527744",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Endpoints/Controllers/DocumentManifestController.cs",
+      "Sha256": "f833b518ace407c6427879c0e88e529948dd4a8cbe01d4fba96749d9266e43cf",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Endpoints/Controllers/FedController.cs",
+      "Sha256": "e9d7141922f8c4a10fdb99e5e7c1dcde7e385cbe609fbe5b0d92bb44937fb461",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Endpoints/Controllers/MacroController.cs",
+      "Sha256": "641a1da0bb2c00ada795ace7a78fcad299a28fa89ff352f955e39c6f598e3d9f",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Endpoints/Controllers/MarketDataController.cs",
+      "Sha256": "050e1cd1d46c0db69e6dabb282bdb317132d7c36469cdf9c28d2dfd416da2f12",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Endpoints/Controllers/SourcesController.cs",
+      "Sha256": "5c0008fd30acde62f186ffdd1aecadacd3076f433ef4c0a87965193c06320a82",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Endpoints/GlobalUsings.cs",
+      "Sha256": "2b307eeb4f3a9b92a7c4e2677712b7560025c3a9f91a6bc0904eef8662e4f7b7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Runtime/AlgoTrader.Data.Runtime.csproj",
+      "Sha256": "60e787c04f21685eab45baa3d8e1e1bb0260ee1e4cff9945e518b156195a9f31",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Runtime/AlphaVantageMarketDataProvider.cs",
+      "Sha256": "fec413b821b7a19b8aec801016d08a128f7112ac1949490ad4cfa8288236c075",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Runtime/CommonCrawlIndexImporter.cs",
+      "Sha256": "442e48003701dae01e74a06263de1d8bd7348b705fb2afcf632929989e52c650",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Runtime/CommonCrawlWarcReader.cs",
+      "Sha256": "8fa31689b0ed3d3ba649b101a999438586870a4c8d887b9302070b0ae488b6c5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Runtime/DataHubWorker.cs",
+      "Sha256": "3989df7b38681c2086b3cbd829ff1b656b89fffddd0ca3dea6ce3555ae76e052",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Runtime/DocumentIngestionReplayService.cs",
+      "Sha256": "656c5a5bf5efc93927357157c6c6f968df75854123006f452dec94d87e9c3b60",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Runtime/ExternalDataHub.cs",
+      "Sha256": "fceb8ef6d1e7b4f60c0fe637992b024a90b3dbab9a29c4e9945c34fdd93fc84b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Runtime/FedRssDocumentSynchronizer.cs",
+      "Sha256": "c99e60454b0cfc1d64aba3eb28483156d281c04b314fb9d9c2f2c9d635077496",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Runtime/FredAlfredMacroDataProvider.cs",
+      "Sha256": "5305096e18d372828af83495871a40f5907331b3308a63e5583efb50c580b45d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Runtime/FredVintageLimitException.cs",
+      "Sha256": "3f414a6f6f4dac42bfd4e9fc8808be798750ace69d81b6b3131b5e912b0c34b2",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Runtime/GlobalUsings.cs",
+      "Sha256": "2b307eeb4f3a9b92a7c4e2677712b7560025c3a9f91a6bc0904eef8662e4f7b7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Runtime/HistoricalDocumentAdapters.cs",
+      "Sha256": "7808c8d2b93915f68768a1b3a642fc5183a4d033ce84c2848732c1a4ef7dc31d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Runtime/IDataProvider.cs",
+      "Sha256": "7462f897c08b467e2d63cfe5c43cde789c064bb004246b3e0324ffea89dbc166",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Runtime/IMacroDataProvider.cs",
+      "Sha256": "a2951c1fd081efc7415601893a37a0a0e7509cfa8c1b71c99633a3a6930da86c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Runtime/IMarketDataProvider.cs",
+      "Sha256": "290f39513d2133c358a0b0a9b4086e450758bac8931c23629db6d3a45a366387",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Runtime/SafeGetRetryHandler.cs",
+      "Sha256": "c51ad88519ec8e04adb4902a9d9ef28a86b159f85c100bdc97c7797181e5d4eb",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Data.Runtime/SecCorporateReportImporter.cs",
+      "Sha256": "81313119d03a14ebe3879b2fa65cbddd9b8fb0bd99ca7262f6364f58200650b1",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.DocumentProcessing/AlgoTrader.DocumentProcessing.csproj",
+      "Sha256": "8678c3b59a02dfb631cfe01fb96edca0de0dfe73975e61d4b3b3bdd93a004676",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.DocumentProcessing/ArticleHtmlTextExtractor.cs",
+      "Sha256": "69451e4435f9491b4e76b1f1540779f6fc89322fc00f5de19932b2c1cab41d59",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.DocumentProcessing/ContentFingerprint.cs",
+      "Sha256": "d0ed2f26ae85db554ec4047d8e4b03a35cd1fb6f0aae35fb1cc99b31a49a0605",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.DocumentProcessing/HtmlTextExtractor.cs",
+      "Sha256": "a9d43cb909c38b6f242cf37c1cfaaa573301c2b50498e58f60738d71a4df55aa",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/AgentModuleDescriptor.cs",
+      "Sha256": "c6a226422c3069d06a9613448c8ca080e53c0d825544e3ae99a4cbd9f0619859",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/AgentResultEnvelope.cs",
+      "Sha256": "0af230cbbea255907a9efed73edb8dd80697b508b01a3a7f57033a0e50aa3ba8",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/AggregationParentSnapshot.cs",
+      "Sha256": "67659f340a0b60ec78ea37e215ceefef464ef6b368aa9d4aa5de33e7531ec536",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/AlgoTrader.Domain.csproj",
+      "Sha256": "9ee588ec551f6cfed9df0fd44a74821d951a7a78a7bc5d2cb51755deed21aea0",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/AnalysisContext.cs",
+      "Sha256": "24a7d3634dcc99449a3cbc26b169019e5e5325c505a808b61e47fa40ab063499",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/AnalysisContractIntegrity.cs",
+      "Sha256": "de34a2f28a6ed56da50ba077a017eb695f818f610d18ddbfebd0636949ff9041",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/AnalysisDataReference.cs",
+      "Sha256": "e5b4fe6c497c07684c52e60bbc5dc7c3d0965e092d2bca7a5637e1af26a78ad5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/AnalysisDocumentSource.cs",
+      "Sha256": "64a7c2267869976313ca89387448cca608ecd86fe68f480c0367467658111276",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/AnalysisMetric.cs",
+      "Sha256": "1aa32f547581d43e7acb5da2911aadbdb9303cd83bbcb593728389cf7fda6426",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/BudgetStatus.cs",
+      "Sha256": "bcc2c7beb36952551d5e569f8f864de31057d1776ff4fa87a61dff74148426c0",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/CalendarDay.cs",
+      "Sha256": "ee923d3e9dbe54635c0089b4e8aace7b352ba09f970ca2865fb8819c109430fe",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/ContentReadLimitExceededException.cs",
+      "Sha256": "7551aab0330f3577252a09006b9d668bb1c15cf51461c5d6323fcdc24c22db56",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/ContentStorageOptions.cs",
+      "Sha256": "811cc4558fa5b17ae27b57ffa78a7225a216cd13ee3955aa32769875ed15b2a9",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/CorporateFact.cs",
+      "Sha256": "fab0092ea37f7308639cf0c2e410b032903240d5e659e7f02ca572954a122c06",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/CorporateImportResult.cs",
+      "Sha256": "8c59a6cdda000b5906fbde7f66aa2e7fd76ea03d3516a49e9ab11dd7e4bbda72",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/CorporateReportSource.cs",
+      "Sha256": "604f2fb628a78edfc20adc7b34650bfeac3330d365fe05683781bf378b9e1a37",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/DocumentArchiveInput.cs",
+      "Sha256": "fec2a6b8b81b7b9a5d1fd722654f8eaa567d1822404880dc3742e4e24421031a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/DocumentCatalogCursor.cs",
+      "Sha256": "0548d1bbacc8eb8f609b13459757eaab7fef091590457c33a85a932d654c4a28",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/DocumentCatalogEntry.cs",
+      "Sha256": "e738b7bb8302b21d0ced9f7f095f09cf9f6da56bd51822bc83157ff54879a6b2",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/DocumentCatalogPage.cs",
+      "Sha256": "61ec8c076e8cd78699b43bc024add210a68d64458c0f88beb74caf5ac7d8587c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/DocumentCatalogQuery.cs",
+      "Sha256": "18cb39fa6aa897610080bd3e0dc10a66df45119b74509ecb541d25b674c026f0",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/DocumentContentDescriptor.cs",
+      "Sha256": "0f7176622a6e6556bee0b789c637f21ada32cc49c9ab60b814084248a523e619",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/DocumentExtractionManifest.cs",
+      "Sha256": "7f06acf7409b482f9a213a797e93f61911cab3cc0da38c40fd0b53e2eaf311d6",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/DocumentExtractionPage.cs",
+      "Sha256": "eda884be841b8a272bb159ad5d826cd18dec0ff59adedb56e78e7309905f3188",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/DocumentExtractionResult.cs",
+      "Sha256": "6591d51f76254dd63ca53d1ee1d46c90099f30d0db035d909c07f9da65713173",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/DocumentFetchCapture.cs",
+      "Sha256": "7c79cd7bc67a0ce7cb55283bc9c58dcf334bba1ed1b152c6f31f8b9d8f727599",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/DocumentIngestionItem.cs",
+      "Sha256": "de1b43f43471cd2718a77106d085c7c355aae40e204fbdc6b3344ad2c4e5bfbb",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/DocumentIngestionRun.cs",
+      "Sha256": "de52654828cbb1311615df0d570c2740a55491e869c918147edecda62a6ba01b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/DocumentReplayRequest.cs",
+      "Sha256": "4c584ae6975f58b74fd44c2531bbb587c04b4bfa713569e9cc00b6a342f23b2c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/DocumentTextStorageOptions.cs",
+      "Sha256": "ac69aa0837b5b1294e1a7aa9b3e6ccaaac2e58b10ea25bf42f33419f6a090511",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/EventEvidenceIntegrity.cs",
+      "Sha256": "de2607438392eed94d7e0b189f50727848d2d14bee333f342cebd6c785ac3dc8",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/EventEvidenceValidation.cs",
+      "Sha256": "947b9a3998bc897125846c107027f48e61089a0c0254f7f43d3e312c6846526c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/EventValidationRequest.cs",
+      "Sha256": "f980b02a45e09d1e8788547b4b9e8fb20299ff7721d8571820e30eeb3c72cbb9",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/EvidenceExcerptRequest.cs",
+      "Sha256": "0b7c3a59c0d89d112fa7bbbc5c5f7860866074b89c3dd7f16843c9f908e838cf",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/FeatureSchemaVersion.cs",
+      "Sha256": "c9a6ec037b514eb40a466d51ca9d4e11ac16047407338f69e0ebd70094992d03",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/FrozenDocumentEvidence.cs",
+      "Sha256": "65ea8aebe90549c25fca619f421d16ad1cb162f7f20f50ce5b2e2862339d9454",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/InstrumentCatalog.cs",
+      "Sha256": "ba8e1a1900e5f9f326e3ee156c6756afc63dfe8549dfecfbc875825a13564a31",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/InstrumentCatalogSnapshot.cs",
+      "Sha256": "dd337276dbe3058a231b467d9bf3de527276440086beb8f973cdc99411716177",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/InstrumentDefinition.cs",
+      "Sha256": "f9fd5a47c2f23d88936a89c11064d12b1a8bbdf96b9bf1cb0232efc54de6ad52",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/MarketHistoryProbe.cs",
+      "Sha256": "5e94527722bfd8dc9e266c28d4b577192d15a75df6272f1bf4592ec1a68a1ae4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/NativeMacroVintage.cs",
+      "Sha256": "baa4d7d2cf9cd9c31e38ef452be6a617a19483cb65efea1154cee851975c73d4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/NativeMarketObservation.cs",
+      "Sha256": "219675e3754762a7b44982c6b8523e844f579027da60e39764d326e39b48cd7f",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/NativeNewsEvent.cs",
+      "Sha256": "1bd33dd2684ae3db36eaea4e721c69434c4e4edbbd04bb94cdde9c116e2e4fb1",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/NativeSourceEnvelope.cs",
+      "Sha256": "76090ead8d25518c7ecd4a7b394d0574831735be2c76c8e5ab3f95d6b0d20bd4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/NewsArticleSource.cs",
+      "Sha256": "66950da68de797b5d85e9c6341db300671f7b0399373bb569f6046dd3a49a2a3",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/Observation.cs",
+      "Sha256": "cd06364f581834924e299c245ea6f488b07be96d3cdfebac18c7b1967566487a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/OutcomeDefinitionVersion.cs",
+      "Sha256": "c1d5228237bebe61752179d9da9f9af866f21ba53f6d08ef3e0b7f8d28222b3f",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/PdfExtractionOptions.cs",
+      "Sha256": "7427b799085182fed35f55d35a5a1f8ef8c260e8439f4987037ed1ebbc109945",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/PdfOcrPageResult.cs",
+      "Sha256": "757818a26b4860210f94ef2179af16f2be5442aa51efaf52794dafcbf9a23853",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/ProviderInstrumentMapping.cs",
+      "Sha256": "555792997f927c732ceafaa2dcad472b039d982b8d0cc07fd7e22d3554ea72c0",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/ResearchAssetDefinition.cs",
+      "Sha256": "69be1597e9cd6cbff6089587741cbe13227ee09d281bf7ae4ddf793a86a9adf5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/ResearchInstrumentBinding.cs",
+      "Sha256": "30e7c5a671cc0f6047e48f0d7d4fe1bae3f98896d45794415b85b11701dbf305",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/ResearchMission.cs",
+      "Sha256": "acaa8139ad50e7521dd31101b6fb1f5cc435464db055ce1749e5339641a5f511",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/ResolvedResearchInstrument.cs",
+      "Sha256": "b31e0c1cdb277f9865ce059fd1d9a2da0d5085f6c0d4cfdf72395672a23dc008",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/SecFilingDescriptor.cs",
+      "Sha256": "4a35b871b68280a9cfbf3893f05e572e5177583767d488a814270b5f1b3028bf",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/SecSourceOptions.cs",
+      "Sha256": "919618699dfbbf43f1df6a94767877a0ecaab0a9e608f78004ce5b3b2f68d3b0",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/SignalRecord.cs",
+      "Sha256": "a38b88d31c83368fbf5d048c7a1d11c6c3946cb407092733fee6591806f40160",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/SourceDocument.cs",
+      "Sha256": "f5681583d837b6865b88cdfd8bf707fc0492e4dd6180ad6b3cbccdf49451153a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/StoredAggregation.cs",
+      "Sha256": "7ae50c87b5f62a196333d3a632bd4fe2bd3b1a2b4d6575b5c816752e8c3a1ae2",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/TradingCalendarIntegrity.cs",
+      "Sha256": "0a977c21f1739ffbc62d6b2a13773325576972a1e3cd1c144e090b215963db83",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/TradingCalendarSnapshot.cs",
+      "Sha256": "cbc57a7e3fbd88e513a5d9d8df95712e7a227441da3da23d228d309f14f4abe2",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/TrainingDatasetIntegrity.cs",
+      "Sha256": "351878fc67f84825603112dfca756756ee52dd00e4ece76505ebb98b5a78f708",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/TrainingDatasetSnapshot.cs",
+      "Sha256": "bb01d75cfa2633b8c3fc2158bf278e0465ca91917da34de900e46eb2a32da963",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/TrainingEvidenceLink.cs",
+      "Sha256": "6ada3cfb9667e9fe8e91887fcf8f0629952d180221c16aa9fe280c65494144f9",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/TrainingFeatureObservation.cs",
+      "Sha256": "ff6a15fa5627c32f2fbc7eb48085d6fefa5a9f70eeae7e4070e46fd4c9b6cf35",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/TrainingOutcomeLabel.cs",
+      "Sha256": "bb7d58008d4bf750d51dbe8955fa99ec51052698c0e3ba322e65923f7cdb5330",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/UniverseMembership.cs",
+      "Sha256": "c11e4d443100156c2def132a9d2c2926432c375e071ddc96bcf3272ce6d778fb",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/VerifiedInputSnapshot.cs",
+      "Sha256": "723562773d052f03548dffe77863b2d772984f3a7b7a0c61d0fa43227d5f2411",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Domain/WebHit.cs",
+      "Sha256": "39121ff9d1ce70607ae90968bb8828797fdaced35691e26c09ad7fb54d1239d3",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Equity/AlgoTrader.Equity.csproj",
+      "Sha256": "b9eaad9da3ad2b00c8933a1c9eeb704046e610a6b5a1794de73bc33ef471f443",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Equity/DeterministicEquityAgent.cs",
+      "Sha256": "2f43357cd245fe0246225d69687276787495cdda028bac5b1df413809f9b32ed",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Equity/EquityMetricEvidence.cs",
+      "Sha256": "657e3ffbff41aaf19b09f39d17030c3e87ac8710fb6af7c7756a0b1393287c9f",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Equity/EquityResult.cs",
+      "Sha256": "c197a079e0017fdb71d84c2503759274ee3e11218ba54690f5665127c99fc602",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Equity/IEquityAgent.cs",
+      "Sha256": "69a24d23b1e7010044b87373b67715144e34627169cb86999940e76e22b81fcc",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Equity/IEquityEvidenceReader.cs",
+      "Sha256": "25242bcf50725c9b1fc125893d57dccf0e0cb663a0e95ff627871bf400628444",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Equity/SecCompanyFactsParser.cs",
+      "Sha256": "f588e1b1930a7bffd747be97172e992a19c735545df5f8863295c4618d2140be",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Equity/SecSubmissionsParser.cs",
+      "Sha256": "75678ead5478730f66333d083e5f93a245bcd45e0444031ea23db2a8a2932c31",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.HistoricalIntelligence/AlgoTrader.HistoricalIntelligence.csproj",
+      "Sha256": "e202eb8fd86c23cd19eecdd8efd73c30eea8b3244454c07e92f7d07a8b94493c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.HistoricalIntelligence/AnalogMatch.cs",
+      "Sha256": "8961dc60446d129c2f1670dd6b6795f451f10e7df07ef110aecb383b7269cc69",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.HistoricalIntelligence/EventImpact.cs",
+      "Sha256": "c9cea6a6a7474a870303a997904ed77c03c1b6ad3df4b7b0b3bab182b40745b6",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.HistoricalIntelligence/HistoricalAnalytics.cs",
+      "Sha256": "d6247db7dc994ac6929c4a7d56d2ceda9c1dfdfb9f806c7b6daa9eafb98e9898",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.HistoricalIntelligence/HistoricalBar.cs",
+      "Sha256": "d8c1f11e496e6b8ee860e0e7b0785ddf852aa76d98b2cb49f79373619c58cc99",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.HistoricalIntelligence/HistoricalContext.cs",
+      "Sha256": "2b987643eebcab0f782c7e6c9c0195328233b500bf3fc724d13a3c87ece4df27",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.HistoricalIntelligence/HistoricalEvent.cs",
+      "Sha256": "411ee29b333a823905fafc041325121d866abb36a70602e113fce32199b5f9e7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.HistoricalIntelligence/ImpactForecast.cs",
+      "Sha256": "54580d8a18845301c0370cbe2e97ffec7771f0be4eeaf28d0677b1f4b7bd8d1c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Host/AlgoTrader.Host.csproj",
+      "Sha256": "1f851d6c2e820b161f20b8ef9ddbca2ed1b84061bf8cb17b3b1cb19b71681a16",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Host/Program.cs",
+      "Sha256": "744c88292b21577a1c489126de951af3e54ed89f00fe3f142cced72c85fb5bc8",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting/AlgoTrader.Hosting.csproj",
+      "Sha256": "9e3d21af52584f7a40d5ebdf39161314d250dfb538f64541cf3b651dd711d0ad",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting/ApiRequestAuthorization.cs",
+      "Sha256": "4e40d0db55d4b23941abc5686d5e1e8e8e34e4a3a550c6a50ce65e7d1c2c5e37",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting/BusinessApplication.cs",
+      "Sha256": "f758f110b75f0fdb08e3e7ff0f041ce34d954c0bb95e84333e5c90ae3d55fd83",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting/BusinessApplicationCatalog.cs",
+      "Sha256": "7563249e4edfa05dddb302bf99bea092f66a9943ec56acf2b9f91255e61f9a4c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting/BusinessApplicationRunner.cs",
+      "Sha256": "f8891dbc9146a07965312cd72b1b30bb47a1640c7b35cd86c7697f909669d1a3",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting/BusinessApplicationSelection.cs",
+      "Sha256": "afd1987d7239da71d2be018a830bff0bbbe58e35790f90efacf8fc0cc8e10f22",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting/Controllers/HomeController.cs",
+      "Sha256": "dd5012b8d583c3861e0fd461aed859238d31f8376f6d89a307a4a6c9cf29d7bc",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting/Controllers/MonitoringController.cs",
+      "Sha256": "65abddf3b01419daccdda6ca5ea1cc67aec98b6d7ec2bd74969f3b62da51d66f",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting/Controllers/SystemController.cs",
+      "Sha256": "4ad9c9266c7159c011164f8039680a665a1665074c889a1dde1764294f21f250",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting/GlobalUsings.cs",
+      "Sha256": "2b307eeb4f3a9b92a7c4e2677712b7560025c3a9f91a6bc0904eef8662e4f7b7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting/HostApplicationInitializer.cs",
+      "Sha256": "ca6c14c2919ab551a825026176219c643857b1d8301d1708cb3ac15597f37a09",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting/HostApplicationPipeline.cs",
+      "Sha256": "5eb2b7d42afae8357bfe35a73ef1c35eb9b47cf9281e60178e2b83bc46d78a98",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting/HostServiceRegistration.cs",
+      "Sha256": "eaf87039f133a89c961d88814cccc56c7fec936adba93f62810f167d4dbb00ba",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting/Logging/HostLoggingConfiguration.cs",
+      "Sha256": "229f9edc74187aeaddb07b31b2815667cb65810d9469394c999ec955149d0316",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting/MacroEquityServiceRegistration.cs",
+      "Sha256": "7c44db00ca822a2fc88bee5e793143740d42b3e8cef99c27380ff5f993412229",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting/NewsRiskServiceRegistration.cs",
+      "Sha256": "068448bdd7715fa0cce1f9192679aebae4a00b79d4585c2fc776facfa917489d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting/Properties/InternalsVisibleTo.cs",
+      "Sha256": "385104af6e2b2901f1a3538eef4090d4151a8eb11aa1cc40f596b65226fe4f51",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/AgentModuleCatalog.cs",
+      "Sha256": "d462cfc20d053d960420c9b5c78ab621bceae907aea4829fa38256924c6d0c5b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/AlgoTrader.Hosting.Contracts.csproj",
+      "Sha256": "f86defec86ad245fce1f03adee225c54909f55a78e39677f545c9ffd8d5483d3",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/ArchiveDayProgress.cs",
+      "Sha256": "c8a51e32d5e0d9e50c763ef42057e56af61af92fbdd6c590d295a98f23cc78da",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/ArchiveImportRequest.cs",
+      "Sha256": "d69251decd2e4b488132381e54dce219f62c26a6227bed05b9726aa7bebe042b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/ArchiveImportResult.cs",
+      "Sha256": "84c05cd204730c131be44529b07f2a6e96d4d4d254a0423c4280423956d4ebc8",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/ArchiveWork.cs",
+      "Sha256": "cdba86f31888910c8defe9d2376c8d3101a19679bb35a628962fbd2819b16efd",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/BacktestRequest.cs",
+      "Sha256": "c265525f35ed5cc47197db16c505b2a4dab622fab6fd70e8bab51325e136662f",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/CapmRequest.cs",
+      "Sha256": "b9688868cf33643c4558227a577c54c6e72694808bd9c906b8c44ce1e2a2172c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/CrawlCapture.cs",
+      "Sha256": "9ce557f4388e63edd2bc1a34d390f4344ac4d804756507eb43ccf938870a7d01",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/CrawlExtractRequest.cs",
+      "Sha256": "c53e17f17ce573c9261315f91961b69b252f5fbce56af02a44939eba44a0877a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/CrawlExtractResult.cs",
+      "Sha256": "3ced80486ff0a0b898d590e51fc7cffe1b150c3f8461d1c074a617db9f6be3dc",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/CrawlIndexDiagnostic.cs",
+      "Sha256": "cbb19b4720f1eabf287daccf26896197c60d5bfa11501ea5a5980808b9d7a4b6",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/CrawlLookupRequest.cs",
+      "Sha256": "1dbfdd879c7586f7c825166cbd1c835aa09557bb9bac84f17f270a158ccb8585",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/CrawlLookupResult.cs",
+      "Sha256": "20e3fdcf7eb4f7fceefd5ea2e1265eea867ee5b7cdeffb89e18fcf6a4a3ffbfa",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/DataHubAssetOptions.cs",
+      "Sha256": "24257e5baf72a3a47717feb8f8fe93935b0b49aecf5e6a8046231d2b292d3f77",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/DataHubConnection.cs",
+      "Sha256": "bfc6c06bf4a480bb1f46ff670e05204bf9b7178acc75bda8d1b8f0210be03ae1",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/DataHubOptions.cs",
+      "Sha256": "766917c2f40425f0868b51e17d175f74e413b25f7b5b676778d6c11c6f9ee1ea",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/DataSyncReport.cs",
+      "Sha256": "975f694f9905a0bcd361a049167d178437e91313bb83f2efc998b11d6365fe1b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/DiscoveryTrainRequest.cs",
+      "Sha256": "25df3e6a106eb29ba1f28fdc0795fb9f06adfab9c7e60c3ab97a05ec74c3790e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/DiscoveryTrainResponse.cs",
+      "Sha256": "0acac8b6809d72f7b322c62d188374e9e5f5bd0eccb8f93225ff08ebaf89c466",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/EventRiskUpdate.cs",
+      "Sha256": "ec3d8d4b3aea3e9c96b0662601a96676fbe84d65106e267dc2b936a2d5cdd870",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/EventStudyRequest.cs",
+      "Sha256": "128b0bd6662c045f886e9b3b9f4da3ad8628e0275be8d4b8a0b6b1a6f5f0f274",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/FactorRequest.cs",
+      "Sha256": "1199d624d194e6753e1acf0bbbc16f260161e1853bc02a4eca850212e417e834",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/FedDocumentState.cs",
+      "Sha256": "30369b73693caa3ce9d0fc69767d6488997908744328e83d0961792029c34cda",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/FedDocumentWriteResult.cs",
+      "Sha256": "b84b82e7b373360d57466ee176d854d877c302d4b1dab0d40571e9dba3ba94e0",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/FedTrackedDocumentFetch.cs",
+      "Sha256": "557eff13f90fbaa8f6ea1e7bf892b931cc9faccf8e5488cb02d3a1b0c87a7407",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/ForecastRequest.cs",
+      "Sha256": "d64d65935fe21e492291f192f50ac7dc5a00def359dd87fdca871af430f74128",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/GarchRequest.cs",
+      "Sha256": "c903de8e633edb4a5d004ef4bfa98fd59ba391a017fe28105e01edb9d423edb4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/GlobalUsings.cs",
+      "Sha256": "062af56ff123700d05950c8c31e4718281ed8f1dc995ee9b37d823360505e8de",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/IArchiveProgressStore.cs",
+      "Sha256": "03cc4f22ffac7bf5b3137de9d59aa5735d10c41b4a3b0f16dcbb7881922b58bd",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/IDataHubStore.cs",
+      "Sha256": "f58ca210db04e3298b820cf88eaf54b3c8952f6929b93369f2a6a0de0b656fb8",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/IDocumentCollectionStore.cs",
+      "Sha256": "0f778a0b515c99dbbb90d5aaae3a487b3e9e4fc2f5849cf4acb038cbbac35eb9",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/IFedDocumentStore.cs",
+      "Sha256": "14cf3a12b95c8f4296f40f49747e452e43f6caf1b4addb17c598c8954ca79a48",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/IMacroVintageStore.cs",
+      "Sha256": "09501e62f64b7dee6b9a24b7cdaf280ac4cb70794346a9b5784a737b65a0262d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/INewsCandidateStore.cs",
+      "Sha256": "a4455ea5a78ddcb31e1429ff8bbda974040b85bf09de5c7e5c2827c3e7fdd207",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/ImpactRequest.cs",
+      "Sha256": "d621ea88349bb9977f3e3030592876861cc3d727eb1705a246d09e6fdfa28f88",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/ImpliedVolRequest.cs",
+      "Sha256": "39e5153827cc45126b313583aaebbde1c941d0c8955ab1a120f6baead0cc9e28",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/MacroDataObservation.cs",
+      "Sha256": "af28a34e2113f98378e6f9d5cb8f4cfd3fe5b5ab4fcd5b08dd9825b24e4bf632",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/MacroDataSyncReport.cs",
+      "Sha256": "dc81cd348ee63c56a9deb9a7f053bf3b29eb4a12a34f49ee6f97dc6190000c8c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/MacroVintage.cs",
+      "Sha256": "16d2c3e20069a14fe3774b405577b515d273784d55deb0787103e0b648cea725",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/MarkowitzRequest.cs",
+      "Sha256": "8d693f5ae0cc18cdc3868f4ecfaa0db20f4bf8b672efd46b8df19841bc982c02",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/MultiStrategyBacktestRequest.cs",
+      "Sha256": "ae2e9e15591ce3b402232c9ba43c7364ce80e684aaf0ec92ccf41f83ab21bf50",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/NewsCandidate.cs",
+      "Sha256": "51a8ce61a06b15ce5a11dbd600cd72a6908848177a876188995578d17f7d388b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/OptionRequest.cs",
+      "Sha256": "151f8bfebaa9368bafe6cc3fc6c028a2a5b9a6f62cfb8e42c99ff59366e29302",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/PredictEventRequest.cs",
+      "Sha256": "0e2628513b36a1df213931268b8fe4c09e59a5b9b78b3a2ae366fb70f1054578",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/PredictionRequest.cs",
+      "Sha256": "09f3e3f657a49f0bfbbc99beb8a83d6c73f54385aea0f47c4c6d11e5008f53d4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/ResearchOptions.cs",
+      "Sha256": "ac907d69645a77648afaf636c7ef5e5d218610b76a35a2cac891b521eed5d976",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/ResearchPortfolioRequest.cs",
+      "Sha256": "656ea611e508c20200dd0dad6e85259723c39afc82f02335f027f22db2859afb",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/RiskRequest.cs",
+      "Sha256": "1dcd0272f5a35710d46aa765e3d2b40a29ffb2b8f6e7734e6699accfd5253457",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/ScenarioPrediction.cs",
+      "Sha256": "c298a2c150a477bd518d357a2ab4f9456534718550bd8ddfbf102ffbe06147bd",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/ScenarioRequest.cs",
+      "Sha256": "dae31ef43b844c9422a73629221275b425dc4a65a1d0da9e35066e03e10acaa6",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/StoredDiscoveryTrainRequest.cs",
+      "Sha256": "e88c62a6e7774315a4689a493f3f87b912f4694c1f57f3efc7d49f2151b7e920",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/StoredMarketInputSnapshot.cs",
+      "Sha256": "f48da1fb44ca2b9281a414d26ad5c6cc74ef6b599454e685964065358e1a8a6c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/StrategyEvaluationRequest.cs",
+      "Sha256": "267aad41cd2a5e3115e95a7342aecae054e0772f554442c3858251b7b3a7a308",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/TrainEventModelRequest.cs",
+      "Sha256": "95b71a72ccae3e14e09604dd68b57116fdf18c55bcd6a443c00960dbf5863c88",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Hosting.Contracts/WalkForwardRequest.cs",
+      "Sha256": "2c4da244e6c448b98d1d457a143f1cb30cebeac10eaf355971a8481369b2be8a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/AlgoTrader.Infrastructure.csproj",
+      "Sha256": "837f622d762bd7b812472df2f03aff560368c3afcc534de5bb52796eeeb0784b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/BraveSearch.cs",
+      "Sha256": "29872b23c2f6c255372dbdbf7706db0aab79195037ec6058e4ea5fe73281c468",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/BudgetHealthCheck.cs",
+      "Sha256": "a8f7cc7b62b36239658d1fa0f5d2b17615c4a223b64acce0297cdfefb63d22d7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/DataStoresHealthCheck.cs",
+      "Sha256": "07e9db7edfcdbe08eb33d54e3c2751ce560126a209e0d3714e3403953a22dab7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/DocumentArchiveFetcher.cs",
+      "Sha256": "bbffd354ec118caf846c1380a75b7a3792786e7f7d749d5a7cbc24ca434ffd60",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/DocumentReaderScopeResolver.cs",
+      "Sha256": "21f379e375ca777115ccbca5660177d03a9c4bc5662c1fde74f07110b43e6ac5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/FederatedDocumentCatalogReader.cs",
+      "Sha256": "6a2a7629c1c8dea94685f4533a714bdae2911aca93a014a66afcd14bd8417f8b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/FederatedDocumentContentReader.cs",
+      "Sha256": "78e2bd0d02b58dd6dac576a7e7b908225fcfd3cf66e9a34ea3dd707c4657221a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/FederatedDocumentEvidenceResolver.cs",
+      "Sha256": "5960669a14f299cd94849affdbd1c1c79cfdb3c4d8865fa9c857e27299a17c31",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/FederatedDocumentManifestReader.cs",
+      "Sha256": "f0793273507f3b3383f9b8f6f4c31776c4045b02b8c2b10dd72fa63b47a8a58e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/FederatedDocumentSourceReader.cs",
+      "Sha256": "84d7f19031d4d01e2bd76768dbb48ade434c577296807c953580544267fd3f58",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/KnownPdfDecorations.cs",
+      "Sha256": "e71a5bf11ae4c753fbde8508c2120290ab11904c389263d83922553909e18bbd",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/MacroEquityAnalysisProfile.cs",
+      "Sha256": "cbb8a939f31eeaafbdcc861cb831f9ab9c353593dc3ccacfb080853b958afbc3",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/MacroEquityAnalysisRunner.cs",
+      "Sha256": "0c613d20c25559b896759f07b1092455586f467a9685916984e58006b38e398f",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/MacroEquityExecutionOptions.cs",
+      "Sha256": "248e6a71534c3c4bdd1f6b87fe66a888f08a32792b28266eae01c03d4d767d04",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/NativeEquityEvidenceReader.cs",
+      "Sha256": "771f2f139151eacd71a157598936957fbacace7e1f5cb3abc1c132981b5f1300",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/NativeMacroEvidenceReader.cs",
+      "Sha256": "b8b06a6384118e706c2d520b8a0ae739e0b83c465cbefaf51cdda1ac60f4a522",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/OpenAiExtractor.cs",
+      "Sha256": "e2980749f4af8a75d12b305197fa881dcaf319d3f6dbe03a07652242ef2ccb32",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/OutboxDispatcher.cs",
+      "Sha256": "60c8e58044fbed80cfc0c3612c035b5654a38ab7a33d36c815e36b3031f4ad81",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/PdfTextExtraction.cs",
+      "Sha256": "36ac57c8d176d20ca63f82a0001eba199adbe365e8cf14d96158a3a8825c6af4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/Properties/InternalsVisibleTo.cs",
+      "Sha256": "6520d84e94f55d61800eba0728d238d4683ba42167ae3ee22b09612bf5000764",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/ResilientHttp.cs",
+      "Sha256": "aa73cd758cb995f20857ed23bd707beaab23abc69f76e10d05f86fe3bfd19d13",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/RssSearch.cs",
+      "Sha256": "15ab4753036dffd7817b412cf9f58d169b8484afacf2282191a39993209e535f",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/SafePageFetcher.cs",
+      "Sha256": "3e5ba3419a6afd4743e814e28fb409a2fec3e20a3ef7146f6e1b0dbe3aaf6bfe",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Infrastructure/TradingDbHealthCheck.cs",
+      "Sha256": "f292d459f6b8d6a0e27fc57baf65040475f88db36bb6b46b8cf7b81fc1a3e60b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Ingestion.Sqlite/AlgoTrader.Ingestion.Sqlite.csproj",
+      "Sha256": "186b5e091d347aea2789b7ebf402bd68894e32e41de67992edc38a7f3be5772c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Ingestion.Sqlite/MacroVintageStore.cs",
+      "Sha256": "4d6b53e91775b5e838bdda2bc47a6d49fa07669f3d1b484aeb7793f6a1396bcd",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Ingestion.Sqlite/NativeDomainSourceVerifier.cs",
+      "Sha256": "c3a36ce960884dc0c8ec39611aa8153663257b9c9705f0d911b20d840a8613a6",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Ingestion.Sqlite/NativeSourceVerifier.cs",
+      "Sha256": "a7d7a410cce3133513c1483bf28955b13a3b28427c77c922452f2b7f00b80469",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Ingestion.Sqlite/NewsCandidateStore.cs",
+      "Sha256": "ebcf183571ebb77aed4d4a057de9eab2ba36761a87f6a9e44f1ea07f81eb3054",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Ingestion.Sqlite/Properties/InternalsVisibleTo.cs",
+      "Sha256": "6761b9d1c279a62bbc386aa1432bbc23174e230eeb14115acedba9217614a7f5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Ingestion.Sqlite/SqliteAnalysisInputVerifier.cs",
+      "Sha256": "5375c99c2ff49a96f0d6563740f20861fb073eafeb4826274d579d7559c5309a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Ingestion.Sqlite/SqliteArchiveProgressStore.cs",
+      "Sha256": "81b05a180282e3f4066a9c74d1f71a62f268f350f1b44af27101e262121d2f87",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Ingestion.Sqlite/SqliteDataHubStore.cs",
+      "Sha256": "ff4a74cc6cbf3f1f81b6b6b08f0428822f763261b246817885f74c21737e6cb7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Ingestion.Sqlite/SqliteDocumentCollectionStore.cs",
+      "Sha256": "8c6d0aa5a8c02ba1e244efb4971ff32bf0e158c279c3afd7ec972e4e4bbb9bed",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Ingestion.Sqlite/SqliteFedDocumentStore.cs",
+      "Sha256": "27065ea1429445a2bfc3f87981f02afa5d53eba913e85e1330a2c54d11f622d6",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Ingestion.Sqlite/SqliteSecReportPersistence.cs",
+      "Sha256": "6217e0fe6e4f95cfe4f9cd4b77972a06df1b45de3038bc45648647ea91afe5ca",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Macro/AlgoTrader.Macro.csproj",
+      "Sha256": "b9eaad9da3ad2b00c8933a1c9eeb704046e610a6b5a1794de73bc33ef471f443",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Macro/DeterministicMacroAgent.cs",
+      "Sha256": "654c71f539b90f6e6f236bc0e577f2f237ffb81a262ea27e6b27475ffc46ab47",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Macro/IMacroAgent.cs",
+      "Sha256": "53549b2dbc92cbf514631f65dcb9bd5e0ab444e8dde96fef476302a9592301ec",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Macro/IMacroEvidenceReader.cs",
+      "Sha256": "0cd22675d515149f352a09aa7b07faca3240d3667b25b7326975b788179a4516",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Macro/MacroMetricEvidence.cs",
+      "Sha256": "d96962ca63b8f98306997d9207489ec75155b7b89544613da5857074816727d9",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Macro/MacroResult.cs",
+      "Sha256": "62fde5b04620273c17d5689019e99834cf68e345a73766d0ae13549956255266",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.MarketData/AlgoTrader.MarketData.csproj",
+      "Sha256": "de2a113df7730f1a8fa88381e8a9226bcc04ae4bd6e874314943c2491968afad",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs",
+      "Sha256": "cabffcebf6a4c4422d7f4534b322e8367fd8d259126132d111ca253ce273945f",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.MarketData/AlphaVantageWeeklyProvider.cs",
+      "Sha256": "55a26ff505b889fcf392fd888128a94cb3cd84b67c54c2900c50c9c2766f7e44",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.MarketData/CatalogMarketHistoryRequests.cs",
+      "Sha256": "49bd56de258275c33c15c0d0952b951101b44e10d64bc65eee2d9f34f26d56c0",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.MarketData/IMarketHistoryProvider.cs",
+      "Sha256": "4aa5d379ffb1f1d1e8b984ec3e8797836e216ad6058cd0e8c5fbd6b7d054d915",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.MarketData/IWeeklyMarketDataProvider.cs",
+      "Sha256": "6023bdec034da68c2342188e425d361f6a737767d0227bbbbd9ec63838f1d5db",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.MarketData/MarketCoverageEvaluator.cs",
+      "Sha256": "9ed056671a753fddc053af05336e3a2a2c66c87c561ffb81a88642afcc8d14b8",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.MarketData/MarketDataAssetConfiguration.cs",
+      "Sha256": "3cdda58d9ad7de0f4c8cda43df409ed171241a6242d71a6ab637ea4258702c86",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.MarketData/MarketDataProviderException.cs",
+      "Sha256": "0790bd5c4ca24be5be2c0627413941e435a44036b9890f5f10948ca6accc1af8",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.MarketData/MarketHistoryClearResult.cs",
+      "Sha256": "bd12dcbfbec4e4607c86d7d9a3d7bab9b101262300ba3ea4ea7f81a75ad1dda1",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.MarketData/MarketHistoryRequest.cs",
+      "Sha256": "a3770e5c042e94804208bdd1432cb3565d956b02eb1912716e1662752ad7457e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.MarketData/MarketHistorySyncResult.cs",
+      "Sha256": "95989cf1671aa70841ed0411e4e1e261a605d1a8169424b9ff4bf9c8fded29c2",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs",
+      "Sha256": "c3adedb98ffff8397f0db2807afc4af8aed9f77b7b7dc2eb99c56a2adc4fdbaa",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.MarketData/ProviderResponseParser.cs",
+      "Sha256": "e9580aff5de53765f221aadf1cd4af8c6470e8be0079cb7720ec5e7d3d31e0a1",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.MarketData/TradingCalendarKnowledge.cs",
+      "Sha256": "3c7aca80abc8250fc15b98cfeb0e9afa53c8177c7b4fef0656b43279ada7925a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.MarketData/TwelveDataMarketHistoryProvider.cs",
+      "Sha256": "abf3fa7df27d4d16f49e0921db7023a26a37d71bee62190874f8d717f5925340",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.News/AlgoTrader.News.csproj",
+      "Sha256": "b9eaad9da3ad2b00c8933a1c9eeb704046e610a6b5a1794de73bc33ef471f443",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.News/INewsAgent.cs",
+      "Sha256": "f110aa4bbe3cdb15bff43b3d2d4205cffd78bcf317001dcfece92d0cbf6e1ce5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.News/INewsEvidenceModel.cs",
+      "Sha256": "bd6131d03ec51d2f38943d7b51672a284a000b73f407a3cbe587fdc3abee4514",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.News/NewsAgentConfiguration.cs",
+      "Sha256": "2710a63d151d8947b899a6ed114645799e0db1c038bf31d233dfea769d07c21e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.News/NewsAgentOptions.cs",
+      "Sha256": "bd15b3794afaee5f0c555e356fa0b2c2273a39d5a82b50505af0caf6d4da7a78",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.News/NewsAnalysis.cs",
+      "Sha256": "119826a3a55865581345709186f845a2b362644becccaa35e665d5908d1bffe8",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.News/NewsFinding.cs",
+      "Sha256": "4810a95e9b0cf47d6b782cd0b8fda085ed377ac33b4a09e4ea531be603cd9279",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.News/NewsPassage.cs",
+      "Sha256": "b5a57b46b626c62834fa0ba7757b4c9b42fd3473c7cb8f323edaf021c1673737",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.News/NewsPassageSelector.cs",
+      "Sha256": "1871b629cfa4c053181305eb0c94df1e328a46cf7280c0cf1f184ea92d39813d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.News/NewsResponseValidator.cs",
+      "Sha256": "4631ad54d0daf96bdb414efc25154cb94d35ff5d6e7665808f29e26ce92ee207",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.News/NewsResult.cs",
+      "Sha256": "2e1522d6bbf786aba03c8e9128d1d8e50f7e1db79d0ad58b7217f6ef2137bd3a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.News/NewsSourceGroup.cs",
+      "Sha256": "7543e5ef8fa49a19d001e05cb11bba5bd0a8aa4b12e9f66444c994cdb3d534d4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.News/OfflineNewsEvidenceModel.cs",
+      "Sha256": "a8e9d3c0bec3fa8ec4d28d2af85bf3c65538d81ac54b6132124599944be70120",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Common/AlgoTrader.Persistence.Common.csproj",
+      "Sha256": "54526e786af4041caa8bc0c0a8ea929249934035e0e8221ef0145e629b7a33f0",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Common/DocumentVerificationScope.cs",
+      "Sha256": "f9007c8ff4c36ca175d9412f4846e6c9662f8c05b75ab577dc6d89490f6b6373",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Common/IInputSnapshotStoreFactory.cs",
+      "Sha256": "1ffd794d11e9fb8788922d849bc3c6fda559dc2496def75de25c578379b0e350",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Common/ISpecialistPersistenceProvider.cs",
+      "Sha256": "2b066586e9f70ff3f20b6d0648b10ac79aa86f1d2d0686f6ecfa63ab9dc2cab7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Common/PersistenceDomain.cs",
+      "Sha256": "e83f7d5482dea54cc338c78ba322b3153bcad9dc7f828ed5f05011f18801a247",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Common/PersistenceScope.cs",
+      "Sha256": "28100dc94d9b6a93e0e6327eeded7753dfcfa1ad12fd1982ff09e6fdc5f12df4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Common/SelectedAnalysisInputVerifier.cs",
+      "Sha256": "f1ecf2dfd1b1756db5c1b18cfee224628ed03879a3a4ac7755a3efa7cbf40afb",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Common/SpecialistResultRouter.cs",
+      "Sha256": "c35a7c07708e504e78847cac01b84f3356ddaaaa3fa1147198b24b63d3ebc9c2",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Common/SpecialistSnapshotRouter.cs",
+      "Sha256": "a13f0947e654d00c9beeb0194c53f776c18708699b270e2ec44d69b176a0d63d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Common/SpecialistSourceRouter.cs",
+      "Sha256": "c7385e56bf983d891dc1fed3acb39bd088d4fb7943ffe9c6c5a3c16253db2465",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Equity/AlgoTrader.Persistence.Equity.csproj",
+      "Sha256": "64f98b7b982882292d4b798381cc84891ecfebe04b4a3db083509786596a3a4a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Equity/EquityPersistence.cs",
+      "Sha256": "acc6a6d5a2219cff4ea74068b97c93f4e76e00a3a369e37d8a1051a64e5906d4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Equity/ICorporateReportStore.cs",
+      "Sha256": "9beb7a0a52cd8f8d25307fe4007321392922a06a6aac13c7847fa034b8648f1e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Equity.Sqlite/AlgoTrader.Persistence.Equity.Sqlite.csproj",
+      "Sha256": "00753fbea867f4678cd1bede232883bf0c773b9a343ec4186cbffc3904a4448b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Equity.Sqlite/CorporateSourceSql.cs",
+      "Sha256": "237954eb6f8a2ed0cfd6a17078ef44462bc5dcdbf94bc0bb3148972c444abd3d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Equity.Sqlite/Properties/InternalsVisibleTo.cs",
+      "Sha256": "932a0f9a54bed5047fa74737adc198b4d97e0b017b66be9796fcfa5c5b6ec8c5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Equity.Sqlite/SqliteCorporateReportStore.cs",
+      "Sha256": "49f20071b77de7e4fbf602b1ea7940c5535cc8327714ca7133dc95d3a177b722",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Historical.Sqlite/AlgoTrader.Persistence.Historical.Sqlite.csproj",
+      "Sha256": "3db0da966eaf2efccec5b11f934305a02885716f327b65cea98c625a93d5020a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Historical.Sqlite/ArchiveDocumentProjectionStore.cs",
+      "Sha256": "83050af88f72369af82ead3fef4f401acf10687a27819f77383da8feb5cd7c26",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Historical.Sqlite/EventEvidenceSql.cs",
+      "Sha256": "692082216e30135c35b7ca1133819d06e6f65278bf99581a20f47b36bf9ff79e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Historical.Sqlite/OfficialFilingDocumentWriter.cs",
+      "Sha256": "f3275da6f00ea393d5f87da0ab9c47bdb71b36866d229e7c8e3d4e4b1686d72d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Historical.Sqlite/Properties/InternalsVisibleTo.cs",
+      "Sha256": "6761b9d1c279a62bbc386aa1432bbc23174e230eeb14115acedba9217614a7f5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteDocumentCatalogReader.cs",
+      "Sha256": "fe86123024b69aab46a81854b7d467b19e797b623e9e179c1e59e388e2c34e6c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteDocumentEvidenceReader.cs",
+      "Sha256": "0a1174e340371b04d838019f4f099444b85377b1f63ba26a91e64900cdfd7da6",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteDocumentSourceReader.cs",
+      "Sha256": "3f1ec6bf7e591ba114126c7c05c53851f25ee26be79e39804dd89bce83858754",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteEventEvidenceStore.cs",
+      "Sha256": "d8ee598598df9e476367c88fa1c8ee1cbac2f01d2701604b4557f8792d45bdad",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteHistoricalStatements.cs",
+      "Sha256": "3ff4c56dba9021771f7c4a5e39c043d6c0431547319b02b260534b6a44c6f6b2",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteHistoricalStore.cs",
+      "Sha256": "e483747235639acda2492065e1bbd0a1b509728e7e596e4d6964f89322156789",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteNewsArticleReader.cs",
+      "Sha256": "17ef830b63bf1c8a663ae298dc5f13d6adb370bdff8f0460299c0fa843253a00",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteTrainingDatasetStore.cs",
+      "Sha256": "0baf91eacad6d7b84d359fdf6af0c6d8028c3957626c892074390665e06fd7b0",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Historical.Sqlite/TrainingDatasetSql.cs",
+      "Sha256": "122be3fef2ea2c046935fccb8a8235c49b83ea97443e07d5011066ebe02ac1c1",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Historical.Sqlite/TrainingEvidenceSql.cs",
+      "Sha256": "c1df2fc41247af3e250be8b7b106a7bed7123e4f5ee5a51fb639f3d45cbfeca8",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Macro/AlgoTrader.Persistence.Macro.csproj",
+      "Sha256": "a7e4ba0e1f2d4f4972c87d2ea34cfcacb24c7a142249ed57822de66ddf1cc7f8",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Macro/IMacroSourceStore.cs",
+      "Sha256": "b3305be1ebd88ae0524787002b6c30ca23e5b6fed143a2c62afaca90ac33b906",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Macro/MacroPersistence.cs",
+      "Sha256": "0a4041eb52698b33bf1feda3a5d5b5acb0bf82c2af142ea6db37614e2a638399",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Macro.Sqlite/AlgoTrader.Persistence.Macro.Sqlite.csproj",
+      "Sha256": "98c1fcba39ae2bb0c4a11d6d222c62bc4c4292a953737bff04cadaf38690ee58",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Macro.Sqlite/MacroSourceSql.cs",
+      "Sha256": "176dca04a57f7cb322806beb1493153a95f914c7fffd3bdb44d41b7b7a46796b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Macro.Sqlite/Properties/InternalsVisibleTo.cs",
+      "Sha256": "932a0f9a54bed5047fa74737adc198b4d97e0b017b66be9796fcfa5c5b6ec8c5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs",
+      "Sha256": "1c67fafc4ad73b465cf58a1a88cf193b560ead9a5abe82b151740a3397f35de5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.News/AlgoTrader.Persistence.News.csproj",
+      "Sha256": "929020fa9904e8989ffbce6fbefe4e4cc943aea0cb0f7d10fbd1ba0224f6145c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.News/INewsModelCache.cs",
+      "Sha256": "08f660939acf457c19fd2925937baf94c9840f2e745ef5c1bb16c7e216f25d60",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.News/INewsSourceStore.cs",
+      "Sha256": "c7493d3b06f596dd1d0f5507773f1670fb7d81612a2b61205048837ecd2f2d4d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.News/NewsPersistence.cs",
+      "Sha256": "6f37b7144819d7ea1c278006b0cd4444a57fa09dc680a3d32da548c1ab249539",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.News/VerifiedNewsAgent.cs",
+      "Sha256": "28f95882b62a1783f047187d3a1266cb1a036ec2c32fd79374a8b447f426e617",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.News.Sqlite/AlgoTrader.Persistence.News.Sqlite.csproj",
+      "Sha256": "a524363d1fa0f1eeb28081488f7ab22e127fe067e16382344685007d962fefb3",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.News.Sqlite/GdeltDailyEventParser.cs",
+      "Sha256": "19d56f17783b13348f913670ab697618bf4afb0e3008eb39baa9c45201d0c85c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.News.Sqlite/NewsSourceSql.cs",
+      "Sha256": "67ff70226918dbf254e7645401247752e7d78f80f7a0566250e9d709624993e4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.News.Sqlite/Properties/InternalsVisibleTo.cs",
+      "Sha256": "932a0f9a54bed5047fa74737adc198b4d97e0b017b66be9796fcfa5c5b6ec8c5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.News.Sqlite/SqliteNewsModelCache.cs",
+      "Sha256": "b0b826464d137efad8ad8d13cab3f07d02dc69d7ba57e77388ca6b960ae30be1",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.News.Sqlite/SqliteNewsSourceStore.cs",
+      "Sha256": "463de4948644797dacc04d5f68439b2c6a91221ab251087cf9d8ba3a4fbccc2f",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Research.Sqlite/AlgoTrader.Persistence.Research.Sqlite.csproj",
+      "Sha256": "de5f8420f5ad2bfeda664b814b1962290147134d12b65e73337736d2177e16a3",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Research.Sqlite/MonthlyDocumentQuota.cs",
+      "Sha256": "a0a1b804215d51345082a942d3348fcb7181603ecb9c03d553775c5d85e5a766",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Research.Sqlite/PredictionSqliteStore.cs",
+      "Sha256": "f3fb895269e8846522771e0cff0270a7131bf99d5f2fd57cee381ad7a9724070",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Research.Sqlite/Properties/InternalsVisibleTo.cs",
+      "Sha256": "6761b9d1c279a62bbc386aa1432bbc23174e230eeb14115acedba9217614a7f5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Research.Sqlite/ResearchArchive.cs",
+      "Sha256": "5a088eefae4a43fb139c437525c29a6a052d716f6dfe189384c9f7a1357c3c70",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Research.Sqlite/SqliteDiscoveryRunStore.cs",
+      "Sha256": "ce497518e4d702cb0b67e3beb49b7871f3dcadb01fd80c90ec6002f5f1b5f028",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Research.Sqlite/SqliteExtractionCache.cs",
+      "Sha256": "9c8121f19f0d98a754660e9d76a7ba29d6f1ffe23c94199902447e870322812a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Research.Sqlite/SqliteStore.cs",
+      "Sha256": "b2599da36138d4931b4540807c9bcf52a76cd78d9c1750bca36fedaf2324c8e9",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk/AlgoTrader.Persistence.Risk.csproj",
+      "Sha256": "528c26d6cb88de6938644efb7a622700d7019027bae245f86ab7b9e5910a0c4c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk/IRiskFeatureStore.cs",
+      "Sha256": "792d89e9b3c6b7ab5afefbdcf64633bbf2df41b4b6f71028edeb3a3ff70a3df6",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk/RiskPersistence.cs",
+      "Sha256": "2cba2d74e52e7456e34ab0002940fff27ae30af6bdd4fda24d2b1fe1dbf6d076",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk/VerifiedRiskAgent.cs",
+      "Sha256": "87eff8d59906d8dbd6cd31378760f78266770db29ffdf291290e312716b7e412",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs",
+      "Sha256": "6f6c4ab7193d858fc7fee15b2ad37e98ca91e08d168203589543f8626a2f5c9e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/AlgoTrader.Persistence.Risk.Sqlite.csproj",
+      "Sha256": "2365b00f92996aa73e809f646e5f0bdea208b8fbce0bbc816140c645aa9c727c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/InstrumentCatalogSql.cs",
+      "Sha256": "2dcfd48d59b46b63f36da97acd263ec2e0cedf03e287827e645707fde8420e62",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/MarketAdjustedCloseSchema.cs",
+      "Sha256": "480548d090073cfcfc78500ce02071504dedd5b7f8149a39cbfc9ba01e6bfa6e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/MarketHistoryProbeSql.cs",
+      "Sha256": "fa395ebe12745e3bb3048013f6f12b075a75e47f25c2cacf31d48d7dc70f13f9",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/MarketRevisionJournal.cs",
+      "Sha256": "5c11d59a3991239d76cad06bb8f784ab6ccde2a5fdf9adb05d1a706479f2f565",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/MarketRevisionSql.cs",
+      "Sha256": "dc7603a4857c27cc1c3d32ae456edd5dc20959de3c3fae703e3f976599d39b37",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/Properties/InternalsVisibleTo.cs",
+      "Sha256": "932a0f9a54bed5047fa74737adc198b4d97e0b017b66be9796fcfa5c5b6ec8c5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/SqliteInstrumentCatalogStore.cs",
+      "Sha256": "f1863c314eb003e50f60aff375d08a0eac5be4855c876412fd18efcdd3718908",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/SqliteMarketBarRejectionStore.cs",
+      "Sha256": "017acce0b28af8135f1564652c38a98ff3b1552b77a1f6beb726be407344c57d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/SqliteMarketHistoryProbeStore.cs",
+      "Sha256": "41182b907238b5915b097acb5a5d7b98ca5150f0930de6044047a579dd8427e1",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/SqliteMarketObservationReader.cs",
+      "Sha256": "1a625b21481b9f35d97d5a8fe1fe4cf4ffea96eb444673d60981d273b2de5b7c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/SqliteRiskFeatureStore.cs",
+      "Sha256": "3dfb9bdbd103ac5fb4f5a1cf2ab17a37c5f163f98d135b3774cd0cd9d9e14710",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/SqliteTradingCalendarStore.cs",
+      "Sha256": "8731f22f8da6d5508abc58fb26129d364856187297de84fc4742981ab3f56bc7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/TradingCalendarSql.cs",
+      "Sha256": "b7fa30faca6b48f6061307e313a1e5f9f1c92688579125f32a786a1ca1094985",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite/AlgoTrader.Persistence.Sqlite.csproj",
+      "Sha256": "217bde093ac338bd44ea8a42c65244b10050382546fda1e340cca824f125060b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite/LegacyMarketHistoryTransfer.cs",
+      "Sha256": "dd4a74d265a0c5b11c141ce7969442ed0106fc1f51c48f07b40ca24982d9484b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite/LegacySpecialistMigration.cs",
+      "Sha256": "de61fbe7f20dc794e941cb74c3a676fbca16696b675e9b821b252ab896a928d3",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite/Properties/InternalsVisibleTo.cs",
+      "Sha256": "6761b9d1c279a62bbc386aa1432bbc23174e230eeb14115acedba9217614a7f5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite/SpecialistDatabaseOptions.cs",
+      "Sha256": "96907ed97f2270182635f71a0dfa06a109a9bf623e500b711fff342b00dc734a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite/SpecialistDocumentContentReader.cs",
+      "Sha256": "a34106ab5f6faa178bb57f1b459d2c2060b276af651fa6af36d59dd6685ddc39",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite/SpecialistDocumentEvidenceResolver.cs",
+      "Sha256": "95735f30c8840d7eeb06c6a19736219326a0a63d68fc0db591578d7712670835",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite/SpecialistDocumentManifestReader.cs",
+      "Sha256": "e8811d3b392a9ebd2bf20cad650986cc7ce145cef1fb610421e651bcfa081a90",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite/SqliteAggregationStore.cs",
+      "Sha256": "a2f1cc7eba16d759bc7c1953056c16728a044981bb5d8df42acec91be5a9e5fb",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite/SqliteDatabaseIntegrity.cs",
+      "Sha256": "233f2a61623d484200107ddd665553d663be109fc0298a25e427754204487736",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite/SqliteInputSnapshotStore.cs",
+      "Sha256": "f5a052ef87117e127a64ca6105ea47653a6fe6ccf6a18bcc43e7c211b91cd99c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite/SqliteInputSnapshotStoreFactory.cs",
+      "Sha256": "d2f89eb55f433d12f628691a41dca6443c30d92f9292bffa7aabab6eef89cb3a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite/SqliteNativeSourceVersionReader.cs",
+      "Sha256": "b71facb1b3ae291f4087821f69256aee27ae5b8f474484e15c3674c4368a1b04",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite/SqliteSpecialistIdentity.cs",
+      "Sha256": "cfbc32b628f358bb55b85433f16b6c7e039e6f82477f4d45311e3d8c8e74e1c2",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite/SqliteSpecialistPersistenceProvider.cs",
+      "Sha256": "f15279650761696764c9e49ba597f0b5d116019a3dac016d270ff728f90be3c7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/AlgoTrader.Persistence.Sqlite.Common.csproj",
+      "Sha256": "f0fb787cd077af625e7bed4c397ce34a659a4fbea619b4da43701521651a25f3",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/DocumentContentSql.cs",
+      "Sha256": "69845bffc82bf12d0631dcd3ab7c136df1e979edcbff989731c287acfcac09db",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/DocumentExtractionManifestWriter.cs",
+      "Sha256": "41376c33882646fe9027ee191d889356d6ba61eb9e1ac029178f51f39ae47684",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/DocumentIngestionSql.cs",
+      "Sha256": "ad70be2354279e4b1b5a528c694ab3b39976a4141b22d910baccbbc92b4d4919",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/DocumentPayloadStore.cs",
+      "Sha256": "71d2e711b2cadb705911b073e919dc2f3081bd988497ef75ed074ba422a3f15c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/DocumentProvenanceSql.cs",
+      "Sha256": "577d7b3e7416b64722facd9c8f0d9f291ff565f6a69ad76aa5fa3cfd2dc75ae1",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/DocumentVersionWriter.cs",
+      "Sha256": "51b923ab791cff14632e42ec581f6ce1816436c14e1e4c5f1ee055ead5915cc4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/ExtractionManifestSql.cs",
+      "Sha256": "6d4329427864d4d6811582516290440e39c0cef63cfa73765f5da2e6a47f7b46",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/HistoricalDocumentIntegritySchema.cs",
+      "Sha256": "3e3be668813c088b28dc1ddd05254a2c153f36c9efc95224bbc1d981e52ab551",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/HistoricalDocumentResearchSql.cs",
+      "Sha256": "0cdbc103cb2a7dcd7aa329f5427ed3dada48b478030ebadd4176b436b584a664",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/InputSnapshotSql.cs",
+      "Sha256": "448701b802f4d8a7407090d1d74da0aaaf8d264e6e1129f7a3212c7d84e7fd27",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/Properties/InternalsVisibleTo.cs",
+      "Sha256": "c7dc9c1fe765da8b8c2aa003981013aa3865e308d6bd5afd893686aaea2b62b1",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/SqliteAgentContractStore.cs",
+      "Sha256": "23b47b5542993c0d3f1c77b179f40f3a2a22361651fb90c2e0d25b8fcf38087c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDataModelMigration.cs",
+      "Sha256": "6c7422ec38374233439318ff81ca255d5676fd9c87d6ebd5836ad9f890255ff4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDocumentCollectionSchema.cs",
+      "Sha256": "a83f76cbb047e370d5ff905e7c17ba1dcefd12843caa73dd00d8c8de44de81af",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDocumentIngestionStore.cs",
+      "Sha256": "8415ad9a4cb2df1b087d5fe526cf36df6a0e0220b67dae4b17028ec6d0c74c3a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDocumentManifestReader.cs",
+      "Sha256": "34d11699485915ff402d22f5637682f394b6256463299ab0d49a441c9331ef81",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDocumentProvenanceStore.cs",
+      "Sha256": "d9de7d7b117836999c5f75d6fe69c525afced469cd5f4a259bd9da0a5de90290",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDocumentSnapshotSchema.cs",
+      "Sha256": "b33ccbc7864761b86f4b685d80c6ee9299ed71dda1cfbcf7d1dfc51cfcd0a686",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/SqliteSnapshotPersistence.cs",
+      "Sha256": "3fcc8e53d431fa649ff74f8b859eba95d6f78a0d2956f184b59d8df435a42937",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/VerifiedDocumentContentReader.cs",
+      "Sha256": "0cb67187dbbed9ea68350a4c71fed5e646e7112fa51a36f4c5c7f1d4f6e0669c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Trading.Sqlite/AlgoTrader.Persistence.Trading.Sqlite.csproj",
+      "Sha256": "2f15f1664a662528e69fe9d924f99d2e12f784082e1b79c16e81d5fda3942660",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Trading.Sqlite/DatabaseBootstrap.cs",
+      "Sha256": "d0ace0387e122e3ab009d81f5a3a29626e990a3781c1cefcc7fe44934fdb9d78",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Trading.Sqlite/EfTradingRepository.cs",
+      "Sha256": "f339f7ce1da380bf14a0efa828cc41f5ed513982c6082cc79f3a8e17e41751af",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Trading.Sqlite/InstrumentEntity.cs",
+      "Sha256": "370f01c55f4d1e381b9d3d5abae4830e6ff2bc0f448f0a0b65248963e33548d2",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Trading.Sqlite/MarketBarEntity.cs",
+      "Sha256": "ecdd8d05ff54d495dfe77572cfe00f6af755a802858a2b5303262c1e84c25d4e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Trading.Sqlite/OrderEntity.cs",
+      "Sha256": "d219869f92c300bfcf55fe4a7a54780410955fd5cadd4c45ee143bf27e912ecc",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Trading.Sqlite/OutboxEntity.cs",
+      "Sha256": "53396e5db7027ac985e6aa29005e144b2b855e05110f86e9786f21b827c18860",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Trading.Sqlite/PositionStateStore.cs",
+      "Sha256": "18e9d5349cc48dbb78071da8b922e0bf55cfc842ce2a148e5ede7e58e5d34a98",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Trading.Sqlite/Properties/InternalsVisibleTo.cs",
+      "Sha256": "6761b9d1c279a62bbc386aa1432bbc23174e230eeb14115acedba9217614a7f5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Trading.Sqlite/SqliteOrderOutboxStore.cs",
+      "Sha256": "a22fb7f935e7a7d5a96a271192494879c1dd69055e3a3e28ccb9a8137868ef95",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Trading.Sqlite/SqliteTradingPersistence.cs",
+      "Sha256": "a7bf342f3188f39d9a7f3b754bd72aeaf476dd69764ac5c8e680bfd5e421148d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Trading.Sqlite/SqliteTradingStoreInitializer.cs",
+      "Sha256": "b7d2b73221035cb2b4ac4b77d16e78604f9132746aaddca5e789536b4d71b0c4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Trading.Sqlite/StrategyConfigurationStore.cs",
+      "Sha256": "36c527632b195a48dcf6588720f25da4cbdf0a2f5f7b2a84a05d6a1829857acf",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Trading.Sqlite/StrategyRunEntity.cs",
+      "Sha256": "e5b81ae377bc802b7bb55086e7b32fd44f06780f6a78c8bf6fea1109be339fe9",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Persistence.Trading.Sqlite/TradingDbContext.cs",
+      "Sha256": "f13021ffe2e2ab92324ca7facac16dd91ad9463140a549e0f2816c6fd0c842ba",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/AlgoTrader.Prediction.csproj",
+      "Sha256": "d93a1a29f62290463cbfb426ce4ea872c81702172b42f172e678c092a92697ec",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/ArchiveCoverage.cs",
+      "Sha256": "d860b920bd22b35eab34c318e9a777ec0634b2caf0408019bc3fb6c4e1cff48c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/ArchiveDataset.cs",
+      "Sha256": "126ed40e2b11fc3ba2e45d0b7f26ede8717a5c90ddeec136ca12b7550e7196b5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/ArchiveDocumentIdentity.cs",
+      "Sha256": "c4ceaccbde3d4d9de3cd184ae50f668702101e3d00a91a0ca7e360c96ff203f2",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/CalibrationBin.cs",
+      "Sha256": "83b9280fac8f87037f2f4db65fa93b9fa981144d869e3af0a813ff131e556595",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/DatasetEventModelTrainer.cs",
+      "Sha256": "e77eaa0ea73a3d6a857f20ee385e33f40143fa97051edffa6a688c72b5910758",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/DiscoveredShock.cs",
+      "Sha256": "943d60cd65041ad26132e159d3492cd5e1571d9cdca1e35415487fe583027809",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/DiscoveryClassifier.cs",
+      "Sha256": "1df5461e6622984fc06f6f29bd3c22f542fe039068cf33cdf49d4927d3bbd942",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/DiscoveryEvidenceObservation.cs",
+      "Sha256": "0b3b4b9a05e464f2041d6c82fd58ae4b3dc46d31a45f9d8551f04fa9cc0dfdc6",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/DiscoveryLearningPipeline.cs",
+      "Sha256": "0f6f3c24aa82dcaf9a6b086fd529a2e601f3ed053757a3091e010c4017d12cc3",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/DiscoveryLearningReport.cs",
+      "Sha256": "2e3282901a4f0e4cfcbc7d3fb82df36a685b625f0217ba4896066f6e3101d7ac",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/DiscoveryReport.cs",
+      "Sha256": "65d5ccfb913b4cb0949252bd1fe8dd8bffb6d789a53042f55a516bc1e1e012a3",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/DiscoverySettings.cs",
+      "Sha256": "7092af52b2f3ad359064f06e75515f3d710342f21dbd3667efdd45f418ca29b4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/DocumentSnapshot.cs",
+      "Sha256": "f307d16530268de5fa564eff161063c6675d08ddc89e46bebe698d6ef0edfcd4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/EventFeatureRow.cs",
+      "Sha256": "5dce2055898216270892a392c760ece988ef934ecf8711ca42271b3abe6179f4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/EventProbabilityForecast.cs",
+      "Sha256": "af96cb7b66a09379de088a8b4e65ac3fb970422e55e589b2a3426d0540476a89",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/EventProbabilityTrainer.cs",
+      "Sha256": "66c2950c421f9c6d828ab8a83d6a30a33ee3f3bbb7cbcf8c48287f0e0f39f56b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/EvidenceAssessment.cs",
+      "Sha256": "fc5a2cb496d55366c494f8ab51062cef26166b78870111db5562cc5bb99a8752",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/EvidenceClaim.cs",
+      "Sha256": "bc91b7d1fce3da35ea184baa9117cdcfcd8f7cc9b358255bcf1ce09c4c8db002",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/EvidenceCluster.cs",
+      "Sha256": "67d3d4c421cd7c207b8e81bf64d05adfede8db72c153337e593b5c87fd90e4b0",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/EvidenceObservation.cs",
+      "Sha256": "d78b27ffedfd360e791169291a3c42205982b396c786324c8dc46209dcba5dad",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/EvidenceVerifier.cs",
+      "Sha256": "7f5e04e9ae46d35df5597362ddd53aab0c33c5d319fdedc029854876322bbe44",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/FeatureSet.cs",
+      "Sha256": "3cd71644c4e8960000d34009f6dda823539933432f819c1a8d68d32eb5e73b6f",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/ForwardSample.cs",
+      "Sha256": "ea28db1bb4bcb1bc3d4248a2050c35b01f1fac76446d8133852046178184f2fc",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/HistoricalCase.cs",
+      "Sha256": "605f5ad3e3e4b4726a980f6bad4753824618660efdd167bea040d8241cc11bb4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/HistoricalDecision.cs",
+      "Sha256": "dc128ded6cfeb2b562a839c4e66f93c13d4ac5c02619d820543fb47f32c9df8f",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/HistoricalPrice.cs",
+      "Sha256": "992aaa7d776b9bad21f1c5ea509b457a7f5768e76dba235fa3e7dd42b5f4e168",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/HistoricalSignal.cs",
+      "Sha256": "341390bdcde9639cf462c69c9bb8c82b9781ef87de9387e60286ae878762f9ca",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/HistoricalValidation.cs",
+      "Sha256": "5e620420c01c85cf2237337f6fe1cad16f108776cbf52c0a4b4f8dda9f57786a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/HistoricalValidationOptions.cs",
+      "Sha256": "658c8da629b0c915d3a25d7e438ca4841a169373c06f670ba7b1080abb5e4cf8",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/HistoricalValidationResult.cs",
+      "Sha256": "889ca45bda981db1f5174d280ecd56e69b2e2ca4676e28f2b522f448eb4357c4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/IPredictionStore.cs",
+      "Sha256": "391eeb6858d89721e45858a9f12e8121aebb6c00d70ee6f59dcf30c4ad7ee069",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/IResearchArchive.cs",
+      "Sha256": "2e54e1caf3aee9302d34e435f937e33e3c16ea07e27833fa86cdc3408fbc22f5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/LearningSettings.cs",
+      "Sha256": "407b046768c1dfd679449418bf6fe67054ea58c58dbd53665dac5932c1acec7d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/MarketObservation.cs",
+      "Sha256": "be7fcf3ddc2bc89a8d53e3d29f6af9203ae5d5049affcc9d73d0cc8ce4463672",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/ModelArtifact.cs",
+      "Sha256": "33605bad9e3445d1f04d35962df9328f05e0ad1081d6f50532a2ac2b6304db69",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/ModelComparison.cs",
+      "Sha256": "5030173946a43635053f0d1bb2388fa1869cac185a8c6d600e5074564326dfea",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/ModelDatasetManifest.cs",
+      "Sha256": "5991f3262570cabbc0b02da3ead9082176bc890c523e0596dd3cc875afb0ca0f",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/PortfolioComparison.cs",
+      "Sha256": "5e67031d7182a74b3012b9b55035b18a476f6cbd4094b00a9245ff02ae919865",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/PortfolioFill.cs",
+      "Sha256": "47cf4cd8da2cd2e6f126d6966ce01bc5ac1a541cc9c9bae88558029a28ead4c1",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/PortfolioPoint.cs",
+      "Sha256": "d73e84985be999aac11b953809bb500c7533df1c43a76b127f9096a33faad0fc",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/PortfolioResult.cs",
+      "Sha256": "7ba892a833b8f37217889674a04b606aa9cc041678410c4a38c2e51d73b91e0c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/PortfolioSettings.cs",
+      "Sha256": "219450c38740348b38fdc83a597dfb2788e9fb9bafc4be741d39f70ff6365725",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/PrecursorAssociation.cs",
+      "Sha256": "c375bfdf3407a3184b251c0c755312c2aa453d59139da23eddd52b202ba3a906",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/ResearchCase.cs",
+      "Sha256": "5d8ee069847b54bdeddc468853a614da74d1af94f788e278c9e5dd636e1f8dde",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/ResearchDocument.cs",
+      "Sha256": "20586177fa44127050440e17d36ed5fe554fa4055ecff35da92d742c5f60c382",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/ResearchPortfolioBacktester.cs",
+      "Sha256": "e138b621d2192fb5858f091522f41e9f3e2dcb693b9e6de21df9ee8d4da8dc13",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/ResearchSignal.cs",
+      "Sha256": "99d6baf8fe0c1dcaf90faabaa3fd224f47dbf4e9a2c4039c16e8ccecb712b07a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/ResearchSignalExtractor.cs",
+      "Sha256": "6690810a155fa734e85a1d9ba3e08f002c5581592a4a6858283b4020d52942f8",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/RetrospectiveStudy.cs",
+      "Sha256": "7b64fa4a05b7f9b812d04235615280a613979cfa15e383f147f477d33f4a68b1",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/SemanticEvidenceClustering.cs",
+      "Sha256": "600776a5de0ccd6ce992ff543937c6f3319b8094f8e86ede0c30fddef401032a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/SemanticEvidenceOptions.cs",
+      "Sha256": "a39a66eaf64ea0d8a7d30a0beb2d0f69ff55088e34211614a571a769caaa4ce0",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/ShockTarget.cs",
+      "Sha256": "e6c5ca7e22dd364f080485dda1d69c8c38ce9ee2e546f00c7ab97835eabefb4d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/SignalVocabulary.cs",
+      "Sha256": "ffa9126942cfb0577c52facec88dca1c0ec5f2295c9cad51001bb4fa0dffdfc6",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/TrainingOptions.cs",
+      "Sha256": "5253ae306ce526a837ca3c350dd09e3f26a4f3acd9690285af6e618b11ddde5b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/UnsupervisedMarketDiscovery.cs",
+      "Sha256": "0830d5624906074e7b72d29e8154c116877c76364ba856a61a5553e1767cd78b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/ValidationReport.cs",
+      "Sha256": "40851283b9e4030b4a27a1e8e513c556252505c29c0a38a58cc175821d935ad2",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/WalkForwardFold.cs",
+      "Sha256": "886e422d8dd5a01421a55fe1f5bdae1aedb5361eaf3066f98eab81dbdea34441",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/WalkForwardPoint.cs",
+      "Sha256": "3cafc6f52f0f182235344ff8ad22bff2822f35c5f40d00303bc8921a741d1c2a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Prediction/WalkForwardSummary.cs",
+      "Sha256": "964dee227b740a90e132663d3b8a85bd25bc309a2cd74b86bec84de39dd1d68c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/AlgoTrader.Quant.csproj",
+      "Sha256": "fe70bcc9b322dafa12fb250af537cd66ea1fdccd6b3ee28d441d3071dd7be567",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/BlackScholes.cs",
+      "Sha256": "cf0dddebed1e862822777f712ec1b0c19e61aec79b915ccf78fee28bdfbf0134",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/BlackScholesResult.cs",
+      "Sha256": "75a9902ab4b10af37c01da6cbb6570b5d967e6e4b9ba0bd6289ae90b58e914fd",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/Capm.cs",
+      "Sha256": "376633aed2dd1b1cdbfedcb6e76ddd2371839b5dec85c79864763a044bc7c30e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/CapmResult.cs",
+      "Sha256": "cd1e05c3a276830e6c9ae0b5017dd76d0302c8114624fd4a86549f159a727ca7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/EventStudy.cs",
+      "Sha256": "66184e0795ce38a39fedc2e02fe4d9aa7691354711dd7207715941c9afd82c81",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/EventStudyResult.cs",
+      "Sha256": "7e99564a13dd32b1b03b515db799cae7ea2f53b1d31f66efd9808ba0a1ed7513",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/FactorModel.cs",
+      "Sha256": "61858baa13b03fc1bcd7f5a172910eeef6f13683c5c312288e6fe7e7759921aa",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/FactorRegressionResult.cs",
+      "Sha256": "01706e049541819a4c52ec9d60547ae08754f3e92a04b07bf5268b9b646fa802",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/Garch11.cs",
+      "Sha256": "7473722534397f2823a8bf563eaf4dd6b7832db64009d647783bc9f0ce0df8da",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/GarchForecast.cs",
+      "Sha256": "121e6b132f0f195b62212e8781ab488606835f170b4e78a015ec7a816ccdab57",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/Markowitz.cs",
+      "Sha256": "c742ade68d6a538eaa35d9e6c9a9c3953a1f8c9e3166d1b1428cd17098b9a53b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/PortfolioSolution.cs",
+      "Sha256": "1ac864215af6b7e76e79347ae517b3275580d8fca7599c95e5c6fafa0be3d4b2",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/RiskAnalytics.cs",
+      "Sha256": "0cbf8d6286c7db73a4753ccbeaef53e33e193ff46e07d056d79e77409514336d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/RiskReport.cs",
+      "Sha256": "6389cd0977bb27f694d80d9738528e1e07e4f41a65533441ee2aee3ca117ee69",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/ScenarioAnalytics.cs",
+      "Sha256": "1609a8326d6db4c64d6d0694a7a14c022159fdc731bf7184cfe9b31da15a3740",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/ScenarioResult.cs",
+      "Sha256": "69291fdc3fff6a0e8d22021c213e14912da5a02f85dce453ad628c7ceff99536",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/Statistics.cs",
+      "Sha256": "35aeac8e869e65adebfd0a4d61f178685ed819db59e93927e2df1f57256dc210",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/WalkForward.cs",
+      "Sha256": "3ce60941ba3a26832c30e74d4339bba0720c0276a8aee3ffb532f5751e21e7fe",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Quant/WalkForwardFold.cs",
+      "Sha256": "a2c5146578c1fc96067e5d7b37917caa2ced161609831cddb80d37f817f97101",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Api/AlgoTrader.Research.Api.csproj",
+      "Sha256": "7b34c5640abe6e4f1d052eef13276f0802398923d76aa194c815bb0e0c2813f1",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Api/Program.cs",
+      "Sha256": "b7755772f3eaefe3b3b720153603cf8093f1589d9dfdf09d6978fc05cc6dbccc",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Endpoints/AlgoTrader.Research.Endpoints.csproj",
+      "Sha256": "77cdc70631748c983b741e71a26196e60ebebdfab27b7d63963e64fa5a2e3526",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Endpoints/Controllers/AiModelsController.cs",
+      "Sha256": "327a746cfe7a8ea74db9fbcf272f158abfde051f99629789f1e67408d6d9c998",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Endpoints/Controllers/BacktestsController.cs",
+      "Sha256": "2787027f4c2dc4b47192a034e556823c21d89d6b7126e04bfd54dd82bdd57288",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Endpoints/Controllers/DiscoveryController.cs",
+      "Sha256": "70063cb4762e140f027242ad4d966e4edb94c1e65c4ddad0cce8f38b2f3b3be4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Endpoints/Controllers/EventEvidenceValidationsController.cs",
+      "Sha256": "f239ab0ac67d52c8e0fce53aae0a448e12d643d16cec3ca78baaa35349eea2dc",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Endpoints/Controllers/HistoricalController.cs",
+      "Sha256": "97a851c011156461affd9d422f8e6341eecd3b19748decb34b7d97e60e9d8027",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Endpoints/Controllers/PortfolioBacktestsController.cs",
+      "Sha256": "1ec8f2b4ea6bdd1466d78277d065ca1edc5254b6da3f30353b227aac109a2aa4",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Endpoints/Controllers/PredictionsController.cs",
+      "Sha256": "bf8a3aaccb8ce33c7359c431d15a7427bd61580d3faa67300816f6ae1f2b4841",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Endpoints/Controllers/QuantController.cs",
+      "Sha256": "4dd5343b8cfd6a366d46d69a547fe0159ec7166435b9f4576f1f33960c9f6e5a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Endpoints/Controllers/ResearchController.cs",
+      "Sha256": "0c1f1e11a32ed5027851b9200acc8fe1bfe4f891c0b5a91c6e2fe0db92e41bca",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Endpoints/Controllers/TrainingDatasetsController.cs",
+      "Sha256": "65481455255c1cd2f5a933ee73796ebda08bfb20ced03d723f900aebb47e7fa9",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Endpoints/GlobalUsings.cs",
+      "Sha256": "2b307eeb4f3a9b92a7c4e2677712b7560025c3a9f91a6bc0904eef8662e4f7b7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Runtime/AlgoTrader.Research.Runtime.csproj",
+      "Sha256": "48d1fb4a477dec766425617acdb7196571a5cb2d5188b9506582607282758736",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Runtime/AnalyzedDocumentSink.cs",
+      "Sha256": "a9ea3ec9937eee7885dd6f7087d1da8f4f59223b62fe391d70197fab1d7760b1",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs",
+      "Sha256": "4a80d68fca3da199f9f5e350121b7a897f4e6bc1e2989f8be77d38c6cc5661f3",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Runtime/FederatedResearchArchive.cs",
+      "Sha256": "5f997cd100c8e4c28fa0596ccae5ddfa2d68d0fb5d5b2892d096fb9fd6ab64b7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Runtime/GlobalUsings.cs",
+      "Sha256": "2b307eeb4f3a9b92a7c4e2677712b7560025c3a9f91a6bc0904eef8662e4f7b7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Runtime/HistoricalPredictionEngine.cs",
+      "Sha256": "63de0c99b2a9cfe4dda92a5173607fa0209bb1106fc0f60051332477bddc1224",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Runtime/ResearchWorker.cs",
+      "Sha256": "69f8f5544cab006c4cab1a4549518ae9f6ff82216373629b47bdb4ef80488d7d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs",
+      "Sha256": "9b80ce335efd930ce9f7152f04d5e6239fec7eb9df3b8134722c36896f5e0c9a",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Risk/AlgoTrader.Risk.csproj",
+      "Sha256": "b9eaad9da3ad2b00c8933a1c9eeb704046e610a6b5a1794de73bc33ef471f443",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Risk/IRiskAgent.cs",
+      "Sha256": "57bf97a8943bb2c1e468b48d04f96f99bb27477ac6183030a8744d1c6138ffcd",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Risk/RiskAnalysis.cs",
+      "Sha256": "7c7ef02c590a4b1ca924fdeb177d587119fc7fa182ad10a81fbf886d9b922346",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Risk/RiskCalculationOptions.cs",
+      "Sha256": "c17e8376103499c49529966a93a46c5a69bfec76008223900d53e9addad14ee8",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Risk/RiskCalculator.cs",
+      "Sha256": "17af65411fdc045f9b1d3e3c8556550145d2701dbb584dc21f17efebacb7abe8",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Risk/RiskResult.cs",
+      "Sha256": "fc163c59ba818763f598bb30dde9b68e029e4d7aaf991263e6ee964a67033a3f",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Risk/RiskSeries.cs",
+      "Sha256": "1d9c21168c4872bc158c8c8fe2b20bd8896fe6583124cb97930657ff0e5923b7",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/AlgoTrader.Trading.csproj",
+      "Sha256": "18bad9bc8153aab76076e054698b1a527686fef569f84b2810a149270aebf1f5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/BacktestReport.cs",
+      "Sha256": "6e01f31b41ccbe374618ec921f3b9afaa2f5d95702fca33f38f8b4b851269721",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/BacktestSettings.cs",
+      "Sha256": "c0faa9f3bc0cf878a4c53884f1f4bba824e52603f4deae5b25da60105d6d5bd2",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/Backtester.cs",
+      "Sha256": "2304d3312bf4616f0742042dac0b108fcc9a45ec9aa9a339c6ea26b6f1617b35",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/BrokerFill.cs",
+      "Sha256": "881430d9c914d5a8e0f72731928550729e846b9cf5459533420c934ff51ffd36",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/BrokerOrder.cs",
+      "Sha256": "7ba5e3f2d406d599c78bf104f78f659b75fd09ce4c5f531d7cd14fa19972ecc9",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/DailyBar.cs",
+      "Sha256": "e95195259f7c6ffa78f2bae15fcaa2ecca4fecda2feb425d2c96457de0e4f9cd",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/DisabledLiveBroker.cs",
+      "Sha256": "8c91fdbfca1f6e415e15a91d8760b8f9c7d346a0e71cb45ad50042e1533af348",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/EventDefensiveLong.cs",
+      "Sha256": "654669b6b103b2bface5ffd13d716a866fd054419eeede701a597a8391d482eb",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/EventDrivenStateMachine.cs",
+      "Sha256": "f5b9852c9a849f704f260479a6b6202b2c9225e800450e6a8b301d27bd1b3e49",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/IBarStrategy.cs",
+      "Sha256": "1eba90210c38cc7370309bea75c18d98f7fc298de6083e8e6f8edf05a1d7064e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/IOrderOutboxStore.cs",
+      "Sha256": "7f3790b1016aeba6f875f1a7882e34ea07a221877fcf8ff25ee7142f353b5617",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/IOrderStore.cs",
+      "Sha256": "d3b9e25cb4fe31bfc20095f25ff1946851e0553386ea96d217febe3c54575ed8",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/IPortfolioStrategy.cs",
+      "Sha256": "1ab1d09c23d6cb90abde248113164cca7f50f39635befb40f8302b1ec2e57416",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/IPositionStateStore.cs",
+      "Sha256": "c3399dc85a1e94b3481a5644327eb619e090724a6db6a4605fd9146813e10b5f",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/IStrategyConfigurationStore.cs",
+      "Sha256": "aa5a0fba6480c1420d8f64ffacaf0575057c53f0dc990f3ea17386f204986541",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/ITradingBroker.cs",
+      "Sha256": "28e0d8cbb7835b49d96cb8033fd9446cdd9838c3c6b62a101e5aed15b4127f7d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/ITradingPersistence.cs",
+      "Sha256": "2dcedffcad72ff26e7af0d18348f71b4fde61f8b62e9644dcebe599cd9295889",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/ITradingStoreInitializer.cs",
+      "Sha256": "a1526cbacb88c6fdd93fb19757cf93f93139841a964ce84ae8222eb02d0e99eb",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/MomentumStrategy.cs",
+      "Sha256": "068aa0eabe97ca9a59940f48cb47392296e114180d64bbcbecb09f6cfedffd5d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/MovingAverageCross.cs",
+      "Sha256": "69947f27cf8c574d1b9a534bafbd46173713cd5e49a4bb4bf464ed87167b2007",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/MultiAssetBacktestReport.cs",
+      "Sha256": "3949b1d6add5d86a448dadcfdd4ed803e6cd4fc3d5fe49a0bff64b41685c6ca5",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/MultiAssetBacktestSettings.cs",
+      "Sha256": "18da671c40232acc3cafc6d3211d61dbde87b1417563be3ae65706a6236769a2",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/MultiAssetBacktester.cs",
+      "Sha256": "c937bd6eecf31155b10fd3b9bf5a69253c009f7c1dbd883c72ddc2b18099d509",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/OrderOutboxMessage.cs",
+      "Sha256": "16d3db9561b25b56e4bfc2ff83500506bb9526f54e02a10b27e3ce87f7476bbc",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/PaperTradingBroker.cs",
+      "Sha256": "4674080796ccda4b01c0e0343d6016c3e0ef5affb680ecb66d4b7b09e0795024",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/PortfolioCoordinator.cs",
+      "Sha256": "f236c6ca27dd4caaccf152bc64a9772ac1537b969ca2b9946822a0f93d693d10",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/PortfolioDecision.cs",
+      "Sha256": "1eb571e07e0184378c364bfaf03a8d5a0b52a450b1b9b4dc0e6fd0ada412d1fb",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/PortfolioMomentum.cs",
+      "Sha256": "38f28bea4600ad44497c281cea7afb6408558dbf2ba6491c24ec47af95590997",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/PortfolioSma.cs",
+      "Sha256": "71fc6c493a1d3a1a745233e2f61d7fca358898995e73f7ef9408d0c326a93d4d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/PortfolioTrade.cs",
+      "Sha256": "c1b9995cb1586174a3349936e038aca7a1630c022dde736b7ed840b6e4e9cd1f",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/PositionPhase.cs",
+      "Sha256": "60c0f1febc07c20e98bcd8169969058adc6508e512f03d7dd762aede841c8e86",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/PositionState.cs",
+      "Sha256": "3f449ec58105990c6b481bc96711e7e23a32d81a420a543bb1e78024c552113b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/RiskLimits.cs",
+      "Sha256": "318598fa24918e5bd261dc2014f0ce8ee188c38f6e951a5cc3a0ec4bec1c15a1",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/SavedStrategyConfiguration.cs",
+      "Sha256": "792f009fa7b5dc4d010c6d6095de08a8c36a360ff2631203069b486e656b9a16",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/StrategyAllocation.cs",
+      "Sha256": "183a39bc790716e92d8ff0ca1224c896ec79f5098514678817ea40e7d2d2d1ed",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/StrategyDecision.cs",
+      "Sha256": "6a1ab4b24b995b7f9770c1b3bfb0c566741f6647422102523b85476b9125b4e8",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/StrategyEngineSettings.cs",
+      "Sha256": "e91e4840383c607e35703387bbe5c2a9b7c06ee1959ecdb74f8381d88a01048c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/StrategyMetadata.cs",
+      "Sha256": "d3d679fe9f6cbcd54f3ca82e4941bae0fa18118cd60e78084aa6f0c01a60a1eb",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/StrategyRegistry.cs",
+      "Sha256": "428fb2b9144b581888da3119b2b1dcf7f9d112961bb16429baf4b03764270de2",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/StrategySignal.cs",
+      "Sha256": "e055a4a9c29e881a72ff7aa377660ccd1015686317a2e8d93d8ed703c40c5239",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/StrategySnapshot.cs",
+      "Sha256": "fb693a7adb3580f454ea2c8fdd48fdf9a7780606e09c839d5e438fd5c4ed2f85",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/Trade.cs",
+      "Sha256": "864e16e604e04545d7f703e03dc10c7c9c75d703d8a64c18bac6182735c69d6c",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/TradingOrder.cs",
+      "Sha256": "04098e80f48cb9702c8ff5ba44d67fd44ef17fa8b29f7c19905820ae17e05bad",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading/TrustedStrategyPluginLoader.cs",
+      "Sha256": "bd742599608e0cfa13e0091df25575dbe0bb0f1b79d99fb6486f8356d702310e",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading.Api/AlgoTrader.Trading.Api.csproj",
+      "Sha256": "0bb7efe3c853f634b5e970ebc3f239cae13f710f546d79cb35cca3b025220644",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading.Api/Program.cs",
+      "Sha256": "705935fab6fe01278d2a16a41062e3961e58a5ac00a6a2d326edfb5694aa555f",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading.Endpoints/AlgoTrader.Trading.Endpoints.csproj",
+      "Sha256": "af4f23e65ffb13cee2fd14303fbbedfdfd0be62cd29cca6a062c7c49e57d55c6",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading.Endpoints/Controllers/OrdersController.cs",
+      "Sha256": "018d9376e5a9e491097f40a7b866caf27f543bf439598a8f3f072a3df78a2e4d",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading.Endpoints/Controllers/StrategiesController.cs",
+      "Sha256": "e3e5433702f09ccc61e392d060e689eb5f7f3fbaf99beb45d7f832f73ffbe71b",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading.Endpoints/Controllers/StrategyConfigurationsController.cs",
+      "Sha256": "f019db2b9c47e2cd9c4d73408ae6bb172d8b679b282440a865865b04ffaec290",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading.Endpoints/Controllers/StrategyStateController.cs",
+      "Sha256": "964b15c803f76420ad9499c29ccf87496aa57bbd68b0cce5ed5556d734f58095",
+      "MatchesProductionBaselineBlob": true
+    },
+    {
+      "File": "src/AlgoTrader.Trading.Endpoints/GlobalUsings.cs",
+      "Sha256": "2b307eeb4f3a9b92a7c4e2677712b7560025c3a9f91a6bc0904eef8662e4f7b7",
+      "MatchesProductionBaselineBlob": true
+    }
+  ],
+  "ProjectGraph": [
+    {
+      "Project": "src/AlgoTrader.Aggregation/AlgoTrader.Aggregation.csproj",
+      "References": [
+        "src/AlgoTrader.Domain/AlgoTrader.Domain.csproj",
+        "src/AlgoTrader.Application/AlgoTrader.Application.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Analysis.Api/AlgoTrader.Analysis.Api.csproj",
+      "References": [
+        "src/AlgoTrader.Hosting/AlgoTrader.Hosting.csproj",
+        "src/AlgoTrader.Analysis.Endpoints/AlgoTrader.Analysis.Endpoints.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Analysis.Endpoints/AlgoTrader.Analysis.Endpoints.csproj",
+      "References": [
+        "src/AlgoTrader.Hosting.Contracts/AlgoTrader.Hosting.Contracts.csproj",
+        "src/AlgoTrader.Infrastructure/AlgoTrader.Infrastructure.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Application/AlgoTrader.Application.csproj",
+      "References": [
+        "src/AlgoTrader.Domain/AlgoTrader.Domain.csproj",
+        "src/AlgoTrader.HistoricalIntelligence/AlgoTrader.HistoricalIntelligence.csproj",
+        "src/AlgoTrader.DocumentProcessing/AlgoTrader.DocumentProcessing.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Benchmark.Api/AlgoTrader.Benchmark.Api.csproj",
+      "References": [
+        "src/AlgoTrader.MarketData/AlgoTrader.MarketData.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Data.Api/AlgoTrader.Data.Api.csproj",
+      "References": [
+        "src/AlgoTrader.Hosting/AlgoTrader.Hosting.csproj",
+        "src/AlgoTrader.Data.Endpoints/AlgoTrader.Data.Endpoints.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Data.Endpoints/AlgoTrader.Data.Endpoints.csproj",
+      "References": [
+        "src/AlgoTrader.Hosting.Contracts/AlgoTrader.Hosting.Contracts.csproj",
+        "src/AlgoTrader.Data.Runtime/AlgoTrader.Data.Runtime.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Data.Runtime/AlgoTrader.Data.Runtime.csproj",
+      "References": [
+        "src/AlgoTrader.Domain/AlgoTrader.Domain.csproj",
+        "src/AlgoTrader.Application/AlgoTrader.Application.csproj",
+        "src/AlgoTrader.Infrastructure/AlgoTrader.Infrastructure.csproj",
+        "src/AlgoTrader.Quant/AlgoTrader.Quant.csproj",
+        "src/AlgoTrader.Trading/AlgoTrader.Trading.csproj",
+        "src/AlgoTrader.HistoricalIntelligence/AlgoTrader.HistoricalIntelligence.csproj",
+        "src/AlgoTrader.Prediction/AlgoTrader.Prediction.csproj",
+        "src/AlgoTrader.MarketData/AlgoTrader.MarketData.csproj",
+        "src/AlgoTrader.DocumentProcessing/AlgoTrader.DocumentProcessing.csproj",
+        "src/AlgoTrader.Macro/AlgoTrader.Macro.csproj",
+        "src/AlgoTrader.Equity/AlgoTrader.Equity.csproj",
+        "src/AlgoTrader.News/AlgoTrader.News.csproj",
+        "src/AlgoTrader.Risk/AlgoTrader.Risk.csproj",
+        "src/AlgoTrader.Aggregation/AlgoTrader.Aggregation.csproj",
+        "src/AlgoTrader.Hosting.Contracts/AlgoTrader.Hosting.Contracts.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.DocumentProcessing/AlgoTrader.DocumentProcessing.csproj",
+      "References": [],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Domain/AlgoTrader.Domain.csproj",
+      "References": [],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Equity/AlgoTrader.Equity.csproj",
+      "References": [
+        "src/AlgoTrader.Domain/AlgoTrader.Domain.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.HistoricalIntelligence/AlgoTrader.HistoricalIntelligence.csproj",
+      "References": [
+        "src/AlgoTrader.Quant/AlgoTrader.Quant.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Host/AlgoTrader.Host.csproj",
+      "References": [
+        "src/AlgoTrader.Hosting/AlgoTrader.Hosting.csproj",
+        "src/AlgoTrader.Data.Endpoints/AlgoTrader.Data.Endpoints.csproj",
+        "src/AlgoTrader.Analysis.Endpoints/AlgoTrader.Analysis.Endpoints.csproj",
+        "src/AlgoTrader.Research.Endpoints/AlgoTrader.Research.Endpoints.csproj",
+        "src/AlgoTrader.Trading.Endpoints/AlgoTrader.Trading.Endpoints.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Hosting/AlgoTrader.Hosting.csproj",
+      "References": [
+        "src/AlgoTrader.Domain/AlgoTrader.Domain.csproj",
+        "src/AlgoTrader.Application/AlgoTrader.Application.csproj",
+        "src/AlgoTrader.Infrastructure/AlgoTrader.Infrastructure.csproj",
+        "src/AlgoTrader.Quant/AlgoTrader.Quant.csproj",
+        "src/AlgoTrader.Trading/AlgoTrader.Trading.csproj",
+        "src/AlgoTrader.HistoricalIntelligence/AlgoTrader.HistoricalIntelligence.csproj",
+        "src/AlgoTrader.Prediction/AlgoTrader.Prediction.csproj",
+        "src/AlgoTrader.MarketData/AlgoTrader.MarketData.csproj",
+        "src/AlgoTrader.DocumentProcessing/AlgoTrader.DocumentProcessing.csproj",
+        "src/AlgoTrader.Macro/AlgoTrader.Macro.csproj",
+        "src/AlgoTrader.Equity/AlgoTrader.Equity.csproj",
+        "src/AlgoTrader.News/AlgoTrader.News.csproj",
+        "src/AlgoTrader.Risk/AlgoTrader.Risk.csproj",
+        "src/AlgoTrader.Aggregation/AlgoTrader.Aggregation.csproj",
+        "src/AlgoTrader.Persistence.Historical.Sqlite/AlgoTrader.Persistence.Historical.Sqlite.csproj",
+        "src/AlgoTrader.Persistence.Research.Sqlite/AlgoTrader.Persistence.Research.Sqlite.csproj",
+        "src/AlgoTrader.Persistence.Trading.Sqlite/AlgoTrader.Persistence.Trading.Sqlite.csproj",
+        "src/AlgoTrader.Persistence.Sqlite/AlgoTrader.Persistence.Sqlite.csproj",
+        "src/AlgoTrader.Ingestion.Sqlite/AlgoTrader.Ingestion.Sqlite.csproj",
+        "src/AlgoTrader.Hosting.Contracts/AlgoTrader.Hosting.Contracts.csproj",
+        "src/AlgoTrader.Data.Runtime/AlgoTrader.Data.Runtime.csproj",
+        "src/AlgoTrader.Research.Runtime/AlgoTrader.Research.Runtime.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Hosting.Contracts/AlgoTrader.Hosting.Contracts.csproj",
+      "References": [
+        "src/AlgoTrader.Application/AlgoTrader.Application.csproj",
+        "src/AlgoTrader.Domain/AlgoTrader.Domain.csproj",
+        "src/AlgoTrader.Macro/AlgoTrader.Macro.csproj",
+        "src/AlgoTrader.Aggregation/AlgoTrader.Aggregation.csproj",
+        "src/AlgoTrader.Equity/AlgoTrader.Equity.csproj",
+        "src/AlgoTrader.News/AlgoTrader.News.csproj",
+        "src/AlgoTrader.Risk/AlgoTrader.Risk.csproj",
+        "src/AlgoTrader.Quant/AlgoTrader.Quant.csproj",
+        "src/AlgoTrader.Trading/AlgoTrader.Trading.csproj",
+        "src/AlgoTrader.Prediction/AlgoTrader.Prediction.csproj",
+        "src/AlgoTrader.HistoricalIntelligence/AlgoTrader.HistoricalIntelligence.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Infrastructure/AlgoTrader.Infrastructure.csproj",
+      "References": [
+        "src/AlgoTrader.Trading/AlgoTrader.Trading.csproj",
+        "src/AlgoTrader.Domain/AlgoTrader.Domain.csproj",
+        "src/AlgoTrader.Application/AlgoTrader.Application.csproj",
+        "src/AlgoTrader.HistoricalIntelligence/AlgoTrader.HistoricalIntelligence.csproj",
+        "src/AlgoTrader.Macro/AlgoTrader.Macro.csproj",
+        "src/AlgoTrader.Equity/AlgoTrader.Equity.csproj",
+        "src/AlgoTrader.News/AlgoTrader.News.csproj",
+        "src/AlgoTrader.Risk/AlgoTrader.Risk.csproj",
+        "src/AlgoTrader.Persistence.Macro/AlgoTrader.Persistence.Macro.csproj",
+        "src/AlgoTrader.Persistence.Equity/AlgoTrader.Persistence.Equity.csproj",
+        "src/AlgoTrader.Persistence.News/AlgoTrader.Persistence.News.csproj",
+        "src/AlgoTrader.Persistence.Risk/AlgoTrader.Persistence.Risk.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Ingestion.Sqlite/AlgoTrader.Ingestion.Sqlite.csproj",
+      "References": [
+        "src/AlgoTrader.Infrastructure/AlgoTrader.Infrastructure.csproj",
+        "src/AlgoTrader.Persistence.Historical.Sqlite/AlgoTrader.Persistence.Historical.Sqlite.csproj",
+        "src/AlgoTrader.Persistence.Equity.Sqlite/AlgoTrader.Persistence.Equity.Sqlite.csproj",
+        "src/AlgoTrader.Hosting.Contracts/AlgoTrader.Hosting.Contracts.csproj",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/AlgoTrader.Persistence.Macro.Sqlite.csproj",
+        "src/AlgoTrader.Persistence.News.Sqlite/AlgoTrader.Persistence.News.Sqlite.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Macro/AlgoTrader.Macro.csproj",
+      "References": [
+        "src/AlgoTrader.Domain/AlgoTrader.Domain.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.MarketData/AlgoTrader.MarketData.csproj",
+      "References": [
+        "src/AlgoTrader.Application/AlgoTrader.Application.csproj",
+        "src/AlgoTrader.Infrastructure/AlgoTrader.Infrastructure.csproj",
+        "src/AlgoTrader.HistoricalIntelligence/AlgoTrader.HistoricalIntelligence.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.News/AlgoTrader.News.csproj",
+      "References": [
+        "src/AlgoTrader.Domain/AlgoTrader.Domain.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Persistence.Common/AlgoTrader.Persistence.Common.csproj",
+      "References": [
+        "src/AlgoTrader.Application/AlgoTrader.Application.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Persistence.Equity/AlgoTrader.Persistence.Equity.csproj",
+      "References": [
+        "src/AlgoTrader.Persistence.Common/AlgoTrader.Persistence.Common.csproj",
+        "src/AlgoTrader.Equity/AlgoTrader.Equity.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Persistence.Equity.Sqlite/AlgoTrader.Persistence.Equity.Sqlite.csproj",
+      "References": [
+        "src/AlgoTrader.Persistence.Equity/AlgoTrader.Persistence.Equity.csproj",
+        "src/AlgoTrader.Persistence.Sqlite.Common/AlgoTrader.Persistence.Sqlite.Common.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Persistence.Historical.Sqlite/AlgoTrader.Persistence.Historical.Sqlite.csproj",
+      "References": [
+        "src/AlgoTrader.Application/AlgoTrader.Application.csproj",
+        "src/AlgoTrader.HistoricalIntelligence/AlgoTrader.HistoricalIntelligence.csproj",
+        "src/AlgoTrader.Persistence.Sqlite.Common/AlgoTrader.Persistence.Sqlite.Common.csproj",
+        "src/AlgoTrader.Persistence.News.Sqlite/AlgoTrader.Persistence.News.Sqlite.csproj",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/AlgoTrader.Persistence.Risk.Sqlite.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Persistence.Macro/AlgoTrader.Persistence.Macro.csproj",
+      "References": [
+        "src/AlgoTrader.Persistence.Common/AlgoTrader.Persistence.Common.csproj",
+        "src/AlgoTrader.Macro/AlgoTrader.Macro.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Persistence.Macro.Sqlite/AlgoTrader.Persistence.Macro.Sqlite.csproj",
+      "References": [
+        "src/AlgoTrader.Persistence.Macro/AlgoTrader.Persistence.Macro.csproj",
+        "src/AlgoTrader.Persistence.Sqlite.Common/AlgoTrader.Persistence.Sqlite.Common.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Persistence.News/AlgoTrader.Persistence.News.csproj",
+      "References": [
+        "src/AlgoTrader.Persistence.Common/AlgoTrader.Persistence.Common.csproj",
+        "src/AlgoTrader.News/AlgoTrader.News.csproj",
+        "src/AlgoTrader.DocumentProcessing/AlgoTrader.DocumentProcessing.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Persistence.News.Sqlite/AlgoTrader.Persistence.News.Sqlite.csproj",
+      "References": [
+        "src/AlgoTrader.Persistence.News/AlgoTrader.Persistence.News.csproj",
+        "src/AlgoTrader.Persistence.Sqlite.Common/AlgoTrader.Persistence.Sqlite.Common.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Persistence.Research.Sqlite/AlgoTrader.Persistence.Research.Sqlite.csproj",
+      "References": [
+        "src/AlgoTrader.Application/AlgoTrader.Application.csproj",
+        "src/AlgoTrader.Prediction/AlgoTrader.Prediction.csproj",
+        "src/AlgoTrader.Persistence.Sqlite.Common/AlgoTrader.Persistence.Sqlite.Common.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Persistence.Risk/AlgoTrader.Persistence.Risk.csproj",
+      "References": [
+        "src/AlgoTrader.Persistence.Common/AlgoTrader.Persistence.Common.csproj",
+        "src/AlgoTrader.Risk/AlgoTrader.Risk.csproj",
+        "src/AlgoTrader.DocumentProcessing/AlgoTrader.DocumentProcessing.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Persistence.Risk.Sqlite/AlgoTrader.Persistence.Risk.Sqlite.csproj",
+      "References": [
+        "src/AlgoTrader.Persistence.Risk/AlgoTrader.Persistence.Risk.csproj",
+        "src/AlgoTrader.Persistence.Sqlite.Common/AlgoTrader.Persistence.Sqlite.Common.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Persistence.Sqlite/AlgoTrader.Persistence.Sqlite.csproj",
+      "References": [
+        "src/AlgoTrader.Ingestion.Sqlite/AlgoTrader.Ingestion.Sqlite.csproj",
+        "src/AlgoTrader.Persistence.Research.Sqlite/AlgoTrader.Persistence.Research.Sqlite.csproj",
+        "src/AlgoTrader.Persistence.Trading.Sqlite/AlgoTrader.Persistence.Trading.Sqlite.csproj",
+        "src/AlgoTrader.Persistence.Historical.Sqlite/AlgoTrader.Persistence.Historical.Sqlite.csproj",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/AlgoTrader.Persistence.Macro.Sqlite.csproj",
+        "src/AlgoTrader.Persistence.Equity.Sqlite/AlgoTrader.Persistence.Equity.Sqlite.csproj",
+        "src/AlgoTrader.Persistence.News.Sqlite/AlgoTrader.Persistence.News.Sqlite.csproj",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/AlgoTrader.Persistence.Risk.Sqlite.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Persistence.Sqlite.Common/AlgoTrader.Persistence.Sqlite.Common.csproj",
+      "References": [
+        "src/AlgoTrader.Persistence.Common/AlgoTrader.Persistence.Common.csproj",
+        "src/AlgoTrader.Application/AlgoTrader.Application.csproj",
+        "src/AlgoTrader.DocumentProcessing/AlgoTrader.DocumentProcessing.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Persistence.Trading.Sqlite/AlgoTrader.Persistence.Trading.Sqlite.csproj",
+      "References": [
+        "src/AlgoTrader.Application/AlgoTrader.Application.csproj",
+        "src/AlgoTrader.Trading/AlgoTrader.Trading.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Prediction/AlgoTrader.Prediction.csproj",
+      "References": [
+        "src/AlgoTrader.Domain/AlgoTrader.Domain.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Quant/AlgoTrader.Quant.csproj",
+      "References": [],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Research.Api/AlgoTrader.Research.Api.csproj",
+      "References": [
+        "src/AlgoTrader.Hosting/AlgoTrader.Hosting.csproj",
+        "src/AlgoTrader.Research.Endpoints/AlgoTrader.Research.Endpoints.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Research.Endpoints/AlgoTrader.Research.Endpoints.csproj",
+      "References": [
+        "src/AlgoTrader.Hosting.Contracts/AlgoTrader.Hosting.Contracts.csproj",
+        "src/AlgoTrader.Research.Runtime/AlgoTrader.Research.Runtime.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Research.Runtime/AlgoTrader.Research.Runtime.csproj",
+      "References": [
+        "src/AlgoTrader.Domain/AlgoTrader.Domain.csproj",
+        "src/AlgoTrader.Application/AlgoTrader.Application.csproj",
+        "src/AlgoTrader.Quant/AlgoTrader.Quant.csproj",
+        "src/AlgoTrader.Trading/AlgoTrader.Trading.csproj",
+        "src/AlgoTrader.HistoricalIntelligence/AlgoTrader.HistoricalIntelligence.csproj",
+        "src/AlgoTrader.Prediction/AlgoTrader.Prediction.csproj",
+        "src/AlgoTrader.MarketData/AlgoTrader.MarketData.csproj",
+        "src/AlgoTrader.DocumentProcessing/AlgoTrader.DocumentProcessing.csproj",
+        "src/AlgoTrader.Macro/AlgoTrader.Macro.csproj",
+        "src/AlgoTrader.Equity/AlgoTrader.Equity.csproj",
+        "src/AlgoTrader.News/AlgoTrader.News.csproj",
+        "src/AlgoTrader.Risk/AlgoTrader.Risk.csproj",
+        "src/AlgoTrader.Aggregation/AlgoTrader.Aggregation.csproj",
+        "src/AlgoTrader.Hosting.Contracts/AlgoTrader.Hosting.Contracts.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Risk/AlgoTrader.Risk.csproj",
+      "References": [
+        "src/AlgoTrader.Domain/AlgoTrader.Domain.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Trading/AlgoTrader.Trading.csproj",
+      "References": [
+        "src/AlgoTrader.Quant/AlgoTrader.Quant.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Trading.Api/AlgoTrader.Trading.Api.csproj",
+      "References": [
+        "src/AlgoTrader.Hosting/AlgoTrader.Hosting.csproj",
+        "src/AlgoTrader.Trading.Endpoints/AlgoTrader.Trading.Endpoints.csproj"
+      ],
+      "Framework": "net8.0"
+    },
+    {
+      "Project": "src/AlgoTrader.Trading.Endpoints/AlgoTrader.Trading.Endpoints.csproj",
+      "References": [
+        "src/AlgoTrader.Hosting.Contracts/AlgoTrader.Hosting.Contracts.csproj",
+        "src/AlgoTrader.Trading/AlgoTrader.Trading.csproj"
+      ],
+      "Framework": "net8.0"
+    }
+  ],
+  "ExplicitMigrationCalls": [
+    {
+      "Component": "archive-progress",
+      "Version": 1,
+      "File": "src/AlgoTrader.Ingestion.Sqlite/SqliteArchiveProgressStore.cs"
+    },
+    {
+      "Component": "archive-progress",
+      "Version": 2,
+      "File": "src/AlgoTrader.Ingestion.Sqlite/SqliteArchiveProgressStore.cs"
+    },
+    {
+      "Component": "equity-sources",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.Equity.Sqlite/SqliteCorporateReportStore.cs"
+    },
+    {
+      "Component": "event-evidence",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteEventEvidenceStore.cs"
+    },
+    {
+      "Component": "training-datasets",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteTrainingDatasetStore.cs"
+    },
+    {
+      "Component": "training-datasets",
+      "Version": 2,
+      "File": "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteTrainingDatasetStore.cs"
+    },
+    {
+      "Component": "macro-sources",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs"
+    },
+    {
+      "Component": "news-agent",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.News.Sqlite/SqliteNewsModelCache.cs"
+    },
+    {
+      "Component": "news-sources",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.News.Sqlite/SqliteNewsSourceStore.cs"
+    },
+    {
+      "Component": "market-adjusted-close",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/MarketAdjustedCloseSchema.cs"
+    },
+    {
+      "Component": "market-revisions",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/MarketRevisionJournal.cs"
+    },
+    {
+      "Component": "instrument-catalog",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/SqliteInstrumentCatalogStore.cs"
+    },
+    {
+      "Component": "market-bar-quarantine",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/SqliteMarketBarRejectionStore.cs"
+    },
+    {
+      "Component": "market-history-probes",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/SqliteMarketHistoryProbeStore.cs"
+    },
+    {
+      "Component": "risk-agent",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/SqliteRiskFeatureStore.cs"
+    },
+    {
+      "Component": "trading-calendar",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.Risk.Sqlite/SqliteTradingCalendarStore.cs"
+    },
+    {
+      "Component": "aggregation",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.Sqlite/SqliteAggregationStore.cs"
+    },
+    {
+      "Component": "analysis-contracts",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/SqliteAgentContractStore.cs"
+    },
+    {
+      "Component": "document-ingestion",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDocumentIngestionStore.cs"
+    },
+    {
+      "Component": "document-ingestion",
+      "Version": 2,
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDocumentIngestionStore.cs"
+    },
+    {
+      "Component": "document-provenance",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDocumentProvenanceStore.cs"
+    },
+    {
+      "Component": "document-content",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDocumentProvenanceStore.cs"
+    },
+    {
+      "Component": "document-provenance",
+      "Version": 2,
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDocumentProvenanceStore.cs"
+    },
+    {
+      "Component": "document-completeness",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDocumentProvenanceStore.cs"
+    },
+    {
+      "Component": "document-completeness",
+      "Version": 2,
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDocumentProvenanceStore.cs"
+    },
+    {
+      "Component": "agent-input-manifests",
+      "Version": 1,
+      "File": "src/AlgoTrader.Persistence.Sqlite.Common/SqliteSnapshotPersistence.cs"
+    }
+  ],
+  "ScopeNote": "Graph and static migration calls inventory source structure. schema-baseline.json is an actual fresh startup database inspection; lazy modules are separately represented by migration calls and executed persistence tests."
+}

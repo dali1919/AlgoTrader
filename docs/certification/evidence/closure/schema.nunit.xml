@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.Tests.DataCertification.dll" fullname="/tmp/algotrader-nunit-runner/bin/Release/net8.0/AlgoTrader.Tests.DataCertification.dll" testcasecount="69" result="Passed" start-time="2026-10-18T16:31:11.5296061Z" end-time="2026-10-18T16:31:12.2441834Z" duration="0.714456" total="1" passed="1" failed="0" inconclusive="0" skipped="0" warnings="0" asserts="14" random-seed="852145731">
+  <command-line><![CDATA[/tmp/algotrader-nunit-runner/bin/Release/net8.0/Runner.dll certification --workers=0 "--where=class =~ SchemaCertification" --result=/workspace/scratch/b1dc752b6e9b/AlgoTrader/artifacts/data-certification/closure/schema.nunit.xml]]></command-line>
+  <filter>
+    <class re="1">SchemaCertification</class>
+  </filter>
+  <test-suite type="Assembly" id="1086" name="AlgoTrader.Tests.DataCertification.dll" fullname="/tmp/algotrader-nunit-runner/bin/Release/net8.0/AlgoTrader.Tests.DataCertification.dll" runstate="Runnable" testcasecount="69" result="Passed" start-time="2026-10-18T16:31:11.5296061Z" end-time="2026-10-18T16:31:12.2441834Z" duration="0.714456" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="14">
+    <environment framework-version="3.14.0.0" clr-version="8.0.32" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/b1dc752b6e9b" machine-name="21dd1c42aa31" user="root" user-domain="21dd1c42aa31" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="NumberOfTestWorkers" value="0" />
+      <setting name="WorkDirectory" value="/workspace/scratch/b1dc752b6e9b" />
+    </settings>
+    <properties>
+      <property name="_PID" value="140" />
+      <property name="_APPDOMAIN" value="Runner" />
+    </properties>
+    <test-suite type="TestSuite" id="1087" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="69" result="Passed" start-time="2026-10-18T16:31:11.5332870Z" end-time="2026-10-18T16:31:12.2441807Z" duration="0.710894" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="14">
+      <test-suite type="TestSuite" id="1088" name="Tests" fullname="AlgoTrader.Tests" runstate="Runnable" testcasecount="69" result="Passed" start-time="2026-10-18T16:31:11.5335445Z" end-time="2026-10-18T16:31:12.2441783Z" duration="0.710634" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="14">
+        <test-suite type="TestSuite" id="1089" name="DataCertification" fullname="AlgoTrader.Tests.DataCertification" runstate="Runnable" testcasecount="69" result="Passed" start-time="2026-10-18T16:31:11.5335542Z" end-time="2026-10-18T16:31:12.2441745Z" duration="0.710620" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="14">
+          <test-suite type="TestSuite" id="1090" name="Tests" fullname="AlgoTrader.Tests.DataCertification.Tests" runstate="Runnable" testcasecount="69" result="Passed" start-time="2026-10-18T16:31:11.5335564Z" end-time="2026-10-18T16:31:12.2441496Z" duration="0.710593" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="14">
+            <test-suite type="TestFixture" id="1084" name="SchemaCertificationTests" fullname="AlgoTrader.Tests.DataCertification.Tests.SchemaCertificationTests" classname="AlgoTrader.Tests.DataCertification.Tests.SchemaCertificationTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-18T16:31:11.5335582Z" end-time="2026-10-18T16:31:12.2431152Z" duration="0.709557" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="14">
+              <properties>
+                <property name="Category" value="DataCertification" />
+                <property name="Category" value="Offline" />
+              </properties>
+              <test-case id="1085" name="InitializeAsync_IsolatedSpecialistDatabases_ProduceStableSchemasAndMigrationLedgers" fullname="AlgoTrader.Tests.DataCertification.Tests.SchemaCertificationTests.InitializeAsync_IsolatedSpecialistDatabases_ProduceStableSchemasAndMigrationLedgers" methodname="InitializeAsync_IsolatedSpecialistDatabases_ProduceStableSchemasAndMigrationLedgers" classname="AlgoTrader.Tests.DataCertification.Tests.SchemaCertificationTests" runstate="Runnable" seed="1209164401" result="Passed" start-time="2026-10-18T16:31:11.5350912Z" end-time="2026-10-18T16:31:12.2411057Z" duration="0.706065" asserts="14">
+                <properties>
+                  <property name="CertificationCase" value="LC-SCHEMA-001" />
+                </properties>
+                <attachments>
+                  <attachment>
+                    <filePath>/workspace/scratch/b1dc752b6e9b/TestResults/DataCertification/schema-baseline.json</filePath>
+                    <description><![CDATA[Observed specialist schema and checksummed migration baseline]]></description>
+                  </attachment>
+                </attachments>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

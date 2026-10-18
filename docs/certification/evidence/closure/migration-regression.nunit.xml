@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.IntegrationTests.dll" fullname="/tmp/algotrader-nunit-runner/bin/Release/net8.0/AlgoTrader.IntegrationTests.dll" testcasecount="545" result="Passed" start-time="2026-10-18T16:35:24.7491842Z" end-time="2026-10-18T16:35:24.8300132Z" duration="0.080800" total="3" passed="3" failed="0" inconclusive="0" skipped="0" warnings="0" asserts="8" random-seed="327081428">
+  <command-line><![CDATA[/tmp/algotrader-nunit-runner/bin/Release/net8.0/Runner.dll integration --workers=0 "--where=class =~ DataModelMigrationTests" --result=/workspace/scratch/b1dc752b6e9b/AlgoTrader/artifacts/data-certification/closure/migration-regression.nunit.xml]]></command-line>
+  <filter>
+    <class re="1">DataModelMigrationTests</class>
+  </filter>
+  <test-suite type="Assembly" id="1732" name="AlgoTrader.IntegrationTests.dll" fullname="/tmp/algotrader-nunit-runner/bin/Release/net8.0/AlgoTrader.IntegrationTests.dll" runstate="Runnable" testcasecount="545" result="Passed" start-time="2026-10-18T16:35:24.7491842Z" end-time="2026-10-18T16:35:24.8300132Z" duration="0.080800" total="3" passed="3" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="8">
+    <environment framework-version="3.14.0.0" clr-version="8.0.32" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/b1dc752b6e9b" machine-name="21dd1c42aa31" user="root" user-domain="21dd1c42aa31" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="NumberOfTestWorkers" value="0" />
+      <setting name="WorkDirectory" value="/workspace/scratch/b1dc752b6e9b" />
+    </settings>
+    <properties>
+      <property name="_PID" value="5" />
+      <property name="_APPDOMAIN" value="Runner" />
+    </properties>
+    <test-suite type="TestSuite" id="1733" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="545" result="Passed" start-time="2026-10-18T16:35:24.7533970Z" end-time="2026-10-18T16:35:24.8300102Z" duration="0.076613" total="3" passed="3" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="8">
+      <test-suite type="TestSuite" id="1735" name="IntegrationTests" fullname="AlgoTrader.IntegrationTests" runstate="Runnable" testcasecount="541" result="Passed" start-time="2026-10-18T16:35:24.7537411Z" end-time="2026-10-18T16:35:24.8299896Z" duration="0.076248" total="3" passed="3" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="8">
+        <test-suite type="TestFixture" id="1210" name="DataModelMigrationTests" fullname="AlgoTrader.IntegrationTests.DataModelMigrationTests" classname="AlgoTrader.IntegrationTests.DataModelMigrationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-18T16:35:24.7537815Z" end-time="2026-10-18T16:35:24.8297998Z" duration="0.076019" total="3" passed="3" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="8">
+          <test-case id="1212" name="ApplyAsync_FailedScriptRollsBackSchemaAndLedgerThenAllowsRetry" fullname="AlgoTrader.IntegrationTests.DataModelMigrationTests.ApplyAsync_FailedScriptRollsBackSchemaAndLedgerThenAllowsRetry" methodname="ApplyAsync_FailedScriptRollsBackSchemaAndLedgerThenAllowsRetry" classname="AlgoTrader.IntegrationTests.DataModelMigrationTests" runstate="Runnable" seed="1024291731" result="Passed" start-time="2026-10-18T16:35:24.7557320Z" end-time="2026-10-18T16:35:24.8222619Z" duration="0.066617" asserts="2" />
+          <test-case id="1213" name="ApplyAsync_InvalidMigrationIdentityRejectsBeforeOpeningDatabase" fullname="AlgoTrader.IntegrationTests.DataModelMigrationTests.ApplyAsync_InvalidMigrationIdentityRejectsBeforeOpeningDatabase" methodname="ApplyAsync_InvalidMigrationIdentityRejectsBeforeOpeningDatabase" classname="AlgoTrader.IntegrationTests.DataModelMigrationTests" runstate="Runnable" seed="1154087289" result="Passed" start-time="2026-10-18T16:35:24.8235806Z" end-time="2026-10-18T16:35:24.8245994Z" duration="0.001019" asserts="3" />
+          <test-case id="1211" name="ApplyAsync_ReplayAndChecksumMismatchPreserveExistingData" fullname="AlgoTrader.IntegrationTests.DataModelMigrationTests.ApplyAsync_ReplayAndChecksumMismatchPreserveExistingData" methodname="ApplyAsync_ReplayAndChecksumMismatchPreserveExistingData" classname="AlgoTrader.IntegrationTests.DataModelMigrationTests" runstate="Runnable" seed="364794407" result="Passed" start-time="2026-10-18T16:35:24.8246343Z" end-time="2026-10-18T16:35:24.8291259Z" duration="0.004492" asserts="3" />
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

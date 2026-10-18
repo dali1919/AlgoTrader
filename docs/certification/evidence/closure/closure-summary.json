@@ -1,0 +1,61 @@
+{
+  "ProductionSourceCommit": "404b79c37d588e0f3a23825a51cdb5bed71e968b",
+  "PreClosureCommit": "239560082566c98702422f2e5256cfd0b48bacab",
+  "Lot1Decision": "SpecificationAuditComplete",
+  "DataBacktestReady": false,
+  "Requirements": 124,
+  "AssessmentCounts": {
+    "VerifiedOffline": 70,
+    "Partial": 8,
+    "NotRun": 12,
+    "Gap": 34
+  },
+  "OpenFollowups": 54,
+  "P0ReleaseBlockers": 32,
+  "LocalSdk": "8.0.426",
+  "LocalRunner": "NUnitLite 3.14.0",
+  "LocalSuites": {
+    "certification.nunit.xml": {
+      "result": "Passed",
+      "passed": "72",
+      "failed": "0",
+      "skipped": "0",
+      "discoveredCaseCount": "72",
+      "executedCaseCount": "72"
+    },
+    "audit-regression.nunit.xml": {
+      "result": "Passed",
+      "passed": "77",
+      "failed": "0",
+      "skipped": "0",
+      "discoveredCaseCount": "545",
+      "executedCaseCount": "77"
+    },
+    "dataset-regression.nunit.xml": {
+      "result": "Passed",
+      "passed": "17",
+      "failed": "0",
+      "skipped": "0",
+      "discoveredCaseCount": "545",
+      "executedCaseCount": "17"
+    },
+    "migration-regression.nunit.xml": {
+      "result": "Passed",
+      "passed": "3",
+      "failed": "0",
+      "skipped": "0",
+      "discoveredCaseCount": "545",
+      "executedCaseCount": "3"
+    }
+  },
+  "PythonTestsPassed": 19,
+  "TddNegativeChecks": "8 invalid-metadata tests failed before implementing the checker; all 9 catalogue checker tests passed afterward.",
+  "FileHashes": {
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/certification-requirements.json": "2d7c9299d296c9cc534e63bafca1bad5d85d26a88d01ca3483d9050d24a4cc76",
+    "docs/certification/LOT1_GAPS.json": "bff929274b5e1d56831a450c5b80b8a38715b046b21b736d7dcdbf4893370e72",
+    "docs/certification/LOT1_TRACEABILITY.csv": "e4f0f5b736d8ffaf7acbc5af4b57db2e9f700dfc1ede61b8b7184e9b18adb300",
+    "docs/certification/evidence/closure/schema-baseline.json": "d6d3728fef4633a8de0fabeb7f6b4e86dc9e902abaa796348794a157db1dd8eb",
+    "docs/certification/evidence/closure/source-inventory.json": "a5dd5c246593e934553c0a41c85de998b8f0476f06847bd0e4746e89057f19d8"
+  },
+  "TextArtifactLineEndings": "LF"
+}

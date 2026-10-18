@@ -1,0 +1,13 @@
+{
+  "fixtureType": "Synthetic source observations; isolated real SQLite persistence",
+  "macroObservationDate": "2008-01-01",
+  "macroPublication": "2008-02-01T13:30:00Z",
+  "macroCapture": "2008-02-02T13:30:00Z",
+  "documentPublication": "2008-09-15T10:00:00Z",
+  "documentLiveCapture": "2008-09-16T10:00:00Z",
+  "files": {
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MacroTemporalCertificationTests.cs": "64de0cf3acdb8e2f6ffd1ceda059975d6bfe501b439e0c949c92713a89e1929b",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/DocumentTemporalCertificationTests.cs": "2cf54cae3450f50fb9fc9b7c3fbf7c9e357aa123d03c42934433963033469eb2",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Fixtures/FixedCertificationClock.cs": "ec1887d4eefb50c68b67624da422acc72a596110c6db996918030bd3f4d8e360"
+  }
+}

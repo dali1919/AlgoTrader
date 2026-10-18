@@ -1,0 +1,945 @@
+{
+  "Equity": {
+    "integrity": "ok",
+    "foreignKeyViolations": 0,
+    "objects": [
+      {
+        "type": "index",
+        "name": "equity_filing_cutoff",
+        "tbl_name": "equity_filing_versions",
+        "sql": "CREATE INDEX equity_filing_cutoff ON equity_filing_versions(issuer_id,published_ticks,recorded_ticks)"
+      },
+      {
+        "type": "table",
+        "name": "agent_input_manifests",
+        "tbl_name": "agent_input_manifests",
+        "sql": "CREATE TABLE agent_input_manifests(id TEXT PRIMARY KEY REFERENCES analysis_workflows(id),\n    context_json TEXT NOT NULL CHECK(json_valid(context_json)),content_hash TEXT NOT NULL CHECK(LENGTH(content_hash)=64),recorded_ticks INTEGER NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "agent_result_dependencies",
+        "tbl_name": "agent_result_dependencies",
+        "sql": "CREATE TABLE agent_result_dependencies(result_id TEXT NOT NULL REFERENCES agent_results(id),\n    parent_id TEXT NOT NULL REFERENCES agent_results(id),PRIMARY KEY(result_id,parent_id),CHECK(result_id!=parent_id))"
+      },
+      {
+        "type": "table",
+        "name": "agent_results",
+        "tbl_name": "agent_results",
+        "sql": "CREATE TABLE agent_results(id TEXT PRIMARY KEY REFERENCES agent_runs(id),request_json TEXT NOT NULL CHECK(json_valid(request_json)),\n    payload_json TEXT NOT NULL CHECK(json_valid(payload_json)),content_hash TEXT NOT NULL CHECK(LENGTH(content_hash)=64))"
+      },
+      {
+        "type": "table",
+        "name": "agent_runs",
+        "tbl_name": "agent_runs",
+        "sql": "CREATE TABLE agent_runs(id TEXT PRIMARY KEY,workflow_id TEXT NOT NULL REFERENCES analysis_workflows(id),\n    agent TEXT NOT NULL,recorded_ticks INTEGER NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "analysis_workflows",
+        "tbl_name": "analysis_workflows",
+        "sql": "CREATE TABLE analysis_workflows(id TEXT PRIMARY KEY,request_json TEXT NOT NULL CHECK(json_valid(request_json)),\n    context_hash TEXT NOT NULL CHECK(LENGTH(context_hash)=64),recorded_ticks INTEGER NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "data_model_migrations",
+        "tbl_name": "data_model_migrations",
+        "sql": "CREATE TABLE data_model_migrations(\n    component TEXT NOT NULL, version INTEGER NOT NULL CHECK(version \u003E 0),\n    checksum TEXT NOT NULL, applied_at TEXT NOT NULL, PRIMARY KEY(component, version))"
+      },
+      {
+        "type": "table",
+        "name": "equity_fact_values",
+        "tbl_name": "equity_fact_values",
+        "sql": "CREATE TABLE equity_fact_values(filing_id TEXT NOT NULL REFERENCES equity_filing_versions(id),evidence_path TEXT NOT NULL,taxonomy TEXT NOT NULL,\n    concept TEXT NOT NULL,unit TEXT NOT NULL,value TEXT NULL,period_start TEXT NULL,period_end TEXT NOT NULL,filed_date TEXT NOT NULL,\n    PRIMARY KEY(filing_id,evidence_path))"
+      },
+      {
+        "type": "table",
+        "name": "equity_filing_versions",
+        "tbl_name": "equity_filing_versions",
+        "sql": "CREATE TABLE equity_filing_versions(id TEXT PRIMARY KEY,issuer_id TEXT NOT NULL,accession TEXT NOT NULL,\n    published_ticks INTEGER NOT NULL,recorded_ticks INTEGER NOT NULL,document_version_id INTEGER NOT NULL REFERENCES document_extraction_versions(id),\n    facts_capture_id TEXT NOT NULL REFERENCES document_fetch_captures(id),submissions_capture_id TEXT NOT NULL REFERENCES document_fetch_captures(id),\n    request_hash TEXT NOT NULL,payload_json TEXT NOT NULL CHECK(json_valid(payload_json)),content_hash TEXT NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "specialist_database_identity",
+        "tbl_name": "specialist_database_identity",
+        "sql": "CREATE TABLE specialist_database_identity(id INTEGER PRIMARY KEY CHECK(id=1),domain TEXT NOT NULL)"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_result_dependencies_DELETE",
+        "tbl_name": "agent_result_dependencies",
+        "sql": "CREATE TRIGGER immutable_agent_result_dependencies_DELETE BEFORE DELETE ON agent_result_dependencies BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_result_dependencies_UPDATE",
+        "tbl_name": "agent_result_dependencies",
+        "sql": "CREATE TRIGGER immutable_agent_result_dependencies_UPDATE BEFORE UPDATE ON agent_result_dependencies BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_results_DELETE",
+        "tbl_name": "agent_results",
+        "sql": "CREATE TRIGGER immutable_agent_results_DELETE BEFORE DELETE ON agent_results BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_results_UPDATE",
+        "tbl_name": "agent_results",
+        "sql": "CREATE TRIGGER immutable_agent_results_UPDATE BEFORE UPDATE ON agent_results BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_runs_DELETE",
+        "tbl_name": "agent_runs",
+        "sql": "CREATE TRIGGER immutable_agent_runs_DELETE BEFORE DELETE ON agent_runs BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_runs_UPDATE",
+        "tbl_name": "agent_runs",
+        "sql": "CREATE TRIGGER immutable_agent_runs_UPDATE BEFORE UPDATE ON agent_runs BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_analysis_workflows_DELETE",
+        "tbl_name": "analysis_workflows",
+        "sql": "CREATE TRIGGER immutable_analysis_workflows_DELETE BEFORE DELETE ON analysis_workflows BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_analysis_workflows_UPDATE",
+        "tbl_name": "analysis_workflows",
+        "sql": "CREATE TRIGGER immutable_analysis_workflows_UPDATE BEFORE UPDATE ON analysis_workflows BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_equity_fact_delete",
+        "tbl_name": "equity_fact_values",
+        "sql": "CREATE TRIGGER immutable_equity_fact_delete BEFORE DELETE ON equity_fact_values BEGIN SELECT RAISE(ABORT,\u0027Immutable official financial fact\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_equity_fact_update",
+        "tbl_name": "equity_fact_values",
+        "sql": "CREATE TRIGGER immutable_equity_fact_update BEFORE UPDATE ON equity_fact_values BEGIN SELECT RAISE(ABORT,\u0027Immutable official financial fact\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_equity_filing_delete",
+        "tbl_name": "equity_filing_versions",
+        "sql": "CREATE TRIGGER immutable_equity_filing_delete BEFORE DELETE ON equity_filing_versions BEGIN SELECT RAISE(ABORT,\u0027Immutable official filing\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_equity_filing_update",
+        "tbl_name": "equity_filing_versions",
+        "sql": "CREATE TRIGGER immutable_equity_filing_update BEFORE UPDATE ON equity_filing_versions BEGIN SELECT RAISE(ABORT,\u0027Immutable official filing\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_input_manifest_delete",
+        "tbl_name": "agent_input_manifests",
+        "sql": "CREATE TRIGGER immutable_input_manifest_delete BEFORE DELETE ON agent_input_manifests\nBEGIN SELECT RAISE(ABORT,\u0027Immutable verified input snapshot\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_input_manifest_update",
+        "tbl_name": "agent_input_manifests",
+        "sql": "CREATE TRIGGER immutable_input_manifest_update BEFORE UPDATE ON agent_input_manifests\nBEGIN SELECT RAISE(ABORT,\u0027Immutable verified input snapshot\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "sealed_agent_dependency",
+        "tbl_name": "agent_result_dependencies",
+        "sql": "CREATE TRIGGER sealed_agent_dependency BEFORE INSERT ON agent_result_dependencies\nWHEN (SELECT COUNT(*) FROM agent_result_dependencies WHERE result_id=NEW.result_id) \u003E=\n    (SELECT json_array_length(payload_json,\u0027$.ParentResultIds\u0027) FROM agent_results WHERE id=NEW.result_id)\nBEGIN SELECT RAISE(ABORT,\u0027Completed result dependencies are immutable\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "sealed_equity_facts",
+        "tbl_name": "equity_fact_values",
+        "sql": "CREATE TRIGGER sealed_equity_facts BEFORE INSERT ON equity_fact_values\nWHEN (SELECT COUNT(*) FROM equity_fact_values WHERE filing_id=NEW.filing_id) \u003E=\n    (SELECT json_array_length(payload_json,\u0027$.Facts\u0027) FROM equity_filing_versions WHERE id=NEW.filing_id)\nBEGIN SELECT RAISE(ABORT,\u0027Published filing facts are immutable\u0027); END"
+      }
+    ],
+    "migrations": [
+      {
+        "component": "agent-input-manifests",
+        "version": 1,
+        "checksum": "5F94460776BFA92549D7F8D406142850F23E6828A502C4F33CA67832DB3D6BE3"
+      },
+      {
+        "component": "analysis-contracts",
+        "version": 1,
+        "checksum": "DB13BCEB2A4B7E0B003467BE53999CB6376E797EF540FA4C834B708C6C36FDC2"
+      },
+      {
+        "component": "equity-sources",
+        "version": 1,
+        "checksum": "0F5E53DE65C755F97201FCDC05B71DE833531F00FD3CDF5530E9120F93510C36"
+      }
+    ]
+  },
+  "Macro": {
+    "integrity": "ok",
+    "foreignKeyViolations": 0,
+    "objects": [
+      {
+        "type": "index",
+        "name": "macro_source_cutoff",
+        "tbl_name": "macro_source_versions",
+        "sql": "CREATE INDEX macro_source_cutoff ON macro_source_versions(series,available_ticks,observed_ticks)"
+      },
+      {
+        "type": "table",
+        "name": "agent_input_manifests",
+        "tbl_name": "agent_input_manifests",
+        "sql": "CREATE TABLE agent_input_manifests(id TEXT PRIMARY KEY REFERENCES analysis_workflows(id),\n    context_json TEXT NOT NULL CHECK(json_valid(context_json)),content_hash TEXT NOT NULL CHECK(LENGTH(content_hash)=64),recorded_ticks INTEGER NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "agent_result_dependencies",
+        "tbl_name": "agent_result_dependencies",
+        "sql": "CREATE TABLE agent_result_dependencies(result_id TEXT NOT NULL REFERENCES agent_results(id),\n    parent_id TEXT NOT NULL REFERENCES agent_results(id),PRIMARY KEY(result_id,parent_id),CHECK(result_id!=parent_id))"
+      },
+      {
+        "type": "table",
+        "name": "agent_results",
+        "tbl_name": "agent_results",
+        "sql": "CREATE TABLE agent_results(id TEXT PRIMARY KEY REFERENCES agent_runs(id),request_json TEXT NOT NULL CHECK(json_valid(request_json)),\n    payload_json TEXT NOT NULL CHECK(json_valid(payload_json)),content_hash TEXT NOT NULL CHECK(LENGTH(content_hash)=64))"
+      },
+      {
+        "type": "table",
+        "name": "agent_runs",
+        "tbl_name": "agent_runs",
+        "sql": "CREATE TABLE agent_runs(id TEXT PRIMARY KEY,workflow_id TEXT NOT NULL REFERENCES analysis_workflows(id),\n    agent TEXT NOT NULL,recorded_ticks INTEGER NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "analysis_workflows",
+        "tbl_name": "analysis_workflows",
+        "sql": "CREATE TABLE analysis_workflows(id TEXT PRIMARY KEY,request_json TEXT NOT NULL CHECK(json_valid(request_json)),\n    context_hash TEXT NOT NULL CHECK(LENGTH(context_hash)=64),recorded_ticks INTEGER NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "data_model_migrations",
+        "tbl_name": "data_model_migrations",
+        "sql": "CREATE TABLE data_model_migrations(\n    component TEXT NOT NULL, version INTEGER NOT NULL CHECK(version \u003E 0),\n    checksum TEXT NOT NULL, applied_at TEXT NOT NULL, PRIMARY KEY(component, version))"
+      },
+      {
+        "type": "table",
+        "name": "macro_source_versions",
+        "tbl_name": "macro_source_versions",
+        "sql": "CREATE TABLE macro_source_versions(id TEXT PRIMARY KEY,series TEXT NOT NULL,observation_date TEXT NOT NULL,\n    available_ticks INTEGER NOT NULL,observed_ticks INTEGER NOT NULL,payload_json TEXT NOT NULL CHECK(json_valid(payload_json)),content_hash TEXT NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "specialist_database_identity",
+        "tbl_name": "specialist_database_identity",
+        "sql": "CREATE TABLE specialist_database_identity(id INTEGER PRIMARY KEY CHECK(id=1),domain TEXT NOT NULL)"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_result_dependencies_DELETE",
+        "tbl_name": "agent_result_dependencies",
+        "sql": "CREATE TRIGGER immutable_agent_result_dependencies_DELETE BEFORE DELETE ON agent_result_dependencies BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_result_dependencies_UPDATE",
+        "tbl_name": "agent_result_dependencies",
+        "sql": "CREATE TRIGGER immutable_agent_result_dependencies_UPDATE BEFORE UPDATE ON agent_result_dependencies BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_results_DELETE",
+        "tbl_name": "agent_results",
+        "sql": "CREATE TRIGGER immutable_agent_results_DELETE BEFORE DELETE ON agent_results BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_results_UPDATE",
+        "tbl_name": "agent_results",
+        "sql": "CREATE TRIGGER immutable_agent_results_UPDATE BEFORE UPDATE ON agent_results BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_runs_DELETE",
+        "tbl_name": "agent_runs",
+        "sql": "CREATE TRIGGER immutable_agent_runs_DELETE BEFORE DELETE ON agent_runs BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_runs_UPDATE",
+        "tbl_name": "agent_runs",
+        "sql": "CREATE TRIGGER immutable_agent_runs_UPDATE BEFORE UPDATE ON agent_runs BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_analysis_workflows_DELETE",
+        "tbl_name": "analysis_workflows",
+        "sql": "CREATE TRIGGER immutable_analysis_workflows_DELETE BEFORE DELETE ON analysis_workflows BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_analysis_workflows_UPDATE",
+        "tbl_name": "analysis_workflows",
+        "sql": "CREATE TRIGGER immutable_analysis_workflows_UPDATE BEFORE UPDATE ON analysis_workflows BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_input_manifest_delete",
+        "tbl_name": "agent_input_manifests",
+        "sql": "CREATE TRIGGER immutable_input_manifest_delete BEFORE DELETE ON agent_input_manifests\nBEGIN SELECT RAISE(ABORT,\u0027Immutable verified input snapshot\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_input_manifest_update",
+        "tbl_name": "agent_input_manifests",
+        "sql": "CREATE TRIGGER immutable_input_manifest_update BEFORE UPDATE ON agent_input_manifests\nBEGIN SELECT RAISE(ABORT,\u0027Immutable verified input snapshot\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_macro_source_delete",
+        "tbl_name": "macro_source_versions",
+        "sql": "CREATE TRIGGER immutable_macro_source_delete BEFORE DELETE ON macro_source_versions BEGIN SELECT RAISE(ABORT,\u0027Immutable macro vintage\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_macro_source_update",
+        "tbl_name": "macro_source_versions",
+        "sql": "CREATE TRIGGER immutable_macro_source_update BEFORE UPDATE ON macro_source_versions BEGIN SELECT RAISE(ABORT,\u0027Immutable macro vintage\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "sealed_agent_dependency",
+        "tbl_name": "agent_result_dependencies",
+        "sql": "CREATE TRIGGER sealed_agent_dependency BEFORE INSERT ON agent_result_dependencies\nWHEN (SELECT COUNT(*) FROM agent_result_dependencies WHERE result_id=NEW.result_id) \u003E=\n    (SELECT json_array_length(payload_json,\u0027$.ParentResultIds\u0027) FROM agent_results WHERE id=NEW.result_id)\nBEGIN SELECT RAISE(ABORT,\u0027Completed result dependencies are immutable\u0027); END"
+      }
+    ],
+    "migrations": [
+      {
+        "component": "agent-input-manifests",
+        "version": 1,
+        "checksum": "5F94460776BFA92549D7F8D406142850F23E6828A502C4F33CA67832DB3D6BE3"
+      },
+      {
+        "component": "analysis-contracts",
+        "version": 1,
+        "checksum": "DB13BCEB2A4B7E0B003467BE53999CB6376E797EF540FA4C834B708C6C36FDC2"
+      },
+      {
+        "component": "macro-sources",
+        "version": 1,
+        "checksum": "B2BB23722B24956869BD44FA01FE667D670073D9942CC19B775CA6D710FEE11D"
+      }
+    ]
+  },
+  "News": {
+    "integrity": "ok",
+    "foreignKeyViolations": 0,
+    "objects": [
+      {
+        "type": "index",
+        "name": "news_events_cutoff",
+        "tbl_name": "news_event_versions",
+        "sql": "CREATE INDEX news_events_cutoff ON news_event_versions(available_ticks,observed_ticks,event_id)"
+      },
+      {
+        "type": "table",
+        "name": "agent_input_manifests",
+        "tbl_name": "agent_input_manifests",
+        "sql": "CREATE TABLE agent_input_manifests(id TEXT PRIMARY KEY REFERENCES analysis_workflows(id),\n    context_json TEXT NOT NULL CHECK(json_valid(context_json)),content_hash TEXT NOT NULL CHECK(LENGTH(content_hash)=64),recorded_ticks INTEGER NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "agent_result_dependencies",
+        "tbl_name": "agent_result_dependencies",
+        "sql": "CREATE TABLE agent_result_dependencies(result_id TEXT NOT NULL REFERENCES agent_results(id),\n    parent_id TEXT NOT NULL REFERENCES agent_results(id),PRIMARY KEY(result_id,parent_id),CHECK(result_id!=parent_id))"
+      },
+      {
+        "type": "table",
+        "name": "agent_results",
+        "tbl_name": "agent_results",
+        "sql": "CREATE TABLE agent_results(id TEXT PRIMARY KEY REFERENCES agent_runs(id),request_json TEXT NOT NULL CHECK(json_valid(request_json)),\n    payload_json TEXT NOT NULL CHECK(json_valid(payload_json)),content_hash TEXT NOT NULL CHECK(LENGTH(content_hash)=64))"
+      },
+      {
+        "type": "table",
+        "name": "agent_runs",
+        "tbl_name": "agent_runs",
+        "sql": "CREATE TABLE agent_runs(id TEXT PRIMARY KEY,workflow_id TEXT NOT NULL REFERENCES analysis_workflows(id),\n    agent TEXT NOT NULL,recorded_ticks INTEGER NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "analysis_workflows",
+        "tbl_name": "analysis_workflows",
+        "sql": "CREATE TABLE analysis_workflows(id TEXT PRIMARY KEY,request_json TEXT NOT NULL CHECK(json_valid(request_json)),\n    context_hash TEXT NOT NULL CHECK(LENGTH(context_hash)=64),recorded_ticks INTEGER NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "data_model_migrations",
+        "tbl_name": "data_model_migrations",
+        "sql": "CREATE TABLE data_model_migrations(\n    component TEXT NOT NULL, version INTEGER NOT NULL CHECK(version \u003E 0),\n    checksum TEXT NOT NULL, applied_at TEXT NOT NULL, PRIMARY KEY(component, version))"
+      },
+      {
+        "type": "table",
+        "name": "news_article_document_links",
+        "tbl_name": "news_article_document_links",
+        "sql": "CREATE TABLE news_article_document_links(article_id TEXT NOT NULL REFERENCES news_article_refs(id),version_id INTEGER NOT NULL REFERENCES document_extraction_versions(id),\n    PRIMARY KEY(article_id,version_id))"
+      },
+      {
+        "type": "table",
+        "name": "news_article_refs",
+        "tbl_name": "news_article_refs",
+        "sql": "CREATE TABLE news_article_refs(id TEXT PRIMARY KEY,url TEXT NOT NULL UNIQUE)"
+      },
+      {
+        "type": "table",
+        "name": "news_event_article_links",
+        "tbl_name": "news_event_article_links",
+        "sql": "CREATE TABLE news_event_article_links(event_version_id TEXT NOT NULL REFERENCES news_event_versions(id),article_id TEXT NOT NULL REFERENCES news_article_refs(id),\n    PRIMARY KEY(event_version_id,article_id))"
+      },
+      {
+        "type": "table",
+        "name": "news_event_versions",
+        "tbl_name": "news_event_versions",
+        "sql": "CREATE TABLE news_event_versions(id TEXT PRIMARY KEY,event_id TEXT NOT NULL,capture_id TEXT NOT NULL REFERENCES document_fetch_captures(id),\n    available_ticks INTEGER NOT NULL,observed_ticks INTEGER NOT NULL,payload_json TEXT NOT NULL CHECK(json_valid(payload_json)),content_hash TEXT NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "news_model_claims",
+        "tbl_name": "news_model_claims",
+        "sql": "CREATE TABLE news_model_claims(cache_key TEXT PRIMARY KEY CHECK(LENGTH(cache_key)=64),created_ticks INTEGER NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "news_model_outputs",
+        "tbl_name": "news_model_outputs",
+        "sql": "CREATE TABLE news_model_outputs(cache_key TEXT PRIMARY KEY REFERENCES news_model_claims(cache_key),\n    state TEXT NOT NULL CHECK(state IN (\u0027complete\u0027,\u0027failed\u0027)),payload TEXT NOT NULL,\n    content_hash TEXT NOT NULL CHECK(LENGTH(content_hash)=64),recorded_ticks INTEGER NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "specialist_database_identity",
+        "tbl_name": "specialist_database_identity",
+        "sql": "CREATE TABLE specialist_database_identity(id INTEGER PRIMARY KEY CHECK(id=1),domain TEXT NOT NULL)"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_result_dependencies_DELETE",
+        "tbl_name": "agent_result_dependencies",
+        "sql": "CREATE TRIGGER immutable_agent_result_dependencies_DELETE BEFORE DELETE ON agent_result_dependencies BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_result_dependencies_UPDATE",
+        "tbl_name": "agent_result_dependencies",
+        "sql": "CREATE TRIGGER immutable_agent_result_dependencies_UPDATE BEFORE UPDATE ON agent_result_dependencies BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_results_DELETE",
+        "tbl_name": "agent_results",
+        "sql": "CREATE TRIGGER immutable_agent_results_DELETE BEFORE DELETE ON agent_results BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_results_UPDATE",
+        "tbl_name": "agent_results",
+        "sql": "CREATE TRIGGER immutable_agent_results_UPDATE BEFORE UPDATE ON agent_results BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_runs_DELETE",
+        "tbl_name": "agent_runs",
+        "sql": "CREATE TRIGGER immutable_agent_runs_DELETE BEFORE DELETE ON agent_runs BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_runs_UPDATE",
+        "tbl_name": "agent_runs",
+        "sql": "CREATE TRIGGER immutable_agent_runs_UPDATE BEFORE UPDATE ON agent_runs BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_analysis_workflows_DELETE",
+        "tbl_name": "analysis_workflows",
+        "sql": "CREATE TRIGGER immutable_analysis_workflows_DELETE BEFORE DELETE ON analysis_workflows BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_analysis_workflows_UPDATE",
+        "tbl_name": "analysis_workflows",
+        "sql": "CREATE TRIGGER immutable_analysis_workflows_UPDATE BEFORE UPDATE ON analysis_workflows BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_input_manifest_delete",
+        "tbl_name": "agent_input_manifests",
+        "sql": "CREATE TRIGGER immutable_input_manifest_delete BEFORE DELETE ON agent_input_manifests\nBEGIN SELECT RAISE(ABORT,\u0027Immutable verified input snapshot\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_input_manifest_update",
+        "tbl_name": "agent_input_manifests",
+        "sql": "CREATE TRIGGER immutable_input_manifest_update BEFORE UPDATE ON agent_input_manifests\nBEGIN SELECT RAISE(ABORT,\u0027Immutable verified input snapshot\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "news_article_delete",
+        "tbl_name": "news_article_refs",
+        "sql": "CREATE TRIGGER news_article_delete BEFORE DELETE ON news_article_refs BEGIN SELECT RAISE(ABORT,\u0027Immutable article identity\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "news_article_update",
+        "tbl_name": "news_article_refs",
+        "sql": "CREATE TRIGGER news_article_update BEFORE UPDATE ON news_article_refs BEGIN SELECT RAISE(ABORT,\u0027Immutable article identity\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "news_claim_no_delete",
+        "tbl_name": "news_model_claims",
+        "sql": "CREATE TRIGGER news_claim_no_delete BEFORE DELETE ON news_model_claims BEGIN SELECT RAISE(ABORT,\u0027Immutable model claim\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "news_claim_no_update",
+        "tbl_name": "news_model_claims",
+        "sql": "CREATE TRIGGER news_claim_no_update BEFORE UPDATE ON news_model_claims BEGIN SELECT RAISE(ABORT,\u0027Immutable model claim\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "news_document_link_delete",
+        "tbl_name": "news_article_document_links",
+        "sql": "CREATE TRIGGER news_document_link_delete BEFORE DELETE ON news_article_document_links BEGIN SELECT RAISE(ABORT,\u0027Immutable article document link\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "news_document_link_update",
+        "tbl_name": "news_article_document_links",
+        "sql": "CREATE TRIGGER news_document_link_update BEFORE UPDATE ON news_article_document_links BEGIN SELECT RAISE(ABORT,\u0027Immutable article document link\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "news_event_delete",
+        "tbl_name": "news_event_versions",
+        "sql": "CREATE TRIGGER news_event_delete BEFORE DELETE ON news_event_versions BEGIN SELECT RAISE(ABORT,\u0027Immutable news event\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "news_event_link_delete",
+        "tbl_name": "news_event_article_links",
+        "sql": "CREATE TRIGGER news_event_link_delete BEFORE DELETE ON news_event_article_links BEGIN SELECT RAISE(ABORT,\u0027Immutable event article link\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "news_event_link_update",
+        "tbl_name": "news_event_article_links",
+        "sql": "CREATE TRIGGER news_event_link_update BEFORE UPDATE ON news_event_article_links BEGIN SELECT RAISE(ABORT,\u0027Immutable event article link\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "news_event_update",
+        "tbl_name": "news_event_versions",
+        "sql": "CREATE TRIGGER news_event_update BEFORE UPDATE ON news_event_versions BEGIN SELECT RAISE(ABORT,\u0027Immutable news event\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "news_output_no_delete",
+        "tbl_name": "news_model_outputs",
+        "sql": "CREATE TRIGGER news_output_no_delete BEFORE DELETE ON news_model_outputs BEGIN SELECT RAISE(ABORT,\u0027Immutable model output\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "news_output_no_update",
+        "tbl_name": "news_model_outputs",
+        "sql": "CREATE TRIGGER news_output_no_update BEFORE UPDATE ON news_model_outputs BEGIN SELECT RAISE(ABORT,\u0027Immutable model output\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "sealed_agent_dependency",
+        "tbl_name": "agent_result_dependencies",
+        "sql": "CREATE TRIGGER sealed_agent_dependency BEFORE INSERT ON agent_result_dependencies\nWHEN (SELECT COUNT(*) FROM agent_result_dependencies WHERE result_id=NEW.result_id) \u003E=\n    (SELECT json_array_length(payload_json,\u0027$.ParentResultIds\u0027) FROM agent_results WHERE id=NEW.result_id)\nBEGIN SELECT RAISE(ABORT,\u0027Completed result dependencies are immutable\u0027); END"
+      }
+    ],
+    "migrations": [
+      {
+        "component": "agent-input-manifests",
+        "version": 1,
+        "checksum": "5F94460776BFA92549D7F8D406142850F23E6828A502C4F33CA67832DB3D6BE3"
+      },
+      {
+        "component": "analysis-contracts",
+        "version": 1,
+        "checksum": "DB13BCEB2A4B7E0B003467BE53999CB6376E797EF540FA4C834B708C6C36FDC2"
+      },
+      {
+        "component": "news-agent",
+        "version": 1,
+        "checksum": "8F7E1A66403B66466634868AF54139DF448B91F6C412926FE565C4C1C886ED12"
+      },
+      {
+        "component": "news-sources",
+        "version": 1,
+        "checksum": "5C8975E7E32FA915550A5AF9D97D924EFA9AA09BE88D06DA0826D39C7D8D8AC1"
+      }
+    ]
+  },
+  "Risk": {
+    "integrity": "ok",
+    "foreignKeyViolations": 0,
+    "objects": [
+      {
+        "type": "index",
+        "name": "IX_MarketBars_TimestampUtc",
+        "tbl_name": "MarketBars",
+        "sql": "CREATE INDEX \u0022IX_MarketBars_TimestampUtc\u0022 ON \u0022MarketBars\u0022 (\u0022TimestampUtc\u0022)"
+      },
+      {
+        "type": "index",
+        "name": "IX_Orders_ClientOrderId",
+        "tbl_name": "Orders",
+        "sql": "CREATE UNIQUE INDEX \u0022IX_Orders_ClientOrderId\u0022 ON \u0022Orders\u0022 (\u0022ClientOrderId\u0022)"
+      },
+      {
+        "type": "index",
+        "name": "IX_Outbox_ProcessedUtc_CreatedUtc",
+        "tbl_name": "Outbox",
+        "sql": "CREATE INDEX \u0022IX_Outbox_ProcessedUtc_CreatedUtc\u0022 ON \u0022Outbox\u0022 (\u0022ProcessedUtc\u0022, \u0022CreatedUtc\u0022)"
+      },
+      {
+        "type": "index",
+        "name": "IX_StrategyRuns_StrategyId_StartedUtc",
+        "tbl_name": "StrategyRuns",
+        "sql": "CREATE INDEX \u0022IX_StrategyRuns_StrategyId_StartedUtc\u0022 ON \u0022StrategyRuns\u0022 (\u0022StrategyId\u0022, \u0022StartedUtc\u0022)"
+      },
+      {
+        "type": "index",
+        "name": "ix_calendar_windows",
+        "tbl_name": "trading_calendar_versions",
+        "sql": "CREATE INDEX ix_calendar_windows ON trading_calendar_versions(calendar_id, window_from, window_to, created_at)"
+      },
+      {
+        "type": "index",
+        "name": "ix_market_quarantine",
+        "tbl_name": "market_bar_quarantine",
+        "sql": "CREATE INDEX ix_market_quarantine ON market_bar_quarantine(symbol,bar_ticks)"
+      },
+      {
+        "type": "index",
+        "name": "ix_market_revision_capture",
+        "tbl_name": "market_bar_revisions",
+        "sql": "CREATE INDEX ix_market_revision_capture ON market_bar_revisions(symbol, captured_ticks)"
+      },
+      {
+        "type": "index",
+        "name": "ix_market_revision_key",
+        "tbl_name": "market_bar_revisions",
+        "sql": "CREATE INDEX ix_market_revision_key ON market_bar_revisions(symbol, bar_ticks, provider, sequence)"
+      },
+      {
+        "type": "table",
+        "name": "Instruments",
+        "tbl_name": "Instruments",
+        "sql": "CREATE TABLE \u0022Instruments\u0022 (\n    \u0022Symbol\u0022 TEXT NOT NULL CONSTRAINT \u0022PK_Instruments\u0022 PRIMARY KEY,\n    \u0022Currency\u0022 TEXT NOT NULL,\n    \u0022Exchange\u0022 TEXT NOT NULL\n)"
+      },
+      {
+        "type": "table",
+        "name": "MarketBars",
+        "tbl_name": "MarketBars",
+        "sql": "CREATE TABLE \u0022MarketBars\u0022 (\n    \u0022Symbol\u0022 TEXT NOT NULL,\n    \u0022TimestampUtc\u0022 TEXT NOT NULL,\n    \u0022Open\u0022 REAL NOT NULL,\n    \u0022High\u0022 REAL NOT NULL,\n    \u0022Low\u0022 REAL NOT NULL,\n    \u0022Close\u0022 REAL NOT NULL,\n    \u0022Volume\u0022 REAL NOT NULL,\n    \u0022Provider\u0022 TEXT NOT NULL, AdjustedClose REAL NULL\n    CHECK(AdjustedClose IS NULL OR (AdjustedClose \u003E 0 AND AdjustedClose \u003C= 1.7976931348623157e308)), AdjustedCloseBasis TEXT NULL\n    CHECK((AdjustedClose IS NULL AND AdjustedCloseBasis IS NULL)\n        OR (AdjustedClose IS NOT NULL AND AdjustedCloseBasis IS NOT NULL\n            AND AdjustedCloseBasis IN (\u0027SplitAdjusted\u0027,\u0027SplitAndDividendAdjusted\u0027))),\n    CONSTRAINT \u0022PK_MarketBars\u0022 PRIMARY KEY (\u0022Symbol\u0022, \u0022TimestampUtc\u0022)\n)"
+      },
+      {
+        "type": "table",
+        "name": "Orders",
+        "tbl_name": "Orders",
+        "sql": "CREATE TABLE \u0022Orders\u0022 (\n    \u0022Id\u0022 TEXT NOT NULL CONSTRAINT \u0022PK_Orders\u0022 PRIMARY KEY,\n    \u0022ClientOrderId\u0022 TEXT NOT NULL,\n    \u0022Symbol\u0022 TEXT NOT NULL,\n    \u0022Quantity\u0022 TEXT NOT NULL,\n    \u0022LimitPrice\u0022 TEXT NULL,\n    \u0022Side\u0022 TEXT NOT NULL,\n    \u0022Status\u0022 TEXT NOT NULL,\n    \u0022CreatedUtc\u0022 TEXT NOT NULL\n)"
+      },
+      {
+        "type": "table",
+        "name": "Outbox",
+        "tbl_name": "Outbox",
+        "sql": "CREATE TABLE \u0022Outbox\u0022 (\n    \u0022Id\u0022 TEXT NOT NULL CONSTRAINT \u0022PK_Outbox\u0022 PRIMARY KEY,\n    \u0022EventType\u0022 TEXT NOT NULL,\n    \u0022JsonPayload\u0022 TEXT NOT NULL,\n    \u0022CreatedUtc\u0022 TEXT NOT NULL,\n    \u0022ProcessedUtc\u0022 TEXT NULL,\n    \u0022Attempts\u0022 INTEGER NOT NULL\n)"
+      },
+      {
+        "type": "table",
+        "name": "StrategyRuns",
+        "tbl_name": "StrategyRuns",
+        "sql": "CREATE TABLE \u0022StrategyRuns\u0022 (\n    \u0022Id\u0022 TEXT NOT NULL CONSTRAINT \u0022PK_StrategyRuns\u0022 PRIMARY KEY,\n    \u0022StrategyId\u0022 TEXT NOT NULL,\n    \u0022StartedUtc\u0022 TEXT NOT NULL,\n    \u0022FinishedUtc\u0022 TEXT NULL,\n    \u0022Status\u0022 TEXT NOT NULL,\n    \u0022Error\u0022 TEXT NULL\n)"
+      },
+      {
+        "type": "table",
+        "name": "agent_input_manifests",
+        "tbl_name": "agent_input_manifests",
+        "sql": "CREATE TABLE agent_input_manifests(id TEXT PRIMARY KEY REFERENCES analysis_workflows(id),\n    context_json TEXT NOT NULL CHECK(json_valid(context_json)),content_hash TEXT NOT NULL CHECK(LENGTH(content_hash)=64),recorded_ticks INTEGER NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "agent_result_dependencies",
+        "tbl_name": "agent_result_dependencies",
+        "sql": "CREATE TABLE agent_result_dependencies(result_id TEXT NOT NULL REFERENCES agent_results(id),\n    parent_id TEXT NOT NULL REFERENCES agent_results(id),PRIMARY KEY(result_id,parent_id),CHECK(result_id!=parent_id))"
+      },
+      {
+        "type": "table",
+        "name": "agent_results",
+        "tbl_name": "agent_results",
+        "sql": "CREATE TABLE agent_results(id TEXT PRIMARY KEY REFERENCES agent_runs(id),request_json TEXT NOT NULL CHECK(json_valid(request_json)),\n    payload_json TEXT NOT NULL CHECK(json_valid(payload_json)),content_hash TEXT NOT NULL CHECK(LENGTH(content_hash)=64))"
+      },
+      {
+        "type": "table",
+        "name": "agent_runs",
+        "tbl_name": "agent_runs",
+        "sql": "CREATE TABLE agent_runs(id TEXT PRIMARY KEY,workflow_id TEXT NOT NULL REFERENCES analysis_workflows(id),\n    agent TEXT NOT NULL,recorded_ticks INTEGER NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "analysis_workflows",
+        "tbl_name": "analysis_workflows",
+        "sql": "CREATE TABLE analysis_workflows(id TEXT PRIMARY KEY,request_json TEXT NOT NULL CHECK(json_valid(request_json)),\n    context_hash TEXT NOT NULL CHECK(LENGTH(context_hash)=64),recorded_ticks INTEGER NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "catalog_instruments",
+        "tbl_name": "catalog_instruments",
+        "sql": "CREATE TABLE catalog_instruments(\n    catalog_version_id TEXT NOT NULL REFERENCES instrument_catalog_versions(id),\n    id TEXT NOT NULL COLLATE NOCASE, symbol TEXT NOT NULL, name TEXT NOT NULL,\n    currency TEXT NOT NULL CHECK(currency GLOB \u0027[A-Z][A-Z][A-Z]\u0027), exchange TEXT NOT NULL,\n    time_zone_id TEXT NOT NULL, asset_class TEXT NOT NULL, trading_calendar_id TEXT NOT NULL,\n    PRIMARY KEY(catalog_version_id, id))"
+      },
+      {
+        "type": "table",
+        "name": "catalog_provider_mappings",
+        "tbl_name": "catalog_provider_mappings",
+        "sql": "CREATE TABLE catalog_provider_mappings(\n    catalog_version_id TEXT NOT NULL, instrument_id TEXT NOT NULL COLLATE NOCASE,\n    provider TEXT NOT NULL COLLATE NOCASE, provider_symbol TEXT NOT NULL COLLATE NOCASE,\n    valid_from TEXT NOT NULL, valid_to TEXT NULL CHECK(valid_to IS NULL OR valid_to \u003E valid_from),\n    PRIMARY KEY(catalog_version_id, instrument_id, provider, valid_from),\n    FOREIGN KEY(catalog_version_id, instrument_id) REFERENCES catalog_instruments(catalog_version_id, id))"
+      },
+      {
+        "type": "table",
+        "name": "catalog_research_assets",
+        "tbl_name": "catalog_research_assets",
+        "sql": "CREATE TABLE catalog_research_assets(\n    catalog_version_id TEXT NOT NULL REFERENCES instrument_catalog_versions(id),\n    id TEXT NOT NULL COLLATE NOCASE, name TEXT NOT NULL, PRIMARY KEY(catalog_version_id, id))"
+      },
+      {
+        "type": "table",
+        "name": "catalog_research_bindings",
+        "tbl_name": "catalog_research_bindings",
+        "sql": "CREATE TABLE catalog_research_bindings(\n    catalog_version_id TEXT NOT NULL, research_asset_id TEXT NOT NULL COLLATE NOCASE,\n    instrument_id TEXT NOT NULL COLLATE NOCASE, is_proxy INTEGER NOT NULL CHECK(is_proxy IN (0,1)),\n    rationale TEXT NULL CHECK(is_proxy=0 OR (rationale IS NOT NULL AND LENGTH(TRIM(rationale))\u003E0)),\n    valid_from TEXT NOT NULL, valid_to TEXT NULL CHECK(valid_to IS NULL OR valid_to \u003E valid_from),\n    PRIMARY KEY(catalog_version_id, research_asset_id, valid_from),\n    FOREIGN KEY(catalog_version_id, research_asset_id) REFERENCES catalog_research_assets(catalog_version_id, id),\n    FOREIGN KEY(catalog_version_id, instrument_id) REFERENCES catalog_instruments(catalog_version_id, id))"
+      },
+      {
+        "type": "table",
+        "name": "catalog_universe_memberships",
+        "tbl_name": "catalog_universe_memberships",
+        "sql": "CREATE TABLE catalog_universe_memberships(\n    catalog_version_id TEXT NOT NULL, universe_id TEXT NOT NULL COLLATE NOCASE,\n    research_asset_id TEXT NOT NULL COLLATE NOCASE, valid_from TEXT NOT NULL,\n    valid_to TEXT NULL CHECK(valid_to IS NULL OR valid_to \u003E valid_from),\n    PRIMARY KEY(catalog_version_id, universe_id, research_asset_id, valid_from),\n    FOREIGN KEY(catalog_version_id, research_asset_id) REFERENCES catalog_research_assets(catalog_version_id, id))"
+      },
+      {
+        "type": "table",
+        "name": "data_model_migrations",
+        "tbl_name": "data_model_migrations",
+        "sql": "CREATE TABLE data_model_migrations(\n    component TEXT NOT NULL, version INTEGER NOT NULL CHECK(version \u003E 0),\n    checksum TEXT NOT NULL, applied_at TEXT NOT NULL, PRIMARY KEY(component, version))"
+      },
+      {
+        "type": "table",
+        "name": "instrument_catalog_versions",
+        "tbl_name": "instrument_catalog_versions",
+        "sql": "CREATE TABLE instrument_catalog_versions(\n    id TEXT PRIMARY KEY NOT NULL, payload_json TEXT NOT NULL CHECK(json_valid(payload_json)),\n    content_hash TEXT NOT NULL, created_at TEXT NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "market_bar_quarantine",
+        "tbl_name": "market_bar_quarantine",
+        "sql": "CREATE TABLE market_bar_quarantine(\n    payload_json TEXT NOT NULL, reason TEXT NOT NULL, observed_at TEXT NOT NULL,\n    symbol TEXT NOT NULL, bar_ticks INTEGER NOT NULL, observed_ticks INTEGER NOT NULL,\n    PRIMARY KEY(payload_json, reason))"
+      },
+      {
+        "type": "table",
+        "name": "market_bar_revisions",
+        "tbl_name": "market_bar_revisions",
+        "sql": "CREATE TABLE market_bar_revisions(\n    sequence INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL UNIQUE,\n    symbol TEXT NOT NULL COLLATE NOCASE, bar_ticks INTEGER NOT NULL,\n    provider TEXT NOT NULL COLLATE NOCASE, instrument_id TEXT NULL COLLATE NOCASE,\n    catalog_version_id TEXT NULL, bar_size TEXT NOT NULL, adjustment TEXT NOT NULL,\n    data_hash TEXT NOT NULL, payload_json TEXT NOT NULL CHECK(json_valid(payload_json)), captured_ticks INTEGER NOT NULL,\n    FOREIGN KEY(catalog_version_id, instrument_id) REFERENCES catalog_instruments(catalog_version_id, id))"
+      },
+      {
+        "type": "table",
+        "name": "market_history_probes",
+        "tbl_name": "market_history_probes",
+        "sql": "CREATE TABLE market_history_probes(\n    source_key TEXT NOT NULL, from_day INTEGER NOT NULL, to_day INTEGER NOT NULL,\n    observed_ticks INTEGER NOT NULL, retry_ticks INTEGER NOT NULL,\n    PRIMARY KEY(source_key,from_day,to_day),\n    CHECK(to_day\u003E=from_day), CHECK(retry_ticks\u003Eobserved_ticks))"
+      },
+      {
+        "type": "table",
+        "name": "risk_feature_versions",
+        "tbl_name": "risk_feature_versions",
+        "sql": "CREATE TABLE risk_feature_versions(id TEXT PRIMARY KEY,snapshot_id TEXT NOT NULL REFERENCES analysis_workflows(id),\n    payload_json TEXT NOT NULL CHECK(json_valid(payload_json)),content_hash TEXT NOT NULL CHECK(LENGTH(content_hash)=64))"
+      },
+      {
+        "type": "table",
+        "name": "specialist_database_identity",
+        "tbl_name": "specialist_database_identity",
+        "sql": "CREATE TABLE specialist_database_identity(id INTEGER PRIMARY KEY CHECK(id=1),domain TEXT NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "trading_calendar_days",
+        "tbl_name": "trading_calendar_days",
+        "sql": "CREATE TABLE trading_calendar_days(\n    version_id TEXT NOT NULL REFERENCES trading_calendar_versions(id), session_date TEXT NOT NULL,\n    open_utc TEXT NULL, close_utc TEXT NULL, closure_reason TEXT NULL,\n    PRIMARY KEY(version_id, session_date),\n    CHECK((open_utc IS NULL AND close_utc IS NULL AND closure_reason IS NOT NULL AND LENGTH(TRIM(closure_reason))\u003E0)\n        OR (open_utc IS NOT NULL AND close_utc IS NOT NULL AND close_utc\u003Eopen_utc AND closure_reason IS NULL)))"
+      },
+      {
+        "type": "table",
+        "name": "trading_calendar_versions",
+        "tbl_name": "trading_calendar_versions",
+        "sql": "CREATE TABLE trading_calendar_versions(\n    id TEXT PRIMARY KEY NOT NULL, calendar_id TEXT NOT NULL COLLATE NOCASE,\n    window_from TEXT NOT NULL, window_to TEXT NOT NULL CHECK(window_to\u003E=window_from),\n    payload_json TEXT NOT NULL CHECK(json_valid(payload_json)), content_hash TEXT NOT NULL,\n    created_at TEXT NOT NULL)"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_result_dependencies_DELETE",
+        "tbl_name": "agent_result_dependencies",
+        "sql": "CREATE TRIGGER immutable_agent_result_dependencies_DELETE BEFORE DELETE ON agent_result_dependencies BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_result_dependencies_UPDATE",
+        "tbl_name": "agent_result_dependencies",
+        "sql": "CREATE TRIGGER immutable_agent_result_dependencies_UPDATE BEFORE UPDATE ON agent_result_dependencies BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_results_DELETE",
+        "tbl_name": "agent_results",
+        "sql": "CREATE TRIGGER immutable_agent_results_DELETE BEFORE DELETE ON agent_results BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_results_UPDATE",
+        "tbl_name": "agent_results",
+        "sql": "CREATE TRIGGER immutable_agent_results_UPDATE BEFORE UPDATE ON agent_results BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_runs_DELETE",
+        "tbl_name": "agent_runs",
+        "sql": "CREATE TRIGGER immutable_agent_runs_DELETE BEFORE DELETE ON agent_runs BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_agent_runs_UPDATE",
+        "tbl_name": "agent_runs",
+        "sql": "CREATE TRIGGER immutable_agent_runs_UPDATE BEFORE UPDATE ON agent_runs BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_analysis_workflows_DELETE",
+        "tbl_name": "analysis_workflows",
+        "sql": "CREATE TRIGGER immutable_analysis_workflows_DELETE BEFORE DELETE ON analysis_workflows BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_analysis_workflows_UPDATE",
+        "tbl_name": "analysis_workflows",
+        "sql": "CREATE TRIGGER immutable_analysis_workflows_UPDATE BEFORE UPDATE ON analysis_workflows BEGIN SELECT RAISE(ABORT,\u0027Immutable analysis contract\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_input_manifest_delete",
+        "tbl_name": "agent_input_manifests",
+        "sql": "CREATE TRIGGER immutable_input_manifest_delete BEFORE DELETE ON agent_input_manifests\nBEGIN SELECT RAISE(ABORT,\u0027Immutable verified input snapshot\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_input_manifest_update",
+        "tbl_name": "agent_input_manifests",
+        "sql": "CREATE TRIGGER immutable_input_manifest_update BEFORE UPDATE ON agent_input_manifests\nBEGIN SELECT RAISE(ABORT,\u0027Immutable verified input snapshot\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_instrument_catalog",
+        "tbl_name": "instrument_catalog_versions",
+        "sql": "CREATE TRIGGER immutable_instrument_catalog BEFORE UPDATE ON instrument_catalog_versions\nBEGIN SELECT RAISE(ABORT, \u0027Catalog snapshots are immutable\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_market_revision",
+        "tbl_name": "market_bar_revisions",
+        "sql": "CREATE TRIGGER immutable_market_revision BEFORE UPDATE ON market_bar_revisions\nBEGIN SELECT RAISE(ABORT, \u0027Price observations are immutable\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "immutable_trading_calendar",
+        "tbl_name": "trading_calendar_versions",
+        "sql": "CREATE TRIGGER immutable_trading_calendar BEFORE UPDATE ON trading_calendar_versions\nBEGIN SELECT RAISE(ABORT, \u0027Calendar versions are immutable\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "provider_mapping_no_overlap",
+        "tbl_name": "catalog_provider_mappings",
+        "sql": "CREATE TRIGGER provider_mapping_no_overlap BEFORE INSERT ON catalog_provider_mappings\nWHEN EXISTS(SELECT 1 FROM catalog_provider_mappings current\n    WHERE current.catalog_version_id=NEW.catalog_version_id AND current.provider=NEW.provider\n      AND (current.instrument_id=NEW.instrument_id OR current.provider_symbol=NEW.provider_symbol)\n      AND (current.valid_to IS NULL OR NEW.valid_from\u003Ccurrent.valid_to)\n      AND (NEW.valid_to IS NULL OR current.valid_from\u003CNEW.valid_to))\nBEGIN SELECT RAISE(ABORT, \u0027Ambiguous provider mapping\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "research_binding_no_overlap",
+        "tbl_name": "catalog_research_bindings",
+        "sql": "CREATE TRIGGER research_binding_no_overlap BEFORE INSERT ON catalog_research_bindings\nWHEN EXISTS(SELECT 1 FROM catalog_research_bindings current\n    WHERE current.catalog_version_id=NEW.catalog_version_id AND current.research_asset_id=NEW.research_asset_id\n      AND (current.valid_to IS NULL OR NEW.valid_from\u003Ccurrent.valid_to)\n      AND (NEW.valid_to IS NULL OR current.valid_from\u003CNEW.valid_to))\nBEGIN SELECT RAISE(ABORT, \u0027Ambiguous research binding\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "risk_feature_no_delete",
+        "tbl_name": "risk_feature_versions",
+        "sql": "CREATE TRIGGER risk_feature_no_delete BEFORE DELETE ON risk_feature_versions BEGIN SELECT RAISE(ABORT,\u0027Immutable risk features\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "risk_feature_no_update",
+        "tbl_name": "risk_feature_versions",
+        "sql": "CREATE TRIGGER risk_feature_no_update BEFORE UPDATE ON risk_feature_versions BEGIN SELECT RAISE(ABORT,\u0027Immutable risk features\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "sealed_agent_dependency",
+        "tbl_name": "agent_result_dependencies",
+        "sql": "CREATE TRIGGER sealed_agent_dependency BEFORE INSERT ON agent_result_dependencies\nWHEN (SELECT COUNT(*) FROM agent_result_dependencies WHERE result_id=NEW.result_id) \u003E=\n    (SELECT json_array_length(payload_json,\u0027$.ParentResultIds\u0027) FROM agent_results WHERE id=NEW.result_id)\nBEGIN SELECT RAISE(ABORT,\u0027Completed result dependencies are immutable\u0027); END"
+      },
+      {
+        "type": "trigger",
+        "name": "universe_membership_no_overlap",
+        "tbl_name": "catalog_universe_memberships",
+        "sql": "CREATE TRIGGER universe_membership_no_overlap BEFORE INSERT ON catalog_universe_memberships\nWHEN EXISTS(SELECT 1 FROM catalog_universe_memberships current\n    WHERE current.catalog_version_id=NEW.catalog_version_id AND current.universe_id=NEW.universe_id\n      AND current.research_asset_id=NEW.research_asset_id\n      AND (current.valid_to IS NULL OR NEW.valid_from\u003Ccurrent.valid_to)\n      AND (NEW.valid_to IS NULL OR current.valid_from\u003CNEW.valid_to))\nBEGIN SELECT RAISE(ABORT, \u0027Ambiguous universe membership\u0027); END"
+      }
+    ],
+    "migrations": [
+      {
+        "component": "agent-input-manifests",
+        "version": 1,
+        "checksum": "5F94460776BFA92549D7F8D406142850F23E6828A502C4F33CA67832DB3D6BE3"
+      },
+      {
+        "component": "analysis-contracts",
+        "version": 1,
+        "checksum": "DB13BCEB2A4B7E0B003467BE53999CB6376E797EF540FA4C834B708C6C36FDC2"
+      },
+      {
+        "component": "instrument-catalog",
+        "version": 1,
+        "checksum": "9FCB2F9D14FDAFB5542208647DD6B6349B0F110C1A7D122FE6BD8A97B49365A9"
+      },
+      {
+        "component": "market-adjusted-close",
+        "version": 1,
+        "checksum": "542469FB7C5405581D966A2F8D80E4D8C5A0DF71CE9D937B174706D44524876F"
+      },
+      {
+        "component": "market-bar-quarantine",
+        "version": 1,
+        "checksum": "AFDE178124753D44278C1D30F289B813B8D8D233C5568C4496DFAB78248F31F3"
+      },
+      {
+        "component": "market-history-probes",
+        "version": 1,
+        "checksum": "46997C875D8370FCBC720A79E5D60AE2E02747657B0E8C498589FCEF3101881A"
+      },
+      {
+        "component": "market-revisions",
+        "version": 1,
+        "checksum": "0E98BF9FF00124CCB6394A6399FB89489ABA4A4D56155094EC0986E404C8A38E"
+      },
+      {
+        "component": "risk-agent",
+        "version": 1,
+        "checksum": "D8C97F282A333475214B924BAC94EE9289DF31EA1338910AF77E0FC27AD25925"
+      },
+      {
+        "component": "trading-calendar",
+        "version": 1,
+        "checksum": "23ACA01F1F10EEC61A21777951A6B876F313915936AB0468D22B96B3811E8D06"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+Campaign,DBRRange,Specified,VerifiedOffline,Partial,NotRun,Gap,AuditStatus
+A,DBR-001..DBR-008,8,5,1,0,2,Complete; qualification remains scoped
+B,DBR-009..DBR-018,10,6,2,0,2,Complete; qualification remains scoped
+C,DBR-019..DBR-026,8,6,0,0,2,Complete; qualification remains scoped
+D,DBR-027..DBR-034,8,6,0,0,2,Complete; qualification remains scoped
+E,DBR-035..DBR-044,10,8,1,0,1,Complete; qualification remains scoped
+F,DBR-045..DBR-056,12,9,1,1,1,Complete; qualification remains scoped
+G,DBR-057..DBR-064,8,7,0,0,1,Complete; qualification remains scoped
+H,DBR-065..DBR-074,10,6,0,2,2,Complete; qualification remains scoped
+I,DBR-075..DBR-082,8,8,0,0,0,Complete; qualification remains scoped
+J,DBR-083..DBR-090,8,0,1,6,1,Complete; qualification remains scoped
+K,DBR-091..DBR-100,10,0,1,1,8,Complete; qualification remains scoped
+L,DBR-101..DBR-108,8,7,0,0,1,Complete; qualification remains scoped
+M,DBR-109..DBR-114,6,2,0,1,3,Complete; qualification remains scoped
+N,DBR-115..DBR-124,10,0,1,1,8,Complete; qualification remains scoped

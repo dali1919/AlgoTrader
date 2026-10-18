@@ -1,0 +1,16 @@
+{
+  "Commit": "239560082566c98702422f2e5256cfd0b48bacab",
+  "Workflow": "AlgoTrader CI",
+  "RunId": 39144536905,
+  "JobId": 117725587851,
+  "Conclusion": "success",
+  "RunUrl": "https://github.com/dali1919/AlgoTrader/actions/runs/39144536905",
+  "TrackedNUnitTests": 925,
+  "TrackedProjects": 9,
+  "ArchitectureNUnitTests": 30,
+  "ProductionLinesCovered": 12143,
+  "ProductionLinesInstrumented": 13273,
+  "CoveragePercentRounded": 91.5,
+  "ChangedProductionCoverage": "Not applicable: no added or modified production C# files",
+  "Scope": "This is the verified pre-closure head. It is not a prediction of the closure commit's CI results."
+}

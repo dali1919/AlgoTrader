@@ -9,7 +9,7 @@ CATALOG = "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/certif
 SQL_TEST = "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/IntegritySqlCertificationTests.cs"
 EVIDENCE = "docs/certification/evidence/lot2"
 SCOPE = [f"DBR-{n:03}" for n in [*range(1, 27), *range(65, 83)]]
-SUITES = {"certification": 85, "integration": 94, "unit": 13}
+SUITES = {"certification": 131, "integration": 94, "unit": 13}
 # These methods had no retained per-case proof in Lot 1. Require every declared parameter here.
 MINIMUM_CASES = {
     "InitializeAsync_InvalidHeader_RejectsWithoutChangingFiles": 2,
@@ -33,6 +33,8 @@ def assess_requirement(requirement, observations):
     previous = requirement["Assessment"]
     if failed:
         assessment = "Failed"
+    elif requirement["Id"] == "DBR-004":
+        assessment = "VerifiedOffline" if complete else "NotRun"
     elif previous in {"Gap", "Partial"}:
         # Mechanical success never supplies a missing independent financial/provenance oracle.
         assessment = previous
@@ -66,6 +68,28 @@ def build_report(repository):
             key = case.get("classname"), case.get("methodname")
             observations.setdefault(key, []).append({"File": relative, "Class": key[0], "Method": key[1],
                                                      "Case": case.attrib["name"], "Result": case.attrib["result"]})
+    remediation_classes = {
+        "DBR-018": "MarketReconciliationCertificationTests",
+        "DBR-023": "IndependentCalendarReferenceCertificationTests",
+        "DBR-026": "IndependentCalendarReferenceCertificationTests",
+        "DBR-070": "RecoveryCorpusCertificationTests",
+    }
+    engineering_cases = [case for (class_name, _), cases in observations.items()
+                         if class_name and class_name.split(".")[-1] in set(remediation_classes.values()) for case in cases]
+    if len(engineering_cases) != 46:
+        raise ValueError("All 46 remediation acceptance cases must pass")
+    next_actions = {
+        "DBR-006": "Retain independent listing/delisting and ticker-reuse histories for configured instruments and compare dated resolution.",
+        "DBR-007": "Retain dated membership/constituent references for the intended universe and verify historical additions/removals without survivorship bias.",
+        "DBR-015": "Retain independent split events and provider price captures; compare adjusted economic returns against the independent reference.",
+        "DBR-016": "Declare dividend/reinvestment/FX conventions, retain independent cash flows and prices, and compare within reviewed tolerances.",
+        "DBR-017": "Retain provider adjustment-factor publication/capture vintages and qualify strict historical eligibility on real actions.",
+        "DBR-018": "Configure reviewed per-asset PriceReconciliation tolerances and retain independent aligned numeric price references and discrepancy dispositions.",
+        "DBR-023": "Extend the announced NYSE 2026 reference to all required venues/years and actual historical session/DST/half-day publications.",
+        "DBR-026": "Qualify complete calendar source publications, revisions and capture dates for every configured research window.",
+        "DBR-070": "Declare the deployed database/content inventory and approved RPO/RTO; drill a representative corpus with application startup and immutable-input verification.",
+        "DBR-074": "Preserve a real incident's original files, workload, host/storage-health logs; document the cause or explicitly unknown cause and verified recovery.",
+    }
     rows = []
     gaps = {g["RequirementId"]: g for g in json.loads((repository / "docs/certification/LOT1_GAPS.json").read_text())["Gaps"]}
     files.add("docs/certification/LOT1_GAPS.json")
@@ -73,21 +97,49 @@ def build_report(repository):
         files.update(requirement["SourcePaths"])
         files.update(t["File"] for t in requirement["Tests"])
         result = assess_requirement(requirement, observations)
+        if requirement["Id"] in remediation_classes:
+            result["Assessment"] = "Partial"
+            additional = [case for case in engineering_cases if case["Class"].endswith("." + remediation_classes[requirement["Id"]])]
+            result["Evidence"].extend(additional)
         verified = result["Assessment"] == "VerifiedOffline"
         gap = gaps.get(requirement["Id"], {})
         rows.append({"Id": requirement["Id"], "Campaign": requirement["Campaign"],
                      "Priority": requirement["Priority"], "Requirement": requirement["Requirement"],
                      "Oracle": requirement["Then"], "Lot1Assessment": requirement["Assessment"],
-                     **result, "Scope": "SyntheticOfflineContract", "ReleaseBlocking": not verified,
+                     **result, "Scope": "AnnouncedNYSECoreSchedule2026Only" if requirement["Id"] in {"DBR-023", "DBR-026"}
+                     else "SyntheticProductionSchemaRecoveryDrill" if requirement["Id"] == "DBR-070" else "SyntheticOfflineContract", "ReleaseBlocking": not verified,
                      "OwnerRole": None if verified else gap.get("OwnerRole"),
-                     "NextAction": "Retain evidence and rerun on relevant changes." if verified else requirement["NextAction"],
+                     "NextAction": "Retain evidence and rerun on relevant changes." if verified else next_actions.get(requirement["Id"], requirement["NextAction"]),
                      "ClosureCriteria": None if verified else gap.get("ClosureCriteria"),
                      "HistoricalLot1GapId": gap.get("Id"),
-                     "Disposition": "ClosedInLot2" if verified and requirement["Assessment"] == "NotRun" else
+                     "Disposition": "ClosedInLot2" if verified and requirement["Assessment"] != "VerifiedOffline" else
                                     "StillOpen" if not verified else "RetainedOfflineVerification"})
-    files.update({SQL_TEST, "scripts/lot2_certification.py", "scripts/verify-lot2-certification.py",
+    files.update({
+        "docs/certification/LOT2_REMEDIATION.md",
+        "scripts/sqlite_recovery.py", "scripts/manage-sqlite-recovery.py", "scripts/test-recovery-drill.py",
+        "scripts/tests/test_sqlite_recovery.py", "scripts/tests/test_historical_source_bindings.py",
+        "scripts/certification_catalog.py",
+        "tests/Certification/AlgoTrader.Tests.DataCertification/AlgoTrader.Tests.DataCertification.csproj",
+        "src/AlgoTrader.Research.Endpoints/Controllers/DiscoveryController.cs",
+        "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs", "src/AlgoTrader.Hosting.Contracts/StoredMarketInputSnapshot.cs",
+        "src/AlgoTrader.Application/MarketDataAsset.cs", "src/AlgoTrader.Domain/MarketPriceReconciliationPolicy.cs",
+        "src/AlgoTrader.Hosting.Contracts/DataHubAssetOptions.cs", "src/AlgoTrader.Research.Runtime/MarketPriceReconciliation.cs",
+        "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs",
+        "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/IndependentCalendarReferenceCertificationTests.cs",
+        "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/RecoveryCorpusCertificationTests.cs",
+        "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/nyse-2026-reference.json",
+        "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/nyse-2026-snapshot.json",
+        f"{EVIDENCE}/lot1-source-history.json",
+        f"{EVIDENCE}/baseline-src/src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs",
+        SQL_TEST, "scripts/lot2_certification.py", "scripts/verify-lot2-certification.py",
                   "scripts/tests/test_lot2_certification.py",
                   f"{EVIDENCE}/policy-red.log", f"{EVIDENCE}/python-green.log"})
+    history = json.loads((repository / EVIDENCE / "lot1-source-history.json").read_text())
+    files.update(history["SourceArchives"].values())
+    files.update(str(path.relative_to(repository)) for path in (repository / EVIDENCE / "remediation").glob("*") if path.is_file())
+    drill = json.loads((repository / EVIDENCE / "remediation/recovery-drill.json").read_text())
+    if not drill["Recovery"]["Accepted"] or any(sha256(repository / path) != expected for path, expected in drill["SourceHashes"].items()):
+        raise ValueError("Recovery drill is stale or did not pass")
     sql_cases = [case for (class_name, _), cases in observations.items()
                  if class_name == "AlgoTrader.Tests.DataCertification.Tests.IntegritySqlCertificationTests" for case in cases]
     if len(sql_cases) != 13:
@@ -99,10 +151,11 @@ def build_report(repository):
             "Verdict": "NotCertified" if blockers else "OfflineContractsVerified",
             "FullDataBacktestReady": False, "AssessmentCounts": counts,
             "P0Blockers": blockers, "ExecutedTestCases": sum(s["Executed"] for s in suites),
-            "Suites": suites, "IndependentSqlCases": sql_cases,
+            "Suites": suites, "IndependentSqlCases": sql_cases, "EngineeringCases": engineering_cases,
+            "RecoveryDrill": drill,
             "Requirements": rows, "FileHashes": {path: sha256(repository / path) for path in sorted(files)},
-            "Limits": ["No production financial corpus, independent corporate-action history or exchange publication was supplied.",
-                       "Backup cases qualify committed SQLite WAL snapshots and migration counts, not RPO/RTO or a complete research corpus.",
+            "Limits": ["No production financial corpus or independent corporate-action history was supplied; the retained NYSE 2026 reference is an announced schedule only.",
+                       "Recovery tooling and a production-schema fixture drill qualify hashes, logical contents and declared fixture budgets; deployed corpus completeness, production SLOs and application restart remain unqualified.",
                        "Corruption tests prove rejection/recovery boundaries, not the root cause of a real disk incident.",
                        "Fresh scoped results supplement the immutable Lot 1 baseline; partial external-truth requirements remain open.",
                        "Passing test cases are not the same as passing requirements; all 44 P0 requirements must be qualified."]}
@@ -112,13 +165,17 @@ def render_report(report):
     lines = ["# Lot 2 — Integrity and financial consistency certification", "",
              f"Verdict: **{report['Verdict']}**. Full Data Backtest-Ready certification remains blocked.", "",
              "Scope: campaigns A, B, C, H and I; DBR-001–026 and DBR-065–082 (44 P0 requirements).",
-             f"Baseline: `{report['BaselineCommit']}` (merged PR #32). Production behavior is unchanged.", "",
+             f"Baseline: `{report['BaselineCommit']}` (merged PR #32); remediation changes provider reconciliation and rejects ambiguous equal-capture revisions.", "",
              f"Executed: **{report['ExecutedTestCases']} passing NUnit cases**, including 13 new independent SQL/backup cases; no failures or skips.",
-             "These include broader fixture regressions; they are not 192 independent requirements.", "",
+             "These include broader fixture regressions; passing case counts do not equal independently qualified requirements.", "",
              "| Assessment | Requirements |", "|---|---:|"]
     lines.extend(f"| {key} | {value} |" for key, value in report["AssessmentCounts"].items())
-    lines += ["", "DBR-068 and DBR-069 now have retained per-case proof and are closed for their offline acceptance scope.",
+    lines += ["", "DBR-004, DBR-068 and DBR-069 now have retained per-case proof and are closed for their offline acceptance scope.",
               "The Lot 1 assessment and its historical gap register are preserved; current Lot 2 dispositions are in LOT2_INTEGRITY.json.", "",
+              "## Engineering remediation", "",
+              "46 additional NUnit acceptance cases cover configured numeric provider reconciliation, equal-capture ambiguity, the independently retained announced NYSE 2026 calendar, and a production-schema recovery corpus.",
+              "The operational recovery drill restored four domains, 166 tables and 73 rows plus external content with all byte/schema/content hashes, integrity checks and foreign keys verified. Its RPO/RTO budgets apply to the synthetic drill, not a production SLO.",
+              "DBR-018 remains partial pending independent numeric financial evidence. DBR-023/026 are partially qualified for one announced market/year. DBR-070 remains partial pending deployed-corpus and service-restart qualification. See LOT2_REMEDIATION.md for configuration and operation.", "",
               "## Independent SQL and negative controls", "",
               "- Three asset fixtures (SPY, QQQ, EWJ) retain one canonical row and ordered adjusted revisions 50/49/50, raw close 100; replay adds no revision.",
               "- A forced second journal-insert failure leaves neither the earlier peer canonical row nor its journal entry.",
@@ -135,7 +192,7 @@ def render_report(report):
             lines.append(f"| {row['Id']} — {row['Requirement']} | {owner} | {action} |")
     lines += ["", "## Evidence and reproduction", "",
               "LOT2_INTEGRITY.json binds every mapped method/parameter case, the source/test hashes and the three fresh NUnit XML files under evidence/lot2/.",
-              "192 cases = 85 certification + 94 selected integration + 13 selected unit cases. Filtered discovery totals are recorded separately.",
+              "238 cases = 131 certification + 94 selected integration + 13 selected unit cases. Filtered discovery totals are recorded separately.",
               "Local execution used NUnitLite because the local VSTest host cannot initialize its process diagnostics; normal adapter execution and coverage gates run in CI.", "",
               "```sh", "python3 -m unittest discover -s scripts/tests -v", "python3 scripts/verify-data-certification.py",
               "python3 scripts/verify-lot2-certification.py --check",

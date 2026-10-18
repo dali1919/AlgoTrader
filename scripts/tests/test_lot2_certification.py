@@ -31,6 +31,14 @@ class Lot2PolicyTests(unittest.TestCase):
         observed = {("Example", "Check"): [{"Result": "Passed"}, {"Result": "Passed"}]}
         self.assertEqual(assess_requirement(self.requirement("Partial"), observed)["Assessment"], "Partial")
 
+    def test_identity_metadata_gap_closes_only_after_every_mapped_case_passes(self):
+        row = self.requirement("Partial")
+        row["Id"] = "DBR-004"
+        observed = {("Example", "Check"): [{"Result": "Passed"}, {"Result": "Passed"}]}
+        self.assertEqual(assess_requirement(row, observed)["Assessment"], "VerifiedOffline")
+        self.assertEqual(assess_requirement(row, {})["Assessment"], "NotRun")
+        self.assertEqual(assess_requirement(row, {("Example", "Check"): [{"Result": "Passed"}]})["Assessment"], "NotRun")
+
     def test_empty_test_list_cannot_become_verified(self):
         requirement = self.requirement("Gap")
         requirement["Tests"] = []

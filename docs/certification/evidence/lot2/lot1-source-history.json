@@ -1,0 +1,8 @@
+{
+  "BaselineCommit": "404b79c37d588e0f3a23825a51cdb5bed71e968b",
+  "AssessmentScope": "HistoricalLot1Only",
+  "SourceArchives": {
+    "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs",
+    "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs"
+  }
+}

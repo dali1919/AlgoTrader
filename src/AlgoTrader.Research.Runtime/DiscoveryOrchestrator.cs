@@ -100,6 +100,8 @@ public sealed class DiscoveryOrchestrator(IResearchArchive archive, IDiscoveryRu
                 "Stored market data is incomplete or cannot be verified. Set AllowIncompleteCoverage only for exploratory runs.");
         }
 
+        var reconciliationPolicies = symbols.Where(symbol => configured[symbol].PriceReconciliation is not null)
+            .Order(StringComparer.Ordinal).ToDictionary(symbol => symbol, symbol => configured[symbol].PriceReconciliation!);
         return await RunAsync(
             new DiscoveryTrainRequest(market.ToArray(), request.Cutoff, request.Settings, request.MaximumDocuments),
             cancellationToken,
@@ -107,7 +109,10 @@ public sealed class DiscoveryOrchestrator(IResearchArchive archive, IDiscoveryRu
             calendarSnapshots.ToArray(),
             new StoredMarketInputSnapshot(request.MarketTemporalMode, knownBy, StoredMarketRevisionSelector.PolicyVersion,
                 selectedRevisions.OrderBy(row => row.Symbol, StringComparer.Ordinal).ThenBy(row => row.AvailableAtUtc).ToArray(),
-                symbols.Order(StringComparer.Ordinal).ToDictionary(symbol => symbol, symbol => configured[symbol].ProviderSymbols.Keys.ToArray())));
+                symbols.Order(StringComparer.Ordinal).ToDictionary(symbol => symbol, symbol => configured[symbol].ProviderSymbols.Keys.ToArray()))
+            {
+                ReconciliationPolicies = reconciliationPolicies.Count == 0 ? null : reconciliationPolicies
+            });
     }
 
     public async Task<DiscoveryTrainResponse> RunAsync(DiscoveryTrainRequest request, CancellationToken cancellationToken, MarketAssetCoverage[]? marketCoverage = null,

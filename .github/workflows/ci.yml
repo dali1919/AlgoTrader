@@ -38,6 +38,8 @@ jobs:
 
       - name: Run data certification acceptance
         run: dotnet test tests/Certification/AlgoTrader.Tests.DataCertification/AlgoTrader.Tests.DataCertification.csproj --configuration Release --no-build --results-directory TestResults/DataCertification --logger "trx;LogFileName=DataCertification.trx" --collect:"XPlat Code Coverage"
+      - name: Verify offline recovery against production-schema fixtures
+        run: python3 scripts/test-recovery-drill.py
       - name: Verify NUnit test discovery
         run: python3 scripts/verify-test-results.py
       - name: Verify actual host startup and restart offline
@@ -55,3 +57,11 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Publish recovery drill evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovery-drill-evidence
+          path: TestResults/RecoveryDrill/drill.json
+          if-no-files-found: error
+          retention-days: 14

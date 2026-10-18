@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.Tests.DataCertification.dll" fullname="/tmp/algotrader-nunit-runner/bin/Release/net8.0/AlgoTrader.Tests.DataCertification.dll" testcasecount="131" result="Failed" start-time="2026-10-18T17:37:10.1318958Z" end-time="2026-10-18T17:37:10.8611673Z" duration="0.729241" total="1" passed="0" failed="1" inconclusive="0" skipped="0" warnings="0" asserts="1" random-seed="1723123843">
+  <command-line><![CDATA[/tmp/algotrader-nunit-runner/bin/Release/net8.0/Runner.dll certification --workers=0 "--where=method == Select_PersistedProviderDisagreement_BlocksResearchWithoutErasingSourceEvidence" --result=artifacts/data-certification/lot2-fixes/api-red.nunit.xml]]></command-line>
+  <filter>
+    <method>Select_PersistedProviderDisagreement_BlocksResearchWithoutErasingSourceEvidence</method>
+  </filter>
+  <test-suite type="Assembly" id="1166" name="AlgoTrader.Tests.DataCertification.dll" fullname="/tmp/algotrader-nunit-runner/bin/Release/net8.0/AlgoTrader.Tests.DataCertification.dll" runstate="Runnable" testcasecount="131" result="Failed" site="Child" start-time="2026-10-18T17:37:10.1318958Z" end-time="2026-10-18T17:37:10.8611673Z" duration="0.729241" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+    <environment framework-version="3.14.0.0" clr-version="8.0.32" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/b1dc752b6e9b/AlgoTrader" machine-name="21dd1c42aa31" user="root" user-domain="21dd1c42aa31" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="NumberOfTestWorkers" value="0" />
+      <setting name="WorkDirectory" value="/workspace/scratch/b1dc752b6e9b/AlgoTrader" />
+    </settings>
+    <properties>
+      <property name="_PID" value="5" />
+      <property name="_APPDOMAIN" value="Runner" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="TestSuite" id="1167" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="131" result="Failed" site="Child" start-time="2026-10-18T17:37:10.1352509Z" end-time="2026-10-18T17:37:10.8611644Z" duration="0.725913" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1168" name="Tests" fullname="AlgoTrader.Tests" runstate="Runnable" testcasecount="131" result="Failed" site="Child" start-time="2026-10-18T17:37:10.1355247Z" end-time="2026-10-18T17:37:10.8611616Z" duration="0.725637" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1169" name="DataCertification" fullname="AlgoTrader.Tests.DataCertification" runstate="Runnable" testcasecount="131" result="Failed" site="Child" start-time="2026-10-18T17:37:10.1355347Z" end-time="2026-10-18T17:37:10.8611581Z" duration="0.725623" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1170" name="Tests" fullname="AlgoTrader.Tests.DataCertification.Tests" runstate="Runnable" testcasecount="131" result="Failed" site="Child" start-time="2026-10-18T17:37:10.1355367Z" end-time="2026-10-18T17:37:10.8611194Z" duration="0.725583" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1114" name="MarketReconciliationCertificationTests" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" testcasecount="38" result="Failed" site="Child" start-time="2026-10-18T17:37:10.1355385Z" end-time="2026-10-18T17:37:10.8608941Z" duration="0.725356" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+              <properties>
+                <property name="Category" value="DataCertification" />
+                <property name="Category" value="Offline" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1160" name="Select_PersistedProviderDisagreement_BlocksResearchWithoutErasingSourceEvidence" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_PersistedProviderDisagreement_BlocksResearchWithoutErasingSourceEvidence" methodname="Select_PersistedProviderDisagreement_BlocksResearchWithoutErasingSourceEvidence" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="1733794268" result="Failed" label="Error" start-time="2026-10-18T17:37:10.1370224Z" end-time="2026-10-18T17:37:10.8589098Z" duration="0.721939" asserts="1">
+                <failure>
+                  <message><![CDATA[System.IO.InvalidDataException : Provider price discrepancy between Primary and Backup exceeds the declared tolerance.]]></message>
+                  <stack-trace><![CDATA[   at AlgoTrader.HostV6.MarketPriceReconciliation.Compare(Double expected, Double actual, String referenceProvider, String provider, MarketPriceReconciliationPolicy policy) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Runtime/MarketPriceReconciliation.cs:line 60
+   at AlgoTrader.HostV6.MarketPriceReconciliation.ValidatePrices(NativeMarketObservation[] latest, MarketDataAsset asset) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Runtime/MarketPriceReconciliation.cs:line 39
+   at AlgoTrader.HostV6.StoredMarketRevisionSelector.<>c__DisplayClass1_0.<Select>b__3(IGrouping`2 group) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs:line 23
+   at System.Linq.Enumerable.SelectEnumerableIterator`2.ToArray()
+   at System.Linq.Buffer`1..ctor(IEnumerable`1 source)
+   at System.Linq.OrderedEnumerable`1.ToArray()
+   at AlgoTrader.HostV6.StoredMarketRevisionSelector.Select(NativeMarketObservation[] revisions, MarketDataAsset asset, DateTimeOffset cutoff, DateTimeOffset knownBy) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs:line 19
+   at AlgoTrader.HostV6.DiscoveryOrchestrator.RunFromStoredDataAsync(StoredDiscoveryTrainRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs:line 46
+   at AlgoTrader.Host.Controllers.DiscoveryController.RunFromStoredDataAsync(StoredDiscoveryTrainRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Endpoints/Controllers/DiscoveryController.cs:line 27
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_PersistedProviderDisagreement_BlocksResearchWithoutErasingSourceEvidence() in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 209
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_PersistedProviderDisagreement_BlocksResearchWithoutErasingSourceEvidence() in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 215
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at NUnit.Framework.Internal.ContextUtils.DoIsolated(ContextCallback callback, Object state)
+   at NUnit.Framework.Internal.ContextUtils.DoIsolated[T](Func`1 func)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.PerformWork()]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

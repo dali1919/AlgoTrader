@@ -3,19 +3,25 @@
 Verdict: **NotCertified**. Full Data Backtest-Ready certification remains blocked.
 
 Scope: campaigns A, B, C, H and I; DBR-001–026 and DBR-065–082 (44 P0 requirements).
-Baseline: `dfde5963352261094e062d8df61c18b10ece3a9e` (merged PR #32). Production behavior is unchanged.
+Baseline: `dfde5963352261094e062d8df61c18b10ece3a9e` (merged PR #32); remediation changes provider reconciliation and rejects ambiguous equal-capture revisions.
 
-Executed: **192 passing NUnit cases**, including 13 new independent SQL/backup cases; no failures or skips.
-These include broader fixture regressions; they are not 192 independent requirements.
+Executed: **238 passing NUnit cases**, including 13 new independent SQL/backup cases; no failures or skips.
+These include broader fixture regressions; passing case counts do not equal independently qualified requirements.
 
 | Assessment | Requirements |
 |---|---:|
-| Gap | 8 |
-| Partial | 3 |
-| VerifiedOffline | 33 |
+| Gap | 5 |
+| Partial | 5 |
+| VerifiedOffline | 34 |
 
-DBR-068 and DBR-069 now have retained per-case proof and are closed for their offline acceptance scope.
+DBR-004, DBR-068 and DBR-069 now have retained per-case proof and are closed for their offline acceptance scope.
 The Lot 1 assessment and its historical gap register are preserved; current Lot 2 dispositions are in LOT2_INTEGRITY.json.
+
+## Engineering remediation
+
+46 additional NUnit acceptance cases cover configured numeric provider reconciliation, equal-capture ambiguity, the independently retained announced NYSE 2026 calendar, and a production-schema recovery corpus.
+The operational recovery drill restored four domains, 166 tables and 73 rows plus external content with all byte/schema/content hashes, integrity checks and foreign keys verified. Its RPO/RTO budgets apply to the synthetic drill, not a production SLO.
+DBR-018 remains partial pending independent numeric financial evidence. DBR-023/026 are partially qualified for one announced market/year. DBR-070 remains partial pending deployed-corpus and service-restart qualification. See LOT2_REMEDIATION.md for configuration and operation.
 
 ## Independent SQL and negative controls
 
@@ -32,22 +38,21 @@ The injected invalid rows are negative oracle controls in disposable fixtures, n
 
 | Requirement | Owner | Required evidence/action |
 |---|---|---|
-| DBR-004 — Currency and venue identity validation | Quant data engineer | Qualify the stated oracle: Reject invalid or inconsistent identities rather than conflate instruments |
-| DBR-006 — Delisting and ticker reuse truth | Quant data engineer | Qualify the stated oracle: Match independently retained listing/delisting dates without conflating identities |
-| DBR-007 — Historical universe without survivorship bias | Quant data engineer | Qualify the stated oracle: Use constituents known at that date rather than today's survivor list |
-| DBR-015 — Split-adjustment financial truth | Quant researcher | Qualify the stated oracle: Remove mechanical split jumps while preserving the independently expected economic return |
-| DBR-016 — Dividend-adjustment financial truth | Quant researcher | Qualify the stated oracle: Match the declared dividend/reinvestment/FX convention within a documented tolerance |
-| DBR-017 — Corporate-action adjustment vintage eligibility | Quant researcher | Qualify the stated oracle: Exclude future-known adjustment factors and preserve prior adjusted versions |
-| DBR-018 — Cross-provider numeric price reconciliation | Quant researcher | Qualify the stated oracle: Explain or quarantine discrepancies beyond tolerance instead of selecting by priority alone |
-| DBR-023 — Real exchange timezone and DST oracle | Market data engineer | Qualify the stated oracle: Match every boundary and zone rule without a one-hour or date shift |
-| DBR-026 — Independent calendar source qualification | Market data engineer | Qualify the stated oracle: Prove reference completeness and provenance rather than treating synthetic fixtures as exchange truth |
-| DBR-070 — Operational backup and restore acceptance | Persistence engineer / QA | Qualify the stated oracle: Meet the declared RPO/RTO and reproduce all required immutable research inputs |
-| DBR-074 — Physical corruption root cause has operational evidence | Persistence engineer / QA | Qualify the stated oracle: Identify the cause or explicitly retain the unresolved incident and prove safe recovery boundaries |
+| DBR-006 — Delisting and ticker reuse truth | Quant data engineer | Retain independent listing/delisting and ticker-reuse histories for configured instruments and compare dated resolution. |
+| DBR-007 — Historical universe without survivorship bias | Quant data engineer | Retain dated membership/constituent references for the intended universe and verify historical additions/removals without survivorship bias. |
+| DBR-015 — Split-adjustment financial truth | Quant researcher | Retain independent split events and provider price captures; compare adjusted economic returns against the independent reference. |
+| DBR-016 — Dividend-adjustment financial truth | Quant researcher | Declare dividend/reinvestment/FX conventions, retain independent cash flows and prices, and compare within reviewed tolerances. |
+| DBR-017 — Corporate-action adjustment vintage eligibility | Quant researcher | Retain provider adjustment-factor publication/capture vintages and qualify strict historical eligibility on real actions. |
+| DBR-018 — Cross-provider numeric price reconciliation | Quant researcher | Configure reviewed per-asset PriceReconciliation tolerances and retain independent aligned numeric price references and discrepancy dispositions. |
+| DBR-023 — Real exchange timezone and DST oracle | Market data engineer | Extend the announced NYSE 2026 reference to all required venues/years and actual historical session/DST/half-day publications. |
+| DBR-026 — Independent calendar source qualification | Market data engineer | Qualify complete calendar source publications, revisions and capture dates for every configured research window. |
+| DBR-070 — Operational backup and restore acceptance | Persistence engineer / QA | Declare the deployed database/content inventory and approved RPO/RTO; drill a representative corpus with application startup and immutable-input verification. |
+| DBR-074 — Physical corruption root cause has operational evidence | Persistence engineer / QA | Preserve a real incident's original files, workload, host/storage-health logs; document the cause or explicitly unknown cause and verified recovery. |
 
 ## Evidence and reproduction
 
 LOT2_INTEGRITY.json binds every mapped method/parameter case, the source/test hashes and the three fresh NUnit XML files under evidence/lot2/.
-192 cases = 85 certification + 94 selected integration + 13 selected unit cases. Filtered discovery totals are recorded separately.
+238 cases = 131 certification + 94 selected integration + 13 selected unit cases. Filtered discovery totals are recorded separately.
 Local execution used NUnitLite because the local VSTest host cannot initialize its process diagnostics; normal adapter execution and coverage gates run in CI.
 
 ```sh
@@ -62,8 +67,8 @@ CI checks that committed reports reproduce exactly; it also reruns the normal un
 
 ## Qualification limits
 
-- No production financial corpus, independent corporate-action history or exchange publication was supplied.
-- Backup cases qualify committed SQLite WAL snapshots and migration counts, not RPO/RTO or a complete research corpus.
+- No production financial corpus or independent corporate-action history was supplied; the retained NYSE 2026 reference is an announced schedule only.
+- Recovery tooling and a production-schema fixture drill qualify hashes, logical contents and declared fixture budgets; deployed corpus completeness, production SLOs and application restart remain unqualified.
 - Corruption tests prove rejection/recovery boundaries, not the root cause of a real disk incident.
 - Fresh scoped results supplement the immutable Lot 1 baseline; partial external-truth requirements remain open.
 - Passing test cases are not the same as passing requirements; all 44 P0 requirements must be qualified.

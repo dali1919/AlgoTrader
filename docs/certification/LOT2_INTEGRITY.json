@@ -12,12 +12,11 @@
   "Verdict": "NotCertified",
   "FullDataBacktestReady": false,
   "AssessmentCounts": {
-    "Gap": 8,
-    "Partial": 3,
-    "VerifiedOffline": 33
+    "Gap": 5,
+    "Partial": 5,
+    "VerifiedOffline": 34
   },
   "P0Blockers": [
-    "DBR-004",
     "DBR-006",
     "DBR-007",
     "DBR-015",
@@ -29,13 +28,13 @@
     "DBR-070",
     "DBR-074"
   ],
-  "ExecutedTestCases": 192,
+  "ExecutedTestCases": 238,
   "Suites": [
     {
       "File": "docs/certification/evidence/lot2/certification.nunit.xml",
-      "Discovered": 85,
-      "Executed": 85,
-      "Passed": 85,
+      "Discovered": 131,
+      "Executed": 131,
+      "Passed": 131,
       "Runner": "NUnitLite 3.14.0 / .NET 8.0.32"
     },
     {
@@ -146,6 +145,1070 @@
       "Result": "Passed"
     }
   ],
+  "EngineeringCases": [
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+      "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
+      "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-03-06\",14,21)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+      "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
+      "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-03-09\",13,20)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+      "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
+      "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-10-30\",13,20)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+      "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
+      "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-11-02\",14,21)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+      "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
+      "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-11-27\",14,18)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+      "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
+      "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-12-24\",14,18)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+      "Method": "Validate_IndependentReference_HasCompleteYearAndRetainedPublisherFacts",
+      "Case": "Validate_IndependentReference_HasCompleteYearAndRetainedPublisherFacts",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "RunFromStoredDataAsync_ChangedTolerance_BindsPolicyToRetainedManifestAndInputHash",
+      "Case": "RunFromStoredDataAsync_ChangedTolerance_BindsPolicyToRetainedManifestAndInputHash",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_AdjustedPricesAgree_AcceptsMatchingExplicitConvention",
+      "Case": "Select_AdjustedPricesAgree_AcceptsMatchingExplicitConvention",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues",
+      "Case": "Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(\"missing\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues",
+      "Case": "Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(\"basis\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues",
+      "Case": "Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(\"value\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues",
+      "Case": "Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(\"nonfinite\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice",
+      "Case": "Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(False)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice",
+      "Case": "Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(True)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder",
+      "Case": "Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(False)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder",
+      "Case": "Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(True)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_FutureAndSupersededDisagreements_DoNotContaminateHistoricalReconciliation",
+      "Case": "Select_FutureAndSupersededDisagreements_DoNotContaminateHistoricalReconciliation",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_IdenticalEqualCaptureEvidence_UsesStableVersionId",
+      "Case": "Select_IdenticalEqualCaptureEvidence_UsesStableVersionId(False)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_IdenticalEqualCaptureEvidence_UsesStableVersionId",
+      "Case": "Select_IdenticalEqualCaptureEvidence_UsesStableVersionId(True)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts",
+      "Case": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(\"instrument\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts",
+      "Case": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(\"catalog\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts",
+      "Case": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(\"size\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts",
+      "Case": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(\"adjustment\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts",
+      "Case": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(\"missing-instrument\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts",
+      "Case": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(\"missing-catalog\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_InvalidRawPrice_RejectsUnreliableEvidence",
+      "Case": "Select_InvalidRawPrice_RejectsUnreliableEvidence(0)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_InvalidRawPrice_RejectsUnreliableEvidence",
+      "Case": "Select_InvalidRawPrice_RejectsUnreliableEvidence(-1)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_InvalidRawPrice_RejectsUnreliableEvidence",
+      "Case": "Select_InvalidRawPrice_RejectsUnreliableEvidence(double.NaN)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_InvalidRawPrice_RejectsUnreliableEvidence",
+      "Case": "Select_InvalidRawPrice_RejectsUnreliableEvidence(double.PositiveInfinity)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist",
+      "Case": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(double.NaN,0)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist",
+      "Case": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(double.PositiveInfinity,0)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist",
+      "Case": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(-1,0)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist",
+      "Case": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(0,double.NaN)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist",
+      "Case": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(0,double.PositiveInfinity)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist",
+      "Case": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(0,-1)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation",
+      "Case": "Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(False)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation",
+      "Case": "Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(True)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_PersistedProviderDisagreement_BlocksResearchWithoutErasingSourceEvidence",
+      "Case": "Select_PersistedProviderDisagreement_BlocksResearchWithoutErasingSourceEvidence",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority",
+      "Case": "Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority(0.0d,0.0d,100.0d)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority",
+      "Case": "Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority(0.0d,0.01d,101.0d)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority",
+      "Case": "Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority(1.0d,0.0d,101.0d)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority",
+      "Case": "Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority(0.5d,0.005d,101.0d)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "Select_UnconfiguredProvider_CannotEnterDeclaredReconciliation",
+      "Case": "Select_UnconfiguredProvider_CannotEnterDeclaredReconciliation",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+      "Method": "ToMarketDataAsset_ConfiguredTolerance_PreservesPolicyAndLegacyJsonShape",
+      "Case": "ToMarketDataAsset_ConfiguredTolerance_PreservesPolicyAndLegacyJsonShape",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.RecoveryCorpusCertificationTests",
+      "Method": "InitializeAsync_ProductionSchemaAndImmutableFixtures_EmitReproducibleRecoveryCorpus",
+      "Case": "InitializeAsync_ProductionSchemaAndImmutableFixtures_EmitReproducibleRecoveryCorpus",
+      "Result": "Passed"
+    }
+  ],
+  "RecoveryDrill": {
+    "Scope": "Synthetic production-schema recovery drill; not operational corpus qualification",
+    "FixtureBudgetsOnly": true,
+    "Recovery": {
+      "Accepted": true,
+      "BackupCapturedAtUtc": "2026-10-18T17:44:38.515078+00:00",
+      "RecoveryTimeUtc": "2026-10-18T17:44:38.576551+00:00",
+      "DataLossSeconds": 0.061473,
+      "RestoreDurationSeconds": 0.020504764999714098,
+      "MaximumDataLossSeconds": 900.0,
+      "MaximumRestoreDurationSeconds": 60.0,
+      "BackupManifestSha256": "332631e2384ef76e44cb05a065a484ba5fb1b25da1e30d939b47cda1b402a1a2",
+      "Scope": "Declared database and external content files only"
+    },
+    "Databases": {
+      "Equity": {
+        "File": "databases/Equity.db",
+        "Integrity": "Passed",
+        "ForeignKeyViolations": 0,
+        "SchemaSha256": "6dd366fffdd8068d190007353b8eb5a6aa2d55f803c198571abb69fbdbe6a133",
+        "Tables": {
+          "agent_input_manifests": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "agent_result_dependencies": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "agent_results": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "agent_runs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "analysis_workflows": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "archive_progress": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "commoncrawl_captures": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "crawl_extraction_work": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "data_model_migrations": {
+            "Rows": 12,
+            "ContentSha256": "545fcd08bdfca2d7586ae05d9e716c7012a1656802eccabb336374ba74748fc7"
+          },
+          "document_attempt_results": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_capture_payload_refs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_content_payloads": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_current_extraction_refs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_attempts": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_manifest_seals": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_manifests": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_pages": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_versions": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_fetch_captures": {
+            "Rows": 1,
+            "ContentSha256": "8a52c975d16ae7ea491bbee01eab36bef4b387af502b339f78fe7461ad7430f3"
+          },
+          "document_ingestion_captures": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_items": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_outcomes": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_outputs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_run_results": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_runs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_raw_blobs": {
+            "Rows": 1,
+            "ContentSha256": "1646cd779fcd4b1527b13b7e02e2b6d727fff267f06f9654ae3ff19d3efcfb04"
+          },
+          "document_raw_payloads": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_snapshots": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "equity_fact_values": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "equity_filing_versions": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "historical_document_assets": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "historical_document_ingestion_errors": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "historical_document_versions": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "historical_documents": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "legacy_document_version_provenance": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "specialist_database_identity": {
+            "Rows": 1,
+            "ContentSha256": "068163ec14b937710e6e9d0397d87fa5cbf52432a96d64d8670d03888e5432f7"
+          },
+          "sqlite_sequence": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "Macro": {
+        "File": "databases/Macro.db",
+        "Integrity": "Passed",
+        "ForeignKeyViolations": 0,
+        "SchemaSha256": "c973c1fa82d7f41150bed35b02c2ee852f0ea57e0e17eb5cf701b2672be058fc",
+        "Tables": {
+          "agent_input_manifests": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "agent_result_dependencies": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "agent_results": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "agent_runs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "analysis_workflows": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "archive_progress": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "commoncrawl_captures": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "crawl_extraction_work": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "data_model_migrations": {
+            "Rows": 12,
+            "ContentSha256": "124f03b041efb443fb9c565295be9edbb2551f03faad29cbc1b311014562c131"
+          },
+          "document_attempt_results": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_capture_payload_refs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_content_payloads": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_current_extraction_refs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_attempts": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_manifest_seals": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_manifests": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_pages": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_versions": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_fetch_captures": {
+            "Rows": 1,
+            "ContentSha256": "856c3c7df69d324a9e4727a3bcb7ffb51f4e1a550f374f9c19e14b4cd2d7750f"
+          },
+          "document_ingestion_captures": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_items": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_outcomes": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_outputs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_run_results": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_runs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_raw_blobs": {
+            "Rows": 1,
+            "ContentSha256": "185831b6f9f5c63a401709bdac9ad53ca22421b1eab63a892a6933b8d5280f45"
+          },
+          "document_raw_payloads": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_snapshots": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "historical_document_assets": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "historical_document_ingestion_errors": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "historical_document_versions": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "historical_documents": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "legacy_document_version_provenance": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "macro_source_versions": {
+            "Rows": 2,
+            "ContentSha256": "58a4ec3b553cdac421548b4bf70345c088703dadfa12c659098de885f729606a"
+          },
+          "specialist_database_identity": {
+            "Rows": 1,
+            "ContentSha256": "9c707d6ffb34bd0f7ff5c863068bf4157cfc6c389d78af21f4855cdb5283bee2"
+          },
+          "sqlite_sequence": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "News": {
+        "File": "databases/News.db",
+        "Integrity": "Passed",
+        "ForeignKeyViolations": 0,
+        "SchemaSha256": "6770f42ad3d789e11b38ce883712d9a98fd3539f88d2501a5e0b4a6a944ea29a",
+        "Tables": {
+          "agent_input_manifests": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "agent_result_dependencies": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "agent_results": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "agent_runs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "analysis_workflows": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "archive_progress": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "commoncrawl_captures": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "crawl_extraction_work": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "data_model_migrations": {
+            "Rows": 13,
+            "ContentSha256": "e109f0e625dda295bdeea9fa82308e6630d2bdb50f102aaa15a981a69b621c96"
+          },
+          "document_attempt_results": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_capture_payload_refs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_content_payloads": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_current_extraction_refs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_attempts": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_manifest_seals": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_manifests": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_pages": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_versions": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_fetch_captures": {
+            "Rows": 1,
+            "ContentSha256": "fff8ca00f126a6c1fd8ac27b8fbeed6463b75b3586ce49e84a5acb78db9d28eb"
+          },
+          "document_ingestion_captures": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_items": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_outcomes": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_outputs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_run_results": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_runs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_raw_blobs": {
+            "Rows": 1,
+            "ContentSha256": "04dbef943e2de620f9bda6fb3d0e8cb6c623a72faa9bf4f4e16644e705dcbcaf"
+          },
+          "document_raw_payloads": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_snapshots": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "historical_document_assets": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "historical_document_ingestion_errors": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "historical_document_versions": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "historical_documents": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "legacy_document_version_provenance": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "news_article_document_links": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "news_article_refs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "news_event_article_links": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "news_event_versions": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "news_model_claims": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "news_model_outputs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "specialist_database_identity": {
+            "Rows": 1,
+            "ContentSha256": "2a4e266fb5a792ceae5678541ba0a541dac26f6ac5788eaa79e581fa78ab3a4a"
+          },
+          "sqlite_sequence": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "Risk": {
+        "File": "databases/Risk.db",
+        "Integrity": "Passed",
+        "ForeignKeyViolations": 0,
+        "SchemaSha256": "8425acb37a0a1292adc3c7bdb0b31c4fbf523999125e626b23f05b3da95630cd",
+        "Tables": {
+          "Instruments": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "MarketBars": {
+            "Rows": 1,
+            "ContentSha256": "c3b3c60bad4dbdbee18a6eb443e0b5a859f2ec1c356d2f551f599eb7e1b58199"
+          },
+          "Orders": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "Outbox": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "StrategyRuns": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "agent_input_manifests": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "agent_result_dependencies": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "agent_results": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "agent_runs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "analysis_workflows": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "archive_progress": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "catalog_instruments": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "catalog_provider_mappings": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "catalog_research_assets": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "catalog_research_bindings": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "catalog_universe_memberships": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "commoncrawl_captures": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "crawl_extraction_work": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "data_model_migrations": {
+            "Rows": 18,
+            "ContentSha256": "08a7f7792b57774dc593d0b97f859f29eaca9f4b408a932f886f7d1d0b110941"
+          },
+          "document_attempt_results": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_capture_payload_refs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_content_payloads": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_current_extraction_refs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_attempts": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_manifest_seals": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_manifests": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_pages": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_extraction_versions": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_fetch_captures": {
+            "Rows": 1,
+            "ContentSha256": "c22e0313a134f60aec251592b9d620e6fb443805178489c4b58317142def9fb3"
+          },
+          "document_ingestion_captures": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_items": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_outcomes": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_outputs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_run_results": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_ingestion_runs": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_raw_blobs": {
+            "Rows": 1,
+            "ContentSha256": "0351222984e44af7ba28f2841b5c55704c61b4e5eafa589c362b0d059e06de66"
+          },
+          "document_raw_payloads": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "document_snapshots": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "historical_document_assets": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "historical_document_ingestion_errors": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "historical_document_versions": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "historical_documents": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "instrument_catalog_versions": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "legacy_document_version_provenance": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "market_bar_quarantine": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "market_bar_revisions": {
+            "Rows": 2,
+            "ContentSha256": "c03a47be10efbd105a24986606f7672c408a191d313160a0670f19074a513fc9"
+          },
+          "market_history_probes": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "risk_feature_versions": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "specialist_database_identity": {
+            "Rows": 1,
+            "ContentSha256": "1555de7fcca7e21cc3e05ec491560f0b2fd5de6aee7e4afbdf51ebd8b4893855"
+          },
+          "sqlite_sequence": {
+            "Rows": 1,
+            "ContentSha256": "af3a7b4907e2f95c496f9de8262cc098657abd57e3ce60388d422f8892557312"
+          },
+          "trading_calendar_days": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "trading_calendar_versions": {
+            "Rows": 0,
+            "ContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    "Files": {
+      "content/documents/fixture.txt": {
+        "Sha256": "2f63b4aefc40109c4883fea28f0f62061b15ccee70c4952f5c606882ac51e673",
+        "Bytes": 43
+      },
+      "databases/Equity.db": {
+        "Sha256": "1b42258b8a00e21045bb6a9a13daf1cd955d3a1f4cdbd9df8650d915f4cb798b",
+        "Bytes": 368640
+      },
+      "databases/Macro.db": {
+        "Sha256": "00236af452ec7957ac8bb95548b29cff51dda5f43fb098738cf7bb67c2e102fc",
+        "Bytes": 360448
+      },
+      "databases/News.db": {
+        "Sha256": "91fc4e5100bca37ee805b73ce80cf675afe026b7ada49633739be7c8b500cc6a",
+        "Bytes": 409600
+      },
+      "databases/Risk.db": {
+        "Sha256": "e64f8995832bf2662562c8e80a1a3c4c9831d223b00f30c7a2198124d38eee8c",
+        "Bytes": 532480
+      }
+    },
+    "SourceHashes": {
+      "scripts/sqlite_recovery.py": "6ece96048b7587984ed1fe12ec8e487240503fddd2baf4b09b0940f2b974bc78",
+      "scripts/test-recovery-drill.py": "c13b8e2ef9b1b7b3bec805a6a93cb725a66422005711851f4b578661ab763e70",
+      "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/RecoveryCorpusCertificationTests.cs": "9483d7ab63ef91a7e1d3fdbda698ed3a3a50b72cf9ba8822cbe91723ff96820a"
+    }
+  },
   "Requirements": [
     {
       "Id": "DBR-001",
@@ -236,7 +1299,7 @@
       "Requirement": "Currency and venue identity validation",
       "Oracle": "Reject invalid or inconsistent identities rather than conflate instruments",
       "Lot1Assessment": "Partial",
-      "Assessment": "Partial",
+      "Assessment": "VerifiedOffline",
       "Evidence": [
         {
           "File": "docs/certification/evidence/lot2/integration.nunit.xml",
@@ -296,12 +1359,12 @@
         }
       ],
       "Scope": "SyntheticOfflineContract",
-      "ReleaseBlocking": true,
-      "OwnerRole": "Quant data engineer",
-      "NextAction": "Qualify the stated oracle: Reject invalid or inconsistent identities rather than conflate instruments",
-      "ClosureCriteria": "Reject invalid or inconsistent identities rather than conflate instruments",
+      "ReleaseBlocking": false,
+      "OwnerRole": null,
+      "NextAction": "Retain evidence and rerun on relevant changes.",
+      "ClosureCriteria": null,
       "HistoricalLot1GapId": "GAP-DBR-004",
-      "Disposition": "StillOpen"
+      "Disposition": "ClosedInLot2"
     },
     {
       "Id": "DBR-005",
@@ -340,7 +1403,7 @@
       "Scope": "SyntheticOfflineContract",
       "ReleaseBlocking": true,
       "OwnerRole": "Quant data engineer",
-      "NextAction": "Qualify the stated oracle: Match independently retained listing/delisting dates without conflating identities",
+      "NextAction": "Retain independent listing/delisting and ticker-reuse histories for configured instruments and compare dated resolution.",
       "ClosureCriteria": "Match independently retained listing/delisting dates without conflating identities",
       "HistoricalLot1GapId": "GAP-DBR-006",
       "Disposition": "StillOpen"
@@ -357,7 +1420,7 @@
       "Scope": "SyntheticOfflineContract",
       "ReleaseBlocking": true,
       "OwnerRole": "Quant data engineer",
-      "NextAction": "Qualify the stated oracle: Use constituents known at that date rather than today's survivor list",
+      "NextAction": "Retain dated membership/constituent references for the intended universe and verify historical additions/removals without survivorship bias.",
       "ClosureCriteria": "Use constituents known at that date rather than today's survivor list",
       "HistoricalLot1GapId": "GAP-DBR-007",
       "Disposition": "StillOpen"
@@ -654,7 +1717,7 @@
       "Scope": "SyntheticOfflineContract",
       "ReleaseBlocking": true,
       "OwnerRole": "Quant researcher",
-      "NextAction": "Qualify the stated oracle: Remove mechanical split jumps while preserving the independently expected economic return",
+      "NextAction": "Retain independent split events and provider price captures; compare adjusted economic returns against the independent reference.",
       "ClosureCriteria": "Remove mechanical split jumps while preserving the independently expected economic return",
       "HistoricalLot1GapId": "GAP-DBR-015",
       "Disposition": "StillOpen"
@@ -671,7 +1734,7 @@
       "Scope": "SyntheticOfflineContract",
       "ReleaseBlocking": true,
       "OwnerRole": "Quant researcher",
-      "NextAction": "Qualify the stated oracle: Match the declared dividend/reinvestment/FX convention within a documented tolerance",
+      "NextAction": "Declare dividend/reinvestment/FX conventions, retain independent cash flows and prices, and compare within reviewed tolerances.",
       "ClosureCriteria": "Match the declared dividend/reinvestment/FX convention within a documented tolerance",
       "HistoricalLot1GapId": "GAP-DBR-016",
       "Disposition": "StillOpen"
@@ -696,7 +1759,7 @@
       "Scope": "SyntheticOfflineContract",
       "ReleaseBlocking": true,
       "OwnerRole": "Quant researcher",
-      "NextAction": "Qualify the stated oracle: Exclude future-known adjustment factors and preserve prior adjusted versions",
+      "NextAction": "Retain provider adjustment-factor publication/capture vintages and qualify strict historical eligibility on real actions.",
       "ClosureCriteria": "Exclude future-known adjustment factors and preserve prior adjusted versions",
       "HistoricalLot1GapId": "GAP-DBR-017",
       "Disposition": "StillOpen"
@@ -716,12 +1779,278 @@
           "Method": "Select_ProviderConflict_UsesConfiguredPriorityBeforeRecency",
           "Case": "Select_ProviderConflict_UsesConfiguredPriorityBeforeRecency",
           "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "RunFromStoredDataAsync_ChangedTolerance_BindsPolicyToRetainedManifestAndInputHash",
+          "Case": "RunFromStoredDataAsync_ChangedTolerance_BindsPolicyToRetainedManifestAndInputHash",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_AdjustedPricesAgree_AcceptsMatchingExplicitConvention",
+          "Case": "Select_AdjustedPricesAgree_AcceptsMatchingExplicitConvention",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues",
+          "Case": "Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(\"missing\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues",
+          "Case": "Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(\"basis\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues",
+          "Case": "Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(\"value\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues",
+          "Case": "Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(\"nonfinite\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice",
+          "Case": "Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(False)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice",
+          "Case": "Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(True)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder",
+          "Case": "Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(False)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder",
+          "Case": "Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(True)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_FutureAndSupersededDisagreements_DoNotContaminateHistoricalReconciliation",
+          "Case": "Select_FutureAndSupersededDisagreements_DoNotContaminateHistoricalReconciliation",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_IdenticalEqualCaptureEvidence_UsesStableVersionId",
+          "Case": "Select_IdenticalEqualCaptureEvidence_UsesStableVersionId(False)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_IdenticalEqualCaptureEvidence_UsesStableVersionId",
+          "Case": "Select_IdenticalEqualCaptureEvidence_UsesStableVersionId(True)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts",
+          "Case": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(\"instrument\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts",
+          "Case": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(\"catalog\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts",
+          "Case": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(\"size\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts",
+          "Case": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(\"adjustment\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts",
+          "Case": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(\"missing-instrument\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts",
+          "Case": "Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(\"missing-catalog\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_InvalidRawPrice_RejectsUnreliableEvidence",
+          "Case": "Select_InvalidRawPrice_RejectsUnreliableEvidence(0)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_InvalidRawPrice_RejectsUnreliableEvidence",
+          "Case": "Select_InvalidRawPrice_RejectsUnreliableEvidence(-1)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_InvalidRawPrice_RejectsUnreliableEvidence",
+          "Case": "Select_InvalidRawPrice_RejectsUnreliableEvidence(double.NaN)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_InvalidRawPrice_RejectsUnreliableEvidence",
+          "Case": "Select_InvalidRawPrice_RejectsUnreliableEvidence(double.PositiveInfinity)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist",
+          "Case": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(double.NaN,0)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist",
+          "Case": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(double.PositiveInfinity,0)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist",
+          "Case": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(-1,0)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist",
+          "Case": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(0,double.NaN)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist",
+          "Case": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(0,double.PositiveInfinity)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist",
+          "Case": "Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(0,-1)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation",
+          "Case": "Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(False)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation",
+          "Case": "Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(True)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_PersistedProviderDisagreement_BlocksResearchWithoutErasingSourceEvidence",
+          "Case": "Select_PersistedProviderDisagreement_BlocksResearchWithoutErasingSourceEvidence",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority",
+          "Case": "Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority(0.0d,0.0d,100.0d)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority",
+          "Case": "Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority(0.0d,0.01d,101.0d)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority",
+          "Case": "Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority(1.0d,0.0d,101.0d)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority",
+          "Case": "Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority(0.5d,0.005d,101.0d)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "Select_UnconfiguredProvider_CannotEnterDeclaredReconciliation",
+          "Case": "Select_UnconfiguredProvider_CannotEnterDeclaredReconciliation",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests",
+          "Method": "ToMarketDataAsset_ConfiguredTolerance_PreservesPolicyAndLegacyJsonShape",
+          "Case": "ToMarketDataAsset_ConfiguredTolerance_PreservesPolicyAndLegacyJsonShape",
+          "Result": "Passed"
         }
       ],
       "Scope": "SyntheticOfflineContract",
       "ReleaseBlocking": true,
       "OwnerRole": "Quant researcher",
-      "NextAction": "Qualify the stated oracle: Explain or quarantine discrepancies beyond tolerance instead of selecting by priority alone",
+      "NextAction": "Configure reviewed per-asset PriceReconciliation tolerances and retain independent aligned numeric price references and discrepancy dispositions.",
       "ClosureCriteria": "Explain or quarantine discrepancies beyond tolerance instead of selecting by priority alone",
       "HistoricalLot1GapId": "GAP-DBR-018",
       "Disposition": "StillOpen"
@@ -861,12 +2190,62 @@
       "Requirement": "Real exchange timezone and DST oracle",
       "Oracle": "Match every boundary and zone rule without a one-hour or date shift",
       "Lot1Assessment": "Gap",
-      "Assessment": "Gap",
-      "Evidence": [],
-      "Scope": "SyntheticOfflineContract",
+      "Assessment": "Partial",
+      "Evidence": [
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
+          "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-03-06\",14,21)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
+          "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-03-09\",13,20)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
+          "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-10-30\",13,20)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
+          "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-11-02\",14,21)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
+          "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-11-27\",14,18)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
+          "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-12-24\",14,18)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "Validate_IndependentReference_HasCompleteYearAndRetainedPublisherFacts",
+          "Case": "Validate_IndependentReference_HasCompleteYearAndRetainedPublisherFacts",
+          "Result": "Passed"
+        }
+      ],
+      "Scope": "AnnouncedNYSECoreSchedule2026Only",
       "ReleaseBlocking": true,
       "OwnerRole": "Market data engineer",
-      "NextAction": "Qualify the stated oracle: Match every boundary and zone rule without a one-hour or date shift",
+      "NextAction": "Extend the announced NYSE 2026 reference to all required venues/years and actual historical session/DST/half-day publications.",
       "ClosureCriteria": "Match every boundary and zone rule without a one-hour or date shift",
       "HistoricalLot1GapId": "GAP-DBR-023",
       "Disposition": "StillOpen"
@@ -935,12 +2314,62 @@
       "Requirement": "Independent calendar source qualification",
       "Oracle": "Prove reference completeness and provenance rather than treating synthetic fixtures as exchange truth",
       "Lot1Assessment": "Gap",
-      "Assessment": "Gap",
-      "Evidence": [],
-      "Scope": "SyntheticOfflineContract",
+      "Assessment": "Partial",
+      "Evidence": [
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
+          "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-03-06\",14,21)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
+          "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-03-09\",13,20)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
+          "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-10-30\",13,20)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
+          "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-11-02\",14,21)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
+          "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-11-27\",14,18)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
+          "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-12-24\",14,18)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "Validate_IndependentReference_HasCompleteYearAndRetainedPublisherFacts",
+          "Case": "Validate_IndependentReference_HasCompleteYearAndRetainedPublisherFacts",
+          "Result": "Passed"
+        }
+      ],
+      "Scope": "AnnouncedNYSECoreSchedule2026Only",
       "ReleaseBlocking": true,
       "OwnerRole": "Market data engineer",
-      "NextAction": "Qualify the stated oracle: Prove reference completeness and provenance rather than treating synthetic fixtures as exchange truth",
+      "NextAction": "Qualify complete calendar source publications, revisions and capture dates for every configured research window.",
       "ClosureCriteria": "Prove reference completeness and provenance rather than treating synthetic fixtures as exchange truth",
       "HistoricalLot1GapId": "GAP-DBR-026",
       "Disposition": "StillOpen"
@@ -1133,12 +2562,20 @@
       "Requirement": "Operational backup and restore acceptance",
       "Oracle": "Meet the declared RPO/RTO and reproduce all required immutable research inputs",
       "Lot1Assessment": "Gap",
-      "Assessment": "Gap",
-      "Evidence": [],
-      "Scope": "SyntheticOfflineContract",
+      "Assessment": "Partial",
+      "Evidence": [
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.RecoveryCorpusCertificationTests",
+          "Method": "InitializeAsync_ProductionSchemaAndImmutableFixtures_EmitReproducibleRecoveryCorpus",
+          "Case": "InitializeAsync_ProductionSchemaAndImmutableFixtures_EmitReproducibleRecoveryCorpus",
+          "Result": "Passed"
+        }
+      ],
+      "Scope": "SyntheticProductionSchemaRecoveryDrill",
       "ReleaseBlocking": true,
       "OwnerRole": "Persistence engineer / QA",
-      "NextAction": "Qualify the stated oracle: Meet the declared RPO/RTO and reproduce all required immutable research inputs",
+      "NextAction": "Declare the deployed database/content inventory and approved RPO/RTO; drill a representative corpus with application startup and immutable-input verification.",
       "ClosureCriteria": "Meet the declared RPO/RTO and reproduce all required immutable research inputs",
       "HistoricalLot1GapId": "GAP-DBR-070",
       "Disposition": "StillOpen"
@@ -1230,7 +2667,7 @@
       "Scope": "SyntheticOfflineContract",
       "ReleaseBlocking": true,
       "OwnerRole": "Persistence engineer / QA",
-      "NextAction": "Qualify the stated oracle: Identify the cause or explicitly retain the unresolved incident and prove safe recovery boundaries",
+      "NextAction": "Preserve a real incident's original files, workload, host/storage-health logs; document the cause or explicitly unknown cause and verified recovery.",
       "ClosureCriteria": "Identify the cause or explicitly retain the unresolved incident and prove safe recovery boundaries",
       "HistoricalLot1GapId": "GAP-DBR-074",
       "Disposition": "StillOpen"
@@ -1466,18 +2903,43 @@
   ],
   "FileHashes": {
     "docs/certification/LOT1_GAPS.json": "bff929274b5e1d56831a450c5b80b8a38715b046b21b736d7dcdbf4893370e72",
-    "docs/certification/evidence/lot2/certification.nunit.xml": "4c92420af86567c34a4f60361a775cdab4871c5ac7c31fbac58ed798f0b88d70",
-    "docs/certification/evidence/lot2/integration.nunit.xml": "0f325e696cfd9b91725a3d4b1bce916c86f260ea432a1c21ae5bcfdbb961c8f8",
+    "docs/certification/LOT2_REMEDIATION.md": "b4ebe5b4c180c0b43432b3cc9685455e3b05545832f929345e724641dead8660",
+    "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs": "4a80d68fca3da199f9f5e350121b7a897f4e6bc1e2989f8be77d38c6cc5661f3",
+    "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs": "9b80ce335efd930ce9f7152f04d5e6239fec7eb9df3b8134722c36896f5e0c9a",
+    "docs/certification/evidence/lot2/certification.nunit.xml": "2b363faafdc303750c6a286e169cbdb1bfbb4ee4985ab91214770163bd18ce4c",
+    "docs/certification/evidence/lot2/integration.nunit.xml": "12aa07a86042bd72159802bb87574dfc557179a2d01f3c39ceae563edb8cde79",
+    "docs/certification/evidence/lot2/lot1-source-history.json": "9a9fe40696956694378aa725ca54630e9e1ec9c7fec680886b581501947da45e",
     "docs/certification/evidence/lot2/policy-red.log": "96f77697dde1a6efa2c854f518ba33e47059e8b933f691086327e2309e1ff614",
     "docs/certification/evidence/lot2/python-green.log": "43a9609c5b9ba99fa492b9208fa6757e3d8c0c14b90e508fd81bf267eb02df1b",
-    "docs/certification/evidence/lot2/unit.nunit.xml": "630e3e1fe0d98139b752261235d40313ce6de817ff25fed52035e0617b04a2a5",
-    "scripts/lot2_certification.py": "93ab48e16679d5c3b81a6d38f05f3b7e19c2447f1c04e0f661fd5acd78436fc8",
-    "scripts/tests/test_lot2_certification.py": "8d494d2a9a7bea82141a3e1c3b95469e368976d6640610c0acc7567562604655",
+    "docs/certification/evidence/lot2/remediation/api-red.log": "2d01e53f93b00a3c2f75792126d0628dead79b61d7d5ef6183db2d7e00eb4c24",
+    "docs/certification/evidence/lot2/remediation/api-red.nunit.xml": "9a2eeff953d0ebe91bada59ce89cb08a0a53d9c30f5263f7300bae8e3d2571d0",
+    "docs/certification/evidence/lot2/remediation/baseline-red.log": "d676e2883700b10e2deedcd8070e8c7d58cf5cc65790d1fb989eb780845d6e07",
+    "docs/certification/evidence/lot2/remediation/manifest-red.log": "267a71ef0e8ea3c2d49b042a71bf00f2bad328fe0f9380a47bbc63f1394568c9",
+    "docs/certification/evidence/lot2/remediation/manifest-red.nunit.xml": "b38c4f235d95d8f52fc8d85538482260e42c9af22090a3947f6e6986803cc9d3",
+    "docs/certification/evidence/lot2/remediation/market-red.log": "6f810b804381bd5366778c7c3d0b5f94183a8ce01c4a9c4078a7402abd23d522",
+    "docs/certification/evidence/lot2/remediation/market-red.nunit.xml": "ed6e7c3a77ddf20945d3f2158f38a36b9ee5c3afdbdb8b3b9fe44966cc591f60",
+    "docs/certification/evidence/lot2/remediation/policy-red.log": "f4838f9e03d32febc1f6ab049ec052dc9620d5d684ca148c2a6ac3eee131ec96",
+    "docs/certification/evidence/lot2/remediation/python-green.log": "3158a1e8670ecf0be26f9abf6a8dd6cbba0eb96c47d6b42b59fceb109a2a4ae3",
+    "docs/certification/evidence/lot2/remediation/recovery-drill.json": "b4ccaecad7ddbd31662e55a04a01dae16dbc0049a8cefc8aafe12e382964e042",
+    "docs/certification/evidence/lot2/remediation/recovery-red.log": "301d90f3d0a29de488c0c846b41fb61123a0a7de7178735e4da6438b50bb3aa3",
+    "docs/certification/evidence/lot2/unit.nunit.xml": "a773a7d2ebcdb1d3038e96bceaab4a7fc2569dc7b206647ad19af9719079038c",
+    "scripts/certification_catalog.py": "652a0ca8824bf1f928cfb087664fd1ae0e194987c4c1cae9856fd632aaacafb8",
+    "scripts/lot2_certification.py": "310f24a32bcf28df3490116eca108b4384749b75727d6f794c28c0f8d3609793",
+    "scripts/manage-sqlite-recovery.py": "ed2179911c5aebce80aa2285e3f099d169608448ee863e7551c56e4f276f1370",
+    "scripts/sqlite_recovery.py": "6ece96048b7587984ed1fe12ec8e487240503fddd2baf4b09b0940f2b974bc78",
+    "scripts/test-recovery-drill.py": "c13b8e2ef9b1b7b3bec805a6a93cb725a66422005711851f4b578661ab763e70",
+    "scripts/tests/test_historical_source_bindings.py": "9e7aa8ee406a086d3f98eeabbf76022e56458e928f5079d878987c8cc054939d",
+    "scripts/tests/test_lot2_certification.py": "9874e2fac6584aa683946b05876575363e06c999f9d1f4b1e29e587c455d8717",
+    "scripts/tests/test_sqlite_recovery.py": "cecb70643743a29e6e925d58c62e9779e0e8fafa8b29e42d75017d35e019e0f5",
     "scripts/verify-lot2-certification.py": "0c32af647357a75ca20bc38cc548253b70521bd61962e81d33bd71eb495157ec",
     "src/AlgoTrader.Application/InstrumentCatalogFactory.cs": "8c1cde89f3ec23aa6584089622d5eed2ab287c018bed3669afe31ac721644505",
     "src/AlgoTrader.Application/MarketBarInput.cs": "561b965f5aabdaf7f60e362c503463c9e40754b1d76d09024e51e5facc0e6b6a",
+    "src/AlgoTrader.Application/MarketDataAsset.cs": "87391f1ec95eef2bf6afb9cf6830b8ebcbe4da5162e0766e3f76e5037d20bc6f",
     "src/AlgoTrader.Domain/InstrumentCatalog.cs": "ba8e1a1900e5f9f326e3ee156c6756afc63dfe8549dfecfbc875825a13564a31",
+    "src/AlgoTrader.Domain/MarketPriceReconciliationPolicy.cs": "f8ebd14cb183269a9e5d4f9aec8ea54d13870fe8fa48e54c757ee8e223986079",
     "src/AlgoTrader.Domain/TradingCalendarIntegrity.cs": "0a977c21f1739ffbc62d6b2a13773325576972a1e3cd1c144e090b215963db83",
+    "src/AlgoTrader.Hosting.Contracts/DataHubAssetOptions.cs": "9f97eae0240e097d8bac8cf1207bbc1c20e7f5759d434bf3d51744ed9c114ff7",
+    "src/AlgoTrader.Hosting.Contracts/StoredMarketInputSnapshot.cs": "2225d5cdf9bf4bb6d425452b6d56f4ccf175c262288a83db718de1c2a6a834d5",
     "src/AlgoTrader.MarketData/MarketCoverageEvaluator.cs": "9ed056671a753fddc053af05336e3a2a2c66c87c561ffb81a88642afcc8d14b8",
     "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs": "c3adedb98ffff8397f0db2807afc4af8aed9f77b7b7dc2eb99c56a2adc4fdbaa",
     "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs": "6f6c4ab7193d858fc7fee15b2ad37e98ca91e08d168203589543f8626a2f5c9e",
@@ -1490,13 +2952,22 @@
     "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDocumentIngestionStore.cs": "8415ad9a4cb2df1b087d5fe526cf36df6a0e0220b67dae4b17028ec6d0c74c3a",
     "src/AlgoTrader.Persistence.Sqlite/SqliteDatabaseIntegrity.cs": "233f2a61623d484200107ddd665553d663be109fc0298a25e427754204487736",
     "src/AlgoTrader.Persistence.Sqlite/SqliteSpecialistPersistenceProvider.cs": "f15279650761696764c9e49ba597f0b5d116019a3dac016d270ff728f90be3c7",
-    "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs": "9b80ce335efd930ce9f7152f04d5e6239fec7eb9df3b8134722c36896f5e0c9a",
+    "src/AlgoTrader.Research.Endpoints/Controllers/DiscoveryController.cs": "b87c86700d8248bd566326e949509ba4d187a5e5fae6afa424af517270b243af",
+    "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs": "3d545e3d0842085dd2a42ba2538092d4acf200ef4ee9dff19d738ac22a48473c",
+    "src/AlgoTrader.Research.Runtime/MarketPriceReconciliation.cs": "da9e850d5ab4d14bbe427f0ec19aac215bd2a2db2b85b6077ca296daa795f735",
+    "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs": "9d0e146fe0a055ca5544db5d792b4db80c33ef2b1a377ee9faacf00ae6662a29",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/AlgoTrader.Tests.DataCertification.csproj": "e03f427d8c547e8ce99239695c00800a27095113e7871bb3a3070850dedd0860",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/certification-requirements.json": "2d7c9299d296c9cc534e63bafca1bad5d85d26a88d01ca3483d9050d24a4cc76",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/nyse-2026-reference.json": "16b3b36538150fa784e2cc47af83f823649c1f812e0c6e01b5cbbd334797e830",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/nyse-2026-snapshot.json": "17f6aa2af03c7c42a2ff882c2d3cc98786eff84fa66477d7d9ae58522487d4b6",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/DocumentTemporalCertificationTests.cs": "2cf54cae3450f50fb9fc9b7c3fbf7c9e357aa123d03c42934433963033469eb2",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/IndependentCalendarReferenceCertificationTests.cs": "cb985def89665de87daed4d68a0387c999ab949b8e5138d4ed1acf653c266306",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/IntegritySqlCertificationTests.cs": "6b964746a0a93ca1ac16575401594f5763db16ac84bd04d87874a616819657e5",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MacroTemporalCertificationTests.cs": "64de0cf3acdb8e2f6ffd1ceda059975d6bfe501b439e0c949c92713a89e1929b",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPersistenceCertificationTests.cs": "1dcf0bb5efccc4ed4aba5ca524b9241d39525269457ceee743f80515adbe71d4",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPointInTimeCertificationTests.cs": "422aaf97e636750f91e4848bc7bb462678f21acdc26ca094806abc6006c713a4",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs": "61bad6ee6350b42a07b1321c09f6404b006e62ac3581ede60666e040b081a265",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/RecoveryCorpusCertificationTests.cs": "9483d7ab63ef91a7e1d3fdbda698ed3a3a50b72cf9ba8822cbe91723ff96820a",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SchemaCertificationTests.cs": "0188d70780f78b4a6a1a1c11b93f7aa11dc37203a8cb8e053b93726f0a0bb833",
     "tests/Integration/AlgoTrader.IntegrationTests/AdjustedClosePersistenceTests.cs": "1b8fbeaabaf4d4c9cf9ea915a236d1940890ba06b58643fa179676e3bd5f2b6c",
     "tests/Integration/AlgoTrader.IntegrationTests/AdjustedCloseProviderTests.cs": "0e572f6467a726d863ec2f04750645a84e038c1804e58b5d0cdd5117f57214d4",
@@ -1513,8 +2984,8 @@
     "tests/Unit/AlgoTrader.UnitTests/InstrumentCatalogTests.cs": "d7d4969fd3183e02b7383bb73d88cefa1e2386d93686449fe1b6e58cc8c1a477"
   },
   "Limits": [
-    "No production financial corpus, independent corporate-action history or exchange publication was supplied.",
-    "Backup cases qualify committed SQLite WAL snapshots and migration counts, not RPO/RTO or a complete research corpus.",
+    "No production financial corpus or independent corporate-action history was supplied; the retained NYSE 2026 reference is an announced schedule only.",
+    "Recovery tooling and a production-schema fixture drill qualify hashes, logical contents and declared fixture budgets; deployed corpus completeness, production SLOs and application restart remain unqualified.",
     "Corruption tests prove rejection/recovery boundaries, not the root cause of a real disk incident.",
     "Fresh scoped results supplement the immutable Lot 1 baseline; partial external-truth requirements remain open.",
     "Passing test cases are not the same as passing requirements; all 44 P0 requirements must be qualified."

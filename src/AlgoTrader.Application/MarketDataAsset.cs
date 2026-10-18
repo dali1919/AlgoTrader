@@ -19,6 +19,10 @@ public sealed record MarketDataAsset(
     DateOnly? CatalogValidTo = null)
 {
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
-    public MarketPriceReconciliationPolicy? PriceReconciliation { get; init; }
+    public MarketPriceReconciliationPolicy? PriceReconciliation
+    {
+        get;
+        init;
+    }
 }
 

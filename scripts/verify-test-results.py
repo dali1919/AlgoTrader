@@ -17,6 +17,7 @@ EXPECTED = {
     "Ingestion.Tests": Path("TestResults/Ingestion.Tests/Ingestion.Tests.trx"),
     "UnitTests": Path("TestResults/UnitTests/UnitTests.trx"),
     "IntegrationTests": Path("TestResults/IntegrationTests/IntegrationTests.trx"),
+    "DataCertification": Path("TestResults/DataCertification/DataCertification.trx"),
 }
 
 def local_name(tag: str) -> str:
@@ -146,7 +147,10 @@ else:
                     if file_instrumented:
                         changed_by_file[path] = (file_covered, file_instrumented)
 
-                if instrumented_changed == 0:
+                has_changed_production = re.search(r"^\+\+\+ b/src/.+\.cs$", diff, re.MULTILINE) is not None
+                if not has_changed_production:
+                    print("Changed C# line coverage: not applicable (no added or modified production C# files).")
+                elif instrumented_changed == 0:
                     errors.append("Coverage: no changed C# source lines were instrumented")
                 else:
                     changed_coverage = covered_changed / instrumented_changed

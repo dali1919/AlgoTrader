@@ -1,0 +1,15 @@
+Campaign,DBRRange,Requirement,CandidateEvidence,Gap,EvidenceStatus
+A,01-08,Instrument identity,AGENTS.md,Missing instrument-universe verification,NotVerified
+B,09-18,Price semantics,docs/OPTIONAL_ADJUSTED_CLOSE.md;PR31,Adjusted vintage and raw adjusted pairing,NotVerified
+C,19-26,Calendars,PR28,Independent exchange calendar oracle,NotVerified
+D,27-34,Macro vintages,docs/INDUSTRIAL_ARCHITECTURE.md,Macro publication time proof,NotVerified
+E,35-44,Documents,docs/INDUSTRIAL_ARCHITECTURE.md,Document publication vs capture evidence,NotVerified
+F,45-56,Point in time,docs/INDUSTRIAL_ARCHITECTURE.md;PR31,Cross domain temporal cutoff,NotVerified
+G,57-64,Providers,docs/OPTIONAL_ADJUSTED_CLOSE.md,Independent price convention reconciliation,NotVerified
+H,65-74,Persistence,PR29;PR30,Independent rerun and restore,NotVerified
+I,75-82,Idempotence,PR30;PR31,Pinned build regression evidence,NotVerified
+J,83-90,API contracts,PR30,Endpoint contract mapping,NotVerified
+K,91-100,Stress,PR29;PR30;PR31,Performance SLO definition,NotVerified
+L,101-108,Reproducibility,docs/INDUSTRIAL_ARCHITECTURE.md,Dataset manifest and freeze,NotVerified
+M,109-114,Security,AGENTS.md,Operations acceptance,NotVerified
+N,115-124,Quant acceptance,PR28;PR31,Independent multi-domain research fixtures,NotVerified

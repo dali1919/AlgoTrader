@@ -1,0 +1,125 @@
+Id,Campaign,Priority,Requirement,Status,ExpectedEvidence,ExistingEvidence
+DBR-001,A,P0,Instrument identity and universe,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-002,A,P0,Instrument identity and universe,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-003,A,P0,Instrument identity and universe,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-004,A,P0,Instrument identity and universe,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-005,A,P0,Instrument identity and universe,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-006,A,P0,Instrument identity and universe,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-007,A,P0,Instrument identity and universe,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-008,A,P0,Instrument identity and universe,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-009,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-010,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-011,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-012,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-013,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-014,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-015,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-016,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-017,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-018,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-019,C,P0,Market calendars and coverage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-020,C,P0,Market calendars and coverage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-021,C,P0,Market calendars and coverage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-022,C,P0,Market calendars and coverage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-023,C,P0,Market calendars and coverage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-024,C,P0,Market calendars and coverage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-025,C,P0,Market calendars and coverage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-026,C,P0,Market calendars and coverage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-027,D,P0,Macro vintages,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-028,D,P0,Macro vintages,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-029,D,P0,Macro vintages,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-030,D,P0,Macro vintages,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-031,D,P0,Macro vintages,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-032,D,P0,Macro vintages,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-033,D,P0,Macro vintages,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-034,D,P0,Macro vintages,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-035,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-036,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-037,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-038,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-039,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-040,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-041,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-042,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-043,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-044,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-045,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-046,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-047,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-048,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-049,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-050,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-051,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-052,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-053,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-054,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-055,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-056,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-057,G,P0,Provider reconciliation,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-058,G,P0,Provider reconciliation,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-059,G,P0,Provider reconciliation,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-060,G,P0,Provider reconciliation,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-061,G,P0,Provider reconciliation,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-062,G,P0,Provider reconciliation,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-063,G,P0,Provider reconciliation,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-064,G,P0,Provider reconciliation,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-065,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-066,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-067,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-068,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-069,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-070,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-071,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-072,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-073,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-074,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-075,I,P0,Replay and revisions,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-076,I,P0,Replay and revisions,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-077,I,P0,Replay and revisions,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-078,I,P0,Replay and revisions,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-079,I,P0,Replay and revisions,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-080,I,P0,Replay and revisions,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-081,I,P0,Replay and revisions,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-082,I,P0,Replay and revisions,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-083,J,P1,API contracts,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-084,J,P1,API contracts,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-085,J,P1,API contracts,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-086,J,P1,API contracts,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-087,J,P1,API contracts,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-088,J,P1,API contracts,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-089,J,P1,API contracts,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-090,J,P1,API contracts,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-091,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-092,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-093,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-094,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-095,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-096,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-097,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-098,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-099,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-100,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-101,L,P0,Scientific reproducibility,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-102,L,P0,Scientific reproducibility,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-103,L,P0,Scientific reproducibility,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-104,L,P0,Scientific reproducibility,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-105,L,P0,Scientific reproducibility,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-106,L,P0,Scientific reproducibility,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-107,L,P0,Scientific reproducibility,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-108,L,P0,Scientific reproducibility,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-109,M,P1,Security and operations,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-110,M,P1,Security and operations,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-111,M,P1,Security and operations,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-112,M,P1,Security and operations,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-113,M,P1,Security and operations,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-114,M,P1,Security and operations,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-115,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-116,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-117,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-118,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-119,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-120,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-121,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-122,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-123,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-124,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped

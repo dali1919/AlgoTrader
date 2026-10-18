@@ -11,7 +11,9 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Preserve committed evidence bytes
-        run: git config --global core.autocrlf false
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:

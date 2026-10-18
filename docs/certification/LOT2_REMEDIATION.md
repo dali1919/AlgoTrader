@@ -163,7 +163,27 @@ unconverted currency/calendar transitions are additionally exercised through rea
 SQLite stores and the actual stored-research orchestrator.
 
 The provided operational profile is intentionally unpopulated and unapproved.
-No actual deployment corpus or incident files were supplied. Its failing intake
-result is retained so implementation completion cannot be confused with release
-qualification. All ten release blockers remain until their operational evidence
+Retained PR28 incident files are now available and current forensic preservation
+and production startup refusal have been validated on the three damaged stores.
+The retained DV01 reconstructions do not establish a complete deployed inventory
+or independent financial truth. The template's failing intake result is retained
+so implementation completion cannot be confused with release qualification. All ten release blockers remain until their operational evidence
 passes the exact reviewed scope; no acceptance criterion is waived.
+
+
+## Retained incident validation
+
+The current forensic CLI accepts a nonempty subset of affected stores; backup
+still requires all four specialist domains. TDD: the three-domain incident test
+failed on the previous all-domain precondition, then passed with the other fifteen
+recovery tests. Empty incident input remains rejected. The retained red/green logs
+are in the remediation evidence directory.
+
+Three actual PR28 damaged stores (Macro, News, Risk) match their original archive
+manifest and remain unchanged after forensic capture. Three additional manual
+NUnit cases confirm current production persistence startup refuses their copies
+before creating any other domain stores. These are separate from the 197-case
+portable suite. Original incident sidecars and host/storage-health logs were not
+included in the delivered archive; this does not establish their absence at the
+incident time. The cause is unresolved. No original is repaired or promoted, and
+no requirement is upgraded solely on this forensic evidence.

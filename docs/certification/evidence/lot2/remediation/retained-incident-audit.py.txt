@@ -1,0 +1,28 @@
+from pathlib import Path
+import hashlib,json,sys,zipfile
+sys.path.insert(0,'scripts')
+from sqlite_recovery import capture_incident
+root=Path('/workspace/scratch/b1dc752b6e9b/lot2-prior-evidence')
+out=Path('/workspace/scratch/b1dc752b6e9b/lot2-retained-corpus'); out.mkdir(exist_ok=True)
+archive=next(root.rglob('AlgoTrader_QA_PR28_Preuves_2026-10-16.zip'))
+entries={'Macro':'corrupted-stores/macro.db','News':'corrupted-stores/archives/news.db','Risk':'corrupted-stores/stress-maximum-universe-500/risk.db'}
+with zipfile.ZipFile(archive) as z:
+ m=json.loads(z.read('MANIFEST.json')); rows={x['path']:x for x in m['files']}
+ files={}; metadata={}
+ for domain,name in entries.items():
+  data=z.read(name); digest=hashlib.sha256(data).hexdigest(); row=rows[name]
+  assert row['sha256']==digest and row['bytes']==len(data)
+  target=out/(domain+'.db')
+  if target.exists(): assert hashlib.sha256(target.read_bytes()).hexdigest()==digest
+  else: target.write_bytes(data)
+  target.chmod(0o444); files[domain]=str(target)
+  metadata[domain]={'ArchiveMember':name,'Bytes':len(data),'Sha256':digest}
+ incident=out/'incident'
+ if not incident.exists(): capture_incident(files,incident,incident_id='retained-PR28-three-stores', notes='Original corruption cause remains unresolved. Only DB members delivered in the PR28 archive are available; original incident sidecars and independent host/storage logs were not included. No repair or promotion to production.',writers_stopped=True)
+ report=json.loads((incident/'manifest.json').read_text())
+ assert set(report['Databases'])==set(entries)
+ assert all(x['Integrity']=='Failed' for x in report['Databases'].values())
+ assert all(hashlib.sha256(Path(files[k]).read_bytes()).hexdigest()==v['Sha256'] for k,v in metadata.items())
+ output={'Scope':'Retained PR28 actual damaged database bytes; forensic preservation only, not operational recovery qualification', 'ArchiveName':archive.name,'ArchiveSha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'ManifestSha256':hashlib.sha256(z.read('MANIFEST.json')).hexdigest(), 'Originals':metadata,'IntegrityResults':report['Databases'], 'OriginalsUnchanged':True,'RootCause':'Unresolved','RepairPerformed':False,'ReleaseEligible':False,'MissingEvidence':['Original incident sidecars not delivered in retained archive; absence at incident time is not established','Independent original host and storage health logs','Complete deployed database/content inventory and approved production recovery budgets'], 'SourceSha256':hashlib.sha256(Path('scripts/sqlite_recovery.py').read_bytes()).hexdigest()}
+ Path('artifacts/lot2-validation/retained-incident.json').write_text(json.dumps(output,indent=2)+'\n')
+ print('PASS: three manifest-verified damaged originals preserved; all three integrity checks refuse; root cause unresolved')

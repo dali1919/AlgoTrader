@@ -176,5 +176,17 @@ class SqliteRecoveryTests(unittest.TestCase):
         self.assertTrue((incident / "manifest.sha256").is_file())
 
 
+    def test_incident_subset_preserves_only_supplied_original_domains(self):
+        subset = {name: self.databases[name] for name in ("Macro", "News", "Risk")}
+        expected = {name: hashlib.sha256(Path(path).read_bytes()).hexdigest() for name, path in subset.items()}
+
+        report = capture_incident(subset, self.root / "incident-subset", incident_id="retained-subset",
+                                  notes="Only these originals were supplied; do not fabricate an Equity incident", writers_stopped=True)
+
+        self.assertEqual(set(report["Databases"]), set(subset))
+        self.assertFalse((self.root / "incident-subset/originals/Equity").exists())
+        self.assertEqual({name: hashlib.sha256(Path(path).read_bytes()).hexdigest() for name, path in subset.items()}, expected)
+
+
 if __name__ == "__main__":
     unittest.main()

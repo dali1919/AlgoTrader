@@ -88,9 +88,19 @@ or roll policy and are rejected rather than treated as a continuous price series
 ## Current completion boundary
 
 The executable mechanisms and their synthetic tests are implemented for all ten
-IDs. Actual independent archives, the deployed database/content inventory, reviewed
-production budgets and an actual incident package were not supplied in this
-workspace. Consequently the operational template is unapproved and the global
-certificate remains blocked. Completing an input review or selecting `Operational`
-does not waive any of the ten comparisons. Evidence is accepted only for its exact
+IDs. Retained PR28 and DV01 QA archives have now been located. The three damaged
+PR28 databases have been verified against their archive manifest and preserved by
+the current forensic tool. Current production persistence startup rejects copies
+of all three without changing their bytes or creating the other domain databases.
+See `evidence/lot2/remediation/retained-incident.json` and the three-case NUnit proof.
+The manual harness requires the retained corpus explicitly and is separate from
+the 197-case portable certification suite. The original database files remain
+quarantined; the corruption root cause remains unresolved.
+
+The DV01 archive also contains healthy reconstructions, but its Risk/Historical
+capacity data are synthetic and Macro series identification has provenance limits.
+Availability of these archives does not establish independent financial truth,
+complete deployed inventory, full host restart, or approved production RPO/RTO.
+Those qualifications remain open. The operational template is unapproved and the
+global certificate remains blocked. Evidence is accepted only for its exact
 reviewed scope, never for an untested instrument, venue or year.

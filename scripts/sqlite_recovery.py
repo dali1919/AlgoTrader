@@ -29,8 +29,10 @@ def _name(name):
     return name
 
 
-def _databases(databases):
-    if not REQUIRED_DOMAINS.issubset(databases):
+def _databases(databases, *, require_all=True):
+    if not databases:
+        raise ValueError("At least one database is required")
+    if require_all and not REQUIRED_DOMAINS.issubset(databases):
         raise ValueError("All four specialist domains are required; add other research/trading stores explicitly")
     result = {_name(name): Path(path).resolve() for name, path in databases.items()}
     if len(set(result.values())) != len(result) or any(not path.is_file() for path in result.values()):
@@ -187,7 +189,7 @@ def restore_backup(backup, destination, *, recovery_time, maximum_data_loss, max
 def capture_incident(databases, destination, *, incident_id, notes, writers_stopped=False):
     if not writers_stopped or not incident_id.strip() or not notes.strip():
         raise ValueError("Stop all writers and provide the incident ID and observed symptoms/disk-health notes")
-    databases = _databases(databases)
+    databases = _databases(databases, require_all=False)
     report = {"SchemaVersion": 1, "Kind": "IncidentEvidence", "IncidentId": incident_id, "Notes": notes,
               "CapturedAtUtc": datetime.now(timezone.utc).isoformat(), "RootCause": "Unresolved",
               "AutomaticRepairPerformed": False, "Databases": {}}

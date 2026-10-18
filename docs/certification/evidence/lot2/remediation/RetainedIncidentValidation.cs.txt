@@ -1,0 +1,36 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Threading;
+using AlgoTrader.Infrastructure;
+using AlgoTrader.Persistence;
+using NUnit.Framework;
+
+[TestFixture]
+public sealed class RetainedIncidentValidation
+{
+    [TestCase(PersistenceDomain.Macro)]
+    [TestCase(PersistenceDomain.News)]
+    [TestCase(PersistenceDomain.Risk)]
+    public void InitializeAsync_RetainedPhysicalCorruption_RefusesAndPreservesFiles(PersistenceDomain domain)
+    {
+        var corpus = Environment.GetEnvironmentVariable("LOT2_RETAINED_CORPUS")
+            ?? throw new InvalidOperationException("Explicit retained corpus directory required.");
+        var original = Path.Combine(corpus, domain + ".db");
+        var expected = SHA256.HashData(File.ReadAllBytes(original));
+        var directory = Path.Combine(corpus, "startup-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        var options = SpecialistDatabaseOptions.Create(directory);
+        File.Copy(original, options.Paths[domain]);
+        File.SetAttributes(options.Paths[domain], FileAttributes.Normal);
+
+        Assert.ThrowsAsync<InvalidDataException>(async () =>
+            await new SqliteSpecialistPersistenceProvider(options).InitializeAsync(CancellationToken.None));
+
+        Assert.That(SHA256.HashData(File.ReadAllBytes(original)), Is.EqualTo(expected));
+        Assert.That(SHA256.HashData(File.ReadAllBytes(options.Paths[domain])), Is.EqualTo(expected));
+        Assert.That(Directory.GetFiles(directory).Select(Path.GetFileName),
+            Is.EquivalentTo(new[] { Path.GetFileName(options.Paths[domain]) }));
+    }
+}

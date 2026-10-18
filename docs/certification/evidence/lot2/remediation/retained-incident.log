@@ -1,0 +1,28 @@
+NUnitLite 3.14.0 (.NET Standard 2.0)
+Copyright (c) 2023 Charlie Poole, Rob Prouse
+
+Runtime Environment
+   OS Version: Ubuntu 24.04.3 LTS
+  CLR Version: 8.0.32
+
+Test Files
+    /workspace/scratch/b1dc752b6e9b/AlgoTrader/artifacts/lot2-validation/RetainedIncidentValidation.dll
+
+Test Discovery
+  Start time: 2026-10-18 20:24:16Z
+    End time: 2026-10-18 20:24:16Z
+    Duration: 0.050 seconds
+
+Run Settings
+    Number of Test Workers: 0
+    Work Directory: /workspace/scratch/b1dc752b6e9b/AlgoTrader
+    Internal Trace: Off
+
+Test Run Summary
+  Overall result: Passed
+  Test Count: 3, Passed: 3, Failed: 0, Warnings: 0, Inconclusive: 0, Skipped: 0
+  Start time: 2026-10-18 20:24:16Z
+    End time: 2026-10-18 20:24:17Z
+    Duration: 0.816 seconds
+
+Results (nunit3) saved as /workspace/scratch/b1dc752b6e9b/AlgoTrader/artifacts/lot2-validation/retained-incident.nunit.xml

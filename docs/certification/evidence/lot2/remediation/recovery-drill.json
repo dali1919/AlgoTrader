@@ -3,13 +3,13 @@
   "FixtureBudgetsOnly": true,
   "Recovery": {
     "Accepted": true,
-    "BackupCapturedAtUtc": "2026-10-18T20:06:55.070260+00:00",
-    "RecoveryTimeUtc": "2026-10-18T20:06:55.112101+00:00",
-    "DataLossSeconds": 0.041841,
-    "RestoreDurationSeconds": 0.01756431399962821,
+    "BackupCapturedAtUtc": "2026-10-18T20:24:37.218625+00:00",
+    "RecoveryTimeUtc": "2026-10-18T20:24:37.269303+00:00",
+    "DataLossSeconds": 0.050678,
+    "RestoreDurationSeconds": 0.028248528000403894,
     "MaximumDataLossSeconds": 900.0,
     "MaximumRestoreDurationSeconds": 60.0,
-    "BackupManifestSha256": "f0a9bc1eb385ca4c0dbb67c7ff39d3302ecb52233c4848287c1c5542f35f4b7b",
+    "BackupManifestSha256": "8a844765b45dfbf90719bc3c39524bf3172db3ef4bd09f50c2e73d0e001cb9b4",
     "Scope": "Declared database and external content files only"
   },
   "Databases": {
@@ -733,7 +733,7 @@
     }
   },
   "SourceHashes": {
-    "scripts/sqlite_recovery.py": "6ece96048b7587984ed1fe12ec8e487240503fddd2baf4b09b0940f2b974bc78",
+    "scripts/sqlite_recovery.py": "c94926347b5d31fee69996579acc9ac954ebfaa39a82438ad2e6d5a2d6ad4d0e",
     "scripts/test-recovery-drill.py": "c13b8e2ef9b1b7b3bec805a6a93cb725a66422005711851f4b578661ab763e70",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/RecoveryCorpusCertificationTests.cs": "9483d7ab63ef91a7e1d3fdbda698ed3a3a50b72cf9ba8822cbe91723ff96820a"
   }

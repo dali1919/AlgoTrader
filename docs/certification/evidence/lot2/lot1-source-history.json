@@ -3,6 +3,9 @@
   "AssessmentScope": "HistoricalLot1Only",
   "SourceArchives": {
     "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs",
-    "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs"
+    "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs",
+    "src/AlgoTrader.Domain/InstrumentCatalog.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Domain/InstrumentCatalog.cs",
+    "src/AlgoTrader.Application/MarketBarInput.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Application/MarketBarInput.cs",
+    "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs"
   }
 }

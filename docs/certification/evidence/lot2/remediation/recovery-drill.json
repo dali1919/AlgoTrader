@@ -3,13 +3,13 @@
   "FixtureBudgetsOnly": true,
   "Recovery": {
     "Accepted": true,
-    "BackupCapturedAtUtc": "2026-10-18T17:44:38.515078+00:00",
-    "RecoveryTimeUtc": "2026-10-18T17:44:38.576551+00:00",
-    "DataLossSeconds": 0.061473,
-    "RestoreDurationSeconds": 0.020504764999714098,
+    "BackupCapturedAtUtc": "2026-10-18T19:30:46.206231+00:00",
+    "RecoveryTimeUtc": "2026-10-18T19:30:46.244698+00:00",
+    "DataLossSeconds": 0.038467,
+    "RestoreDurationSeconds": 0.016500045000157115,
     "MaximumDataLossSeconds": 900.0,
     "MaximumRestoreDurationSeconds": 60.0,
-    "BackupManifestSha256": "332631e2384ef76e44cb05a065a484ba5fb1b25da1e30d939b47cda1b402a1a2",
+    "BackupManifestSha256": "133c2ec0960ee6e2e64dbcacea3dbb6705b0afd6f48ebec41521ee730390296a",
     "Scope": "Declared database and external content files only"
   },
   "Databases": {
@@ -53,7 +53,7 @@
         },
         "data_model_migrations": {
           "Rows": 12,
-          "ContentSha256": "545fcd08bdfca2d7586ae05d9e716c7012a1656802eccabb336374ba74748fc7"
+          "ContentSha256": "986a82e67ba128bfd7f0fbfc05409bca5fea858f06a51853c8f1188ba74c7810"
         },
         "document_attempt_results": {
           "Rows": 0,
@@ -209,7 +209,7 @@
         },
         "data_model_migrations": {
           "Rows": 12,
-          "ContentSha256": "124f03b041efb443fb9c565295be9edbb2551f03faad29cbc1b311014562c131"
+          "ContentSha256": "dc25725ca4af6a097f67677551b02d13dee4e7839e832d13152b79380c1b5fb6"
         },
         "document_attempt_results": {
           "Rows": 0,
@@ -309,7 +309,7 @@
         },
         "macro_source_versions": {
           "Rows": 2,
-          "ContentSha256": "58a4ec3b553cdac421548b4bf70345c088703dadfa12c659098de885f729606a"
+          "ContentSha256": "080ff736343c66cf84501fd274c677629d158ee493394286bdb07551864a380a"
         },
         "specialist_database_identity": {
           "Rows": 1,
@@ -361,7 +361,7 @@
         },
         "data_model_migrations": {
           "Rows": 13,
-          "ContentSha256": "e109f0e625dda295bdeea9fa82308e6630d2bdb50f102aaa15a981a69b621c96"
+          "ContentSha256": "8fef5c1ec57a18cf56ea8510341c93f4c91f6ca0f6a1cea9d0f1641dc8a046de"
         },
         "document_attempt_results": {
           "Rows": 0,
@@ -573,7 +573,7 @@
         },
         "data_model_migrations": {
           "Rows": 18,
-          "ContentSha256": "08a7f7792b57774dc593d0b97f859f29eaca9f4b408a932f886f7d1d0b110941"
+          "ContentSha256": "01f42cdbbe64b988e3e57679aabcd9a21f0c2c549f0c0e82868185a6cb402a6b"
         },
         "document_attempt_results": {
           "Rows": 0,
@@ -681,7 +681,7 @@
         },
         "market_bar_revisions": {
           "Rows": 2,
-          "ContentSha256": "c03a47be10efbd105a24986606f7672c408a191d313160a0670f19074a513fc9"
+          "ContentSha256": "c0c9510ef8b285b6d274f3e4261891dc8d054550c13e51f3874ceb7ace8f04a4"
         },
         "market_history_probes": {
           "Rows": 0,
@@ -716,19 +716,19 @@
       "Bytes": 43
     },
     "databases/Equity.db": {
-      "Sha256": "1b42258b8a00e21045bb6a9a13daf1cd955d3a1f4cdbd9df8650d915f4cb798b",
+      "Sha256": "97437e954069c1e357c39252bc9a7228cc1d06c318c102f780d8da014059ad9e",
       "Bytes": 368640
     },
     "databases/Macro.db": {
-      "Sha256": "00236af452ec7957ac8bb95548b29cff51dda5f43fb098738cf7bb67c2e102fc",
+      "Sha256": "bc63e5b9689bfd6cc3c5651cc0f2becedc7bebc1281308d5592c5d4bc19ecc46",
       "Bytes": 360448
     },
     "databases/News.db": {
-      "Sha256": "91fc4e5100bca37ee805b73ce80cf675afe026b7ada49633739be7c8b500cc6a",
+      "Sha256": "67f2d6374fd90de8a7254d7525bc91c048740a80734e096b2f1a2cff9d0f6ede",
       "Bytes": 409600
     },
     "databases/Risk.db": {
-      "Sha256": "e64f8995832bf2662562c8e80a1a3c4c9831d223b00f30c7a2198124d38eee8c",
+      "Sha256": "e3585b779a4074cf223594699f874ee0c4895039d1765e7a527d10d51b03dcaf",
       "Bytes": 532480
     }
   },

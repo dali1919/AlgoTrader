@@ -1,0 +1,11 @@
+{
+  "Scope": "Synthetic independent arithmetic and source-vintage contract only",
+  "Accepted": true,
+  "Executed": 5,
+  "SourceHashes": {
+    "scripts/market_return_reference.py": "650ca948d74a24ee03e0b669e84f5b235e12c3905be2e119e236f6e3f3782385",
+    "scripts/verify-market-return-reference.py": "37c33f7619ceff3f41344c1e7d456e1f675947cee254bbb284c24577e4d2a10a",
+    "scripts/tests/test_market_return_reference.py": "51175a0aca42caf0e3401be569679f40ffd3cdc7faf5da1b6645648ec09801ed",
+    "scripts/test-market-return-reference.py": "704c36bc27fe603071c0500eba6b878dcaa6bf1491b6d62c9ba5c29de17af05a"
+  }
+}

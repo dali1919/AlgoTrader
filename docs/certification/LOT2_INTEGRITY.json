@@ -12,8 +12,8 @@
   "Verdict": "NotCertified",
   "FullDataBacktestReady": false,
   "AssessmentCounts": {
-    "Gap": 5,
-    "Partial": 5,
+    "Gap": 1,
+    "Partial": 9,
     "VerifiedOffline": 34
   },
   "P0Blockers": [
@@ -28,13 +28,13 @@
     "DBR-070",
     "DBR-074"
   ],
-  "ExecutedTestCases": 238,
+  "ExecutedTestCases": 274,
   "Suites": [
     {
       "File": "docs/certification/evidence/lot2/certification.nunit.xml",
-      "Discovered": 131,
-      "Executed": 131,
-      "Passed": 131,
+      "Discovered": 167,
+      "Executed": 167,
+      "Passed": 167,
       "Runner": "NUnitLite 3.14.0 / .NET 8.0.32"
     },
     {
@@ -148,6 +148,188 @@
   "EngineeringCases": [
     {
       "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintageCertificationTests",
+      "Method": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects",
+      "Case": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects(\"missing\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintageCertificationTests",
+      "Method": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects",
+      "Case": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects(\"future-publication\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintageCertificationTests",
+      "Method": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects",
+      "Case": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects(\"future-capture\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintageCertificationTests",
+      "Method": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects",
+      "Case": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects(\"invalid-hash\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintageCertificationTests",
+      "Method": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects",
+      "Case": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects(\"capture-before-publication\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintageCertificationTests",
+      "Method": "Select_EligibleFactorVintage_RetainsSourceIdentity",
+      "Case": "Select_EligibleFactorVintage_RetainsSourceIdentity",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintageCertificationTests",
+      "Method": "Select_RawPricePolicy_DoesNotUseFutureAdjustmentEvidence",
+      "Case": "Select_RawPricePolicy_DoesNotUseFutureAdjustmentEvidence",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintagePersistenceCertificationTests",
+      "Method": "UpsertAsync_InvalidVintage_RejectsWholeBatchBeforeCanonicalOrJournalWrite",
+      "Case": "UpsertAsync_InvalidVintage_RejectsWholeBatchBeforeCanonicalOrJournalWrite(\"hash\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintagePersistenceCertificationTests",
+      "Method": "UpsertAsync_InvalidVintage_RejectsWholeBatchBeforeCanonicalOrJournalWrite",
+      "Case": "UpsertAsync_InvalidVintage_RejectsWholeBatchBeforeCanonicalOrJournalWrite(\"version\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintagePersistenceCertificationTests",
+      "Method": "UpsertAsync_InvalidVintage_RejectsWholeBatchBeforeCanonicalOrJournalWrite",
+      "Case": "UpsertAsync_InvalidVintage_RejectsWholeBatchBeforeCanonicalOrJournalWrite(\"dates\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintagePersistenceCertificationTests",
+      "Method": "UpsertAsync_InvalidVintage_RejectsWholeBatchBeforeCanonicalOrJournalWrite",
+      "Case": "UpsertAsync_InvalidVintage_RejectsWholeBatchBeforeCanonicalOrJournalWrite(\"without-adjusted-price\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintagePersistenceCertificationTests",
+      "Method": "UpsertAsync_NewFactorVintageWithSameQuote_RetainsDistinctSourceRevisionAndNativeProvenance",
+      "Case": "UpsertAsync_NewFactorVintageWithSameQuote_RetainsDistinctSourceRevisionAndNativeProvenance",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests",
+      "Method": "Select_PublisherReferencedIndexTransition_UsesEffectiveMembershipBoundary",
+      "Case": "Select_PublisherReferencedIndexTransition_UsesEffectiveMembershipBoundary(False)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests",
+      "Method": "Select_PublisherReferencedIndexTransition_UsesEffectiveMembershipBoundary",
+      "Case": "Select_PublisherReferencedIndexTransition_UsesEffectiveMembershipBoundary(True)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests",
+      "Method": "Select_RemovedHistoricalMemberAndReusedTicker_ResolvesPastIssuerRatherThanCurrentConfiguration",
+      "Case": "Select_RemovedHistoricalMemberAndReusedTicker_ResolvesPastIssuerRatherThanCurrentConfiguration",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests",
+      "Method": "Select_StoredIdentityDisagreesWithDatedCatalog_Rejects",
+      "Case": "Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(\"membership\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests",
+      "Method": "Select_StoredIdentityDisagreesWithDatedCatalog_Rejects",
+      "Case": "Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(\"instrument\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests",
+      "Method": "Select_StoredIdentityDisagreesWithDatedCatalog_Rejects",
+      "Case": "Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(\"provider-symbol\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests",
+      "Method": "Select_StoredIdentityDisagreesWithDatedCatalog_Rejects",
+      "Case": "Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(\"catalog\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+      "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+      "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-03-07\",14,21)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+      "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+      "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-03-10\",13,20)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+      "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+      "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-10-31\",13,20)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+      "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+      "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-11-03\",14,21)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+      "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+      "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-07-03\",13,17)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+      "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+      "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-11-28\",14,18)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+      "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+      "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-12-24\",14,18)",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
       "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
       "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
       "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-03-06\",14,21)",
@@ -193,6 +375,69 @@
       "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
       "Method": "Validate_IndependentReference_HasCompleteYearAndRetainedPublisherFacts",
       "Case": "Validate_IndependentReference_HasCompleteYearAndRetainedPublisherFacts",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests",
+      "Method": "Create_OpenMappingsAcrossDelisting_RequestsOnlyTradableDates",
+      "Case": "Create_OpenMappingsAcrossDelisting_RequestsOnlyTradableDates",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests",
+      "Method": "Resolve_InsideTradableLifetime_ResolvesHistoricalInstrument",
+      "Case": "Resolve_InsideTradableLifetime_ResolvesHistoricalInstrument(\"2020-01-01\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests",
+      "Method": "Resolve_InsideTradableLifetime_ResolvesHistoricalInstrument",
+      "Case": "Resolve_InsideTradableLifetime_ResolvesHistoricalInstrument(\"2020-12-31\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests",
+      "Method": "Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen",
+      "Case": "Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(\"2019-12-31\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests",
+      "Method": "Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen",
+      "Case": "Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(\"2021-01-01\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests",
+      "Method": "Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen",
+      "Case": "Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(\"2022-01-01\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests",
+      "Method": "Validate_InvalidOrIncompleteLifetime_Rejects",
+      "Case": "Validate_InvalidOrIncompleteLifetime_Rejects(\"2020-01-01\",\"2020-01-01\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests",
+      "Method": "Validate_InvalidOrIncompleteLifetime_Rejects",
+      "Case": "Validate_InvalidOrIncompleteLifetime_Rejects(\"2021-01-01\",\"2020-01-01\")",
+      "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests",
+      "Method": "Validate_InvalidOrIncompleteLifetime_Rejects",
+      "Case": "Validate_InvalidOrIncompleteLifetime_Rejects(null,\"2020-01-01\")",
       "Result": "Passed"
     },
     {
@@ -467,6 +712,13 @@
       "Method": "InitializeAsync_ProductionSchemaAndImmutableFixtures_EmitReproducibleRecoveryCorpus",
       "Case": "InitializeAsync_ProductionSchemaAndImmutableFixtures_EmitReproducibleRecoveryCorpus",
       "Result": "Passed"
+    },
+    {
+      "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+      "Class": "AlgoTrader.Tests.DataCertification.Tests.RecoveryReopenCertificationTests",
+      "Method": "RestoreBackup_ProductionPersistenceRestart_RereadsImmutableInputsAfterControlledCorruption",
+      "Case": "RestoreBackup_ProductionPersistenceRestart_RereadsImmutableInputsAfterControlledCorruption",
+      "Result": "Passed"
     }
   ],
   "RecoveryDrill": {
@@ -474,13 +726,13 @@
     "FixtureBudgetsOnly": true,
     "Recovery": {
       "Accepted": true,
-      "BackupCapturedAtUtc": "2026-10-18T17:44:38.515078+00:00",
-      "RecoveryTimeUtc": "2026-10-18T17:44:38.576551+00:00",
-      "DataLossSeconds": 0.061473,
-      "RestoreDurationSeconds": 0.020504764999714098,
+      "BackupCapturedAtUtc": "2026-10-18T19:30:46.206231+00:00",
+      "RecoveryTimeUtc": "2026-10-18T19:30:46.244698+00:00",
+      "DataLossSeconds": 0.038467,
+      "RestoreDurationSeconds": 0.016500045000157115,
       "MaximumDataLossSeconds": 900.0,
       "MaximumRestoreDurationSeconds": 60.0,
-      "BackupManifestSha256": "332631e2384ef76e44cb05a065a484ba5fb1b25da1e30d939b47cda1b402a1a2",
+      "BackupManifestSha256": "133c2ec0960ee6e2e64dbcacea3dbb6705b0afd6f48ebec41521ee730390296a",
       "Scope": "Declared database and external content files only"
     },
     "Databases": {
@@ -524,7 +776,7 @@
           },
           "data_model_migrations": {
             "Rows": 12,
-            "ContentSha256": "545fcd08bdfca2d7586ae05d9e716c7012a1656802eccabb336374ba74748fc7"
+            "ContentSha256": "986a82e67ba128bfd7f0fbfc05409bca5fea858f06a51853c8f1188ba74c7810"
           },
           "document_attempt_results": {
             "Rows": 0,
@@ -680,7 +932,7 @@
           },
           "data_model_migrations": {
             "Rows": 12,
-            "ContentSha256": "124f03b041efb443fb9c565295be9edbb2551f03faad29cbc1b311014562c131"
+            "ContentSha256": "dc25725ca4af6a097f67677551b02d13dee4e7839e832d13152b79380c1b5fb6"
           },
           "document_attempt_results": {
             "Rows": 0,
@@ -780,7 +1032,7 @@
           },
           "macro_source_versions": {
             "Rows": 2,
-            "ContentSha256": "58a4ec3b553cdac421548b4bf70345c088703dadfa12c659098de885f729606a"
+            "ContentSha256": "080ff736343c66cf84501fd274c677629d158ee493394286bdb07551864a380a"
           },
           "specialist_database_identity": {
             "Rows": 1,
@@ -832,7 +1084,7 @@
           },
           "data_model_migrations": {
             "Rows": 13,
-            "ContentSha256": "e109f0e625dda295bdeea9fa82308e6630d2bdb50f102aaa15a981a69b621c96"
+            "ContentSha256": "8fef5c1ec57a18cf56ea8510341c93f4c91f6ca0f6a1cea9d0f1641dc8a046de"
           },
           "document_attempt_results": {
             "Rows": 0,
@@ -1044,7 +1296,7 @@
           },
           "data_model_migrations": {
             "Rows": 18,
-            "ContentSha256": "08a7f7792b57774dc593d0b97f859f29eaca9f4b408a932f886f7d1d0b110941"
+            "ContentSha256": "01f42cdbbe64b988e3e57679aabcd9a21f0c2c549f0c0e82868185a6cb402a6b"
           },
           "document_attempt_results": {
             "Rows": 0,
@@ -1152,7 +1404,7 @@
           },
           "market_bar_revisions": {
             "Rows": 2,
-            "ContentSha256": "c03a47be10efbd105a24986606f7672c408a191d313160a0670f19074a513fc9"
+            "ContentSha256": "c0c9510ef8b285b6d274f3e4261891dc8d054550c13e51f3874ceb7ace8f04a4"
           },
           "market_history_probes": {
             "Rows": 0,
@@ -1187,19 +1439,19 @@
         "Bytes": 43
       },
       "databases/Equity.db": {
-        "Sha256": "1b42258b8a00e21045bb6a9a13daf1cd955d3a1f4cdbd9df8650d915f4cb798b",
+        "Sha256": "97437e954069c1e357c39252bc9a7228cc1d06c318c102f780d8da014059ad9e",
         "Bytes": 368640
       },
       "databases/Macro.db": {
-        "Sha256": "00236af452ec7957ac8bb95548b29cff51dda5f43fb098738cf7bb67c2e102fc",
+        "Sha256": "bc63e5b9689bfd6cc3c5651cc0f2becedc7bebc1281308d5592c5d4bc19ecc46",
         "Bytes": 360448
       },
       "databases/News.db": {
-        "Sha256": "91fc4e5100bca37ee805b73ce80cf675afe026b7ada49633739be7c8b500cc6a",
+        "Sha256": "67f2d6374fd90de8a7254d7525bc91c048740a80734e096b2f1a2cff9d0f6ede",
         "Bytes": 409600
       },
       "databases/Risk.db": {
-        "Sha256": "e64f8995832bf2662562c8e80a1a3c4c9831d223b00f30c7a2198124d38eee8c",
+        "Sha256": "e3585b779a4074cf223594699f874ee0c4895039d1765e7a527d10d51b03dcaf",
         "Bytes": 532480
       }
     },
@@ -1207,6 +1459,28 @@
       "scripts/sqlite_recovery.py": "6ece96048b7587984ed1fe12ec8e487240503fddd2baf4b09b0940f2b974bc78",
       "scripts/test-recovery-drill.py": "c13b8e2ef9b1b7b3bec805a6a93cb725a66422005711851f4b578661ab763e70",
       "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/RecoveryCorpusCertificationTests.cs": "9483d7ab63ef91a7e1d3fdbda698ed3a3a50b72cf9ba8822cbe91723ff96820a"
+    }
+  },
+  "RecoveryReopen": {
+    "Scope": "Synthetic controlled corruption and production persistence restart; not deployed-corpus or host-service qualification",
+    "Accepted": true,
+    "ProductionPersistenceInitializations": 2,
+    "NativeMarketVersionVerified": "7a57e23859f1480e80ce85bd23196474",
+    "NativeMacroVersionVerified": "F4C1D684816B1F3876E4123AE52C1462144742EE4843508359386F45DE74DFC7",
+    "RawCapturesVerified": 4,
+    "CorruptOriginalPreserved": true,
+    "RestartAndNativeVerificationSeconds": 0.09339,
+    "SourceSha256": "a416336aca4c4021a72e1082c2afa2348c01a5b6ae32009aa767024da1d63d85"
+  },
+  "FinancialReferenceOracle": {
+    "Scope": "Synthetic independent arithmetic and source-vintage contract only",
+    "Accepted": true,
+    "Executed": 5,
+    "SourceHashes": {
+      "scripts/market_return_reference.py": "650ca948d74a24ee03e0b669e84f5b235e12c3905be2e119e236f6e3f3782385",
+      "scripts/verify-market-return-reference.py": "37c33f7619ceff3f41344c1e7d456e1f675947cee254bbb284c24577e4d2a10a",
+      "scripts/tests/test_market_return_reference.py": "51175a0aca42caf0e3401be569679f40ffd3cdc7faf5da1b6645648ec09801ed",
+      "scripts/test-market-return-reference.py": "704c36bc27fe603071c0500eba6b878dcaa6bf1491b6d62c9ba5c29de17af05a"
     }
   },
   "Requirements": [
@@ -1398,8 +1672,72 @@
       "Requirement": "Delisting and ticker reuse truth",
       "Oracle": "Match independently retained listing/delisting dates without conflating identities",
       "Lot1Assessment": "Gap",
-      "Assessment": "Gap",
-      "Evidence": [],
+      "Assessment": "Partial",
+      "Evidence": [
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests",
+          "Method": "Create_OpenMappingsAcrossDelisting_RequestsOnlyTradableDates",
+          "Case": "Create_OpenMappingsAcrossDelisting_RequestsOnlyTradableDates",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests",
+          "Method": "Resolve_InsideTradableLifetime_ResolvesHistoricalInstrument",
+          "Case": "Resolve_InsideTradableLifetime_ResolvesHistoricalInstrument(\"2020-01-01\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests",
+          "Method": "Resolve_InsideTradableLifetime_ResolvesHistoricalInstrument",
+          "Case": "Resolve_InsideTradableLifetime_ResolvesHistoricalInstrument(\"2020-12-31\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests",
+          "Method": "Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen",
+          "Case": "Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(\"2019-12-31\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests",
+          "Method": "Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen",
+          "Case": "Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(\"2021-01-01\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests",
+          "Method": "Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen",
+          "Case": "Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(\"2022-01-01\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests",
+          "Method": "Validate_InvalidOrIncompleteLifetime_Rejects",
+          "Case": "Validate_InvalidOrIncompleteLifetime_Rejects(\"2020-01-01\",\"2020-01-01\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests",
+          "Method": "Validate_InvalidOrIncompleteLifetime_Rejects",
+          "Case": "Validate_InvalidOrIncompleteLifetime_Rejects(\"2021-01-01\",\"2020-01-01\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests",
+          "Method": "Validate_InvalidOrIncompleteLifetime_Rejects",
+          "Case": "Validate_InvalidOrIncompleteLifetime_Rejects(null,\"2020-01-01\")",
+          "Result": "Passed"
+        }
+      ],
       "Scope": "SyntheticOfflineContract",
       "ReleaseBlocking": true,
       "OwnerRole": "Quant data engineer",
@@ -1415,12 +1753,62 @@
       "Requirement": "Historical universe without survivorship bias",
       "Oracle": "Use constituents known at that date rather than today's survivor list",
       "Lot1Assessment": "Gap",
-      "Assessment": "Gap",
-      "Evidence": [],
+      "Assessment": "Partial",
+      "Evidence": [
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests",
+          "Method": "Select_PublisherReferencedIndexTransition_UsesEffectiveMembershipBoundary",
+          "Case": "Select_PublisherReferencedIndexTransition_UsesEffectiveMembershipBoundary(False)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests",
+          "Method": "Select_PublisherReferencedIndexTransition_UsesEffectiveMembershipBoundary",
+          "Case": "Select_PublisherReferencedIndexTransition_UsesEffectiveMembershipBoundary(True)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests",
+          "Method": "Select_RemovedHistoricalMemberAndReusedTicker_ResolvesPastIssuerRatherThanCurrentConfiguration",
+          "Case": "Select_RemovedHistoricalMemberAndReusedTicker_ResolvesPastIssuerRatherThanCurrentConfiguration",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests",
+          "Method": "Select_StoredIdentityDisagreesWithDatedCatalog_Rejects",
+          "Case": "Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(\"membership\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests",
+          "Method": "Select_StoredIdentityDisagreesWithDatedCatalog_Rejects",
+          "Case": "Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(\"instrument\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests",
+          "Method": "Select_StoredIdentityDisagreesWithDatedCatalog_Rejects",
+          "Case": "Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(\"provider-symbol\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests",
+          "Method": "Select_StoredIdentityDisagreesWithDatedCatalog_Rejects",
+          "Case": "Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(\"catalog\")",
+          "Result": "Passed"
+        }
+      ],
       "Scope": "SyntheticOfflineContract",
       "ReleaseBlocking": true,
       "OwnerRole": "Quant data engineer",
-      "NextAction": "Retain dated membership/constituent references for the intended universe and verify historical additions/removals without survivorship bias.",
+      "NextAction": "Extend the independently referenced TWTR/ACGL November 2022 transition to complete dated membership histories for the intended universe.",
       "ClosureCriteria": "Use constituents known at that date rather than today's survivor list",
       "HistoricalLot1GapId": "GAP-DBR-007",
       "Disposition": "StillOpen"
@@ -1712,7 +2100,7 @@
       "Requirement": "Split-adjustment financial truth",
       "Oracle": "Remove mechanical split jumps while preserving the independently expected economic return",
       "Lot1Assessment": "Gap",
-      "Assessment": "Gap",
+      "Assessment": "Partial",
       "Evidence": [],
       "Scope": "SyntheticOfflineContract",
       "ReleaseBlocking": true,
@@ -1729,7 +2117,7 @@
       "Requirement": "Dividend-adjustment financial truth",
       "Oracle": "Match the declared dividend/reinvestment/FX convention within a documented tolerance",
       "Lot1Assessment": "Gap",
-      "Assessment": "Gap",
+      "Assessment": "Partial",
       "Evidence": [],
       "Scope": "SyntheticOfflineContract",
       "ReleaseBlocking": true,
@@ -1753,6 +2141,90 @@
           "Class": "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests",
           "Method": "Select_AdjustedPriceRevision_PreservesRawPriceAndHistoricalAdjustment",
           "Case": "Select_AdjustedPriceRevision_PreservesRawPriceAndHistoricalAdjustment",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintageCertificationTests",
+          "Method": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects",
+          "Case": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects(\"missing\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintageCertificationTests",
+          "Method": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects",
+          "Case": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects(\"future-publication\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintageCertificationTests",
+          "Method": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects",
+          "Case": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects(\"future-capture\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintageCertificationTests",
+          "Method": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects",
+          "Case": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects(\"invalid-hash\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintageCertificationTests",
+          "Method": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects",
+          "Case": "Select_AdjustedQuoteWithoutEligibleFactorVintage_Rejects(\"capture-before-publication\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintageCertificationTests",
+          "Method": "Select_EligibleFactorVintage_RetainsSourceIdentity",
+          "Case": "Select_EligibleFactorVintage_RetainsSourceIdentity",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintageCertificationTests",
+          "Method": "Select_RawPricePolicy_DoesNotUseFutureAdjustmentEvidence",
+          "Case": "Select_RawPricePolicy_DoesNotUseFutureAdjustmentEvidence",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintagePersistenceCertificationTests",
+          "Method": "UpsertAsync_InvalidVintage_RejectsWholeBatchBeforeCanonicalOrJournalWrite",
+          "Case": "UpsertAsync_InvalidVintage_RejectsWholeBatchBeforeCanonicalOrJournalWrite(\"hash\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintagePersistenceCertificationTests",
+          "Method": "UpsertAsync_InvalidVintage_RejectsWholeBatchBeforeCanonicalOrJournalWrite",
+          "Case": "UpsertAsync_InvalidVintage_RejectsWholeBatchBeforeCanonicalOrJournalWrite(\"version\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintagePersistenceCertificationTests",
+          "Method": "UpsertAsync_InvalidVintage_RejectsWholeBatchBeforeCanonicalOrJournalWrite",
+          "Case": "UpsertAsync_InvalidVintage_RejectsWholeBatchBeforeCanonicalOrJournalWrite(\"dates\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintagePersistenceCertificationTests",
+          "Method": "UpsertAsync_InvalidVintage_RejectsWholeBatchBeforeCanonicalOrJournalWrite",
+          "Case": "UpsertAsync_InvalidVintage_RejectsWholeBatchBeforeCanonicalOrJournalWrite(\"without-adjusted-price\")",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.AdjustmentVintagePersistenceCertificationTests",
+          "Method": "UpsertAsync_NewFactorVintageWithSameQuote_RetainsDistinctSourceRevisionAndNativeProvenance",
+          "Case": "UpsertAsync_NewFactorVintageWithSameQuote_RetainsDistinctSourceRevisionAndNativeProvenance",
           "Result": "Passed"
         }
       ],
@@ -2195,6 +2667,55 @@
         {
           "File": "docs/certification/evidence/lot2/certification.nunit.xml",
           "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+          "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-03-07\",14,21)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+          "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-03-10\",13,20)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+          "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-10-31\",13,20)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+          "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-11-03\",14,21)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+          "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-07-03\",13,17)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+          "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-11-28\",14,18)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+          "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-12-24\",14,18)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
           "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
           "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-03-06\",14,21)",
           "Result": "Passed"
@@ -2242,10 +2763,10 @@
           "Result": "Passed"
         }
       ],
-      "Scope": "AnnouncedNYSECoreSchedule2026Only",
+      "Scope": "NYSECore2025WithExceptionalClosureAndAnnounced2026Only",
       "ReleaseBlocking": true,
       "OwnerRole": "Market data engineer",
-      "NextAction": "Extend the announced NYSE 2026 reference to all required venues/years and actual historical session/DST/half-day publications.",
+      "NextAction": "Extend NYSE core 2025/2026 (including the January 9 exceptional closure) to every required venue/year and historical source revision.",
       "ClosureCriteria": "Match every boundary and zone rule without a one-hour or date shift",
       "HistoricalLot1GapId": "GAP-DBR-023",
       "Disposition": "StillOpen"
@@ -2319,6 +2840,55 @@
         {
           "File": "docs/certification/evidence/lot2/certification.nunit.xml",
           "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+          "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-03-07\",14,21)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+          "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-03-10\",13,20)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+          "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-10-31\",13,20)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+          "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-11-03\",14,21)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+          "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-07-03\",13,17)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+          "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-11-28\",14,18)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
+          "Method": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession",
+          "Case": "SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(\"2025-12-24\",14,18)",
+          "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.IndependentCalendarReferenceCertificationTests",
           "Method": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants",
           "Case": "SaveAsync_OfficialAnnouncedSchedule_RetainsDstAndEarlyCloseUtcInstants(\"2026-03-06\",14,21)",
           "Result": "Passed"
@@ -2366,7 +2936,7 @@
           "Result": "Passed"
         }
       ],
-      "Scope": "AnnouncedNYSECoreSchedule2026Only",
+      "Scope": "NYSECore2025WithExceptionalClosureAndAnnounced2026Only",
       "ReleaseBlocking": true,
       "OwnerRole": "Market data engineer",
       "NextAction": "Qualify complete calendar source publications, revisions and capture dates for every configured research window.",
@@ -2570,9 +3140,16 @@
           "Method": "InitializeAsync_ProductionSchemaAndImmutableFixtures_EmitReproducibleRecoveryCorpus",
           "Case": "InitializeAsync_ProductionSchemaAndImmutableFixtures_EmitReproducibleRecoveryCorpus",
           "Result": "Passed"
+        },
+        {
+          "File": "docs/certification/evidence/lot2/certification.nunit.xml",
+          "Class": "AlgoTrader.Tests.DataCertification.Tests.RecoveryReopenCertificationTests",
+          "Method": "RestoreBackup_ProductionPersistenceRestart_RereadsImmutableInputsAfterControlledCorruption",
+          "Case": "RestoreBackup_ProductionPersistenceRestart_RereadsImmutableInputsAfterControlledCorruption",
+          "Result": "Passed"
         }
       ],
-      "Scope": "SyntheticProductionSchemaRecoveryDrill",
+      "Scope": "SyntheticProductionPersistenceRecoveryAndReopen",
       "ReleaseBlocking": true,
       "OwnerRole": "Persistence engineer / QA",
       "NextAction": "Declare the deployed database/content inventory and approved RPO/RTO; drill a representative corpus with application startup and immutable-input verification.",
@@ -2903,71 +3480,98 @@
   ],
   "FileHashes": {
     "docs/certification/LOT1_GAPS.json": "bff929274b5e1d56831a450c5b80b8a38715b046b21b736d7dcdbf4893370e72",
-    "docs/certification/LOT2_REMEDIATION.md": "b4ebe5b4c180c0b43432b3cc9685455e3b05545832f929345e724641dead8660",
+    "docs/certification/LOT2_REMEDIATION.md": "3b45c63518e16d174f97b71a1f6f8f4a6dcd4d9adb91e03643675a4998a07964",
+    "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Application/MarketBarInput.cs": "561b965f5aabdaf7f60e362c503463c9e40754b1d76d09024e51e5facc0e6b6a",
+    "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Domain/InstrumentCatalog.cs": "ba8e1a1900e5f9f326e3ee156c6756afc63dfe8549dfecfbc875825a13564a31",
+    "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs": "6f6c4ab7193d858fc7fee15b2ad37e98ca91e08d168203589543f8626a2f5c9e",
     "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs": "4a80d68fca3da199f9f5e350121b7a897f4e6bc1e2989f8be77d38c6cc5661f3",
     "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs": "9b80ce335efd930ce9f7152f04d5e6239fec7eb9df3b8134722c36896f5e0c9a",
-    "docs/certification/evidence/lot2/certification.nunit.xml": "332deec65408b415d61f952f4983f057183decd63759135225a9ad6104022c2d",
-    "docs/certification/evidence/lot2/integration.nunit.xml": "e43fe259b9694f1d44e6159198ffde5410911ff98b1faad62797b13b92aac1e0",
-    "docs/certification/evidence/lot2/lot1-source-history.json": "9a9fe40696956694378aa725ca54630e9e1ec9c7fec680886b581501947da45e",
+    "docs/certification/evidence/lot2/certification.nunit.xml": "09ffaba29b4f9c282aa8025c23f74833d25019c160fc7dabf01ca71e68973739",
+    "docs/certification/evidence/lot2/integration.nunit.xml": "5da880d478c01f792529c304e9f596e1363b51b68513e642e03d50ddcedfcb5b",
+    "docs/certification/evidence/lot2/lot1-source-history.json": "1aaa61b649390c9ad426512ca5ec49134497cfd692c37bbced43abe34948fd19",
     "docs/certification/evidence/lot2/policy-red.log": "96f77697dde1a6efa2c854f518ba33e47059e8b933f691086327e2309e1ff614",
     "docs/certification/evidence/lot2/python-green.log": "43a9609c5b9ba99fa492b9208fa6757e3d8c0c14b90e508fd81bf267eb02df1b",
+    "docs/certification/evidence/lot2/remediation/adjustment-vintage-red.log": "cff861d2950eee8ad4ee9f546f59b3476833cf94920d32bcaf89d97000ae8273",
     "docs/certification/evidence/lot2/remediation/api-red.log": "2d01e53f93b00a3c2f75792126d0628dead79b61d7d5ef6183db2d7e00eb4c24",
     "docs/certification/evidence/lot2/remediation/api-red.nunit.xml": "9a2eeff953d0ebe91bada59ce89cb08a0a53d9c30f5263f7300bae8e3d2571d0",
     "docs/certification/evidence/lot2/remediation/baseline-red.log": "d676e2883700b10e2deedcd8070e8c7d58cf5cc65790d1fb989eb780845d6e07",
+    "docs/certification/evidence/lot2/remediation/catalog-selection-red.nunit.xml": "572a8d685499ef18d25764cf0a49169a1afe483f707750d589258faf5e98e54f",
+    "docs/certification/evidence/lot2/remediation/financial-oracle.json": "b51d54fb4af3d74741a633f5f9882db06955eec473c0828765ac7508fa103bfd",
+    "docs/certification/evidence/lot2/remediation/financial-reference-red.log": "46e87b10489010a897b1ae44829accd9d4723d6c10f169449b78328876d83406",
+    "docs/certification/evidence/lot2/remediation/lifecycle-red.nunit.xml": "c01fb999f0e6f57d75b6cae0cdecfe09d7691fd6528cecffeb8a3d6810f8c15a",
     "docs/certification/evidence/lot2/remediation/manifest-red.log": "267a71ef0e8ea3c2d49b042a71bf00f2bad328fe0f9380a47bbc63f1394568c9",
     "docs/certification/evidence/lot2/remediation/manifest-red.nunit.xml": "b38c4f235d95d8f52fc8d85538482260e42c9af22090a3947f6e6986803cc9d3",
     "docs/certification/evidence/lot2/remediation/market-red.log": "6f810b804381bd5366778c7c3d0b5f94183a8ce01c4a9c4078a7402abd23d522",
     "docs/certification/evidence/lot2/remediation/market-red.nunit.xml": "ed6e7c3a77ddf20945d3f2158f38a36b9ee5c3afdbdb8b3b9fe44966cc591f60",
     "docs/certification/evidence/lot2/remediation/policy-red.log": "f4838f9e03d32febc1f6ab049ec052dc9620d5d684ca148c2a6ac3eee131ec96",
     "docs/certification/evidence/lot2/remediation/python-green.log": "3158a1e8670ecf0be26f9abf6a8dd6cbba0eb96c47d6b42b59fceb109a2a4ae3",
-    "docs/certification/evidence/lot2/remediation/recovery-drill.json": "b4ccaecad7ddbd31662e55a04a01dae16dbc0049a8cefc8aafe12e382964e042",
+    "docs/certification/evidence/lot2/remediation/recovery-drill.json": "7cbca3358d127577c3738d933094ec8cdd7bfccba18d7d7bdb10301c19da2fa7",
     "docs/certification/evidence/lot2/remediation/recovery-red.log": "301d90f3d0a29de488c0c846b41fb61123a0a7de7178735e4da6438b50bb3aa3",
-    "docs/certification/evidence/lot2/unit.nunit.xml": "9bf64ca5a2098d60403943c4c1208ceca547b5a38af28c21d962f1dcb4ec3d12",
+    "docs/certification/evidence/lot2/remediation/recovery-reopen.json": "8fed0de20f1ad211d87edce2f292968c63dc1f49d432a372586039a6af2b3ffc",
+    "docs/certification/evidence/lot2/remediation/vintage-storage-red.log": "71f3a95bf3ac08c1569c396e1c31af5fb8ca9f71dd9854ff18ca1dac4baefa11",
+    "docs/certification/evidence/lot2/unit.nunit.xml": "5775c9bbc2099b2ac335dc343215baabb0c0930586686eec60e94def584af605",
     "scripts/certification_catalog.py": "652a0ca8824bf1f928cfb087664fd1ae0e194987c4c1cae9856fd632aaacafb8",
-    "scripts/lot2_certification.py": "310f24a32bcf28df3490116eca108b4384749b75727d6f794c28c0f8d3609793",
+    "scripts/lot2_certification.py": "7435f112cc0864c5d60d2f377cc8619ebbebcac1f3f1f40b4cb9c565bde74316",
     "scripts/manage-sqlite-recovery.py": "ed2179911c5aebce80aa2285e3f099d169608448ee863e7551c56e4f276f1370",
+    "scripts/market_return_reference.py": "650ca948d74a24ee03e0b669e84f5b235e12c3905be2e119e236f6e3f3782385",
     "scripts/sqlite_recovery.py": "6ece96048b7587984ed1fe12ec8e487240503fddd2baf4b09b0940f2b974bc78",
+    "scripts/test-market-return-reference.py": "704c36bc27fe603071c0500eba6b878dcaa6bf1491b6d62c9ba5c29de17af05a",
     "scripts/test-recovery-drill.py": "c13b8e2ef9b1b7b3bec805a6a93cb725a66422005711851f4b578661ab763e70",
     "scripts/tests/test_historical_source_bindings.py": "9e7aa8ee406a086d3f98eeabbf76022e56458e928f5079d878987c8cc054939d",
     "scripts/tests/test_lot2_certification.py": "9874e2fac6584aa683946b05876575363e06c999f9d1f4b1e29e587c455d8717",
+    "scripts/tests/test_market_return_reference.py": "51175a0aca42caf0e3401be569679f40ffd3cdc7faf5da1b6645648ec09801ed",
     "scripts/tests/test_sqlite_recovery.py": "cecb70643743a29e6e925d58c62e9779e0e8fafa8b29e42d75017d35e019e0f5",
     "scripts/verify-lot2-certification.py": "0c32af647357a75ca20bc38cc548253b70521bd61962e81d33bd71eb495157ec",
+    "scripts/verify-market-return-reference.py": "37c33f7619ceff3f41344c1e7d456e1f675947cee254bbb284c24577e4d2a10a",
     "src/AlgoTrader.Application/InstrumentCatalogFactory.cs": "8c1cde89f3ec23aa6584089622d5eed2ab287c018bed3669afe31ac721644505",
-    "src/AlgoTrader.Application/MarketBarInput.cs": "561b965f5aabdaf7f60e362c503463c9e40754b1d76d09024e51e5facc0e6b6a",
+    "src/AlgoTrader.Application/MarketBarInput.cs": "1bc9e7761c1f8b63371ada050b52efd7217973449de553529d5ccbaecc225722",
     "src/AlgoTrader.Application/MarketDataAsset.cs": "515510d8c07a67aff823356ad1aa3f7a2bf91ebd9e59651fb9274e6d609d8426",
-    "src/AlgoTrader.Domain/InstrumentCatalog.cs": "ba8e1a1900e5f9f326e3ee156c6756afc63dfe8549dfecfbc875825a13564a31",
+    "src/AlgoTrader.Domain/InstrumentCatalog.cs": "e43164b35fb0144861358bde4b40761516be800157bb46552030f5393803d2b2",
+    "src/AlgoTrader.Domain/InstrumentDefinition.cs": "4132c2594345dec06154c3607df14d49e19bff8c1766d2c781e0a62941a1bcc5",
+    "src/AlgoTrader.Domain/MarketAdjustmentVintage.cs": "e43804f78fabf40a83e5c6adb78fb610c610550737252e722a1dd64c2467e2bb",
     "src/AlgoTrader.Domain/MarketPriceReconciliationPolicy.cs": "f8ebd14cb183269a9e5d4f9aec8ea54d13870fe8fa48e54c757ee8e223986079",
+    "src/AlgoTrader.Domain/NativeMarketObservation.cs": "33202cf854f4aa5464942e873ca68ababc243807c9c78908a5eac7bd8a18446f",
     "src/AlgoTrader.Domain/TradingCalendarIntegrity.cs": "0a977c21f1739ffbc62d6b2a13773325576972a1e3cd1c144e090b215963db83",
     "src/AlgoTrader.Hosting.Contracts/DataHubAssetOptions.cs": "9f97eae0240e097d8bac8cf1207bbc1c20e7f5759d434bf3d51744ed9c114ff7",
     "src/AlgoTrader.Hosting.Contracts/StoredMarketInputSnapshot.cs": "248da6a70ad97b6df2db8d6962c913148eb4c1897219286f3be7e076061cb975",
+    "src/AlgoTrader.MarketData/CatalogMarketHistoryRequests.cs": "95f915b2e22a5c8b790d6699fba1f9024d6939f7d48bffda66c8299d450b1bb9",
     "src/AlgoTrader.MarketData/MarketCoverageEvaluator.cs": "9ed056671a753fddc053af05336e3a2a2c66c87c561ffb81a88642afcc8d14b8",
     "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs": "c3adedb98ffff8397f0db2807afc4af8aed9f77b7b7dc2eb99c56a2adc4fdbaa",
-    "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs": "6f6c4ab7193d858fc7fee15b2ad37e98ca91e08d168203589543f8626a2f5c9e",
+    "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs": "a8b91f5dde092a7dfd0583b362452820a2deaf7401fd372d5fe3aa265d3acb8a",
     "src/AlgoTrader.Persistence.Risk.Sqlite/InstrumentCatalogSql.cs": "2dcfd48d59b46b63f36da97acd263ec2e0cedf03e287827e645707fde8420e62",
     "src/AlgoTrader.Persistence.Risk.Sqlite/MarketAdjustedCloseSchema.cs": "480548d090073cfcfc78500ce02071504dedd5b7f8149a39cbfc9ba01e6bfa6e",
     "src/AlgoTrader.Persistence.Risk.Sqlite/MarketRevisionJournal.cs": "5c11d59a3991239d76cad06bb8f784ab6ccde2a5fdf9adb05d1a706479f2f565",
     "src/AlgoTrader.Persistence.Risk.Sqlite/SqliteInstrumentCatalogStore.cs": "f1863c314eb003e50f60aff375d08a0eac5be4855c876412fd18efcdd3718908",
+    "src/AlgoTrader.Persistence.Risk.Sqlite/SqliteMarketObservationReader.cs": "8dd14a96e3d20d5f54cb7c5cb918baa8fc1af030e4e8c44de5f96873376d49b0",
     "src/AlgoTrader.Persistence.Risk.Sqlite/TradingCalendarSql.cs": "b7fa30faca6b48f6061307e313a1e5f9f1c92688579125f32a786a1ca1094985",
     "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDataModelMigration.cs": "6c7422ec38374233439318ff81ca255d5676fd9c87d6ebd5836ad9f890255ff4",
     "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDocumentIngestionStore.cs": "8415ad9a4cb2df1b087d5fe526cf36df6a0e0220b67dae4b17028ec6d0c74c3a",
     "src/AlgoTrader.Persistence.Sqlite/SqliteDatabaseIntegrity.cs": "233f2a61623d484200107ddd665553d663be109fc0298a25e427754204487736",
     "src/AlgoTrader.Persistence.Sqlite/SqliteSpecialistPersistenceProvider.cs": "f15279650761696764c9e49ba597f0b5d116019a3dac016d270ff728f90be3c7",
     "src/AlgoTrader.Research.Endpoints/Controllers/DiscoveryController.cs": "b87c86700d8248bd566326e949509ba4d187a5e5fae6afa424af517270b243af",
-    "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs": "3d545e3d0842085dd2a42ba2538092d4acf200ef4ee9dff19d738ac22a48473c",
-    "src/AlgoTrader.Research.Runtime/MarketPriceReconciliation.cs": "da9e850d5ab4d14bbe427f0ec19aac215bd2a2db2b85b6077ca296daa795f735",
-    "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs": "9d0e146fe0a055ca5544db5d792b4db80c33ef2b1a377ee9faacf00ae6662a29",
+    "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs": "c63ff063f37f3451da2c5a01b7ec5c10ec2d981465d156fc1078ea4d26459e8a",
+    "src/AlgoTrader.Research.Runtime/MarketPriceReconciliation.cs": "f821c3f9f2c40e7b80fc9d8d06b8c3f61ae8763393759f18af168f700d5ae65d",
+    "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs": "c39ee678889a8596e4efe87a6111235eed880f20d6c1215e54290dc29f7ed08a",
     "tests/Certification/AlgoTrader.Tests.DataCertification/AlgoTrader.Tests.DataCertification.csproj": "e03f427d8c547e8ce99239695c00800a27095113e7871bb3a3070850dedd0860",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/certification-requirements.json": "2d7c9299d296c9cc534e63bafca1bad5d85d26a88d01ca3483d9050d24a4cc76",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/nyse-2025-reference.json": "3d82069b8d492e9b8796de5641e3e9605a01f882718b1b246677680118fbf192",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/nyse-2025-snapshot.json": "05dec464b9d648c40ee86fdd3531b0d205244e2703acfd10479006eec1ba9e29",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/nyse-2026-reference.json": "16b3b36538150fa784e2cc47af83f823649c1f812e0c6e01b5cbbd334797e830",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/nyse-2026-snapshot.json": "17f6aa2af03c7c42a2ff882c2d3cc98786eff84fa66477d7d9ae58522487d4b6",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/sp500-2022-twitter-transition-reference.json": "6a274923680f5c4d6b1a61f7f393f962bc32e74574173aef1ab3fab76900400f",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/AdjustmentVintageCertificationTests.cs": "b82866efc15c1ddb58bdafaaab710ccf466658ca58e853d22d9342f61b645bab",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/AdjustmentVintagePersistenceCertificationTests.cs": "fd17dc9836062c8e8a65153da5d366e75dec1d3f7d89adff27fb5762cf995919",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/DocumentTemporalCertificationTests.cs": "2cf54cae3450f50fb9fc9b7c3fbf7c9e357aa123d03c42934433963033469eb2",
-    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/IndependentCalendarReferenceCertificationTests.cs": "cb985def89665de87daed4d68a0387c999ab949b8e5138d4ed1acf653c266306",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/HistoricalCatalogSelectionCertificationTests.cs": "c906b3ba085a912d394ad654c1a21c60ad83a85c5db84fa89a66651d1edbdef4",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/IndependentCalendarReferenceCertificationTests.cs": "3a2f05a510d95cfecbfa376ce02090ced12b55c9c032c3c650191289e32af8f6",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/InstrumentLifetimeCertificationTests.cs": "bacbe20293de90bfe8e81815236e05414660c4fbc76ec98f1c4f3b41dd38b2d5",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/IntegritySqlCertificationTests.cs": "6b964746a0a93ca1ac16575401594f5763db16ac84bd04d87874a616819657e5",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MacroTemporalCertificationTests.cs": "64de0cf3acdb8e2f6ffd1ceda059975d6bfe501b439e0c949c92713a89e1929b",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPersistenceCertificationTests.cs": "1dcf0bb5efccc4ed4aba5ca524b9241d39525269457ceee743f80515adbe71d4",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPointInTimeCertificationTests.cs": "422aaf97e636750f91e4848bc7bb462678f21acdc26ca094806abc6006c713a4",
-    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs": "61bad6ee6350b42a07b1321c09f6404b006e62ac3581ede60666e040b081a265",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs": "73e570f1dc001d7afdb2518b8ca7405297bf9ef7929279bacdc838543a4a6674",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/RecoveryCorpusCertificationTests.cs": "9483d7ab63ef91a7e1d3fdbda698ed3a3a50b72cf9ba8822cbe91723ff96820a",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/RecoveryReopenCertificationTests.cs": "a416336aca4c4021a72e1082c2afa2348c01a5b6ae32009aa767024da1d63d85",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SchemaCertificationTests.cs": "0188d70780f78b4a6a1a1c11b93f7aa11dc37203a8cb8e053b93726f0a0bb833",
     "tests/Integration/AlgoTrader.IntegrationTests/AdjustedClosePersistenceTests.cs": "1b8fbeaabaf4d4c9cf9ea915a236d1940890ba06b58643fa179676e3bd5f2b6c",
     "tests/Integration/AlgoTrader.IntegrationTests/AdjustedCloseProviderTests.cs": "0e572f6467a726d863ec2f04750645a84e038c1804e58b5d0cdd5117f57214d4",
@@ -2985,7 +3589,7 @@
   },
   "Limits": [
     "No production financial corpus or independent corporate-action history was supplied; the retained NYSE 2026 reference is an announced schedule only.",
-    "Recovery tooling and a production-schema fixture drill qualify hashes, logical contents and declared fixture budgets; deployed corpus completeness, production SLOs and application restart remain unqualified.",
+    "Recovery tooling and a production-schema fixture drill qualify hashes, logical contents and declared fixture budgets; deployed corpus completeness, production SLOs and full host-service restart remain unqualified; production persistence startup and native rereads are qualified on fixtures.",
     "Corruption tests prove rejection/recovery boundaries, not the root cause of a real disk incident.",
     "Fresh scoped results supplement the immutable Lot 1 baseline; partial external-truth requirements remain open.",
     "Passing test cases are not the same as passing requirements; all 44 P0 requirements must be qualified."

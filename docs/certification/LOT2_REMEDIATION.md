@@ -1,6 +1,6 @@
 # Lot 2 engineering remediation
 
-This increment fixes the stale DBR-004 disposition, adds configurable numeric provider reconciliation to the actual stored-market research path, rejects ambiguous equal-capture revisions, retains an independently sourced announced NYSE 2026 calendar, and provides offline recovery/incident tooling. It does not issue a complete financial certificate.
+This increment enforces dated instrument/universe identity and adjustment-factor vintages in the stored-market research path, adds an independent split/dividend/FX oracle, extends NYSE references to 2025/2026, and verifies persistence restart/native source reads after controlled-corruption recovery. It also retains provider reconciliation, equal-capture safeguards and the corrected DBR-004 disposition. It does not issue a complete financial certificate.
 
 ## Price selection
 
@@ -34,7 +34,7 @@ Sources:
 - [NYSE core session hours](https://www.nyse.com/trade/hours-calendars)
 - [NIST 2026 DST boundaries](https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst)
 
-Scope is the announced NYSE core-equities schedule for 2026. It is not an actual-session/unscheduled-halt history, coverage of other venues/years or proof that the local system observed those publications before their retained capture date. DBR-023/026 therefore remain only partially qualified.
+The 2026 fixture covers the announced NYSE core-equities schedule. The additional 2025 fixture described below incorporates a separately published exceptional closure. Neither is an exhaustive intraday-halt history, coverage of other venues/years or proof that the local system observed publications before their retained capture date. DBR-023/026 therefore remain only partially qualified.
 
 ## Offline backup and restore
 
@@ -72,3 +72,81 @@ Incident capture preserves original database/WAL/SHM/journal bytes and analyzes 
 ## Evidence policy
 
 Lot 1 remains a historical assessment. Where production code changes, its original bytes are archived and checked against the original SHA256, while Lot 2 binds the current bytes and fresh execution. No old passing execution is relabeled as a test of changed code. Current dispositions and precise remaining blockers are in LOT2_INTEGRITY.json.
+
+## Dated identity and adjustment vintages
+
+`InstrumentDefinition.TradableFrom` and `TradableUntil` declare a tradable lifetime
+with an exclusive end. A declared end requires a start and must be later than it.
+Null bounds preserve existing serialized catalogs. History requests split at these
+boundaries and omit nontradable periods, even when provider mappings remain open.
+Stored-data discovery now resolves each eligible provider revision against the
+supplied dated catalog: membership, lifetime, provider symbol, stable instrument
+identity and catalog version must agree. An old constituent can be resolved in its
+historical window even when current provider configuration uses another ticker.
+Daily bar dates use the existing UTC session-date convention.
+
+The retained S&P DJI factual reference covers only the TWTR-to-ACGL index transition
+effective before opening on November 1, 2022. This is not a delisting date or a
+complete S&P 500 membership inventory. Lifecycle tests remain synthetic.
+
+`MarketBarInput.AdjustmentVintage` and native market observations optionally retain
+`VersionId`, `PublishedAtUtc`, `CapturedAtUtc` and lowercase `ContentSha256` for the
+factor source. Invalid or orphan metadata rejects the whole write batch. A changed
+factor version produces a distinct immutable revision even when the quote is equal.
+Legacy null metadata is omitted from serialization to preserve existing hashes.
+Adjusted provider reconciliation now requires this metadata, publication no later
+than simulation cutoff, capture no later than knowledge cutoff, and factor capture
+no later than observation capture. Raw-price reconciliation does not use the factor.
+This deliberately makes previously unqualified adjusted comparisons fail closed.
+Source identifiers and hashes alone do not prove that a provider's historical factor
+file is authentic or complete; those references still need to be retained/reviewed.
+
+## Independent financial arithmetic
+
+Run `python3 scripts/verify-market-return-reference.py <reference.json>` to compare
+separately sourced raw closes/actions with an adjusted-price series. Exit codes are
+0 for agreement, 2 for a discrepancy, and 1 for invalid/missing evidence. The JSON
+contract is demonstrated in `scripts/tests/test_market_return_reference.py`.
+
+The explicit convention is `ReinvestGrossAtEventClose-v1`: each action's
+`CashPerOldShare` is per share immediately before that action; cash is converted by
+`CashFxToPriceCurrency` and reinvested at that session's closing price. Split and
+cash events on one session must be combined explicitly in these units. The gross
+interval factor is `(SplitRatio * Close + CashPerOldShare * FX) / PreviousClose`.
+Every interval is compared, preventing offsetting errors from hiding in an endpoint
+return. Reverse splits, compounded reinvestment and independently versioned FX are
+supported. Taxes, fees, net indexes and other provider conventions are not implied.
+
+Prices declare a stable document-level instrument and currency, unique ordered
+sessions, raw `Close`, `AdjustedClose`, separate `Source` and `AdjustedSource`.
+Actions declare `ExSession`, ratio, cash amount/currency/FX and `Source`; foreign
+currency requires `FxSource`. Each source requires version, SHA-256, publication
+and capture instants with explicit offsets. Inputs are bounded, prices must be
+positive/finite, and reference vintages must be eligible at cutoff/known-by.
+Absolute/relative tolerances are caller-declared and must be reviewed for use on
+real instruments. The five retained Python tests qualify this synthetic oracle
+contract; they do not supply missing independent real-world price captures.
+
+## Extended calendar and recovery qualification
+
+The 2025 NYSE core reference includes 250 sessions and the separately published
+January 9 exceptional closure, three early closes and both DST transitions.
+Publisher facts and dates are retained separately from the derived calendar; they
+are summaries, not original HTTP captures or proof of observation in 2025. The
+2026 announced schedule remains separately versioned. Other venues and years are
+not qualified by these examples.
+
+`RecoveryReopenCertificationTests` executes the actual recovery CLI against four
+production-schema fixture databases. After a verified backup it overwrites the
+Risk header, preserves an incident package, confirms startup rejects the damaged
+source without changing it, and restores the good backup into a new directory.
+Two fresh production persistence providers initialize successfully; typed native
+readers verify exact market and macro versions, and four raw-capture bodies are
+reread. The controlled injection is known; a real storage incident's root cause is
+still unresolved. This qualifies persistence startup on a fixture, not full host
+service restart, deployed inventory completeness or production RPO/RTO approval.
+
+TDD proof: lifecycle red 7/9 failures -> green; catalog-aware selection red 5/5
+failures -> green; adjustment eligibility red 6/7 failures -> green; malformed
+factor persistence red 4/5 failures -> green; independent arithmetic red -> green.
+The current retained certification run replaces the earlier 131-case evidence.

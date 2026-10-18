@@ -60,6 +60,34 @@ public sealed class IndependentCalendarReferenceCertificationTests
         Assert.That(snapshot.Days.Single(day => day.Date == new DateOnly(2026, 11, 26)).OpenUtc, Is.Null);
     }
 
+    [TestCase("2025-03-07", 14, 21)]
+    [TestCase("2025-03-10", 13, 20)]
+    [TestCase("2025-10-31", 13, 20)]
+    [TestCase("2025-11-03", 14, 21)]
+    [TestCase("2025-07-03", 13, 17)]
+    [TestCase("2025-11-28", 14, 18)]
+    [TestCase("2025-12-24", 14, 18)]
+    public async Task SaveAsync_HistoricalScheduleWithExceptionalClosure_RetainsUtcSession(string date, int openHour, int closeHour)
+    {
+        var snapshot = JsonSerializer.Deserialize<TradingCalendarSnapshot>(File.ReadAllText(
+            Path.Combine(TestContext.CurrentContext.TestDirectory, "Catalog", "nyse-2025-snapshot.json")))!;
+        await using var database = SqliteTestDatabase.Create(nameof(IndependentCalendarReferenceCertificationTests));
+        var store = new SqliteTradingCalendarStore(database.ConnectionString);
+        await store.InitializeAsync(CancellationToken.None);
+
+        await store.SaveAsync(snapshot, CancellationToken.None);
+        var read = await new SqliteTradingCalendarStore(database.ConnectionString).GetCoveringAsync(
+            snapshot.CalendarId, snapshot.From, snapshot.To, CancellationToken.None);
+
+        var day = read!.Days.Single(item => item.Date == DateOnly.Parse(date));
+        Assert.That(day.OpenUtc, Is.EqualTo(new DateTimeOffset(DateTime.Parse(date).AddHours(openHour).AddMinutes(30), TimeSpan.Zero)));
+        Assert.That(day.CloseUtc, Is.EqualTo(new DateTimeOffset(DateTime.Parse(date).AddHours(closeHour), TimeSpan.Zero)));
+        Assert.That(read.Days.Count(item => item.OpenUtc is not null), Is.EqualTo(250));
+        Assert.That(read.Days.Single(item => item.Date == new DateOnly(2025, 1, 9)).ClosureReason, Is.EqualTo("National day of mourning"));
+        var facts = File.ReadAllBytes(Path.Combine(TestContext.CurrentContext.TestDirectory, "Catalog", "nyse-2025-reference.json"));
+        Assert.That(read.Id, Does.EndWith(Convert.ToHexString(SHA256.HashData(facts)).ToLowerInvariant()));
+    }
+
     private static TradingCalendarSnapshot ReadSnapshot() => JsonSerializer.Deserialize<TradingCalendarSnapshot>(
         File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "Catalog", "nyse-2026-snapshot.json")))
         ?? throw new InvalidDataException("Missing announced calendar fixture.");

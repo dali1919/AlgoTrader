@@ -5,14 +5,18 @@ namespace AlgoTrader.HostV6;
 
 public static class StoredMarketRevisionSelector
 {
-    public const string PolicyVersion = "configured-provider-order-latest-known-reconciled-v2";
+    public const string PolicyVersion = "configured-provider-order-latest-known-reconciled-catalog-v3";
 
     public static NativeMarketObservation[] Select(NativeMarketObservation[] revisions, MarketDataAsset asset,
-        DateTimeOffset cutoff, DateTimeOffset knownBy)
+        DateTimeOffset cutoff, DateTimeOffset knownBy, InstrumentCatalogSnapshot? catalog = null)
     {
         if (revisions.Any(row => !string.Equals(row.Symbol, asset.Id, StringComparison.OrdinalIgnoreCase)))
         {
             throw new InvalidDataException("Market revision belongs to a different research asset.");
+        }
+        if (catalog is not null)
+        {
+            InstrumentCatalog.Validate(catalog);
         }
         MarketPriceReconciliation.ValidatePolicy(asset);
         var preference = asset.ProviderSymbols.Keys.ToArray();
@@ -23,7 +27,35 @@ public static class StoredMarketRevisionSelector
                 var latest = group.GroupBy(row => row.Provider, StringComparer.OrdinalIgnoreCase)
                     .OrderBy(provider => Rank(preference, provider.Key))
                     .Select(LatestUnambiguous).ToArray();
-                MarketPriceReconciliation.ValidatePrices(latest, asset);
+                var datedAsset = asset;
+                if (catalog is not null)
+                {
+                    foreach (var row in latest)
+                    {
+                        ResolvedResearchInstrument resolved;
+                        try
+                        {
+                            resolved = InstrumentCatalog.Resolve(catalog, asset.Id, row.Provider,
+                                DateOnly.FromDateTime(row.AvailableAtUtc.UtcDateTime));
+                        }
+                        catch (InvalidOperationException error)
+                        {
+                            throw new InvalidDataException("Market revision is outside the dated universe, mapping or instrument lifetime.", error);
+                        }
+                        if (row.CatalogVersionId != catalog.Id
+                            || !string.Equals(row.InstrumentId, resolved.Instrument.Id, StringComparison.OrdinalIgnoreCase)
+                            || !string.Equals(row.SourceProviderSymbol, resolved.ProviderSymbol, StringComparison.Ordinal))
+                        {
+                            throw new InvalidDataException("Market revision identity disagrees with the dated catalog.");
+                        }
+                        datedAsset = asset with
+                        {
+                            Instrument = resolved.Instrument,
+                            Currency = resolved.Instrument.Currency
+                        };
+                    }
+                }
+                MarketPriceReconciliation.ValidatePrices(latest, datedAsset, cutoff, knownBy);
                 return latest[0];
             })
             .OrderBy(row => row.AvailableAtUtc).ToArray();

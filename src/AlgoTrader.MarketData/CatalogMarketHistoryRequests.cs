@@ -17,6 +17,8 @@ public static class CatalogMarketHistoryRequests
         var boundaries = catalog.ProviderMappings.SelectMany(item => Dates(item.ValidFrom, item.ValidTo))
             .Concat(catalog.Bindings.SelectMany(item => Dates(item.ValidFrom, item.ValidTo)))
             .Concat(catalog.Memberships.SelectMany(item => Dates(item.ValidFrom, item.ValidTo)))
+            .Concat(catalog.Instruments.SelectMany(item =>
+                new[] { item.TradableFrom, item.TradableUntil }.OfType<DateOnly>()))
             .Append(from).Append(endExclusive).Where(date => date >= from && date <= endExclusive)
             .Distinct().Order().ToArray();
         var requests = new List<MarketHistoryRequest>();
@@ -34,6 +36,11 @@ public static class CatalogMarketHistoryRequests
                 var binding = catalog.Bindings.SingleOrDefault(item => Equal(item.ResearchAssetId, asset.Id)
                     && InstrumentCatalog.Includes(item.ValidFrom, item.ValidTo, period.First))
                     ?? throw new InvalidOperationException("A universe member has no instrument binding in the requested period.");
+                var instrument = catalog.Instruments.Single(item => Equal(item.Id, binding.InstrumentId));
+                if (!InstrumentCatalog.IsTradable(instrument, period.First))
+                {
+                    continue;
+                }
                 if (!catalog.ProviderMappings.Any(item => Equal(item.InstrumentId, binding.InstrumentId)
                     && Equal(item.Provider, provider) && InstrumentCatalog.Includes(item.ValidFrom, item.ValidTo, period.First)))
                 {

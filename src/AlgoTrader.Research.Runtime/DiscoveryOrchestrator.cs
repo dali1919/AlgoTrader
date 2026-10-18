@@ -49,7 +49,7 @@ public sealed class DiscoveryOrchestrator(IResearchArchive archive, IDiscoveryRu
                 request.Cutoff,
                 request.MarketTemporalMode,
                 cancellationToken);
-            var selected = StoredMarketRevisionSelector.Select(revisions, configured[symbol], request.Cutoff, knownBy);
+            var selected = StoredMarketRevisionSelector.Select(revisions, configured[symbol], request.Cutoff, knownBy, catalog);
             selectedRevisions.AddRange(selected);
             market.AddRange(selected.Select(bar => new MarketObservation(
                 symbol,

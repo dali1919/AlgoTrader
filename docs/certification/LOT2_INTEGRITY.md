@@ -5,13 +5,13 @@ Verdict: **NotCertified**. Full Data Backtest-Ready certification remains blocke
 Scope: campaigns A, B, C, H and I; DBR-001–026 and DBR-065–082 (44 P0 requirements).
 Baseline: `dfde5963352261094e062d8df61c18b10ece3a9e` (merged PR #32); remediation changes provider reconciliation and rejects ambiguous equal-capture revisions.
 
-Executed: **238 passing NUnit cases**, including 13 new independent SQL/backup cases; no failures or skips.
+Executed: **274 passing NUnit cases**, including 13 new independent SQL/backup cases; no failures or skips.
 These include broader fixture regressions; passing case counts do not equal independently qualified requirements.
 
 | Assessment | Requirements |
 |---|---:|
-| Gap | 5 |
-| Partial | 5 |
+| Gap | 1 |
+| Partial | 9 |
 | VerifiedOffline | 34 |
 
 DBR-004, DBR-068 and DBR-069 now have retained per-case proof and are closed for their offline acceptance scope.
@@ -19,9 +19,9 @@ The Lot 1 assessment and its historical gap register are preserved; current Lot 
 
 ## Engineering remediation
 
-46 additional NUnit acceptance cases cover configured numeric provider reconciliation, equal-capture ambiguity, the independently retained announced NYSE 2026 calendar, and a production-schema recovery corpus.
+82 additional NUnit acceptance cases cover dated catalog/lifetimes, factor vintages, provider reconciliation, NYSE 2025/2026 references and production persistence recovery/reopen. Five additional Python oracle tests cover split/dividend/reinvestment/FX arithmetic and source eligibility.
 The operational recovery drill restored four domains, 166 tables and 73 rows plus external content with all byte/schema/content hashes, integrity checks and foreign keys verified. Its RPO/RTO budgets apply to the synthetic drill, not a production SLO.
-DBR-018 remains partial pending independent numeric financial evidence. DBR-023/026 are partially qualified for one announced market/year. DBR-070 remains partial pending deployed-corpus and service-restart qualification. See LOT2_REMEDIATION.md for configuration and operation.
+DBR-018 remains partial pending independent numeric financial evidence. DBR-023/026 are partially qualified for NYSE core 2025/2026 only. DBR-070 now includes two production persistence initializations, native market/macro and four raw-capture rereads after restore; deployed-corpus and full host-service qualification remain open. See LOT2_REMEDIATION.md for configuration and operation.
 
 ## Independent SQL and negative controls
 
@@ -39,12 +39,12 @@ The injected invalid rows are negative oracle controls in disposable fixtures, n
 | Requirement | Owner | Required evidence/action |
 |---|---|---|
 | DBR-006 — Delisting and ticker reuse truth | Quant data engineer | Retain independent listing/delisting and ticker-reuse histories for configured instruments and compare dated resolution. |
-| DBR-007 — Historical universe without survivorship bias | Quant data engineer | Retain dated membership/constituent references for the intended universe and verify historical additions/removals without survivorship bias. |
+| DBR-007 — Historical universe without survivorship bias | Quant data engineer | Extend the independently referenced TWTR/ACGL November 2022 transition to complete dated membership histories for the intended universe. |
 | DBR-015 — Split-adjustment financial truth | Quant researcher | Retain independent split events and provider price captures; compare adjusted economic returns against the independent reference. |
 | DBR-016 — Dividend-adjustment financial truth | Quant researcher | Declare dividend/reinvestment/FX conventions, retain independent cash flows and prices, and compare within reviewed tolerances. |
 | DBR-017 — Corporate-action adjustment vintage eligibility | Quant researcher | Retain provider adjustment-factor publication/capture vintages and qualify strict historical eligibility on real actions. |
 | DBR-018 — Cross-provider numeric price reconciliation | Quant researcher | Configure reviewed per-asset PriceReconciliation tolerances and retain independent aligned numeric price references and discrepancy dispositions. |
-| DBR-023 — Real exchange timezone and DST oracle | Market data engineer | Extend the announced NYSE 2026 reference to all required venues/years and actual historical session/DST/half-day publications. |
+| DBR-023 — Real exchange timezone and DST oracle | Market data engineer | Extend NYSE core 2025/2026 (including the January 9 exceptional closure) to every required venue/year and historical source revision. |
 | DBR-026 — Independent calendar source qualification | Market data engineer | Qualify complete calendar source publications, revisions and capture dates for every configured research window. |
 | DBR-070 — Operational backup and restore acceptance | Persistence engineer / QA | Declare the deployed database/content inventory and approved RPO/RTO; drill a representative corpus with application startup and immutable-input verification. |
 | DBR-074 — Physical corruption root cause has operational evidence | Persistence engineer / QA | Preserve a real incident's original files, workload, host/storage-health logs; document the cause or explicitly unknown cause and verified recovery. |
@@ -52,8 +52,8 @@ The injected invalid rows are negative oracle controls in disposable fixtures, n
 ## Evidence and reproduction
 
 LOT2_INTEGRITY.json binds every mapped method/parameter case, the source/test hashes and the three fresh NUnit XML files under evidence/lot2/.
-238 cases = 131 certification + 94 selected integration + 13 selected unit cases. Filtered discovery totals are recorded separately.
-Local execution used NUnitLite because the local VSTest host cannot initialize its process diagnostics; normal adapter execution and coverage gates run in CI.
+274 cases = 167 certification + 94 selected integration + 13 selected unit cases. Filtered discovery totals are recorded separately.
+The retained run used NUnitLite; affected adapter executions also ran locally. Normal solution builds, adapter regressions and both coverage gates run in CI.
 
 ```sh
 python3 -m unittest discover -s scripts/tests -v
@@ -68,7 +68,7 @@ CI checks that committed reports reproduce exactly; it also reruns the normal un
 ## Qualification limits
 
 - No production financial corpus or independent corporate-action history was supplied; the retained NYSE 2026 reference is an announced schedule only.
-- Recovery tooling and a production-schema fixture drill qualify hashes, logical contents and declared fixture budgets; deployed corpus completeness, production SLOs and application restart remain unqualified.
+- Recovery tooling and a production-schema fixture drill qualify hashes, logical contents and declared fixture budgets; deployed corpus completeness, production SLOs and full host-service restart remain unqualified; production persistence startup and native rereads are qualified on fixtures.
 - Corruption tests prove rejection/recovery boundaries, not the root cause of a real disk incident.
 - Fresh scoped results supplement the immutable Lot 1 baseline; partial external-truth requirements remain open.
 - Passing test cases are not the same as passing requirements; all 44 P0 requirements must be qualified.

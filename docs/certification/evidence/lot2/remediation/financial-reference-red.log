@@ -1,0 +1,209 @@
+EEEEEEEEEEEEEEEEEEEE
+======================================================================
+ERROR: test_gross_cash_reinvested_at_event_close_in_declared_fx (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_gross_cash_reinvested_at_event_close_in_declared_fx)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 36, in test_gross_cash_reinvested_at_event_close_in_declared_fx
+    self.assertTrue(verify_return_reference(doc)["Accepted"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_invalid_or_ambiguous_evidence_rejected (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected) (change=<function MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected.<locals>.<lambda> at 0x7f25d42cf9c0>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 73, in test_invalid_or_ambiguous_evidence_rejected
+    verify_return_reference(doc)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_invalid_or_ambiguous_evidence_rejected (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected) (change=<function MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected.<locals>.<lambda> at 0x7f25d42cf920>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 73, in test_invalid_or_ambiguous_evidence_rejected
+    verify_return_reference(doc)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_invalid_or_ambiguous_evidence_rejected (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected) (change=<function MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected.<locals>.<lambda> at 0x7f25d42cfa60>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 73, in test_invalid_or_ambiguous_evidence_rejected
+    verify_return_reference(doc)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_invalid_or_ambiguous_evidence_rejected (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected) (change=<function MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected.<locals>.<lambda> at 0x7f25d42cfb00>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 73, in test_invalid_or_ambiguous_evidence_rejected
+    verify_return_reference(doc)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_invalid_or_ambiguous_evidence_rejected (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected) (change=<function MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected.<locals>.<lambda> at 0x7f25d42cfba0>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 73, in test_invalid_or_ambiguous_evidence_rejected
+    verify_return_reference(doc)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_invalid_or_ambiguous_evidence_rejected (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected) (change=<function MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected.<locals>.<lambda> at 0x7f25d42cfc40>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 73, in test_invalid_or_ambiguous_evidence_rejected
+    verify_return_reference(doc)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_invalid_or_ambiguous_evidence_rejected (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected) (change=<function MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected.<locals>.<lambda> at 0x7f25d42cfce0>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 73, in test_invalid_or_ambiguous_evidence_rejected
+    verify_return_reference(doc)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_invalid_or_ambiguous_evidence_rejected (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected) (change=<function MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected.<locals>.<lambda> at 0x7f25d42cfd80>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 73, in test_invalid_or_ambiguous_evidence_rejected
+    verify_return_reference(doc)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_invalid_or_ambiguous_evidence_rejected (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected) (change=<function MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected.<locals>.<lambda> at 0x7f25d42cfe20>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 73, in test_invalid_or_ambiguous_evidence_rejected
+    verify_return_reference(doc)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_invalid_or_ambiguous_evidence_rejected (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected) (change=<function MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected.<locals>.<lambda> at 0x7f25d42cfec0>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 73, in test_invalid_or_ambiguous_evidence_rejected
+    verify_return_reference(doc)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_invalid_or_ambiguous_evidence_rejected (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected) (change=<function MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected.<locals>.<lambda> at 0x7f25d42cff60>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 73, in test_invalid_or_ambiguous_evidence_rejected
+    verify_return_reference(doc)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_invalid_or_ambiguous_evidence_rejected (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected) (change=<function MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected.<locals>.<lambda> at 0x7f25d40cc040>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 73, in test_invalid_or_ambiguous_evidence_rejected
+    verify_return_reference(doc)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_invalid_or_ambiguous_evidence_rejected (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected) (change=<function MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected.<locals>.<lambda> at 0x7f25d40cc0e0>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 73, in test_invalid_or_ambiguous_evidence_rejected
+    verify_return_reference(doc)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_invalid_or_ambiguous_evidence_rejected (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected) (change=<function MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected.<locals>.<lambda> at 0x7f25d40cc180>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 73, in test_invalid_or_ambiguous_evidence_rejected
+    verify_return_reference(doc)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_invalid_or_ambiguous_evidence_rejected (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected) (change=<function MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected.<locals>.<lambda> at 0x7f25d40cc220>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 73, in test_invalid_or_ambiguous_evidence_rejected
+    verify_return_reference(doc)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_invalid_or_ambiguous_evidence_rejected (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected) (change=<function MarketReturnReferenceTests.test_invalid_or_ambiguous_evidence_rejected.<locals>.<lambda> at 0x7f25d40cc2c0>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 73, in test_invalid_or_ambiguous_evidence_rejected
+    verify_return_reference(doc)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_reinvestment_compounds_and_does_not_hide_offsetting_errors (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_reinvestment_compounds_and_does_not_hide_offsetting_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 46, in test_reinvestment_compounds_and_does_not_hide_offsetting_errors
+    self.assertTrue(verify_return_reference(doc)["Accepted"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_reverse_split_preserves_wealth (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_reverse_split_preserves_wealth)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 29, in test_reverse_split_preserves_wealth
+    self.assertTrue(verify_return_reference(doc)["Accepted"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+======================================================================
+ERROR: test_split_preserves_wealth_and_detects_unadjusted_series (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_split_preserves_wealth_and_detects_unadjusted_series)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 21, in test_split_preserves_wealth_and_detects_unadjusted_series
+    self.assertTrue(verify_return_reference(doc)["Accepted"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/market_return_reference.py", line 3, in verify_return_reference
+    raise NotImplementedError("Financial reference qualification is not implemented")
+NotImplementedError: Financial reference qualification is not implemented
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (errors=20)

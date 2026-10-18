@@ -38,6 +38,8 @@ jobs:
 
       - name: Run data certification acceptance
         run: dotnet test tests/Certification/AlgoTrader.Tests.DataCertification/AlgoTrader.Tests.DataCertification.csproj --configuration Release --no-build --results-directory TestResults/DataCertification --logger "trx;LogFileName=DataCertification.trx" --collect:"XPlat Code Coverage"
+      - name: Verify independent financial return oracle
+        run: python3 scripts/test-market-return-reference.py
       - name: Verify offline recovery against production-schema fixtures
         run: python3 scripts/test-recovery-drill.py
       - name: Verify NUnit test discovery

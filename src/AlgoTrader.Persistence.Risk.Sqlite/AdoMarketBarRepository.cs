@@ -385,6 +385,7 @@ public sealed class AdoMarketBarRepository(
             || !double.IsFinite(bar.Low)
             || !double.IsFinite(bar.Close)
             || !double.IsFinite(bar.Volume)
+            || (bar.AdjustmentVintage is not null && (bar.AdjustedClose is null || !bar.AdjustmentVintage.IsValid()))
             || (bar.AdjustedClose is null
                 ? bar.AdjustedCloseBasis is not null
                 : !double.IsFinite(bar.AdjustedClose.Value) || bar.AdjustedClose <= 0

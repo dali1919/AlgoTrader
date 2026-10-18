@@ -17,5 +17,6 @@ public sealed record MarketBarInput(
     string Adjustment = "Unspecified",
     string BarSize = "1d",
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? AdjustedClose = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? AdjustedCloseBasis = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? AdjustedCloseBasis = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] AlgoTrader.Domain.MarketAdjustmentVintage? AdjustmentVintage = null);
 

@@ -92,7 +92,7 @@ public sealed class MarketReconciliationCertificationTests
     [TestCase("nonfinite")]
     public void Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(string defect)
     {
-        var backup = Row("backup", "Backup", 100) with { AdjustedClose = 50, AdjustedCloseBasis = "SplitAdjusted" };
+        var backup = Row("backup", "Backup", 100) with { AdjustedClose = 50, AdjustedCloseBasis = "SplitAdjusted", AdjustmentVintage = new("factor-fixture", Session, Capture, new string('a', 64)) };
         backup = defect switch
         {
             "missing" => backup with { AdjustedClose = null },
@@ -100,7 +100,7 @@ public sealed class MarketReconciliationCertificationTests
             "value" => backup with { AdjustedClose = 49 },
             _ => backup with { AdjustedClose = double.PositiveInfinity }
         };
-        var primary = Row("primary", "Primary", 100) with { AdjustedClose = 50, AdjustedCloseBasis = "SplitAdjusted" };
+        var primary = Row("primary", "Primary", 100) with { AdjustedClose = 50, AdjustedCloseBasis = "SplitAdjusted", AdjustmentVintage = new("factor-fixture", Session, Capture, new string('a', 64)) };
 
         Assert.Throws<InvalidDataException>(() => Select([primary, backup], Asset(new(0, 0, true))));
     }
@@ -118,7 +118,7 @@ public sealed class MarketReconciliationCertificationTests
     public void Select_AdjustedPricesAgree_AcceptsMatchingExplicitConvention()
     {
         var rows = new[] { Row("primary", "Primary", 100), Row("backup", "Backup", 100) }
-            .Select(row => row with { AdjustedClose = 50, AdjustedCloseBasis = "SplitAdjusted" }).ToArray();
+            .Select(row => row with { AdjustedClose = 50, AdjustedCloseBasis = "SplitAdjusted", AdjustmentVintage = new("factor-fixture", Session, Capture, new string('a', 64)) }).ToArray();
 
         Assert.That(Select(rows, Asset(new(0, 0, true))).Single().Provider, Is.EqualTo("Primary"));
     }
@@ -204,7 +204,7 @@ public sealed class MarketReconciliationCertificationTests
         await new SqliteDocumentCollectionStore(database.ConnectionString).InitializeAsync(CancellationToken.None);
         var archive = new ResearchArchive(database.ConnectionString);
         await archive.InitializeAsync(CancellationToken.None);
-        var runner = new DiscoveryOrchestrator(archive, new SqliteDiscoveryRunStore(database.ConnectionString), new DataHubOptions { MaxAssets = 1 }, repository, [asset]);
+        var runner = new DiscoveryOrchestrator(archive, new SqliteDiscoveryRunStore(database.ConnectionString), new DataHubOptions { MaxAssets = 1 }, repository, [asset], catalog);
         var controller = new AlgoTrader.Host.Controllers.DiscoveryController(runner);
         var rejection = await controller.RunFromStoredDataAsync(new(["SPY"], DateOnly.FromDateTime(Session.UtcDateTime), DateTimeOffset.UtcNow,
             AllowIncompleteCoverage: true), CancellationToken.None);
@@ -237,9 +237,9 @@ public sealed class MarketReconciliationCertificationTests
         await repository.UpsertAsync([new("SPY", Session, 100, 102, 98, 100, 1000, "Primary", "spy", "SPY", catalog.Id, "Raw")], CancellationToken.None);
         var capture = (await repository.ReadRevisionsAsync("SPY", DateTimeOffset.MaxValue, CancellationToken.None)).Single().CapturedAt;
         var runs = new SqliteDiscoveryRunStore(database.ConnectionString);
-        var firstRunner = new DiscoveryOrchestrator(archive, runs, new DataHubOptions { MaxAssets = 1 }, repository, [asset]);
+        var firstRunner = new DiscoveryOrchestrator(archive, runs, new DataHubOptions { MaxAssets = 1 }, repository, [asset], catalog);
         var changedRunner = new DiscoveryOrchestrator(archive, runs, new DataHubOptions { MaxAssets = 1 }, repository,
-            [asset with { PriceReconciliation = new(0, 0.04) }]);
+            [asset with { PriceReconciliation = new(0, 0.04) }], catalog);
         var request = new StoredDiscoveryTrainRequest(["SPY"], DateOnly.FromDateTime(Session.UtcDateTime), capture, AllowIncompleteCoverage: true);
 
         var first = await firstRunner.RunFromStoredDataAsync(request, CancellationToken.None);

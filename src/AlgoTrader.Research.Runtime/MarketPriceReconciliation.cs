@@ -19,7 +19,7 @@ internal static class MarketPriceReconciliation
         }
     }
 
-    public static void ValidatePrices(NativeMarketObservation[] latest, MarketDataAsset asset)
+    public static void ValidatePrices(NativeMarketObservation[] latest, MarketDataAsset asset, DateTimeOffset cutoff, DateTimeOffset knownBy)
     {
         if (asset.PriceReconciliation is not { } policy)
         {
@@ -39,6 +39,12 @@ internal static class MarketPriceReconciliation
             Compare(reference.Close, row.Close, reference.Provider, row.Provider, policy);
             if (policy.CompareAdjustedClose)
             {
+                var vintage = row.AdjustmentVintage;
+                if (vintage is null || !vintage.IsValid() || vintage.PublishedAtUtc > cutoff
+                    || vintage.CapturedAtUtc > knownBy || vintage.CapturedAtUtc > row.RecordedAtUtc)
+                {
+                    throw new InvalidDataException("Adjusted reconciliation requires an eligible published and captured factor vintage.");
+                }
                 if (reference.AdjustedClose is not { } expected || row.AdjustedClose is not { } actual
                     || !double.IsFinite(expected) || expected <= 0 || !double.IsFinite(actual) || actual <= 0
                     || reference.AdjustedCloseBasis is not ("SplitAdjusted" or "SplitAndDividendAdjusted")

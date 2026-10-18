@@ -1,20 +1,21 @@
 {
   "Scope": "Provider access and acquisition configuration only; full data certification remains false",
   "ReleaseEligible": false,
-  "Tests": 85,
+  "Tests": 86,
   "SourceHashes": {
-    "scripts/certification_providers.py": "2d0bfbdf5f309ad0b76490123cb7a7c8390bf0f82290f0cef84850785bcf2610",
+    "scripts/certification_providers.py": "acb8a6bcb3b413e6d5772117a74f78144771ac71e64d3b81a974fbf5e163fd24",
     "scripts/configure-lot2-providers.py": "0d0809a331b235b618238e7d489ce1d81321495b3d6689104cafd9208c2ff2f0",
-    "scripts/tests/test_certification_providers.py": "95def57ffb66c66790e7fe5bbb2723d233b11c1f05000090bfc7da1016e5e5dc",
+    "scripts/tests/test_certification_providers.py": "daf3f157f219e20075762bdb10f489eca659c74d53d24b1f68b34445ebca0151",
     "docs/certification/LOT2_PROVIDERS.json": "73722171a624abb25352b5d8afc8e9dcdd040126d9df0389c2662a64ccda503a",
     ".github/workflows/ci.yml": "f19c73f062e7f2aed2a60ff2de663769050bf74f8872a054603e1ebbf3823ca7",
     ".github/workflows/data-certification-windows.yml": "648a67c39ff2feed9485857f35789f6977b48e184925d7e77e26ddb2d91379e3"
   },
   "ProofHashes": {
+    "independence-red.log": "95f8977b7c77d037530f21db2f0fd8d554462ade24d4abd7b2c247540cdd792f",
     "access.json": "ca8b5bf941998d935d21774119e26488130f2a7e1c107dadeaa3bfb3977d893a",
     "boundaries-red.log": "1d8619d6638247b790bb29af49e241518966bf1e2cc946d1390b833a64710286",
     "depth.json": "7762116cc52dd13a777404a448ec07f263e0d2ce93090cabe9c6d8f8dd0dfc9c",
-    "tests-green.log": "7140221bce8084b958e4107dd015094787fb44f3374ef26914d1ed27ab3813b0",
+    "tests-green.log": "d96f699e18333f0a3d860611ef6f7704bafee8e539e6261d13ed1aa1a68d3edd",
     "tests-red.log": "8116a2bb949c85aba963df462d885abeca0c41b4d9a5514fb0ccb9a5fd698291"
   }
 }

@@ -89,5 +89,11 @@ class CertificationProviderTests(unittest.TestCase):
         def transport(*args): return 200, b'[]'
         self.assertFalse(probe_provider('TwelveData', {'TWELVEDATA_API_KEY':'test'}, transport)['Accepted'])
 
+    def test_before_2016_independent_daily_reference_remains_an_explicit_gap(self):
+        plan = build_plan(self.configuration)
+        for instrument in ('US-AAPL', 'US-XOM', 'US-ETF-SPY', 'US-ETF-QQQ', 'US-ETF-GLD'):
+            self.assertTrue(any(row['InstrumentId'] == instrument and row.get('From') == '2000-01-01'
+                                and row.get('To') == '2015-12-31' for row in plan['Unresolved']))
+
 
 if __name__ == '__main__': unittest.main()

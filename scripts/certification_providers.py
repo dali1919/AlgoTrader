@@ -1,5 +1,5 @@
 """Plan certification acquisition independently of production convenience fallbacks."""
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
 import os
@@ -38,6 +38,13 @@ def build_plan(configuration):
     for instrument in instruments:
         if instrument.get('UnresolvedReason'):
             unresolved.append({'InstrumentId': instrument['InstrumentId'], 'Reason': instrument['UnresolvedReason']})
+        if len(instrument['Providers']) == 2:
+            common_start = max(date.fromisoformat(policies[name].get('EarliestRequestDate', start.isoformat()))
+                               for name in instrument['Providers'])
+            if start < common_start:
+                unresolved.append({'InstrumentId': instrument['InstrumentId'], 'From': start.isoformat(),
+                                   'To': min(end, common_start - timedelta(days=1)).isoformat(),
+                                   'Reason': 'Second independent daily source required before common provider coverage; subject to sourced instrument lifetime'})
         for provider in instrument['Providers']:
             if provider not in configuration['DailyPricePriority']:
                 raise ValueError('Unsupported daily provider')

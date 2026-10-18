@@ -18,6 +18,8 @@ This preserves the previously agreed Twelve Data → Alpaca → Alpha Vantage pr
 
 2000-01-01 through 2026-10-16: AAPL, XOM, delisted LEH, S&P 500, Nasdaq-100, SPY, QQQ, GLD, and Treasury bonds 912810FJ2/912810FM5. Each instrument must ultimately be bounded by independently sourced issuance/listing/delisting dates. No SPY-for-SPX, QQQ-for-NDX, TLT-for-bond, current-ticker or yield-for-price substitution is permitted.
 
+Before 2016, Alpaca cannot supply the independent daily comparison. The generated plan explicitly lists 2000–2015 reference gaps for each otherwise downloadable stock/ETF; issuer lifetimes must narrow those windows where applicable.
+
 The generated plan deliberately leaves original LEH, direct indices and individual-bond price acquisition unresolved. Their absence cannot produce complete certification. Existing unqualified index snapshots remain supplementary captures only.
 
 ## Live access checked on 2026-10-18

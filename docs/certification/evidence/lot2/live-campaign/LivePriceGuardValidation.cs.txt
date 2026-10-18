@@ -1,0 +1,94 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using System.Text.Json;
+using AlgoTrader.Domain;
+using AlgoTrader.MarketData;
+using AlgoTrader.HostV6;
+using NUnit.Framework;
+
+[TestFixture]
+public sealed class LivePriceGuardValidation
+{
+    [TestCase("SPY", "2020-03-12")]
+    [TestCase("XOM", "2020-03-12")]
+    [TestCase("GLD", "2020-03-12")]
+    [TestCase("VGK", "2019-03-06")]
+    [TestCase("EWH", "2020-07-22")]
+    public void Select_RetainedLiveProviderDiscrepancy_RejectsResearchSelection(string symbol, string session)
+    {
+        var directory = Environment.GetEnvironmentVariable("LOT2_LIVE_DIRECTORY")
+            ?? throw new InvalidOperationException("Explicit retained live corpus required.");
+        var instrument = new InstrumentDefinition("live:" + symbol, symbol, symbol, "USD", "US", "America/New_York", "ListedSecurity", "US_EQUITY");
+        var asset = new MarketDataAsset(symbol, symbol, "USD", "US", "ListedSecurity",
+            new Dictionary<string, string> { ["TwelveData"] = symbol, ["Alpaca"] = symbol }, Instrument: instrument)
+        {
+            PriceReconciliation = new(0.01, 0.0001)
+        };
+        var capture = DateTimeOffset.UtcNow;
+        var at = DateTimeOffset.Parse(session + "T23:59:59Z");
+        var rows = new List<NativeMarketObservation>();
+        foreach (var provider in new[] { "TwelveData", "Alpaca" })
+        {
+            using var document = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(directory, "normalized", provider + "-" + symbol + ".json")));
+            var row = document.RootElement.GetProperty("Rows").EnumerateArray().Single(row => row.GetProperty("Session").GetString() == session);
+            rows.Add(new(provider + ":" + symbol + ":" + session, symbol, provider, at, capture,
+                row.GetProperty("Open").GetDouble(), row.GetProperty("High").GetDouble(), row.GetProperty("Low").GetDouble(), row.GetProperty("Close").GetDouble(), row.GetProperty("Volume").GetDouble(),
+                instrument.Id, "live-comparison-only", "1d", "Raw", "retained-live-capture", symbol));
+        }
+
+        Assert.That(Math.Abs(rows[0].Close - rows[1].Close), Is.GreaterThan(0.01 + 0.0001 * rows[0].Close));
+        Assert.Throws<InvalidDataException>(() => StoredMarketRevisionSelector.Select(rows.ToArray(), asset, at, capture));
+    }
+    [Test]
+    public void Select_AllRetainedLivePairs_EnforcesRuntimeAllowance()
+    {
+        var directory = Environment.GetEnvironmentVariable("LOT2_LIVE_DIRECTORY")
+            ?? throw new InvalidOperationException("Explicit retained live corpus required.");
+        var rejected = 0;
+        var accepted = 0;
+        foreach (var path in Directory.GetFiles(Path.Combine(directory, "normalized"), "TwelveData-*.json"))
+        {
+            var symbol = Path.GetFileNameWithoutExtension(path).Substring("TwelveData-".Length);
+            using var primary = JsonDocument.Parse(File.ReadAllBytes(path));
+            using var reference = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(directory, "normalized", "Alpaca-" + symbol + ".json")));
+            var second = reference.RootElement.GetProperty("Rows").EnumerateArray().ToDictionary(row => row.GetProperty("Session").GetString() ?? "");
+            var instrument = new InstrumentDefinition("live:" + symbol, symbol, symbol, "USD", "US", "America/New_York", "ListedSecurity", "US_EQUITY");
+            var asset = new MarketDataAsset(symbol, symbol, "USD", "US", "ListedSecurity",
+                new Dictionary<string, string> { ["TwelveData"] = symbol, ["Alpaca"] = symbol }, Instrument: instrument)
+            {
+                PriceReconciliation = new(0.01, 0.0001)
+            };
+            var capture = DateTimeOffset.UtcNow;
+            foreach (var first in primary.RootElement.GetProperty("Rows").EnumerateArray())
+            {
+                var session = first.GetProperty("Session").GetString() ?? "";
+                if (!second.TryGetValue(session, out var last))
+                {
+                    continue;
+                }
+                var at = DateTimeOffset.Parse(session + "T23:59:59Z");
+                var observations = new[] { ("TwelveData", first), ("Alpaca", last) }.Select(item =>
+                    new NativeMarketObservation(item.Item1 + ":" + session, symbol, item.Item1, at, capture,
+                        item.Item2.GetProperty("Open").GetDouble(), item.Item2.GetProperty("High").GetDouble(), item.Item2.GetProperty("Low").GetDouble(),
+                        item.Item2.GetProperty("Close").GetDouble(), item.Item2.GetProperty("Volume").GetDouble(), instrument.Id, "live-comparison-only", "1d", "Raw", "retained-live-capture", symbol)).ToArray();
+                if (Math.Abs(observations[0].Close - observations[1].Close) > 0.01 + 0.0001 * observations[0].Close)
+                {
+                    var error = Assert.Throws<InvalidDataException>(() => StoredMarketRevisionSelector.Select(observations, asset, at, capture));
+                    Assert.That(error?.Message, Does.Contain("price discrepancy"));
+                    rejected++;
+                }
+                else
+                {
+                    Assert.That(StoredMarketRevisionSelector.Select(observations, asset, at, capture).Single().Provider, Is.EqualTo("TwelveData"));
+                    accepted++;
+                }
+            }
+        }
+        TestContext.Out.WriteLine($"Live pairs: {accepted} accepted; {rejected} rejected by production allowance.");
+        Assert.That(accepted + rejected, Is.EqualTo(27130));
+        Assert.That(rejected, Is.EqualTo(933));
+    }
+
+}

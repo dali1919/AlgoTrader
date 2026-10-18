@@ -1,0 +1,79 @@
+{
+  "HttpStatus": 200,
+  "SourceSha256": "68c87be6bfbecb8eccb9df1e1de05346732967a10ead75bf5498b0032bea1a49",
+  "NextPageToken": null,
+  "Rows": [
+    {
+      "Symbol": "GLD",
+      "LastMinuteBeforeScheduledClose": {
+        "c": 147.85,
+        "h": 147.94,
+        "l": 147.59,
+        "n": 1473,
+        "o": 147.72,
+        "t": "2020-03-12T19:59:00Z",
+        "v": 319770,
+        "vw": 147.712236
+      },
+      "LastExtendedMinute": {
+        "c": 148.35,
+        "h": 148.35,
+        "l": 148.35,
+        "n": 9,
+        "o": 148.35,
+        "t": "2020-03-12T23:59:00Z",
+        "v": 357,
+        "vw": 148.35
+      },
+      "MinuteCount": 523
+    },
+    {
+      "Symbol": "SPY",
+      "LastMinuteBeforeScheduledClose": {
+        "c": 248.1,
+        "h": 249.005,
+        "l": 247.68,
+        "n": 29557,
+        "o": 249,
+        "t": "2020-03-12T19:59:00Z",
+        "v": 7508359,
+        "vw": 248.310643
+      },
+      "LastExtendedMinute": {
+        "c": 244.85,
+        "h": 245,
+        "l": 244.84,
+        "n": 128,
+        "o": 244.92,
+        "t": "2020-03-12T23:59:00Z",
+        "v": 21847,
+        "vw": 244.953726
+      },
+      "MinuteCount": 621
+    },
+    {
+      "Symbol": "XOM",
+      "LastMinuteBeforeScheduledClose": {
+        "c": 37.189,
+        "h": 37.23,
+        "l": 37,
+        "n": 5665,
+        "o": 37.11,
+        "t": "2020-03-12T19:59:00Z",
+        "v": 1078143,
+        "vw": 37.093983
+      },
+      "LastExtendedMinute": {
+        "c": 37.15,
+        "h": 37.15,
+        "l": 37.15,
+        "n": 5,
+        "o": 37.15,
+        "t": "2020-03-12T23:59:00Z",
+        "v": 497,
+        "vw": 37.15
+      },
+      "MinuteCount": 547
+    }
+  ]
+}

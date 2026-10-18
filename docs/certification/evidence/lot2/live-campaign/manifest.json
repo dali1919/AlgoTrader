@@ -1,0 +1,27 @@
+{
+  "BaselineCommit": "493158871b5035fcf316e4b23bd8796d9a2f6120",
+  "Verdict": "NotCertified",
+  "ReleaseEligible": false,
+  "RawEvidenceArchive": {
+    "FileName": "AlgoTrader_Lot2_LiveValidation_2016_2026.zip",
+    "Bytes": 2807829,
+    "Sha256": "1a7b3324ea008b646ee6d4618042358eb5a3c6e6d8d95603f3c61179e743197b"
+  },
+  "SourceHashes": {
+    "scripts/lot2_live_campaign.py": "08e258d347bff8043161bc52569a723d085d9b3a160677f1ead89e3d3cff915e",
+    "scripts/tests/test_lot2_live_campaign.py": "dd7e25aa9aeb8a796231c4c0040d6e08c062cb1499a49de0a9b29020d9eaf640",
+    "docs/certification/LOT2_PROVIDERS.json": "e0c1a1c8c3e001c8f36f8837dd81cd8347390cb5beaf84d8362fcf065f9d649a",
+    "docs/certification/LOT2_LIVE_VALIDATION.md": "59047ab1a6d4cc7f736dc50b54af360cfdaf7b8754da8407009e00880a69adac"
+  },
+  "ProofHashes": {
+    "summary.json": "e47dc947c30e95c20a721691d0c4962633a1840d7a9b23b0186e2d74e8b2e095",
+    "incident.nunit.xml": "601e664b4d41e3cb775b7c31e78394ed555bc748943203b7be53e8697d51d5a9",
+    "campaign.json": "22c9394b095ce88753b50d803dcc3006e41dd735d710cf3c223503aa55918451",
+    "close-convention-analysis.json": "63828694c35b1a559fb5aa8758ab4686c96c695aeb2d5cdd520014ea47b79ccc",
+    "LivePriceGuardValidation.cs.txt": "7682116d6efbd6571388bbb1b308c04a00fd29e76cbd3463b947634f24b4e281",
+    "price-discrepancies.csv": "5ad3a05d99380f27317a34a1dacc728e61fc870c4402c3ce45b47377a0fbe697",
+    "python-red.log": "56debcef65bdef9b4c56e6da6d3de39c0aeab0293614850db7df82e540989857",
+    "python-green.log": "9711cc5d434a65a48825f56fdff11db3a36cfb03ed4f39f9e6a90cb6a0263634",
+    "live-guard.nunit.xml": "96c6597382581615cb5daf61f9729d75a6763f5a8bafb8bebb48898157affed7"
+  }
+}

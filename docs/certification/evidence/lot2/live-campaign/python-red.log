@@ -1,0 +1,21 @@
+test_lot2_live_campaign (unittest.loader._FailedTest.test_lot2_live_campaign) ... ERROR
+
+======================================================================
+ERROR: test_lot2_live_campaign (unittest.loader._FailedTest.test_lot2_live_campaign)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_lot2_live_campaign
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_live_campaign.py", line 6, in <module>
+    from lot2_live_campaign import normalize_twelve, normalize_alpaca, compare_prices, compact_requests
+ModuleNotFoundError: No module named 'lot2_live_campaign'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

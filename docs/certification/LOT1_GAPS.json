@@ -1,0 +1,1200 @@
+{
+  "Gaps": [
+    {
+      "Id": "GAP-DBR-004",
+      "RequirementId": "DBR-004",
+      "Priority": "P0",
+      "FindingType": "IncompleteQualification",
+      "Title": "Currency and venue identity validation",
+      "ObservedAssessment": "Partial",
+      "Rationale": "Stable-identity conflict checks passed; the invalid metadata/orphan parameter matrix is not linked to direct retained execution.",
+      "OwnerRole": "Quant data engineer",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Reject invalid or inconsistent identities rather than conflate instruments",
+      "ClosureCriteria": "Reject invalid or inconsistent identities rather than conflate instruments",
+      "SourcePaths": [
+        "src/AlgoTrader.Domain/InstrumentCatalog.cs",
+        "src/AlgoTrader.Application/InstrumentCatalogFactory.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/InstrumentCatalogSql.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/SqliteInstrumentCatalogStore.cs"
+      ],
+      "CandidateTests": [
+        "tests/Integration/AlgoTrader.IntegrationTests/InstrumentCatalogConfigurationTests.cs::Create_ConflictingStableIdentityRejectsConfigurationBeforePersistence",
+        "tests/Unit/AlgoTrader.UnitTests/InstrumentCatalogTests.cs::Validate_InvalidMetadataOrOrphanRelationRejectsCatalog"
+      ],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-006",
+      "RequirementId": "DBR-006",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Delisting and ticker reuse truth",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Quant data engineer",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Match independently retained listing/delisting dates without conflating identities",
+      "ClosureCriteria": "Match independently retained listing/delisting dates without conflating identities",
+      "SourcePaths": [
+        "src/AlgoTrader.Domain/InstrumentCatalog.cs",
+        "src/AlgoTrader.Application/InstrumentCatalogFactory.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/InstrumentCatalogSql.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/SqliteInstrumentCatalogStore.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-007",
+      "RequirementId": "DBR-007",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Historical universe without survivorship bias",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Quant data engineer",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Use constituents known at that date rather than today's survivor list",
+      "ClosureCriteria": "Use constituents known at that date rather than today's survivor list",
+      "SourcePaths": [
+        "src/AlgoTrader.Domain/InstrumentCatalog.cs",
+        "src/AlgoTrader.Application/InstrumentCatalogFactory.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/InstrumentCatalogSql.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/SqliteInstrumentCatalogStore.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-015",
+      "RequirementId": "DBR-015",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Split-adjustment financial truth",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Quant researcher",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Remove mechanical split jumps while preserving the independently expected economic return",
+      "ClosureCriteria": "Remove mechanical split jumps while preserving the independently expected economic return",
+      "SourcePaths": [
+        "src/AlgoTrader.Application/MarketBarInput.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/MarketAdjustedCloseSchema.cs",
+        "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-016",
+      "RequirementId": "DBR-016",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Dividend-adjustment financial truth",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Quant researcher",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Match the declared dividend/reinvestment/FX convention within a documented tolerance",
+      "ClosureCriteria": "Match the declared dividend/reinvestment/FX convention within a documented tolerance",
+      "SourcePaths": [
+        "src/AlgoTrader.Application/MarketBarInput.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/MarketAdjustedCloseSchema.cs",
+        "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-017",
+      "RequirementId": "DBR-017",
+      "Priority": "P0",
+      "FindingType": "IncompleteQualification",
+      "Title": "Corporate-action adjustment vintage eligibility",
+      "ObservedAssessment": "Partial",
+      "Rationale": "Synthetic adjustment corrections are versioned; independently dated corporate-action factor vintages are not qualified.",
+      "OwnerRole": "Quant researcher",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Exclude future-known adjustment factors and preserve prior adjusted versions",
+      "ClosureCriteria": "Exclude future-known adjustment factors and preserve prior adjusted versions",
+      "SourcePaths": [
+        "src/AlgoTrader.Application/MarketBarInput.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/MarketAdjustedCloseSchema.cs",
+        "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs"
+      ],
+      "CandidateTests": [
+        "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPointInTimeCertificationTests.cs::Select_AdjustedPriceRevision_PreservesRawPriceAndHistoricalAdjustment"
+      ],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-018",
+      "RequirementId": "DBR-018",
+      "Priority": "P0",
+      "FindingType": "IncompleteQualification",
+      "Title": "Cross-provider numeric price reconciliation",
+      "ObservedAssessment": "Partial",
+      "Rationale": "Configured provider priority is exercised; independent numeric reconciliation and financial tolerances are missing.",
+      "OwnerRole": "Quant researcher",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Explain or quarantine discrepancies beyond tolerance instead of selecting by priority alone",
+      "ClosureCriteria": "Explain or quarantine discrepancies beyond tolerance instead of selecting by priority alone",
+      "SourcePaths": [
+        "src/AlgoTrader.Application/MarketBarInput.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/MarketAdjustedCloseSchema.cs",
+        "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs"
+      ],
+      "CandidateTests": [
+        "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPointInTimeCertificationTests.cs::Select_ProviderConflict_UsesConfiguredPriorityBeforeRecency"
+      ],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-023",
+      "RequirementId": "DBR-023",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Real exchange timezone and DST oracle",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Market data engineer",
+      "FollowUpLot": "Temporal and provenance qualification",
+      "NextAction": "Qualify the stated oracle: Match every boundary and zone rule without a one-hour or date shift",
+      "ClosureCriteria": "Match every boundary and zone rule without a one-hour or date shift",
+      "SourcePaths": [
+        "src/AlgoTrader.Domain/TradingCalendarIntegrity.cs",
+        "src/AlgoTrader.MarketData/MarketCoverageEvaluator.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/TradingCalendarSql.cs",
+        "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-026",
+      "RequirementId": "DBR-026",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Independent calendar source qualification",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Market data engineer",
+      "FollowUpLot": "Temporal and provenance qualification",
+      "NextAction": "Qualify the stated oracle: Prove reference completeness and provenance rather than treating synthetic fixtures as exchange truth",
+      "ClosureCriteria": "Prove reference completeness and provenance rather than treating synthetic fixtures as exchange truth",
+      "SourcePaths": [
+        "src/AlgoTrader.Domain/TradingCalendarIntegrity.cs",
+        "src/AlgoTrader.MarketData/MarketCoverageEvaluator.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/TradingCalendarSql.cs",
+        "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-033",
+      "RequirementId": "DBR-033",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Macro unit and selection reference qualification",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Macro data engineer",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Use correct units/frequencies and resolve or reject revision ambiguity without future leakage",
+      "ClosureCriteria": "Use correct units/frequencies and resolve or reject revision ambiguity without future leakage",
+      "SourcePaths": [
+        "src/AlgoTrader.Data.Runtime/FredAlfredMacroDataProvider.cs",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/MacroSourceSql.cs",
+        "src/AlgoTrader.Macro/DeterministicMacroAgent.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-034",
+      "RequirementId": "DBR-034",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Real macro intraday availability proof",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Macro data engineer",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Never infer midnight tradability without retained timestamp/release-time evidence",
+      "ClosureCriteria": "Never infer midnight tradability without retained timestamp/release-time evidence",
+      "SourcePaths": [
+        "src/AlgoTrader.Data.Runtime/FredAlfredMacroDataProvider.cs",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/MacroSourceSql.cs",
+        "src/AlgoTrader.Macro/DeterministicMacroAgent.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-043",
+      "RequirementId": "DBR-043",
+      "Priority": "P0",
+      "FindingType": "IncompleteQualification",
+      "Title": "Deterministic raw-to-extraction replay",
+      "ObservedAssessment": "Partial",
+      "Rationale": "Capture/extraction outcomes are retained; deterministic raw-to-extraction replay with pinned extractor/attachments is not independently qualified.",
+      "OwnerRole": "Document data engineer",
+      "FollowUpLot": "Temporal and provenance qualification",
+      "NextAction": "Qualify the stated oracle: Reproduce version identity and content hashes or report an explicit versioned extraction difference",
+      "ClosureCriteria": "Reproduce version identity and content hashes or report an explicit versioned extraction difference",
+      "SourcePaths": [
+        "src/AlgoTrader.Persistence.Sqlite.Common/DocumentProvenanceSql.cs",
+        "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDocumentProvenanceStore.cs",
+        "src/AlgoTrader.Persistence.Sqlite.Common/DocumentIngestionSql.cs",
+        "src/AlgoTrader.Persistence.Research.Sqlite/ResearchArchive.cs"
+      ],
+      "CandidateTests": [
+        "tests/Integration/AlgoTrader.IntegrationTests/DocumentProvenancePersistenceTests.cs::CompleteAttemptAsync_FailedExtractionAndNotModified_RetainsDistinctOutcomes"
+      ],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-044",
+      "RequirementId": "DBR-044",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Independent multilingual extraction quality",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Document data engineer",
+      "FollowUpLot": "Temporal and provenance qualification",
+      "NextAction": "Qualify the stated oracle: Meet a declared quality threshold and exclude boilerplate/truncation without silently losing annexes",
+      "ClosureCriteria": "Meet a declared quality threshold and exclude boilerplate/truncation without silently losing annexes",
+      "SourcePaths": [
+        "src/AlgoTrader.Persistence.Sqlite.Common/DocumentProvenanceSql.cs",
+        "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDocumentProvenanceStore.cs",
+        "src/AlgoTrader.Persistence.Sqlite.Common/DocumentIngestionSql.cs",
+        "src/AlgoTrader.Persistence.Research.Sqlite/ResearchArchive.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-053",
+      "RequirementId": "DBR-053",
+      "Priority": "P0",
+      "FindingType": "IncompleteQualification",
+      "Title": "Consistent cross-domain strict cutoff propagation",
+      "ObservedAssessment": "Partial",
+      "Rationale": "Selected macro/document proof snapshots are checked; a single complete market+macro+document cutoff workflow remains unqualified.",
+      "OwnerRole": "Quant researcher",
+      "FollowUpLot": "Temporal and provenance qualification",
+      "NextAction": "Qualify the stated oracle: No late source enters any downstream feature, dependency or persisted manifest",
+      "ClosureCriteria": "No late source enters any downstream feature, dependency or persisted manifest",
+      "SourcePaths": [
+        "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs",
+        "src/AlgoTrader.Persistence.Research.Sqlite/ResearchArchive.cs",
+        "src/AlgoTrader.Domain/TrainingDatasetIntegrity.cs"
+      ],
+      "CandidateTests": [
+        "tests/Integration/AlgoTrader.IntegrationTests/SelectedSnapshotVerificationTests.cs::FreezeAsync_SelectedMacroDocument_VerifiesProofAndPersistsNewsSnapshotWithoutCopyingSource"
+      ],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-054",
+      "RequirementId": "DBR-054",
+      "Priority": "P0",
+      "FindingType": "UnexecutedMappedAcceptance",
+      "Title": "Future-known labels cannot enter earlier features",
+      "ObservedAssessment": "NotRun",
+      "Rationale": "Candidate production/test implementation exists; requirement-specific execution is not linked in the retained local evidence. Project-wide CI success is recorded separately and does not substitute for this case linkage.",
+      "OwnerRole": "Quant researcher",
+      "FollowUpLot": "Temporal and provenance qualification",
+      "NextAction": "Qualify the stated oracle: Separate outcome availability from features and reject temporally inconsistent labels",
+      "ClosureCriteria": "Separate outcome availability from features and reject temporally inconsistent labels",
+      "SourcePaths": [
+        "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs",
+        "src/AlgoTrader.Persistence.Research.Sqlite/ResearchArchive.cs",
+        "src/AlgoTrader.Domain/TrainingDatasetIntegrity.cs"
+      ],
+      "CandidateTests": [
+        "tests/Unit/AlgoTrader.UnitTests/TrainingDatasetIntegrityTests.cs::Canonicalize_InvalidIntegrity_RejectsSnapshot"
+      ],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-056",
+      "RequirementId": "DBR-056",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Equal-time conflicting revisions fail deterministically",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Quant researcher",
+      "FollowUpLot": "Temporal and provenance qualification",
+      "NextAction": "Qualify the stated oracle: Reject ambiguity or apply a documented stable tie policy; input order must not choose financial truth",
+      "ClosureCriteria": "Reject ambiguity or apply a documented stable tie policy; input order must not choose financial truth",
+      "SourcePaths": [
+        "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs",
+        "src/AlgoTrader.Persistence.Research.Sqlite/ResearchArchive.cs",
+        "src/AlgoTrader.Domain/TrainingDatasetIntegrity.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-063",
+      "RequirementId": "DBR-063",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Provider financial conventions are independently qualified",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Market data engineer",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Document supported scope and reject incompatible products or unexplained convention differences",
+      "ClosureCriteria": "Document supported scope and reject incompatible products or unexplained convention differences",
+      "SourcePaths": [
+        "src/AlgoTrader.MarketData/TwelveDataMarketHistoryProvider.cs",
+        "src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs",
+        "src/AlgoTrader.Data.Runtime/FredAlfredMacroDataProvider.cs",
+        "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-068",
+      "RequirementId": "DBR-068",
+      "Priority": "P0",
+      "FindingType": "UnexecutedMappedAcceptance",
+      "Title": "Startup rejects a physically corrupt existing database",
+      "ObservedAssessment": "NotRun",
+      "Rationale": "Candidate production/test implementation exists; requirement-specific execution is not linked in the retained local evidence. Project-wide CI success is recorded separately and does not substitute for this case linkage.",
+      "OwnerRole": "Persistence engineer / QA",
+      "FollowUpLot": "Operational acceptance",
+      "NextAction": "Qualify the stated oracle: Reject the damaged store without changing any existing specialist database",
+      "ClosureCriteria": "Reject the damaged store without changing any existing specialist database",
+      "SourcePaths": [
+        "src/AlgoTrader.Persistence.Sqlite/SqliteDatabaseIntegrity.cs",
+        "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDataModelMigration.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/MarketRevisionJournal.cs",
+        "src/AlgoTrader.Persistence.Sqlite/SqliteSpecialistPersistenceProvider.cs"
+      ],
+      "CandidateTests": [
+        "tests/Integration/AlgoTrader.IntegrationTests/SpecialistDatabaseIntegrityTests.cs::InitializeAsync_InvalidHeader_RejectsWithoutChangingFiles",
+        "tests/Integration/AlgoTrader.IntegrationTests/SpecialistDatabaseIntegrityTests.cs::InitializeAsync_CorruptUnusedIndex_RejectsBeforeAnyDatabaseChanges"
+      ],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-069",
+      "RequirementId": "DBR-069",
+      "Priority": "P0",
+      "FindingType": "UnexecutedMappedAcceptance",
+      "Title": "Hot-journal recovery preserves committed state",
+      "ObservedAssessment": "NotRun",
+      "Rationale": "Candidate production/test implementation exists; requirement-specific execution is not linked in the retained local evidence. Project-wide CI success is recorded separately and does not substitute for this case linkage.",
+      "OwnerRole": "Persistence engineer / QA",
+      "FollowUpLot": "Operational acceptance",
+      "NextAction": "Qualify the stated oracle: Recover committed rows before integrity verification and exclude uncommitted writes",
+      "ClosureCriteria": "Recover committed rows before integrity verification and exclude uncommitted writes",
+      "SourcePaths": [
+        "src/AlgoTrader.Persistence.Sqlite/SqliteDatabaseIntegrity.cs",
+        "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDataModelMigration.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/MarketRevisionJournal.cs",
+        "src/AlgoTrader.Persistence.Sqlite/SqliteSpecialistPersistenceProvider.cs"
+      ],
+      "CandidateTests": [
+        "tests/Integration/AlgoTrader.IntegrationTests/SpecialistDatabaseIntegrityTests.cs::InitializeAsync_HotRollbackJournal_RecoversCommittedStateBeforeIntegrityCheck"
+      ],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-070",
+      "RequirementId": "DBR-070",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Operational backup and restore acceptance",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Persistence engineer / QA",
+      "FollowUpLot": "Operational acceptance",
+      "NextAction": "Qualify the stated oracle: Meet the declared RPO/RTO and reproduce all required immutable research inputs",
+      "ClosureCriteria": "Meet the declared RPO/RTO and reproduce all required immutable research inputs",
+      "SourcePaths": [
+        "src/AlgoTrader.Persistence.Sqlite/SqliteDatabaseIntegrity.cs",
+        "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDataModelMigration.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/MarketRevisionJournal.cs",
+        "src/AlgoTrader.Persistence.Sqlite/SqliteSpecialistPersistenceProvider.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-074",
+      "RequirementId": "DBR-074",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Physical corruption root cause has operational evidence",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Persistence engineer / QA",
+      "FollowUpLot": "Operational acceptance",
+      "NextAction": "Qualify the stated oracle: Identify the cause or explicitly retain the unresolved incident and prove safe recovery boundaries",
+      "ClosureCriteria": "Identify the cause or explicitly retain the unresolved incident and prove safe recovery boundaries",
+      "SourcePaths": [
+        "src/AlgoTrader.Persistence.Sqlite/SqliteDatabaseIntegrity.cs",
+        "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDataModelMigration.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/MarketRevisionJournal.cs",
+        "src/AlgoTrader.Persistence.Sqlite/SqliteSpecialistPersistenceProvider.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-083",
+      "RequirementId": "DBR-083",
+      "Priority": "P1",
+      "FindingType": "UnexecutedMappedAcceptance",
+      "Title": "HTTP invalid input contract is stable",
+      "ObservedAssessment": "NotRun",
+      "Rationale": "Candidate production/test implementation exists; requirement-specific execution is not linked in the retained local evidence. Project-wide CI success is recorded separately and does not substitute for this case linkage.",
+      "OwnerRole": "API engineer / QA",
+      "FollowUpLot": "API acceptance",
+      "NextAction": "Qualify the stated oracle: Return documented client errors rather than 500 and keep the API usable",
+      "ClosureCriteria": "Return documented client errors rather than 500 and keep the API usable",
+      "SourcePaths": [
+        "src/AlgoTrader.Data.Endpoints/Controllers/MarketDataController.cs",
+        "src/AlgoTrader.Data.Endpoints/Controllers/DocumentIngestionController.cs",
+        "src/AlgoTrader.Hosting/ApiRequestAuthorization.cs"
+      ],
+      "CandidateTests": [
+        "tests/Integration/AlgoTrader.IntegrationTests/DataQaHttpRegressionTests.cs::Request_InvalidInput_ReturnsClientErrorsAndRemainsUsable"
+      ],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-084",
+      "RequirementId": "DBR-084",
+      "Priority": "P1",
+      "FindingType": "UnexecutedMappedAcceptance",
+      "Title": "HTTP date-only and explicit UTC boundaries agree",
+      "ObservedAssessment": "NotRun",
+      "Rationale": "Candidate production/test implementation exists; requirement-specific execution is not linked in the retained local evidence. Project-wide CI success is recorded separately and does not substitute for this case linkage.",
+      "OwnerRole": "API engineer / QA",
+      "FollowUpLot": "API acceptance",
+      "NextAction": "Qualify the stated oracle: Return equivalent inclusive sessions and consistent range validation",
+      "ClosureCriteria": "Return equivalent inclusive sessions and consistent range validation",
+      "SourcePaths": [
+        "src/AlgoTrader.Data.Endpoints/Controllers/MarketDataController.cs",
+        "src/AlgoTrader.Data.Endpoints/Controllers/DocumentIngestionController.cs",
+        "src/AlgoTrader.Hosting/ApiRequestAuthorization.cs"
+      ],
+      "CandidateTests": [
+        "tests/Integration/AlgoTrader.IntegrationTests/DataQaHttpRegressionTests.cs::ReadBarsAsync_DateOnlyAndExplicitUtc_HaveSameBoundaries"
+      ],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-085",
+      "RequirementId": "DBR-085",
+      "Priority": "P1",
+      "FindingType": "UnexecutedMappedAcceptance",
+      "Title": "Readiness exposes selected-store failure",
+      "ObservedAssessment": "NotRun",
+      "Rationale": "Candidate production/test implementation exists; requirement-specific execution is not linked in the retained local evidence. Project-wide CI success is recorded separately and does not substitute for this case linkage.",
+      "OwnerRole": "API engineer / QA",
+      "FollowUpLot": "API acceptance",
+      "NextAction": "Qualify the stated oracle: Return unavailable status for the failure and recover without changing provider ownership",
+      "ClosureCriteria": "Return unavailable status for the failure and recover without changing provider ownership",
+      "SourcePaths": [
+        "src/AlgoTrader.Data.Endpoints/Controllers/MarketDataController.cs",
+        "src/AlgoTrader.Data.Endpoints/Controllers/DocumentIngestionController.cs",
+        "src/AlgoTrader.Hosting/ApiRequestAuthorization.cs"
+      ],
+      "CandidateTests": [
+        "tests/Integration/AlgoTrader.IntegrationTests/DataQaHttpRegressionTests.cs::Readiness_SelectedStoreUnavailable_Returns503AndRecoversAfterRestore"
+      ],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-086",
+      "RequirementId": "DBR-086",
+      "Priority": "P1",
+      "FindingType": "UnexecutedMappedAcceptance",
+      "Title": "Concurrent bootstrap HTTP contract is explicit",
+      "ObservedAssessment": "NotRun",
+      "Rationale": "Candidate production/test implementation exists; requirement-specific execution is not linked in the retained local evidence. Project-wide CI success is recorded separately and does not substitute for this case linkage.",
+      "OwnerRole": "API engineer / QA",
+      "FollowUpLot": "API acceptance",
+      "NextAction": "Qualify the stated oracle: Return conflict for the competing operation and allow the later operation after completion",
+      "ClosureCriteria": "Return conflict for the competing operation and allow the later operation after completion",
+      "SourcePaths": [
+        "src/AlgoTrader.Data.Endpoints/Controllers/MarketDataController.cs",
+        "src/AlgoTrader.Data.Endpoints/Controllers/DocumentIngestionController.cs",
+        "src/AlgoTrader.Hosting/ApiRequestAuthorization.cs"
+      ],
+      "CandidateTests": [
+        "tests/Integration/AlgoTrader.IntegrationTests/DataQaHttpRegressionTests.cs::BootstrapMarketHistoryAsync_ConcurrentRequest_ReturnsConflictThenAllowsNextRun"
+      ],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-087",
+      "RequirementId": "DBR-087",
+      "Priority": "P1",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Data purge is scoped and auditable",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "API engineer / QA",
+      "FollowUpLot": "API acceptance",
+      "NextAction": "Qualify the stated oracle: Delete only the declared scope and explicitly report the audit/retention consequences",
+      "ClosureCriteria": "Delete only the declared scope and explicitly report the audit/retention consequences",
+      "SourcePaths": [
+        "src/AlgoTrader.Data.Endpoints/Controllers/MarketDataController.cs",
+        "src/AlgoTrader.Data.Endpoints/Controllers/DocumentIngestionController.cs",
+        "src/AlgoTrader.Hosting/ApiRequestAuthorization.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-088",
+      "RequirementId": "DBR-088",
+      "Priority": "P1",
+      "FindingType": "UnexecutedMappedAcceptance",
+      "Title": "HTTP mutation counters match persisted changes",
+      "ObservedAssessment": "NotRun",
+      "Rationale": "Candidate production/test implementation exists; requirement-specific execution is not linked in the retained local evidence. Project-wide CI success is recorded separately and does not substitute for this case linkage.",
+      "OwnerRole": "API engineer / QA",
+      "FollowUpLot": "API acceptance",
+      "NextAction": "Qualify the stated oracle: Return canonical change counters consistent with retained source revisions",
+      "ClosureCriteria": "Return canonical change counters consistent with retained source revisions",
+      "SourcePaths": [
+        "src/AlgoTrader.Data.Endpoints/Controllers/MarketDataController.cs",
+        "src/AlgoTrader.Data.Endpoints/Controllers/DocumentIngestionController.cs",
+        "src/AlgoTrader.Hosting/ApiRequestAuthorization.cs"
+      ],
+      "CandidateTests": [
+        "tests/Integration/AlgoTrader.IntegrationTests/DataQaHttpRegressionTests.cs::UpsertBarsAsync_ReplayCorrectionAndDuplicateInputs_ReportsCanonicalChangesAndPreservesRevisions"
+      ],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-089",
+      "RequirementId": "DBR-089",
+      "Priority": "P1",
+      "FindingType": "IncompleteQualification",
+      "Title": "HTTP authorization cannot be bypassed",
+      "ObservedAssessment": "Partial",
+      "Rationale": "The token comparison helper passed; end-to-end middleware/routing bypass acceptance is not linked to direct retained execution.",
+      "OwnerRole": "API engineer / QA",
+      "FollowUpLot": "API acceptance",
+      "NextAction": "Qualify the stated oracle: Reject unauthorized requests before data mutation and accept the authorized scope only",
+      "ClosureCriteria": "Reject unauthorized requests before data mutation and accept the authorized scope only",
+      "SourcePaths": [
+        "src/AlgoTrader.Data.Endpoints/Controllers/MarketDataController.cs",
+        "src/AlgoTrader.Data.Endpoints/Controllers/DocumentIngestionController.cs",
+        "src/AlgoTrader.Hosting/ApiRequestAuthorization.cs"
+      ],
+      "CandidateTests": [
+        "tests/Integration/AlgoTrader.IntegrationTests/ApiRequestAuthorizationTests.cs::IsAuthorized_AcceptsExactConfiguredToken"
+      ],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-090",
+      "RequirementId": "DBR-090",
+      "Priority": "P1",
+      "FindingType": "UnexecutedMappedAcceptance",
+      "Title": "Controllers expose storage ports only",
+      "ObservedAssessment": "NotRun",
+      "Rationale": "Candidate production/test implementation exists; requirement-specific execution is not linked in the retained local evidence. Project-wide CI success is recorded separately and does not substitute for this case linkage.",
+      "OwnerRole": "API engineer / QA",
+      "FollowUpLot": "API acceptance",
+      "NextAction": "Qualify the stated oracle: Do not expose concrete SQLite/ADO provider types in HTTP contracts",
+      "ClosureCriteria": "Do not expose concrete SQLite/ADO provider types in HTTP contracts",
+      "SourcePaths": [
+        "src/AlgoTrader.Data.Endpoints/Controllers/MarketDataController.cs",
+        "src/AlgoTrader.Data.Endpoints/Controllers/DocumentIngestionController.cs",
+        "src/AlgoTrader.Hosting/ApiRequestAuthorization.cs"
+      ],
+      "CandidateTests": [
+        "tests/Integration/AlgoTrader.IntegrationTests/OperationalControllerPortTests.cs::Controller_StorageDependenciesAndHttpInputs_DoNotExposeProviderTypes"
+      ],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-091",
+      "RequirementId": "DBR-091",
+      "Priority": "P1",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Repository batch-size guard rejects oversized work",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Performance engineer",
+      "FollowUpLot": "Performance acceptance",
+      "NextAction": "Qualify the stated oracle: Reject the request without partial canonical or revision data",
+      "ClosureCriteria": "Reject the request without partial canonical or revision data",
+      "SourcePaths": [
+        "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-092",
+      "RequirementId": "DBR-092",
+      "Priority": "P1",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Baseline bulk-ingestion throughput budget",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Performance engineer",
+      "FollowUpLot": "Performance acceptance",
+      "NextAction": "Qualify the stated oracle: Target completion within 120 seconds and zero lost/duplicate rows; retain hardware and raw measurements",
+      "ClosureCriteria": "Target completion within 120 seconds and zero lost/duplicate rows; retain hardware and raw measurements",
+      "SourcePaths": [
+        "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-093",
+      "RequirementId": "DBR-093",
+      "Priority": "P1",
+      "FindingType": "IncompleteQualification",
+      "Title": "Twenty-asset long-history performance budget",
+      "ObservedAssessment": "Partial",
+      "Rationale": "Provider batch-splitting fixtures passed; the registered twenty-asset thirty-year performance workload has not been measured.",
+      "OwnerRole": "Performance engineer",
+      "FollowUpLot": "Performance acceptance",
+      "NextAction": "Qualify the stated oracle: Retain complete expected sessions and explain all provider-window/coverage limits within the registered workload",
+      "ClosureCriteria": "Retain complete expected sessions and explain all provider-window/coverage limits within the registered workload",
+      "SourcePaths": [
+        "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs"
+      ],
+      "CandidateTests": [
+        "tests/Integration/AlgoTrader.IntegrationTests/MarketHistorySynchronizerIntegrationTests.cs::SynchronizeAsync_LargeUniverse_SplitsProviderBatchesWithoutLosingAssets"
+      ],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-094",
+      "RequirementId": "DBR-094",
+      "Priority": "P1",
+      "FindingType": "UnexecutedMappedAcceptance",
+      "Title": "Provider history-window saturation is complete",
+      "ObservedAssessment": "NotRun",
+      "Rationale": "Candidate production/test implementation exists; requirement-specific execution is not linked in the retained local evidence. Project-wide CI success is recorded separately and does not substitute for this case linkage.",
+      "OwnerRole": "Performance engineer",
+      "FollowUpLot": "Performance acceptance",
+      "NextAction": "Qualify the stated oracle: Retain every expected fixture session rather than silently stop at the first cap",
+      "ClosureCriteria": "Retain every expected fixture session rather than silently stop at the first cap",
+      "SourcePaths": [
+        "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs"
+      ],
+      "CandidateTests": [
+        "tests/Integration/AlgoTrader.IntegrationTests/MarketAcceptanceTests.cs::SynchronizeAsync_HistoryExceedsProviderLimit_CollectsEveryWindow"
+      ],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-095",
+      "RequirementId": "DBR-095",
+      "Priority": "P1",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Read/write contention has a measured latency bound",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Performance engineer",
+      "FollowUpLot": "Performance acceptance",
+      "NextAction": "Qualify the stated oracle: Target p95 bounded reads below 500 ms and zero data loss/deadlock under the registered workload",
+      "ClosureCriteria": "Target p95 bounded reads below 500 ms and zero data loss/deadlock under the registered workload",
+      "SourcePaths": [
+        "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-096",
+      "RequirementId": "DBR-096",
+      "Priority": "P1",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Cancellation latency is bounded under large load",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Performance engineer",
+      "FollowUpLot": "Performance acceptance",
+      "NextAction": "Qualify the stated oracle: Target stop within five seconds and no partially committed transaction",
+      "ClosureCriteria": "Target stop within five seconds and no partially committed transaction",
+      "SourcePaths": [
+        "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-097",
+      "RequirementId": "DBR-097",
+      "Priority": "P1",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Memory remains bounded during bulk replay",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Performance engineer",
+      "FollowUpLot": "Performance acceptance",
+      "NextAction": "Qualify the stated oracle: Target peak RSS below 2 GiB without dropping data to satisfy the memory limit",
+      "ClosureCriteria": "Target peak RSS below 2 GiB without dropping data to satisfy the memory limit",
+      "SourcePaths": [
+        "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-098",
+      "RequirementId": "DBR-098",
+      "Priority": "P1",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Oversized source-version reads fail explicitly",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Performance engineer",
+      "FollowUpLot": "Performance acceptance",
+      "NextAction": "Qualify the stated oracle: Fail explicitly with a narrowing instruction rather than silently truncate research inputs",
+      "ClosureCriteria": "Fail explicitly with a narrowing instruction rather than silently truncate research inputs",
+      "SourcePaths": [
+        "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-099",
+      "RequirementId": "DBR-099",
+      "Priority": "P1",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Repeated restart stress does not drift state",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Performance engineer",
+      "FollowUpLot": "Performance acceptance",
+      "NextAction": "Qualify the stated oracle: Keep the same usable dataset and expose all failed/incomplete scopes without duplicate drift",
+      "ClosureCriteria": "Keep the same usable dataset and expose all failed/incomplete scopes without duplicate drift",
+      "SourcePaths": [
+        "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-100",
+      "RequirementId": "DBR-100",
+      "Priority": "P1",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Outage and quota stress remains bounded",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Performance engineer",
+      "FollowUpLot": "Performance acceptance",
+      "NextAction": "Qualify the stated oracle: Respect retry/timeout budgets and resume retained progress without certifying missing data",
+      "ClosureCriteria": "Respect retry/timeout budgets and resume retained progress without certifying missing data",
+      "SourcePaths": [
+        "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs",
+        "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs",
+        "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-108",
+      "RequirementId": "DBR-108",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Portable cross-source research export reproduces independently",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Quant research engineer",
+      "FollowUpLot": "Reproducibility acceptance",
+      "NextAction": "Qualify the stated oracle: Reproduce the same input/feature fingerprint from the retained version manifest and payloads",
+      "ClosureCriteria": "Reproduce the same input/feature fingerprint from the retained version manifest and payloads",
+      "SourcePaths": [
+        "src/AlgoTrader.Persistence.Sqlite.Common/SqliteSnapshotPersistence.cs",
+        "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteTrainingDatasetStore.cs",
+        "src/AlgoTrader.Domain/TrainingDatasetIntegrity.cs",
+        "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-110",
+      "RequirementId": "DBR-110",
+      "Priority": "P1",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Secrets are redacted from operational evidence",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Operations / security engineer",
+      "FollowUpLot": "Operational acceptance",
+      "NextAction": "Qualify the stated oracle: Retain useful provenance without disclosing credentials in logs or research artifacts",
+      "ClosureCriteria": "Retain useful provenance without disclosing credentials in logs or research artifacts",
+      "SourcePaths": [
+        "src/AlgoTrader.Hosting/ApiRequestAuthorization.cs",
+        "src/AlgoTrader.Persistence.Sqlite/SpecialistDatabaseOptions.cs",
+        "src/AlgoTrader.Persistence.Sqlite/SqliteSpecialistPersistenceProvider.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-111",
+      "RequirementId": "DBR-111",
+      "Priority": "P1",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Document fetching enforces network trust boundaries",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Operations / security engineer",
+      "FollowUpLot": "Operational acceptance",
+      "NextAction": "Qualify the stated oracle: Block forbidden destinations and preserve a clear rejected-fetch outcome",
+      "ClosureCriteria": "Block forbidden destinations and preserve a clear rejected-fetch outcome",
+      "SourcePaths": [
+        "src/AlgoTrader.Hosting/ApiRequestAuthorization.cs",
+        "src/AlgoTrader.Persistence.Sqlite/SpecialistDatabaseOptions.cs",
+        "src/AlgoTrader.Persistence.Sqlite/SqliteSpecialistPersistenceProvider.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-112",
+      "RequirementId": "DBR-112",
+      "Priority": "P1",
+      "FindingType": "UnexecutedMappedAcceptance",
+      "Title": "Operational quota accounting survives restart",
+      "ObservedAssessment": "NotRun",
+      "Rationale": "Candidate production/test implementation exists; requirement-specific execution is not linked in the retained local evidence. Project-wide CI success is recorded separately and does not substitute for this case linkage.",
+      "OwnerRole": "Operations / security engineer",
+      "FollowUpLot": "Operational acceptance",
+      "NextAction": "Qualify the stated oracle: Report the selected owner's persistent usage rather than an unused default provider",
+      "ClosureCriteria": "Report the selected owner's persistent usage rather than an unused default provider",
+      "SourcePaths": [
+        "src/AlgoTrader.Hosting/ApiRequestAuthorization.cs",
+        "src/AlgoTrader.Persistence.Sqlite/SpecialistDatabaseOptions.cs",
+        "src/AlgoTrader.Persistence.Sqlite/SqliteSpecialistPersistenceProvider.cs"
+      ],
+      "CandidateTests": [
+        "tests/Integration/AlgoTrader.IntegrationTests/OperationalControllerPortTests.cs::StartAsync_InjectedQuota_ReportsSelectedUsageAcrossHttpAndRestart"
+      ],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-114",
+      "RequirementId": "DBR-114",
+      "Priority": "P1",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Retention and recovery runbook is executable",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Operations / security engineer",
+      "FollowUpLot": "Operational acceptance",
+      "NextAction": "Qualify the stated oracle: Preserve referenced research evidence and retain accountable deletion/recovery records",
+      "ClosureCriteria": "Preserve referenced research evidence and retain accountable deletion/recovery records",
+      "SourcePaths": [
+        "src/AlgoTrader.Hosting/ApiRequestAuthorization.cs",
+        "src/AlgoTrader.Persistence.Sqlite/SpecialistDatabaseOptions.cs",
+        "src/AlgoTrader.Persistence.Sqlite/SqliteSpecialistPersistenceProvider.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": false,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-115",
+      "RequirementId": "DBR-115",
+      "Priority": "P0",
+      "FindingType": "UnexecutedMappedAcceptance",
+      "Title": "Feature availability and label maturity are independent",
+      "ObservedAssessment": "NotRun",
+      "Rationale": "Candidate production/test implementation exists; requirement-specific execution is not linked in the retained local evidence. Project-wide CI success is recorded separately and does not substitute for this case linkage.",
+      "OwnerRole": "Quant researcher / BA",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Reject invalid temporal relationships and preserve separate feature/label semantics",
+      "ClosureCriteria": "Reject invalid temporal relationships and preserve separate feature/label semantics",
+      "SourcePaths": [
+        "src/AlgoTrader.Domain/TrainingDatasetIntegrity.cs",
+        "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteTrainingDatasetStore.cs",
+        "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs"
+      ],
+      "CandidateTests": [
+        "tests/Unit/AlgoTrader.UnitTests/TrainingDatasetIntegrityTests.cs::Canonicalize_InvalidIntegrity_RejectsSnapshot"
+      ],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-116",
+      "RequirementId": "DBR-116",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Walk-forward evaluation uses purge and embargo",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Quant researcher / BA",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Exclude overlapping future outcomes and reproduce the expected fold memberships",
+      "ClosureCriteria": "Exclude overlapping future outcomes and reproduce the expected fold memberships",
+      "SourcePaths": [
+        "src/AlgoTrader.Domain/TrainingDatasetIntegrity.cs",
+        "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteTrainingDatasetStore.cs",
+        "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-117",
+      "RequirementId": "DBR-117",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Independent 2008 crisis data acceptance",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Quant researcher / BA",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Match independently specified features and excluded future evidence without hardcoded crisis outcomes",
+      "ClosureCriteria": "Match independently specified features and excluded future evidence without hardcoded crisis outcomes",
+      "SourcePaths": [
+        "src/AlgoTrader.Domain/TrainingDatasetIntegrity.cs",
+        "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteTrainingDatasetStore.cs",
+        "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-118",
+      "RequirementId": "DBR-118",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Independent COVID-19 data acceptance",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Quant researcher / BA",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Explain mode-specific exclusions and reproduce the independent reference dataset",
+      "ClosureCriteria": "Explain mode-specific exclusions and reproduce the independent reference dataset",
+      "SourcePaths": [
+        "src/AlgoTrader.Domain/TrainingDatasetIntegrity.cs",
+        "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteTrainingDatasetStore.cs",
+        "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-119",
+      "RequirementId": "DBR-119",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Independent 2022 geopolitical event acceptance",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Quant researcher / BA",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Use only eligible publications/captures and preserve documented coverage gaps",
+      "ClosureCriteria": "Use only eligible publications/captures and preserve documented coverage gaps",
+      "SourcePaths": [
+        "src/AlgoTrader.Domain/TrainingDatasetIntegrity.cs",
+        "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteTrainingDatasetStore.cs",
+        "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-120",
+      "RequirementId": "DBR-120",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Independent monetary-policy revision acceptance",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Quant researcher / BA",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Match the reference release eligibility and keep later macro revisions out of earlier features",
+      "ClosureCriteria": "Match the reference release eligibility and keep later macro revisions out of earlier features",
+      "SourcePaths": [
+        "src/AlgoTrader.Domain/TrainingDatasetIntegrity.cs",
+        "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteTrainingDatasetStore.cs",
+        "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-121",
+      "RequirementId": "DBR-121",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Raw versus adjusted return economic acceptance",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Quant researcher / BA",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Reproduce the independently expected economic returns without mixing raw and adjusted bases",
+      "ClosureCriteria": "Reproduce the independently expected economic returns without mixing raw and adjusted bases",
+      "SourcePaths": [
+        "src/AlgoTrader.Domain/TrainingDatasetIntegrity.cs",
+        "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteTrainingDatasetStore.cs",
+        "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-122",
+      "RequirementId": "DBR-122",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Delisted/proxy universe economic acceptance",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Quant researcher / BA",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Preserve delisted history and approximation metadata without survivor or proxy hindsight",
+      "ClosureCriteria": "Preserve delisted history and approximation metadata without survivor or proxy hindsight",
+      "SourcePaths": [
+        "src/AlgoTrader.Domain/TrainingDatasetIntegrity.cs",
+        "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteTrainingDatasetStore.cs",
+        "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-123",
+      "RequirementId": "DBR-123",
+      "Priority": "P0",
+      "FindingType": "MissingQualifyingEvidence",
+      "Title": "Executable-price research scope is explicit",
+      "ObservedAssessment": "Gap",
+      "Rationale": "No complete qualifying test plus retained independent/operational oracle is bound to this requirement. Listed source entry points show the relevant implementation area; this is a qualification gap, not a blanket claim that the feature is absent.",
+      "OwnerRole": "Quant researcher / BA",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Reject unsupported execution claims or provide independently calibrated tradability evidence",
+      "ClosureCriteria": "Reject unsupported execution claims or provide independently calibrated tradability evidence",
+      "SourcePaths": [
+        "src/AlgoTrader.Domain/TrainingDatasetIntegrity.cs",
+        "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteTrainingDatasetStore.cs",
+        "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    },
+    {
+      "Id": "GAP-DBR-124",
+      "RequirementId": "DBR-124",
+      "Priority": "P0",
+      "FindingType": "IncompleteQualification",
+      "Title": "Certification release verdict fails closed",
+      "ObservedAssessment": "Partial",
+      "Rationale": "The assessment and fail-closed reporting policy are implemented; P0 qualification gaps still prevent a Data Backtest-Ready verdict.",
+      "OwnerRole": "Quant researcher / BA",
+      "FollowUpLot": "Financial-reference qualification",
+      "NextAction": "Qualify the stated oracle: Withhold Data Backtest-Ready release and enumerate every blocking requirement until the scoped qualification is complete",
+      "ClosureCriteria": "Withhold Data Backtest-Ready release and enumerate every blocking requirement until the scoped qualification is complete",
+      "SourcePaths": [
+        "src/AlgoTrader.Domain/TrainingDatasetIntegrity.cs",
+        "src/AlgoTrader.Persistence.Historical.Sqlite/SqliteTrainingDatasetStore.cs",
+        "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs"
+      ],
+      "CandidateTests": [],
+      "ReleaseBlocking": true,
+      "Status": "Open"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+test_changed_evidence_hash_is_rejected (test_certification_catalog.CertificationCatalogTests.test_changed_evidence_hash_is_rejected) ... FAIL
+test_complete_assessment_and_existing_evidence_are_consistent (test_certification_catalog.CertificationCatalogTests.test_complete_assessment_and_existing_evidence_are_consistent) ... ok
+test_duplicate_or_missing_requirement_is_rejected (test_certification_catalog.CertificationCatalogTests.test_duplicate_or_missing_requirement_is_rejected) ... FAIL
+test_nonexistent_test_method_is_rejected (test_certification_catalog.CertificationCatalogTests.test_nonexistent_test_method_is_rejected) ... FAIL
+test_offline_baseline_cannot_grant_release_certification (test_certification_catalog.CertificationCatalogTests.test_offline_baseline_cannot_grant_release_certification) ... FAIL
+test_production_source_fingerprint_change_is_rejected (test_certification_catalog.CertificationCatalogTests.test_production_source_fingerprint_change_is_rejected) ... FAIL
+test_unresolved_requirement_without_followup_is_rejected (test_certification_catalog.CertificationCatalogTests.test_unresolved_requirement_without_followup_is_rejected) ... FAIL
+test_verified_requirement_without_execution_is_rejected (test_certification_catalog.CertificationCatalogTests.test_verified_requirement_without_execution_is_rejected) ... FAIL
+test_wrong_case_count_in_execution_proof_is_rejected (test_certification_catalog.CertificationCatalogTests.test_wrong_case_count_in_execution_proof_is_rejected) ... FAIL
+
+======================================================================
+FAIL: test_changed_evidence_hash_is_rejected (test_certification_catalog.CertificationCatalogTests.test_changed_evidence_hash_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_certification_catalog.py", line 42, in test_changed_evidence_hash_is_rejected
+    self.assertTrue(validate_catalog(catalog, self.repository))
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_duplicate_or_missing_requirement_is_rejected (test_certification_catalog.CertificationCatalogTests.test_duplicate_or_missing_requirement_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_certification_catalog.py", line 24, in test_duplicate_or_missing_requirement_is_rejected
+    self.assertTrue(validate_catalog(catalog, self.repository))
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_nonexistent_test_method_is_rejected (test_certification_catalog.CertificationCatalogTests.test_nonexistent_test_method_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_certification_catalog.py", line 47, in test_nonexistent_test_method_is_rejected
+    self.assertTrue(validate_catalog(catalog, self.repository))
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_offline_baseline_cannot_grant_release_certification (test_certification_catalog.CertificationCatalogTests.test_offline_baseline_cannot_grant_release_certification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_certification_catalog.py", line 59, in test_offline_baseline_cannot_grant_release_certification
+    self.assertTrue(validate_catalog(catalog, self.repository))
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_production_source_fingerprint_change_is_rejected (test_certification_catalog.CertificationCatalogTests.test_production_source_fingerprint_change_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_certification_catalog.py", line 65, in test_production_source_fingerprint_change_is_rejected
+    self.assertTrue(validate_catalog(catalog, self.repository))
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_unresolved_requirement_without_followup_is_rejected (test_certification_catalog.CertificationCatalogTests.test_unresolved_requirement_without_followup_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_certification_catalog.py", line 54, in test_unresolved_requirement_without_followup_is_rejected
+    self.assertTrue(validate_catalog(catalog, self.repository))
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_verified_requirement_without_execution_is_rejected (test_certification_catalog.CertificationCatalogTests.test_verified_requirement_without_execution_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_certification_catalog.py", line 30, in test_verified_requirement_without_execution_is_rejected
+    self.assertTrue(validate_catalog(catalog, self.repository))
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_wrong_case_count_in_execution_proof_is_rejected (test_certification_catalog.CertificationCatalogTests.test_wrong_case_count_in_execution_proof_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_certification_catalog.py", line 36, in test_wrong_case_count_in_execution_proof_is_rejected
+    self.assertTrue(validate_catalog(catalog, self.repository))
+AssertionError: [] is not true
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.017s
+
+FAILED (failures=8)

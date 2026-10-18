@@ -1,3 +1,5 @@
+> Historical increment record. The completed specification/audit baseline and current disposition are in LOT1_CLOSURE.md and LOT1_TRACEABILITY.csv.
+
 # Lot 1 execution — 2026-10-18
 
 Source commit: `404b79c37d588e0f3a23825a51cdb5bed71e968b` (master snapshot retrieved through GitHub). No Git working-copy history was imported. All imported production source blobs were checked against their Git object hashes; no production behavior change was made.

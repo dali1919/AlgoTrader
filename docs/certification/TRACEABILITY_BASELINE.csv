@@ -1,15 +1,15 @@
-Campaign,DBRRange,Requirement,CandidateEvidence,Gap,EvidenceStatus
-A,01-08,Instrument identity,AGENTS.md,Missing instrument-universe verification,NotVerified
-B,09-18,Price semantics,docs/OPTIONAL_ADJUSTED_CLOSE.md;PR31,Adjusted vintage and raw adjusted pairing,NotVerified
-C,19-26,Calendars,PR28,Independent exchange calendar oracle,NotVerified
-D,27-34,Macro vintages,docs/INDUSTRIAL_ARCHITECTURE.md,Macro publication time proof,NotVerified
-E,35-44,Documents,docs/INDUSTRIAL_ARCHITECTURE.md,Document publication vs capture evidence,NotVerified
-F,45-56,Point in time,docs/INDUSTRIAL_ARCHITECTURE.md;PR31,Cross domain temporal cutoff,NotVerified
-G,57-64,Providers,docs/OPTIONAL_ADJUSTED_CLOSE.md,Independent price convention reconciliation,NotVerified
-H,65-74,Persistence,PR29;PR30,Independent rerun and restore,NotVerified
-I,75-82,Idempotence,PR30;PR31,Pinned build regression evidence,NotVerified
-J,83-90,API contracts,PR30,Endpoint contract mapping,NotVerified
-K,91-100,Stress,PR29;PR30;PR31,Performance SLO definition,NotVerified
-L,101-108,Reproducibility,docs/INDUSTRIAL_ARCHITECTURE.md,Dataset manifest and freeze,NotVerified
-M,109-114,Security,AGENTS.md,Operations acceptance,NotVerified
-N,115-124,Quant acceptance,PR28;PR31,Independent multi-domain research fixtures,NotVerified
+Campaign,DBRRange,Specified,VerifiedOffline,Partial,NotRun,Gap,AuditStatus
+A,DBR-001..DBR-008,8,5,1,0,2,Complete; qualification remains scoped
+B,DBR-009..DBR-018,10,6,2,0,2,Complete; qualification remains scoped
+C,DBR-019..DBR-026,8,6,0,0,2,Complete; qualification remains scoped
+D,DBR-027..DBR-034,8,6,0,0,2,Complete; qualification remains scoped
+E,DBR-035..DBR-044,10,8,1,0,1,Complete; qualification remains scoped
+F,DBR-045..DBR-056,12,9,1,1,1,Complete; qualification remains scoped
+G,DBR-057..DBR-064,8,7,0,0,1,Complete; qualification remains scoped
+H,DBR-065..DBR-074,10,6,0,2,2,Complete; qualification remains scoped
+I,DBR-075..DBR-082,8,8,0,0,0,Complete; qualification remains scoped
+J,DBR-083..DBR-090,8,0,1,6,1,Complete; qualification remains scoped
+K,DBR-091..DBR-100,10,0,1,1,8,Complete; qualification remains scoped
+L,DBR-101..DBR-108,8,7,0,0,1,Complete; qualification remains scoped
+M,DBR-109..DBR-114,6,2,0,1,3,Complete; qualification remains scoped
+N,DBR-115..DBR-124,10,0,1,1,8,Complete; qualification remains scoped

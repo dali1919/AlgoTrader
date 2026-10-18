@@ -1,3 +1,5 @@
+> Historical increment record. The completed specification/audit baseline and current disposition are in LOT1_CLOSURE.md and LOT1_TRACEABILITY.csv.
+
 # Data certification — macro and document temporal extension
 
 This increment extends Lot 1 without changing production behavior. It adds 17 explicit acceptance scenarios (32 NUnit instances) for the macro-source store and live document snapshots. `Catalog/temporal-executable-cases.csv` maps the LC cases to DBR campaigns D/E/F; passing these cases does not certify those whole campaigns.

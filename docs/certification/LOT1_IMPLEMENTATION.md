@@ -1,3 +1,5 @@
+> Historical increment record. The completed specification/audit baseline and current disposition are in LOT1_CLOSURE.md and LOT1_TRACEABILITY.csv.
+
 # Data certification — Lot 1 implementation
 
 ## Candidate and scope

@@ -1,0 +1,14 @@
+test_changed_evidence_hash_is_rejected (test_certification_catalog.CertificationCatalogTests.test_changed_evidence_hash_is_rejected) ... ok
+test_complete_assessment_and_existing_evidence_are_consistent (test_certification_catalog.CertificationCatalogTests.test_complete_assessment_and_existing_evidence_are_consistent) ... ok
+test_duplicate_or_missing_requirement_is_rejected (test_certification_catalog.CertificationCatalogTests.test_duplicate_or_missing_requirement_is_rejected) ... ok
+test_nonexistent_test_method_is_rejected (test_certification_catalog.CertificationCatalogTests.test_nonexistent_test_method_is_rejected) ... ok
+test_offline_baseline_cannot_grant_release_certification (test_certification_catalog.CertificationCatalogTests.test_offline_baseline_cannot_grant_release_certification) ... ok
+test_production_source_fingerprint_change_is_rejected (test_certification_catalog.CertificationCatalogTests.test_production_source_fingerprint_change_is_rejected) ... ok
+test_unresolved_requirement_without_followup_is_rejected (test_certification_catalog.CertificationCatalogTests.test_unresolved_requirement_without_followup_is_rejected) ... ok
+test_verified_requirement_without_execution_is_rejected (test_certification_catalog.CertificationCatalogTests.test_verified_requirement_without_execution_is_rejected) ... ok
+test_wrong_case_count_in_execution_proof_is_rejected (test_certification_catalog.CertificationCatalogTests.test_wrong_case_count_in_execution_proof_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 128.592s
+
+OK

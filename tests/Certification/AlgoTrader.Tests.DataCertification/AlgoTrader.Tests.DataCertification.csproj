@@ -18,11 +18,15 @@
     <ProjectReference Include="../../../src/AlgoTrader.Persistence.Risk.Sqlite/AlgoTrader.Persistence.Risk.Sqlite.csproj" />
     <ProjectReference Include="../../../src/AlgoTrader.Persistence.Macro.Sqlite/AlgoTrader.Persistence.Macro.Sqlite.csproj" />
     <ProjectReference Include="../../../src/AlgoTrader.Persistence.Research.Sqlite/AlgoTrader.Persistence.Research.Sqlite.csproj" />
+    <ProjectReference Include="../../../src/AlgoTrader.Persistence.Sqlite/AlgoTrader.Persistence.Sqlite.csproj" />
     <ProjectReference Include="../../../src/AlgoTrader.Persistence.Trading.Sqlite/AlgoTrader.Persistence.Trading.Sqlite.csproj" />
     <ProjectReference Include="../../Shared/AlgoTrader.Testing/AlgoTrader.Testing.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="NUnit.Framework" />
     <None Update="Catalog/*.csv" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Catalog/*.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../../docs/certification/evidence/**/*.xml" Link="Evidence/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../../docs/certification/LOT1_GAPS.json" Link="Catalog/gap-register.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

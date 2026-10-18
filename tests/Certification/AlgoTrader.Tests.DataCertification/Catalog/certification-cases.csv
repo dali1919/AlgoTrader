@@ -1,125 +1,125 @@
 Id,Campaign,Priority,Requirement,Status,ExpectedEvidence,ExistingEvidence
-DBR-001,A,P0,Instrument identity and universe,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-002,A,P0,Instrument identity and universe,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-003,A,P0,Instrument identity and universe,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-004,A,P0,Instrument identity and universe,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-005,A,P0,Instrument identity and universe,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-006,A,P0,Instrument identity and universe,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-007,A,P0,Instrument identity and universe,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-008,A,P0,Instrument identity and universe,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-009,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-010,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-011,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-012,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-013,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-014,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-015,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-016,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-017,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-018,B,P0,Financial price semantics,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-019,C,P0,Market calendars and coverage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-020,C,P0,Market calendars and coverage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-021,C,P0,Market calendars and coverage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-022,C,P0,Market calendars and coverage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-023,C,P0,Market calendars and coverage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-024,C,P0,Market calendars and coverage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-025,C,P0,Market calendars and coverage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-026,C,P0,Market calendars and coverage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-027,D,P0,Macro vintages,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-028,D,P0,Macro vintages,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-029,D,P0,Macro vintages,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-030,D,P0,Macro vintages,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-031,D,P0,Macro vintages,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-032,D,P0,Macro vintages,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-033,D,P0,Macro vintages,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-034,D,P0,Macro vintages,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-035,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-036,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-037,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-038,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-039,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-040,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-041,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-042,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-043,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-044,E,P0,Document provenance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-045,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-046,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-047,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-048,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-049,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-050,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-051,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-052,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-053,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-054,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-055,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-056,F,P0,Point in time and leakage,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-057,G,P0,Provider reconciliation,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-058,G,P0,Provider reconciliation,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-059,G,P0,Provider reconciliation,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-060,G,P0,Provider reconciliation,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-061,G,P0,Provider reconciliation,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-062,G,P0,Provider reconciliation,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-063,G,P0,Provider reconciliation,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-064,G,P0,Provider reconciliation,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-065,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-066,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-067,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-068,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-069,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-070,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-071,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-072,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-073,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-074,H,P0,Persistence resilience,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-075,I,P0,Replay and revisions,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-076,I,P0,Replay and revisions,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-077,I,P0,Replay and revisions,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-078,I,P0,Replay and revisions,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-079,I,P0,Replay and revisions,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-080,I,P0,Replay and revisions,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-081,I,P0,Replay and revisions,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-082,I,P0,Replay and revisions,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-083,J,P1,API contracts,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-084,J,P1,API contracts,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-085,J,P1,API contracts,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-086,J,P1,API contracts,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-087,J,P1,API contracts,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-088,J,P1,API contracts,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-089,J,P1,API contracts,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-090,J,P1,API contracts,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-091,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-092,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-093,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-094,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-095,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-096,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-097,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-098,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-099,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-100,K,P1,Stress and performance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-101,L,P0,Scientific reproducibility,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-102,L,P0,Scientific reproducibility,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-103,L,P0,Scientific reproducibility,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-104,L,P0,Scientific reproducibility,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-105,L,P0,Scientific reproducibility,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-106,L,P0,Scientific reproducibility,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-107,L,P0,Scientific reproducibility,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-108,L,P0,Scientific reproducibility,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-109,M,P1,Security and operations,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-110,M,P1,Security and operations,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-111,M,P1,Security and operations,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-112,M,P1,Security and operations,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-113,M,P1,Security and operations,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-114,M,P1,Security and operations,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-115,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-116,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-117,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-118,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-119,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-120,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-121,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-122,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-123,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
-DBR-124,N,P0,Quant acceptance,NotRun,Test log and immutable fixture manifest,Unmapped
+DBR-001,A,P0,Stable instrument identity across provider renames,VerifiedOffline,Both imports retain the same instrument ID and use the effective ticker only,tests/Integration/AlgoTrader.IntegrationTests/InstrumentCatalogPersistenceTests.cs::SaveAsync_ReplayRestartAndNewSnapshotPreserveHistoricalIdentity;tests/Integration/AlgoTrader.IntegrationTests/CatalogImportWorkflowTests.cs::SynchronizeAsync_DatedSymbolsPersistStableInstrumentLineageAndReplayWithoutNewObservations
+DBR-002,A,P0,Explicit research proxy disclosure,VerifiedOffline,"Retain the actual instrument, proxy flag and non-empty approximation rationale",tests/Integration/AlgoTrader.IntegrationTests/InstrumentCatalogConfigurationTests.cs::ToMarketDataAsset_ExplicitInstrumentRetainsIdentityProxyAndEffectiveMappings
+DBR-003,A,P0,Universe entry limits historical requests,VerifiedOffline,Do not silently fetch or certify dates before membership begins,tests/Integration/AlgoTrader.IntegrationTests/CatalogMarketHistoryRequestTests.cs::Create_PeriodBeforeUniverseEntryIsNotSilentlyBackfilled
+DBR-004,A,P0,Currency and venue identity validation,Partial,Reject invalid or inconsistent identities rather than conflate instruments,tests/Integration/AlgoTrader.IntegrationTests/InstrumentCatalogConfigurationTests.cs::Create_ConflictingStableIdentityRejectsConfigurationBeforePersistence;tests/Unit/AlgoTrader.UnitTests/InstrumentCatalogTests.cs::Validate_InvalidMetadataOrOrphanRelationRejectsCatalog
+DBR-005,A,P0,Catalog relation and overlap integrity,VerifiedOffline,Reject the entire invalid relation while keeping the previous catalog intact,tests/Integration/AlgoTrader.IntegrationTests/InstrumentCatalogPersistenceTests.cs::SaveAsync_RelationalConstraintsRejectOrphansOverlapsAndVersionMutation
+DBR-006,A,P0,Delisting and ticker reuse truth,Gap,Match independently retained listing/delisting dates without conflating identities,No qualifying test mapped; see GAP-DBR-006
+DBR-007,A,P0,Historical universe without survivorship bias,Gap,Use constituents known at that date rather than today's survivor list,No qualifying test mapped; see GAP-DBR-007
+DBR-008,A,P0,Immutable checksummed catalog versions,VerifiedOffline,"Accept exact replay, reject identity mutation and reject checksum corruption",tests/Integration/AlgoTrader.IntegrationTests/InstrumentCatalogPersistenceTests.cs::SaveAsync_ConflictingVersionIdRejectsMutationAndKeepsStoredEvidence;tests/Integration/AlgoTrader.IntegrationTests/InstrumentCatalogPersistenceTests.cs::GetAsync_CorruptedHashRejectsUnreliableCatalog
+DBR-009,B,P0,Raw close preserved through storage,VerifiedOffline,Return unchanged raw OHLCV and the separate adjusted quote for each fixture,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPersistenceCertificationTests.cs::UpsertAsync_OldMultiAssetSession_RestartPreservesRawAndAdjustedPrices
+DBR-010,B,P0,Optional adjusted quote has paired convention,VerifiedOffline,Accept the valid raw-only shape and reject invalid adjusted pairs atomically,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPersistenceCertificationTests.cs::UpsertAsync_InvalidAdjustedPrice_RejectsBatchWithoutPartialWrite;tests/Integration/AlgoTrader.IntegrationTests/AdjustedClosePersistenceTests.cs::UpsertAsync_RawReplacement_ClearsPreviousAdjustedQuoteWithoutInventingValue
+DBR-011,B,P0,Adjusted correction leaves raw prices unchanged,VerifiedOffline,Keep raw Close=100 while retaining both adjusted values and their convention,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPersistenceCertificationTests.cs::UpsertAsync_AdjustmentCorrection_PreservesOriginalRevisionAndRawClose
+DBR-012,B,P0,Provider adjusted-weekly field semantics,VerifiedOffline,"Map raw close, adjusted close and volume to their own fields without substitution",tests/Integration/AlgoTrader.IntegrationTests/AdjustedCloseProviderTests.cs::ParseResponse_AdjustedWeeklySeries_SeparatesCloseFromAdjustedCloseAndVolume
+DBR-013,B,P0,Homogeneous bar-size and adjustment profile,VerifiedOffline,Reject incompatible profiles rather than calculate mixed-basis returns,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPointInTimeCertificationTests.cs::Select_IncompatibleProfiles_RejectsMixedTimeSeries
+DBR-014,B,P0,Reject non-finite market OHLCV,VerifiedOffline,Reject before any valid peer observation is partially persisted,tests/Integration/AlgoTrader.IntegrationTests/MarketPriceQualityTests.cs::UpsertAsync_NonfiniteOhlcRejectsWholeBatchBeforeDatabaseIO
+DBR-015,B,P0,Split-adjustment financial truth,Gap,Remove mechanical split jumps while preserving the independently expected economic return,No qualifying test mapped; see GAP-DBR-015
+DBR-016,B,P0,Dividend-adjustment financial truth,Gap,Match the declared dividend/reinvestment/FX convention within a documented tolerance,No qualifying test mapped; see GAP-DBR-016
+DBR-017,B,P0,Corporate-action adjustment vintage eligibility,Partial,Exclude future-known adjustment factors and preserve prior adjusted versions,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPointInTimeCertificationTests.cs::Select_AdjustedPriceRevision_PreservesRawPriceAndHistoricalAdjustment
+DBR-018,B,P0,Cross-provider numeric price reconciliation,Partial,Explain or quarantine discrepancies beyond tolerance instead of selecting by priority alone,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPointInTimeCertificationTests.cs::Select_ProviderConflict_UsesConfiguredPriorityBeforeRecency
+DBR-019,C,P0,Reject bars on declared closed sessions,VerifiedOffline,Quarantine the unexpected bar and exclude it from both usable projections,tests/Integration/AlgoTrader.IntegrationTests/PartialCalendarRegressionTests.cs::SynchronizeAsync_PartialCalendar_RejectsKnownHolidayAndPreservesUnknownDays
+DBR-020,C,P0,Unknown partial-calendar days stay unknown,VerifiedOffline,Do not invent sessions or certify unsupported dates outside the reference window,tests/Integration/AlgoTrader.IntegrationTests/PartialCalendarRegressionTests.cs::Evaluate_PartialReference_FindsKnownGapWithoutInventingUnknownSessions
+DBR-021,C,P0,Detect a common missing session,VerifiedOffline,Report the common hole instead of inferring a holiday from peer absence,tests/Integration/AlgoTrader.IntegrationTests/IndependentCalendarWorkflowTests.cs::Evaluate_IndependentScheduleFindsCommonHoleAndRejectsUnexpectedClosedDayBar
+DBR-022,C,P0,Persist half-day session times,VerifiedOffline,Preserve exact opening/closing instants and the closure reason,tests/Integration/AlgoTrader.IntegrationTests/IndependentCalendarWorkflowTests.cs::SaveAsync_RestartRetainsClosedDaysAndHalfDaySessionTimes
+DBR-023,C,P0,Real exchange timezone and DST oracle,Gap,Match every boundary and zone rule without a one-hour or date shift,No qualifying test mapped; see GAP-DBR-023
+DBR-024,C,P0,Partial-window union coverage,VerifiedOffline,Certify only a contiguous supported union and retain any uncovered interval,tests/Integration/AlgoTrader.IntegrationTests/PartialCalendarRegressionTests.cs::SynchronizeAsync_MultipleReferenceWindows_CertifiesOnlyAContiguousUnion
+DBR-025,C,P0,Calendar version identity is immutable,VerifiedOffline,Reject conflicting metadata and preserve the original reference version,tests/Integration/AlgoTrader.IntegrationTests/IndependentCalendarWorkflowTests.cs::SaveAsync_RestartRetainsClosedDaysAndHalfDaySessionTimes
+DBR-026,C,P0,Independent calendar source qualification,Gap,Prove reference completeness and provenance rather than treating synthetic fixtures as exchange truth,No qualifying test mapped; see GAP-DBR-026
+DBR-027,D,P0,Macro release and observed capture boundaries,VerifiedOffline,Strict mode requires both bounds; reconstruction may admit a published but not locally observed vintage,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MacroTemporalCertificationTests.cs::ReadVintagesAsync_PublicationAndObservationBoundaries_ApplyDeclaredTemporalMode
+DBR-028,D,P0,Later macro release preserves old knowledge,VerifiedOffline,Return only 100 at the old cutoff and retain both eligible source versions later,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MacroTemporalCertificationTests.cs::ReadVintagesAsync_LaterRevision_DoesNotRewriteEarlierKnowledge
+DBR-029,D,P0,Same-release macro corrections retain identity,VerifiedOffline,Preserve both observed identities without rewriting the earlier value,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MacroTemporalCertificationTests.cs::ReadVintagesAsync_SameReleaseCorrectedAfterCapture_RetainsBothObservedValues
+DBR-030,D,P0,Invalid macro observations are not retained,VerifiedOffline,Reject the invalid observation and leave no retained source version,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MacroTemporalCertificationTests.cs::SaveAsync_NonFiniteObservation_RejectsWithoutRetainingVersion;tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MacroTemporalCertificationTests.cs::SaveAsync_ReleaseBeforeObservation_RejectsImpossibleChronology
+DBR-031,D,P0,FRED pagination and vintage batching completeness,VerifiedOffline,"Advance using raw pagination metadata, fetch all batches and fail incomplete metadata",tests/Integration/AlgoTrader.IntegrationTests/DataQaProviderRegressionTests.cs::GetObservationsAsync_VintageLimit_DiscoversAndBatchesActualVintageDates;tests/Integration/AlgoTrader.IntegrationTests/DataQaProviderRegressionTests.cs::GetObservationsAsync_BrokenPagination_FailsInsteadOfCertifyingPartialHistory;tests/Integration/AlgoTrader.IntegrationTests/DataQaProviderRegressionTests.cs::GetObservationsAsync_MissingPaginationMetadata_RejectsUncertifiableHistory
+DBR-032,D,P0,Missing macro values do not break pagination,VerifiedOffline,Preserve valid values without fabricating missing numbers or truncating later pages,tests/Integration/AlgoTrader.IntegrationTests/DataQaProviderRegressionTests.cs::GetObservationsAsync_MultiplePages_AdvancesByRawRowsIncludingMissingValues
+DBR-033,D,P0,Macro unit and selection reference qualification,Gap,Use correct units/frequencies and resolve or reject revision ambiguity without future leakage,No qualifying test mapped; see GAP-DBR-033
+DBR-034,D,P0,Real macro intraday availability proof,Gap,Never infer midnight tradability without retained timestamp/release-time evidence,No qualifying test mapped; see GAP-DBR-034
+DBR-035,E,P0,Retain verified raw document bytes,VerifiedOffline,Return the original bytes for valid evidence and reject corrupted content,tests/Integration/AlgoTrader.IntegrationTests/DocumentProvenancePersistenceTests.cs::GetCaptureAsync_ImmutableBytesAndCorruption_RejectsTamperedPayload
+DBR-036,E,P0,Distinct fetches share bytes without sharing capture identity,VerifiedOffline,Deduplicate bytes while preserving distinct fetch identities and idempotent capture replay,tests/Integration/AlgoTrader.IntegrationTests/DocumentProvenancePersistenceTests.cs::SaveCaptureAsync_ReplayAndIndependentFetches_DeduplicatesBytesWithoutConflatingCaptures
+DBR-037,E,P0,Frozen document publication metadata,VerifiedOffline,Preserve the original version's publication metadata rather than rewrite history,tests/Integration/AlgoTrader.IntegrationTests/DocumentVersionProvenanceWorkflowTests.cs::SynchronizeAsync_PublicationCorrection_DoesNotRewriteOldVersionMetadata
+DBR-038,E,P0,Live document availability equals capture,VerifiedOffline,Exclude the text before capture and include it at capture with the original publication time,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/DocumentTemporalCertificationTests.cs::ReadWindowAsync_LiveCaptureBoundary_UsesCollectionInsteadOfPublication
+DBR-039,E,P0,Incomplete extraction is not research evidence,VerifiedOffline,Exclude incomplete text from usable evidence rather than promote it retroactively,tests/Integration/AlgoTrader.IntegrationTests/ResearchDocumentTemporalIntegrityTests.cs::ReadWindowAsync_IncompleteExtractionDoesNotBecomeResearchEvidence
+DBR-040,E,P0,Immutable ingestion capture and output lineage,VerifiedOffline,Preserve foreign keys and immutable outcomes; quarantined items cannot become accepted outputs,tests/Integration/AlgoTrader.IntegrationTests/DocumentIngestionPersistenceTests.cs::CompleteItemAsync_QuarantineAndReplay_ProtectsImmutableJournalAndForeignKeys
+DBR-041,E,P0,Legacy evidence cannot invent historical capture,VerifiedOffline,Preserve legacy identity and mark unproven metadata without fabricating capture bytes or dates,tests/Integration/AlgoTrader.IntegrationTests/DocumentProvenancePersistenceTests.cs::InitializeAsync_LegacyVersionUpgrade_PreservesIdsAndMarksObservedMetadataWithoutInventingCaptures
+DBR-042,E,P0,Snapshot text and metadata cannot be rewritten,VerifiedOffline,Reject the conflict and preserve the original text and metadata,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/DocumentTemporalCertificationTests.cs::SaveAsync_ConflictingIdentity_RejectsTextOrMetadataRewrite
+DBR-043,E,P0,Deterministic raw-to-extraction replay,Partial,Reproduce version identity and content hashes or report an explicit versioned extraction difference,tests/Integration/AlgoTrader.IntegrationTests/DocumentProvenancePersistenceTests.cs::CompleteAttemptAsync_FailedExtractionAndNotModified_RetainsDistinctOutcomes
+DBR-044,E,P0,Independent multilingual extraction quality,Gap,Meet a declared quality threshold and exclude boilerplate/truncation without silently losing annexes,No qualifying test mapped; see GAP-DBR-044
+DBR-045,F,P0,Market availability cutoff is tick-exact,VerifiedOffline,Exclude before and include at/after the inclusive availability boundary,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPointInTimeCertificationTests.cs::Select_AvailabilityBoundary_UsesInclusiveCutoff
+DBR-046,F,P0,Market observed-knowledge cutoff is tick-exact,VerifiedOffline,Exclude before capture and include at/after the inclusive recorded-time boundary,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPointInTimeCertificationTests.cs::Select_KnowledgeBoundary_UsesInclusiveCaptureCutoff
+DBR-047,F,P0,Historical backfill is absent from past strict knowledge,VerifiedOffline,Return no observation instead of backdating modern ingestion into 2008,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPointInTimeCertificationTests.cs::Select_HistoricalBackfill_IsAbsentBeforeFirstCapture;tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPersistenceCertificationTests.cs::ReadNativeObservationsAsync_HistoricalBackfill_StrictModeExcludesLateCapture
+DBR-048,F,P0,Later market correction does not rewrite old cutoff,VerifiedOffline,Keep the original value at the earlier cutoff and select the correction only after capture,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPointInTimeCertificationTests.cs::Select_LaterCorrection_PreservesEarlierKnowledgeSnapshot
+DBR-049,F,P0,Macro strict mode excludes later observed backfill,VerifiedOffline,Keep the distinction explicit; strict mode excludes the later-observed source,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MacroTemporalCertificationTests.cs::ReadVintagesAsync_PublicationAndObservationBoundaries_ApplyDeclaredTemporalMode
+DBR-050,F,P0,Document corrections remain fold-local,VerifiedOffline,Return original-only evidence at the earlier cutoff and retain both versions later,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/DocumentTemporalCertificationTests.cs::ReadWindowAsync_LaterCorrection_PreservesOriginalTextAtEarlierCutoff
+DBR-051,F,P0,Equivalent timezone offsets use the same instant,VerifiedOffline,Preserve the same identity and inclusive UTC boundary without duplicate versions,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/DocumentTemporalCertificationTests.cs::ReadWindowAsync_EquivalentOffsetCapture_UsesSameInstantAtBoundary;tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MacroTemporalCertificationTests.cs::SaveAsync_EquivalentOffsetRelease_DoesNotCreateAnotherVintage
+DBR-052,F,P0,Market selection is permutation-stable,VerifiedOffline,Produce the same ordered version IDs for every tested permutation,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPointInTimeCertificationTests.cs::Select_InputPermutation_ProducesSameOrderedVersions
+DBR-053,F,P0,Consistent cross-domain strict cutoff propagation,Partial,"No late source enters any downstream feature, dependency or persisted manifest",tests/Integration/AlgoTrader.IntegrationTests/SelectedSnapshotVerificationTests.cs::FreezeAsync_SelectedMacroDocument_VerifiesProofAndPersistsNewsSnapshotWithoutCopyingSource
+DBR-054,F,P0,Future-known labels cannot enter earlier features,NotRun,Separate outcome availability from features and reject temporally inconsistent labels,tests/Unit/AlgoTrader.UnitTests/TrainingDatasetIntegrityTests.cs::Canonicalize_InvalidIntegrity_RejectsSnapshot
+DBR-055,F,P0,Replayed old macro vintage keeps first capture,VerifiedOffline,Retain the first VersionId and RecordedAtUtc without shifting knowledge to the replay date,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MacroTemporalCertificationTests.cs::SaveAsync_ReplayAtLaterCapture_PreservesFirstObservedIdentity
+DBR-056,F,P0,Equal-time conflicting revisions fail deterministically,Gap,Reject ambiguity or apply a documented stable tie policy; input order must not choose financial truth,No qualifying test mapped; see GAP-DBR-056
+DBR-057,G,P0,Configured provider precedence is explicit,VerifiedOffline,Prefer the configured primary before recency of the backup observation,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPointInTimeCertificationTests.cs::Select_ProviderConflict_UsesConfiguredPriorityBeforeRecency
+DBR-058,G,P0,Only temporally eligible fallback is selected,VerifiedOffline,Use the eligible backup and exclude the future-known primary,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPointInTimeCertificationTests.cs::Select_PrimaryNotYetKnown_UsesEligibleBackup
+DBR-059,G,P0,Provider end-date conventions preserve request bounds,VerifiedOffline,Include the requested final session and exclude rows outside the requested range,tests/Integration/AlgoTrader.IntegrationTests/DataQaProviderRegressionTests.cs::GetDailyBarsAsync_ExclusiveProviderEnd_PreservesInclusiveRequestedDate;tests/Integration/AlgoTrader.IntegrationTests/DataQaProviderRegressionTests.cs::GetDailyBarsAsync_AlpacaEndOfDayAndResponseClipping_PreservesOnlyRequestedSessions
+DBR-060,G,P0,Fallback persists the actual provider lineage,VerifiedOffline,Retain fallback provider identity and matching usable projections instead of relabeling data as primary,tests/Integration/AlgoTrader.IntegrationTests/MarketHistorySynchronizerIntegrationTests.cs::SynchronizeAsync_UsesFallbackProviderAndPersistsBothSqliteStores
+DBR-061,G,P0,Transient provider retry is bounded,VerifiedOffline,Stop at the bounded attempt count and do not certify incomplete history,tests/Integration/AlgoTrader.IntegrationTests/DataQaProviderRegressionTests.cs::GetObservationsAsync_RepeatedTransientFailure_StopsAfterBoundedAttempts
+DBR-062,G,P0,Caller cancellation stops provider retry,VerifiedOffline,Return cancellation without another retry or fabricated empty success,tests/Integration/AlgoTrader.IntegrationTests/DataQaProviderRegressionTests.cs::GetObservationsAsync_CallerCancels_PropagatesWithoutRetry
+DBR-063,G,P0,Provider financial conventions are independently qualified,Gap,Document supported scope and reject incompatible products or unexplained convention differences,No qualifying test mapped; see GAP-DBR-063
+DBR-064,G,P0,Long Retry-After is not bypassed,VerifiedOffline,Do not immediately retry in violation of the announced cooling-off period,tests/Integration/AlgoTrader.IntegrationTests/DataQaProviderRegressionTests.cs::GetObservationsAsync_LongCoolingOffPeriod_DoesNotRetryEarly
+DBR-065,H,P0,Canonical price and revision journal commit atomically,VerifiedOffline,Rollback the earlier insert and every appended revision together,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPersistenceCertificationTests.cs::UpsertAsync_DatabaseFailure_RollsBackCanonicalRowsAndRevisionJournal
+DBR-066,H,P0,Catalog root and relations commit atomically,VerifiedOffline,Leave neither a partial root nor partial instrument/mapping rows,tests/Integration/AlgoTrader.IntegrationTests/InstrumentCatalogPersistenceTests.cs::SaveAsync_DatabaseFailureRollsBackRootAndAllRelations
+DBR-067,H,P0,Retained source checksums are verified on read,VerifiedOffline,Reject tampered evidence rather than return unverified financial inputs,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPersistenceCertificationTests.cs::ReadRevisionsAsync_TamperedPayload_RejectsChecksumMismatch;tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MacroTemporalCertificationTests.cs::ReadVintagesAsync_PayloadTampering_RejectsChecksumMismatch;tests/Certification/AlgoTrader.Tests.DataCertification/Tests/DocumentTemporalCertificationTests.cs::ReadWindowAsync_SnapshotTextTampering_RejectsUnverifiedEvidence
+DBR-068,H,P0,Startup rejects a physically corrupt existing database,NotRun,Reject the damaged store without changing any existing specialist database,tests/Integration/AlgoTrader.IntegrationTests/SpecialistDatabaseIntegrityTests.cs::InitializeAsync_InvalidHeader_RejectsWithoutChangingFiles;tests/Integration/AlgoTrader.IntegrationTests/SpecialistDatabaseIntegrityTests.cs::InitializeAsync_CorruptUnusedIndex_RejectsBeforeAnyDatabaseChanges
+DBR-069,H,P0,Hot-journal recovery preserves committed state,NotRun,Recover committed rows before integrity verification and exclude uncommitted writes,tests/Integration/AlgoTrader.IntegrationTests/SpecialistDatabaseIntegrityTests.cs::InitializeAsync_HotRollbackJournal_RecoversCommittedStateBeforeIntegrityCheck
+DBR-070,H,P0,Operational backup and restore acceptance,Gap,Meet the declared RPO/RTO and reproduce all required immutable research inputs,No qualifying test mapped; see GAP-DBR-070
+DBR-071,H,P0,Specialist schema migration baseline is stable,VerifiedOffline,"Keep identical DDL/checksum ledgers, pass integrity_check and report zero foreign-key violations",tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SchemaCertificationTests.cs::InitializeAsync_IsolatedSpecialistDatabases_ProduceStableSchemasAndMigrationLedgers
+DBR-072,H,P0,Catalog foreign keys and overlap guards apply,VerifiedOffline,Reject violations with the original catalog relations unchanged,tests/Integration/AlgoTrader.IntegrationTests/InstrumentCatalogPersistenceTests.cs::SaveAsync_RelationalConstraintsRejectOrphansOverlapsAndVersionMutation
+DBR-073,H,P0,Concurrent identical writes have precise counts,VerifiedOffline,Count one insertion and one retained source version without duplicate observations,tests/Integration/AlgoTrader.IntegrationTests/MarketRevisionPersistenceTests.cs::UpsertWithResultAsync_ConcurrentIdenticalBatches_CountsInsertionOnlyOnce
+DBR-074,H,P0,Physical corruption root cause has operational evidence,Gap,Identify the cause or explicitly retain the unresolved incident and prove safe recovery boundaries,No qualifying test mapped; see GAP-DBR-074
+DBR-075,I,P0,Exact market replay is idempotent,VerifiedOffline,Report unchanged on replay with one canonical row and one retained revision,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPersistenceCertificationTests.cs::UpsertAsync_ExactReplay_DoesNotDuplicateRowsOrRevisions
+DBR-076,I,P0,Market correction and reversion retain chronology,VerifiedOffline,Retain chronological A/B/A observations without adding a version for exact replay B,tests/Integration/AlgoTrader.IntegrationTests/MarketRevisionPersistenceTests.cs::UpsertAsync_CorrectionReplayAndReversionPreserveChronologicalObservations
+DBR-077,I,P0,Provider disagreement remains auditable,VerifiedOffline,Retain both provider observations while preserving canonical provider priority,tests/Integration/AlgoTrader.IntegrationTests/MarketRevisionPersistenceTests.cs::InsertMissingAsync_PreservesProviderDisagreementWhileKeepingCanonicalPriority
+DBR-078,I,P0,Dated provider import replay preserves lineage,VerifiedOffline,Keep stable instrument/catalog IDs and create no extra source observations on replay,tests/Integration/AlgoTrader.IntegrationTests/CatalogImportWorkflowTests.cs::SynchronizeAsync_DatedSymbolsPersistStableInstrumentLineageAndReplayWithoutNewObservations
+DBR-079,I,P0,Retained partial calendars avoid redundant fetches,VerifiedOffline,Do not fetch verified complete days or invent certification for unknown dates,tests/Integration/AlgoTrader.IntegrationTests/PartialCalendarRegressionTests.cs::SynchronizeAsync_PartialCalendarReplay_DoesNotFetchVerifiedCompleteDays
+DBR-080,I,P0,Cancelled or invalid ingestion does not create work items,VerifiedOffline,"Leave no partial work item, capture association or output journal",tests/Integration/AlgoTrader.IntegrationTests/DocumentIngestionPersistenceTests.cs::BeginItemAsync_InvalidInputsAndCancellation_DoNotPersistItems
+DBR-081,I,P0,Contradictory same-key market batch is rejected,VerifiedOffline,Reject before canonical or revision writes instead of choosing input order,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPersistenceCertificationTests.cs::UpsertAsync_ConflictingBatch_IsRejectedBeforeCanonicalOrRevisionWrite
+DBR-082,I,P0,Single-row mutation counters distinguish all outcomes,VerifiedOffline,"Report insertion, update and unchanged separately with Affected=0 for exact replay",tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPersistenceCertificationTests.cs::UpsertAsync_OldMultiAssetSession_RestartPreservesRawAndAdjustedPrices;tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPersistenceCertificationTests.cs::UpsertAsync_ExactReplay_DoesNotDuplicateRowsOrRevisions;tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketPersistenceCertificationTests.cs::UpsertAsync_AdjustmentCorrection_PreservesOriginalRevisionAndRawClose
+DBR-083,J,P1,HTTP invalid input contract is stable,NotRun,Return documented client errors rather than 500 and keep the API usable,tests/Integration/AlgoTrader.IntegrationTests/DataQaHttpRegressionTests.cs::Request_InvalidInput_ReturnsClientErrorsAndRemainsUsable
+DBR-084,J,P1,HTTP date-only and explicit UTC boundaries agree,NotRun,Return equivalent inclusive sessions and consistent range validation,tests/Integration/AlgoTrader.IntegrationTests/DataQaHttpRegressionTests.cs::ReadBarsAsync_DateOnlyAndExplicitUtc_HaveSameBoundaries
+DBR-085,J,P1,Readiness exposes selected-store failure,NotRun,Return unavailable status for the failure and recover without changing provider ownership,tests/Integration/AlgoTrader.IntegrationTests/DataQaHttpRegressionTests.cs::Readiness_SelectedStoreUnavailable_Returns503AndRecoversAfterRestore
+DBR-086,J,P1,Concurrent bootstrap HTTP contract is explicit,NotRun,Return conflict for the competing operation and allow the later operation after completion,tests/Integration/AlgoTrader.IntegrationTests/DataQaHttpRegressionTests.cs::BootstrapMarketHistoryAsync_ConcurrentRequest_ReturnsConflictThenAllowsNextRun
+DBR-087,J,P1,Data purge is scoped and auditable,Gap,Delete only the declared scope and explicitly report the audit/retention consequences,No qualifying test mapped; see GAP-DBR-087
+DBR-088,J,P1,HTTP mutation counters match persisted changes,NotRun,Return canonical change counters consistent with retained source revisions,tests/Integration/AlgoTrader.IntegrationTests/DataQaHttpRegressionTests.cs::UpsertBarsAsync_ReplayCorrectionAndDuplicateInputs_ReportsCanonicalChangesAndPreservesRevisions
+DBR-089,J,P1,HTTP authorization cannot be bypassed,Partial,Reject unauthorized requests before data mutation and accept the authorized scope only,tests/Integration/AlgoTrader.IntegrationTests/ApiRequestAuthorizationTests.cs::IsAuthorized_AcceptsExactConfiguredToken
+DBR-090,J,P1,Controllers expose storage ports only,NotRun,Do not expose concrete SQLite/ADO provider types in HTTP contracts,tests/Integration/AlgoTrader.IntegrationTests/OperationalControllerPortTests.cs::Controller_StorageDependenciesAndHttpInputs_DoNotExposeProviderTypes
+DBR-091,K,P1,Repository batch-size guard rejects oversized work,Gap,Reject the request without partial canonical or revision data,No qualifying test mapped; see GAP-DBR-091
+DBR-092,K,P1,Baseline bulk-ingestion throughput budget,Gap,Target completion within 120 seconds and zero lost/duplicate rows; retain hardware and raw measurements,No qualifying test mapped; see GAP-DBR-092
+DBR-093,K,P1,Twenty-asset long-history performance budget,Partial,Retain complete expected sessions and explain all provider-window/coverage limits within the registered workload,tests/Integration/AlgoTrader.IntegrationTests/MarketHistorySynchronizerIntegrationTests.cs::SynchronizeAsync_LargeUniverse_SplitsProviderBatchesWithoutLosingAssets
+DBR-094,K,P1,Provider history-window saturation is complete,NotRun,Retain every expected fixture session rather than silently stop at the first cap,tests/Integration/AlgoTrader.IntegrationTests/MarketAcceptanceTests.cs::SynchronizeAsync_HistoryExceedsProviderLimit_CollectsEveryWindow
+DBR-095,K,P1,Read/write contention has a measured latency bound,Gap,Target p95 bounded reads below 500 ms and zero data loss/deadlock under the registered workload,No qualifying test mapped; see GAP-DBR-095
+DBR-096,K,P1,Cancellation latency is bounded under large load,Gap,Target stop within five seconds and no partially committed transaction,No qualifying test mapped; see GAP-DBR-096
+DBR-097,K,P1,Memory remains bounded during bulk replay,Gap,Target peak RSS below 2 GiB without dropping data to satisfy the memory limit,No qualifying test mapped; see GAP-DBR-097
+DBR-098,K,P1,Oversized source-version reads fail explicitly,Gap,Fail explicitly with a narrowing instruction rather than silently truncate research inputs,No qualifying test mapped; see GAP-DBR-098
+DBR-099,K,P1,Repeated restart stress does not drift state,Gap,Keep the same usable dataset and expose all failed/incomplete scopes without duplicate drift,No qualifying test mapped; see GAP-DBR-099
+DBR-100,K,P1,Outage and quota stress remains bounded,Gap,Respect retry/timeout budgets and resume retained progress without certifying missing data,No qualifying test mapped; see GAP-DBR-100
+DBR-101,L,P0,Pinned executable certification baseline,VerifiedOffline,Identify the source/environment/schema behind each outcome and detect changed evidence bytes,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SchemaCertificationTests.cs::InitializeAsync_IsolatedSpecialistDatabases_ProduceStableSchemasAndMigrationLedgers
+DBR-102,L,P0,Migration checksum protects schema history,VerifiedOffline,Reject the changed migration instead of rewriting the recorded schema history,tests/Integration/AlgoTrader.IntegrationTests/DataModelMigrationTests.cs::ApplyAsync_ReplayAndChecksumMismatchPreserveExistingData
+DBR-103,L,P0,Frozen native input identity is immutable,VerifiedOffline,"Keep the original verified snapshot and reject changed, missing or ineligible native identities",tests/Integration/AlgoTrader.IntegrationTests/VerifiedInputSnapshotTests.cs::FreezeAsync_ExactNativeNewsVersion_SealsReplayAndRejectsChangedUnknownOrMisdatedInputs
+DBR-104,L,P0,Retained native versions resolve after correction,VerifiedOffline,Return the original source and reject missing/corrupt native evidence,tests/Integration/AlgoTrader.IntegrationTests/ExactNativeSourceResolutionTests.cs::GetMacroAsync_CorrectedSeries_ResolvesFrozenVersionAndRejectsMissingOrCorruptSource;tests/Integration/AlgoTrader.IntegrationTests/ExactNativeSourceResolutionTests.cs::GetMarketAsync_RevisedPrice_ResolvesOriginalVersionAndChecksPayload
+DBR-105,L,P0,Canonical catalog order stabilizes research identity,VerifiedOffline,Keep the fingerprint for reordering and change it when the semantic mapping changes,tests/Integration/AlgoTrader.IntegrationTests/InstrumentCatalogConfigurationTests.cs::Create_ReorderedAssetsKeepVersionIdWhileProviderChangeCreatesNewSnapshot
+DBR-106,L,P0,Frozen dataset separates feature and label definitions,VerifiedOffline,"Preserve feature vectors, separate horizon definitions and immutable label observations",tests/Integration/AlgoTrader.IntegrationTests/TrainingDatasetPersistenceTests.cs::SaveAsync_ReplayRestartAndMultipleHorizons_PreservesSeparateFeaturesAndLabels
+DBR-107,L,P0,Frozen dataset mutation is rejected,VerifiedOffline,Reject identity/projection mutation and checksum mismatch without partial replacement,tests/Integration/AlgoTrader.IntegrationTests/TrainingDatasetPersistenceTests.cs::GetAsync_TamperingAndRelationalMutation_RejectsUnreliableEvidence
+DBR-108,L,P0,Portable cross-source research export reproduces independently,Gap,Reproduce the same input/feature fingerprint from the retained version manifest and payloads,No qualifying test mapped; see GAP-DBR-108
+DBR-109,M,P1,Configured API token comparison is exact,VerifiedOffline,Accept only the exact configured token and reject missing or different UTF-8 content,tests/Integration/AlgoTrader.IntegrationTests/ApiRequestAuthorizationTests.cs::IsAuthorized_RejectsMissingOrMismatchedTokens;tests/Integration/AlgoTrader.IntegrationTests/ApiRequestAuthorizationTests.cs::IsAuthorized_AcceptsExactConfiguredToken;tests/Integration/AlgoTrader.IntegrationTests/ApiRequestAuthorizationTests.cs::IsAuthorized_RejectsUnicodeTokenWithDifferentUtf8Length
+DBR-110,M,P1,Secrets are redacted from operational evidence,Gap,Retain useful provenance without disclosing credentials in logs or research artifacts,No qualifying test mapped; see GAP-DBR-110
+DBR-111,M,P1,Document fetching enforces network trust boundaries,Gap,Block forbidden destinations and preserve a clear rejected-fetch outcome,No qualifying test mapped; see GAP-DBR-111
+DBR-112,M,P1,Operational quota accounting survives restart,NotRun,Report the selected owner's persistent usage rather than an unused default provider,tests/Integration/AlgoTrader.IntegrationTests/OperationalControllerPortTests.cs::StartAsync_InjectedQuota_ReportsSelectedUsageAcrossHttpAndRestart
+DBR-113,M,P1,Specialist persistence scopes are distinct,VerifiedOffline,Use four distinct durable stores with valid integrity and foreign-key checks,tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SchemaCertificationTests.cs::InitializeAsync_IsolatedSpecialistDatabases_ProduceStableSchemasAndMigrationLedgers
+DBR-114,M,P1,Retention and recovery runbook is executable,Gap,Preserve referenced research evidence and retain accountable deletion/recovery records,No qualifying test mapped; see GAP-DBR-114
+DBR-115,N,P0,Feature availability and label maturity are independent,NotRun,Reject invalid temporal relationships and preserve separate feature/label semantics,tests/Unit/AlgoTrader.UnitTests/TrainingDatasetIntegrityTests.cs::Canonicalize_InvalidIntegrity_RejectsSnapshot
+DBR-116,N,P0,Walk-forward evaluation uses purge and embargo,Gap,Exclude overlapping future outcomes and reproduce the expected fold memberships,No qualifying test mapped; see GAP-DBR-116
+DBR-117,N,P0,Independent 2008 crisis data acceptance,Gap,Match independently specified features and excluded future evidence without hardcoded crisis outcomes,No qualifying test mapped; see GAP-DBR-117
+DBR-118,N,P0,Independent COVID-19 data acceptance,Gap,Explain mode-specific exclusions and reproduce the independent reference dataset,No qualifying test mapped; see GAP-DBR-118
+DBR-119,N,P0,Independent 2022 geopolitical event acceptance,Gap,Use only eligible publications/captures and preserve documented coverage gaps,No qualifying test mapped; see GAP-DBR-119
+DBR-120,N,P0,Independent monetary-policy revision acceptance,Gap,Match the reference release eligibility and keep later macro revisions out of earlier features,No qualifying test mapped; see GAP-DBR-120
+DBR-121,N,P0,Raw versus adjusted return economic acceptance,Gap,Reproduce the independently expected economic returns without mixing raw and adjusted bases,No qualifying test mapped; see GAP-DBR-121
+DBR-122,N,P0,Delisted/proxy universe economic acceptance,Gap,Preserve delisted history and approximation metadata without survivor or proxy hindsight,No qualifying test mapped; see GAP-DBR-122
+DBR-123,N,P0,Executable-price research scope is explicit,Gap,Reject unsupported execution claims or provide independently calibrated tradability evidence,No qualifying test mapped; see GAP-DBR-123
+DBR-124,N,P0,Certification release verdict fails closed,Partial,Withhold Data Backtest-Ready release and enumerate every blocking requirement until the scoped qualification is complete,No qualifying test mapped; see GAP-DBR-124

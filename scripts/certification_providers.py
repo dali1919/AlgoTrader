@@ -61,7 +61,7 @@ def build_plan(configuration):
                       'InstrumentCalendars': {x['InstrumentId']: x['Calendar'] for x in instruments}},
             'Instruments': instruments, 'DailyPricePriority': configuration['DailyPricePriority'], 'Requests': requests,
             'Unresolved': unresolved, 'RequiresCompletePagination': True, 'RequiresIndependentDailyPair': True,
-            'Recovery': configuration['Recovery'], 'ReleaseEligible': False,
+            'Recovery': configuration['Recovery'], 'ScopeLimits': configuration.get('ScopeLimits', []), 'ReleaseEligible': False,
             'Status': 'AcquisitionPlanOnly; access probes do not qualify full historical coverage or factor vintages'}
 
 
@@ -118,7 +118,7 @@ def configure(configuration, template, output, credentials, probe=False):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     plan = build_plan(configuration)
-    profile = {**template, 'Scope': plan['Scope'], 'Review': None}
+    profile = {**template, 'Scope': plan['Scope'], 'ScopeLimits': plan['ScopeLimits'], 'Review': None}
     for key, value in (('acquisition-plan.json', plan), ('qualification-profile.json', profile)):
         (output / key).write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8')
     results = [probe_provider(name, credentials) for name in CREDENTIALS] if probe else []

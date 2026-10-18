@@ -16,13 +16,30 @@ This preserves the previously agreed Twelve Data → Alpaca → Alpha Vantage pr
 
 ## Configured scope
 
-2000-01-01 through 2026-10-16: AAPL, XOM, delisted LEH, S&P 500, Nasdaq-100, SPY, QQQ, GLD, and Treasury bonds 912810FJ2/912810FM5. Each instrument must ultimately be bounded by independently sourced issuance/listing/delisting dates. No SPY-for-SPX, QQQ-for-NDX, TLT-for-bond, current-ticker or yield-for-price substitution is permitted.
+The active default scope is **2016-01-01 through 2026-10-16**, universe `lot2-current-providers-2016`:
 
-Before 2016, Alpaca cannot supply the independent daily comparison. The generated plan explicitly lists 2000–2015 reference gaps for each otherwise downloadable stock/ETF; issuer lifetimes must narrow those windows where applicable.
+| Symbol | Instrument | Exposure |
+| --- | --- | --- |
+| AAPL | Stock | Technology equity |
+| XOM | Stock | Energy equity |
+| SPY | ETF | US large-cap equity |
+| QQQ | ETF | Nasdaq-100 equity |
+| VGK | ETF | European equity |
+| EWJ | ETF | Japan equity |
+| EWH | ETF | Hong Kong equity |
+| SHY | ETF | Short US Treasury fund shares |
+| TLT | ETF | Long US Treasury fund shares |
+| GLD | Listed trust | Gold |
 
-The generated plan deliberately leaves original LEH, direct indices and individual-bond price acquisition unresolved. Their absence cannot produce complete certification. Existing unqualified index snapshots remain supplementary captures only.
+All ten have direct symbol mappings at Twelve Data and Alpaca. The plan contains 220 annual daily windows: eleven years × ten instruments × two providers. `Unresolved` is empty for provider routing and common coverage floors; this is not a statement that financial evidence or every expected session is qualified.
+
+This is a fixed research sample of two stocks and eight US-listed funds/trusts. SHY/TLT remain fund shares, and SPY/QQQ remain ETFs; no direct bond or index certificate is inferred. These limitations are carried into the generated qualification profile and its package hash. Its ten evidence requirements remain intact, and `Review` stays unset until the completed evidence package is reviewed.
+
+The original ten-instrument mixed scope since 2000 remains in `LOT2_PROVIDERS.2000.json`. Its missing original LEH, direct index, individual-bond and pre-2016 independent daily references remain explicit. Generate it separately with `--configuration docs/certification/LOT2_PROVIDERS.2000.json`; never describe the active 2016 scope as a validation of that earlier scope.
 
 ## Live access checked on 2026-10-18
+
+The active ten-symbol universe was also checked on 2016-01-04 through 2016-01-08. All twenty provider/instrument pairs returned prices successfully. Twelve Data returned four dates through January 7 for its supplied end boundary; Alpaca returned five through January 8. This is an availability sample, not calendar-completeness or numerical reconciliation evidence. Raw captures, their hashes and a sanitized summary are retained in `evidence/lot2/compatible-scope/`.
 
 All four historical credentials were recovered and tested without committing their values:
 

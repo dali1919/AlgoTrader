@@ -1,27 +1,187 @@
 {
   "SchemaVersion": 1,
-  "Scope": {"From": "2000-01-01", "To": "2026-10-16", "UniverseId": "lot2-mixed-2000", "TemporalMode": "HistoricalReconstruction"},
-  "DailyPricePriority": ["TwelveData", "Alpaca"],
+  "Scope": {
+    "From": "2016-01-01",
+    "To": "2026-10-16",
+    "UniverseId": "lot2-current-providers-2016",
+    "TemporalMode": "HistoricalReconstruction"
+  },
+  "DailyPricePriority": [
+    "TwelveData",
+    "Alpaca"
+  ],
   "IndependentDailyPairRequired": true,
   "AllowProxySubstitution": false,
   "ReferencePolicy": "Original exchange, index administrator, issuer and Treasury publications; captured and dated separately from observed provider snapshots",
-  "Recovery": {"MaximumDataLossSeconds": 900, "MaximumRecoveryIncludingStartupSeconds": 300, "CommittedTransactionsLostAfterCrash": 0, "Target": "Windows local PC; Windows Server CI is supporting evidence"},
+  "Recovery": {
+    "MaximumDataLossSeconds": 900,
+    "MaximumRecoveryIncludingStartupSeconds": 300,
+    "CommittedTransactionsLostAfterCrash": 0,
+    "Target": "Windows local PC; Windows Server CI is supporting evidence"
+  },
   "Providers": {
-    "TwelveData": {"Role": "PrimaryDaily", "Endpoint": "https://api.twelvedata.com/time_series", "CredentialEnvironment": ["TWELVEDATA_API_KEY"], "MaximumCreditsPerMinute": 8, "MaximumCreditsPerDay": 800, "MaximumOutputRows": 5000, "Adjustment": "none"},
-    "Alpaca": {"Role": "IndependentDaily", "Endpoint": "https://data.alpaca.markets/v2/stocks/bars", "PaperTradingEndpoint": "https://paper-api.alpaca.markets/v2", "CredentialEnvironment": ["ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY"], "EarliestRequestDate": "2016-01-01", "Feed": "sip", "Adjustment": "raw", "PageSize": 10000, "RequireAllPages": true, "AllowIexFallback": false},
-    "AlphaVantage": {"Role": "WeeklyCrosscheckOnly", "Endpoint": "https://www.alphavantage.co/query", "CredentialEnvironment": ["ALPHAVANTAGE_API_KEY"], "Function": "TIME_SERIES_WEEKLY_ADJUSTED", "DailySubstitutionAllowed": false},
-    "FRED": {"Role": "MacroAndVintageReferenceOnly", "Endpoint": "https://api.stlouisfed.org/fred/series/observations", "CredentialEnvironment": ["FRED_API_KEY"], "RequireAlfredVintagesForPointInTime": true, "BondYieldIsNotIndividualBondPrice": true}
+    "TwelveData": {
+      "Role": "PrimaryDaily",
+      "Endpoint": "https://api.twelvedata.com/time_series",
+      "CredentialEnvironment": [
+        "TWELVEDATA_API_KEY"
+      ],
+      "MaximumCreditsPerMinute": 8,
+      "MaximumCreditsPerDay": 800,
+      "MaximumOutputRows": 5000,
+      "Adjustment": "none"
+    },
+    "Alpaca": {
+      "Role": "IndependentDaily",
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+      "PaperTradingEndpoint": "https://paper-api.alpaca.markets/v2",
+      "CredentialEnvironment": [
+        "ALPACA_API_KEY_ID",
+        "ALPACA_API_SECRET_KEY"
+      ],
+      "EarliestRequestDate": "2016-01-01",
+      "Feed": "sip",
+      "Adjustment": "raw",
+      "PageSize": 10000,
+      "RequireAllPages": true,
+      "AllowIexFallback": false
+    },
+    "AlphaVantage": {
+      "Role": "WeeklyCrosscheckOnly",
+      "Endpoint": "https://www.alphavantage.co/query",
+      "CredentialEnvironment": [
+        "ALPHAVANTAGE_API_KEY"
+      ],
+      "Function": "TIME_SERIES_WEEKLY_ADJUSTED",
+      "DailySubstitutionAllowed": false
+    },
+    "FRED": {
+      "Role": "MacroAndVintageReferenceOnly",
+      "Endpoint": "https://api.stlouisfed.org/fred/series/observations",
+      "CredentialEnvironment": [
+        "FRED_API_KEY"
+      ],
+      "RequireAlfredVintagesForPointInTime": true,
+      "BondYieldIsNotIndividualBondPrice": true
+    }
   },
   "Instruments": [
-    {"InstrumentId": "US-AAPL", "Symbol": "AAPL", "Kind": "Stock", "Calendar": "US_EQUITY", "Providers": ["TwelveData", "Alpaca"]},
-    {"InstrumentId": "US-XOM", "Symbol": "XOM", "Kind": "Stock", "Calendar": "US_EQUITY", "Providers": ["TwelveData", "Alpaca"]},
-    {"InstrumentId": "US-LEH", "Symbol": "LEH", "Kind": "Stock", "Calendar": "US_EQUITY", "Providers": [], "UnresolvedReason": "Original NYSE delisted history and independently sourced lifetime required; no OTC/current ticker substitution"},
-    {"InstrumentId": "INDEX-SP500", "Symbol": "SPX", "Kind": "Index", "Calendar": "US_EQUITY", "Providers": [], "UnresolvedReason": "Direct index data entitlement and administrator reference required; SPY is not SPX"},
-    {"InstrumentId": "INDEX-NDX", "Symbol": "NDX", "Kind": "Index", "Calendar": "US_EQUITY", "Providers": [], "UnresolvedReason": "Direct index data entitlement and administrator reference required; QQQ is not NDX"},
-    {"InstrumentId": "US-ETF-SPY", "Symbol": "SPY", "Kind": "ETF", "Calendar": "US_EQUITY", "Providers": ["TwelveData", "Alpaca"]},
-    {"InstrumentId": "US-ETF-QQQ", "Symbol": "QQQ", "Kind": "ETF", "Calendar": "US_EQUITY", "Providers": ["TwelveData", "Alpaca"]},
-    {"InstrumentId": "US-ETF-GLD", "Symbol": "GLD", "Kind": "ETF", "Calendar": "US_EQUITY", "Providers": ["TwelveData", "Alpaca"], "UnresolvedReason": "Requests start in 2000 but pre-inception absence is not a gap until issuer lifecycle reference is bound"},
-    {"InstrumentId": "UST-912810FJ2", "Symbol": "912810FJ2", "Kind": "Bond", "Calendar": "US_TREASURY", "Providers": [], "UnresolvedReason": "CUSIP-specific daily clean/dirty prices, accrued interest and cashflows required; Treasury yield and TLT are not substitutions"},
-    {"InstrumentId": "UST-912810FM5", "Symbol": "912810FM5", "Kind": "Bond", "Calendar": "US_TREASURY", "Providers": [], "UnresolvedReason": "CUSIP-specific daily clean/dirty prices, accrued interest and cashflows required; Treasury yield and TLT are not substitutions"}
+    {
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "Kind": "Stock",
+      "Exposure": "Technology equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    },
+    {
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "Kind": "Stock",
+      "Exposure": "Energy equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    },
+    {
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "Kind": "ETF",
+      "Exposure": "US large-cap equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    },
+    {
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "Kind": "ETF",
+      "Exposure": "Nasdaq-100 equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    },
+    {
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "Kind": "ETF",
+      "Exposure": "European equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    },
+    {
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "Kind": "ETF",
+      "Exposure": "Japan equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    },
+    {
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "Kind": "ETF",
+      "Exposure": "Hong Kong equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    },
+    {
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "Kind": "ETF",
+      "Exposure": "Short US Treasury ETF",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    },
+    {
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "Kind": "ETF",
+      "Exposure": "Long US Treasury ETF",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    },
+    {
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "Kind": "ETF",
+      "Exposure": "Gold trust",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    }
+  ],
+  "ScopeLimits": [
+    "Fixed sample of two stocks and eight US-listed funds/trusts; not historical index composition certification",
+    "No direct index or individual bond claim; SHY/TLT prices are fund-share prices",
+    "No claim before 2016; the original mixed 2000 scope is preserved separately",
+    "Current historical snapshots do not establish as-known factor vintages",
+    "All ten Lot 2 requirement artifacts and Windows full-corpus recovery qualification remain required"
   ]
 }

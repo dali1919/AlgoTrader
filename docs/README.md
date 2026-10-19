@@ -1,6 +1,6 @@
 # Documentation
 
-Start with the [project README](../README.md) for current capabilities and [certification status](certification/README.md) for accepted Lot 1/Lot 2 evidence and exclusions.
+Start with the [project README](../README.md) for current capabilities and [certification status](certification/README.md) for Lots 1–5, the issued combined R&D dossier, execution evidence and scope boundaries.
 
 ## Setup and operation
 
@@ -17,10 +17,12 @@ Start with the [project README](../README.md) for current capabilities and [cert
 
 ## Qualification
 
-- [Current Lot 1/Lot 2 status, scope and evidence](certification/README.md).
+- [Current Lots 1–5 status, scope and evidence](certification/README.md).
 - [Lot 1 closure](certification/LOT1_CLOSURE.md), [baseline](certification/LOT1_BASELINE.md), [requirement matrix](certification/LOT1_TRACEABILITY.md), [owned follow-ups](certification/LOT1_GAPS.json).
 - [Issued Lot 2 certificate and reproduction](certification/LOT2_REFERENCE_CERTIFICATE.md), [scope contract](certification/LOT2_REFERENCE_CERTIFICATION.json), [Yahoo reference rule](certification/LOT2_YAHOO_REFERENCE_QUALIFICATION.md).
 - [Separate global Lot 2 qualification](certification/LOT2_QUALIFICATION.md), [retained global assessment](certification/LOT2_INTEGRITY.md).
+- [Lot 3 temporal safety](certification/LOT3_TEMPORAL_SAFETY.md), [Lot 4 operational qualification](certification/LOT4_REFERENCE_REPORT.md).
+- [Issued Lot 5 research-data dossier and reproduction](certification/LOT5_RESEARCH_DATA.md), [18-requirement scope contract](certification/LOT5_SCOPE.json).
 
 Lot 1 assessment exports and the global Lot 2 assessment are evidence-bound historical baselines. Their older counts are not a consolidated current release verdict. Read the status page before interpreting an earlier blocker or test count.
 

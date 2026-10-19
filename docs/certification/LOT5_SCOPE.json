@@ -1,0 +1,186 @@
+{
+  "SchemaVersion": 1,
+  "CertificateId": "Lot5-HistoricalReconstruction-QuantResearchData-v1",
+  "InheritedCertificateId": "Lot2-HistoricalReconstruction-FixedBasket-CurrentVintage-v1",
+  "Scope": {
+    "From": "2016-01-01",
+    "To": "2026-10-16",
+    "TemporalMode": "HistoricalReconstruction",
+    "UniverseType": "FixedExPostResearchBasket",
+    "Symbols": [
+      "AAPL",
+      "XOM",
+      "SPY",
+      "QQQ",
+      "VGK",
+      "EWJ",
+      "EWH",
+      "SHY",
+      "TLT",
+      "GLD"
+    ],
+    "Currency": "USD",
+    "BarSize": "1d",
+    "PriceRule": "twelvedata-yahoo-vendor-eod-raw-reconstruction-v1",
+    "AdjustmentConvention": "ReinvestGrossAtEventClose-v1",
+    "FactorKnowledge": "CaptureTimeOnly",
+    "Reinvestment": "Gross cash per pre-event share reinvested at ex-session close",
+    "Fees": 0,
+    "Taxes": 0,
+    "ForeignCurrencyCashAllowed": false
+  },
+  "FullGlobalReleaseEligible": false,
+  "GlobalLot5Certified": false,
+  "ExecutionReady": false,
+  "RequiredMethods": [
+    "AlgoTrader.UnitTests.ResearchDatasetArchiveTests.Export_CompleteCrossSourcePackage_RoundTripsDeterministically",
+    "AlgoTrader.UnitTests.ResearchDatasetArchiveTests.Export_InvalidPackage_Rejects",
+    "AlgoTrader.UnitTests.ResearchDatasetArchiveTests.Import_ChangedArchiveBytes_RejectsChecksumMismatch",
+    "AlgoTrader.UnitTests.ResearchWalkForwardTests.Select_OverlappingAndLateLabels_PurgesWithExplicitPreTestEmbargo",
+    "AlgoTrader.UnitTests.ResearchWalkForwardTests.Select_LabelKnownAtTestBoundaryOrMissing_ExcludesFromTraining",
+    "AlgoTrader.UnitTests.ResearchWalkForwardTests.Select_ReorderedRowsAndRepeatedEventName_PreservesDatedIdentity",
+    "AlgoTrader.UnitTests.ResearchWalkForwardTests.Select_InvalidWindow_Rejects",
+    "AlgoTrader.UnitTests.ResearchWalkForwardTests.Select_FutureFeature_RejectsInsteadOfSilentlyUsingIt",
+    "AlgoTrader.IntegrationTests.PortableResearchDatasetTests.Export_FreshIsolatedDatabase_ReproducesCatalogDatasetAndSourceManifest",
+    "AlgoTrader.Tests.DataCertification.Tests.Lot5ResearchCampaignTests.Replay_FrozenTenAssetCorpus_EmitsFullProductionSeriesForIndependentResearchOracle",
+    "AlgoTrader.Tests.DataCertification.Tests.SchemaCertificationTests.InitializeAsync_IsolatedSpecialistDatabases_ProduceStableSchemasAndMigrationLedgers",
+    "AlgoTrader.IntegrationTests.DataModelMigrationTests.ApplyAsync_ReplayAndChecksumMismatchPreserveExistingData",
+    "AlgoTrader.IntegrationTests.VerifiedInputSnapshotTests.FreezeAsync_ExactNativeNewsVersion_SealsReplayAndRejectsChangedUnknownOrMisdatedInputs",
+    "AlgoTrader.IntegrationTests.ExactNativeSourceResolutionTests.GetMacroAsync_CorrectedSeries_ResolvesFrozenVersionAndRejectsMissingOrCorruptSource",
+    "AlgoTrader.IntegrationTests.ExactNativeSourceResolutionTests.GetMarketAsync_RevisedPrice_ResolvesOriginalVersionAndChecksPayload",
+    "AlgoTrader.IntegrationTests.InstrumentCatalogConfigurationTests.Create_ReorderedAssetsKeepVersionIdWhileProviderChangeCreatesNewSnapshot",
+    "AlgoTrader.IntegrationTests.ResearchCatalogManifestTests.RunAsync_CatalogChangeChangesInputHashAndKeepsEarlierPersistedManifest",
+    "AlgoTrader.IntegrationTests.TrainingDatasetPersistenceTests.SaveAsync_ReplayRestartAndMultipleHorizons_PreservesSeparateFeaturesAndLabels",
+    "AlgoTrader.IntegrationTests.TrainingDatasetPersistenceTests.GetAsync_TamperingAndRelationalMutation_RejectsUnreliableEvidence",
+    "AlgoTrader.UnitTests.TrainingDatasetIntegrityTests.Canonicalize_InvalidIntegrity_RejectsSnapshot",
+    "AlgoTrader.UnitTests.ResearchWalkForwardTests.Select_EmptyTrainingOrTest_RejectsUnusableFold"
+  ],
+  "Windows": [
+    {
+      "Id": "COVID-2020",
+      "From": "2020-02-01",
+      "To": "2020-05-31"
+    },
+    {
+      "Id": "Geopolitical-2022",
+      "From": "2022-02-01",
+      "To": "2022-04-30"
+    },
+    {
+      "Id": "Rates-2022-2023",
+      "From": "2022-01-01",
+      "To": "2023-12-31"
+    },
+    {
+      "Id": "Research-2026",
+      "From": "2026-01-01",
+      "To": "2026-10-16"
+    }
+  ],
+  "Requirements": [
+    {
+      "Id": "DBR-101",
+      "Disposition": "MandatoryScopedControl",
+      "Reason": "Pinned source, runtime, schema and execution receipts; inherited schema campaign rerun."
+    },
+    {
+      "Id": "DBR-102",
+      "Disposition": "MandatoryScopedControl",
+      "Reason": "Migration checksum replay and mismatch are rerun against isolated databases."
+    },
+    {
+      "Id": "DBR-103",
+      "Disposition": "MandatoryScopedControl",
+      "Reason": "Frozen native identities and mutated/unknown source rejection are rerun."
+    },
+    {
+      "Id": "DBR-104",
+      "Disposition": "MandatoryScopedControl",
+      "Reason": "Retained original market and macro versions resolve after correction."
+    },
+    {
+      "Id": "DBR-105",
+      "Disposition": "MandatoryScopedControl",
+      "Reason": "Catalog ordering, dated proxy metadata and changes remain fingerprint-bound."
+    },
+    {
+      "Id": "DBR-106",
+      "Disposition": "MandatoryScopedControl",
+      "Reason": "Separate feature schema and label horizon persist across restart."
+    },
+    {
+      "Id": "DBR-107",
+      "Disposition": "MandatoryScopedControl",
+      "Reason": "Dataset and relational mutation remain rejected."
+    },
+    {
+      "Id": "DBR-108",
+      "Disposition": "MandatoryScopedControl",
+      "Reason": "Portable package retains exact JSON payload bytes, manifest, catalog and dataset; fresh database replay is mandatory. Synthetic cross-source evidence only."
+    },
+    {
+      "Id": "DBR-115",
+      "Disposition": "MandatoryScopedControl",
+      "Reason": "Feature availability and label maturity remain independent; invalid temporal combinations fail."
+    },
+    {
+      "Id": "DBR-116",
+      "Disposition": "MandatoryScopedControl",
+      "Reason": "Chronological folds use closed-interval label purge, label-release cutoff and an explicit pre-test embargo; no post-test training."
+    },
+    {
+      "Id": "DBR-117",
+      "Disposition": "OutsideDeclaredPeriod",
+      "Reason": "2008 is outside the unchanged 2016-2026 reference period; no crisis or cross-source completeness claim."
+    },
+    {
+      "Id": "DBR-118",
+      "Disposition": "MandatoryScopedControl",
+      "Reason": "Frozen 2020 prices and adjusted arithmetic only; actual pandemic document/macro publication truth remains outside scope."
+    },
+    {
+      "Id": "DBR-119",
+      "Disposition": "MandatoryScopedControl",
+      "Reason": "Frozen 2022 prices only; no geopolitical prediction or document-coverage claim."
+    },
+    {
+      "Id": "DBR-120",
+      "Disposition": "MandatoryScopedControl",
+      "Reason": "Frozen 2022-2023 market window plus offline revision guards; real release-time macro qualification is excluded."
+    },
+    {
+      "Id": "DBR-121",
+      "Disposition": "MandatoryScopedControl",
+      "Reason": "Independent Decimal wealth recurrence checks all retained price and gross-return points under the inherited convention."
+    },
+    {
+      "Id": "DBR-122",
+      "Disposition": "MandatoryScopedControl",
+      "Reason": "Fixed ex-post proxy basket with retained catalog rationale; no survivor-free or delisted-universe claim."
+    },
+    {
+      "Id": "DBR-123",
+      "Disposition": "MandatoryScopedControl",
+      "Reason": "Research data only. Execution readiness, costs, spread and liquidity claims are rejected."
+    },
+    {
+      "Id": "DBR-124",
+      "Disposition": "MandatoryScopedControl",
+      "Reason": "Final scoped decision requires every mandatory execution, independent replay, current source and both blocking coverage gates; global release stays false."
+    }
+  ],
+  "ExplicitExclusions": [
+    "Full global 44-requirement Lot 2 certification is not implied by this scoped certificate",
+    "Historical index constituents, market-wide survivorship-free inference and assets outside the fixed sample",
+    "Strict historical-as-known availability of the current Yahoo captures or adjustment factors",
+    "Issuer-complete or original-exchange-publication completeness beyond retained vendor/reference captures",
+    "Recovery of the user's unobserved local Windows installation",
+    "Root-cause attribution of the earlier physical corruption incident",
+    "Linux rollback-journal corruption reproduced during this campaign remains unresolved; only the explicitly configured WAL reference deployment is in this certificate scope",
+    "No 2008 data outside declared period",
+    "Actual macro/document truth and independent multilingual corpus quality remain unqualified",
+    "No anomaly-detection, prediction performance or profitability certification",
+    "Portable JSON hashes establish identity and integrity, not publisher authenticity; caller must retain trusted capture anchors",
+    "Real series session dates describe ex-post reconstructed observations; they do not backdate capture-time availability"
+  ]
+}

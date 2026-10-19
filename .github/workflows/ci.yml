@@ -13,8 +13,11 @@ jobs:
         with:
           dotnet-version: '8.0.x'
       - name: Capture Lot 4 source before execution
-        if: github.head_ref == 'codex/data-certification-lot3' || github.head_ref == 'codex/data-certification-lot4' || github.ref == 'refs/heads/codex/data-certification-lot3' || github.ref == 'refs/heads/codex/data-certification-lot4'
+        if: github.head_ref == 'codex/data-certification-lot3' || github.head_ref == 'codex/data-certification-lot4' || github.ref == 'refs/heads/codex/data-certification-lot3' || github.ref == 'refs/heads/codex/data-certification-lot4' || github.head_ref == 'codex/data-certification-lot5' || github.ref == 'refs/heads/codex/data-certification-lot5'
         run: python3 scripts/qualify-lot4-reference.py --capture-source TestResults/Lot4/tested-source.sha256
+      - name: Bind Lot 5 source and frozen corpus before execution
+        if: github.head_ref == 'codex/data-certification-lot5' || github.ref == 'refs/heads/codex/data-certification-lot5'
+        run: python3 scripts/qualify-lot5.py --capture-source TestResults/Lot5/pre-execution-source.json
       - run: dotnet restore AlgoTrader.sln
       - name: Generate scoped provider configuration offline
         run: python3 scripts/configure-lot2-providers.py --output TestResults/Lot2Providers
@@ -63,8 +66,19 @@ jobs:
       - name: Verify production formatting
         run: dotnet format whitespace src --folder --verify-no-changes
       - name: Issue scoped Lot 4 operational certificate
-        if: github.head_ref == 'codex/data-certification-lot3' || github.head_ref == 'codex/data-certification-lot4' || github.ref == 'refs/heads/codex/data-certification-lot3' || github.ref == 'refs/heads/codex/data-certification-lot4'
+        if: github.head_ref == 'codex/data-certification-lot3' || github.head_ref == 'codex/data-certification-lot4' || github.ref == 'refs/heads/codex/data-certification-lot3' || github.ref == 'refs/heads/codex/data-certification-lot4' || github.head_ref == 'codex/data-certification-lot5' || github.ref == 'refs/heads/codex/data-certification-lot5'
         run: python3 scripts/qualify-lot4-reference.py --tested-source TestResults/Lot4/tested-source.sha256 --coverage-log TestResults/Lot4/coverage.log --lot2-certificate docs/certification/evidence/lot4/inherited/certificate.json --output TestResults/Lot4/certificate.json
+      - name: Issue final declared Quant Research data dossier
+        if: github.head_ref == 'codex/data-certification-lot5' || github.ref == 'refs/heads/codex/data-certification-lot5'
+        run: python3 scripts/qualify-lot5.py --source-receipt TestResults/Lot5/pre-execution-source.json --trx TestResults/Industrial.SmokeTests/Industrial.SmokeTests.trx --trx TestResults/Discovery.SmokeTests/Discovery.SmokeTests.trx --trx TestResults/DiscoveryLearning.SmokeTests/DiscoveryLearning.SmokeTests.trx --trx TestResults/HistoricalValidation.Tests/HistoricalValidation.Tests.trx --trx TestResults/Ingestion.Tests/Ingestion.Tests.trx --trx TestResults/UnitTests/UnitTests.trx --trx TestResults/DocumentProcessing.Tests/DocumentProcessing.Tests.trx --trx TestResults/IntegrationTests/IntegrationTests.trx --trx TestResults/DataCertification/DataCertification.trx --coverage-log TestResults/Lot4/coverage.log --operational-certificate TestResults/Lot4/certificate.json --output TestResults/Lot5/certificate.json
+      - name: Retain Lot 5 scientific reproducibility dossier
+        if: always() && (github.head_ref == 'codex/data-certification-lot5' || github.ref == 'refs/heads/codex/data-certification-lot5')
+        uses: actions/upload-artifact@v4
+        with:
+          name: lot5-research-data-certificate
+          path: TestResults/Lot5/**
+          if-no-files-found: error
+          retention-days: 90
       - name: Publish line coverage reports
         if: always()
         uses: actions/upload-artifact@v4

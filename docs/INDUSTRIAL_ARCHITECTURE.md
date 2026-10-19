@@ -1,6 +1,6 @@
 # Engineering foundation and production-readiness boundary
 
-AlgoTrader is a .NET 8 modular research platform, with independent Data, Analysis, Research and Trading API entry points and a compatibility Host. The accepted Lot 2 source passed six workflows, including 1,157 NUnit cases, 157 Python tests, coverage, formatting and real Windows recovery/startup/native verification. See [qualification status](certification/README.md) for exact evidence and exclusions.
+AlgoTrader is a .NET 8 modular research platform, with independent Data, Analysis, Research and Trading API entry points and a compatibility Host. The combined Lots 1–5 R&D source passed 13 push/pull-request workflow executions, 1,236 NUnit tests and 202 Python tests, with 91.8% global and 100% changed-source C# coverage. The issued research-data dossier composes current temporal/operational controls with the original Windows reference-deployment proof. See [qualification status](certification/README.md) for the exact executable-source identity, evidence and exclusions.
 
 [Current architecture/data model](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md) and [the dated audit](ARCHITECTURE_AUDIT_2026-10-14.md) contain the current architecture and confirmed limitations.
 
@@ -13,6 +13,7 @@ AlgoTrader is a .NET 8 modular research platform, with independent Data, Analysi
 - Quantitative analytics, backtesting/research validation and deterministic/evidence-based specialist agents.
 - Shared budget/quotas/cache, bounded retries for safe reads, protected business APIs, health and bounded logs.
 - Independent route/worker ownership and isolated persistence/HTTP integration checks.
+- Portable frozen research datasets, dated label purge/pre-test embargo selection, independent retained-market replay and a source-bound scoped qualification dossier.
 
 ## Financial and operational limits
 

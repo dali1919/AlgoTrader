@@ -1,0 +1,49 @@
+Test run for /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/bin/Release/net8.0/AlgoTrader.IntegrationTests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Failed SynchronizeAsync_StartBeforeAdapterPolicy_LoadsSupportedHistoryWithoutCertifyingEarlierScope("all","SplitAndDividendAdjusted") [209 ms]
+  Error Message:
+   System.InvalidOperationException : Sequence contains no elements
+  Stack Trace:
+     at System.Linq.ThrowHelper.ThrowNoElementsException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at AlgoTrader.IntegrationTests.MarketHistorySynchronizerIntegrationTests.SynchronizeAsync_StartBeforeAdapterPolicy_LoadsSupportedHistoryWithoutCertifyingEarlierScope(String adjustment, String expectedBasis) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/MarketHistorySynchronizerIntegrationTests.cs:line 165
+   at AlgoTrader.IntegrationTests.MarketHistorySynchronizerIntegrationTests.SynchronizeAsync_StartBeforeAdapterPolicy_LoadsSupportedHistoryWithoutCertifyingEarlierScope(String adjustment, String expectedBasis) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/MarketHistorySynchronizerIntegrationTests.cs:line 172
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at NUnit.Framework.Internal.ContextUtils.DoIsolated(ContextCallback callback, Object state)
+   at NUnit.Framework.Internal.ContextUtils.DoIsolated[T](Func`1 func)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.PerformWork()
+
+  Failed SynchronizeAsync_StartBeforeAdapterPolicy_LoadsSupportedHistoryWithoutCertifyingEarlierScope("dividends","DividendAdjusted") [21 ms]
+  Error Message:
+   System.InvalidOperationException : Sequence contains no elements
+  Stack Trace:
+     at System.Linq.ThrowHelper.ThrowNoElementsException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at AlgoTrader.IntegrationTests.MarketHistorySynchronizerIntegrationTests.SynchronizeAsync_StartBeforeAdapterPolicy_LoadsSupportedHistoryWithoutCertifyingEarlierScope(String adjustment, String expectedBasis) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/MarketHistorySynchronizerIntegrationTests.cs:line 165
+   at AlgoTrader.IntegrationTests.MarketHistorySynchronizerIntegrationTests.SynchronizeAsync_StartBeforeAdapterPolicy_LoadsSupportedHistoryWithoutCertifyingEarlierScope(String adjustment, String expectedBasis) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/MarketHistorySynchronizerIntegrationTests.cs:line 172
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at NUnit.Framework.Internal.ContextUtils.DoIsolated(ContextCallback callback, Object state)
+   at NUnit.Framework.Internal.ContextUtils.DoIsolated[T](Func`1 func)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.PerformWork()
+
+
+Failed!  - Failed:     2, Passed:     2, Skipped:     0, Total:     4, Duration: 335 ms - AlgoTrader.IntegrationTests.dll (net8.0)

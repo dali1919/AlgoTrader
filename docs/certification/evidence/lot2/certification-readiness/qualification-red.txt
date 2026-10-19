@@ -1,0 +1,108 @@
+test_absent_evidence_reports_all_ten_blockers_instead_of_passing (test_lot2_qualification.Lot2QualificationTests.test_absent_evidence_reports_all_ten_blockers_instead_of_passing) ... ok
+test_calendar_compares_all_days_offsets_and_exceptional_closures (test_lot2_qualification.Lot2QualificationTests.test_calendar_compares_all_days_offsets_and_exceptional_closures) ... ok
+test_cli_unreviewed_operational_profile_emits_rejecting_report (test_lot2_qualification.Lot2QualificationTests.test_cli_unreviewed_operational_profile_emits_rejecting_report) ... ok
+test_factor_vintages_exclude_future_publication_and_capture_and_retain_corrections (test_lot2_qualification.Lot2QualificationTests.test_factor_vintages_exclude_future_publication_and_capture_and_retain_corrections) ... ok
+test_factor_vintages_reject_future_evidence_even_when_both_copies_match (test_lot2_qualification.Lot2QualificationTests.test_factor_vintages_reject_future_evidence_even_when_both_copies_match) ... FAIL
+test_future_scope_cannot_be_qualified_as_observed_financial_history (test_lot2_qualification.Lot2QualificationTests.test_future_scope_cannot_be_qualified_as_observed_financial_history) ... ok
+test_hash_bound_paths_cannot_escape_or_follow_symlinks_outside_package (test_lot2_qualification.Lot2QualificationTests.test_hash_bound_paths_cannot_escape_or_follow_symlinks_outside_package) ... ok
+test_incident_preserves_originals_and_retains_unknown_cause_with_missing_log_reasons (test_lot2_qualification.Lot2QualificationTests.test_incident_preserves_originals_and_retains_unknown_cause_with_missing_log_reasons) ... ok
+test_independent_reference_cannot_be_the_observed_artifact (test_lot2_qualification.Lot2QualificationTests.test_independent_reference_cannot_be_the_observed_artifact) ... ok
+test_lifetimes_compare_every_instrument_against_independent_reference (test_lot2_qualification.Lot2QualificationTests.test_lifetimes_compare_every_instrument_against_independent_reference) ... ok
+test_malformed_publisher_metadata_is_a_failed_requirement_not_a_crash (test_lot2_qualification.Lot2QualificationTests.test_malformed_publisher_metadata_is_a_failed_requirement_not_a_crash) ... ok
+test_membership_compares_effective_intervals_and_rejects_current_survivors (test_lot2_qualification.Lot2QualificationTests.test_membership_compares_effective_intervals_and_rejects_current_survivors) ... ok
+test_memberships_use_each_original_publication_not_the_later_compilation_date (test_lot2_qualification.Lot2QualificationTests.test_memberships_use_each_original_publication_not_the_later_compilation_date) ... ok
+test_operational_review_cannot_be_future_dated (test_lot2_qualification.Lot2QualificationTests.test_operational_review_cannot_be_future_dated) ... FAIL
+test_operational_scope_requires_review_bound_to_exact_scope_hash (test_lot2_qualification.Lot2QualificationTests.test_operational_scope_requires_review_bound_to_exact_scope_hash) ... ok
+test_prices_accept_equal_known_closing_definitions (test_lot2_qualification.Lot2QualificationTests.test_prices_accept_equal_known_closing_definitions) ... ok
+test_prices_compare_full_exchange_sessions_and_reject_unresolved_discrepancy (test_lot2_qualification.Lot2QualificationTests.test_prices_compare_full_exchange_sessions_and_reject_unresolved_discrepancy) ... ok
+test_prices_reject_equal_values_with_different_closing_definitions (test_lot2_qualification.Lot2QualificationTests.test_prices_reject_equal_values_with_different_closing_definitions) ... FAIL
+test_prices_reject_missing_or_unknown_closing_definitions (test_lot2_qualification.Lot2QualificationTests.test_prices_reject_missing_or_unknown_closing_definitions) ... 
+  test_prices_reject_missing_or_unknown_closing_definitions (test_lot2_qualification.Lot2QualificationTests.test_prices_reject_missing_or_unknown_closing_definitions) (convention=None) ... FAIL
+  test_prices_reject_missing_or_unknown_closing_definitions (test_lot2_qualification.Lot2QualificationTests.test_prices_reject_missing_or_unknown_closing_definitions) (convention='') ... FAIL
+  test_prices_reject_missing_or_unknown_closing_definitions (test_lot2_qualification.Lot2QualificationTests.test_prices_reject_missing_or_unknown_closing_definitions) (convention='Unknown') ... FAIL
+  test_prices_reject_missing_or_unknown_closing_definitions (test_lot2_qualification.Lot2QualificationTests.test_prices_reject_missing_or_unknown_closing_definitions) (convention='MadeUpClose') ... FAIL
+test_recovery_recomputes_database_and_native_hashes_and_includes_startup_in_rto (test_lot2_qualification.Lot2QualificationTests.test_recovery_recomputes_database_and_native_hashes_and_includes_startup_in_rto) ... ok
+test_review_is_bound_to_package_and_scope_not_a_reusable_approval_flag (test_lot2_qualification.Lot2QualificationTests.test_review_is_bound_to_package_and_scope_not_a_reusable_approval_flag) ... ok
+test_split_dividend_oracle_requires_retained_sources_and_complete_action_inventory (test_lot2_qualification.Lot2QualificationTests.test_split_dividend_oracle_requires_retained_sources_and_complete_action_inventory) ... ok
+test_synthetic_evidence_never_issues_an_operational_release_certificate (test_lot2_qualification.Lot2QualificationTests.test_synthetic_evidence_never_issues_an_operational_release_certificate) ... ok
+test_unmanifested_incident_sidecar_is_rejected (test_lot2_qualification.Lot2QualificationTests.test_unmanifested_incident_sidecar_is_rejected) ... ok
+
+======================================================================
+FAIL: test_factor_vintages_reject_future_evidence_even_when_both_copies_match (test_lot2_qualification.Lot2QualificationTests.test_factor_vintages_reject_future_evidence_even_when_both_copies_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/6e16c13b656e/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 294, in test_factor_vintages_reject_future_evidence_even_when_both_copies_match
+    self.assertEqual(self.result("DBR-017")["Status"], "Failed")
+AssertionError: 'VerifiedForScope' != 'Failed'
+- VerifiedForScope
++ Failed
+
+
+======================================================================
+FAIL: test_operational_review_cannot_be_future_dated (test_lot2_qualification.Lot2QualificationTests.test_operational_review_cannot_be_future_dated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/6e16c13b656e/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 301, in test_operational_review_cannot_be_future_dated
+    with self.assertRaisesRegex(ValueError, "future"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_prices_reject_equal_values_with_different_closing_definitions (test_lot2_qualification.Lot2QualificationTests.test_prices_reject_equal_values_with_different_closing_definitions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/6e16c13b656e/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 274, in test_prices_reject_equal_values_with_different_closing_definitions
+    self.assertEqual(self.result("DBR-018")["Status"], "Failed")
+AssertionError: 'VerifiedForScope' != 'Failed'
+- VerifiedForScope
++ Failed
+
+
+======================================================================
+FAIL: test_prices_reject_missing_or_unknown_closing_definitions (test_lot2_qualification.Lot2QualificationTests.test_prices_reject_missing_or_unknown_closing_definitions) (convention=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/6e16c13b656e/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 280, in test_prices_reject_missing_or_unknown_closing_definitions
+    self.assertEqual(self.result("DBR-018")["Status"], "Failed")
+AssertionError: 'VerifiedForScope' != 'Failed'
+- VerifiedForScope
++ Failed
+
+
+======================================================================
+FAIL: test_prices_reject_missing_or_unknown_closing_definitions (test_lot2_qualification.Lot2QualificationTests.test_prices_reject_missing_or_unknown_closing_definitions) (convention='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/6e16c13b656e/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 280, in test_prices_reject_missing_or_unknown_closing_definitions
+    self.assertEqual(self.result("DBR-018")["Status"], "Failed")
+AssertionError: 'VerifiedForScope' != 'Failed'
+- VerifiedForScope
++ Failed
+
+
+======================================================================
+FAIL: test_prices_reject_missing_or_unknown_closing_definitions (test_lot2_qualification.Lot2QualificationTests.test_prices_reject_missing_or_unknown_closing_definitions) (convention='Unknown')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/6e16c13b656e/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 280, in test_prices_reject_missing_or_unknown_closing_definitions
+    self.assertEqual(self.result("DBR-018")["Status"], "Failed")
+AssertionError: 'VerifiedForScope' != 'Failed'
+- VerifiedForScope
++ Failed
+
+
+======================================================================
+FAIL: test_prices_reject_missing_or_unknown_closing_definitions (test_lot2_qualification.Lot2QualificationTests.test_prices_reject_missing_or_unknown_closing_definitions) (convention='MadeUpClose')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/6e16c13b656e/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 280, in test_prices_reject_missing_or_unknown_closing_definitions
+    self.assertEqual(self.result("DBR-018")["Status"], "Failed")
+AssertionError: 'VerifiedForScope' != 'Failed'
+- VerifiedForScope
++ Failed
+
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.164s
+
+FAILED (failures=7)

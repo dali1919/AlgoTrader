@@ -1,0 +1,10 @@
+test_invalid_kind_cannot_be_silently_converted_to_a_valid_preview (test_lot2_preflight.Lot2PreflightTests.test_invalid_kind_cannot_be_silently_converted_to_a_valid_preview) ... ok
+test_invalid_scope_is_not_hidden_by_missing_review (test_lot2_preflight.Lot2PreflightTests.test_invalid_scope_is_not_hidden_by_missing_review) ... ok
+test_preflight_cli_writes_diagnostic_but_exits_with_hold (test_lot2_preflight.Lot2PreflightTests.test_preflight_cli_writes_diagnostic_but_exits_with_hold) ... ok
+test_unreviewed_package_reports_each_gap_without_changing_inputs_or_authorizing_release (test_lot2_preflight.Lot2PreflightTests.test_unreviewed_package_reports_each_gap_without_changing_inputs_or_authorizing_release) ... ok
+test_unused_missing_artifact_prevents_readiness_and_symlink_escape_is_reported (test_lot2_preflight.Lot2PreflightTests.test_unused_missing_artifact_prevents_readiness_and_symlink_escape_is_reported) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.037s
+
+OK

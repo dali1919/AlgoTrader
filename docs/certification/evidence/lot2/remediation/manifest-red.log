@@ -1,0 +1,41 @@
+NUnitLite 3.14.0 (.NET Standard 2.0)
+Copyright (c) 2023 Charlie Poole, Rob Prouse
+
+Runtime Environment
+   OS Version: Ubuntu 24.04.3 LTS
+  CLR Version: 8.0.32
+
+Test Files
+    /tmp/algotrader-nunit-runner/bin/Release/net8.0/AlgoTrader.Tests.DataCertification.dll
+
+Test Discovery
+  Start time: 2026-10-18 17:34:52Z
+    End time: 2026-10-18 17:34:52Z
+    Duration: 0.053 seconds
+
+Test Filters
+    Where: method == RunFromStoredDataAsync_ChangedTolerance_BindsPolicyToRetainedManifestAndInputHash
+
+Errors, Failures and Warnings
+
+1) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.RunFromStoredDataAsync_ChangedTolerance_BindsPolicyToRetainedManifestAndInputHash
+  Expected: not equal to "8D6EA392D783AF8C74846EA8F430E3204CD0AFFCE01875182D706EF635BDE66B"
+  But was:  "8D6EA392D783AF8C74846EA8F430E3204CD0AFFCE01875182D706EF635BDE66B"
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.RunFromStoredDataAsync_ChangedTolerance_BindsPolicyToRetainedManifestAndInputHash() in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 239
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.RunFromStoredDataAsync_ChangedTolerance_BindsPolicyToRetainedManifestAndInputHash()
+
+Run Settings
+    Number of Test Workers: 0
+    Work Directory: /workspace/scratch/b1dc752b6e9b/AlgoTrader
+    Internal Trace: Off
+
+Test Run Summary
+  Overall result: Failed
+  Test Count: 1, Passed: 0, Failed: 1, Warnings: 0, Inconclusive: 0, Skipped: 0
+    Failed Tests - Failures: 1, Errors: 0, Invalid: 0
+  Start time: 2026-10-18 17:34:52Z
+    End time: 2026-10-18 17:34:53Z
+    Duration: 0.912 seconds
+
+Results (nunit3) saved as /workspace/scratch/b1dc752b6e9b/AlgoTrader/artifacts/data-certification/lot2-fixes/manifest-red.nunit.xml

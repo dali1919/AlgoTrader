@@ -1,0 +1,130 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using System.Threading;
+using System.Threading.Tasks;
+using AlgoTrader.Domain;
+using AlgoTrader.HistoricalIntelligence;
+using AlgoTrader.HostV6;
+using AlgoTrader.Infrastructure;
+using AlgoTrader.MarketData;
+using Microsoft.Data.Sqlite;
+using Microsoft.Extensions.Logging.Abstractions;
+
+internal static class LiveNativeReplay
+{
+    public static async Task<int> Main(string[] args)
+    {
+        var corpus = args[0];
+        var snapshotPath = args[1];
+        var configurationPath = args[2];
+        var directory = args[3];
+        Directory.CreateDirectory(directory);
+        var databasePath = Path.Combine(directory, "native-source-validation.db");
+        if (File.Exists(databasePath)) { throw new InvalidOperationException("Refuse to overwrite a previous native replay."); }
+        var connectionString = new SqliteConnectionStringBuilder { DataSource = databasePath }.ToString();
+        var started = DateTimeOffset.UtcNow;
+        var timer = Stopwatch.StartNew();
+        using var config = JsonDocument.Parse(File.ReadAllBytes(configurationPath));
+        var first = DateOnly.Parse(config.RootElement.GetProperty("Scope").GetProperty("From").GetString()!);
+        var last = DateOnly.Parse(config.RootElement.GetProperty("Scope").GetProperty("To").GetString()!);
+        var assets = config.RootElement.GetProperty("Instruments").EnumerateArray().Select(row =>
+        {
+            var symbol = row.GetProperty("Symbol").GetString()!;
+            return new MarketDataAsset(symbol, symbol, "USD", "US", row.GetProperty("Kind").GetString()!,
+                new Dictionary<string, string> { ["TwelveData"] = symbol, ["Alpaca"] = symbol }, "US_EQUITY", first,
+                new(row.GetProperty("InstrumentId").GetString()!, symbol, symbol, "USD", row.GetProperty("Exchange").GetString()!,
+                    "America/New_York", row.GetProperty("Kind").GetString()!, "US_EQUITY"), CatalogValidTo: last.AddDays(1))
+            { PriceReconciliation = new(0.01, 0.0001, MinimumProviderCount: 2, RequireKnownCloseConvention: true) };
+        }).ToArray();
+        await using (var db = new SqliteConnection(connectionString))
+        {
+            await db.OpenAsync();
+            await using var command = db.CreateCommand();
+            command.CommandText = "CREATE TABLE MarketBars (Symbol TEXT NOT NULL, TimestampUtc TEXT NOT NULL, Open REAL NOT NULL, High REAL NOT NULL, Low REAL NOT NULL, Close REAL NOT NULL, Volume REAL NOT NULL, Provider TEXT NOT NULL, PRIMARY KEY(Symbol, TimestampUtc));";
+            await command.ExecuteNonQueryAsync();
+        }
+        var history = new SqliteHistoricalStore(connectionString);
+        await history.InitializeAsync();
+        var catalog = InstrumentCatalogFactory.Create(assets, first);
+        var catalogs = new SqliteInstrumentCatalogStore(connectionString);
+        await catalogs.InitializeAsync(CancellationToken.None);
+        await catalogs.SaveAsync(catalog, CancellationToken.None);
+        var calendars = new SqliteTradingCalendarStore(connectionString);
+        await calendars.InitializeAsync(CancellationToken.None);
+        var snapshot = JsonSerializer.Deserialize<TradingCalendarSnapshot>(File.ReadAllBytes(snapshotPath))!;
+        if (snapshot.To != DateOnly.FromDateTime(DateTime.UtcNow.AddDays(-1))) { throw new InvalidOperationException("Refresh the retained calendar before a new current-clock replay."); }
+        await calendars.SaveAsync(snapshot, CancellationToken.None);
+        var quarantine = new SqliteMarketBarRejectionStore(connectionString);
+        await quarantine.InitializeAsync(CancellationToken.None);
+        var repository = new AdoMarketBarRepository(connectionString, NullLogger<AdoMarketBarRepository>.Instance);
+        var primary = new NativeReplayHistoryProvider("TwelveData", corpus, assets);
+        var backup = new NativeReplayHistoryProvider("Alpaca", corpus, assets);
+        var synchronizer = new MarketHistorySynchronizer(repository, history, assets, [primary, backup], first,
+            NullLogger<MarketHistorySynchronizer>.Instance, catalog, calendars, quarantine);
+        var firstRun = await synchronizer.SynchronizeAsync(CancellationToken.None);
+        var repeated = await synchronizer.SynchronizeAsync(CancellationToken.None);
+        var nativeRows = 0;
+        var canonicalRows = 0;
+        var validatedPairs = 0;
+        var financialSelectionRejected = false;
+        var counts = new Dictionary<string, int>();
+        foreach (var asset in assets)
+        {
+            var rows = await repository.ReadNativeObservationsAsync(asset.Id, new DateTimeOffset(first.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero), DateTimeOffset.UtcNow,
+                "HistoricalReconstruction", CancellationToken.None);
+            foreach (var provider in new[] { primary, backup })
+            {
+                var actual = rows.Where(row => row.Provider == provider.Name).ToArray();
+                if (actual.Length != 2713) { throw new InvalidDataException("Provider session inventory differs from the retained scope."); }
+                var indexedSource = provider.Source[asset.Id].ToDictionary(bar => DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime));
+                foreach (var row in actual)
+                {
+                    var source = indexedSource[DateOnly.FromDateTime(row.AvailableAtUtc.UtcDateTime)];
+                    if ((row.Open, row.High, row.Low, row.Close, row.Volume) != (source.Open, source.High, source.Low, source.Close, source.Volume))
+                    { throw new InvalidDataException("Native quote changed during ingestion."); }
+                }
+                counts[provider.Name + ":" + asset.Id] = actual.Length;
+            }
+            foreach (var group in rows.GroupBy(row => row.AvailableAtUtc))
+            {
+                if (group.Select(row => row.Provider).Distinct().Count() != 2) { throw new InvalidDataException("An independent source is missing."); }
+                validatedPairs++;
+            }
+            nativeRows += rows.Length;
+            var canonical = await repository.ReadAsync(asset.Id, new DateTimeOffset(first.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero), DateTimeOffset.UtcNow, 10000, CancellationToken.None);
+            if (canonical.Any(row => row.Provider != "TwelveData")) { throw new InvalidDataException("Canonical priority changed."); }
+            canonicalRows += canonical.Count;
+            if (asset.Id == "SPY")
+            {
+                var pair = rows.Where(row => DateOnly.FromDateTime(row.AvailableAtUtc.UtcDateTime) == new DateOnly(2020, 3, 12)).ToArray();
+                try { StoredMarketRevisionSelector.Select(pair, asset, pair[0].AvailableAtUtc, DateTimeOffset.UtcNow); }
+                catch (InvalidDataException) { financialSelectionRejected = true; }
+            }
+        }
+        if (nativeRows != 54260 || canonicalRows != 27130 || validatedPairs != 27130 || firstRun.QuarantinedBars != 1
+            || repeated.ProcessedBars != 0 || repeated.QuarantinedBars != 0 || firstRun.Errors.Length != 0 || repeated.Errors.Length != 0 || primary.Calls != 2 || backup.Calls != 2 || !financialSelectionRejected || firstRun.CoverageStatus != "complete")
+        { throw new InvalidDataException("Native replay acceptance invariant failed."); }
+        await using (var db = new SqliteConnection(connectionString))
+        {
+            await db.OpenAsync();
+            await using var command = db.CreateCommand();
+            command.CommandText = "PRAGMA integrity_check;";
+            if ((string?)await command.ExecuteScalarAsync() != "ok") { throw new InvalidDataException("SQLite integrity check failed."); }
+            command.CommandText = "PRAGMA wal_checkpoint(TRUNCATE);";
+            await command.ExecuteNonQueryAsync();
+        }
+        var report = new { ReleaseEligible = false, Kind = "ActualRetainedCorpusNativeIngestion", StartedAtUtc = started, FinishedAtUtc = DateTimeOffset.UtcNow,
+            Seconds = timer.Elapsed.TotalSeconds, NativeRows = nativeRows, CanonicalRows = canonicalRows, IndependentPairs = validatedPairs,
+            QuarantinedClosedSessionRows = firstRun.QuarantinedBars, RepeatedProcessedRows = repeated.ProcessedBars,
+            PrimaryCalls = primary.Calls, IndependentCalls = backup.Calls, AcquisitionCoverage = firstRun.CoverageStatus,
+            FinancialSelectionRejected = financialSelectionRejected, Counts = counts, FirstRunErrors = firstRun.Errors };
+        var json = JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true });
+        await File.WriteAllTextAsync(Path.Combine(directory, "report.json"), json);
+        Console.WriteLine(json);
+        return 0;
+    }
+}

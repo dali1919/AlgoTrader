@@ -1,0 +1,2 @@
+PASS: recovered 4 production-schema domains; 166 tables; 73 rows; external content; all hashes/integrity/FKs verified
+Fixture restore duration 0.018s; production SLO qualification remains open

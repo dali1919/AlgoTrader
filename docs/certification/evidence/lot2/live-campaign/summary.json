@@ -1,0 +1,281 @@
+{
+  "Verdict": "NotCertified",
+  "ReleaseEligible": false,
+  "ExecutedAtUtc": "2026-10-18T21:42:40.399323+00:00",
+  "Scope": {
+    "From": "2016-01-01",
+    "To": "2026-10-16",
+    "UniverseId": "lot2-current-providers-2016",
+    "TemporalMode": "HistoricalReconstruction",
+    "Instruments": [
+      "US-AAPL",
+      "US-XOM",
+      "US-ETF-SPY",
+      "US-ETF-QQQ",
+      "US-ETF-VGK",
+      "US-ETF-EWJ",
+      "US-ETF-EWH",
+      "US-ETF-SHY",
+      "US-ETF-TLT",
+      "US-ETF-GLD"
+    ],
+    "Calendars": [
+      "US_EQUITY"
+    ],
+    "InstrumentCalendars": {
+      "US-AAPL": "US_EQUITY",
+      "US-XOM": "US_EQUITY",
+      "US-ETF-SPY": "US_EQUITY",
+      "US-ETF-QQQ": "US_EQUITY",
+      "US-ETF-VGK": "US_EQUITY",
+      "US-ETF-EWJ": "US_EQUITY",
+      "US-ETF-EWH": "US_EQUITY",
+      "US-ETF-SHY": "US_EQUITY",
+      "US-ETF-TLT": "US_EQUITY",
+      "US-ETF-GLD": "US_EQUITY"
+    }
+  },
+  "ScopeLimits": [
+    "Fixed sample of two stocks and eight US-listed funds/trusts; not historical index composition certification",
+    "No direct index or individual bond claim; SHY/TLT prices are fund-share prices",
+    "No claim before 2016; the original mixed 2000 scope is preserved separately",
+    "Current historical snapshots do not establish as-known factor vintages",
+    "All ten Lot 2 requirement artifacts and Windows full-corpus recovery qualification remain required"
+  ],
+  "TotalNormalizedRows": 54261,
+  "CommonProviderSessionPairs": 27130,
+  "QaPriceDiscrepancies": 1174,
+  "ProductionRejectedPairs": 933,
+  "ProductionAcceptedPairs": 26197,
+  "QaTolerance": "max(USD 0.01, 0.0001 * reference close)",
+  "ProductionTolerance": "USD 0.01 + 0.0001 * primary close",
+  "CollectionFailures": [],
+  "SessionAnomalies": [
+    {
+      "Symbol": "EWJ",
+      "Session": "2025-12-25",
+      "Provider": "TwelveData",
+      "Issue": "Present only in primary provider",
+      "KnownReferenceClosure": "Christmas"
+    }
+  ],
+  "TechnicalChecks": {
+    "CertificationNUnit": 197,
+    "IntegrationNUnit": 545,
+    "LiveGuardNUnit": 6,
+    "RetainedIncidentNUnit": 3,
+    "PythonTests": 94,
+    "AllPassed": true
+  },
+  "Recovery": {
+    "Scope": "Retained DV01 mixed-lineage corpus; Linux production persistence component recovery, not Windows host-service qualification or financial truth",
+    "Rows": 935828,
+    "Tables": 90,
+    "WindowsExecution": false,
+    "FullApplicationServicesRestarted": false,
+    "CyclesSeconds": [
+      14.728161592999019,
+      16.967751410998897,
+      13.584984141000707
+    ]
+  },
+  "Requirements": {
+    "DBR-006": "Partial: full independent lifecycle reference package not collected",
+    "DBR-007": "Partial: fixed sampled universe configured; independently sourced dated membership package missing",
+    "DBR-015": "Partial: raw-price collection does not qualify complete split/adjusted-return references",
+    "DBR-016": "Partial: complete independent dividend and reinvestment reference package missing",
+    "DBR-017": "Partial: current captures do not establish historical adjustment-factor vintages",
+    "DBR-018": "FailedLive: 1174 QA price discrepancies, including 933 exceedances confirmed by production selection policy",
+    "DBR-023": "Partial with live anomaly: EWJ primary series contains Christmas 2025; full-window timezone/session qualification remains incomplete",
+    "DBR-026": "Partial: retained 2025/2026 calendar checks pass; complete independent 2016\u20132026 calendar package missing",
+    "DBR-070": "Partial: three Linux component recovery cycles pass; full target Windows application/corpus qualification not established",
+    "DBR-074": "Partial: three retained-corruption preservation tests pass; original cause unresolved and full operational recovery receipt missing"
+  },
+  "FormalGate": {
+    "ReleaseEligible": false,
+    "Blockers": [
+      "DBR-006",
+      "DBR-007",
+      "DBR-015",
+      "DBR-016",
+      "DBR-017",
+      "DBR-018",
+      "DBR-023",
+      "DBR-026",
+      "DBR-070",
+      "DBR-074"
+    ],
+    "InputError": "Operational scope requires an exact reviewed scope hash"
+  },
+  "Limits": [
+    "Pairwise vendor agreement is not independent full-calendar completeness",
+    "All live-capture rows were mechanically normalized and checked; full native-store ingestion of this market capture corpus was not exercised",
+    "Native selection guard was executed on every common live pair; no certified research dataset was published",
+    "Daily-versus-minute Alpaca discrepancies reproduced on a short diagnostic request; their root cause remains unproven",
+    "No provider row was silently corrected or removed to obtain certification"
+  ],
+  "ByInstrument": [
+    {
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "Accepted": false,
+      "PrimarySessions": 2713,
+      "ReferenceSessions": 2713,
+      "CommonSessions": 2713,
+      "OnlyPrimary": [],
+      "OnlyReference": [],
+      "MaximumAbsoluteDifference": 0.3400100000000066,
+      "AbsoluteTolerance": 0.01,
+      "RelativeTolerance": 0.0001,
+      "Scope": "Pairwise raw close comparison; independent exchange-calendar completeness is not inferred",
+      "ComputedRuntimeAllowanceExceedances": 32,
+      "QaDiscrepancies": 36
+    },
+    {
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "Accepted": false,
+      "PrimarySessions": 2713,
+      "ReferenceSessions": 2713,
+      "CommonSessions": 2713,
+      "OnlyPrimary": [],
+      "OnlyReference": [],
+      "MaximumAbsoluteDifference": 2.049999999999997,
+      "AbsoluteTolerance": 0.01,
+      "RelativeTolerance": 0.0001,
+      "Scope": "Pairwise raw close comparison; independent exchange-calendar completeness is not inferred",
+      "ComputedRuntimeAllowanceExceedances": 5,
+      "QaDiscrepancies": 5
+    },
+    {
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "Accepted": false,
+      "PrimarySessions": 2713,
+      "ReferenceSessions": 2713,
+      "CommonSessions": 2713,
+      "OnlyPrimary": [],
+      "OnlyReference": [],
+      "MaximumAbsoluteDifference": 7.1299999999999955,
+      "AbsoluteTolerance": 0.01,
+      "RelativeTolerance": 0.0001,
+      "Scope": "Pairwise raw close comparison; independent exchange-calendar completeness is not inferred",
+      "ComputedRuntimeAllowanceExceedances": 585,
+      "QaDiscrepancies": 722
+    },
+    {
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "Accepted": false,
+      "PrimarySessions": 2713,
+      "ReferenceSessions": 2713,
+      "CommonSessions": 2713,
+      "OnlyPrimary": [],
+      "OnlyReference": [],
+      "MaximumAbsoluteDifference": 0.1497020000000191,
+      "AbsoluteTolerance": 0.01,
+      "RelativeTolerance": 0.0001,
+      "Scope": "Pairwise raw close comparison; independent exchange-calendar completeness is not inferred",
+      "ComputedRuntimeAllowanceExceedances": 17,
+      "QaDiscrepancies": 29
+    },
+    {
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "Accepted": false,
+      "PrimarySessions": 2713,
+      "ReferenceSessions": 2713,
+      "CommonSessions": 2713,
+      "OnlyPrimary": [],
+      "OnlyReference": [],
+      "MaximumAbsoluteDifference": 4.170000000000002,
+      "AbsoluteTolerance": 0.01,
+      "RelativeTolerance": 0.0001,
+      "Scope": "Pairwise raw close comparison; independent exchange-calendar completeness is not inferred",
+      "ComputedRuntimeAllowanceExceedances": 71,
+      "QaDiscrepancies": 75
+    },
+    {
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "Accepted": false,
+      "PrimarySessions": 2714,
+      "ReferenceSessions": 2713,
+      "CommonSessions": 2713,
+      "OnlyPrimary": [
+        "2025-12-25"
+      ],
+      "OnlyReference": [],
+      "MaximumAbsoluteDifference": 0.5099000000000018,
+      "AbsoluteTolerance": 0.01,
+      "RelativeTolerance": 0.0001,
+      "Scope": "Pairwise raw close comparison; independent exchange-calendar completeness is not inferred",
+      "ComputedRuntimeAllowanceExceedances": 80,
+      "QaDiscrepancies": 83
+    },
+    {
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "Accepted": false,
+      "PrimarySessions": 2713,
+      "ReferenceSessions": 2713,
+      "CommonSessions": 2713,
+      "OnlyPrimary": [],
+      "OnlyReference": [],
+      "MaximumAbsoluteDifference": 1.7100000000000009,
+      "AbsoluteTolerance": 0.01,
+      "RelativeTolerance": 0.0001,
+      "Scope": "Pairwise raw close comparison; independent exchange-calendar completeness is not inferred",
+      "ComputedRuntimeAllowanceExceedances": 16,
+      "QaDiscrepancies": 17
+    },
+    {
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "Accepted": false,
+      "PrimarySessions": 2713,
+      "ReferenceSessions": 2713,
+      "CommonSessions": 2713,
+      "OnlyPrimary": [],
+      "OnlyReference": [],
+      "MaximumAbsoluteDifference": 0.030000000000001137,
+      "AbsoluteTolerance": 0.01,
+      "RelativeTolerance": 0.0001,
+      "Scope": "Pairwise raw close comparison; independent exchange-calendar completeness is not inferred",
+      "ComputedRuntimeAllowanceExceedances": 3,
+      "QaDiscrepancies": 3
+    },
+    {
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "Accepted": false,
+      "PrimarySessions": 2713,
+      "ReferenceSessions": 2713,
+      "CommonSessions": 2713,
+      "OnlyPrimary": [],
+      "OnlyReference": [],
+      "MaximumAbsoluteDifference": 0.14000000000000057,
+      "AbsoluteTolerance": 0.01,
+      "RelativeTolerance": 0.0001,
+      "Scope": "Pairwise raw close comparison; independent exchange-calendar completeness is not inferred",
+      "ComputedRuntimeAllowanceExceedances": 26,
+      "QaDiscrepancies": 43
+    },
+    {
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "Accepted": false,
+      "PrimarySessions": 2713,
+      "ReferenceSessions": 2713,
+      "CommonSessions": 2713,
+      "OnlyPrimary": [],
+      "OnlyReference": [],
+      "MaximumAbsoluteDifference": 4.079999999999984,
+      "AbsoluteTolerance": 0.01,
+      "RelativeTolerance": 0.0001,
+      "Scope": "Pairwise raw close comparison; independent exchange-calendar completeness is not inferred",
+      "ComputedRuntimeAllowanceExceedances": 98,
+      "QaDiscrepancies": 161
+    }
+  ]
+}

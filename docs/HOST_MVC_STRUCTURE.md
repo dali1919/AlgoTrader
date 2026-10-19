@@ -1,5 +1,7 @@
 # Business APIs and MVC composition
 
+> Validation: the [accepted Lot 2 Windows reference deployment](certification/README.md) starts/restarts the four real business APIs and performs authenticated native reads after restoration. This qualifies the declared deployment and market corpus; the reference nonmarket stores start empty.
+
 The former Host was split in PR #20. Program.cs in each executable is a thin entry point. AlgoTrader.Hosting owns common startup/DI, logging, authentication, initialization and health. Controllers live in separate endpoint libraries.
 
 | Executable / endpoint library | Controllers and ownership |

@@ -1,0 +1,121 @@
+EEEEEEEEE
+======================================================================
+ERROR: test_absent_evidence_reports_all_ten_blockers_instead_of_passing (scripts.tests.test_lot2_qualification.Lot2QualificationTests.test_absent_evidence_reports_all_ten_blockers_instead_of_passing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 36, in test_absent_evidence_reports_all_ten_blockers_instead_of_passing
+    result = qualify(self.profile, self.root)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/lot2_qualification.py", line 6, in qualify
+    raise NotImplementedError("Operational evidence qualification is not implemented")
+NotImplementedError: Operational evidence qualification is not implemented
+
+======================================================================
+ERROR: test_calendar_compares_all_days_offsets_and_exceptional_closures (scripts.tests.test_lot2_qualification.Lot2QualificationTests.test_calendar_compares_all_days_offsets_and_exceptional_closures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 86, in test_calendar_compares_all_days_offsets_and_exceptional_closures
+    self.assertEqual(self.result(requirement)["Status"], "VerifiedForScope")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 33, in result
+    return next(row for row in qualify(self.profile, self.root)["Requirements"] if row["Id"] == requirement)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/lot2_qualification.py", line 6, in qualify
+    raise NotImplementedError("Operational evidence qualification is not implemented")
+NotImplementedError: Operational evidence qualification is not implemented
+
+======================================================================
+ERROR: test_factor_vintages_exclude_future_publication_and_capture_and_retain_corrections (scripts.tests.test_lot2_qualification.Lot2QualificationTests.test_factor_vintages_exclude_future_publication_and_capture_and_retain_corrections)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 101, in test_factor_vintages_exclude_future_publication_and_capture_and_retain_corrections
+    self.assertEqual(self.result("DBR-017")["Status"], "VerifiedForScope")
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 33, in result
+    return next(row for row in qualify(self.profile, self.root)["Requirements"] if row["Id"] == requirement)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/lot2_qualification.py", line 6, in qualify
+    raise NotImplementedError("Operational evidence qualification is not implemented")
+NotImplementedError: Operational evidence qualification is not implemented
+
+======================================================================
+ERROR: test_hash_bound_paths_cannot_escape_or_follow_symlinks_outside_package (scripts.tests.test_lot2_qualification.Lot2QualificationTests.test_hash_bound_paths_cannot_escape_or_follow_symlinks_outside_package)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 74, in test_hash_bound_paths_cannot_escape_or_follow_symlinks_outside_package
+    self.assertEqual(self.result("DBR-006")["Status"], "Failed")
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 33, in result
+    return next(row for row in qualify(self.profile, self.root)["Requirements"] if row["Id"] == requirement)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/lot2_qualification.py", line 6, in qualify
+    raise NotImplementedError("Operational evidence qualification is not implemented")
+NotImplementedError: Operational evidence qualification is not implemented
+
+======================================================================
+ERROR: test_independent_reference_cannot_be_the_observed_artifact (scripts.tests.test_lot2_qualification.Lot2QualificationTests.test_independent_reference_cannot_be_the_observed_artifact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 69, in test_independent_reference_cannot_be_the_observed_artifact
+    self.assertEqual(self.result("DBR-006")["Status"], "Failed")
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 33, in result
+    return next(row for row in qualify(self.profile, self.root)["Requirements"] if row["Id"] == requirement)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/lot2_qualification.py", line 6, in qualify
+    raise NotImplementedError("Operational evidence qualification is not implemented")
+NotImplementedError: Operational evidence qualification is not implemented
+
+======================================================================
+ERROR: test_lifetimes_compare_every_instrument_against_independent_reference (scripts.tests.test_lot2_qualification.Lot2QualificationTests.test_lifetimes_compare_every_instrument_against_independent_reference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 54, in test_lifetimes_compare_every_instrument_against_independent_reference
+    self.assertEqual(self.result("DBR-006")["Status"], "VerifiedForScope")
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 33, in result
+    return next(row for row in qualify(self.profile, self.root)["Requirements"] if row["Id"] == requirement)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/lot2_qualification.py", line 6, in qualify
+    raise NotImplementedError("Operational evidence qualification is not implemented")
+NotImplementedError: Operational evidence qualification is not implemented
+
+======================================================================
+ERROR: test_membership_compares_effective_intervals_and_rejects_current_survivors (scripts.tests.test_lot2_qualification.Lot2QualificationTests.test_membership_compares_effective_intervals_and_rejects_current_survivors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 62, in test_membership_compares_effective_intervals_and_rejects_current_survivors
+    self.assertEqual(self.result("DBR-007")["Status"], "VerifiedForScope")
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 33, in result
+    return next(row for row in qualify(self.profile, self.root)["Requirements"] if row["Id"] == requirement)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/lot2_qualification.py", line 6, in qualify
+    raise NotImplementedError("Operational evidence qualification is not implemented")
+NotImplementedError: Operational evidence qualification is not implemented
+
+======================================================================
+ERROR: test_operational_scope_requires_review_bound_to_exact_scope_hash (scripts.tests.test_lot2_qualification.Lot2QualificationTests.test_operational_scope_requires_review_bound_to_exact_scope_hash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 44, in test_operational_scope_requires_review_bound_to_exact_scope_hash
+    qualify(self.profile, self.root)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/lot2_qualification.py", line 6, in qualify
+    raise NotImplementedError("Operational evidence qualification is not implemented")
+NotImplementedError: Operational evidence qualification is not implemented
+
+======================================================================
+ERROR: test_synthetic_evidence_never_issues_an_operational_release_certificate (scripts.tests.test_lot2_qualification.Lot2QualificationTests.test_synthetic_evidence_never_issues_an_operational_release_certificate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 77, in test_synthetic_evidence_never_issues_an_operational_release_certificate
+    self.assertFalse(qualify(self.profile, self.root)["ReleaseEligible"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/lot2_qualification.py", line 6, in qualify
+    raise NotImplementedError("Operational evidence qualification is not implemented")
+NotImplementedError: Operational evidence qualification is not implemented
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.004s
+
+FAILED (errors=9)

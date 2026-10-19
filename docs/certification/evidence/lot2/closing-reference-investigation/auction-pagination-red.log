@@ -1,0 +1,13 @@
+E...........
+======================================================================
+ERROR: test_retained_capture_hash_and_final_pagination_are_mandatory (test_lot2_close_reference.AuctionCaptureTests.test_retained_capture_hash_and_final_pagination_are_mandatory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_close_reference.py", line 63, in test_retained_capture_hash_and_final_pagination_are_mandatory
+    from lot2_close_reference import read_auction_captures
+ImportError: cannot import name 'read_auction_captures' from 'lot2_close_reference' (/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/lot2_close_reference.py)
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+FAILED (errors=1)

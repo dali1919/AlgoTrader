@@ -1,0 +1,24 @@
+test_archived_baseline_and_fresh_current_binding_are_both_required (test_historical_source_bindings.HistoricalSourceBindingTests.test_archived_baseline_and_fresh_current_binding_are_both_required) ... FAIL
+test_old_execution_does_not_cover_unbound_current_changes (test_historical_source_bindings.HistoricalSourceBindingTests.test_old_execution_does_not_cover_unbound_current_changes) ... ok
+test_tampered_archive_cannot_rewrite_baseline (test_historical_source_bindings.HistoricalSourceBindingTests.test_tampered_archive_cannot_rewrite_baseline) ... ok
+test_wrong_baseline_and_out_of_scope_archive_paths_are_rejected (test_historical_source_bindings.HistoricalSourceBindingTests.test_wrong_baseline_and_out_of_scope_archive_paths_are_rejected) ... ok
+
+======================================================================
+FAIL: test_archived_baseline_and_fresh_current_binding_are_both_required (test_historical_source_bindings.HistoricalSourceBindingTests.test_archived_baseline_and_fresh_current_binding_are_both_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_historical_source_bindings.py", line 41, in test_archived_baseline_and_fresh_current_binding_are_both_required
+    self.assertEqual(validate_source_bindings(self.catalog, self.root), [])
+AssertionError: Lists differ: ['Stale SourceHashes fingerprint: src/Example/Selector.cs'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'Stale SourceHashes fingerprint: src/Example/Selector.cs'
+
+- ['Stale SourceHashes fingerprint: src/Example/Selector.cs']
++ []
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+FAILED (failures=1)

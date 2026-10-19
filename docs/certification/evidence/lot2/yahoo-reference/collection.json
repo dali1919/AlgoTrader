@@ -1,0 +1,453 @@
+{
+  "YFinanceVersion": "1.7.0",
+  "Parameters": {
+    "auto_adjust": false,
+    "back_adjust": false,
+    "repair": false,
+    "rounding": false,
+    "actions": true,
+    "keepna": true
+  },
+  "Captures": [
+    {
+      "Symbol": "AAPL",
+      "File": "AAPL-0.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/AAPL",
+      "Parameters": {
+        "range": "1d",
+        "interval": "1d"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:46.585417+00:00",
+      "Sha256": "ee71855c5ab5cc9798c0c01a41f0861d26b30def8033e2a95e7c9be7cd3668bd"
+    },
+    {
+      "Symbol": "AAPL",
+      "File": "AAPL-1.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/AAPL",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:46.787260+00:00",
+      "Sha256": "0e58cfe2bd415d6773d21105075f9979b33c041222b3742db94ef276aa606e3c"
+    },
+    {
+      "Symbol": "XOM",
+      "File": "XOM-2.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/XOM",
+      "Parameters": {
+        "range": "1d",
+        "interval": "1d"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:47.274549+00:00",
+      "Sha256": "8bbe8da3ecc0e60289daf71f0c27ceb7080e32bc2a1147dcfb39423b5e830ddb"
+    },
+    {
+      "Symbol": "XOM",
+      "File": "XOM-3.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/XOM",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:47.483467+00:00",
+      "Sha256": "12ad82519843655d183da10fbd1b46fb3d285e29859e3d0931e8c3bc0cfdf9fd"
+    },
+    {
+      "Symbol": "SPY",
+      "File": "SPY-4.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/SPY",
+      "Parameters": {
+        "range": "1d",
+        "interval": "1d"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:47.927828+00:00",
+      "Sha256": "b6fe9f500dd2ebd0fe181d962aabdc71609e0ef499285f3b971f1f258c02dada"
+    },
+    {
+      "Symbol": "SPY",
+      "File": "SPY-5.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/SPY",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:48.151565+00:00",
+      "Sha256": "e49217a504b6c9f2e9c62e32f6b3c4edd8d3bfbc84d63002c0acd48313997538"
+    },
+    {
+      "Symbol": "QQQ",
+      "File": "QQQ-6.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/QQQ",
+      "Parameters": {
+        "range": "1d",
+        "interval": "1d"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:48.594509+00:00",
+      "Sha256": "fe0c1030fd5c3803516bb1b369e1cf95f7962c073ee22cff705a73eb8ab7046a"
+    },
+    {
+      "Symbol": "QQQ",
+      "File": "QQQ-7.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/QQQ",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:48.811221+00:00",
+      "Sha256": "795cb274a0c2eb72d5746b4ee40b51377eaea8ea15547770a9664612c396194a"
+    },
+    {
+      "Symbol": "VGK",
+      "File": "VGK-8.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/VGK",
+      "Parameters": {
+        "range": "1d",
+        "interval": "1d"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:49.247981+00:00",
+      "Sha256": "d30b7b916f47857a967e32d54611382fd8cf26d5277392857c6b8457b0f7cd34"
+    },
+    {
+      "Symbol": "VGK",
+      "File": "VGK-9.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/VGK",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:49.365772+00:00",
+      "Sha256": "886fbeee17a15b2537c6a73c32cb4fe4e6a9d34d04fcddbc1dfd970048d6de74"
+    },
+    {
+      "Symbol": "EWJ",
+      "File": "EWJ-10.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/EWJ",
+      "Parameters": {
+        "range": "1d",
+        "interval": "1d"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:49.802867+00:00",
+      "Sha256": "5266715e72300e5f7151a2efba966d8a9b5990238da7ae0f7f65e4aa477cdd40"
+    },
+    {
+      "Symbol": "EWJ",
+      "File": "EWJ-11.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/EWJ",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:50.059914+00:00",
+      "Sha256": "b2107cf9c680dad951de1e7e7e61e39db5f6d136b62061bf387c688b82d141d3"
+    },
+    {
+      "Symbol": "EWH",
+      "File": "EWH-12.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/EWH",
+      "Parameters": {
+        "range": "1d",
+        "interval": "1d"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:50.502392+00:00",
+      "Sha256": "1f4498d4ca448c2b5345eb04918e781fe26c8258da2313ed1fcbe387139ce6df"
+    },
+    {
+      "Symbol": "EWH",
+      "File": "EWH-13.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/EWH",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:50.691704+00:00",
+      "Sha256": "6684e1c47f1aa3a1d1397f8f4289fdf74023c25f18fd1c6fccfb626c378d2e6c"
+    },
+    {
+      "Symbol": "SHY",
+      "File": "SHY-14.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/SHY",
+      "Parameters": {
+        "range": "1d",
+        "interval": "1d"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:51.127557+00:00",
+      "Sha256": "7f216bd106636d5e273cf7a1064d970e1b7df4216e7fa1e50b909dff7dee7d70"
+    },
+    {
+      "Symbol": "SHY",
+      "File": "SHY-15.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/SHY",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:51.280217+00:00",
+      "Sha256": "50eec51a443548ff849cab8029b437832dda2af2fded621c6e3e0314d71abd19"
+    },
+    {
+      "Symbol": "TLT",
+      "File": "TLT-16.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/TLT",
+      "Parameters": {
+        "range": "1d",
+        "interval": "1d"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:51.737791+00:00",
+      "Sha256": "36531a34acab9768979a4acf156e35aa7cdca2700bd0b085137a81124e6b0b30"
+    },
+    {
+      "Symbol": "TLT",
+      "File": "TLT-17.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/TLT",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:51.936856+00:00",
+      "Sha256": "65e6c37db09d3d0361de6f68763d862c08de70285c815dbc25fd4686a2f96131"
+    },
+    {
+      "Symbol": "GLD",
+      "File": "GLD-18.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/GLD",
+      "Parameters": {
+        "range": "1d",
+        "interval": "1d"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:52.384824+00:00",
+      "Sha256": "c15c301c49dc35e5ffb8f39148aa6a59d598a0858770724978068751682b7012"
+    },
+    {
+      "Symbol": "GLD",
+      "File": "GLD-19.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/GLD",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:52.516307+00:00",
+      "Sha256": "e8fb7151a4aa40a2a54debdcc9375f8305fe807938cc4facb090097b0d02c9e5"
+    }
+  ],
+  "Results": [
+    {
+      "Symbol": "AAPL",
+      "Rows": 2714,
+      "First": "2015-12-31 00:00:00-05:00",
+      "Last": "2026-10-16 00:00:00-04:00",
+      "Columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits"
+      ]
+    },
+    {
+      "Symbol": "XOM",
+      "Rows": 2714,
+      "First": "2015-12-31 00:00:00-05:00",
+      "Last": "2026-10-16 00:00:00-04:00",
+      "Columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits"
+      ]
+    },
+    {
+      "Symbol": "SPY",
+      "Rows": 2714,
+      "First": "2015-12-31 00:00:00-05:00",
+      "Last": "2026-10-16 00:00:00-04:00",
+      "Columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ]
+    },
+    {
+      "Symbol": "QQQ",
+      "Rows": 2714,
+      "First": "2015-12-31 00:00:00-05:00",
+      "Last": "2026-10-16 00:00:00-04:00",
+      "Columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ]
+    },
+    {
+      "Symbol": "VGK",
+      "Rows": 2714,
+      "First": "2015-12-31 00:00:00-05:00",
+      "Last": "2026-10-16 00:00:00-04:00",
+      "Columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ]
+    },
+    {
+      "Symbol": "EWJ",
+      "Rows": 2714,
+      "First": "2015-12-31 00:00:00-05:00",
+      "Last": "2026-10-16 00:00:00-04:00",
+      "Columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ]
+    },
+    {
+      "Symbol": "EWH",
+      "Rows": 2714,
+      "First": "2015-12-31 00:00:00-05:00",
+      "Last": "2026-10-16 00:00:00-04:00",
+      "Columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ]
+    },
+    {
+      "Symbol": "SHY",
+      "Rows": 2714,
+      "First": "2015-12-31 00:00:00-05:00",
+      "Last": "2026-10-16 00:00:00-04:00",
+      "Columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ]
+    },
+    {
+      "Symbol": "TLT",
+      "Rows": 2714,
+      "First": "2015-12-31 00:00:00-05:00",
+      "Last": "2026-10-16 00:00:00-04:00",
+      "Columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ]
+    },
+    {
+      "Symbol": "GLD",
+      "Rows": 2714,
+      "First": "2015-12-31 00:00:00-05:00",
+      "Last": "2026-10-16 00:00:00-04:00",
+      "Columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ]
+    }
+  ]
+}

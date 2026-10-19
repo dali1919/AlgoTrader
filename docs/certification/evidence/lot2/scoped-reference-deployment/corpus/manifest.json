@@ -1,0 +1,9 @@
+{
+  "CompressedSha256": "5d2b60f5c9bf1df38532240ee6d3b72cd1adb69ac3652f34cdf5d623fce27e39",
+  "UncompressedSha256": "b409340c6cc26c8532b4149912b3497e485e20eef9444c6f1c250f56f27ee34a",
+  "CompressedBytes": 5483083,
+  "UncompressedBytes": 34296454,
+  "MarketRows": 54260,
+  "Source": "Actual retained original native market payloads and original Yahoo chart bytes; reimport timestamps are current, not backdated",
+  "GlobalLot2Certified": false
+}

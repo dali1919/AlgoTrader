@@ -1,5 +1,7 @@
 # Storage recovery and ingestion counters — QA corrections
 
+> Qualification update (19 October 2026): [Lot 1/Lot 2 status](certification/README.md) records the later accepted fixed-basket price/return and Windows WAL reference-recovery campaign. Earlier local-run limitations and open recovery statements below describe their original execution. They do not negate that scoped certificate. The earlier corruption root cause remains unresolved; originals and global qualification limits are preserved.
+
 Date: 2026-10-16.
 
 ## Scope and decisions

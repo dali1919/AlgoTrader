@@ -1,0 +1,37 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using System.Threading;
+using System.Threading.Tasks;
+using AlgoTrader.Infrastructure;
+using AlgoTrader.MarketData;
+
+internal sealed class NativeReplayHistoryProvider : IMarketHistoryProvider
+{
+    public string Name { get; }
+    public int Calls { get; private set; }
+    public Dictionary<string, MarketBarInput[]> Source { get; } = new();
+
+    public NativeReplayHistoryProvider(string name, string corpus, MarketDataAsset[] assets)
+    {
+        Name = name;
+        foreach (var asset in assets)
+        {
+            using var document = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(corpus, "normalized", name + "-" + asset.Id + ".json")));
+            Source[asset.Id] = document.RootElement.GetProperty("Rows").EnumerateArray().Select(row =>
+                new MarketBarInput(asset.Id, new(DateOnly.Parse(row.GetProperty("Session").GetString()!).ToDateTime(TimeOnly.MaxValue), TimeSpan.Zero),
+                    row.GetProperty("Open").GetDouble(), row.GetProperty("High").GetDouble(), row.GetProperty("Low").GetDouble(), row.GetProperty("Close").GetDouble(), row.GetProperty("Volume").GetDouble(),
+                    name, Adjustment: "Raw", CloseConvention: name == "Alpaca" ? "ConsolidatedDaily" : "ExchangeEndOfDay")).ToArray();
+        }
+    }
+
+    public Task<IReadOnlyList<MarketBarInput>> GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken)
+    {
+        Calls++;
+        IReadOnlyList<MarketBarInput> rows = request.Assets.SelectMany(asset => Source[asset.Id]).Where(row =>
+            DateOnly.FromDateTime(row.TimestampUtc.UtcDateTime) >= request.From && DateOnly.FromDateTime(row.TimestampUtc.UtcDateTime) <= request.To).ToArray();
+        return Task.FromResult(rows);
+    }
+}

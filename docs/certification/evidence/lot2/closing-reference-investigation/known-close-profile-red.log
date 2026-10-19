@@ -1,0 +1,17 @@
+........E........
+======================================================================
+ERROR: test_generated_runtime_configuration_enforces_two_sources_and_raw_sip (test_certification_providers.CertificationProviderTests.test_generated_runtime_configuration_enforces_two_sources_and_raw_sip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_certification_providers.py", line 149, in test_generated_runtime_configuration_enforces_two_sources_and_raw_sip
+    self.assertTrue(all(asset['PriceReconciliation']['RequireKnownCloseConvention'] for asset in data['Assets']))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_certification_providers.py", line 149, in <genexpr>
+    self.assertTrue(all(asset['PriceReconciliation']['RequireKnownCloseConvention'] for asset in data['Assets']))
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'RequireKnownCloseConvention'
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.009s
+
+FAILED (errors=1)

@@ -1,0 +1,83 @@
+{
+  "Certification": {
+    "Times": {
+      "creation": "2026-10-19T00:14:11.7124460+02:00",
+      "queuing": "2026-10-19T00:14:11.7124461+02:00",
+      "start": "2026-10-19T00:14:10.6157421+02:00",
+      "finish": "2026-10-19T00:14:15.3969880+02:00"
+    },
+    "Counters": {
+      "total": "208",
+      "executed": "208",
+      "passed": "208",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "TrxSha256": "da03d00d384be8e765ce78f351017ffa386ba38662af2771feebead6ecafd859"
+  },
+  "Integration": {
+    "Times": {
+      "creation": "2026-10-19T00:14:21.2612647+02:00",
+      "queuing": "2026-10-19T00:14:21.2612648+02:00",
+      "start": "2026-10-19T00:14:19.5671642+02:00",
+      "finish": "2026-10-19T00:15:32.6148904+02:00"
+    },
+    "Counters": {
+      "total": "561",
+      "executed": "561",
+      "passed": "561",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "TrxSha256": "9173dd004ff868b5ea7b8a01943b2988ae791abba05f9c71446c98c9cb205c1e"
+  },
+  "Unit": {
+    "Times": {
+      "creation": "2026-10-19T00:14:12.5837538+02:00",
+      "queuing": "2026-10-19T00:14:12.5837539+02:00",
+      "start": "2026-10-19T00:14:11.9938068+02:00",
+      "finish": "2026-10-19T00:14:13.9081814+02:00"
+    },
+    "Counters": {
+      "total": "281",
+      "executed": "281",
+      "passed": "281",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "TrxSha256": "de944e161e0b8922e1b79dad63053786c5279e19ba5aa156e1c1681bcb6c76dd"
+  }
+}

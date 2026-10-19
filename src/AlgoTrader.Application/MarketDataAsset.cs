@@ -16,4 +16,13 @@ public sealed record MarketDataAsset(
     string? ProxyRationale = null,
     ProviderInstrumentMapping[]? EffectiveProviderMappings = null,
     DateOnly? CatalogValidFrom = null,
-    DateOnly? CatalogValidTo = null);
+    DateOnly? CatalogValidTo = null)
+{
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public MarketPriceReconciliationPolicy? PriceReconciliation
+    {
+        get;
+        init;
+    }
+}
+

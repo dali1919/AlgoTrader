@@ -1,0 +1,627 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.Tests.DataCertification.dll" fullname="/tmp/algotrader-nunit-runner/bin/Release/net8.0/AlgoTrader.Tests.DataCertification.dll" testcasecount="119" result="Failed" start-time="2026-10-18T17:21:07.7448233Z" end-time="2026-10-18T17:21:07.8081303Z" duration="0.063279" total="34" passed="7" failed="27" inconclusive="0" skipped="0" warnings="0" asserts="34" random-seed="1065763332">
+  <command-line><![CDATA[/tmp/algotrader-nunit-runner/bin/Release/net8.0/Runner.dll certification --workers=0 "--where=class == AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" --result=artifacts/data-certification/lot2-fixes/market-red.nunit.xml]]></command-line>
+  <filter>
+    <class>AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests</class>
+  </filter>
+  <test-suite type="Assembly" id="1151" name="AlgoTrader.Tests.DataCertification.dll" fullname="/tmp/algotrader-nunit-runner/bin/Release/net8.0/AlgoTrader.Tests.DataCertification.dll" runstate="Runnable" testcasecount="119" result="Failed" site="Child" start-time="2026-10-18T17:21:07.7448233Z" end-time="2026-10-18T17:21:07.8081303Z" duration="0.063279" total="34" passed="7" failed="27" warnings="0" inconclusive="0" skipped="0" asserts="34">
+    <environment framework-version="3.14.0.0" clr-version="8.0.32" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/b1dc752b6e9b/AlgoTrader" machine-name="21dd1c42aa31" user="root" user-domain="21dd1c42aa31" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="NumberOfTestWorkers" value="0" />
+      <setting name="WorkDirectory" value="/workspace/scratch/b1dc752b6e9b/AlgoTrader" />
+    </settings>
+    <properties>
+      <property name="_PID" value="5" />
+      <property name="_APPDOMAIN" value="Runner" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="TestSuite" id="1152" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="119" result="Failed" site="Child" start-time="2026-10-18T17:21:07.7482492Z" end-time="2026-10-18T17:21:07.8081282Z" duration="0.059879" total="34" passed="7" failed="27" warnings="0" inconclusive="0" skipped="0" asserts="34">
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1153" name="Tests" fullname="AlgoTrader.Tests" runstate="Runnable" testcasecount="119" result="Failed" site="Child" start-time="2026-10-18T17:21:07.7485392Z" end-time="2026-10-18T17:21:07.8081258Z" duration="0.059586" total="34" passed="7" failed="27" warnings="0" inconclusive="0" skipped="0" asserts="34">
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1154" name="DataCertification" fullname="AlgoTrader.Tests.DataCertification" runstate="Runnable" testcasecount="119" result="Failed" site="Child" start-time="2026-10-18T17:21:07.7485494Z" end-time="2026-10-18T17:21:07.8081239Z" duration="0.059574" total="34" passed="7" failed="27" warnings="0" inconclusive="0" skipped="0" asserts="34">
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1155" name="Tests" fullname="AlgoTrader.Tests.DataCertification.Tests" runstate="Runnable" testcasecount="119" result="Failed" site="Child" start-time="2026-10-18T17:21:07.7485522Z" end-time="2026-10-18T17:21:07.8081216Z" duration="0.059569" total="34" passed="7" failed="27" warnings="0" inconclusive="0" skipped="0" asserts="34">
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1105" name="MarketReconciliationCertificationTests" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" testcasecount="34" result="Failed" site="Child" start-time="2026-10-18T17:21:07.7485542Z" end-time="2026-10-18T17:21:07.8081189Z" duration="0.059565" total="34" passed="7" failed="27" warnings="0" inconclusive="0" skipped="0" asserts="34">
+              <properties>
+                <property name="Category" value="DataCertification" />
+                <property name="Category" value="Offline" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1141" name="Select_AdjustedPricesAgree_AcceptsMatchingExplicitConvention" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedPricesAgree_AcceptsMatchingExplicitConvention" methodname="Select_AdjustedPricesAgree_AcceptsMatchingExplicitConvention" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="270360321" result="Passed" start-time="2026-10-18T17:21:07.7501137Z" end-time="2026-10-18T17:21:07.7650906Z" duration="0.015027" asserts="1" />
+              <test-suite type="ParameterizedMethod" id="1135" name="Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-10-18T17:21:07.7664441Z" end-time="2026-10-18T17:21:07.7914064Z" duration="0.024962" total="4" passed="0" failed="4" warnings="0" inconclusive="0" skipped="0" asserts="4">
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1131" name="Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(&quot;missing&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(&quot;missing&quot;)" methodname="Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="2105906383" result="Failed" start-time="2026-10-18T17:21:07.7666320Z" end-time="2026-10-18T17:21:07.7888837Z" duration="0.022252" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 101
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 101
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1132" name="Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(&quot;basis&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(&quot;basis&quot;)" methodname="Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="1391510160" result="Failed" start-time="2026-10-18T17:21:07.7890848Z" end-time="2026-10-18T17:21:07.7899486Z" duration="0.000864" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 101
+   at InvokeStub_MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 101
+   at InvokeStub_MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1133" name="Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(&quot;value&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(&quot;value&quot;)" methodname="Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="908440321" result="Failed" start-time="2026-10-18T17:21:07.7899751Z" end-time="2026-10-18T17:21:07.7903458Z" duration="0.000371" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 101
+   at InvokeStub_MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 101
+   at InvokeStub_MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1134" name="Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(&quot;nonfinite&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(&quot;nonfinite&quot;)" methodname="Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="2108762209" result="Failed" start-time="2026-10-18T17:21:07.7903672Z" end-time="2026-10-18T17:21:07.7906664Z" duration="0.000299" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 101
+   at InvokeStub_MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 101
+   at InvokeStub_MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1145" name="Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-10-18T17:21:07.7916109Z" end-time="2026-10-18T17:21:07.7929517Z" duration="0.001341" total="2" passed="0" failed="2" warnings="0" inconclusive="0" skipped="0" asserts="2">
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1143" name="Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(False)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(False)" methodname="Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="535013262" result="Failed" start-time="2026-10-18T17:21:07.7916356Z" end-time="2026-10-18T17:21:07.7923282Z" duration="0.000693" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(Boolean reverse) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 145
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(Boolean reverse) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 145
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1144" name="Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(True)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(True)" methodname="Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="1880224255" result="Failed" start-time="2026-10-18T17:21:07.7923589Z" end-time="2026-10-18T17:21:07.7929106Z" duration="0.000552" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(Boolean reverse) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 145
+   at InvokeStub_MarketReconciliationCertificationTests.Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(Boolean reverse) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 145
+   at InvokeStub_MarketReconciliationCertificationTests.Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1113" name="Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-10-18T17:21:07.7929652Z" end-time="2026-10-18T17:21:07.7941130Z" duration="0.001148" total="2" passed="0" failed="2" warnings="0" inconclusive="0" skipped="0" asserts="2">
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1111" name="Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(False)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(False)" methodname="Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="1508243296" result="Failed" start-time="2026-10-18T17:21:07.7929753Z" end-time="2026-10-18T17:21:07.7935689Z" duration="0.000594" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(Boolean reverse) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 38
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(Boolean reverse) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 38
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1112" name="Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(True)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(True)" methodname="Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="1179166044" result="Failed" start-time="2026-10-18T17:21:07.7935986Z" end-time="2026-10-18T17:21:07.7940839Z" duration="0.000485" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(Boolean reverse) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 38
+   at InvokeStub_MarketReconciliationCertificationTests.Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(Boolean reverse) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 38
+   at InvokeStub_MarketReconciliationCertificationTests.Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+              </test-suite>
+              <test-case id="1142" name="Select_FutureAndSupersededDisagreements_DoNotContaminateHistoricalReconciliation" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_FutureAndSupersededDisagreements_DoNotContaminateHistoricalReconciliation" methodname="Select_FutureAndSupersededDisagreements_DoNotContaminateHistoricalReconciliation" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="1496951580" result="Passed" start-time="2026-10-18T17:21:07.7941180Z" end-time="2026-10-18T17:21:07.7944520Z" duration="0.000334" asserts="1" />
+              <test-suite type="ParameterizedMethod" id="1148" name="Select_IdenticalEqualCaptureEvidence_UsesStableVersionId" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IdenticalEqualCaptureEvidence_UsesStableVersionId" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-10-18T17:21:07.7944791Z" end-time="2026-10-18T17:21:07.7982006Z" duration="0.003721" total="2" passed="1" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="2">
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1146" name="Select_IdenticalEqualCaptureEvidence_UsesStableVersionId(False)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IdenticalEqualCaptureEvidence_UsesStableVersionId(False)" methodname="Select_IdenticalEqualCaptureEvidence_UsesStableVersionId" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="1883009927" result="Failed" start-time="2026-10-18T17:21:07.7944965Z" end-time="2026-10-18T17:21:07.7979788Z" duration="0.003482" asserts="1">
+                  <failure>
+                    <message><![CDATA[  String lengths are both 1. Strings differ at index 0.
+  Expected: "a"
+  But was:  "b"
+  -----------^
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IdenticalEqualCaptureEvidence_UsesStableVersionId(Boolean reverse) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 159
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  String lengths are both 1. Strings differ at index 0.
+  Expected: "a"
+  But was:  "b"
+  -----------^
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IdenticalEqualCaptureEvidence_UsesStableVersionId(Boolean reverse) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 159
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1147" name="Select_IdenticalEqualCaptureEvidence_UsesStableVersionId(True)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IdenticalEqualCaptureEvidence_UsesStableVersionId(True)" methodname="Select_IdenticalEqualCaptureEvidence_UsesStableVersionId" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="337988456" result="Passed" start-time="2026-10-18T17:21:07.7980086Z" end-time="2026-10-18T17:21:07.7981718Z" duration="0.000163" asserts="1" />
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1120" name="Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-10-18T17:21:07.7982062Z" end-time="2026-10-18T17:21:07.8015672Z" duration="0.003361" total="6" passed="0" failed="6" warnings="0" inconclusive="0" skipped="0" asserts="6">
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1114" name="Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(&quot;instrument&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(&quot;instrument&quot;)" methodname="Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="143985120" result="Failed" start-time="2026-10-18T17:21:07.7982238Z" end-time="2026-10-18T17:21:07.7991461Z" duration="0.000922" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 62
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 62
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1115" name="Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(&quot;catalog&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(&quot;catalog&quot;)" methodname="Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="740166805" result="Failed" start-time="2026-10-18T17:21:07.7991699Z" end-time="2026-10-18T17:21:07.7997583Z" duration="0.000588" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 62
+   at InvokeStub_MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 62
+   at InvokeStub_MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1116" name="Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(&quot;size&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(&quot;size&quot;)" methodname="Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="624270908" result="Failed" start-time="2026-10-18T17:21:07.7997812Z" end-time="2026-10-18T17:21:07.8001485Z" duration="0.000367" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 62
+   at InvokeStub_MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 62
+   at InvokeStub_MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1117" name="Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(&quot;adjustment&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(&quot;adjustment&quot;)" methodname="Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="88202105" result="Failed" start-time="2026-10-18T17:21:07.8001765Z" end-time="2026-10-18T17:21:07.8005226Z" duration="0.000346" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 62
+   at InvokeStub_MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 62
+   at InvokeStub_MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1118" name="Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(&quot;missing-instrument&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(&quot;missing-instrument&quot;)" methodname="Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="395711853" result="Failed" start-time="2026-10-18T17:21:07.8005499Z" end-time="2026-10-18T17:21:07.8011850Z" duration="0.000635" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 62
+   at InvokeStub_MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 62
+   at InvokeStub_MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1119" name="Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(&quot;missing-catalog&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(&quot;missing-catalog&quot;)" methodname="Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="628911690" result="Failed" start-time="2026-10-18T17:21:07.8012092Z" end-time="2026-10-18T17:21:07.8015212Z" duration="0.000312" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 62
+   at InvokeStub_MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 62
+   at InvokeStub_MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1140" name="Select_InvalidRawPrice_RejectsUnreliableEvidence" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-10-18T17:21:07.8015732Z" end-time="2026-10-18T17:21:07.8034068Z" duration="0.001834" total="4" passed="0" failed="4" warnings="0" inconclusive="0" skipped="0" asserts="4">
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1136" name="Select_InvalidRawPrice_RejectsUnreliableEvidence(0)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(0)" methodname="Select_InvalidRawPrice_RejectsUnreliableEvidence" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="189166342" result="Failed" start-time="2026-10-18T17:21:07.8015816Z" end-time="2026-10-18T17:21:07.8022065Z" duration="0.000625" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Double close) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 110
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Double close) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 110
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1137" name="Select_InvalidRawPrice_RejectsUnreliableEvidence(-1)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(-1)" methodname="Select_InvalidRawPrice_RejectsUnreliableEvidence" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="682020503" result="Failed" start-time="2026-10-18T17:21:07.8022321Z" end-time="2026-10-18T17:21:07.8027499Z" duration="0.000518" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Double close) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 110
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Double close) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 110
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1138" name="Select_InvalidRawPrice_RejectsUnreliableEvidence(double.NaN)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(double.NaN)" methodname="Select_InvalidRawPrice_RejectsUnreliableEvidence" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="1877412674" result="Failed" start-time="2026-10-18T17:21:07.8027728Z" end-time="2026-10-18T17:21:07.8030706Z" duration="0.000298" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Double close) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 110
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Double close) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 110
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1139" name="Select_InvalidRawPrice_RejectsUnreliableEvidence(double.PositiveInfinity)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(double.PositiveInfinity)" methodname="Select_InvalidRawPrice_RejectsUnreliableEvidence" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="1285816235" result="Failed" start-time="2026-10-18T17:21:07.8030962Z" end-time="2026-10-18T17:21:07.8033820Z" duration="0.000286" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Double close) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 110
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Double close) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 110
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1127" name="Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-10-18T17:21:07.8034119Z" end-time="2026-10-18T17:21:07.8063988Z" duration="0.002987" total="6" passed="0" failed="6" warnings="0" inconclusive="0" skipped="0" asserts="6">
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1121" name="Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(double.NaN,0)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(double.NaN,0)" methodname="Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="2019010885" result="Failed" start-time="2026-10-18T17:21:07.8034202Z" end-time="2026-10-18T17:21:07.8042827Z" duration="0.000863" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Double absolute, Double relative) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 73
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Double absolute, Double relative) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 73
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1122" name="Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(double.PositiveInfinity,0)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(double.PositiveInfinity,0)" methodname="Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="1914612696" result="Failed" start-time="2026-10-18T17:21:07.8043139Z" end-time="2026-10-18T17:21:07.8048632Z" duration="0.000549" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Double absolute, Double relative) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 73
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Double absolute, Double relative) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 73
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1123" name="Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(-1,0)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(-1,0)" methodname="Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="1944533488" result="Failed" start-time="2026-10-18T17:21:07.8049830Z" end-time="2026-10-18T17:21:07.8053686Z" duration="0.000386" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Double absolute, Double relative) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 73
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Double absolute, Double relative) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 73
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1124" name="Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(0,double.NaN)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(0,double.NaN)" methodname="Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="1759322435" result="Failed" start-time="2026-10-18T17:21:07.8053940Z" end-time="2026-10-18T17:21:07.8056753Z" duration="0.000281" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Double absolute, Double relative) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 73
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Double absolute, Double relative) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 73
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1125" name="Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(0,double.PositiveInfinity)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(0,double.PositiveInfinity)" methodname="Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="925943003" result="Failed" start-time="2026-10-18T17:21:07.8057450Z" end-time="2026-10-18T17:21:07.8060399Z" duration="0.000295" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Double absolute, Double relative) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 73
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Double absolute, Double relative) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 73
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1126" name="Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(0,-1)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(0,-1)" methodname="Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="1028298534" result="Failed" start-time="2026-10-18T17:21:07.8060689Z" end-time="2026-10-18T17:21:07.8063770Z" duration="0.000308" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Double absolute, Double relative) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 73
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Double absolute, Double relative) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 73
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1130" name="Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-10-18T17:21:07.8064041Z" end-time="2026-10-18T17:21:07.8076553Z" duration="0.001251" total="2" passed="0" failed="2" warnings="0" inconclusive="0" skipped="0" asserts="2">
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1128" name="Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(False)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(False)" methodname="Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="1824233326" result="Failed" start-time="2026-10-18T17:21:07.8064129Z" end-time="2026-10-18T17:21:07.8070946Z" duration="0.000682" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(Boolean missing) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 82
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(Boolean missing) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 82
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1129" name="Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(True)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(True)" methodname="Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="338317861" result="Failed" start-time="2026-10-18T17:21:07.8071244Z" end-time="2026-10-18T17:21:07.8076258Z" duration="0.000501" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(Boolean missing) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 82
+   at InvokeStub_MarketReconciliationCertificationTests.Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(Boolean missing) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 82
+   at InvokeStub_MarketReconciliationCertificationTests.Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1110" name="Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-18T17:21:07.8076615Z" end-time="2026-10-18T17:21:07.8081142Z" duration="0.000453" total="4" passed="4" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="4">
+                <test-case id="1106" name="Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority(0.0d,0.0d,100.0d)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority(0.0d,0.0d,100.0d)" methodname="Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="1011858996" result="Passed" start-time="2026-10-18T17:21:07.8076701Z" end-time="2026-10-18T17:21:07.8078384Z" duration="0.000168" asserts="1" />
+                <test-case id="1107" name="Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority(0.0d,0.01d,101.0d)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority(0.0d,0.01d,101.0d)" methodname="Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="933785649" result="Passed" start-time="2026-10-18T17:21:07.8078638Z" end-time="2026-10-18T17:21:07.8080378Z" duration="0.000174" asserts="1" />
+                <test-case id="1108" name="Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority(1.0d,0.0d,101.0d)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority(1.0d,0.0d,101.0d)" methodname="Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="1248576058" result="Passed" start-time="2026-10-18T17:21:07.8080664Z" end-time="2026-10-18T17:21:07.8080814Z" duration="0.000015" asserts="1" />
+                <test-case id="1109" name="Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority(0.5d,0.005d,101.0d)" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority(0.5d,0.005d,101.0d)" methodname="Select_PricesWithinDeclaredTolerance_RetainsConfiguredPriority" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="1535862366" result="Passed" start-time="2026-10-18T17:21:07.8080911Z" end-time="2026-10-18T17:21:07.8081041Z" duration="0.000013" asserts="1" />
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

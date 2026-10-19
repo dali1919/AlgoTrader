@@ -1,0 +1,16 @@
+{
+  "BaselineCommit": "404b79c37d588e0f3a23825a51cdb5bed71e968b",
+  "AssessmentScope": "HistoricalLot1Only",
+  "SourceArchives": {
+    "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs",
+    "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs",
+    "src/AlgoTrader.Domain/InstrumentCatalog.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Domain/InstrumentCatalog.cs",
+    "src/AlgoTrader.Application/MarketBarInput.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Application/MarketBarInput.cs",
+    "src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Persistence.Risk.Sqlite/AdoMarketBarRepository.cs",
+    "src/AlgoTrader.Domain/TradingCalendarIntegrity.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Domain/TradingCalendarIntegrity.cs",
+    "src/AlgoTrader.MarketData/MarketCoverageEvaluator.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.MarketData/MarketCoverageEvaluator.cs",
+    "src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs",
+    "src/AlgoTrader.MarketData/TwelveDataMarketHistoryProvider.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.MarketData/TwelveDataMarketHistoryProvider.cs",
+    "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs"
+  }
+}

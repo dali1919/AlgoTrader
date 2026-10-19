@@ -1,0 +1,27 @@
+{
+  "ReleaseEligible": false,
+  "SourceBaseline": "35729d881c047836514d6227ea2758aed35c4826",
+  "PythonTests": 130,
+  "NUnitLite": {
+    "integration": {
+      "Result": "Passed",
+      "Passed": "566",
+      "Failed": "0",
+      "Skipped": "0"
+    },
+    "certification": {
+      "Result": "Passed",
+      "Passed": "217",
+      "Failed": "0",
+      "Skipped": "0"
+    }
+  },
+  "BuildReleasePassed": true,
+  "BuildDebugPassed": true,
+  "Runner": "NUnitLite 3.14.0 / .NET 8.0.32; VSTest initialization failed in this environment",
+  "HostAndBusinessStartupPassed": true,
+  "RecoveryFixturePassed": true,
+  "ActualMarketOnlyRestorePassed": true,
+  "WindowsDeployedCorpusQualified": false,
+  "Coverage": "No production C# changed. Existing blocking CI gates remain unchanged; no fresh local coverage claim."
+}

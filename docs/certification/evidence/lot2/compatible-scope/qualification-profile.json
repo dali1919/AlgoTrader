@@ -1,0 +1,99 @@
+{
+  "SchemaVersion": 1,
+  "Kind": "Operational",
+  "Scope": {
+    "From": "2016-01-01",
+    "To": "2026-10-16",
+    "UniverseId": "lot2-current-providers-2016",
+    "TemporalMode": "HistoricalReconstruction",
+    "Instruments": [
+      "US-AAPL",
+      "US-XOM",
+      "US-ETF-SPY",
+      "US-ETF-QQQ",
+      "US-ETF-VGK",
+      "US-ETF-EWJ",
+      "US-ETF-EWH",
+      "US-ETF-SHY",
+      "US-ETF-TLT",
+      "US-ETF-GLD"
+    ],
+    "Calendars": [
+      "US_EQUITY"
+    ],
+    "InstrumentCalendars": {
+      "US-AAPL": "US_EQUITY",
+      "US-XOM": "US_EQUITY",
+      "US-ETF-SPY": "US_EQUITY",
+      "US-ETF-QQQ": "US_EQUITY",
+      "US-ETF-VGK": "US_EQUITY",
+      "US-ETF-EWJ": "US_EQUITY",
+      "US-ETF-EWH": "US_EQUITY",
+      "US-ETF-SHY": "US_EQUITY",
+      "US-ETF-TLT": "US_EQUITY",
+      "US-ETF-GLD": "US_EQUITY"
+    }
+  },
+  "Review": null,
+  "Artifacts": {
+    "DBR-006": {
+      "Path": "operational/DBR-006.json",
+      "Sha256": null
+    },
+    "DBR-007": {
+      "Path": "operational/DBR-007.json",
+      "Sha256": null
+    },
+    "DBR-015": {
+      "Path": "operational/DBR-015.json",
+      "Sha256": null
+    },
+    "DBR-016": {
+      "Path": "operational/DBR-016.json",
+      "Sha256": null
+    },
+    "DBR-017": {
+      "Path": "operational/DBR-017.json",
+      "Sha256": null
+    },
+    "DBR-018": {
+      "Path": "operational/DBR-018.json",
+      "Sha256": null
+    },
+    "DBR-023": {
+      "Path": "operational/DBR-023.json",
+      "Sha256": null
+    },
+    "DBR-026": {
+      "Path": "operational/DBR-026.json",
+      "Sha256": null
+    },
+    "DBR-070": {
+      "Path": "operational/DBR-070.json",
+      "Sha256": null
+    },
+    "DBR-074": {
+      "Path": "operational/DBR-074.json",
+      "Sha256": null
+    }
+  },
+  "Evidence": {
+    "DBR-006": "DBR-006",
+    "DBR-007": "DBR-007",
+    "DBR-015": "DBR-015",
+    "DBR-016": "DBR-016",
+    "DBR-017": "DBR-017",
+    "DBR-018": "DBR-018",
+    "DBR-023": "DBR-023",
+    "DBR-026": "DBR-026",
+    "DBR-070": "DBR-070",
+    "DBR-074": "DBR-074"
+  },
+  "ScopeLimits": [
+    "Fixed sample of two stocks and eight US-listed funds/trusts; not historical index composition certification",
+    "No direct index or individual bond claim; SHY/TLT prices are fund-share prices",
+    "No claim before 2016; the original mixed 2000 scope is preserved separately",
+    "Current historical snapshots do not establish as-known factor vintages",
+    "All ten Lot 2 requirement artifacts and Windows full-corpus recovery qualification remain required"
+  ]
+}

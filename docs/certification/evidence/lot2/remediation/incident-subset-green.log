@@ -1,0 +1,21 @@
+test_content_symlink_and_backup_inside_content_root_are_rejected (test_sqlite_recovery.SqliteRecoveryTests.test_content_symlink_and_backup_inside_content_root_are_rejected) ... ok
+test_existing_destination_is_never_overwritten (test_sqlite_recovery.SqliteRecoveryTests.test_existing_destination_is_never_overwritten) ... ok
+test_foreign_key_violation_blocks_backup (test_sqlite_recovery.SqliteRecoveryTests.test_foreign_key_violation_blocks_backup) ... ok
+test_full_roundtrip_preserves_all_domains_blob_content_and_committed_wal (test_sqlite_recovery.SqliteRecoveryTests.test_full_roundtrip_preserves_all_domains_blob_content_and_committed_wal) ... ok
+test_future_backup_and_invalid_recovery_budgets_are_rejected (test_sqlite_recovery.SqliteRecoveryTests.test_future_backup_and_invalid_recovery_budgets_are_rejected) ... ok
+test_incident_preserves_corrupt_database_and_sidecars_without_claiming_a_root_cause (test_sqlite_recovery.SqliteRecoveryTests.test_incident_preserves_corrupt_database_and_sidecars_without_claiming_a_root_cause) ... ok
+test_incident_subset_preserves_only_supplied_original_domains (test_sqlite_recovery.SqliteRecoveryTests.test_incident_subset_preserves_only_supplied_original_domains) ... ok
+test_manifest_path_traversal_is_rejected_even_with_updated_manifest_checksum (test_sqlite_recovery.SqliteRecoveryTests.test_manifest_path_traversal_is_rejected_even_with_updated_manifest_checksum) ... ok
+test_manifest_tampering_is_rejected (test_sqlite_recovery.SqliteRecoveryTests.test_manifest_tampering_is_rejected) ... ok
+test_missing_database_cannot_be_silently_created_or_omitted (test_sqlite_recovery.SqliteRecoveryTests.test_missing_database_cannot_be_silently_created_or_omitted) ... ok
+test_missing_domain_and_aliased_paths_are_rejected (test_sqlite_recovery.SqliteRecoveryTests.test_missing_domain_and_aliased_paths_are_rejected) ... ok
+test_pending_writer_prevents_publication_and_does_not_lose_its_transaction (test_sqlite_recovery.SqliteRecoveryTests.test_pending_writer_prevents_publication_and_does_not_lose_its_transaction) ... ok
+test_restore_deadline_exceeds_rto_and_leaves_no_published_restore (test_sqlite_recovery.SqliteRecoveryTests.test_restore_deadline_exceeds_rto_and_leaves_no_published_restore) ... ok
+test_stale_backup_exceeds_rpo (test_sqlite_recovery.SqliteRecoveryTests.test_stale_backup_exceeds_rpo) ... ok
+test_tampered_database_is_rejected_before_restore_publication (test_sqlite_recovery.SqliteRecoveryTests.test_tampered_database_is_rejected_before_restore_publication) ... ok
+test_writers_stopped_acknowledgement_is_required (test_sqlite_recovery.SqliteRecoveryTests.test_writers_stopped_acknowledgement_is_required) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.337s
+
+OK

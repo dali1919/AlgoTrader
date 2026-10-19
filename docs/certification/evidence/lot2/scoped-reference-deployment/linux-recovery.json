@@ -1,0 +1,116 @@
+{
+  "Inventory": [
+    "Aggregation",
+    "Equity",
+    "Legacy",
+    "Macro",
+    "News",
+    "Research",
+    "Risk"
+  ],
+  "ContentRoots": [
+    "retained-inputs"
+  ],
+  "AllReferenceDeploymentDatabasesIncluded": true,
+  "InitialServices": [
+    {
+      "Service": "Data",
+      "Healthy": true,
+      "AuthenticatedReadSucceeded": true,
+      "Seconds": 2.445413841000118,
+      "ActualMarketRead": true,
+      "StopMode": "ForcedProcessTermination",
+      "CommittedProbeWrites": 3
+    },
+    {
+      "Service": "Analysis",
+      "Healthy": true,
+      "AuthenticatedReadSucceeded": true,
+      "Seconds": 2.136515574000441,
+      "ActualMarketRead": false,
+      "StopMode": "ForcedProcessTermination",
+      "CommittedProbeWrites": 0
+    },
+    {
+      "Service": "Research",
+      "Healthy": true,
+      "AuthenticatedReadSucceeded": true,
+      "Seconds": 1.962690117999955,
+      "ActualMarketRead": false,
+      "StopMode": "ForcedProcessTermination",
+      "CommittedProbeWrites": 0
+    },
+    {
+      "Service": "Trading",
+      "Healthy": true,
+      "AuthenticatedReadSucceeded": true,
+      "Seconds": 1.984500388000015,
+      "ActualMarketRead": false,
+      "StopMode": "ForcedProcessTermination",
+      "CommittedProbeWrites": 0
+    }
+  ],
+  "RestoredServices": [
+    {
+      "Service": "Data",
+      "Healthy": true,
+      "AuthenticatedReadSucceeded": true,
+      "Seconds": 3.187928199000453,
+      "ActualMarketRead": true,
+      "StopMode": "GracefulTermination",
+      "CommittedProbeWrites": 0
+    },
+    {
+      "Service": "Analysis",
+      "Healthy": true,
+      "AuthenticatedReadSucceeded": true,
+      "Seconds": 2.1419904779995704,
+      "ActualMarketRead": false,
+      "StopMode": "GracefulTermination",
+      "CommittedProbeWrites": 0
+    },
+    {
+      "Service": "Research",
+      "Healthy": true,
+      "AuthenticatedReadSucceeded": true,
+      "Seconds": 2.389104056999713,
+      "ActualMarketRead": false,
+      "StopMode": "GracefulTermination",
+      "CommittedProbeWrites": 0
+    },
+    {
+      "Service": "Trading",
+      "Healthy": true,
+      "AuthenticatedReadSucceeded": true,
+      "Seconds": 2.6084569369995734,
+      "ActualMarketRead": false,
+      "StopMode": "GracefulTermination",
+      "CommittedProbeWrites": 0
+    }
+  ],
+  "RestoreAndStartupSeconds": 11.67290198199953,
+  "MaximumRecoverySeconds": 300,
+  "MaximumDataLossSeconds": 900,
+  "BackupManifestSha256": "71b3c307f956b25cf1bd328a19bdc18903218b5b6936972280440283391047f2",
+  "RestoreToolReport": {
+    "Accepted": true,
+    "BackupCapturedAtUtc": "2026-10-19T08:39:02.089695+00:00",
+    "RecoveryTimeUtc": "2026-10-19T08:39:04.601216+00:00",
+    "DataLossSeconds": 2.511521,
+    "RestoreDurationSeconds": 1.1516078479999123,
+    "MaximumDataLossSeconds": 900.0,
+    "MaximumRestoreDurationSeconds": 300.0,
+    "BackupManifestSha256": "71b3c307f956b25cf1bd328a19bdc18903218b5b6936972280440283391047f2",
+    "Scope": "Declared database and external content files only"
+  },
+  "ControlledCorruptCopyRejected": true,
+  "DamagedOriginalUnchanged": true,
+  "HealthySourceUnchanged": true,
+  "ControlledFaultOnly": true,
+  "CommittedCrashWrites": {
+    "Committed": 3,
+    "Recovered": 3
+  },
+  "FinancialOracleAccepted": true,
+  "GlobalLot2Certified": false
+}

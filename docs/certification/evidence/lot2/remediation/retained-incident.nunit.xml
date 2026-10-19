@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="RetainedIncidentValidation.dll" fullname="/workspace/scratch/b1dc752b6e9b/AlgoTrader/artifacts/lot2-validation/RetainedIncidentValidation.dll" testcasecount="3" result="Passed" start-time="2026-10-18T20:24:16.5324659Z" end-time="2026-10-18T20:24:17.3484795Z" duration="0.815986" total="3" passed="3" failed="0" inconclusive="0" skipped="0" warnings="0" asserts="12" random-seed="1102045525">
+  <command-line><![CDATA[/workspace/scratch/b1dc752b6e9b/AlgoTrader/artifacts/lot2-validation/ValidationRunner.dll artifacts/lot2-validation/RetainedIncidentValidation.dll --workers=0 --result=artifacts/lot2-validation/retained-incident.nunit.xml]]></command-line>
+  <filter />
+  <test-suite type="Assembly" id="1005" name="RetainedIncidentValidation.dll" fullname="/workspace/scratch/b1dc752b6e9b/AlgoTrader/artifacts/lot2-validation/RetainedIncidentValidation.dll" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-18T20:24:16.5324659Z" end-time="2026-10-18T20:24:17.3484795Z" duration="0.815986" total="3" passed="3" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="12">
+    <environment framework-version="3.14.0.0" clr-version="8.0.32" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/b1dc752b6e9b/AlgoTrader" machine-name="8f0ad6c5d5a6" user="root" user-domain="8f0ad6c5d5a6" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="NumberOfTestWorkers" value="0" />
+      <setting name="WorkDirectory" value="/workspace/scratch/b1dc752b6e9b/AlgoTrader" />
+    </settings>
+    <properties>
+      <property name="_PID" value="30" />
+      <property name="_APPDOMAIN" value="ValidationRunner" />
+    </properties>
+    <test-suite type="TestFixture" id="1000" name="RetainedIncidentValidation" fullname="RetainedIncidentValidation" classname="RetainedIncidentValidation" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-18T20:24:16.5365333Z" end-time="2026-10-18T20:24:17.3484543Z" duration="0.811921" total="3" passed="3" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="12">
+      <test-suite type="ParameterizedMethod" id="1004" name="InitializeAsync_RetainedPhysicalCorruption_RefusesAndPreservesFiles" fullname="RetainedIncidentValidation.InitializeAsync_RetainedPhysicalCorruption_RefusesAndPreservesFiles" classname="RetainedIncidentValidation" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-18T20:24:16.5388898Z" end-time="2026-10-18T20:24:17.3481896Z" duration="0.809300" total="3" passed="3" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="12">
+        <test-case id="1001" name="InitializeAsync_RetainedPhysicalCorruption_RefusesAndPreservesFiles(Macro)" fullname="RetainedIncidentValidation.InitializeAsync_RetainedPhysicalCorruption_RefusesAndPreservesFiles(Macro)" methodname="InitializeAsync_RetainedPhysicalCorruption_RefusesAndPreservesFiles" classname="RetainedIncidentValidation" runstate="Runnable" seed="435334923" result="Passed" start-time="2026-10-18T20:24:16.5391697Z" end-time="2026-10-18T20:24:16.6625630Z" duration="0.123481" asserts="4" />
+        <test-case id="1002" name="InitializeAsync_RetainedPhysicalCorruption_RefusesAndPreservesFiles(News)" fullname="RetainedIncidentValidation.InitializeAsync_RetainedPhysicalCorruption_RefusesAndPreservesFiles(News)" methodname="InitializeAsync_RetainedPhysicalCorruption_RefusesAndPreservesFiles" classname="RetainedIncidentValidation" runstate="Runnable" seed="1129298259" result="Passed" start-time="2026-10-18T20:24:16.6646672Z" end-time="2026-10-18T20:24:17.1085486Z" duration="0.443882" asserts="4" />
+        <test-case id="1003" name="InitializeAsync_RetainedPhysicalCorruption_RefusesAndPreservesFiles(Risk)" fullname="RetainedIncidentValidation.InitializeAsync_RetainedPhysicalCorruption_RefusesAndPreservesFiles(Risk)" methodname="InitializeAsync_RetainedPhysicalCorruption_RefusesAndPreservesFiles" classname="RetainedIncidentValidation" runstate="Runnable" seed="424067167" result="Passed" start-time="2026-10-18T20:24:17.1086390Z" end-time="2026-10-18T20:24:17.3471061Z" duration="0.238468" asserts="4" />
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

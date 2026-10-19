@@ -1,0 +1,8 @@
+test_actual_configuration_uses_a_distinct_filename (test_recovery_fixture_selection.RecoveryFixtureSelectionTests.test_actual_configuration_uses_a_distinct_filename) ... ok
+test_newer_actual_configuration_cannot_shadow_synthetic_fixture (test_recovery_fixture_selection.RecoveryFixtureSelectionTests.test_newer_actual_configuration_cannot_shadow_synthetic_fixture) ... ok
+test_reference_configuration_preserves_exact_database_inventory (test_recovery_fixture_selection.RecoveryFixtureSelectionTests.test_reference_configuration_preserves_exact_database_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

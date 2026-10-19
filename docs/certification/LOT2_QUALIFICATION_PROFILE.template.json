@@ -1,0 +1,88 @@
+{
+  "SchemaVersion": 1,
+  "Kind": "Operational",
+  "Scope": {
+    "From": "2015-01-01",
+    "To": "2026-10-18",
+    "UniverseId": "default",
+    "Instruments": [
+      "US-ETF-SPY",
+      "US-ETF-QQQ",
+      "US-ETF-VGK",
+      "US-ETF-EWJ",
+      "US-ETF-EWH",
+      "US-ETF-SHY",
+      "US-ETF-TLT",
+      "US-ETF-GLD"
+    ],
+    "Calendars": [
+      "US_ETF"
+    ],
+    "InstrumentCalendars": {
+      "US-ETF-SPY": "US_ETF",
+      "US-ETF-QQQ": "US_ETF",
+      "US-ETF-VGK": "US_ETF",
+      "US-ETF-EWJ": "US_ETF",
+      "US-ETF-EWH": "US_ETF",
+      "US-ETF-SHY": "US_ETF",
+      "US-ETF-TLT": "US_ETF",
+      "US-ETF-GLD": "US_ETF"
+    },
+    "TemporalMode": "HistoricalReconstruction"
+  },
+  "Review": null,
+  "Artifacts": {
+    "DBR-006": {
+      "Path": "operational/DBR-006.json",
+      "Sha256": null
+    },
+    "DBR-007": {
+      "Path": "operational/DBR-007.json",
+      "Sha256": null
+    },
+    "DBR-015": {
+      "Path": "operational/DBR-015.json",
+      "Sha256": null
+    },
+    "DBR-016": {
+      "Path": "operational/DBR-016.json",
+      "Sha256": null
+    },
+    "DBR-017": {
+      "Path": "operational/DBR-017.json",
+      "Sha256": null
+    },
+    "DBR-018": {
+      "Path": "operational/DBR-018.json",
+      "Sha256": null
+    },
+    "DBR-023": {
+      "Path": "operational/DBR-023.json",
+      "Sha256": null
+    },
+    "DBR-026": {
+      "Path": "operational/DBR-026.json",
+      "Sha256": null
+    },
+    "DBR-070": {
+      "Path": "operational/DBR-070.json",
+      "Sha256": null
+    },
+    "DBR-074": {
+      "Path": "operational/DBR-074.json",
+      "Sha256": null
+    }
+  },
+  "Evidence": {
+    "DBR-006": "DBR-006",
+    "DBR-007": "DBR-007",
+    "DBR-015": "DBR-015",
+    "DBR-016": "DBR-016",
+    "DBR-017": "DBR-017",
+    "DBR-018": "DBR-018",
+    "DBR-023": "DBR-023",
+    "DBR-026": "DBR-026",
+    "DBR-070": "DBR-070",
+    "DBR-074": "DBR-074"
+  }
+}

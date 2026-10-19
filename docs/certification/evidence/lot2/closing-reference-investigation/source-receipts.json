@@ -1,0 +1,298 @@
+{
+  "AuctionReceipts": [
+    {
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/auctions",
+      "Parameters": {
+        "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+        "start": "2016-01-01",
+        "end": "2026-10-17",
+        "feed": "sip",
+        "limit": 10000,
+        "sort": "asc"
+      },
+      "CapturedAtUtc": "2026-10-18T22:27:25.747104+00:00",
+      "Status": 200,
+      "Sha256": "bc6e119aaf0c9a1ca3cd7fa3e3f8c632e532466a33ca3386dc53169703d57d82"
+    },
+    {
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/auctions",
+      "Parameters": {
+        "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+        "start": "2016-01-01",
+        "end": "2026-10-17",
+        "feed": "sip",
+        "limit": 10000,
+        "sort": "asc",
+        "page_token": "QUFQTHwxNjg3NTI3MDAwMDg5NTk4ODM5fFB8QFF8MTg1LjU3"
+      },
+      "CapturedAtUtc": "2026-10-18T22:27:31.483040+00:00",
+      "Status": 200,
+      "Sha256": "f8b9bcc3df526fc1ec49774b94841943025f60f25aa6e8414e3c33c000c672c7"
+    },
+    {
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/auctions",
+      "Parameters": {
+        "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+        "start": "2016-01-01",
+        "end": "2026-10-17",
+        "feed": "sip",
+        "limit": 10000,
+        "sort": "asc",
+        "page_token": "RVdIfDE2Mjg4NjE0MDA0NDcxODYxNzZ8UHwgT3wyNS45NA=="
+      },
+      "CapturedAtUtc": "2026-10-18T22:27:36.327256+00:00",
+      "Status": 200,
+      "Sha256": "32c1a0d3ab60c1fde4ca4a5cd83c626d6e68e9e1dc250de028716ca057795b9f"
+    },
+    {
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/auctions",
+      "Parameters": {
+        "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+        "start": "2016-01-01",
+        "end": "2026-10-17",
+        "feed": "sip",
+        "limit": 10000,
+        "sort": "asc",
+        "page_token": "RVdIfDE3NjQ1OTk0MDAyODUwMTk2OTZ8UHwgT3wyMi4yMw=="
+      },
+      "CapturedAtUtc": "2026-10-18T22:27:42.558479+00:00",
+      "Status": 200,
+      "Sha256": "0552712a0188b64a36a04f597488144d1125106a07b5e604ef2f31e03571631d"
+    },
+    {
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/auctions",
+      "Parameters": {
+        "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+        "start": "2016-01-01",
+        "end": "2026-10-17",
+        "feed": "sip",
+        "limit": 10000,
+        "sort": "asc",
+        "page_token": "RVdKfDE2NjM2ODA2MDAwNDY2ODI4ODB8UHwgT3w1MS4zMg=="
+      },
+      "CapturedAtUtc": "2026-10-18T22:27:47.439350+00:00",
+      "Status": 200,
+      "Sha256": "94706ae6621e96f5c7b15bd58efcf8baa617f1c687c677c9aa5588570d9fb176"
+    },
+    {
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/auctions",
+      "Parameters": {
+        "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+        "start": "2016-01-01",
+        "end": "2026-10-17",
+        "feed": "sip",
+        "limit": 10000,
+        "sort": "asc",
+        "page_token": "R0xEfDE0NzY4ODM4MDA1OTgwMDAwMDB8UHwgT3wxMjEuMTE="
+      },
+      "CapturedAtUtc": "2026-10-18T22:27:52.307249+00:00",
+      "Status": 200,
+      "Sha256": "0615f7719786d039e76ce2c828f0a3f73e3567d025c0a2be42346e1da26bbe11"
+    },
+    {
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/auctions",
+      "Parameters": {
+        "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+        "start": "2016-01-01",
+        "end": "2026-10-17",
+        "feed": "sip",
+        "limit": 10000,
+        "sort": "asc",
+        "page_token": "R0xEfDE2OTEwNjk0MDAyMDQ1NTgzMzZ8UHwgT3wxNzkuNDQ="
+      },
+      "CapturedAtUtc": "2026-10-18T22:27:57.198929+00:00",
+      "Status": 200,
+      "Sha256": "4c4c584587b5a009a42ac21a336fee088980287b12de4cfe8f7b5bda7686fbf3"
+    },
+    {
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/auctions",
+      "Parameters": {
+        "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+        "start": "2016-01-01",
+        "end": "2026-10-17",
+        "feed": "sip",
+        "limit": 10000,
+        "sort": "asc",
+        "page_token": "UVFRfDE1MDExNjIyMDAzMzUwMDAwMDB8VHxAT1h8MTQ1Ljgy"
+      },
+      "CapturedAtUtc": "2026-10-18T22:28:02.016006+00:00",
+      "Status": 200,
+      "Sha256": "04773580999590f9b427fd4b0a97ae1f18c5a79670847763c897ac2969f69e5b"
+    },
+    {
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/auctions",
+      "Parameters": {
+        "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+        "start": "2016-01-01",
+        "end": "2026-10-17",
+        "feed": "sip",
+        "limit": 10000,
+        "sort": "asc",
+        "page_token": "UVFRfDE3MDU1ODgyMDAwMjA0MDQ1ODF8UHxAUXw0MTAuNTI="
+      },
+      "CapturedAtUtc": "2026-10-18T22:28:06.875326+00:00",
+      "Status": 200,
+      "Sha256": "faff1f66582a43161782c20d00e536d097c8e7022bb1e02c468e6cef12c71a18"
+    },
+    {
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/auctions",
+      "Parameters": {
+        "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+        "start": "2016-01-01",
+        "end": "2026-10-17",
+        "feed": "sip",
+        "limit": 10000,
+        "sort": "asc",
+        "page_token": "U0hZfDE2MTI1MzU0MDE2MTQwMDAwMDB8VHxAT1h8ODYuMzc="
+      },
+      "CapturedAtUtc": "2026-10-18T22:28:11.765255+00:00",
+      "Status": 200,
+      "Sha256": "55780664106f0806285b68d4a9b8bd574ffcef7403aeff4fad873cf5d26bd83e"
+    },
+    {
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/auctions",
+      "Parameters": {
+        "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+        "start": "2016-01-01",
+        "end": "2026-10-17",
+        "feed": "sip",
+        "limit": 10000,
+        "sort": "asc",
+        "page_token": "U1BZfDE0NTk1MTc0MDAxNjQwMDAwMDB8UHwgT3wyMDQuMzU="
+      },
+      "CapturedAtUtc": "2026-10-18T22:28:16.565695+00:00",
+      "Status": 200,
+      "Sha256": "d10ba46bc73726b54224af6029714d4007232d3cd8fe42d29b9430ddc68e31d5"
+    },
+    {
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/auctions",
+      "Parameters": {
+        "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+        "start": "2016-01-01",
+        "end": "2026-10-17",
+        "feed": "sip",
+        "limit": 10000,
+        "sort": "asc",
+        "page_token": "U1BZfDE2NDYxNDUwMDAzOTM0NDQzNTJ8UHwgT3w0MzUuMTI="
+      },
+      "CapturedAtUtc": "2026-10-18T22:28:21.536286+00:00",
+      "Status": 200,
+      "Sha256": "ff8c40d4fe5f8addf9bf35ea40fde50bbc2b7bcbe93747e0d09ab0ceb88902b7"
+    },
+    {
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/auctions",
+      "Parameters": {
+        "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+        "start": "2016-01-01",
+        "end": "2026-10-17",
+        "feed": "sip",
+        "limit": 10000,
+        "sort": "asc",
+        "page_token": "U1BZfDE3Njc4ODI2MDAyODQ3OTMwNzF8VHwgT0l8Njg4Ljc2"
+      },
+      "CapturedAtUtc": "2026-10-18T22:28:26.480010+00:00",
+      "Status": 200,
+      "Sha256": "5564791c2d3cabfbea1e4fde517d17f4f62e4cce423bf69b2a9f034b3a7d53ae"
+    },
+    {
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/auctions",
+      "Parameters": {
+        "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+        "start": "2016-01-01",
+        "end": "2026-10-17",
+        "feed": "sip",
+        "limit": 10000,
+        "sort": "asc",
+        "page_token": "VExUfDE2Mjk0NjYyMDA3OTAwMzkwNDB8UHxAUXwxNTAuNTg="
+      },
+      "CapturedAtUtc": "2026-10-18T22:28:31.516687+00:00",
+      "Status": 200,
+      "Sha256": "4c196f50e76369be1f2688c70d4b8e418cfd33b0893dea5aa4c281af23fb1328"
+    },
+    {
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/auctions",
+      "Parameters": {
+        "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+        "start": "2016-01-01",
+        "end": "2026-10-17",
+        "feed": "sip",
+        "limit": 10000,
+        "sort": "asc",
+        "page_token": "VkdLfDE0NjcyOTM0MDAxNDA2MDAwMDB8UHwgT3w0NS44Ng=="
+      },
+      "CapturedAtUtc": "2026-10-18T22:28:36.497641+00:00",
+      "Status": 200,
+      "Sha256": "d9585341b4b23ed21f8cd042d3cad23e5ee4b50a0635f4d236d81b7b8aeac30e"
+    },
+    {
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/auctions",
+      "Parameters": {
+        "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+        "start": "2016-01-01",
+        "end": "2026-10-17",
+        "feed": "sip",
+        "limit": 10000,
+        "sort": "asc",
+        "page_token": "VkdLfDE2OTc4MDg2MDAzNTEwODQ1NDR8UHwgT3w1Ni4yOQ=="
+      },
+      "CapturedAtUtc": "2026-10-18T22:28:41.451306+00:00",
+      "Status": 200,
+      "Sha256": "05e379df06c749a0caf7afb45b0bff3a63333c0484ce5646be48dfa1c8b24365"
+    },
+    {
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/auctions",
+      "Parameters": {
+        "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+        "start": "2016-01-01",
+        "end": "2026-10-17",
+        "feed": "sip",
+        "limit": 10000,
+        "sort": "asc",
+        "page_token": "WE9NfDE1NDY4NzE1MjY5MTk4MDAwMDB8TnwgT3w3MS4xNQ=="
+      },
+      "CapturedAtUtc": "2026-10-18T22:28:47.200606+00:00",
+      "Status": 200,
+      "Sha256": "8959d0f490ba0498a79901c7bb5977a1a5d4cdd1f11fbc49d4f8dc08cb2cc800"
+    },
+    {
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/auctions",
+      "Parameters": {
+        "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+        "start": "2016-01-01",
+        "end": "2026-10-17",
+        "feed": "sip",
+        "limit": 10000,
+        "sort": "asc",
+        "page_token": "WE9NfDE2OTEwNjk0MDAwMDY4MTQ5NzZ8UHwgUXwxMDUuODI="
+      },
+      "CapturedAtUtc": "2026-10-18T22:28:52.017192+00:00",
+      "Status": 200,
+      "Sha256": "6867a1e6bafea8d30c485eb090053442628e40ca2242d8c8be3da97017376ba2"
+    }
+  ],
+  "CalendarReceipt": {
+    "Endpoint": "https://paper-api.alpaca.markets/v2/calendar",
+    "Parameters": {
+      "start": "2016-01-01",
+      "end": "2026-10-16"
+    },
+    "Status": 200,
+    "Sha256": "7bfc9e6cd5745bfaa435940fb627c7ec41ab31e146d0e60c90ddf4823dfe3da0"
+  },
+  "PublisherReceipts": [
+    {
+      "Url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2016-20",
+      "Status": 200,
+      "CapturedAtUtc": "2026-10-18T22:37:50.564969+00:00",
+      "Sha256": "0a6ff2d5b5eea085bc92af99fdb135b750e7a37b8230eb96e36847d1cf6118b4",
+      "ContainsExpectedNotice": true
+    },
+    {
+      "Url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2017-175",
+      "Status": 200,
+      "CapturedAtUtc": "2026-10-18T22:37:56.917117+00:00",
+      "Sha256": "28d63309f5e255f51747f80267b665e6a6aef7d54890b575adef34509bc3909a",
+      "ContainsExpectedNotice": true
+    }
+  ]
+}

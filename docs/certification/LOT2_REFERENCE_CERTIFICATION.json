@@ -1,0 +1,78 @@
+{
+  "SchemaVersion": 1,
+  "CertificateId": "Lot2-HistoricalReconstruction-FixedBasket-CurrentVintage-v1",
+  "DecisionAuthority": "User explicitly delegated definition and execution of the certification on 2026-10-19",
+  "CertificateClass": "ScopedReferenceDeployment",
+  "Scope": {
+    "From": "2016-01-01",
+    "To": "2026-10-16",
+    "TemporalMode": "HistoricalReconstruction",
+    "UniverseType": "FixedExPostResearchBasket",
+    "Symbols": [
+      "AAPL",
+      "XOM",
+      "SPY",
+      "QQQ",
+      "VGK",
+      "EWJ",
+      "EWH",
+      "SHY",
+      "TLT",
+      "GLD"
+    ],
+    "Currency": "USD",
+    "BarSize": "1d",
+    "PriceRule": "twelvedata-yahoo-vendor-eod-raw-reconstruction-v1",
+    "AdjustmentConvention": "ReinvestGrossAtEventClose-v1",
+    "FactorKnowledge": "CaptureTimeOnly",
+    "Reinvestment": "Gross cash per pre-event share reinvested at ex-session close",
+    "Fees": 0,
+    "Taxes": 0,
+    "ForeignCurrencyCashAllowed": false
+  },
+  "Recovery": {
+    "Target": "Isolated Windows Server 2022 reference deployment with the retained actual market corpus",
+    "MaximumDataLossSeconds": 900,
+    "MaximumRecoveryIncludingStartupSeconds": 300,
+    "CommittedTransactionsLostAfterCrash": 0,
+    "RequiredServices": [
+      "Data",
+      "Analysis",
+      "Research",
+      "Trading"
+    ],
+    "InventoryPolicy": "Every database and external input actually created by this reference deployment is inventoried, backed up and verified",
+    "SqliteJournalMode": "WAL",
+    "StorageRequirement": "Local filesystem; one machine; no network filesystem"
+  },
+  "ReturnComparisonTolerance": {
+    "AbsoluteRatio": "0.0000000001",
+    "RelativeRatio": "0.0000000001"
+  },
+  "MandatoryChecks": [
+    "RetainedInputHashes",
+    "NativePriceAndCatalogReplay",
+    "UnchangedPrimaryPrices",
+    "ExactSessionInventory",
+    "IndependentCoreCalendarComparison",
+    "ProductionSplitAndGrossReturnArithmetic",
+    "IndependentPythonReturnOracle",
+    "CurrentFactorCaptureBinding",
+    "FutureKnowledgeRejected",
+    "FullReferenceDeploymentBackupRestore",
+    "ActualBusinessApiRestart",
+    "NativeInputsUnchanged",
+    "MeasuredRecoveryBudgets",
+    "CorruptCopyRejectedOriginalPreserved"
+  ],
+  "ExplicitExclusions": [
+    "Full global 44-requirement Lot 2 certification is not implied by this scoped certificate",
+    "Historical index constituents, market-wide survivorship-free inference and assets outside the fixed sample",
+    "Strict historical-as-known availability of the current Yahoo captures or adjustment factors",
+    "Issuer-complete or original-exchange-publication completeness beyond retained vendor/reference captures",
+    "Recovery of the user's unobserved local Windows installation",
+    "Root-cause attribution of the earlier physical corruption incident",
+    "Linux rollback-journal corruption reproduced during this campaign remains unresolved; only the explicitly configured WAL reference deployment is in this certificate scope"
+  ],
+  "GlobalLot2Certified": false
+}

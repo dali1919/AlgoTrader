@@ -1,0 +1,55 @@
+{
+  "SchemaVersion": 1,
+  "Kind": "AnnouncedScheduleWithExceptionalClosureReference",
+  "CapturedAtUtc": "2026-10-18T19:27:44.002834+00:00",
+  "Sources": [
+    {
+      "Publisher": "Intercontinental Exchange / NYSE",
+      "Url": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx",
+      "PublishedDate": "2024-11-08",
+      "Scope": "2025 scheduled holidays and early closes"
+    },
+    {
+      "Publisher": "NYSE",
+      "Url": "https://www.nyse.com/trade/hours-calendars",
+      "Scope": "Core equities session 09:30 to 16:00 Eastern"
+    },
+    {
+      "Publisher": "NIST",
+      "Url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst",
+      "Scope": "US DST: second Sunday in March, first Sunday in November"
+    },
+    {
+      "Publisher": "Intercontinental Exchange / NYSE",
+      "Url": "https://ir.theice.com/press/news-details/2024/The-New-York-Stock-Exchange-Will-Close-Markets-on-January-9-to-Honor-the-Passing-of-Former-President-Jimmy-Carter-on-National-Day-of-Mourning/default.aspx",
+      "PublishedDate": "2024-12-30",
+      "Scope": "Additional full closure on 2025-01-09; supersedes annual announced schedule for this session"
+    }
+  ],
+  "CalendarId": "NYSE_CORE",
+  "TimeZoneId": "America/New_York",
+  "Year": 2025,
+  "Holidays": {
+    "2025-01-01": "New Year",
+    "2025-01-09": "National day of mourning",
+    "2025-01-20": "MLK",
+    "2025-02-17": "Washington Birthday",
+    "2025-04-18": "Good Friday",
+    "2025-05-26": "Memorial Day",
+    "2025-06-19": "Juneteenth",
+    "2025-07-04": "Independence Day",
+    "2025-09-01": "Labor Day",
+    "2025-11-27": "Thanksgiving",
+    "2025-12-25": "Christmas"
+  },
+  "EarlyCloses": {
+    "2025-07-03": "13:00",
+    "2025-11-28": "13:00",
+    "2025-12-24": "13:00"
+  },
+  "RegularOpen": "09:30",
+  "RegularClose": "16:00",
+  "DstStart": "2025-03-09",
+  "DstEnd": "2025-11-02",
+  "Limits": "Derived publisher fact summary, not an original HTTP capture. Annual schedule plus the separately published January 9 closure. No claim of exhaustive intraday halts or historical observation before capture."
+}

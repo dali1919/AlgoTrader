@@ -1,0 +1,181 @@
+{
+  "ReleaseEligible": false,
+  "ArchiveLibraryFileId": "libfile_7caf0bb7af40819190bb61960ecb8c94",
+  "ArchiveSha256": "89225c69c72cdaf54fa8d3c8d5b3832e057cf05255b148c70a4e094535f7bf33",
+  "NormalizedRows": 54261,
+  "Failures": [],
+  "Discrepancies": {
+    "AAPL": 32,
+    "XOM": 5,
+    "SPY": 585,
+    "QQQ": 17,
+    "VGK": 71,
+    "EWJ": 80,
+    "EWH": 16,
+    "SHY": 3,
+    "TLT": 26,
+    "GLD": 98
+  },
+  "ClosingDefinitionsComparable": false,
+  "Captures": [
+    {
+      "Request": {
+        "Endpoint": "https://api.twelvedata.com/time_series",
+        "Parameters": {
+          "symbol": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY",
+          "interval": "1day",
+          "start_date": "2016-01-01",
+          "end_date": "2026-10-17",
+          "outputsize": 5000,
+          "adjust": "none"
+        }
+      },
+      "CapturedAtUtc": "2026-10-18T21:35:38.814817+00:00",
+      "Sha256": "6f7069485f0e13607718a54bb5b94793002b62e6ede459b2e886d592c52ef9c0",
+      "File": "TwelveData-0.json"
+    },
+    {
+      "Request": {
+        "Endpoint": "https://api.twelvedata.com/time_series",
+        "Parameters": {
+          "symbol": "TLT,GLD",
+          "interval": "1day",
+          "start_date": "2016-01-01",
+          "end_date": "2026-10-17",
+          "outputsize": 5000,
+          "adjust": "none"
+        }
+      },
+      "CapturedAtUtc": "2026-10-18T21:36:45.016586+00:00",
+      "Sha256": "6830b31929c28cac73982dc0f6afdd39a6902151ed77695f6152ea4c01e04916",
+      "File": "TwelveData-8.json"
+    },
+    {
+      "Request": {
+        "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+        "Parameters": {
+          "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+          "timeframe": "1Day",
+          "start": "2016-01-01T00:00:00Z",
+          "end": "2026-10-17T00:00:00Z",
+          "limit": 10000,
+          "adjustment": "raw",
+          "feed": "sip",
+          "sort": "asc"
+        }
+      },
+      "CapturedAtUtc": "2026-10-18T21:36:51.379558+00:00",
+      "Sha256": "921af882acf43b94c2e9df4c42c74bbc3a172d44dd4f2afb5254ba0ecdeda3de",
+      "File": "Alpaca-0.json"
+    },
+    {
+      "Request": {
+        "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+        "Parameters": {
+          "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+          "timeframe": "1Day",
+          "start": "2016-01-01T00:00:00Z",
+          "end": "2026-10-17T00:00:00Z",
+          "limit": 10000,
+          "adjustment": "raw",
+          "feed": "sip",
+          "sort": "asc",
+          "page_token": "R0xEfER8MTY4NDk4NzIwMDAwMDAwMDAwMA=="
+        }
+      },
+      "CapturedAtUtc": "2026-10-18T21:36:56.756247+00:00",
+      "Sha256": "3db4933719b0367317d0da41c11dd5cc4c6297e9fda053d14b5e0a8998169ffd",
+      "File": "Alpaca-1.json"
+    },
+    {
+      "Request": {
+        "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+        "Parameters": {
+          "symbols": "AAPL,XOM,SPY,QQQ,VGK,EWJ,EWH,SHY,TLT,GLD",
+          "timeframe": "1Day",
+          "start": "2016-01-01T00:00:00Z",
+          "end": "2026-10-17T00:00:00Z",
+          "limit": 10000,
+          "adjustment": "raw",
+          "feed": "sip",
+          "sort": "asc",
+          "page_token": "VExUfER8MTU3ODM3MzIwMDAwMDAwMDAwMA=="
+        }
+      },
+      "CapturedAtUtc": "2026-10-18T21:37:03.353670+00:00",
+      "Sha256": "741766d852894b9d431b3b4b4b4222d4da908875d2609a6f3cf5021c63421008",
+      "File": "Alpaca-2.json"
+    }
+  ],
+  "NormalizedHashes": {
+    "TwelveData-XOM.json": "7db40e7ce3ae14d98e6e9bfa07c73451b3bea5520b57398b80257506362ce159",
+    "Alpaca-VGK.json": "0fab5e15c216a857db7767fd1f21812e70f20a55a2393bf9b1939b993971d3da",
+    "TwelveData-AAPL.json": "3a2feb208e87805ca21eb70f9cef2970b8fff4d03200fbf6107b49b104ac3219",
+    "TwelveData-VGK.json": "3773d3e6600dc8ebf43427b5ccd43bfd782687e2924f71f1fcff66bac4aba155",
+    "Alpaca-SHY.json": "756b7a0aff36c8063e1cfd7c4c4f780ceb63acfc25aeee602af9a0f0df6b793f",
+    "Alpaca-AAPL.json": "6b880617042d988c114bfb7a54a8e560ed72c38da1a3df8aa2350b97cab8d8c0",
+    "TwelveData-GLD.json": "ecf76a72f220be6eac7828c7a68650abf6cfad00326e1514efbfa7b118bda490",
+    "TwelveData-QQQ.json": "9723cefa8c02a3f7ee86f1839fc645825c3e88d15fa049f3cb61a60df76120dd",
+    "Alpaca-SPY.json": "8ec94a8ba21076ae4f58d43b32d1c7bafc45a5077b9a360999f6a5adaaeceb55",
+    "TwelveData-EWH.json": "0f6ccf59d0990dd976707ef440912cdeb7c20408ec6135eb0b836bc29f284156",
+    "TwelveData-EWJ.json": "826d3a17815005698a1282adf2d07a0f9be15f9f4eea5016402030b49654ff6d",
+    "Alpaca-EWH.json": "7188f3d969f59ae524057ed31d20cb7e11ccdaef160f8fbced7b1f4735c192b0",
+    "Alpaca-TLT.json": "eb5d5ef069f7e929b6f8516bf57566fd308b3de8763734ba8e428a695f0b0e71",
+    "TwelveData-SHY.json": "4edd12cf6be6348f537762da870c430941dd0ded32e01017f460534e57a8bb66",
+    "TwelveData-TLT.json": "a126bf3e7a08155207fd3385631b0ac91a49e3332d130449e8c88015109be61d",
+    "Alpaca-XOM.json": "e55be8410b33481886e304c76335d3ccfdbc242e0b7c6bba8f4fa02cbb211223",
+    "Alpaca-GLD.json": "a39aeed09625f42652ed7193659a0aab2702d8e9b52ebbe311cf29ecc2a83d79",
+    "Alpaca-EWJ.json": "329a4635c92838e4562334d2d12d6b7419f8e58dd9868097299b92b502050d1c",
+    "TwelveData-SPY.json": "af92bb704925abe2ed3ba79c3ce1c929860bbc8774cee01a0ee2d30a1ae1d395",
+    "Alpaca-QQQ.json": "a1ceff4421c593c72a70e4055b99340b797e051aa328c6ac0677d1fcb3ec0eb9"
+  },
+  "NativeReplay": {
+    "ReleaseEligible": false,
+    "Kind": "ActualRetainedCorpusNativeIngestion",
+    "StartedAtUtc": "2026-10-19T06:21:38.5148854+00:00",
+    "FinishedAtUtc": "2026-10-19T06:21:49.4684012+00:00",
+    "Seconds": 10.9535127,
+    "NativeRows": 54260,
+    "CanonicalRows": 27130,
+    "IndependentPairs": 27130,
+    "QuarantinedClosedSessionRows": 1,
+    "RepeatedProcessedRows": 0,
+    "PrimaryCalls": 2,
+    "IndependentCalls": 2,
+    "AcquisitionCoverage": "complete",
+    "FinancialSelectionRejected": true,
+    "Counts": {
+      "TwelveData:AAPL": 2713,
+      "Alpaca:AAPL": 2713,
+      "TwelveData:XOM": 2713,
+      "Alpaca:XOM": 2713,
+      "TwelveData:SPY": 2713,
+      "Alpaca:SPY": 2713,
+      "TwelveData:QQQ": 2713,
+      "Alpaca:QQQ": 2713,
+      "TwelveData:VGK": 2713,
+      "Alpaca:VGK": 2713,
+      "TwelveData:EWJ": 2713,
+      "Alpaca:EWJ": 2713,
+      "TwelveData:EWH": 2713,
+      "Alpaca:EWH": 2713,
+      "TwelveData:SHY": 2713,
+      "Alpaca:SHY": 2713,
+      "TwelveData:TLT": 2713,
+      "Alpaca:TLT": 2713,
+      "TwelveData:GLD": 2713,
+      "Alpaca:GLD": 2713
+    },
+    "FirstRunErrors": []
+  },
+  "MarketOnlyRestore": {
+    "ReleaseEligible": false,
+    "Scope": "Linux market-only diagnostic restore, not full deployed inventory, Windows qualification or approved production RPO/RTO",
+    "Seconds": 0.05322516699970947,
+    "InspectionMatched": true,
+    "Tables": 17,
+    "SourceSha256": "2f94be0d6b5e77f71974019b2deb5ca49cb26636782a1960409464e49a09b547",
+    "RestoredSha256": "5e43cd7890433a5cc831b46e4efb9b975897059a7f612a8fe1042dfd864f2d48"
+  },
+  "Limits": "Original daily and auction captures recovered. Later minute/snapshot captures remain absent. Native replay validates acquisition only. Two derived weekend calendar rows outside the reviewed scope support the current-clock harness, not independent calendar qualification."
+}

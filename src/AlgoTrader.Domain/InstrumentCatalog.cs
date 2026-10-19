@@ -5,6 +5,10 @@ public static class InstrumentCatalog
     public static void Validate(InstrumentCatalogSnapshot snapshot)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
+        if (snapshot.ReferenceSources is not null)
+        {
+            ReferenceSourceIntegrity.Validate(snapshot.ReferenceSources);
+        }
         Require(ValidText(snapshot.Id, 128), "Invalid catalog version ID.");
         Require(snapshot.Instruments is { Length: > 0 and <= 500 }
             && snapshot.ResearchAssets is { Length: > 0 and <= 500 }
@@ -23,6 +27,8 @@ public static class InstrumentCatalog
                 && ValidText(instrument.AssetClass, 64) && ValidText(instrument.TradingCalendarId, 128)
                 && instrument.Currency is { Length: 3 }
                 && instrument.Currency.All(character => character is >= 'A' and <= 'Z'), "Invalid instrument metadata.");
+            Require(instrument.TradableUntil is null || instrument.TradableFrom is not null
+                && instrument.TradableUntil > instrument.TradableFrom, "Invalid instrument tradable lifetime.");
             try
             {
                 _ = TimeZoneInfo.FindSystemTimeZoneById(instrument.TimeZoneId);
@@ -83,6 +89,10 @@ public static class InstrumentCatalog
             && Equal(item.Provider, provider) && Includes(item.ValidFrom, item.ValidTo, date))
             ?? throw new InvalidOperationException("No provider mapping exists at this date.");
         var instrument = snapshot.Instruments.Single(item => Equal(item.Id, binding.InstrumentId));
+        if (!IsTradable(instrument, date))
+        {
+            throw new InvalidOperationException("Instrument is outside its declared tradable lifetime at this date.");
+        }
         return new(researchAssetId, instrument, mapping.ProviderSymbol, binding.IsProxy, binding.Rationale, snapshot.Id);
     }
 
@@ -91,6 +101,7 @@ public static class InstrumentCatalog
         Validate(snapshot);
         return snapshot with
         {
+            ReferenceSources = ReferenceSourceIntegrity.Canonicalize(snapshot.ReferenceSources),
             Instruments = snapshot.Instruments.OrderBy(item => item.Id, StringComparer.Ordinal).ToArray(),
             ResearchAssets = snapshot.ResearchAssets.OrderBy(item => item.Id, StringComparer.Ordinal).ToArray(),
             ProviderMappings = snapshot.ProviderMappings.OrderBy(item => item.InstrumentId, StringComparer.Ordinal)
@@ -100,6 +111,11 @@ public static class InstrumentCatalog
                 .ThenBy(item => item.ResearchAssetId, StringComparer.Ordinal).ThenBy(item => item.ValidFrom).ToArray()
         };
     }
+
+    // The end is exclusive, matching mapping and membership periods. Missing bounds retain legacy behavior.
+    public static bool IsTradable(InstrumentDefinition instrument, DateOnly date) =>
+        (instrument.TradableFrom is null || date >= instrument.TradableFrom)
+        && (instrument.TradableUntil is null || date < instrument.TradableUntil);
 
     public static bool Includes(DateOnly from, DateOnly? to, DateOnly date) => from <= date && (to is null || date < to);
 

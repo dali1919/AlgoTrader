@@ -1,0 +1,30 @@
+FF
+======================================================================
+FAIL: test_query_parameters_are_appended_without_changing_existing_publisher_id (test_provider_transport.ProviderTransportTests.test_query_parameters_are_appended_without_changing_existing_publisher_id) (endpoint='https://publisher.test/news?id=notice', parameters={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_provider_transport.py", line 17, in test_query_parameters_are_appended_without_changing_existing_publisher_id
+    self.assertEqual(opening.call_args.args[0].full_url,expected)
+AssertionError: 'https://publisher.test/news?id=notice?' != 'https://publisher.test/news?id=notice'
+- https://publisher.test/news?id=notice?
+?                                      -
++ https://publisher.test/news?id=notice
+
+
+======================================================================
+FAIL: test_query_parameters_are_appended_without_changing_existing_publisher_id (test_provider_transport.ProviderTransportTests.test_query_parameters_are_appended_without_changing_existing_publisher_id) (endpoint='https://publisher.test/news?id=notice', parameters={'format': 'raw'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_provider_transport.py", line 17, in test_query_parameters_are_appended_without_changing_existing_publisher_id
+    self.assertEqual(opening.call_args.args[0].full_url,expected)
+AssertionError: 'https://publisher.test/news?id=notice?format=raw' != 'https://publisher.test/news?id=notice&format=raw'
+- https://publisher.test/news?id=notice?format=raw
+?                                      ^
++ https://publisher.test/news?id=notice&format=raw
+?                                      ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=2)

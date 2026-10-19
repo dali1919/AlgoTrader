@@ -1,5 +1,7 @@
 # Data QA follow-up: DV01–DV06
 
+> Qualification update (19 October 2026): [Lot 1/Lot 2 status](certification/README.md) records the later accepted fixed-basket price/return and Windows WAL reference-recovery campaign. Earlier local-run limitations and open recovery statements below describe their original execution. They do not negate that scoped certificate. The earlier corruption root cause remains unresolved; originals and global qualification limits are preserved.
+
 Source campaign: 16 October 2026, merged PR #27, baseline
 `9f8d97965f79a860e155a6dacdabd9ab96d8b9c4`.
 

@@ -1,6 +1,6 @@
 # Current architecture and data model
 
-Baseline: PR #20 commit `8e2d37919f5ef17489b7a9656d25dd2c55a6ee83`, audited on 14 October 2026. Subsequent A01/A02 corrections on the same PR are documented in [ADR 0008](adr/0008-risk-market-routing-and-revision-aware-research.md). See [the audit](ARCHITECTURE_AUDIT_2026-10-14.md) for baseline evidence and remaining limitations.
+Current implementation includes the selected persistence owners, revision-aware research, manual aggregation and market/recovery increments documented in the ADRs. The [14 October audit](ARCHITECTURE_AUDIT_2026-10-14.md) is a dated baseline; [certification status](certification/README.md) records the accepted Lot 1/Lot 2 scope and evidence.
 
 ## System shape
 
@@ -60,7 +60,7 @@ flowchart TB
   X --> L["Research and industrial databases"]
 ```
 
-This is a responsibility overview. Some ingestion/research paths directly instantiate adapters. Shared startup registers and initializes all database scopes even in a specialized API; API route isolation does not establish data-access or failure isolation.
+This is a responsibility overview. Selected storage ports and adapter composition are described in ADRs 0010–0017. Shared startup initializes the selected scopes; API route isolation does not establish data-access or failure isolation.
 
 Typical verified analysis: an explicit temporal context identifies native versions and configuration; sources are checksum/availability verified; inputs are frozen; the specialist produces a typed result; immutable contracts/results are stored in its own scope. Cross-domain readers reject conflicting hashes. PR #21 implements manual verified aggregation with immutable specialist outputs, retained scoring policy and a distinct aggregation database (ADR 0009).
 
@@ -72,10 +72,11 @@ Typical verified analysis: an explicit temporal context identifies native versio
 | equity.db | SEC filing/fact versions, retained documents and Equity contexts/results | Official filing research; not complete worldwide coverage/valuation |
 | news.db | GDELT/Common Crawl provenance, events/article references, documentary text, News contexts/results/cache | Metadata/events are distinct from full articles |
 | risk.db | instrument/catalog/calendar versions, canonical market writes/revisions, native market reads, Risk features/results | Shared AdoMarketBarRepository now uses the configured Risk connection |
+| aggregation.db | Manual verified aggregation, immutable specialist input lineage, scoring policy and results | Dedicated aggregation store; financial model quality remains separately unqualified |
 | configured Research:DatabasePath | shared budget/reservations/quota/cache; historical projections and strategy settings/state | Not exclusively a budget database |
 | algtrader-industrial.db | EF order/execution metadata, outbox, prediction/dataset/evidence/platform stores and retained legacy history | Market versions are transferred additively to Risk; new market writes belong to Risk |
 
-Four specialist files do not replace all platform files. Concrete paths are configurable. Market writes and native Risk reads now share risk.db. Startup transfers missing legacy market versions/proofs without changing their recorded times or overwriting existing Risk projections. Projection-only legacy rows do not gain invented historical availability.
+The original four specialist files and the aggregation store do not replace all platform files. Concrete paths are configurable. Market writes and native Risk reads now share risk.db. Startup transfers missing legacy market versions/proofs without changing their recorded times or overwriting existing Risk projections. Projection-only legacy rows do not gain invented historical availability.
 
 ## Document model and full text
 
@@ -90,12 +91,11 @@ Default storage limits: 128 MiB stored, 512 MiB decoded, 64 MiB materialized. La
 - Native contexts distinguish StrictObservedAsOf from HistoricalReconstruction. Version/hash/scope/availability/observed-time checks exist on verified specialist paths.
 - Append-only market revisions coexist with a mutable current projection. Stored discovery now selects/fixes native revisions, defaults to StrictObservedAsOf for market inputs and requires explicit HistoricalReconstruction for later-ingested backfills. The snapshot's IDs/hashes/times/provider policy are persisted and hashed; other legacy input families retain their separate temporal limitations.
 - Deterministic Macro/Equity and quantitative Risk agents are current implementations. News defaults to an offline lexical evidence model; paid/model implementations are substitutable and quota-controlled where registered.
-- Aggregation is a contract/module placeholder. No autonomous broker execution or proven alpha is delivered.
+- Manual verified aggregation is implemented with immutable specialist output lineage and a retained scoring policy (ADR 0009). No autonomous broker execution or proven alpha is delivered.
 - Chronological folds, embargo and integrity checks improve research discipline but do not erase source-selection leakage.
 
 ## Verification and next work
 
-The reviewed code has five passing GitHub workflows, Release/Debug builds, 563 discovered NUnit tests, additional architecture/smoke checks, and real startup/restart of all four APIs. Coverage is 89.1% global and 88.1% changed. These figures apply to the reviewed commit; no load/HA/restore certification is inferred.
+The accepted Lot 2 source passed six workflows, 1,157 NUnit cases and 157 Python tests; global C# coverage was 91.7% and changed-source coverage 97.5%. Windows reference-deployment recovery, API restart and native rereads are certified for the exact retained market corpus. Nonmarket stores start empty. See [current qualification evidence and exclusions](certification/README.md); these results do not establish load/HA qualification or recovery of other deployments.
 
 Market ownership and revision-aware discovery were corrected in PR #20; PR #21 implements aggregation. A06 now starts with injectable market/research/prediction/strategy ports (ADR 0010). ADR 0011 completes Data.Runtime transaction-oriented storage extraction. ADR 0012 makes document endpoint aliases and keyed archive/collection startup respect selected owners, defers database IO until startup, and moves legacy migration/EF bootstrap into SQLite adapters. ADR 0013 decouples order HTTP contracts and operational quota reporting from concrete adapters while preserving order/outbox transactions. ADR 0014 adds provider-independent federation/composition, SEC persistence contracts, coherent Trading backend selection and provider-free endpoint dependency graphs. Remaining work includes profile-specific initialization/migration ownership, operational access/recovery and bounded document IO. Provider selection remains explicit in composition rather than an automatic whole-platform switch. See [audit](ARCHITECTURE_AUDIT_2026-10-14.md), [Clean Architecture](CLEAN_ARCHITECTURE.md), [operations](OPERATIONS.md), [host/API structure](HOST_MVC_STRUCTURE.md) and ADRs [0006](adr/0006-specialist-persistence.md)/[0007](adr/0007-business-applications.md).
-

@@ -1,0 +1,30 @@
+test_active_scope_keeps_all_twenty_provider_instrument_pairs_and_full_window (test_certification_providers.CertificationProviderTests.test_active_scope_keeps_all_twenty_provider_instrument_pairs_and_full_window) ... ok
+test_active_scope_uses_ten_provider_compatible_stocks_and_etfs_from_2016 (test_certification_providers.CertificationProviderTests.test_active_scope_uses_ten_provider_compatible_stocks_and_etfs_from_2016) ... ok
+test_before_2016_independent_daily_reference_remains_an_explicit_gap (test_certification_providers.CertificationProviderTests.test_before_2016_independent_daily_reference_remains_an_explicit_gap) ... ok
+test_credential_environment_overrides_file_and_never_enters_plan (test_certification_providers.CertificationProviderTests.test_credential_environment_overrides_file_and_never_enters_plan) ... ok
+test_daily_pair_excludes_weekly_and_alpaca_before_2016 (test_certification_providers.CertificationProviderTests.test_daily_pair_excludes_weekly_and_alpaca_before_2016) ... ok
+test_exact_ten_instruments_and_since_2000_scope_are_planned (test_certification_providers.CertificationProviderTests.test_exact_ten_instruments_and_since_2000_scope_are_planned) ... ok
+test_future_scope_and_duplicate_inventory_are_rejected (test_certification_providers.CertificationProviderTests.test_future_scope_and_duplicate_inventory_are_rejected) ... ok
+test_generated_profile_retains_scope_limits_and_all_ten_evidence_requirements (test_certification_providers.CertificationProviderTests.test_generated_profile_retains_scope_limits_and_all_ten_evidence_requirements) ... ERROR
+test_http_200_provider_error_is_not_success (test_certification_providers.CertificationProviderTests.test_http_200_provider_error_is_not_success) ... ok
+test_incompatible_feed_or_adjustment_policy_is_rejected (test_certification_providers.CertificationProviderTests.test_incompatible_feed_or_adjustment_policy_is_rejected) ... ok
+test_malformed_provider_shape_is_a_failed_probe (test_certification_providers.CertificationProviderTests.test_malformed_provider_shape_is_a_failed_probe) ... ok
+test_missing_bonds_and_delisted_prices_are_explicit_not_proxies (test_certification_providers.CertificationProviderTests.test_missing_bonds_and_delisted_prices_are_explicit_not_proxies) ... ok
+test_missing_credentials_make_no_network_call (test_certification_providers.CertificationProviderTests.test_missing_credentials_make_no_network_call) ... ok
+test_probe_redacts_echoed_credentials_and_preserves_payload_hash (test_certification_providers.CertificationProviderTests.test_probe_redacts_echoed_credentials_and_preserves_payload_hash) ... ok
+test_success_requires_nonempty_data_and_partial_probe_never_certifies_scope (test_certification_providers.CertificationProviderTests.test_success_requires_nonempty_data_and_partial_probe_never_certifies_scope) ... ok
+test_twelve_data_requests_are_bounded_below_5000_daily_rows (test_certification_providers.CertificationProviderTests.test_twelve_data_requests_are_bounded_below_5000_daily_rows) ... ok
+
+======================================================================
+ERROR: test_generated_profile_retains_scope_limits_and_all_ten_evidence_requirements (test_certification_providers.CertificationProviderTests.test_generated_profile_retains_scope_limits_and_all_ten_evidence_requirements)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_certification_providers.py", line 129, in test_generated_profile_retains_scope_limits_and_all_ten_evidence_requirements
+    self.assertEqual(profile['ScopeLimits'], self.configuration['ScopeLimits'])
+                     ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'ScopeLimits'
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.007s
+
+FAILED (errors=1)

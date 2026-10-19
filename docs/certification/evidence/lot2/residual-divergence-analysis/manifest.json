@@ -1,0 +1,88 @@
+{
+  "Files": {
+    "docs/certification/evidence/lot2/residual-divergence-analysis/LiveNativeReplay.cs.txt": {
+      "Sha256": "02df017252cfb4030636029173a1bf38f2b52bac7f228ab9415045fb488aea2c",
+      "Bytes": 8836
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/NativeReplayHistoryProvider.cs.txt": {
+      "Sha256": "47b6403ccf72db9207dc4f402cfcfc4e2636e8d536559489c749b4243f6fbc08",
+      "Bytes": 1847
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/apple-2020-split.receipt.json": {
+      "Sha256": "e1487e560ad05e3ef50d2406e4c1b28287c46c677e6279c1e68247ed3799efbd",
+      "Bytes": 280
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/capture-clock-red.log": {
+      "Sha256": "910422fea0ac2b8789b512ad4112308aecef8b5bcb262077ce6ab5b4290c419b",
+      "Bytes": 2288
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/close-reference-audit.json": {
+      "Sha256": "eb634d56f0609818e0af7c86ac8c085c9246de45bf0138ffd9c2ae8936a2da22",
+      "Bytes": 1194693
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/compile.rsp.txt": {
+      "Sha256": "41f806d932d4f08590d94393ccf55d3e932ee98a00a22e6b9bf955491a6f1ada",
+      "Bytes": 37593
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/independent-collection-baseline-red.log": {
+      "Sha256": "01ff009b244449d2ca87bcffd9f07c10565a2bdc554f5c0fb5a2fa2761b054a9",
+      "Bytes": 6783
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/independent-collection-targeted.log": {
+      "Sha256": "72d8a9b922f967f9339e3edd91dd225da4c7713f26b2d935e7f30c204ad7fb12",
+      "Bytes": 437
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/native-calendar.receipt.json": {
+      "Sha256": "c7aedbd7084af00b6e91a2e6e0a1db8e1a78197a7d5360fdd446a207f923fe8e",
+      "Bytes": 274
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/native-independent-replay.log": {
+      "Sha256": "66c33551f3942678501657a69da641241a7b1aa5a91139cfb464578a515ab139",
+      "Bytes": 1045
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/native-replay-report.json": {
+      "Sha256": "d43e7f063d2c6a497fd338a960f1f460f1009faab6c786e11431663d3d25a52d",
+      "Bytes": 1044
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/nyse-taq-participant-codes.receipt.json": {
+      "Sha256": "2b9442213066c10eb5bbb854a19821323d328eab37cf9c73083fa4ec9eef9aad",
+      "Bytes": 240
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/residual-certification-final.log": {
+      "Sha256": "b58f9b6d3527302851572d2eb0bd3ac0d8f406b657d9124c36a4adbdca8465a9",
+      "Bytes": 558
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/residual-format-check.log": {
+      "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "Bytes": 0
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/residual-integration.log": {
+      "Sha256": "25a1643694945646fee383a575fa37a44384a9921efe479526723bde98314741",
+      "Bytes": 383932
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/residual-minute-audit.json": {
+      "Sha256": "989b3665588e5df3eb999f0197799334ab801d5910e9c7edb87aeb17b5178297",
+      "Bytes": 17760
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/residual-python-final.log": {
+      "Sha256": "76420859c6b64fe616eb87db9d5368a5458c9ed03fb068dc98a442cf40dbc6f5",
+      "Bytes": 220
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/residual-solution-release-final.log": {
+      "Sha256": "c38d74210f6e007395e04c07494ccab6cb837304cbf133e2ca85aa3f79f890fd",
+      "Bytes": 10097
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/residual-unit-final.log": {
+      "Sha256": "f8aea1f60590f0fec6a92bd59a1174a44a7000aa4331453c0ce7091245f5600f",
+      "Bytes": 498
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/supplemental-snapshot-audit.json": {
+      "Sha256": "dc644e89b984d2e35431cfbe1fb4e0e2e5431d6e6acede1c95debe1647e19894",
+      "Bytes": 5285
+    },
+    "docs/certification/evidence/lot2/residual-divergence-analysis/validation-summary.json": {
+      "Sha256": "c0340dc07fe149be9be50cf62afebf458778c0f20ecbc4c4e01bfa073b8a68d3",
+      "Bytes": 454
+    }
+  }
+}

@@ -21,6 +21,7 @@ public sealed class SqliteTradingCalendarStore(string connectionString) : ITradi
         TradingCalendarIntegrity.Validate(snapshot);
         var canonical = snapshot with
         {
+            ReferenceSources = ReferenceSourceIntegrity.Canonicalize(snapshot.ReferenceSources),
             Days = snapshot.Days.OrderBy(day => day.Date).Select(day => day with
             {
                 OpenUtc = day.OpenUtc?.ToUniversalTime(),

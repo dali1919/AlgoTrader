@@ -1,0 +1,16 @@
+F
+======================================================================
+FAIL: test_memberships_use_each_original_publication_not_the_later_compilation_date (scripts.tests.test_lot2_qualification.Lot2QualificationTests.test_memberships_use_each_original_publication_not_the_later_compilation_date)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_qualification.py", line 256, in test_memberships_use_each_original_publication_not_the_later_compilation_date
+    self.assertEqual(self.result("DBR-007")["Status"], "VerifiedForScope")
+AssertionError: 'Failed' != 'VerifiedForScope'
+- Failed
++ VerifiedForScope
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

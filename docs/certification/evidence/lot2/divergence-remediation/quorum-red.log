@@ -1,0 +1,95 @@
+Test run for /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/bin/Release/net8.0/AlgoTrader.Tests.DataCertification.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Failed Select_ExactCentBoundary_DistinguishesBinaryRoundoffFromRealExcess(100.01d,True) [19 ms]
+  Error Message:
+   System.IO.InvalidDataException : Provider price discrepancy between TwelveData and Alpaca exceeds the declared tolerance.
+  Stack Trace:
+     at AlgoTrader.HostV6.MarketPriceReconciliation.Compare(Double expected, Double actual, String referenceProvider, String provider, MarketPriceReconciliationPolicy policy) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Runtime/MarketPriceReconciliation.cs:line 66
+   at AlgoTrader.HostV6.MarketPriceReconciliation.ValidatePrices(NativeMarketObservation[] latest, MarketDataAsset asset, DateTimeOffset cutoff, DateTimeOffset knownBy) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Runtime/MarketPriceReconciliation.cs:line 39
+   at AlgoTrader.HostV6.StoredMarketRevisionSelector.<>c__DisplayClass1_0.<Select>b__3(IGrouping`2 group) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs:line 63
+   at System.Linq.Enumerable.SelectEnumerableIterator`2.ToArray()
+   at System.Linq.Buffer`1..ctor(IEnumerable`1 source)
+   at System.Linq.OrderedEnumerable`1.ToArray()
+   at AlgoTrader.HostV6.StoredMarketRevisionSelector.Select(NativeMarketObservation[] revisions, MarketDataAsset asset, DateTimeOffset cutoff, DateTimeOffset knownBy, InstrumentCatalogSnapshot catalog) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs:line 23
+   at AlgoTrader.Tests.DataCertification.Tests.MarketProviderQuorumCertificationTests.Select_ExactCentBoundary_DistinguishesBinaryRoundoffFromRealExcess(Double backup, Boolean accepted) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketProviderQuorumCertificationTests.cs:line 77
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+
+  Failed Select_InvalidProviderQuorum_RejectsPolicyBeforeReadingRows(-1) [14 ms]
+  Error Message:
+     Expected: <System.ArgumentException>
+  But was:  null
+
+  Stack Trace:
+     at AlgoTrader.Tests.DataCertification.Tests.MarketProviderQuorumCertificationTests.Select_InvalidProviderQuorum_RejectsPolicyBeforeReadingRows(Int32 minimum) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketProviderQuorumCertificationTests.cs:line 54
+
+1)    at AlgoTrader.Tests.DataCertification.Tests.MarketProviderQuorumCertificationTests.Select_InvalidProviderQuorum_RejectsPolicyBeforeReadingRows(Int32 minimum) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketProviderQuorumCertificationTests.cs:line 54
+
+
+  Failed Select_InvalidProviderQuorum_RejectsPolicyBeforeReadingRows(0) [1 ms]
+  Error Message:
+     Expected: <System.ArgumentException>
+  But was:  null
+
+  Stack Trace:
+     at AlgoTrader.Tests.DataCertification.Tests.MarketProviderQuorumCertificationTests.Select_InvalidProviderQuorum_RejectsPolicyBeforeReadingRows(Int32 minimum) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketProviderQuorumCertificationTests.cs:line 54
+   at InvokeStub_MarketProviderQuorumCertificationTests.Select_InvalidProviderQuorum_RejectsPolicyBeforeReadingRows(Object, Span`1)
+
+1)    at AlgoTrader.Tests.DataCertification.Tests.MarketProviderQuorumCertificationTests.Select_InvalidProviderQuorum_RejectsPolicyBeforeReadingRows(Int32 minimum) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketProviderQuorumCertificationTests.cs:line 54
+   at InvokeStub_MarketProviderQuorumCertificationTests.Select_InvalidProviderQuorum_RejectsPolicyBeforeReadingRows(Object, Span`1)
+
+
+  Failed Select_InvalidProviderQuorum_RejectsPolicyBeforeReadingRows(3) [< 1 ms]
+  Error Message:
+     Expected: <System.ArgumentException>
+  But was:  null
+
+  Stack Trace:
+     at AlgoTrader.Tests.DataCertification.Tests.MarketProviderQuorumCertificationTests.Select_InvalidProviderQuorum_RejectsPolicyBeforeReadingRows(Int32 minimum) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketProviderQuorumCertificationTests.cs:line 54
+   at InvokeStub_MarketProviderQuorumCertificationTests.Select_InvalidProviderQuorum_RejectsPolicyBeforeReadingRows(Object, Span`1)
+
+1)    at AlgoTrader.Tests.DataCertification.Tests.MarketProviderQuorumCertificationTests.Select_InvalidProviderQuorum_RejectsPolicyBeforeReadingRows(Int32 minimum) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketProviderQuorumCertificationTests.cs:line 54
+   at InvokeStub_MarketProviderQuorumCertificationTests.Select_InvalidProviderQuorum_RejectsPolicyBeforeReadingRows(Object, Span`1)
+
+
+  Failed Select_RequiredIndependentProviderMissing_RejectsInsteadOfUsingPrimaryAlone(False) [< 1 ms]
+  Error Message:
+     Expected: <System.IO.InvalidDataException>
+  But was:  null
+
+  Stack Trace:
+     at AlgoTrader.Tests.DataCertification.Tests.MarketProviderQuorumCertificationTests.Select_RequiredIndependentProviderMissing_RejectsInsteadOfUsingPrimaryAlone(Boolean empty) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketProviderQuorumCertificationTests.cs:line 23
+
+1)    at AlgoTrader.Tests.DataCertification.Tests.MarketProviderQuorumCertificationTests.Select_RequiredIndependentProviderMissing_RejectsInsteadOfUsingPrimaryAlone(Boolean empty) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketProviderQuorumCertificationTests.cs:line 23
+
+
+  Failed Select_RequiredIndependentProviderMissing_RejectsInsteadOfUsingPrimaryAlone(True) [< 1 ms]
+  Error Message:
+     Expected: <System.IO.InvalidDataException>
+  But was:  null
+
+  Stack Trace:
+     at AlgoTrader.Tests.DataCertification.Tests.MarketProviderQuorumCertificationTests.Select_RequiredIndependentProviderMissing_RejectsInsteadOfUsingPrimaryAlone(Boolean empty) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketProviderQuorumCertificationTests.cs:line 23
+   at InvokeStub_MarketProviderQuorumCertificationTests.Select_RequiredIndependentProviderMissing_RejectsInsteadOfUsingPrimaryAlone(Object, Span`1)
+
+1)    at AlgoTrader.Tests.DataCertification.Tests.MarketProviderQuorumCertificationTests.Select_RequiredIndependentProviderMissing_RejectsInsteadOfUsingPrimaryAlone(Boolean empty) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketProviderQuorumCertificationTests.cs:line 23
+   at InvokeStub_MarketProviderQuorumCertificationTests.Select_RequiredIndependentProviderMissing_RejectsInsteadOfUsingPrimaryAlone(Object, Span`1)
+
+
+  Failed Select_RequiredProviderIsKnownOnlyLater_RejectsHistoricalQuorum [< 1 ms]
+  Error Message:
+     Expected: <System.IO.InvalidDataException>
+  But was:  null
+
+  Stack Trace:
+     at AlgoTrader.Tests.DataCertification.Tests.MarketProviderQuorumCertificationTests.Select_RequiredProviderIsKnownOnlyLater_RejectsHistoricalQuorum() in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketProviderQuorumCertificationTests.cs:line 32
+
+1)    at AlgoTrader.Tests.DataCertification.Tests.MarketProviderQuorumCertificationTests.Select_RequiredProviderIsKnownOnlyLater_RejectsHistoricalQuorum() in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketProviderQuorumCertificationTests.cs:line 32
+
+
+Results File: /workspace/scratch/b1dc752b6e9b/AlgoTrader/TestResults/DivergenceFixes/QuorumRed.trx
+
+Failed!  - Failed:     7, Passed:     3, Skipped:     0, Total:    10, Duration: 85 ms - AlgoTrader.Tests.DataCertification.dll (net8.0)

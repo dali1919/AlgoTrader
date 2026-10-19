@@ -1,0 +1,173 @@
+{
+  "Convention": "ReinvestGrossAtEventClose-v1",
+  "Series": [
+    {
+      "InstrumentId": "US-AAPL",
+      "Series": "SplitOnlyIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "13.04072102515424774560987185571903179876",
+      "ActualGrowth": "13.04072102515424774560987185600000000048"
+    },
+    {
+      "InstrumentId": "US-AAPL",
+      "Series": "GrossReinvestmentIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "14.49959180427197665894852932557098253974",
+      "ActualGrowth": "14.49959180427197665894852932500000000081"
+    },
+    {
+      "InstrumentId": "US-XOM",
+      "Series": "SplitOnlyIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "2.310611928737412858249419054996127033245",
+      "ActualGrowth": "2.310611928737412858249419054999999999877"
+    },
+    {
+      "InstrumentId": "US-XOM",
+      "Series": "GrossReinvestmentIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "3.654408021078505006584631880232380225411",
+      "ActualGrowth": "3.654408021078505006584631880500000000219"
+    },
+    {
+      "InstrumentId": "US-ETF-SPY",
+      "Series": "SplitOnlyIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "3.796885806449391971955189096504047428116",
+      "ActualGrowth": "3.796885806449391971955189096499999999815"
+    },
+    {
+      "InstrumentId": "US-ETF-SPY",
+      "Series": "GrossReinvestmentIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "4.518005612608688131716059279466333869092",
+      "ActualGrowth": "4.518005612608688131716059280300000000215"
+    },
+    {
+      "InstrumentId": "US-ETF-QQQ",
+      "Series": "SplitOnlyIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "6.482191689497716894977168949771689497738",
+      "ActualGrowth": "6.482191689497716894977168949800000000179"
+    },
+    {
+      "InstrumentId": "US-ETF-QQQ",
+      "Series": "GrossReinvestmentIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "6.992863935578304398009195619406292035974",
+      "ActualGrowth": "6.992863935578304398009195619499999999746"
+    },
+    {
+      "InstrumentId": "US-ETF-VGK",
+      "Series": "SplitOnlyIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "1.775991861648016276703967446592065106847",
+      "ActualGrowth": "1.775991861648016276703967446599999999897"
+    },
+    {
+      "InstrumentId": "US-ETF-VGK",
+      "Series": "GrossReinvestmentIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "2.520753322662067882036106171451208090377",
+      "ActualGrowth": "2.520753322662067882036106171700000000153"
+    },
+    {
+      "InstrumentId": "US-ETF-EWJ",
+      "Series": "SplitOnlyIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "1.988264878457669740150880134115674769469",
+      "ActualGrowth": "1.988264878457669740150880134100000000119"
+    },
+    {
+      "InstrumentId": "US-ETF-EWJ",
+      "Series": "GrossReinvestmentIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "2.447807460680999781401611353311638830092",
+      "ActualGrowth": "2.447807460680999781401611353800000000133"
+    },
+    {
+      "InstrumentId": "US-ETF-EWH",
+      "Series": "SplitOnlyIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "1.139247034553893759669932955131511088214",
+      "ActualGrowth": "1.139247034553893759669932955099999999920"
+    },
+    {
+      "InstrumentId": "US-ETF-EWH",
+      "Series": "GrossReinvestmentIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "1.639856333068623480140207663145254983779",
+      "ActualGrowth": "1.639856333068623480140207663499999999848"
+    },
+    {
+      "InstrumentId": "US-ETF-SHY",
+      "Series": "SplitOnlyIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "0.9631821948620812122647093642713389369408",
+      "ActualGrowth": "0.9631821948620812122647093642999999999789"
+    },
+    {
+      "InstrumentId": "US-ETF-SHY",
+      "Series": "GrossReinvestmentIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "1.193200946281579869314244270013626711541",
+      "ActualGrowth": "1.193200946281579869314244270299999999997"
+    },
+    {
+      "InstrumentId": "US-ETF-TLT",
+      "Series": "SplitOnlyIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "0.6591190037052284890901605599011939069525",
+      "ActualGrowth": "0.6591190037052284890901605598999999999550"
+    },
+    {
+      "InstrumentId": "US-ETF-TLT",
+      "Series": "GrossReinvestmentIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "0.8935722786126018109717678060357378164544",
+      "ActualGrowth": "0.8935722786126018109717678062999999999430"
+    },
+    {
+      "InstrumentId": "US-ETF-GLD",
+      "Series": "SplitOnlyIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "3.712800174944115074351248906599280785351",
+      "ActualGrowth": "3.712800174944115074351248906599999999718"
+    },
+    {
+      "InstrumentId": "US-ETF-GLD",
+      "Series": "GrossReinvestmentIndex",
+      "Accepted": true,
+      "Intervals": 2712,
+      "ExpectedGrowth": "3.712800174944115074351248906599280785351",
+      "ActualGrowth": "3.712800174944115074351248906599999999718"
+    }
+  ],
+  "PriceRows": 27130,
+  "IntervalsCompared": 54240,
+  "Accepted": true,
+  "DerivedEvidencePublishedAtUtc": "2026-10-19T08:39:47.435703+00:00",
+  "NoVendorPublicationTimeInvented": true,
+  "CalendarDatesCompared": 3942,
+  "CalendarDifferences": [],
+  "GlobalLot2Certified": false
+}

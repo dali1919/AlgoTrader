@@ -1,0 +1,27 @@
+{
+  "Scope": "Synthetic requirement-specific qualification contracts; no operational certificate",
+  "Accepted": true,
+  "Executed": 24,
+  "Contracts": {
+    "DBR-006": "test_lifetimes_compare_every_instrument_against_independent_reference",
+    "DBR-007": "test_membership_compares_effective_intervals_and_rejects_current_survivors",
+    "DBR-015": "test_split_dividend_oracle_requires_retained_sources_and_complete_action_inventory",
+    "DBR-016": "test_split_dividend_oracle_requires_retained_sources_and_complete_action_inventory",
+    "DBR-017": "test_factor_vintages_exclude_future_publication_and_capture_and_retain_corrections",
+    "DBR-018": "test_prices_compare_full_exchange_sessions_and_reject_unresolved_discrepancy",
+    "DBR-023": "test_calendar_compares_all_days_offsets_and_exceptional_closures",
+    "DBR-026": "test_calendar_compares_all_days_offsets_and_exceptional_closures",
+    "DBR-070": "test_recovery_recomputes_database_and_native_hashes_and_includes_startup_in_rto",
+    "DBR-074": "test_incident_preserves_originals_and_retains_unknown_cause_with_missing_log_reasons"
+  },
+  "OperationalReleaseAuthorized": false,
+  "SourceHashes": {
+    "scripts/lot2_qualification.py": "af498a18ae04f0d0d55c5ddfa2f5bf31f7ae73c2814738fe14c5c9482cc2f045",
+    "scripts/qualify-lot2.py": "92cc9fc14e327083b3ef2dd23ca5d0d9ed59bdc52f84cf81da359b9ab2ada551",
+    "scripts/test-lot2-qualification.py": "53d7b18d8f268abeea51635b99eef7a53fdc139245a325b35f092bba2a50195e",
+    "scripts/tests/test_lot2_qualification.py": "f41ce9b64ae830fbb2a324d8a847f4f2247ed86bcada029ec773b496633c93c6",
+    "docs/certification/LOT2_QUALIFICATION_PROFILE.template.json": "fd2211b1e8bc3ae68323d45b19a1fe51b899f6f0373ba5f0d6dd0c1eca33877f",
+    "scripts/lot2_preflight.py": "0c39649f693720d1585bcb36adaf05a9b21e5db4506ea67d2d899f942ac3aa2b",
+    "scripts/tests/test_lot2_preflight.py": "918efc658f11b424df7bb38617a52c8ca54a6c97c55dcd65266774f964e20fe4"
+  }
+}

@@ -1,6 +1,6 @@
 # Engineering foundation and production-readiness boundary
 
-AlgoTrader is a .NET 8 modular research platform, with independent Data, Analysis, Research and Trading API entry points and a compatibility Host. The latest reviewed code (PR #20, 8e2d379) passed its five GitHub workflows, including Release/Debug builds, NUnit/architecture/acceptance checks, coverage, formatting and actual startup/restart. Earlier statements that this release had never been compiled are superseded.
+AlgoTrader is a .NET 8 modular research platform, with independent Data, Analysis, Research and Trading API entry points and a compatibility Host. The accepted Lot 2 source passed six workflows, including 1,157 NUnit cases, 157 Python tests, coverage, formatting and real Windows recovery/startup/native verification. See [qualification status](certification/README.md) for exact evidence and exclusions.
 
 [Current architecture/data model](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md) and [the dated audit](ARCHITECTURE_AUDIT_2026-10-14.md) contain the current architecture and confirmed limitations.
 
@@ -20,9 +20,9 @@ AlgoTrader is a .NET 8 modular research platform, with independent Data, Analysi
 - Stored discovery selects immutable market revisions under an explicit temporal cutoff and persists the selected proofs. StrictObservedAsOf is the default; HistoricalReconstruction must be explicit (ADR 0008, remediation A02). This guarantee concerns market inputs, not all research sources.
 - All business applications share broad initialization/dependencies; multi-process migration and repeated jobs need an explicit owner/lease (A03/A04).
 - Shared operator-token authentication has no per-principal business scopes; Benchmark has its own access boundary (A05).
-- Provider substitution is partial; concrete SQL remains in some older feature/runtime modules (A06).
-- Large-document memory/load behavior and complete backup/restore manifests need measured operational verification (A07/A08).
-- Aggregation is not implemented; no live broker acknowledgments, reconciliation, certified order gateway or independently established trading performance is provided (A09).
+- Selected persistence ports and composition were extended through ADRs 0010–0017. Alternative adapters still require complete transaction, migration and recovery acceptance; a provider contract alone is not qualification.
+- Large-document memory/load behavior remains a separate operational concern. Complete backup/restore manifests and measured recovery are validated for the Windows market reference deployment; other real corpora and installations require their own evidence.
+- Manual verified aggregation is implemented (ADR 0009). No live broker acknowledgments, reconciliation, certified order gateway or independently established trading performance is provided.
 
 ## Verification and deployment
 

@@ -1,0 +1,47 @@
+{
+  "SchemaVersion": 1,
+  "Kind": "AnnouncedScheduleReference",
+  "CapturedAtUtc": "2026-10-18T17:27:34.690384+00:00",
+  "Sources": [
+    {
+      "Publisher": "Intercontinental Exchange / NYSE",
+      "Url": "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx",
+      "PublishedDate": "2025-12-23",
+      "Scope": "2026 announced holidays and 13:00 Eastern early closes"
+    },
+    {
+      "Publisher": "NYSE",
+      "Url": "https://www.nyse.com/trade/hours-calendars",
+      "Scope": "Core equities session 09:30 to 16:00 Eastern"
+    },
+    {
+      "Publisher": "NIST",
+      "Url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst",
+      "Scope": "2026 daylight saving boundaries March 8 and November 1"
+    }
+  ],
+  "CalendarId": "NYSE_CORE",
+  "TimeZoneId": "America/New_York",
+  "Year": 2026,
+  "Holidays": {
+    "2026-01-01": "New Year",
+    "2026-01-19": "MLK",
+    "2026-02-16": "Washington Birthday",
+    "2026-04-03": "Good Friday",
+    "2026-05-25": "Memorial Day",
+    "2026-06-19": "Juneteenth",
+    "2026-07-03": "Independence Day observed",
+    "2026-09-07": "Labor Day",
+    "2026-11-26": "Thanksgiving",
+    "2026-12-25": "Christmas"
+  },
+  "EarlyCloses": {
+    "2026-11-27": "13:00",
+    "2026-12-24": "13:00"
+  },
+  "RegularOpen": "09:30",
+  "RegularClose": "16:00",
+  "DstStart": "2026-03-08",
+  "DstEnd": "2026-11-01",
+  "Limits": "Announced schedule, not actual trading halts or proof of observation before capture; no qualification of other markets or years."
+}

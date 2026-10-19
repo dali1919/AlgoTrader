@@ -1,0 +1,317 @@
+Test run for /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/bin/Release/net8.0/AlgoTrader.IntegrationTests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Failed GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices("raw","Raw") [38 ms]
+  Error Message:
+     Expected: String containing "feed=sip"
+  But was:  "?symbols=SPY&timeframe=1Day&start=2020-03-12T00%3A00%3A00Z&end=2020-03-13T00%3A00%3A00Z&limit=10000&adjustment=all&feed=iex"
+
+  Stack Trace:
+     at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.<>c__DisplayClass0_0.<GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices>b__0(HttpRequestMessage request) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 16
+   at AlgoTrader.IntegrationTests.SourceHttpResponseHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/SourceHttpResponseHandler.cs:line 9
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at AlgoTrader.MarketData.AlpacaMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs:line 62
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(String adjustment, String expected) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 22
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.<>c__DisplayClass0_0.<GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices>b__0(HttpRequestMessage request) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 16
+   at AlgoTrader.IntegrationTests.SourceHttpResponseHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/SourceHttpResponseHandler.cs:line 9
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at System.Net.Http.HttpClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at AlgoTrader.MarketData.AlpacaMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs:line 62
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.MarketData.AlpacaMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken)
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(String adjustment, String expected) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 22
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(String adjustment, String expected)
+
+
+  Failed GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices("split","SplitAdjusted") [1 ms]
+  Error Message:
+     Expected: String containing "feed=sip"
+  But was:  "?symbols=SPY&timeframe=1Day&start=2020-03-12T00%3A00%3A00Z&end=2020-03-13T00%3A00%3A00Z&limit=10000&adjustment=all&feed=iex"
+
+  Stack Trace:
+     at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.<>c__DisplayClass0_0.<GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices>b__0(HttpRequestMessage request) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 16
+   at AlgoTrader.IntegrationTests.SourceHttpResponseHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/SourceHttpResponseHandler.cs:line 9
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at AlgoTrader.MarketData.AlpacaMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs:line 62
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(String adjustment, String expected) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 22
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.<>c__DisplayClass0_0.<GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices>b__0(HttpRequestMessage request) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 16
+   at AlgoTrader.IntegrationTests.SourceHttpResponseHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/SourceHttpResponseHandler.cs:line 9
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at System.Net.Http.HttpClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at AlgoTrader.MarketData.AlpacaMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs:line 62
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.MarketData.AlpacaMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken)
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(String adjustment, String expected) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 22
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(String adjustment, String expected)
+   at InvokeStub_CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(Object, Span`1)
+
+
+  Failed GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices("dividend","DividendAdjusted") [< 1 ms]
+  Error Message:
+     Expected: String containing "feed=sip"
+  But was:  "?symbols=SPY&timeframe=1Day&start=2020-03-12T00%3A00%3A00Z&end=2020-03-13T00%3A00%3A00Z&limit=10000&adjustment=all&feed=iex"
+
+  Stack Trace:
+     at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.<>c__DisplayClass0_0.<GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices>b__0(HttpRequestMessage request) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 16
+   at AlgoTrader.IntegrationTests.SourceHttpResponseHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/SourceHttpResponseHandler.cs:line 9
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at AlgoTrader.MarketData.AlpacaMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs:line 62
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(String adjustment, String expected) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 22
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.<>c__DisplayClass0_0.<GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices>b__0(HttpRequestMessage request) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 16
+   at AlgoTrader.IntegrationTests.SourceHttpResponseHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/SourceHttpResponseHandler.cs:line 9
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at System.Net.Http.HttpClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at AlgoTrader.MarketData.AlpacaMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs:line 62
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.MarketData.AlpacaMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken)
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(String adjustment, String expected) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 22
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(String adjustment, String expected)
+   at InvokeStub_CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(Object, Span`1)
+
+
+  Failed GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices("all","SplitAndDividendAdjusted") [< 1 ms]
+  Error Message:
+     Expected: String containing "feed=sip"
+  But was:  "?symbols=SPY&timeframe=1Day&start=2020-03-12T00%3A00%3A00Z&end=2020-03-13T00%3A00%3A00Z&limit=10000&adjustment=all&feed=iex"
+
+  Stack Trace:
+     at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.<>c__DisplayClass0_0.<GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices>b__0(HttpRequestMessage request) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 16
+   at AlgoTrader.IntegrationTests.SourceHttpResponseHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/SourceHttpResponseHandler.cs:line 9
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at AlgoTrader.MarketData.AlpacaMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs:line 62
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(String adjustment, String expected) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 22
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.<>c__DisplayClass0_0.<GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices>b__0(HttpRequestMessage request) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 16
+   at AlgoTrader.IntegrationTests.SourceHttpResponseHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/SourceHttpResponseHandler.cs:line 9
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at System.Net.Http.HttpClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at AlgoTrader.MarketData.AlpacaMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs:line 62
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.MarketData.AlpacaMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken)
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(String adjustment, String expected) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 22
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(String adjustment, String expected)
+   at InvokeStub_CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(Object, Span`1)
+
+
+  Failed GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource("none","Raw") [6 ms]
+  Error Message:
+     Expected: String containing "adjust=none"
+  But was:  "?symbol=SPY&interval=1day&outputsize=5000&start_date=2020-03-12&end_date=2020-03-13&adjust=all&apikey=fixture&format=JSON"
+
+  Stack Trace:
+     at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.<>c__DisplayClass1_0.<GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource>b__0(HttpRequestMessage request) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 36
+   at AlgoTrader.IntegrationTests.SourceHttpResponseHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/SourceHttpResponseHandler.cs:line 9
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at AlgoTrader.MarketData.TwelveDataMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/TwelveDataMarketHistoryProvider.cs:line 49
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(String adjustment, String expected) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 41
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.<>c__DisplayClass1_0.<GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource>b__0(HttpRequestMessage request) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 36
+   at AlgoTrader.IntegrationTests.SourceHttpResponseHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/SourceHttpResponseHandler.cs:line 9
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at System.Net.Http.HttpClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at AlgoTrader.MarketData.TwelveDataMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/TwelveDataMarketHistoryProvider.cs:line 49
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.MarketData.TwelveDataMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken)
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(String adjustment, String expected) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 41
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(String adjustment, String expected)
+
+
+  Failed GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource("splits","SplitAdjusted") [1 ms]
+  Error Message:
+     Expected: String containing "adjust=splits"
+  But was:  "?symbol=SPY&interval=1day&outputsize=5000&start_date=2020-03-12&end_date=2020-03-13&adjust=all&apikey=fixture&format=JSON"
+
+  Stack Trace:
+     at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.<>c__DisplayClass1_0.<GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource>b__0(HttpRequestMessage request) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 36
+   at AlgoTrader.IntegrationTests.SourceHttpResponseHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/SourceHttpResponseHandler.cs:line 9
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at AlgoTrader.MarketData.TwelveDataMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/TwelveDataMarketHistoryProvider.cs:line 49
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(String adjustment, String expected) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 41
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.<>c__DisplayClass1_0.<GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource>b__0(HttpRequestMessage request) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 36
+   at AlgoTrader.IntegrationTests.SourceHttpResponseHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/SourceHttpResponseHandler.cs:line 9
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at System.Net.Http.HttpClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at AlgoTrader.MarketData.TwelveDataMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/TwelveDataMarketHistoryProvider.cs:line 49
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.MarketData.TwelveDataMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken)
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(String adjustment, String expected) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 41
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(String adjustment, String expected)
+   at InvokeStub_CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(Object, Span`1)
+
+
+  Failed GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource("dividends","DividendAdjusted") [< 1 ms]
+  Error Message:
+     Expected: String containing "adjust=dividends"
+  But was:  "?symbol=SPY&interval=1day&outputsize=5000&start_date=2020-03-12&end_date=2020-03-13&adjust=all&apikey=fixture&format=JSON"
+
+  Stack Trace:
+     at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.<>c__DisplayClass1_0.<GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource>b__0(HttpRequestMessage request) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 36
+   at AlgoTrader.IntegrationTests.SourceHttpResponseHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/SourceHttpResponseHandler.cs:line 9
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at AlgoTrader.MarketData.TwelveDataMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/TwelveDataMarketHistoryProvider.cs:line 49
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(String adjustment, String expected) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 41
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.<>c__DisplayClass1_0.<GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource>b__0(HttpRequestMessage request) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 36
+   at AlgoTrader.IntegrationTests.SourceHttpResponseHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/SourceHttpResponseHandler.cs:line 9
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at System.Net.Http.HttpClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at AlgoTrader.MarketData.TwelveDataMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/TwelveDataMarketHistoryProvider.cs:line 49
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.MarketData.TwelveDataMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken)
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(String adjustment, String expected) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 41
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(String adjustment, String expected)
+   at InvokeStub_CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(Object, Span`1)
+
+
+  Failed GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource("all","SplitAndDividendAdjusted") [26 ms]
+  Error Message:
+     Expected string length 24 but was 11. Strings differ at index 0.
+  Expected: "SplitAndDividendAdjusted"
+  But was:  "Unspecified"
+  -----------^
+
+  Stack Trace:
+     at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(String adjustment, String expected) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 41
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(String adjustment, String expected) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 41
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(String adjustment, String expected)
+   at InvokeStub_CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(Object, Span`1)
+
+
+  Failed GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork("AlpacaFeed") [2 ms]
+  Error Message:
+     Expected: <System.ArgumentException>
+  But was:  <NUnit.Framework.AssertionException: Invalid settings must not reach the network.
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.<>c.<GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork>b__2_0(HttpRequestMessage _) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 52
+   at AlgoTrader.IntegrationTests.SourceHttpResponseHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/SourceHttpResponseHandler.cs:line 9
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at AlgoTrader.MarketData.AlpacaMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs:line 62
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Assert.ThrowsAsync(IResolveConstraint expression, AsyncTestDelegate code, String message, Object[] args)>
+
+  Stack Trace:
+     at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 62
+
+1)    at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 62
+
+
+  Failed GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork("AlpacaAdjustment") [< 1 ms]
+  Error Message:
+     Expected: <System.ArgumentException>
+  But was:  <NUnit.Framework.AssertionException: Invalid settings must not reach the network.
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.<>c.<GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork>b__2_0(HttpRequestMessage _) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 52
+   at AlgoTrader.IntegrationTests.SourceHttpResponseHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/SourceHttpResponseHandler.cs:line 9
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at AlgoTrader.MarketData.AlpacaMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs:line 62
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Assert.ThrowsAsync(IResolveConstraint expression, AsyncTestDelegate code, String message, Object[] args)>
+
+  Stack Trace:
+     at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 62
+   at InvokeStub_CertificationProviderConventionTests.GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork(Object, Span`1)
+
+1)    at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 62
+   at InvokeStub_CertificationProviderConventionTests.GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork(Object, Span`1)
+
+
+  Failed GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork("TwelveDataAdjustment") [< 1 ms]
+  Error Message:
+     Expected: <System.ArgumentException>
+  But was:  <NUnit.Framework.AssertionException: Invalid settings must not reach the network.
+   at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.<>c.<GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork>b__2_0(HttpRequestMessage _) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 52
+   at AlgoTrader.IntegrationTests.SourceHttpResponseHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/SourceHttpResponseHandler.cs:line 9
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at AlgoTrader.MarketData.TwelveDataMarketHistoryProvider.GetDailyBarsAsync(MarketHistoryRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/TwelveDataMarketHistoryProvider.cs:line 49
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Assert.ThrowsAsync(IResolveConstraint expression, AsyncTestDelegate code, String message, Object[] args)>
+
+  Stack Trace:
+     at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 56
+   at InvokeStub_CertificationProviderConventionTests.GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork(Object, Span`1)
+
+1)    at AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/CertificationProviderConventionTests.cs:line 56
+   at InvokeStub_CertificationProviderConventionTests.GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork(Object, Span`1)
+
+
+Results File: /workspace/scratch/b1dc752b6e9b/AlgoTrader/TestResults/DivergenceFixes/ProviderConventionRed.trx
+
+Failed!  - Failed:    11, Passed:     0, Skipped:     0, Total:    11, Duration: 84 ms - AlgoTrader.IntegrationTests.dll (net8.0)

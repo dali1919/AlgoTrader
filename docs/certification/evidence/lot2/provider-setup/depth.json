@@ -1,0 +1,47 @@
+[
+  {
+    "Provider": "TwelveData",
+    "Symbol": "AAPL",
+    "HttpStatus": 200,
+    "ProviderCode": null,
+    "Rows": 3,
+    "Message": null,
+    "Meta": {
+      "symbol": "AAPL",
+      "interval": "1day",
+      "currency": "USD",
+      "exchange_timezone": "America/New_York",
+      "exchange": "NASDAQ",
+      "mic_code": "XNGS",
+      "type": "Common Stock"
+    },
+    "Dates": [
+      "2000-01-06",
+      "2000-01-05",
+      "2000-01-04"
+    ],
+    "Sha256": "c4573c1264a14ce05109906756c87bfdcd5281e0cbdd5863c4ec4776f4175d8b"
+  },
+  {
+    "Provider": "TwelveData",
+    "Symbol": "SPX",
+    "HttpStatus": 404,
+    "ProviderCode": 404,
+    "Rows": 0,
+    "Message": "This symbol is available starting with the Pro or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+    "Meta": null,
+    "Dates": [],
+    "Sha256": "873e112981d1b07ad62e850ab5924b3d9ae96e099156d285dfed1a44c6f93876"
+  },
+  {
+    "Provider": "TwelveData",
+    "Symbol": "NDX",
+    "HttpStatus": 404,
+    "ProviderCode": 404,
+    "Rows": 0,
+    "Message": "This symbol is available starting with the Grow or Venture plan. Consider upgrading now at https://twelvedata.com/pricing",
+    "Meta": null,
+    "Dates": [],
+    "Sha256": "984aed333dce74e3ed2e256eecbc34bb00616bb9a5112aac19a4ee13903339d7"
+  }
+]

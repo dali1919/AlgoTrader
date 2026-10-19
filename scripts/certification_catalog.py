@@ -1,6 +1,7 @@
 """Validate the versioned data-certification assessment against retained evidence."""
 
 import hashlib
+import json
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
@@ -24,13 +25,13 @@ def validate_catalog(catalog, repository):
             raise ValueError("Missing or out-of-repository file: " + path)
         return candidate
 
-    for section in ("SourceHashes", "TestHashes"):
-        for name, expected_hash in catalog.get(section, {}).items():
-            try:
-                if hashlib.sha256(file_at(name).read_bytes()).hexdigest() != expected_hash:
-                    errors.append("Stale " + section + " fingerprint: " + name)
-            except (OSError, ValueError) as error:
-                errors.append(str(error))
+    errors.extend(validate_source_bindings(catalog, repository))
+    for name, expected_hash in catalog.get("TestHashes", {}).items():
+        try:
+            if hashlib.sha256(file_at(name).read_bytes()).hexdigest() != expected_hash:
+                errors.append("Stale TestHashes fingerprint: " + name)
+        except (OSError, ValueError) as error:
+            errors.append(str(error))
 
     proof_cache = {}
     campaigns = ''.join(letter * count for letter, count in zip("ABCDEFGHIJKLMN",
@@ -94,4 +95,35 @@ def validate_catalog(catalog, repository):
                         errors.append(prefix + "execution evidence includes a non-passing case")
                 except (OSError, ValueError, KeyError, ET.ParseError) as error:
                     errors.append(prefix + "invalid execution evidence: " + str(error))
+    return errors
+
+
+
+def validate_source_bindings(catalog, repository):
+    repository = Path(repository).resolve()
+    errors = []
+    history_path = "docs/certification/evidence/lot2/lot1-source-history.json"
+    try:
+        history = json.loads((repository / history_path).read_text()) if (repository / history_path).is_file() else {}
+        archives = history.get("SourceArchives", {})
+        if archives and (history.get("BaselineCommit") != catalog.get("BaselineSourceCommit")
+                         or history.get("AssessmentScope") != "HistoricalLot1Only"
+                         or set(archives) - set(catalog.get("SourceHashes", {}))):
+            return ["Invalid historical source baseline/scope"]
+        current = json.loads((repository / "docs/certification/LOT2_INTEGRITY.json").read_text()) if archives else {}
+        for name, expected in catalog.get("SourceHashes", {}).items():
+            path = archives.get(name, name)
+            if name in archives and path != "docs/certification/evidence/lot2/baseline-src/" + name:
+                errors.append("Invalid historical source archive path: " + name)
+                continue
+            resolved = (repository / path).resolve()
+            if not resolved.is_relative_to(repository) or hashlib.sha256(resolved.read_bytes()).hexdigest() != expected:
+                errors.append("Stale SourceHashes fingerprint: " + name)
+            if name in archives:
+                for binding in (name, path, history_path):
+                    candidate = (repository / binding).resolve()
+                    if not candidate.is_relative_to(repository) or hashlib.sha256(candidate.read_bytes()).hexdigest() != current.get("FileHashes", {}).get(binding):
+                        errors.append("Historical proof requires a fresh Lot 2 source binding: " + binding)
+    except (ValueError, OSError, KeyError) as error:
+        errors.append("Invalid source binding: " + str(error))
     return errors

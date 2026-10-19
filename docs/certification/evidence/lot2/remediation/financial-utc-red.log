@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_cutoff_with_nonzero_offset_is_compared_as_utc (scripts.tests.test_market_return_reference.MarketReturnReferenceTests.test_cutoff_with_nonzero_offset_is_compared_as_utc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_market_return_reference.py", line 57, in test_cutoff_with_nonzero_offset_is_compared_as_utc
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

@@ -1,6 +1,6 @@
 # Operations guide
 
-Reference: audited PR #20 code. See [architecture](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md), [business API structure](HOST_MVC_STRUCTURE.md) and [audit](ARCHITECTURE_AUDIT_2026-10-14.md).
+See [current architecture](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md), [business API structure](HOST_MVC_STRUCTURE.md) and [qualification status](certification/README.md). The dated architecture audit remains a historical baseline.
 
 ## Executables and configuration
 
@@ -14,7 +14,7 @@ Worker registration is profile-specific: Data performs collection, Research perf
 
 ## Databases and upgrade
 
-Inventory the actual configured specialist paths (macro.db, equity.db, news.db, risk.db), Research:DatabasePath and the still-active algtrader-industrial.db. Research/industrial stores have platform duties beyond budget and migration history. Canonical market writes and native Risk reads now share the configured Risk connection. Startup transfers missing legacy versions/proofs without modifying the source, preserving IDs/hashes/captured dates and rejecting conflicts. Existing Risk projections are not overwritten. Projection-only legacy rows do not gain invented historical availability. See ADR 0008; stop previous writers for transition.
+Inventory the actual configured specialist paths (macro.db, equity.db, news.db, risk.db, aggregation.db), Research:DatabasePath and the still-active algtrader-industrial.db. Research/industrial stores have platform duties beyond budget and migration history. Canonical market writes and native Risk reads now share the configured Risk connection. Startup transfers missing legacy versions/proofs without modifying the source, preserving IDs/hashes/captured dates and rejecting conflicts. Existing Risk projections are not overwritten. Projection-only legacy rows do not gain invented historical availability. See ADR 0008; stop previous writers for transition.
 
 Shared bootstrap currently initializes every scope in each application. For a first upgrade, stop previous writers and designate one migration owner. The legacy migration uses SQLite backup, temporary sibling databases, integrity/FK checks and non-overwriting publication. It preserves the original source but does not coordinate concurrent cold starts or continuously replicate later writes.
 
@@ -29,9 +29,9 @@ Back up every active store as one documented recovery set. With writers stopped,
     sqlite3 data/news.db ".backup 'backup/news.db'"
     sqlite3 data/risk.db ".backup 'backup/risk.db'"
 
-Repeat for the configured Research database and active industrial database; these example paths are not a substitute for the configuration inventory. Preserve a manifest of paths, code/schema versions and frozen source/result identities. Independent live copies are not proof of a globally consistent point-in-time set.
+Repeat for the aggregation store, configured Research database and active industrial database; these example paths are not a substitute for the configuration inventory. Preserve a manifest of paths, code/schema versions and frozen source/result identities. Independent live copies are not proof of a globally consistent point-in-time set.
 
-Restore into an isolated directory, verify SQLite integrity/FKs and replay frozen reads without network/model calls. No automatic off-site retention or verified RPO/RTO is configured; define and exercise it.
+Restore into an isolated directory, verify SQLite integrity/FKs and replay frozen reads without network/model calls. The accepted Windows reference deployment used seven inventoried databases plus retained external inputs, WAL market storage, a 900-second maximum backup age and a 300-second recovery/startup/native-verification budget. Measured recovery was 15.9988112 seconds, and three committed writes survived forced termination. See the [certificate/reproduction guide](certification/LOT2_REFERENCE_CERTIFICATE.md). Nonmarket reference stores start empty; these receipts do not qualify an arbitrary deployment or real nonmarket corpus. Automatic off-site retention is not established. Inventory and test the actual deployment before extending the claim.
 
 ## Health, logs and budgets
 
@@ -45,4 +45,4 @@ Reservations and document quotas are persistent; keep provider-side limits too. 
 
 Local SQLite files on a controlled host with correct SQLite locking are the current storage topology. WAL and timeouts help concurrency but do not supply multi-host HA, an event bus or distributed transactions. Do not assume arbitrary network filesystems preserve the required guarantees.
 
-Before scaling, implement profile-specific bootstrap, job/migration leases and measured contention/IO limits. Introduce alternative providers only with migration, transaction, point-in-time and recovery acceptance criteria. Aggregation and live execution remain separate future work.
+Before scaling, implement profile-specific bootstrap, job/migration leases and measured contention/IO limits. Introduce alternative providers only with migration, transaction, point-in-time and recovery acceptance criteria. Manual verified aggregation is implemented; live broker execution remains separate work.

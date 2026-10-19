@@ -1,7 +1,5 @@
 # Lot 2 executable qualification
 
-> Current decision: [Lot 2 is certified for its declared reference scope](README.md), including the retained market corpus and actual Windows WAL recovery. The NotCertified/global operational-intake statements in this document concern the separate global gate or earlier campaign stage. They are not a blocker to using the accepted retrospective R&D scope and do not require recollecting its evidence.
-
 All ten remaining requirements now have an executable qualification contract.
 Implementation completion is distinct from operational qualification. The verifier
 never downloads facts, fabricates an incident, runs commands from an evidence file,

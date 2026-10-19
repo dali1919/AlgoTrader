@@ -26,12 +26,7 @@ def validate_catalog(catalog, repository):
         return candidate
 
     errors.extend(validate_source_bindings(catalog, repository))
-    for name, expected_hash in catalog.get("TestHashes", {}).items():
-        try:
-            if hashlib.sha256(file_at(name).read_bytes()).hexdigest() != expected_hash:
-                errors.append("Stale TestHashes fingerprint: " + name)
-        except (OSError, ValueError) as error:
-            errors.append(str(error))
+    errors.extend(validate_test_bindings(catalog, repository))
 
     proof_cache = {}
     campaigns = ''.join(letter * count for letter, count in zip("ABCDEFGHIJKLMN",
@@ -100,25 +95,33 @@ def validate_catalog(catalog, repository):
 
 
 def validate_source_bindings(catalog, repository):
+    return _validate_historical_bindings(catalog, repository, "SourceHashes", "SourceArchives")
+
+
+def validate_test_bindings(catalog, repository):
+    return _validate_historical_bindings(catalog, repository, "TestHashes", "TestArchives")
+
+
+def _validate_historical_bindings(catalog, repository, hashes_key, archives_key):
     repository = Path(repository).resolve()
     errors = []
     history_path = "docs/certification/evidence/lot2/lot1-source-history.json"
     try:
         history = json.loads((repository / history_path).read_text()) if (repository / history_path).is_file() else {}
-        archives = history.get("SourceArchives", {})
+        archives = history.get(archives_key, {})
         if archives and (history.get("BaselineCommit") != catalog.get("BaselineSourceCommit")
                          or history.get("AssessmentScope") != "HistoricalLot1Only"
-                         or set(archives) - set(catalog.get("SourceHashes", {}))):
+                         or set(archives) - set(catalog.get(hashes_key, {}))):
             return ["Invalid historical source baseline/scope"]
         current = json.loads((repository / "docs/certification/LOT2_INTEGRITY.json").read_text()) if archives else {}
-        for name, expected in catalog.get("SourceHashes", {}).items():
+        for name, expected in catalog.get(hashes_key, {}).items():
             path = archives.get(name, name)
             if name in archives and path != "docs/certification/evidence/lot2/baseline-src/" + name:
                 errors.append("Invalid historical source archive path: " + name)
                 continue
             resolved = (repository / path).resolve()
             if not resolved.is_relative_to(repository) or hashlib.sha256(resolved.read_bytes()).hexdigest() != expected:
-                errors.append("Stale SourceHashes fingerprint: " + name)
+                errors.append("Stale " + hashes_key + " fingerprint: " + name)
             if name in archives:
                 for binding in (name, path, history_path):
                     candidate = (repository / binding).resolve()

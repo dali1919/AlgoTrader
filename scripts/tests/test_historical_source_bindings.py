@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from certification_catalog import validate_source_bindings
+from certification_catalog import validate_source_bindings, validate_test_bindings
 
 
 class HistoricalSourceBindingTests(unittest.TestCase):
@@ -63,6 +63,21 @@ class HistoricalSourceBindingTests(unittest.TestCase):
         for original, archive in registry['SourceArchives'].items():
             self.assertTrue(original in report['FileHashes'], 'Missing current source binding: '+original)
             self.assertTrue(archive in report['FileHashes'], 'Missing historical archive binding: '+archive)
+
+    def test_historical_test_hash_never_claims_fresh_execution_of_changed_tests(self):
+        name = "tests/Example/StoreTests.cs"
+        archived = "docs/certification/evidence/lot2/baseline-src/" + name
+        self.write(name, b"changed test")
+        self.write(archived, b"original test")
+        catalog = {"BaselineSourceCommit": "baseline", "TestHashes": {name: self.digest(b"original test")}}
+        registry = {**self.registry, "TestArchives": {name: archived}}
+        self.write(self.registry_path, json.dumps(registry).encode())
+        self.report["FileHashes"].update({path: self.digest((self.root / path).read_bytes())
+                                          for path in (name, archived, self.registry_path)})
+        self.save_report()
+        self.assertEqual(validate_test_bindings(catalog, self.root), [])
+        self.write(name, b"another changed test")
+        self.assertTrue(validate_test_bindings(catalog, self.root))
 
 
 if __name__ == "__main__":

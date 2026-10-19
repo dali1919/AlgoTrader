@@ -85,7 +85,9 @@ else:
                 project_covered = sum(line_hits[line] > 0 for line in lines)
                 print("  {}: {}/{} ({:.1%})".format(
                     project, project_covered, len(lines), project_covered / len(lines)))
-            base_ref = os.environ.get("GITHUB_BASE_REF")
+            base_ref = os.environ.get("ALGOTRADER_COVERAGE_BASE_REF") or os.environ.get("GITHUB_BASE_REF")
+            if not base_ref and os.environ.get("GITHUB_ACTIONS") == "true":
+                errors.append("Coverage: a coverage base reference is required in GitHub Actions")
             if base_ref:
                 subprocess.run(
                     ["git", "fetch", "--no-tags", "--depth=1", "origin", base_ref],

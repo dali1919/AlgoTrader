@@ -8,6 +8,16 @@ The only successful decision is `CertifiedForDeclaredResearchDataScope`, with `S
 
 The scope remains the fixed ex-post ten-instrument, daily USD, 2016-01-01–2026-10-16 `HistoricalReconstruction` basket. Factors remain `CaptureTimeOnly`; distributions follow `ReinvestGrossAtEventClose-v1`, with no fees/taxes or foreign-currency cash. Europe/Asia exposure is through US-listed ETF proxies VGK/EWJ/EWH, not direct local-market or FX execution qualification.
 
+## Issued execution
+
+The certificate was issued on executable source `d4e4d192de7d6fb2b79bf4a048d8a5b5040dfafd` in both [push CI](https://github.com/dali1919/AlgoTrader/actions/runs/39312795147) and [pull-request CI](https://github.com/dali1919/AlgoTrader/actions/runs/39312804044). All 13 workflow executions passed, including Windows. The complete campaign passed 1,236 NUnit tests and 202 Python tests with no failed/skipped NUnit cases. Coverage was 12,688/13,823 global C# lines (91.8%) and 67/67 changed lines (100%); both 80% gates remained blocking.
+
+The emitted decision is `CertifiedForDeclaredResearchDataScope`, accounting for all 18 requirements and observing all 21 mandatory research methods. It includes renewed qualification of the 43 mandatory temporal methods and 33 operational methods, the independent 54,260-point financial replay, forty dataset identities and the independently decoded portable archive.
+
+The [downloaded dossier](https://github.com/dali1919/AlgoTrader/actions/runs/39312795147/artifacts/12216977936) has ZIP SHA-256 `87de096b838d9000d9836b8ab837cb74b897a196906c4473febb1dbebc5fac45`. Independent replay confirmed that its pre-execution fingerprints match the exact source and that its market/window and archive/feature proofs recompute identically. The ZIP contains `certificate.json`, `pre-execution-source.json`, `production-series.json` and `portable-archive.json`. The original TRX/coverage receipts are retained separately in that run's `recovery-drill-evidence` artifact. Preserve both artifacts for a full later replay.
+
+Qualification and merging are separate: these results were obtained on PR #36 before merge. Later documentation commits do not relabel the certificate's executable-source identity or expand its scope.
+
 ## Implemented controls
 
 `ResearchDatasetArchive.Export` produces a bounded JSON envelope containing a canonical catalog, training dataset, analysis context and every referenced source payload. Each source's exact UTF-8 bytes, version, family, availability and SHA-256 must agree with the manifest. Import verifies the envelope and repeats domain validation. Missing, extra, duplicate, future or altered inputs fail. Catalog/proxy rationale, feature order and label definitions survive export/import and a fresh isolated SQLite database restart.

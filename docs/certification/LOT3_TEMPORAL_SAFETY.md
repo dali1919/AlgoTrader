@@ -1,5 +1,11 @@
 # Lot 3 temporal safety qualification
 
+## Issued combined qualification
+
+`CertifiedForDeclaredTemporalSafetyScope` is issued for the inherited R&D safety scope. The combined source `d4e4d192de7d6fb2b79bf4a048d8a5b5040dfafd` requalifies all 43 mandatory temporal methods from actual passing receipts. The [push CI](https://github.com/dali1919/AlgoTrader/actions/runs/39312795147) and [pull-request CI](https://github.com/dali1919/AlgoTrader/actions/runs/39312804044) both issue the final [Lot 5 dossier](LOT5_RESEARCH_DATA.md), which embeds this temporal qualification. Across the complete source, 1,236 NUnit tests and 202 Python tests pass, with 91.8% global and 100% changed-source C# coverage. These counts belong to the combined campaign, not solely the Lot 3 methods.
+
+The original 30 requirements remain accounted for, including the three explicit real-corpus exclusions. The issued result does not establish actual macro publication-time completeness or multilingual documentary truth. See [current evidence and scope boundaries](README.md#current-combined-qualification-evidence).
+
 ## Declared scope
 
 This campaign inherits the accepted Lot 2 contract verbatim from `LOT2_REFERENCE_CERTIFICATION.json`: the ten-instrument daily USD fixed ex-post research basket, 2016-01-01 through 2026-10-16, `HistoricalReconstruction`, retained current captures and `CaptureTimeOnly` factor knowledge. It does not replace or repeat Lot 2 financial-price certification.
@@ -35,4 +41,4 @@ The output binds the inherited Lot 2 contract, Lot 3 contract, all source/test/p
 
 ## Decision boundaries
 
-`CertifiedForDeclaredTemporalSafetyScope` certifies only this declared R&D reconstruction and offline safety-control scope after the executed gate succeeds. `GlobalLot3Certified=false` and `FullGlobalReleaseEligible=false` remain explicit. Real macro intraday publication, independently assessed multilingual extraction quality, strict historical availability of current factors, and predictive-model/walk-forward qualification require their own corpus and evidence. The original global requirement register is not rewritten.
+`CertifiedForDeclaredTemporalSafetyScope` certifies only this declared R&D reconstruction and offline safety-control scope after the executed gate succeeds. `GlobalLot3Certified=false` and `FullGlobalReleaseEligible=false` remain explicit. Real macro intraday publication, independently assessed multilingual extraction quality, strict historical availability of current factors, and predictive-model performance or any broader walk-forward corpus require their own qualification. The additive Lot 5 fold controls are qualified only within their explicitly declared safety/data scope. The original global requirement register is not rewritten.

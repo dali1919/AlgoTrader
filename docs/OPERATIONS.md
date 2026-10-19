@@ -35,6 +35,8 @@ Restore into an isolated directory, verify SQLite integrity/FKs and replay froze
 
 ## Health, logs and budgets
 
+For research-data qualification evidence, retain both `lot5-research-data-certificate` and `recovery-drill-evidence` from the [qualified combined run](https://github.com/dali1919/AlgoTrader/actions/runs/39312795147). The first contains the issued dossier, source fingerprints, production series and portable archive; the second retains the operational certificate, TRX and coverage receipts. Artifacts have configured retention limits, so a workflow URL is not a permanent archive. Verify the original dossier ZIP SHA-256 `87de096b838d9000d9836b8ab837cb74b897a196906c4473febb1dbebc5fac45` before replay. Use [Lot 5 reproduction](certification/LOT5_RESEARCH_DATA.md) and preserve the original executable-source identity; these checks do not replace a recovery test of the actual installation.
+
 /health/live reports process liveness. /health/ready checks the existing database/budget services; it does not certify each feeder's freshness, source completeness, Risk write/read convergence or model correctness. Readiness exposes budget diagnostics, so restrict its network exposure where appropriate.
 
 /api/telemetry/research is process-local. Configure separate Logging__LogDirectory values for independently running applications to avoid confusing shared rolling files. Use request/run/source IDs to correlate logs. Debug/Release levels and bounded rolling-file behavior are documented in LOGGING.md. No central tracing/metrics backend is configured by this repository.

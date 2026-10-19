@@ -10,7 +10,7 @@ AlgoTrader is a modular .NET 8 financial research platform for collecting and pr
 | Lot 2 | Issued `CertifiedForDeclaredReferenceScope`: fixed ten-instrument daily historical reconstruction and Windows reference-deployment recovery | Current retained captures; global Lot 2 and full Data Backtest-Ready certification remain ungranted |
 | Lot 3 | Temporal safety controls for the inherited reconstruction scope; PR #35 merged | Real macro/document corpus completeness and strict historical factor availability remain excluded |
 | Lot 4 | Operational reference workflows; PR #34 merged | Exercised local/API/storage scope; full global release remains ungranted |
-| Lot 5 | Source-bound Quant Research dossier, portable frozen datasets, purge/embargo and independent market-window replay | Issuance requires the current CI artifact; research-data readiness does not certify prediction or execution |
+| Lot 5 | Issued `CertifiedForDeclaredResearchDataScope`: portable frozen datasets, purge/embargo and independent market-window replay | Same accepted R&D scope; predictive performance, live execution and global certification remain ungranted |
 
 The existing Lot 2 certificate already covers the declared retrospective R&D use. Later lots reuse its retained evidence. See [certification status and evidence](docs/certification/README.md) and the [Lot 5 research-data dossier](docs/certification/LOT5_RESEARCH_DATA.md) for scope, reproducibility and remaining boundaries.
 
@@ -57,11 +57,11 @@ Documentary metadata, captured full text, macro vintages and market prices have 
 
 ## Verification
 
-The accepted Lot 2 source head `b79e13d` passed all six workflows: 1,157 NUnit cases, 157 Python tests, 91.7% global C# coverage and 97.5% changed-source coverage. The Windows run issued the scoped certificate and measured recovery, startup and native verification at 15.9988112 seconds. These are retained results for that source, not automatically fresh results for later changes.
+The qualified combined source `d4e4d192` passed all 13 `push`/`pull_request` workflow executions: 1,236 NUnit tests and 202 Python tests, with 91.8% global C# coverage and 100% changed-source coverage. Both main CI runs issued the Lot 5 dossier after requalifying the temporal and operational controls. The downloaded dossier was independently checked against the exact source, 54,260 production series points, forty asset/window datasets and the portable source/feature archive. These results identify that executable source; later documentation edits do not create a new financial qualification.
 
-- [Accepted full CI](https://github.com/dali1919/AlgoTrader/actions/runs/39229664101)
-- [Windows certification and downloadable evidence](https://github.com/dali1919/AlgoTrader/actions/runs/39229664145)
-- [Certification reproduction guide](docs/certification/LOT2_REFERENCE_CERTIFICATE.md)
+- [Qualified push CI](https://github.com/dali1919/AlgoTrader/actions/runs/39312795147) and [pull-request CI](https://github.com/dali1919/AlgoTrader/actions/runs/39312804044).
+- [Issued research-data dossier](https://github.com/dali1919/AlgoTrader/actions/runs/39312795147/artifacts/12216977936) and [scope/reproduction guide](docs/certification/LOT5_RESEARCH_DATA.md).
+- [Inherited Windows recovery evidence](docs/certification/LOT2_REFERENCE_CERTIFICATE.md).
 
 Both 80% C# coverage gates remain mandatory. No trading alpha, profitability, live broker execution, high availability or certification of an unobserved installation is established.
 

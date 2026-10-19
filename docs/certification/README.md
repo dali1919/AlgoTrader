@@ -1,6 +1,6 @@
 # Data qualification status
 
-Lots 1–4 are integrated in master as of 19 October 2026 (merge `dd15b054f52c630d2e7fd032236c79ba6dae8d84`). The accepted Lot 2 evidence below retains its original identity. Lot 5 adds the [source-bound Quant Research data dossier](LOT5_RESEARCH_DATA.md); its generated CI certificate supplies the execution decision.
+Lots 1–4 are integrated in master as of 19 October 2026 (merge `dd15b054f52c630d2e7fd032236c79ba6dae8d84`). Lot 5 is implemented and qualified on PR #36 source `d4e4d192de7d6fb2b79bf4a048d8a5b5040dfafd`; the PR remains separate from the merge decision. The original Lot 2 evidence retains its identity, while the [issued Quant Research data dossier](LOT5_RESEARCH_DATA.md) binds the combined executable source and current execution receipts.
 
 ## Decisions
 
@@ -11,10 +11,32 @@ Lots 1–4 are integrated in master as of 19 October 2026 (merge `dd15b054f52c63
 | Global Lot 2 | `GlobalLot2Certified=false` | The separate 44-requirement global gate is not satisfied |
 | Lot 3 temporal safety | `CertifiedForDeclaredTemporalSafetyScope` | Declared reconstruction-safety controls; PR #35 merged |
 | Lot 4 operational reference | `CertifiedForDeclaredReferenceScope` | Exercised API/storage/replay/recovery controls; PR #34 merged |
-| Lot 5 research data | `CertifiedForDeclaredResearchDataScope` only when issued from fresh receipts | Frozen dataset transport, purge/embargo, independent ten-asset/four-window replay and composed scoped decision |
+| Lot 5 research data | Issued `CertifiedForDeclaredResearchDataScope`; `ScopedDataBacktestReady=true` | Frozen dataset transport, purge/embargo, independent ten-asset/four-window replay and composed scoped decision |
 | Full Data Backtest-Ready release | `FullGlobalReleaseEligible=false` | No certification of the entire data module or every later campaign |
 
 The issued scoped certificate already supports the declared retrospective R&D use with retained free-provider captures. No new R&D standard, relabelled global verdict or repeat of accepted evidence collection is needed.
+
+## Current combined qualification evidence
+
+The qualified executable source is `d4e4d192de7d6fb2b79bf4a048d8a5b5040dfafd`. All 13 executions pass: six `push` and seven `pull_request` workflows, including both Windows campaigns. Both main runs actually issue the Lot 5 certificate and retain the generated artifact.
+
+| Check | Verified result |
+| --- | --- |
+| Clean builds | Release and Debug, warnings treated as errors |
+| NUnit | 1,236 passed, zero failed/skipped: 1,206 coverage-tracked plus 30 architecture cases |
+| Python | 202 passed |
+| Global C# line coverage | 12,688/13,823 (91.8%); blocking minimum 80% |
+| Changed C# line coverage | 67/67 (100%); blocking minimum 80% |
+| Temporal qualification | 43 mandatory methods; inherited Lot 3 scope retained |
+| Operational qualification | 32 requirements accounted for, 33 mandatory methods; inherited Lot 4 scope retained |
+| Research-data qualification | 18 requirements accounted for, 21 mandatory methods, 54,260 independently compared series points and forty frozen asset/window identities |
+| Portable archive | Independent envelope/source/feature/label validation after fresh isolated SQLite replay |
+
+- [Push CI](https://github.com/dali1919/AlgoTrader/actions/runs/39312795147) and [pull-request CI](https://github.com/dali1919/AlgoTrader/actions/runs/39312804044).
+- [Issued dossier artifact](https://github.com/dali1919/AlgoTrader/actions/runs/39312795147/artifacts/12216977936), ZIP SHA-256 `87de096b838d9000d9836b8ab837cb74b897a196906c4473febb1dbebc5fac45`.
+- The downloaded artifact was independently checked against the source fingerprint, recomputed market/window oracle and decoded portable archive. See [Lot 5 reproduction and boundaries](LOT5_RESEARCH_DATA.md).
+
+These are combined source results, not an assertion that every original global requirement passed. `GlobalLot3Certified`, `GlobalLot4Certified`, `GlobalLot5Certified`, `FullGlobalReleaseEligible` and `ExecutionReady` remain false. Documentation-only changes preserve the distinction between the identified executable proof and the later documentation commit.
 
 ## Lot 1: accepted foundation
 

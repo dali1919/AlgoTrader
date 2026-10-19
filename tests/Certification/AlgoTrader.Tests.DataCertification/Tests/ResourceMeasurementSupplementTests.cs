@@ -41,9 +41,10 @@ public sealed class ResourceMeasurementSupplementTests
             using var stopSampling = new CancellationTokenSource();
             var sampler = Task.Run(async () =>
             {
+                using var samplerProcess = Process.GetCurrentProcess();
                 while (!stopSampling.IsCancellationRequested)
                 {
-                    peakResident = Math.Max(peakResident, ReadResidentBytes(process, nativeTelemetryErrors));
+                    peakResident = Math.Max(peakResident, ReadResidentBytes(samplerProcess, nativeTelemetryErrors));
                     peakManaged = Math.Max(peakManaged, GC.GetTotalMemory(false));
                     await Task.Delay(10);
                 }
@@ -154,7 +155,11 @@ public sealed class ResourceMeasurementSupplementTests
                 P99Milliseconds = Percentile(ordered, .99), MaximumMilliseconds = ordered[^1],
                 PercentileMethod = "nearest-rank", LockFailures = 0
             }));
-            Assert.That(Percentile(ordered, .95), Is.LessThan(500));
+            // The retained reference contract defines MaximumReadP95Milliseconds; writes have no registered SLA.
+            if (measurements == reads)
+            {
+                Assert.That(Percentile(ordered, .95), Is.LessThan(500));
+            }
         }
     }
 
@@ -164,7 +169,7 @@ public sealed class ResourceMeasurementSupplementTests
         {
             return process.TotalProcessorTime.TotalSeconds;
         }
-        catch (System.ComponentModel.Win32Exception exception)
+        catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException)
         {
             errors.Add("CPU unavailable: " + exception.GetType().Name);
             return null;
@@ -178,7 +183,7 @@ public sealed class ResourceMeasurementSupplementTests
             process.Refresh();
             return process.WorkingSet64;
         }
-        catch (System.ComponentModel.Win32Exception exception)
+        catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException)
         {
             errors.Add("RSS unavailable: " + exception.GetType().Name);
             return 0;

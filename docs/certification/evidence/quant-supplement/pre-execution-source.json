@@ -799,7 +799,7 @@
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/RecoveryReopenCertificationTests.cs": "a416336aca4c4021a72e1082c2afa2348c01a5b6ae32009aa767024da1d63d85",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/ReferenceDeploymentCertificationTests.cs": "b7567b57620cbb3e54f59b7da4cb795f96348364cae5ac4e3b21b65e14638608",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/ReferenceSourceIntegrityCertificationTests.cs": "c20b6c71fb9e320d7b0e03502cf313775061c1cd405d8a5c7fa2785ae719b944",
-    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/ResourceMeasurementSupplementTests.cs": "6ca8113d2ab00315601c532ce785f8df405b25c78174def3b03f86bb3622d90e",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/ResourceMeasurementSupplementTests.cs": "f7dbc78acd761b403b1a00fe8c4bfa282ae90ffe02e2bb6131d8d9d6376227df",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SchemaCertificationTests.cs": "0188d70780f78b4a6a1a1c11b93f7aa11dc37203a8cb8e053b93726f0a0bb833",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SecretLeakageSupplementTests.cs": "3f1371d3b85fcfb062529d29361ad856a5dc041e4263960ee45f6fc4f06e09a7",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs": "c30f2c210842b6a94687fcb733f5d8c001ba6e37ba123a971e9cfb1aa3cb701d",

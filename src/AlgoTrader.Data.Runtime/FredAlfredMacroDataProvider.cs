@@ -235,11 +235,7 @@ public sealed class FredAlfredMacroDataProvider(HttpClient http, string apiKey) 
                 "ALFRED-vintage"));
         }
 
-        return parsed
-            .DistinctBy(item => (item.ObservationDate, item.AvailableAtUtc))
-            .OrderBy(item => item.ObservationDate)
-            .ThenBy(item => item.AvailableAtUtc)
-            .ToArray();
+        return Merge(parsed);
     }
 
     private static string ReadString(JsonElement element, string propertyName)

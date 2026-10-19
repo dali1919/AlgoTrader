@@ -1,0 +1,35 @@
+name: Lot 3 temporal safety qualification
+on:
+  push:
+    branches: [master, codex/data-certification-lot3]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  qualify-temporal-scope:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Bind source before build and execution
+        run: python3 scripts/verify-lot3-certification.py --capture-source TestResults/Lot3/pre-execution-source.json
+      - name: Build production and acceptance projects
+        run: dotnet build AlgoTrader.sln -c Release --warnaserror
+      - name: Execute mandatory temporal and source safety cases
+        run: |
+          dotnet test tests/Certification/AlgoTrader.Tests.DataCertification/AlgoTrader.Tests.DataCertification.csproj -c Release --no-build --results-directory TestResults/Lot3/Certification --logger "trx;LogFileName=certification.trx"
+          dotnet test tests/Integration/AlgoTrader.IntegrationTests/AlgoTrader.IntegrationTests.csproj -c Release --no-build --results-directory TestResults/Lot3/Integration --logger "trx;LogFileName=integration.trx"
+          dotnet test tests/Unit/AlgoTrader.UnitTests/AlgoTrader.UnitTests.csproj -c Release --no-build --results-directory TestResults/Lot3/Unit --logger "trx;LogFileName=unit.trx"
+      - name: Exercise fail-closed qualification policy
+        run: python3 -m unittest discover -s scripts/tests -p test_verify_lot3_certification.py -v
+      - name: Issue declared scope certificate
+        run: python3 scripts/verify-lot3-certification.py --source-receipt TestResults/Lot3/pre-execution-source.json --trx TestResults/Lot3/Certification/certification.trx --trx TestResults/Lot3/Integration/integration.trx --trx TestResults/Lot3/Unit/unit.trx --output TestResults/Lot3/certificate.json
+      - name: Retain source-bound execution and certificate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lot3-temporal-safety-certificate
+          path: TestResults/Lot3/**
+          if-no-files-found: error
+          retention-days: 90

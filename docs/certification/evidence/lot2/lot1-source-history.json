@@ -13,7 +13,8 @@
     "src/AlgoTrader.MarketData/TwelveDataMarketHistoryProvider.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.MarketData/TwelveDataMarketHistoryProvider.cs",
     "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs",
     "src/AlgoTrader.Data.Endpoints/Controllers/MarketDataController.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Data.Endpoints/Controllers/MarketDataController.cs",
-    "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs"
+    "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs",
+    "src/AlgoTrader.Data.Runtime/FredAlfredMacroDataProvider.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Data.Runtime/FredAlfredMacroDataProvider.cs"
   },
   "TestArchives": {
     "tests/Integration/AlgoTrader.IntegrationTests/DataQaHttpRegressionTests.cs": "docs/certification/evidence/lot2/baseline-src/tests/Integration/AlgoTrader.IntegrationTests/DataQaHttpRegressionTests.cs",

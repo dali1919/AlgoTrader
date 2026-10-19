@@ -1,0 +1,39 @@
+{
+  "RuleVersion": "twelvedata-yahoo-vendor-eod-raw-reconstruction-v1",
+  "PriceReferenceQualified": true,
+  "GlobalLot2Certified": false,
+  "DataArchive": {
+    "FileName": "AlgoTrader_Lot2_Yahoo_Reference_2026-10-19.zip",
+    "LibraryFileId": "libfile_be2e1f2d17408191bc92361d634e677f",
+    "Sha256": "01104bc44ae9283f35dd295889a0d2a3d0234a1ee81c03dad60007386c779a8b",
+    "Bytes": 18334452
+  },
+  "SourceHashes": {
+    "scripts/collect-yahoo-reference.py": "ac7956eebb7ba52b9a33497a70bdd5a750d70cb3c8d2668ae3415a501e0f5eca",
+    "scripts/qualify-yahoo-close-reference.py": "c937e276619c1e231bc2b07578a6657c2fc4b1f924e319b8e88ea4ece9ba81b0",
+    "scripts/requirements-yahoo-reference.txt": "b19a6e752f75c7ec23c516f34d758b565d75b1e1c6123c6e909179b169b2c0d4",
+    "scripts/tests/test_yahoo_close_reference.py": "9ad6e7aa9c5a5f3db131eec9321e91f1f3f9b50c76eb6e8a0f9a56135dc19fd7",
+    "scripts/yahoo_close_reference.py": "e59b161d1ce76528f4dbc7e7ede4d0b447966fd23801ca12d802d4df526c3b7c",
+    "src/AlgoTrader.Domain/MarketCloseReferenceBinding.cs": "3193d160bef8ba0035fbb1c029d2ba17b8e9c39b396ed9f3b9e0b481b94775cb",
+    "src/AlgoTrader.Domain/MarketCloseReferencePackage.cs": "748223f04277203ab4a32372e0b7ee5328d3188e77a920c86949dad951afb9e3",
+    "src/AlgoTrader.Domain/MarketCloseReferenceSource.cs": "6325bf47fb05f3e26941e98b6791b2a3300fd0057265841596533a4cbd280d56",
+    "src/AlgoTrader.Domain/ReferenceQualifiedMarketSelection.cs": "d7349a3f1df629ae6719edd0e36a793201473488447723ea3dd74a39e74498d0",
+    "src/AlgoTrader.Research.Runtime/MarketPriceReconciliation.cs": "0ef5333385869635c55ec79c8c782ef6d7638f7a35fcf1c625a777217a45c112",
+    "src/AlgoTrader.Research.Runtime/YahooReferenceQualifiedMarketSelector.cs": "f94c163cba814d59a2460dd2dfc95f3aaea6aafebb1c30e2a5ddb9cff35e389e",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/YahooReferenceQualificationTests.cs": "e8401a090e68ed5b3229e71ba359cd35a14ac1c1c3a7489cf2fbd173f9af2418"
+  },
+  "EvidenceHashes": {
+    "YahooCorpusReplay.cs.txt": "b599baa5e37bcae1c9c91b21eecc01e1b5119133f281e25d3d21483145fe7bd9",
+    "certification.txt": "4786b44619b471e270ae5997839747a4c95876e89e19295077c3ce284b7ad7cd",
+    "collection.json": "5b82bfe913bd527d08f49d1be85cc0a8e9e5e3383cfb354ebe3cbf11bbd512be",
+    "python-suite.txt": "ff6858bd11af75f3d073a5dc7e94043c19c3c1072017def66a57c1378bc161be",
+    "python-red.txt": "9a52f155c8f8f825304af0155c889c0b82fc8fbaaf1cf42836b757b5f0fe52e0",
+    "build.txt": "99b935a5192941215520430d5ac6ed82e7713a7e5775944a709e61579db8013f",
+    "format.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-selection.json": "4eb85a9f2c1446a24e6a2ba3f9f68ac7c420232b7ca6e590a77cc773f2c293b3",
+    "price-qualification.json": "53301dd379aecaba07c4e35d14cd32fb10972e26d4a5e73f6f652c7fa49797ae",
+    "python-green.txt": "97a24cc4713cd2b73b7b5407f7cf62bff52c047b376525e197bd7993f354ca33",
+    "dotnet-red.txt": "23d656792b186cd18c7c64dd8ef4cadfee712d9d494c42be3613a58efeb85551",
+    "certification.nunit.xml": "1591744660e572f51f5ac00bcf335757bde74bdc636603cb69acd9ac9a12f763"
+  }
+}

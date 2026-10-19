@@ -69,7 +69,7 @@ internal static class MarketPriceReconciliation
         }
     }
 
-    private static void Compare(double expected, double actual, string referenceProvider, string provider,
+    internal static void Compare(double expected, double actual, string referenceProvider, string provider,
         MarketPriceReconciliationPolicy policy)
     {
         var allowance = policy.AbsoluteTolerance + policy.RelativeTolerance * Math.Abs(expected);

@@ -1,0 +1,22 @@
+{
+  "RuleVersion": "twelvedata-yahoo-vendor-eod-raw-reconstruction-v1",
+  "PriceReferenceQualified": true,
+  "SelectedRows": 27130,
+  "OriginalObservationsUnchanged": true,
+  "SourceAndCatalogBindingsChecked": true,
+  "ReferenceSnapshotSha256": "cb9cd693249fd6bf4b7491fac567efdbcf6315399c4319a50534779c843d8bf9",
+  "Counts": {
+    "AAPL": 2713,
+    "XOM": 2713,
+    "SPY": 2713,
+    "QQQ": 2713,
+    "VGK": 2713,
+    "EWJ": 2713,
+    "EWH": 2713,
+    "SHY": 2713,
+    "TLT": 2713,
+    "GLD": 2713
+  },
+  "ReleaseEligible": false,
+  "Scope": "Actual native corpus selected in HistoricalReconstruction using retained Yahoo bytes; not global Lot 2 certification"
+}

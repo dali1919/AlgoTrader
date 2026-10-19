@@ -88,3 +88,15 @@ Provider credentials are absent in this runtime. Missing factor/capture vintages
 and full deployed inventory cannot be regenerated from summaries or current
 publisher pages. Preflight and normal qualification retain the exact same scope
 and assertions when the complete operational package becomes available.
+
+## Subsequent Yahoo reference increment
+
+The later user-authorized Yahoo vendor-EOD rule resolves the raw-close numerical
+block for the declared current-vintage HistoricalReconstruction dataset: 27,130
+prices qualify, all 933 original conflicts corroborate Twelve Data and one closed
+session remains quarantined. The new explicit .NET reference selector validates
+original captures and keeps original observations. See
+[scoped price qualification](LOT2_YAHOO_REFERENCE_QUALIFICATION.md).
+This supersedes the earlier absence of a usable full-window independent price
+reference. The unchanged global ten-claim operational intake and global release
+verdict must not be confused with this narrower executable price qualification.

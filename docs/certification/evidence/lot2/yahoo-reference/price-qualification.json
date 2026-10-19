@@ -1,0 +1,104 @@
+{
+  "RuleVersion": "twelvedata-yahoo-vendor-eod-raw-reconstruction-v1",
+  "Scope": {
+    "From": "2016-01-01",
+    "To": "2026-10-16",
+    "UniverseId": "lot2-current-providers-2016",
+    "TemporalMode": "HistoricalReconstruction"
+  },
+  "PriceReferenceQualified": true,
+  "GlobalLot2Certified": false,
+  "ReleaseEligible": false,
+  "ComparedRows": 27130,
+  "QualifiedRows": 27130,
+  "OriginalProviderConflicts": 933,
+  "UnresolvedRows": 0,
+  "QuarantinedRows": 1,
+  "Instruments": [
+    {
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "Compared": 2713,
+      "Qualified": 2713,
+      "OriginalProviderConflicts": 32,
+      "ReferenceCaptureSha256": "0e58cfe2bd415d6773d21105075f9979b33c041222b3742db94ef276aa606e3c"
+    },
+    {
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "Compared": 2713,
+      "Qualified": 2713,
+      "OriginalProviderConflicts": 5,
+      "ReferenceCaptureSha256": "12ad82519843655d183da10fbd1b46fb3d285e29859e3d0931e8c3bc0cfdf9fd"
+    },
+    {
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "Compared": 2713,
+      "Qualified": 2713,
+      "OriginalProviderConflicts": 585,
+      "ReferenceCaptureSha256": "e49217a504b6c9f2e9c62e32f6b3c4edd8d3bfbc84d63002c0acd48313997538"
+    },
+    {
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "Compared": 2713,
+      "Qualified": 2713,
+      "OriginalProviderConflicts": 17,
+      "ReferenceCaptureSha256": "795cb274a0c2eb72d5746b4ee40b51377eaea8ea15547770a9664612c396194a"
+    },
+    {
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "Compared": 2713,
+      "Qualified": 2713,
+      "OriginalProviderConflicts": 71,
+      "ReferenceCaptureSha256": "886fbeee17a15b2537c6a73c32cb4fe4e6a9d34d04fcddbc1dfd970048d6de74"
+    },
+    {
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "Compared": 2713,
+      "Qualified": 2713,
+      "OriginalProviderConflicts": 80,
+      "ReferenceCaptureSha256": "b2107cf9c680dad951de1e7e7e61e39db5f6d136b62061bf387c688b82d141d3"
+    },
+    {
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "Compared": 2713,
+      "Qualified": 2713,
+      "OriginalProviderConflicts": 16,
+      "ReferenceCaptureSha256": "6684e1c47f1aa3a1d1397f8f4289fdf74023c25f18fd1c6fccfb626c378d2e6c"
+    },
+    {
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "Compared": 2713,
+      "Qualified": 2713,
+      "OriginalProviderConflicts": 3,
+      "ReferenceCaptureSha256": "50eec51a443548ff849cab8029b437832dda2af2fded621c6e3e0314d71abd19"
+    },
+    {
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "Compared": 2713,
+      "Qualified": 2713,
+      "OriginalProviderConflicts": 26,
+      "ReferenceCaptureSha256": "65e6c37db09d3d0361de6f68763d862c08de70285c815dbc25fd4686a2f96131"
+    },
+    {
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "Compared": 2713,
+      "Qualified": 2713,
+      "OriginalProviderConflicts": 98,
+      "ReferenceCaptureSha256": "e8fb7151a4aa40a2a54debdcc9375f8305fe807938cc4facb090097b0d02c9e5"
+    }
+  ],
+  "ReferenceSnapshotSha256": "cb9cd693249fd6bf4b7491fac567efdbcf6315399c4319a50534779c843d8bf9",
+  "CollectionManifestSha256": "5b82bfe913bd527d08f49d1be85cc0a8e9e5e3383cfb354ebe3cbf11bbd512be",
+  "CalendarSha256": "fc04b73a34e876e942ecf2c077aa7155981c77d0dcdb86aa070caa80cebfc885",
+  "YFinanceVersion": "1.7.0",
+  "Limits": "Current-vintage vendor EOD price-reference qualification only. Yahoo split reconstruction is not historical-as-known evidence; exchange authority, historical factor vintages, full calendar/lifecycle and deployed recovery requirements are not certified."
+}

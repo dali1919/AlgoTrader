@@ -123,3 +123,10 @@ sides: `ExchangeEndOfDay`, `ConsolidatedDaily` or `PrimaryExchangeAuction`. Miss
 unknown and differing definitions fail even at equal prices. The enum matches the
 native financial selection policy; assigning a convention is not proof of it.
 Adjusted-factor rows and operational approvals cannot be dated in the future.
+
+A separate explicit Yahoo vendor-EOD raw-price rule is now available for the
+current-vintage HistoricalReconstruction scope. See
+[LOT2_YAHOO_REFERENCE_QUALIFICATION.md](LOT2_YAHOO_REFERENCE_QUALIFICATION.md).
+Its two-source financial pair is Twelve Data plus retained Yahoo captures; Alpaca
+remains a distinct consolidated-close diagnostic. Its scoped price result does
+not automatically approve or populate this global operational intake.

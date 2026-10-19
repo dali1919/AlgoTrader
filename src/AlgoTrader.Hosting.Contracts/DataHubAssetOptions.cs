@@ -84,6 +84,12 @@ public sealed class DataHubAssetOptions
         set;
     } = new(StringComparer.OrdinalIgnoreCase);
 
+    public MarketPriceReconciliationPolicy? PriceReconciliation
+    {
+        get;
+        set;
+    }
+
     public MarketDataAsset ToMarketDataAsset()
     {
         return new MarketDataAsset(
@@ -100,6 +106,9 @@ public sealed class DataHubAssetOptions
             ProxyRationale,
             EffectiveProviderMappings,
             CatalogValidFrom,
-            CatalogValidTo);
+            CatalogValidTo)
+        {
+            PriceReconciliation = PriceReconciliation
+        };
     }
 }

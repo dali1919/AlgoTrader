@@ -34,7 +34,7 @@ public sealed class DiscoveryController(DiscoveryOrchestrator runner) : Controll
                     error = exception.Message
                 });
         }
-        catch (InvalidOperationException exception)
+        catch (Exception exception) when (exception is InvalidOperationException or InvalidDataException)
         {
             return UnprocessableEntity(
                 new

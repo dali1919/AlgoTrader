@@ -22,3 +22,4 @@ The utility rejects symlinks, unexpected/missing files and checksum changes, ver
 python3 -m unittest discover -s scripts/tests -p test_evidence_retention_recovery.py -v
 ```
 Five executed tests cover reference preservation and accountable deletion/recovery, tampering/overwrite refusal, undeclared files/symlinks, stale protected sources, and canonicalized reference aliases.
+

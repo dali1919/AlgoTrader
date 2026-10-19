@@ -10,4 +10,5 @@ public sealed record StoredDiscoveryTrainRequest(
     int MaximumDocuments = 10000,
     bool AllowIncompleteCoverage = false,
     string MarketTemporalMode = "StrictObservedAsOf",
-    DateTimeOffset? MarketKnownByUtc = null);
+    DateTimeOffset? MarketKnownByUtc = null,
+    bool RequireQualifiedReferences = false);

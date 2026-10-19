@@ -83,7 +83,8 @@ public sealed class MarketHistorySynchronizer(
                     {
                         calendars[asset.Id] = await ReadCalendarKnowledgeAsync(asset, targetDate, cancellationToken);
                     }
-                    var sourceRequests = await PlanRequestsAsync(mappedAssets, provider, coverage, coverageReport, targetDate, cancellationToken);
+                    var providerCoverage = await ReadProviderCoverageAsync(mappedAssets, provider.Name, coverage, coverageReport, targetDate, cancellationToken);
+                    var sourceRequests = await PlanRequestsAsync(mappedAssets, provider, providerCoverage.Boundaries, providerCoverage.Coverage, targetDate, cancellationToken);
                     foreach (var request in sourceRequests.SelectMany(SplitRequest))
                     {
                         var response = await provider.GetDailyBarsAsync(request, cancellationToken);
@@ -138,11 +139,14 @@ public sealed class MarketHistorySynchronizer(
                     coverageReport = coverageState.Coverage;
                     pendingAssets.RemoveAll(asset =>
                         !NeedsHistory(asset.Id, coverage, coverageReport, targetDate));
-                    if (pendingAssets.Count > 0)
+                    var sourceCoverage = await ReadProviderCoverageAsync(mappedAssets, provider.Name, coverage, coverageReport, targetDate, cancellationToken);
+                    var incomplete = pendingAssets.Where(asset => asset.PriceReconciliation?.MinimumProviderCount is not > 1
+                        || NeedsHistory(asset.Id, sourceCoverage.Boundaries, sourceCoverage.Coverage, targetDate)).ToArray();
+                    if (incomplete.Length > 0)
                     {
                         errors.Add(
                             $"{provider.Name} returned no complete history for: " +
-                            string.Join(", ", pendingAssets.Select(asset => asset.Id)));
+                            string.Join(", ", incomplete.Select(asset => asset.Id)));
                     }
                 }
                 catch (Exception exception) when (exception is not OperationCanceledException)
@@ -225,12 +229,27 @@ public sealed class MarketHistorySynchronizer(
             var historicalByTimestamp = historical.ToDictionary(bar => bar.Timestamp);
             var reconciled = missingRisk.Length == 0 && riskBars.Count == historical.Length && riskBars.All(bar => historicalByTimestamp.TryGetValue(bar.TimestampUtc, out var history)
                 && history.Close == bar.Close && history.Provider == bar.Provider);
+            var independentMissing = Array.Empty<DateOnly>();
+            var asset = assets.Single(row => string.Equals(row.Id, item.Symbol, StringComparison.OrdinalIgnoreCase));
+            if (asset.PriceReconciliation?.MinimumProviderCount is > 1 and var minimum)
+            {
+                var native = await ReadEligibleSourceRowsAsync(asset, targetDate, cancellationToken);
+                var independentDates = native.GroupBy(row => DateOnly.FromDateTime(row.AvailableAtUtc.UtcDateTime))
+                    .Where(group => group.Select(row => row.Provider).Distinct(StringComparer.OrdinalIgnoreCase).Count() >= minimum)
+                    .Select(group => group.Key).ToHashSet();
+                var expected = referenceCalendars.TryGetValue(asset.TradingCalendarId, out var calendarSessions)
+                    ? calendarSessions : riskDates.Concat(item.MissingSessions).ToHashSet();
+                independentMissing = expected.Where(day => day >= item.RequestedFrom && day <= targetDate
+                    && !independentDates.Contains(day)).Order().ToArray();
+            }
             coverage[index] = item with
             {
+                MissingSessions = item.MissingSessions.Concat(independentMissing).Distinct().Order().ToArray(),
                 ProjectionMissingSessions = missingRisk,
                 ProjectionsReconciled = reconciled,
-                IsComplete = item.IsComplete && reconciled,
+                IsComplete = item.IsComplete && reconciled && independentMissing.Length == 0,
                 Warnings = [.. item.Warnings,
+                    .. (independentMissing.Length == 0 ? Array.Empty<string>() : [$"Independent provider coverage is missing for {independentMissing.Length} session(s)."]),
                     .. (_sourceWarnings.TryGetValue(item.Symbol, out var sourceWarning) ? new[] { sourceWarning } : Array.Empty<string>()),
                     .. (reconciled ? Array.Empty<string>() : ["Risk and historical projections are not reconciled."]),
                     .. (_deferredUntil.TryGetValue(item.Symbol, out var retryAfter)
@@ -239,6 +258,48 @@ public sealed class MarketHistorySynchronizer(
             };
         }
         return (boundaries, coverage);
+    }
+
+    private async Task<NativeMarketObservation[]> ReadEligibleSourceRowsAsync(MarketDataAsset asset, DateOnly targetDate, CancellationToken cancellationToken)
+    {
+        var rows = await marketRepository.ReadNativeObservationsAsync(asset.Id,
+            new(initialHistoryStart.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero), EndOfDay(targetDate),
+            "HistoricalReconstruction", cancellationToken);
+        return rows.Where(row => row.RecordedAtUtc <= _clock.GetUtcNow() && row.BarSize == "1d"
+            && (asset.ProviderSymbols.Keys.Contains(row.Provider, StringComparer.OrdinalIgnoreCase)
+                || asset.EffectiveProviderMappings?.Any(mapping => string.Equals(mapping.Provider, row.Provider, StringComparison.OrdinalIgnoreCase)) == true)
+            && (catalog is null || row.CatalogVersionId == catalog.Id
+                && catalog.Bindings.Any(binding => string.Equals(binding.ResearchAssetId, asset.Id, StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(binding.InstrumentId, row.InstrumentId, StringComparison.OrdinalIgnoreCase)
+                    && InstrumentCatalog.Includes(binding.ValidFrom, binding.ValidTo, DateOnly.FromDateTime(row.AvailableAtUtc.UtcDateTime)))
+                && catalog.ProviderMappings.Any(mapping => string.Equals(mapping.Provider, row.Provider, StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(mapping.InstrumentId, row.InstrumentId, StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(mapping.ProviderSymbol, row.SourceProviderSymbol, StringComparison.OrdinalIgnoreCase)
+                    && InstrumentCatalog.Includes(mapping.ValidFrom, mapping.ValidTo, DateOnly.FromDateTime(row.AvailableAtUtc.UtcDateTime)))))
+            .ToArray();
+    }
+
+    private async Task<(IReadOnlyDictionary<string, MarketBarCoverage> Boundaries, MarketAssetCoverage[] Coverage)> ReadProviderCoverageAsync(
+        MarketDataAsset[] mappedAssets, string provider, IReadOnlyDictionary<string, MarketBarCoverage> boundaries,
+        MarketAssetCoverage[] coverage, DateOnly targetDate, CancellationToken cancellationToken)
+    {
+        var resultBoundaries = boundaries.ToDictionary(entry => entry.Key, entry => entry.Value, StringComparer.OrdinalIgnoreCase);
+        var resultCoverage = coverage.ToArray();
+        foreach (var asset in mappedAssets.Where(asset => asset.PriceReconciliation?.MinimumProviderCount is > 1))
+        {
+            var rows = (await ReadEligibleSourceRowsAsync(asset, targetDate, cancellationToken))
+                .Where(row => string.Equals(row.Provider, provider, StringComparison.OrdinalIgnoreCase)).ToArray();
+            var dates = rows.Select(row => DateOnly.FromDateTime(row.AvailableAtUtc.UtcDateTime)).ToHashSet();
+            resultBoundaries[asset.Id] = new(asset.Id, dates.Count == 0 ? null : dates.Min(), dates.Count == 0 ? null : dates.Max());
+            var calendar = await ReadCalendarKnowledgeAsync(asset, targetDate, cancellationToken);
+            var calendars = calendar is null ? null : new Dictionary<string, HashSet<DateOnly>> { [asset.TradingCalendarId] = calendar.CompletedSessions(_clock.GetUtcNow()) };
+            var known = calendar is null ? null : new Dictionary<string, HashSet<DateOnly>> { [asset.TradingCalendarId] = calendar.KnownDates };
+            var source = MarketCoverageEvaluator.Evaluate([asset], new Dictionary<string, HashSet<DateOnly>> { [asset.Id] = dates },
+                resultBoundaries, initialHistoryStart, targetDate, calendars, known, catalog).Single();
+            var index = Array.FindIndex(resultCoverage, item => string.Equals(item.Symbol, asset.Id, StringComparison.OrdinalIgnoreCase));
+            resultCoverage[index] = source;
+        }
+        return (resultBoundaries, resultCoverage);
     }
 
     private bool NeedsHistory(
@@ -427,6 +488,11 @@ public sealed class MarketHistorySynchronizer(
         var starts = new List<(MarketDataAsset Asset, DateOnly From)>();
         foreach (var asset in mappedAssets)
         {
+            if (asset.PriceReconciliation?.MinimumProviderCount is > 1
+                && !NeedsHistory(asset.Id, boundaries, coverage, targetDate))
+            {
+                continue;
+            }
             var from = GetRequiredStart(asset, boundaries, coverage);
             if (provider.EarliestRequestDate is { } floor && from < floor)
             {
@@ -679,3 +745,5 @@ public sealed class MarketHistorySynchronizer(
         };
     }
 }
+
+

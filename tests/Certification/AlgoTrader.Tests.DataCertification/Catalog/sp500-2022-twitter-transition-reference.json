@@ -1,0 +1,12 @@
+{
+  "Kind": "PublisherFactSummary",
+  "Publisher": "S&P Dow Jones Indices",
+  "Url": "https://press.spglobal.com/2022-10-27-Arch-Capital-Group-Set-to-Join-S-P-500-RXO-to-Join-S-P-MidCap-400-Bread-Financial-Holdings-to-Join-S-P-SmallCap-600",
+  "PublishedDate": "2022-10-27",
+  "RetrievedDate": "2026-10-18",
+  "UniverseId": "SP500",
+  "EffectiveBeforeOpen": "2022-11-01",
+  "Removed": { "InstrumentId": "twitter-common", "Symbol": "TWTR", "Exchange": "XNYS" },
+  "Added": { "InstrumentId": "arch-capital-common", "Symbol": "ACGL", "Exchange": "XNAS" },
+  "Scope": "This two-constituent index transition only. Not complete membership history, a delisting date, or proof of capture in 2022. Derived factual summary, not an original HTTP response."
+}

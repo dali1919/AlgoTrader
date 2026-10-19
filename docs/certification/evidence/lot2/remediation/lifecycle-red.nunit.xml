@@ -1,0 +1,196 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="LifetimeTests.dll" fullname="/workspace/scratch/b1dc752b6e9b/AlgoTrader/artifacts/lot2-validation/LifetimeTests.dll" testcasecount="9" result="Failed" start-time="2026-10-18T19:21:13.0827821Z" end-time="2026-10-18T19:21:13.1752131Z" duration="0.092403" total="9" passed="2" failed="7" inconclusive="0" skipped="0" warnings="0" asserts="10" random-seed="1757114388">
+  <command-line><![CDATA[/workspace/scratch/b1dc752b6e9b/AlgoTrader/artifacts/lot2-validation/ValidationRunner.dll artifacts/lot2-validation/LifetimeTests.dll --workers=0 --result=artifacts/lot2-validation/lifecycle-red.xml]]></command-line>
+  <filter />
+  <test-suite type="Assembly" id="1013" name="LifetimeTests.dll" fullname="/workspace/scratch/b1dc752b6e9b/AlgoTrader/artifacts/lot2-validation/LifetimeTests.dll" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-10-18T19:21:13.0827821Z" end-time="2026-10-18T19:21:13.1752131Z" duration="0.092403" total="9" passed="2" failed="7" warnings="0" inconclusive="0" skipped="0" asserts="10">
+    <environment framework-version="3.14.0.0" clr-version="8.0.32" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/b1dc752b6e9b/AlgoTrader" machine-name="8f0ad6c5d5a6" user="root" user-domain="8f0ad6c5d5a6" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="NumberOfTestWorkers" value="0" />
+      <setting name="WorkDirectory" value="/workspace/scratch/b1dc752b6e9b/AlgoTrader" />
+    </settings>
+    <properties>
+      <property name="_PID" value="2" />
+      <property name="_APPDOMAIN" value="ValidationRunner" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="TestSuite" id="1014" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-10-18T19:21:13.0863351Z" end-time="2026-10-18T19:21:13.1752093Z" duration="0.088874" total="9" passed="2" failed="7" warnings="0" inconclusive="0" skipped="0" asserts="10">
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1015" name="Tests" fullname="AlgoTrader.Tests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-10-18T19:21:13.0866787Z" end-time="2026-10-18T19:21:13.1752059Z" duration="0.088527" total="9" passed="2" failed="7" warnings="0" inconclusive="0" skipped="0" asserts="10">
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1016" name="DataCertification" fullname="AlgoTrader.Tests.DataCertification" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-10-18T19:21:13.0866893Z" end-time="2026-10-18T19:21:13.1752023Z" duration="0.088513" total="9" passed="2" failed="7" warnings="0" inconclusive="0" skipped="0" asserts="10">
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1017" name="Tests" fullname="AlgoTrader.Tests.DataCertification.Tests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-10-18T19:21:13.0866925Z" end-time="2026-10-18T19:21:13.1751982Z" duration="0.088506" total="9" passed="2" failed="7" warnings="0" inconclusive="0" skipped="0" asserts="10">
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1000" name="InstrumentLifetimeCertificationTests" fullname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests" classname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-10-18T19:21:13.0866951Z" end-time="2026-10-18T19:21:13.1751937Z" duration="0.088499" total="9" passed="2" failed="7" warnings="0" inconclusive="0" skipped="0" asserts="10">
+              <properties>
+                <property name="Category" value="DataCertification" />
+                <property name="Category" value="Offline" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1012" name="Create_OpenMappingsAcrossDelisting_RequestsOnlyTradableDates" fullname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Create_OpenMappingsAcrossDelisting_RequestsOnlyTradableDates" methodname="Create_OpenMappingsAcrossDelisting_RequestsOnlyTradableDates" classname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests" runstate="Runnable" seed="297346992" result="Failed" start-time="2026-10-18T19:21:13.0883629Z" end-time="2026-10-18T19:21:13.1609636Z" duration="0.072654" asserts="2">
+                <failure>
+                  <message><![CDATA[  Expected: 01/01/2020
+  But was:  01/01/2019
+]]></message>
+                  <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Create_OpenMappingsAcrossDelisting_RequestsOnlyTradableDates()
+]]></stack-trace>
+                </failure>
+                <assertions>
+                  <assertion result="Failed">
+                    <message><![CDATA[  Expected: 01/01/2020
+  But was:  01/01/2019
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Create_OpenMappingsAcrossDelisting_RequestsOnlyTradableDates()
+]]></stack-trace>
+                  </assertion>
+                </assertions>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1007" name="Resolve_InsideTradableLifetime_ResolvesHistoricalInstrument" fullname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Resolve_InsideTradableLifetime_ResolvesHistoricalInstrument" classname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-18T19:21:13.1622685Z" end-time="2026-10-18T19:21:13.1645438Z" duration="0.002275" total="2" passed="2" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="2">
+                <test-case id="1005" name="Resolve_InsideTradableLifetime_ResolvesHistoricalInstrument(&quot;2020-01-01&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Resolve_InsideTradableLifetime_ResolvesHistoricalInstrument(&quot;2020-01-01&quot;)" methodname="Resolve_InsideTradableLifetime_ResolvesHistoricalInstrument" classname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests" runstate="Runnable" seed="1278592127" result="Passed" start-time="2026-10-18T19:21:13.1624639Z" end-time="2026-10-18T19:21:13.1635822Z" duration="0.001118" asserts="1" />
+                <test-case id="1006" name="Resolve_InsideTradableLifetime_ResolvesHistoricalInstrument(&quot;2020-12-31&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Resolve_InsideTradableLifetime_ResolvesHistoricalInstrument(&quot;2020-12-31&quot;)" methodname="Resolve_InsideTradableLifetime_ResolvesHistoricalInstrument" classname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests" runstate="Runnable" seed="452447694" result="Passed" start-time="2026-10-18T19:21:13.1636730Z" end-time="2026-10-18T19:21:13.1639137Z" duration="0.000241" asserts="1" />
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1004" name="Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen" fullname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen" classname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-10-18T19:21:13.1648245Z" end-time="2026-10-18T19:21:13.1696407Z" duration="0.004816" total="3" passed="0" failed="3" warnings="0" inconclusive="0" skipped="0" asserts="3">
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1001" name="Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(&quot;2019-12-31&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(&quot;2019-12-31&quot;)" methodname="Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen" classname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests" runstate="Runnable" seed="752331148" result="Failed" start-time="2026-10-18T19:21:13.1648400Z" end-time="2026-10-18T19:21:13.1680896Z" duration="0.003250" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.InvalidOperationException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(String date)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.InvalidOperationException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(String date)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1002" name="Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(&quot;2021-01-01&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(&quot;2021-01-01&quot;)" methodname="Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen" classname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests" runstate="Runnable" seed="1902967852" result="Failed" start-time="2026-10-18T19:21:13.1681294Z" end-time="2026-10-18T19:21:13.1690040Z" duration="0.000875" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.InvalidOperationException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(String date)
+   at InvokeStub_InstrumentLifetimeCertificationTests.Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.InvalidOperationException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(String date)
+   at InvokeStub_InstrumentLifetimeCertificationTests.Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1003" name="Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(&quot;2022-01-01&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(&quot;2022-01-01&quot;)" methodname="Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen" classname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests" runstate="Runnable" seed="759777740" result="Failed" start-time="2026-10-18T19:21:13.1690388Z" end-time="2026-10-18T19:21:13.1695622Z" duration="0.000523" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.InvalidOperationException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(String date)
+   at InvokeStub_InstrumentLifetimeCertificationTests.Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.InvalidOperationException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(String date)
+   at InvokeStub_InstrumentLifetimeCertificationTests.Resolve_OutsideTradableLifetime_RejectsEvenWhenMappingAndMembershipAreOpen(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1011" name="Validate_InvalidOrIncompleteLifetime_Rejects" fullname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Validate_InvalidOrIncompleteLifetime_Rejects" classname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-10-18T19:21:13.1696493Z" end-time="2026-10-18T19:21:13.1751766Z" duration="0.005527" total="3" passed="0" failed="3" warnings="0" inconclusive="0" skipped="0" asserts="3">
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1008" name="Validate_InvalidOrIncompleteLifetime_Rejects(&quot;2020-01-01&quot;,&quot;2020-01-01&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Validate_InvalidOrIncompleteLifetime_Rejects(&quot;2020-01-01&quot;,&quot;2020-01-01&quot;)" methodname="Validate_InvalidOrIncompleteLifetime_Rejects" classname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests" runstate="Runnable" seed="505299413" result="Failed" start-time="2026-10-18T19:21:13.1696791Z" end-time="2026-10-18T19:21:13.1737431Z" duration="0.004064" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Validate_InvalidOrIncompleteLifetime_Rejects(String from, String until)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Validate_InvalidOrIncompleteLifetime_Rejects(String from, String until)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1009" name="Validate_InvalidOrIncompleteLifetime_Rejects(&quot;2021-01-01&quot;,&quot;2020-01-01&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Validate_InvalidOrIncompleteLifetime_Rejects(&quot;2021-01-01&quot;,&quot;2020-01-01&quot;)" methodname="Validate_InvalidOrIncompleteLifetime_Rejects" classname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests" runstate="Runnable" seed="1739575800" result="Failed" start-time="2026-10-18T19:21:13.1737764Z" end-time="2026-10-18T19:21:13.1745539Z" duration="0.000778" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Validate_InvalidOrIncompleteLifetime_Rejects(String from, String until)
+   at InvokeStub_InstrumentLifetimeCertificationTests.Validate_InvalidOrIncompleteLifetime_Rejects(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Validate_InvalidOrIncompleteLifetime_Rejects(String from, String until)
+   at InvokeStub_InstrumentLifetimeCertificationTests.Validate_InvalidOrIncompleteLifetime_Rejects(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1010" name="Validate_InvalidOrIncompleteLifetime_Rejects(null,&quot;2020-01-01&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Validate_InvalidOrIncompleteLifetime_Rejects(null,&quot;2020-01-01&quot;)" methodname="Validate_InvalidOrIncompleteLifetime_Rejects" classname="AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests" runstate="Runnable" seed="1285610845" result="Failed" start-time="2026-10-18T19:21:13.1746078Z" end-time="2026-10-18T19:21:13.1751326Z" duration="0.000525" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Validate_InvalidOrIncompleteLifetime_Rejects(String from, String until)
+   at InvokeStub_InstrumentLifetimeCertificationTests.Validate_InvalidOrIncompleteLifetime_Rejects(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.InstrumentLifetimeCertificationTests.Validate_InvalidOrIncompleteLifetime_Rejects(String from, String until)
+   at InvokeStub_InstrumentLifetimeCertificationTests.Validate_InvalidOrIncompleteLifetime_Rejects(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

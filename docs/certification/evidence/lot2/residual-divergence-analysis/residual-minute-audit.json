@@ -1,0 +1,574 @@
+{
+  "ReleaseEligible": false,
+  "OriginalDailyConflicts": 933,
+  "AuctionCorroborations": 920,
+  "SupplementalMinuteCorroborations": 10,
+  "UncorroboratedCases": 3,
+  "MissingMinutes": [
+    {
+      "Symbol": "XOM",
+      "Session": "2019-08-12"
+    },
+    {
+      "Symbol": "GLD",
+      "Session": "2019-08-12"
+    }
+  ],
+  "DisagreeingMinutes": [
+    {
+      "Symbol": "AAPL",
+      "Session": "2020-07-09",
+      "PrimaryClose": 383.01001,
+      "MinuteClose": 382.6599
+    }
+  ],
+  "Cases": [
+    {
+      "Symbol": "AAPL",
+      "Session": "2020-07-09",
+      "OriginalComparison": {
+        "Session": "2020-07-09",
+        "PrimaryClose": 383.01001,
+        "ReferenceClose": 382.73,
+        "Difference": 0.2800100000000043,
+        "Tolerance": 0.048301001
+      },
+      "AuctionClassification": "PrimaryAuctionDisagreesWithTwelveData",
+      "Receipt": {
+        "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+        "Parameters": {
+          "symbols": "AAPL",
+          "start": "2020-07-09T19:59:00Z",
+          "end": "2020-07-09T19:59:59.999999Z",
+          "timeframe": "1Min",
+          "adjustment": "raw",
+          "feed": "sip",
+          "limit": 10000
+        },
+        "Status": 200,
+        "CapturedAtUtc": "2026-10-18T22:52:50.095500+00:00",
+        "Sha256": "d9ed6b57f332a658b360bdc5d0034b6973b99b6a9c72b93bff7c774e0f21aa9e"
+      },
+      "Convention": "ConsolidatedLastRegularMinuteClose",
+      "EligibleForDailySubstitution": false,
+      "NumericallySupportsPrimary": false,
+      "Status": "ObservedMinute",
+      "ReferenceClose": 382.6599,
+      "Difference": 0.35011000000002923,
+      "Tolerance": 0.048301001,
+      "Bar": {
+        "c": 382.6599,
+        "h": 383.2,
+        "l": 382.59,
+        "n": 3297,
+        "o": 382.95,
+        "t": "2020-07-09T19:59:00Z",
+        "v": 274623,
+        "vw": 383.003047
+      }
+    },
+    {
+      "Symbol": "XOM",
+      "Session": "2019-08-12",
+      "OriginalComparison": {
+        "Session": "2019-08-12",
+        "PrimaryClose": 69.63,
+        "ReferenceClose": 69.505,
+        "Difference": 0.125,
+        "Tolerance": 0.016963
+      },
+      "AuctionClassification": "MissingOrAmbiguousPrimaryAuction",
+      "Receipt": {
+        "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+        "Parameters": {
+          "symbols": "XOM",
+          "start": "2019-08-12T19:59:00Z",
+          "end": "2019-08-12T19:59:59.999999Z",
+          "timeframe": "1Min",
+          "adjustment": "raw",
+          "feed": "sip",
+          "limit": 10000
+        },
+        "Status": 200,
+        "CapturedAtUtc": "2026-10-18T22:52:55.478955+00:00",
+        "Sha256": "c700148960d500511ad0040f8b1c3c6ebbac07572176aff49cfc66b69eec9aee"
+      },
+      "Convention": "ConsolidatedLastRegularMinuteClose",
+      "EligibleForDailySubstitution": false,
+      "NumericallySupportsPrimary": false,
+      "Status": "MissingMinute"
+    },
+    {
+      "Symbol": "VGK",
+      "Session": "2016-01-15",
+      "OriginalComparison": {
+        "Session": "2016-01-15",
+        "PrimaryClose": 45.26,
+        "ReferenceClose": 45.24,
+        "Difference": 0.01999999999999602,
+        "Tolerance": 0.014526
+      },
+      "AuctionClassification": "PrimaryAuctionDisagreesWithTwelveData",
+      "Receipt": {
+        "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+        "Parameters": {
+          "symbols": "VGK",
+          "start": "2016-01-15T20:59:00Z",
+          "end": "2016-01-15T20:59:59.999999Z",
+          "timeframe": "1Min",
+          "adjustment": "raw",
+          "feed": "sip",
+          "limit": 10000
+        },
+        "Status": 200,
+        "CapturedAtUtc": "2026-10-18T22:53:00.967302+00:00",
+        "Sha256": "505d0bb7c37574db8b8e10287c607f6b714b6abe9ae4c7df4236e7b1be666348"
+      },
+      "Convention": "ConsolidatedLastRegularMinuteClose",
+      "EligibleForDailySubstitution": false,
+      "NumericallySupportsPrimary": true,
+      "Status": "ObservedMinute",
+      "ReferenceClose": 45.25,
+      "Difference": 0.00999999999999801,
+      "Tolerance": 0.014526,
+      "Bar": {
+        "c": 45.25,
+        "h": 45.27,
+        "l": 45.235,
+        "n": 589,
+        "o": 45.25,
+        "t": "2016-01-15T20:59:00Z",
+        "v": 333049,
+        "vw": 45.250046
+      }
+    },
+    {
+      "Symbol": "VGK",
+      "Session": "2016-03-31",
+      "OriginalComparison": {
+        "Session": "2016-03-31",
+        "PrimaryClose": 48.52,
+        "ReferenceClose": 48.54,
+        "Difference": 0.01999999999999602,
+        "Tolerance": 0.014852
+      },
+      "AuctionClassification": "PrimaryAuctionDisagreesWithTwelveData",
+      "Receipt": {
+        "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+        "Parameters": {
+          "symbols": "VGK",
+          "start": "2016-03-31T19:59:00Z",
+          "end": "2016-03-31T19:59:59.999999Z",
+          "timeframe": "1Min",
+          "adjustment": "raw",
+          "feed": "sip",
+          "limit": 10000
+        },
+        "Status": 200,
+        "CapturedAtUtc": "2026-10-18T22:53:06.465266+00:00",
+        "Sha256": "cc5268777fa3f310ece8f5465a9c2745106e04d4bc4126f3beddb8c8c9818688"
+      },
+      "Convention": "ConsolidatedLastRegularMinuteClose",
+      "EligibleForDailySubstitution": false,
+      "NumericallySupportsPrimary": true,
+      "Status": "ObservedMinute",
+      "ReferenceClose": 48.52,
+      "Difference": 0.0,
+      "Tolerance": 0.014852,
+      "Bar": {
+        "c": 48.52,
+        "h": 48.54,
+        "l": 48.51,
+        "n": 720,
+        "o": 48.535,
+        "t": "2016-03-31T19:59:00Z",
+        "v": 285116,
+        "vw": 48.527045
+      }
+    },
+    {
+      "Symbol": "VGK",
+      "Session": "2016-05-11",
+      "OriginalComparison": {
+        "Session": "2016-05-11",
+        "PrimaryClose": 48.75,
+        "ReferenceClose": 48.73,
+        "Difference": 0.020000000000003126,
+        "Tolerance": 0.014875
+      },
+      "AuctionClassification": "PrimaryAuctionDisagreesWithTwelveData",
+      "Receipt": {
+        "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+        "Parameters": {
+          "symbols": "VGK",
+          "start": "2016-05-11T19:59:00Z",
+          "end": "2016-05-11T19:59:59.999999Z",
+          "timeframe": "1Min",
+          "adjustment": "raw",
+          "feed": "sip",
+          "limit": 10000
+        },
+        "Status": 200,
+        "CapturedAtUtc": "2026-10-18T22:53:12.095567+00:00",
+        "Sha256": "7638a8d7dfad225591df2ba4cc010ca9fce1bf05694d3f7487190546b0f43b62"
+      },
+      "Convention": "ConsolidatedLastRegularMinuteClose",
+      "EligibleForDailySubstitution": false,
+      "NumericallySupportsPrimary": true,
+      "Status": "ObservedMinute",
+      "ReferenceClose": 48.76,
+      "Difference": 0.00999999999999801,
+      "Tolerance": 0.014875,
+      "Bar": {
+        "c": 48.76,
+        "h": 48.78,
+        "l": 48.75,
+        "n": 428,
+        "o": 48.78,
+        "t": "2016-05-11T19:59:00Z",
+        "v": 166636,
+        "vw": 48.767643
+      }
+    },
+    {
+      "Symbol": "VGK",
+      "Session": "2016-05-17",
+      "OriginalComparison": {
+        "Session": "2016-05-17",
+        "PrimaryClose": 48.3,
+        "ReferenceClose": 48.28,
+        "Difference": 0.01999999999999602,
+        "Tolerance": 0.01483
+      },
+      "AuctionClassification": "PrimaryAuctionDisagreesWithTwelveData",
+      "Receipt": {
+        "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+        "Parameters": {
+          "symbols": "VGK",
+          "start": "2016-05-17T19:59:00Z",
+          "end": "2016-05-17T19:59:59.999999Z",
+          "timeframe": "1Min",
+          "adjustment": "raw",
+          "feed": "sip",
+          "limit": 10000
+        },
+        "Status": 200,
+        "CapturedAtUtc": "2026-10-18T22:53:17.508687+00:00",
+        "Sha256": "57549b9ae5668ec3b5bb67aeb2b436c9636062b4a178c042012505904170ad34"
+      },
+      "Convention": "ConsolidatedLastRegularMinuteClose",
+      "EligibleForDailySubstitution": false,
+      "NumericallySupportsPrimary": true,
+      "Status": "ObservedMinute",
+      "ReferenceClose": 48.31,
+      "Difference": 0.010000000000005116,
+      "Tolerance": 0.01483,
+      "Bar": {
+        "c": 48.31,
+        "h": 48.32,
+        "l": 48.29,
+        "n": 507,
+        "o": 48.315,
+        "t": "2016-05-17T19:59:00Z",
+        "v": 174743,
+        "vw": 48.30519
+      }
+    },
+    {
+      "Symbol": "VGK",
+      "Session": "2016-08-03",
+      "OriginalComparison": {
+        "Session": "2016-08-03",
+        "PrimaryClose": 47.49,
+        "ReferenceClose": 47.47,
+        "Difference": 0.020000000000003126,
+        "Tolerance": 0.014749000000000002
+      },
+      "AuctionClassification": "PrimaryAuctionDisagreesWithTwelveData",
+      "Receipt": {
+        "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+        "Parameters": {
+          "symbols": "VGK",
+          "start": "2016-08-03T19:59:00Z",
+          "end": "2016-08-03T19:59:59.999999Z",
+          "timeframe": "1Min",
+          "adjustment": "raw",
+          "feed": "sip",
+          "limit": 10000
+        },
+        "Status": 200,
+        "CapturedAtUtc": "2026-10-18T22:53:22.978359+00:00",
+        "Sha256": "26bedb4645c02aa88c6ff27e6587055aa687d8af212177413c2efec1be60c758"
+      },
+      "Convention": "ConsolidatedLastRegularMinuteClose",
+      "EligibleForDailySubstitution": false,
+      "NumericallySupportsPrimary": true,
+      "Status": "ObservedMinute",
+      "ReferenceClose": 47.49,
+      "Difference": 0.0,
+      "Tolerance": 0.014749000000000002,
+      "Bar": {
+        "c": 47.49,
+        "h": 47.5099,
+        "l": 47.48,
+        "n": 260,
+        "o": 47.5,
+        "t": "2016-08-03T19:59:00Z",
+        "v": 92774,
+        "vw": 47.490422
+      }
+    },
+    {
+      "Symbol": "SHY",
+      "Session": "2016-06-17",
+      "OriginalComparison": {
+        "Session": "2016-06-17",
+        "PrimaryClose": 85.14,
+        "ReferenceClose": 85.11,
+        "Difference": 0.030000000000001137,
+        "Tolerance": 0.018514000000000003
+      },
+      "AuctionClassification": "PrimaryAuctionDisagreesWithTwelveData",
+      "Receipt": {
+        "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+        "Parameters": {
+          "symbols": "SHY",
+          "start": "2016-06-17T19:59:00Z",
+          "end": "2016-06-17T19:59:59.999999Z",
+          "timeframe": "1Min",
+          "adjustment": "raw",
+          "feed": "sip",
+          "limit": 10000
+        },
+        "Status": 200,
+        "CapturedAtUtc": "2026-10-18T22:53:28.509786+00:00",
+        "Sha256": "5ed8190ae7bbd901956480a821af94d03fabe5324833bd639291eed61c23cec3"
+      },
+      "Convention": "ConsolidatedLastRegularMinuteClose",
+      "EligibleForDailySubstitution": false,
+      "NumericallySupportsPrimary": true,
+      "Status": "ObservedMinute",
+      "ReferenceClose": 85.15,
+      "Difference": 0.010000000000005116,
+      "Tolerance": 0.018514000000000003,
+      "Bar": {
+        "c": 85.15,
+        "h": 85.15,
+        "l": 85.13,
+        "n": 70,
+        "o": 85.135,
+        "t": "2016-06-17T19:59:00Z",
+        "v": 20248,
+        "vw": 85.13901
+      }
+    },
+    {
+      "Symbol": "SHY",
+      "Session": "2016-06-24",
+      "OriginalComparison": {
+        "Session": "2016-06-24",
+        "PrimaryClose": 85.23,
+        "ReferenceClose": 85.2,
+        "Difference": 0.030000000000001137,
+        "Tolerance": 0.018523
+      },
+      "AuctionClassification": "PrimaryAuctionDisagreesWithTwelveData",
+      "Receipt": {
+        "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+        "Parameters": {
+          "symbols": "SHY",
+          "start": "2016-06-24T19:59:00Z",
+          "end": "2016-06-24T19:59:59.999999Z",
+          "timeframe": "1Min",
+          "adjustment": "raw",
+          "feed": "sip",
+          "limit": 10000
+        },
+        "Status": 200,
+        "CapturedAtUtc": "2026-10-18T22:53:34.338349+00:00",
+        "Sha256": "e7eb6340ed02fddd735b69c797770c4979dd0129cdadfac20e17bbde341a3c8b"
+      },
+      "Convention": "ConsolidatedLastRegularMinuteClose",
+      "EligibleForDailySubstitution": false,
+      "NumericallySupportsPrimary": true,
+      "Status": "ObservedMinute",
+      "ReferenceClose": 85.23,
+      "Difference": 0.0,
+      "Tolerance": 0.018523,
+      "Bar": {
+        "c": 85.23,
+        "h": 85.23,
+        "l": 85.22,
+        "n": 71,
+        "o": 85.2266,
+        "t": "2016-06-24T19:59:00Z",
+        "v": 21168,
+        "vw": 85.228644
+      }
+    },
+    {
+      "Symbol": "TLT",
+      "Session": "2019-05-28",
+      "OriginalComparison": {
+        "Session": "2019-05-28",
+        "PrimaryClose": 128.7,
+        "ReferenceClose": 128.79,
+        "Difference": 0.09000000000000341,
+        "Tolerance": 0.02287
+      },
+      "AuctionClassification": "PrimaryAuctionDisagreesWithTwelveData",
+      "Receipt": {
+        "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+        "Parameters": {
+          "symbols": "TLT",
+          "start": "2019-05-28T19:59:00Z",
+          "end": "2019-05-28T19:59:59.999999Z",
+          "timeframe": "1Min",
+          "adjustment": "raw",
+          "feed": "sip",
+          "limit": 10000
+        },
+        "Status": 200,
+        "CapturedAtUtc": "2026-10-18T22:53:39.748270+00:00",
+        "Sha256": "8af6ca0888d279a265ee1c75518548cb82db9d1b3943f8e8ff7389e4dc433ace"
+      },
+      "Convention": "ConsolidatedLastRegularMinuteClose",
+      "EligibleForDailySubstitution": false,
+      "NumericallySupportsPrimary": true,
+      "Status": "ObservedMinute",
+      "ReferenceClose": 128.72,
+      "Difference": 0.020000000000010232,
+      "Tolerance": 0.02287,
+      "Bar": {
+        "c": 128.72,
+        "h": 128.73,
+        "l": 128.68,
+        "n": 462,
+        "o": 128.705,
+        "t": "2019-05-28T19:59:00Z",
+        "v": 152959,
+        "vw": 128.700027
+      }
+    },
+    {
+      "Symbol": "GLD",
+      "Session": "2016-05-02",
+      "OriginalComparison": {
+        "Session": "2016-05-02",
+        "PrimaryClose": 123.24,
+        "ReferenceClose": 123.21,
+        "Difference": 0.030000000000001137,
+        "Tolerance": 0.022324
+      },
+      "AuctionClassification": "PrimaryAuctionDisagreesWithTwelveData",
+      "Receipt": {
+        "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+        "Parameters": {
+          "symbols": "GLD",
+          "start": "2016-05-02T19:59:00Z",
+          "end": "2016-05-02T19:59:59.999999Z",
+          "timeframe": "1Min",
+          "adjustment": "raw",
+          "feed": "sip",
+          "limit": 10000
+        },
+        "Status": 200,
+        "CapturedAtUtc": "2026-10-18T22:53:45.259891+00:00",
+        "Sha256": "1059f84aaac99c99d084cf641764ee7b46b569640dcb24079f4b5de021432293"
+      },
+      "Convention": "ConsolidatedLastRegularMinuteClose",
+      "EligibleForDailySubstitution": false,
+      "NumericallySupportsPrimary": true,
+      "Status": "ObservedMinute",
+      "ReferenceClose": 123.23,
+      "Difference": 0.009999999999990905,
+      "Tolerance": 0.022324,
+      "Bar": {
+        "c": 123.23,
+        "h": 123.25,
+        "l": 123.19,
+        "n": 745,
+        "o": 123.23,
+        "t": "2016-05-02T19:59:00Z",
+        "v": 178080,
+        "vw": 123.223239
+      }
+    },
+    {
+      "Symbol": "GLD",
+      "Session": "2016-06-13",
+      "OriginalComparison": {
+        "Session": "2016-06-13",
+        "PrimaryClose": 122.64,
+        "ReferenceClose": 122.67,
+        "Difference": 0.030000000000001137,
+        "Tolerance": 0.022264
+      },
+      "AuctionClassification": "PrimaryAuctionDisagreesWithTwelveData",
+      "Receipt": {
+        "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+        "Parameters": {
+          "symbols": "GLD",
+          "start": "2016-06-13T19:59:00Z",
+          "end": "2016-06-13T19:59:59.999999Z",
+          "timeframe": "1Min",
+          "adjustment": "raw",
+          "feed": "sip",
+          "limit": 10000
+        },
+        "Status": 200,
+        "CapturedAtUtc": "2026-10-18T22:53:50.706204+00:00",
+        "Sha256": "50a5bed7f4814f63421036b84b609f83713859888dd4ee81c4c26edab64177f2"
+      },
+      "Convention": "ConsolidatedLastRegularMinuteClose",
+      "EligibleForDailySubstitution": false,
+      "NumericallySupportsPrimary": true,
+      "Status": "ObservedMinute",
+      "ReferenceClose": 122.66,
+      "Difference": 0.01999999999999602,
+      "Tolerance": 0.022264,
+      "Bar": {
+        "c": 122.66,
+        "h": 122.695,
+        "l": 122.64,
+        "n": 487,
+        "o": 122.69,
+        "t": "2016-06-13T19:59:00Z",
+        "v": 85072,
+        "vw": 122.671645
+      }
+    },
+    {
+      "Symbol": "GLD",
+      "Session": "2019-08-12",
+      "OriginalComparison": {
+        "Session": "2019-08-12",
+        "PrimaryClose": 142.63,
+        "ReferenceClose": 142.72,
+        "Difference": 0.09000000000000341,
+        "Tolerance": 0.024263
+      },
+      "AuctionClassification": "MissingOrAmbiguousPrimaryAuction",
+      "Receipt": {
+        "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+        "Parameters": {
+          "symbols": "GLD",
+          "start": "2019-08-12T19:59:00Z",
+          "end": "2019-08-12T19:59:59.999999Z",
+          "timeframe": "1Min",
+          "adjustment": "raw",
+          "feed": "sip",
+          "limit": 10000
+        },
+        "Status": 200,
+        "CapturedAtUtc": "2026-10-18T22:53:56.315614+00:00",
+        "Sha256": "c700148960d500511ad0040f8b1c3c6ebbac07572176aff49cfc66b69eec9aee"
+      },
+      "Convention": "ConsolidatedLastRegularMinuteClose",
+      "EligibleForDailySubstitution": false,
+      "NumericallySupportsPrimary": false,
+      "Status": "MissingMinute"
+    }
+  ],
+  "Scope": "Numerical corroboration only. Minute closes remain a distinct convention; daily replacement and certification are forbidden by this diagnostic."
+}

@@ -1,0 +1,118 @@
+{
+  "SchemaVersion": 1,
+  "Mode": "DiagnosticOnly",
+  "Kind": "Operational",
+  "ScopeSha256": "a76a216b0b9482d10a75f831837eab3dde74a0797f4b14292e4be9440b41080e",
+  "PackageSha256": "7ddb311be5b2c1254304c1ac1f5f6cfd5dafa9c6f5da78d4d78da555cea383fd",
+  "ReleaseEligible": false,
+  "ReadyForReview": false,
+  "ReviewError": "Operational scope requires an exact reviewed scope hash",
+  "Blockers": [
+    "DBR-006",
+    "DBR-007",
+    "DBR-015",
+    "DBR-016",
+    "DBR-017",
+    "DBR-018",
+    "DBR-023",
+    "DBR-026",
+    "DBR-070",
+    "DBR-074"
+  ],
+  "Requirements": [
+    {
+      "Id": "DBR-006",
+      "Status": "MissingEvidence",
+      "Reason": "Missing artifact: operational/DBR-006.json"
+    },
+    {
+      "Id": "DBR-007",
+      "Status": "MissingEvidence",
+      "Reason": "Missing artifact: operational/DBR-007.json"
+    },
+    {
+      "Id": "DBR-015",
+      "Status": "MissingEvidence",
+      "Reason": "Missing artifact: operational/DBR-015.json"
+    },
+    {
+      "Id": "DBR-016",
+      "Status": "MissingEvidence",
+      "Reason": "Missing artifact: operational/DBR-016.json"
+    },
+    {
+      "Id": "DBR-017",
+      "Status": "MissingEvidence",
+      "Reason": "Missing artifact: operational/DBR-017.json"
+    },
+    {
+      "Id": "DBR-018",
+      "Status": "MissingEvidence",
+      "Reason": "Missing artifact: operational/DBR-018.json"
+    },
+    {
+      "Id": "DBR-023",
+      "Status": "MissingEvidence",
+      "Reason": "Missing artifact: operational/DBR-023.json"
+    },
+    {
+      "Id": "DBR-026",
+      "Status": "MissingEvidence",
+      "Reason": "Missing artifact: operational/DBR-026.json"
+    },
+    {
+      "Id": "DBR-070",
+      "Status": "MissingEvidence",
+      "Reason": "Missing artifact: operational/DBR-070.json"
+    },
+    {
+      "Id": "DBR-074",
+      "Status": "MissingEvidence",
+      "Reason": "Missing artifact: operational/DBR-074.json"
+    }
+  ],
+  "ArtifactIssues": [
+    {
+      "Artifact": "DBR-006",
+      "Reason": "Missing artifact: operational/DBR-006.json"
+    },
+    {
+      "Artifact": "DBR-007",
+      "Reason": "Missing artifact: operational/DBR-007.json"
+    },
+    {
+      "Artifact": "DBR-015",
+      "Reason": "Missing artifact: operational/DBR-015.json"
+    },
+    {
+      "Artifact": "DBR-016",
+      "Reason": "Missing artifact: operational/DBR-016.json"
+    },
+    {
+      "Artifact": "DBR-017",
+      "Reason": "Missing artifact: operational/DBR-017.json"
+    },
+    {
+      "Artifact": "DBR-018",
+      "Reason": "Missing artifact: operational/DBR-018.json"
+    },
+    {
+      "Artifact": "DBR-023",
+      "Reason": "Missing artifact: operational/DBR-023.json"
+    },
+    {
+      "Artifact": "DBR-026",
+      "Reason": "Missing artifact: operational/DBR-026.json"
+    },
+    {
+      "Artifact": "DBR-070",
+      "Reason": "Missing artifact: operational/DBR-070.json"
+    },
+    {
+      "Artifact": "DBR-074",
+      "Reason": "Missing artifact: operational/DBR-074.json"
+    }
+  ],
+  "VerifiedArtifactHashes": {},
+  "Limits": "Diagnostic only. No approval is added or reused. Run qualification on the original exact reviewed operational package to determine release eligibility."
+}

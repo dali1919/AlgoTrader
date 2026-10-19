@@ -1,5 +1,7 @@
 # Data model evolution
 
+> Qualification update (19 October 2026): [Lot 1/Lot 2 status](certification/README.md) records the later accepted fixed-basket price/return and Windows WAL reference-recovery campaign. Earlier local-run limitations and open recovery statements below describe their original execution. They do not negate that scoped certificate. The earlier corruption root cause remains unresolved; originals and global qualification limits are preserved.
+
 ## Delivery rules
 
 Every behavior change follows a verified red/green/refactor cycle. Global production C# line coverage and changed-source coverage must both remain at least 80%; existing CI denominators and assembly completeness checks remain unchanged. Integration tests use isolated SQLite files and mocked network services.

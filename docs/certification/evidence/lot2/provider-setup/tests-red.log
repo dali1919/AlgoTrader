@@ -1,0 +1,21 @@
+test_certification_providers (unittest.loader._FailedTest.test_certification_providers) ... ERROR
+
+======================================================================
+ERROR: test_certification_providers (unittest.loader._FailedTest.test_certification_providers)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_certification_providers
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_certification_providers.py", line 8, in <module>
+    from certification_providers import build_plan, load_credentials, probe_provider
+ModuleNotFoundError: No module named 'certification_providers'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

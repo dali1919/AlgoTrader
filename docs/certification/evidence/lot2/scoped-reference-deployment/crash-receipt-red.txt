@@ -1,0 +1,21 @@
+test_missing_or_lost_committed_crash_writes_block_certificate (test_lot2_scoped_certificate.CommittedCrashReceiptTests.test_missing_or_lost_committed_crash_writes_block_certificate) ... FAIL
+test_linux_supporting_evidence_cannot_issue_windows_certificate (test_lot2_scoped_certificate.ScopedCertificateTests.test_linux_supporting_evidence_cannot_issue_windows_certificate) ... ok
+test_missing_service_or_inventory_blocks_certificate (test_lot2_scoped_certificate.ScopedCertificateTests.test_missing_service_or_inventory_blocks_certificate) ... ok
+test_native_change_and_missing_price_oracle_block_certificate (test_lot2_scoped_certificate.ScopedCertificateTests.test_native_change_and_missing_price_oracle_block_certificate) ... ok
+test_recovery_budgets_are_measured_not_only_declared (test_lot2_scoped_certificate.ScopedCertificateTests.test_recovery_budgets_are_measured_not_only_declared) ... ok
+test_scoped_receipts_never_authorize_global_certificate (test_lot2_scoped_certificate.ScopedCertificateTests.test_scoped_receipts_never_authorize_global_certificate) ... ok
+test_wrong_scope_and_calendar_discrepancy_block_certificate (test_lot2_scoped_certificate.ScopedCertificateTests.test_wrong_scope_and_calendar_discrepancy_block_certificate) ... ok
+
+======================================================================
+FAIL: test_missing_or_lost_committed_crash_writes_block_certificate (test_lot2_scoped_certificate.CommittedCrashReceiptTests.test_missing_or_lost_committed_crash_writes_block_certificate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/6e16c13b656e/AlgoTrader/scripts/tests/test_lot2_scoped_certificate.py", line 73, in test_missing_or_lost_committed_crash_writes_block_certificate
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+FAILED (failures=1)

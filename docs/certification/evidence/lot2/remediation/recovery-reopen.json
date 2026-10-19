@@ -1,0 +1,11 @@
+{
+  "Scope": "Synthetic controlled corruption and production persistence restart; not deployed-corpus or host-service qualification",
+  "Accepted": true,
+  "ProductionPersistenceInitializations": 2,
+  "NativeMarketVersionVerified": "070b26fb59924067b0dcdaedaa9f1507",
+  "NativeMacroVersionVerified": "F4C1D684816B1F3876E4123AE52C1462144742EE4843508359386F45DE74DFC7",
+  "RawCapturesVerified": 4,
+  "CorruptOriginalPreserved": true,
+  "RestartAndNativeVerificationSeconds": 0.1071057,
+  "SourceSha256": "a416336aca4c4021a72e1082c2afa2348c01a5b6ae32009aa767024da1d63d85"
+}

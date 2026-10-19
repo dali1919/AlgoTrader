@@ -1,0 +1,24 @@
+test_empty_test_list_cannot_become_verified (test_lot2_certification.Lot2PolicyTests.test_empty_test_list_cannot_become_verified) ... ok
+test_identity_metadata_gap_closes_only_after_every_mapped_case_passes (test_lot2_certification.Lot2PolicyTests.test_identity_metadata_gap_closes_only_after_every_mapped_case_passes) ... FAIL
+test_missing_execution_cannot_reuse_old_passing_proof (test_lot2_certification.Lot2PolicyTests.test_missing_execution_cannot_reuse_old_passing_proof) ... ok
+test_missing_parameter_cannot_pass (test_lot2_certification.Lot2PolicyTests.test_missing_parameter_cannot_pass) ... ok
+test_one_failed_parameter_blocks_requirement (test_lot2_certification.Lot2PolicyTests.test_one_failed_parameter_blocks_requirement) ... ok
+test_passing_partial_mechanics_do_not_close_external_truth_gap (test_lot2_certification.Lot2PolicyTests.test_passing_partial_mechanics_do_not_close_external_truth_gap) ... ok
+test_passing_unrun_requirement_becomes_verified_offline (test_lot2_certification.Lot2PolicyTests.test_passing_unrun_requirement_becomes_verified_offline) ... ok
+test_skipped_case_blocks_requirement (test_lot2_certification.Lot2PolicyTests.test_skipped_case_blocks_requirement) ... ok
+
+======================================================================
+FAIL: test_identity_metadata_gap_closes_only_after_every_mapped_case_passes (test_lot2_certification.Lot2PolicyTests.test_identity_metadata_gap_closes_only_after_every_mapped_case_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_certification.py", line 38, in test_identity_metadata_gap_closes_only_after_every_mapped_case_passes
+    self.assertEqual(assess_requirement(row, observed)["Assessment"], "VerifiedOffline")
+AssertionError: 'Partial' != 'VerifiedOffline'
+- Partial
++ VerifiedOffline
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+FAILED (failures=1)

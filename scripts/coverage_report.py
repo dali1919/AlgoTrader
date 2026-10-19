@@ -6,9 +6,9 @@ import xml.etree.ElementTree as ET
 
 def merge_production_coverage(reports, repository):
     repository = Path(repository).resolve()
-    sources = [str(path.relative_to(repository)) for path in (repository / "src").rglob("*.cs")
+    sources = [path.relative_to(repository).as_posix() for path in (repository / "src").rglob("*.cs")
                if not {"obj", "bin"}.intersection(path.parts)]
-    test_sources = [str(path.relative_to(repository)) for path in (repository / "tests").rglob("*.cs")
+    test_sources = [path.relative_to(repository).as_posix() for path in (repository / "tests").rglob("*.cs")
                     if not {"obj", "bin"}.intersection(path.parts)]
     line_hits = {}
     for report in reports:

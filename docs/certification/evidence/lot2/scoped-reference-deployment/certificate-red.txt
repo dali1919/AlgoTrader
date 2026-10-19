@@ -1,0 +1,20 @@
+E
+======================================================================
+ERROR: test_lot2_scoped_certificate (unittest.loader._FailedTest.test_lot2_scoped_certificate)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_lot2_scoped_certificate
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/6e16c13b656e/AlgoTrader/scripts/tests/test_lot2_scoped_certificate.py", line 7, in <module>
+    from lot2_scoped_certificate import assess_receipts
+ModuleNotFoundError: No module named 'lot2_scoped_certificate'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

@@ -1,0 +1,51 @@
+  AlgoTrader.Testing -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Shared/AlgoTrader.Testing/bin/Release/net8.0/AlgoTrader.Testing.dll
+  AlgoTrader.SqliteCrashWorker -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Shared/AlgoTrader.SqliteCrashWorker/bin/Release/net8.0/AlgoTrader.SqliteCrashWorker.dll
+  AlgoTrader.Domain -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Domain/bin/Release/net8.0/AlgoTrader.Domain.dll
+  AlgoTrader.Quant -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Quant/bin/Release/net8.0/AlgoTrader.Quant.dll
+  AlgoTrader.HistoricalIntelligence -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.HistoricalIntelligence/bin/Release/net8.0/AlgoTrader.HistoricalIntelligence.dll
+  AlgoTrader.DocumentProcessing -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.DocumentProcessing/bin/Release/net8.0/AlgoTrader.DocumentProcessing.dll
+  AlgoTrader.Application -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Application/bin/Release/net8.0/AlgoTrader.Application.dll
+  AlgoTrader.Prediction -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Prediction/bin/Release/net8.0/AlgoTrader.Prediction.dll
+  AlgoTrader.Trading -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Trading/bin/Release/net8.0/AlgoTrader.Trading.dll
+  AlgoTrader.Macro -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Macro/bin/Release/net8.0/AlgoTrader.Macro.dll
+  AlgoTrader.Equity -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Equity/bin/Release/net8.0/AlgoTrader.Equity.dll
+  AlgoTrader.News -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.News/bin/Release/net8.0/AlgoTrader.News.dll
+  AlgoTrader.Risk -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Risk/bin/Release/net8.0/AlgoTrader.Risk.dll
+  AlgoTrader.Persistence.Common -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Common/bin/Release/net8.0/AlgoTrader.Persistence.Common.dll
+  AlgoTrader.Persistence.Macro -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Macro/bin/Release/net8.0/AlgoTrader.Persistence.Macro.dll
+  AlgoTrader.Persistence.Equity -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Equity/bin/Release/net8.0/AlgoTrader.Persistence.Equity.dll
+  AlgoTrader.Persistence.News -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.News/bin/Release/net8.0/AlgoTrader.Persistence.News.dll
+  AlgoTrader.Persistence.Risk -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Risk/bin/Release/net8.0/AlgoTrader.Persistence.Risk.dll
+  AlgoTrader.Infrastructure -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Infrastructure/bin/Release/net8.0/AlgoTrader.Infrastructure.dll
+  AlgoTrader.MarketData -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/bin/Release/net8.0/AlgoTrader.MarketData.dll
+  AlgoTrader.Aggregation -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Aggregation/bin/Release/net8.0/AlgoTrader.Aggregation.dll
+  AlgoTrader.Persistence.Sqlite.Common -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Sqlite.Common/bin/Release/net8.0/AlgoTrader.Persistence.Sqlite.Common.dll
+  AlgoTrader.Persistence.News.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.News.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.News.Sqlite.dll
+  AlgoTrader.Persistence.Risk.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Risk.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Risk.Sqlite.dll
+  AlgoTrader.Persistence.Historical.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Historical.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Historical.Sqlite.dll
+  AlgoTrader.Persistence.Research.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Research.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Research.Sqlite.dll
+  AlgoTrader.Persistence.Trading.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Trading.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Trading.Sqlite.dll
+  AlgoTrader.Persistence.Equity.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Equity.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Equity.Sqlite.dll
+  AlgoTrader.Hosting.Contracts -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Hosting.Contracts/bin/Release/net8.0/AlgoTrader.Hosting.Contracts.dll
+  AlgoTrader.Persistence.Macro.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Macro.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Macro.Sqlite.dll
+  AlgoTrader.Ingestion.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Ingestion.Sqlite/bin/Release/net8.0/AlgoTrader.Ingestion.Sqlite.dll
+  AlgoTrader.Persistence.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Sqlite.dll
+  AlgoTrader.Data.Runtime -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Data.Runtime/bin/Release/net8.0/AlgoTrader.Data.Runtime.dll
+  AlgoTrader.Research.Runtime -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Runtime/bin/Release/net8.0/AlgoTrader.Research.Runtime.dll
+  AlgoTrader.Hosting -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Hosting/bin/Release/net8.0/AlgoTrader.Hosting.dll
+  AlgoTrader.Data.Endpoints -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Data.Endpoints/bin/Release/net8.0/AlgoTrader.Data.Endpoints.dll
+  AlgoTrader.Analysis.Endpoints -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Analysis.Endpoints/bin/Release/net8.0/AlgoTrader.Analysis.Endpoints.dll
+  AlgoTrader.Research.Endpoints -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Endpoints/bin/Release/net8.0/AlgoTrader.Research.Endpoints.dll
+  AlgoTrader.Trading.Endpoints -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Trading.Endpoints/bin/Release/net8.0/AlgoTrader.Trading.Endpoints.dll
+  AlgoTrader.Host -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Host/bin/Release/net8.0/AlgoTrader.Host.dll
+  AlgoTrader.Data.Api -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Data.Api/bin/Release/net8.0/AlgoTrader.Data.Api.dll
+  AlgoTrader.Analysis.Api -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Analysis.Api/bin/Release/net8.0/AlgoTrader.Analysis.Api.dll
+  AlgoTrader.Research.Api -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Api/bin/Release/net8.0/AlgoTrader.Research.Api.dll
+  AlgoTrader.Trading.Api -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Trading.Api/bin/Release/net8.0/AlgoTrader.Trading.Api.dll
+  AlgoTrader.IntegrationTests -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Integration/AlgoTrader.IntegrationTests/bin/Release/net8.0/AlgoTrader.IntegrationTests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.96

@@ -1,5 +1,7 @@
 # Optional adjusted closing prices
 
+> Current qualification: [Lot 2](certification/README.md) validates explicit split-only and gross event-close reinvestment calculations on the retained fixed basket. This earlier adjusted-field increment remains a separate contract: the optional vendor quote does not automatically change Close-consuming research/backtest paths or prove strict historical availability. Historical validation counts below describe this increment, not the latest accepted full CI.
+
 ## Decision and scope
 
 Keep the existing OHLCV series and all current calculations unchanged. Add a separately identified adjusted close for ingestion, inspection and immutable source evidence. Do not silently substitute it into research, risk, historical projections or execution prices.

@@ -1,0 +1,23 @@
+test_alpaca_normalizes_exchange_session_and_rejects_invalid_prices (test_lot2_live_campaign.Lot2LiveCampaignTests.test_alpaca_normalizes_exchange_session_and_rejects_invalid_prices) ... ok
+test_annual_windows_are_coalesced_only_below_the_daily_output_cap (test_lot2_live_campaign.Lot2LiveCampaignTests.test_annual_windows_are_coalesced_only_below_the_daily_output_cap) ... ok
+test_cent_boundary_accepts_roundoff_but_not_real_excess (test_lot2_live_campaign.Lot2LiveCampaignTests.test_cent_boundary_accepts_roundoff_but_not_real_excess) ... ok
+test_closed_calendar_bar_is_preserved_in_quarantine_and_unknown_days_are_not_invented (test_lot2_live_campaign.Lot2LiveCampaignTests.test_closed_calendar_bar_is_preserved_in_quarantine_and_unknown_days_are_not_invented) ... ok
+test_comparison_uses_the_existing_additive_runtime_allowance (test_lot2_live_campaign.Lot2LiveCampaignTests.test_comparison_uses_the_existing_additive_runtime_allowance) ... ok
+test_conflict_quarantine_preserves_both_sources_and_never_selects_primary_alone (test_lot2_live_campaign.Lot2LiveCampaignTests.test_conflict_quarantine_preserves_both_sources_and_never_selects_primary_alone) ... ok
+test_equal_prices_and_explicit_tolerance_pass_only_for_same_sessions (test_lot2_live_campaign.Lot2LiveCampaignTests.test_equal_prices_and_explicit_tolerance_pass_only_for_same_sessions) ... ok
+test_missing_sessions_and_numeric_disagreement_block_comparison (test_lot2_live_campaign.Lot2LiveCampaignTests.test_missing_sessions_and_numeric_disagreement_block_comparison) ... ok
+test_twelve_dates_duplicates_and_out_of_window_rows_are_not_silently_accepted (test_lot2_live_campaign.Lot2LiveCampaignTests.test_twelve_dates_duplicates_and_out_of_window_rows_are_not_silently_accepted) ... ok
+test_zero_tolerance_does_not_allow_a_representable_price_difference (test_lot2_live_campaign.Lot2LiveCampaignTests.test_zero_tolerance_does_not_allow_a_representable_price_difference) ... FAIL
+
+======================================================================
+FAIL: test_zero_tolerance_does_not_allow_a_representable_price_difference (test_lot2_live_campaign.Lot2LiveCampaignTests.test_zero_tolerance_does_not_allow_a_representable_price_difference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_live_campaign.py", line 69, in test_zero_tolerance_does_not_allow_a_representable_price_difference
+    self.assertFalse(compare_prices(primary,reference,0,0)['Accepted'])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+FAILED (failures=1)

@@ -33,11 +33,26 @@ public sealed class DiscoveryOrchestrator(IResearchArchive archive, IDiscoveryRu
         var knownBy = request.MarketTemporalMode == "StrictObservedAsOf" ? request.Cutoff : request.MarketKnownByUtc ?? DateTimeOffset.UtcNow;
 
         var configured = assets.ToDictionary(asset => asset.Id, StringComparer.OrdinalIgnoreCase);
-        if (request.Symbols.Any(symbol => !configured.ContainsKey(symbol)))
+        foreach (var symbol in request.Symbols.Where(symbol => !configured.ContainsKey(symbol)))
         {
-            throw new ArgumentException("All symbols must belong to the configured market universe.");
+            if (catalog is null)
+            {
+                throw new ArgumentException("All symbols must belong to the configured or dated historical universe.");
+            }
+            configured.Add(symbol, HistoricalMarketAssetResolver.Resolve(catalog, symbol, request.From,
+                DateOnly.FromDateTime(request.Cutoff.UtcDateTime)));
         }
 
+        if (request.RequireQualifiedReferences)
+        {
+            if (request.AllowIncompleteCoverage || catalog is null || calendarStore is null
+                || request.Symbols.Any(symbol => configured[symbol].PriceReconciliation is null))
+            {
+                throw new InvalidDataException("Qualified research requires catalog/calendar sources, explicit reconciliation policies and complete coverage.");
+            }
+            ReferenceSourceIntegrity.RequireEligible(catalog.ReferenceSources, request.From,
+                DateOnly.FromDateTime(request.Cutoff.UtcDateTime), request.Cutoff, knownBy);
+        }
         var symbols = request.Symbols.Select(symbol => configured[symbol].Id).ToArray();
         var market = new List<MarketObservation>();
         var selectedRevisions = new List<NativeMarketObservation>();
@@ -49,7 +64,7 @@ public sealed class DiscoveryOrchestrator(IResearchArchive archive, IDiscoveryRu
                 request.Cutoff,
                 request.MarketTemporalMode,
                 cancellationToken);
-            var selected = StoredMarketRevisionSelector.Select(revisions, configured[symbol], request.Cutoff, knownBy);
+            var selected = StoredMarketRevisionSelector.Select(revisions, configured[symbol], request.Cutoff, knownBy, catalog);
             selectedRevisions.AddRange(selected);
             market.AddRange(selected.Select(bar => new MarketObservation(
                 symbol,
@@ -81,6 +96,10 @@ public sealed class DiscoveryOrchestrator(IResearchArchive archive, IDiscoveryRu
                 if (snapshot is not null)
                 {
                     TradingCalendarIntegrity.Validate(snapshot);
+                    if (request.RequireQualifiedReferences || snapshot.ReferenceSources is not null)
+                    {
+                        ReferenceSourceIntegrity.RequireEligible(snapshot.ReferenceSources, request.From, endDate, request.Cutoff, knownBy);
+                    }
                     references[calendarId] = snapshot.Days.Where(day => day.CloseUtc is not null && day.CloseUtc <= request.Cutoff
                         && day.Date >= request.From && day.Date <= endDate).Select(day => day.Date).ToHashSet();
                     calendarSnapshots.Add(snapshot);
@@ -93,13 +112,15 @@ public sealed class DiscoveryOrchestrator(IResearchArchive archive, IDiscoveryRu
             boundaries,
             request.From,
             endDate,
-            references);
+            references, catalog: catalog);
         if (!request.AllowIncompleteCoverage && coverage.Any(item => !item.IsComplete || !item.HasReferenceCalendar))
         {
             throw new InvalidOperationException(
                 "Stored market data is incomplete or cannot be verified. Set AllowIncompleteCoverage only for exploratory runs.");
         }
 
+        var reconciliationPolicies = symbols.Where(symbol => configured[symbol].PriceReconciliation is not null)
+            .Order(StringComparer.Ordinal).ToDictionary(symbol => symbol, symbol => configured[symbol].PriceReconciliation!);
         return await RunAsync(
             new DiscoveryTrainRequest(market.ToArray(), request.Cutoff, request.Settings, request.MaximumDocuments),
             cancellationToken,
@@ -107,7 +128,11 @@ public sealed class DiscoveryOrchestrator(IResearchArchive archive, IDiscoveryRu
             calendarSnapshots.ToArray(),
             new StoredMarketInputSnapshot(request.MarketTemporalMode, knownBy, StoredMarketRevisionSelector.PolicyVersion,
                 selectedRevisions.OrderBy(row => row.Symbol, StringComparer.Ordinal).ThenBy(row => row.AvailableAtUtc).ToArray(),
-                symbols.Order(StringComparer.Ordinal).ToDictionary(symbol => symbol, symbol => configured[symbol].ProviderSymbols.Keys.ToArray())));
+                symbols.Order(StringComparer.Ordinal).ToDictionary(symbol => symbol, symbol => configured[symbol].ProviderSymbols.Keys.ToArray()))
+            {
+                ReconciliationPolicies = reconciliationPolicies.Count == 0 ? null : reconciliationPolicies,
+                ReferenceEligibilityPolicy = request.RequireQualifiedReferences ? ReferenceSourceIntegrity.PolicyVersion : null
+            });
     }
 
     public async Task<DiscoveryTrainResponse> RunAsync(DiscoveryTrainRequest request, CancellationToken cancellationToken, MarketAssetCoverage[]? marketCoverage = null,

@@ -1,0 +1,187 @@
+  AlgoTrader.Domain -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Domain/bin/Release/net8.0/AlgoTrader.Domain.dll
+  AlgoTrader.Quant -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Quant/bin/Release/net8.0/AlgoTrader.Quant.dll
+  AlgoTrader.HistoricalIntelligence -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.HistoricalIntelligence/bin/Release/net8.0/AlgoTrader.HistoricalIntelligence.dll
+  AlgoTrader.DocumentProcessing -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.DocumentProcessing/bin/Release/net8.0/AlgoTrader.DocumentProcessing.dll
+  AlgoTrader.Application -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Application/bin/Release/net8.0/AlgoTrader.Application.dll
+  AlgoTrader.Macro -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Macro/bin/Release/net8.0/AlgoTrader.Macro.dll
+  AlgoTrader.Aggregation -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Aggregation/bin/Release/net8.0/AlgoTrader.Aggregation.dll
+  AlgoTrader.Equity -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Equity/bin/Release/net8.0/AlgoTrader.Equity.dll
+  AlgoTrader.News -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.News/bin/Release/net8.0/AlgoTrader.News.dll
+  AlgoTrader.Risk -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Risk/bin/Release/net8.0/AlgoTrader.Risk.dll
+  AlgoTrader.Trading -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Trading/bin/Release/net8.0/AlgoTrader.Trading.dll
+  AlgoTrader.Prediction -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Prediction/bin/Release/net8.0/AlgoTrader.Prediction.dll
+  AlgoTrader.Hosting.Contracts -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Hosting.Contracts/bin/Release/net8.0/AlgoTrader.Hosting.Contracts.dll
+  AlgoTrader.Persistence.Common -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Common/bin/Release/net8.0/AlgoTrader.Persistence.Common.dll
+  AlgoTrader.Persistence.Macro -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Macro/bin/Release/net8.0/AlgoTrader.Persistence.Macro.dll
+  AlgoTrader.Persistence.Equity -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Equity/bin/Release/net8.0/AlgoTrader.Persistence.Equity.dll
+  AlgoTrader.Persistence.News -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.News/bin/Release/net8.0/AlgoTrader.Persistence.News.dll
+  AlgoTrader.Persistence.Risk -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Risk/bin/Release/net8.0/AlgoTrader.Persistence.Risk.dll
+  AlgoTrader.Infrastructure -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Infrastructure/bin/Release/net8.0/AlgoTrader.Infrastructure.dll
+  AlgoTrader.MarketData -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.MarketData/bin/Release/net8.0/AlgoTrader.MarketData.dll
+  AlgoTrader.Research.Runtime -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Runtime/bin/Release/net8.0/AlgoTrader.Research.Runtime.dll
+  AlgoTrader.Research.Endpoints -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Endpoints/bin/Release/net8.0/AlgoTrader.Research.Endpoints.dll
+  AlgoTrader.Persistence.Sqlite.Common -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Sqlite.Common/bin/Release/net8.0/AlgoTrader.Persistence.Sqlite.Common.dll
+  AlgoTrader.Persistence.Risk.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Risk.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Risk.Sqlite.dll
+  AlgoTrader.Persistence.Macro.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Macro.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Macro.Sqlite.dll
+  AlgoTrader.Persistence.Research.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Research.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Research.Sqlite.dll
+  AlgoTrader.Persistence.News.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.News.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.News.Sqlite.dll
+  AlgoTrader.Persistence.Historical.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Historical.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Historical.Sqlite.dll
+  AlgoTrader.Persistence.Equity.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Equity.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Equity.Sqlite.dll
+  AlgoTrader.Ingestion.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Ingestion.Sqlite/bin/Release/net8.0/AlgoTrader.Ingestion.Sqlite.dll
+  AlgoTrader.Persistence.Trading.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Trading.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Trading.Sqlite.dll
+  AlgoTrader.Persistence.Sqlite -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Persistence.Sqlite/bin/Release/net8.0/AlgoTrader.Persistence.Sqlite.dll
+  AlgoTrader.Testing -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Shared/AlgoTrader.Testing/bin/Release/net8.0/AlgoTrader.Testing.dll
+  AlgoTrader.Tests.DataCertification -> /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/bin/Release/net8.0/AlgoTrader.Tests.DataCertification.dll
+Test run for /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/bin/Release/net8.0/AlgoTrader.Tests.DataCertification.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Failed RunFromStoredDataAsync_EligibleReferences_BindsQualificationPolicyToInputHash [792 ms]
+  Error Message:
+     Expected: String containing "published-captured-reference-window-v1"
+  But was:  "{"Report":{"PhaseA":{"Discovery":{"DataFingerprint":"1E6FC4BEA20E254D949D7D3BC4DB7F2A707DECC87E71711BEA3478C973AE7C17","Assets":1,"EligibleDays":0,"Shocks":[],"Associations":[],"Warnings":["Retrospective associations are not causal explanations or calibrated forecasts.","Validate all selected features on later untouched periods; account for multiple testing and overlapping windows.","Few discovered shocks; estimates may be unstable.","Insufficient exposed/control samples for precursor analysis."]},"Cases":[],"Signals":[],"SelectedFeatures":[],"Warnings":["Exploratory retrospective associations are hypotheses, not causal evidence."]},"PhaseB":[],"Validation":{"Count":0,"Brier":null,"BaselineBrier":null,"LogLoss":null,"ForecastImpactMae":null,"BaselineImpactMae":null,"TrainedModels":0,"Warnings":["Targets use calendar-day horizons; StepDays counts observed timestamps. No intraday execution is inferred.","Overlapping horizons and correlated assets are dependent samples; counts are not independent event counts.","The supplied universe is fixed: historical membership and corporate-action/price-adjustment provenance must be validated.","Modern language models may contain retrospective knowledge; historical text extraction is not proof of predictive skill.","Clusters approximate textual similarity; multiple publishers are not proof of independent sources or truth.","Insufficient out-of-sample observations; no model promotion permitted."]},"Comparisons":[{"Features":0,"Validation":{"Count":0,"Brier":null,"BaselineBrier":null,"LogLoss":null,"ForecastImpactMae":null,"BaselineImpactMae":null,"TrainedModels":0,"Warnings":["Targets use calendar-day horizons; StepDays counts observed timestamps. No intraday execution is inferred.","Overlapping horizons and correlated assets are dependent samples; counts are not independent event counts.","The supplied universe is fixed: historical membership and corporate-action/price-adjustment provenance must be validated.","Modern language models may contain retrospective knowledge; historical text extraction is not proof of predictive skill.","Clusters approximate textual similarity; multiple publishers are not proof of independent sources or truth.","Insufficient out-of-sample observations; no model promotion permitted."]}},{"Features":1,"Validation":{"Count":0,"Brier":null,"BaselineBrier":null,"LogLoss":null,"ForecastImpactMae":null,"BaselineImpactMae":null,"TrainedModels":0,"Warnings":["Targets use calendar-day horizons; StepDays counts observed timestamps. No intraday execution is inferred.","Overlapping horizons and correlated assets are dependent samples; counts are not independent event counts.","The supplied universe is fixed: historical membership and corporate-action/price-adjustment provenance must be validated.","Modern language models may contain retrospective knowledge; historical text extraction is not proof of predictive skill.","Clusters approximate textual similarity; multiple publishers are not proof of independent sources or truth.","Insufficient out-of-sample observations; no model promotion permitted."]}},{"Features":2,"Validation":{"Count":0,"Brier":null,"BaselineBrier":null,"LogLoss":null,"ForecastImpactMae":null,"BaselineImpactMae":null,"TrainedModels":0,"Warnings":["Targets use calendar-day horizons; StepDays counts observed timestamps. No intraday execution is inferred.","Overlapping horizons and correlated assets are dependent samples; counts are not independent event counts.","The supplied universe is fixed: historical membership and corporate-action/price-adjustment provenance must be validated.","Modern language models may contain retrospective knowledge; historical text extraction is not proof of predictive skill.","Clusters approximate textual similarity; multiple publishers are not proof of independent sources or truth.","Insufficient out-of-sample observations; no model promotion permitted."]}}]},"InputHash":"AEB3A089B36F607CD569F66A865EC1342EE589469878640745785300AC72A628","Settings":{"MaxAssets":1,"PrecursorDays":30,"ForecastDays":10,"StepDays":10,"MinimumTrainingRows":100,"EmbargoDays":10,"MinimumDocumentFrequency":3,"MaximumFeatures":32,"MinimumTestRows":20,"ShockThreshold":4,"Lookback":90,"MinHistory":40,"Target":0,"Features":2,"FrozenTrainingCutoff":null},"Coverage":{"Available":0,"Selected":0,"EmptyMonths":["2008-08","2008-09"],"Truncated":false,"MetadataExcluded":0},"MarketCoverage":[{"Symbol":"SPY","TradingCalendarId":"NYSE","RequestedFrom":"2008-09-15","RequestedTo":"2008-09-17","FirstObserved":"2008-09-15","LastObserved":"2008-09-17","ExpectedSessions":3,"ObservedSessions":3,"CoverageRatio":1,"MissingSessions":[],"HasReferenceCalendar":true,"IsComplete":true,"Warnings":[],"UnexpectedSessions":[],"ProjectionMissingSessions":null,"ProjectionsReconciled":true,"ReferenceCalendarComplete":true,"CoverageStatus":"complete","CoverageBasis":"reference-calendar"}],"MarketTemporalMode":"HistoricalReconstruction","CatalogVersionId":"catalog:A9A140BDCD09A5D2A20CD3BD03F1E8DC0F24849B7ABBC55365496EFDD070059F","CalendarVersionIds":["calendar-v1"],"Inputs":{"Cutoff":"2008-09-17T23:00:00+00:00","Settings":{"MaxAssets":1,"PrecursorDays":30,"ForecastDays":10,"StepDays":10,"MinimumTrainingRows":100,"EmbargoDays":10,"MinimumDocumentFrequency":3,"MaximumFeatures":32,"MinimumTestRows":20,"ShockThreshold":4,"Lookback":90,"MinHistory":40,"Target":0,"Features":2,"FrozenTrainingCutoff":null},"Market":[{"Symbol":"SPY","At":"2008-09-15T20:00:00+00:00","AdjustedClose":100},{"Symbol":"SPY","At":"2008-09-16T20:00:00+00:00","AdjustedClose":100},{"Symbol":"SPY","At":"2008-09-17T20:00:00+00:00","AdjustedClose":100}],"MarketInputSnapshot":{"TemporalMode":"HistoricalReconstruction","KnownByUtc":"2026-10-18T19:49:41.1804534+00:00","SelectionPolicy":"configured-provider-order-latest-known-reconciled-catalog-v3","Revisions":[{"VersionId":"eaa2e9d69a204013bfd074c8da04ab53","Symbol":"SPY","Provider":"Primary","AvailableAtUtc":"2008-09-15T20:00:00+00:00","RecordedAtUtc":"2026-10-18T19:49:41.1761649+00:00","Open":100,"High":100,"Low":100,"Close":100,"Volume":1,"InstrumentId":"spy","CatalogVersionId":"catalog:A9A140BDCD09A5D2A20CD3BD03F1E8DC0F24849B7ABBC55365496EFDD070059F","BarSize":"1d","Adjustment":"Raw","ContentHash":"EE407DFBC9A9AD3C3DAC5B76AA01EF60CA05934EE3C138CB2B254894016AA2FE","SourceProviderSymbol":"SPY"},{"VersionId":"18a4f119810a4bf3af23cbac7c16f9ca","Symbol":"SPY","Provider":"Primary","AvailableAtUtc":"2008-09-16T20:00:00+00:00","RecordedAtUtc":"2026-10-18T19:49:41.1761649+00:00","Open":100,"High":100,"Low":100,"Close":100,"Volume":1,"InstrumentId":"spy","CatalogVersionId":"catalog:A9A140BDCD09A5D2A20CD3BD03F1E8DC0F24849B7ABBC55365496EFDD070059F","BarSize":"1d","Adjustment":"Raw","ContentHash":"5D50742F3D50D95CF50E18202A2FBBD7D8CBB49300772988301CBB970BC8F6AC","SourceProviderSymbol":"SPY"},{"VersionId":"8da24d1865d7492b88ed290b5e5933af","Symbol":"SPY","Provider":"Primary","AvailableAtUtc":"2008-09-17T20:00:00+00:00","RecordedAtUtc":"2026-10-18T19:49:41.1761649+00:00","Open":100,"High":100,"Low":100,"Close":100,"Volume":1,"InstrumentId":"spy","CatalogVersionId":"catalog:A9A140BDCD09A5D2A20CD3BD03F1E8DC0F24849B7ABBC55365496EFDD070059F","BarSize":"1d","Adjustment":"Raw","ContentHash":"80627E2510531856FACABDF9B5F28DC190292CC4EC046DF8B7FF76FDB9E25215","SourceProviderSymbol":"SPY"}],"ProviderPriority":{"SPY":["Primary"]},"ReconciliationPolicies":{"SPY":{"AbsoluteTolerance":0,"RelativeTolerance":0,"CompareAdjustedClose":false}}},"Documents":[],"Catalog":{"Id":"catalog:A9A140BDCD09A5D2A20CD3BD03F1E8DC0F24849B7ABBC55365496EFDD070059F","Instruments":[{"Id":"spy","Symbol":"SPY","Name":"SPY","Currency":"USD","Exchange":"ARCX","TimeZoneId":"America/New_York","AssetClass":"ETF","TradingCalendarId":"NYSE"}],"ResearchAssets":[{"Id":"SPY","Name":"SPY"}],"ProviderMappings":[{"InstrumentId":"spy","Provider":"Primary","ProviderSymbol":"SPY","ValidFrom":"2008-01-01","ValidTo":null}],"Bindings":[{"ResearchAssetId":"SPY","InstrumentId":"spy","IsProxy":false,"Rationale":null,"ValidFrom":"2008-01-01","ValidTo":null}],"Memberships":[{"UniverseId":"default","ResearchAssetId":"SPY","ValidFrom":"2008-01-01","ValidTo":null}]},"Calendars":[{"Id":"calendar-v1","CalendarId":"NYSE","TimeZoneId":"America/New_York","Source":"Synthetic source","From":"2008-09-15","To":"2008-09-17","Days":[{"Date":"2008-09-15","OpenUtc":"2008-09-15T13:30:00+00:00","CloseUtc":"2008-09-15T20:00:00+00:00","ClosureReason":null},{"Date":"2008-09-16","OpenUtc":"2008-09-16T13:30:00+00:00","CloseUtc":"2008-09-16T20:00:00+00:00","ClosureReason":null},{"Date":"2008-09-17","OpenUtc":"2008-09-17T13:30:00+00:00","CloseUtc":"2008-09-17T20:00:00+00:00","ClosureReason":null}]}]}}"
+
+  Stack Trace:
+     at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_EligibleReferences_BindsQualificationPolicyToInputHash() in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 42
+   at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_EligibleReferences_BindsQualificationPolicyToInputHash() in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 42
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_EligibleReferences_BindsQualificationPolicyToInputHash() in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 42
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_EligibleReferences_BindsQualificationPolicyToInputHash()
+
+
+  Failed RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects("catalog-missing") [117 ms]
+  Error Message:
+     Expected: <System.IO.InvalidDataException>
+  But was:  null
+
+  Stack Trace:
+     at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 29
+   at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 29
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 29
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect)
+
+
+  Failed RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects("catalog-future") [105 ms]
+  Error Message:
+     Expected: <System.IO.InvalidDataException>
+  But was:  null
+
+  Stack Trace:
+     at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 29
+   at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 29
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 29
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect)
+   at InvokeStub_StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(Object, Span`1)
+
+
+  Failed RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects("calendar-missing") [69 ms]
+  Error Message:
+     Expected: <System.IO.InvalidDataException>
+  But was:  null
+
+  Stack Trace:
+     at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 29
+   at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 29
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 29
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect)
+   at InvokeStub_StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(Object, Span`1)
+
+
+  Failed RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects("calendar-future") [73 ms]
+  Error Message:
+     Expected: <System.IO.InvalidDataException>
+  But was:  null
+
+  Stack Trace:
+     at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 29
+   at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 29
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 29
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect)
+   at InvokeStub_StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(Object, Span`1)
+
+
+  Failed RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects("calendar-gap") [85 ms]
+  Error Message:
+     Expected: <System.IO.InvalidDataException>
+  But was:  null
+
+  Stack Trace:
+     at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 29
+   at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 29
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 29
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect)
+   at InvokeStub_StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(Object, Span`1)
+
+
+  Failed RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects("policy-missing") [89 ms]
+  Error Message:
+     Expected: <System.IO.InvalidDataException>
+  But was:  null
+
+  Stack Trace:
+     at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 29
+   at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 29
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs:line 29
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.Tests.DataCertification.Tests.StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(String defect)
+   at InvokeStub_StoredReferenceQualificationCertificationTests.RunFromStoredDataAsync_QualifiedReferencesMissingOrIneligible_Rejects(Object, Span`1)
+
+
+Results File: /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/TestResults/references-red.trx
+
+Failed!  - Failed:     7, Passed:     0, Skipped:     0, Total:     7, Duration: 1 s - AlgoTrader.Tests.DataCertification.dll (net8.0)

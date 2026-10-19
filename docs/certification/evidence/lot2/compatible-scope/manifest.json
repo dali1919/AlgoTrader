@@ -1,0 +1,24 @@
+{
+  "Scope": "Compatible ten-symbol 2016 validation configuration and live availability sample only",
+  "PreviousProviderSetupCommit": "1e4d53ec5d9030f60c7ccef9975c20acfe08854b",
+  "ReleaseEligible": false,
+  "Tests": 89,
+  "SourceHashes": {
+    "scripts/certification_providers.py": "69efbba1d8d5ebe67506d5d96f86f280089d7fedeec2c1a2e6dc11e0efde6b0a",
+    "scripts/tests/test_certification_providers.py": "340d9a8cb6a5671bcbbb745e36fb29f18692e63291f7a51be05602004e938cc4",
+    "docs/certification/LOT2_PROVIDERS.json": "e0c1a1c8c3e001c8f36f8837dd81cd8347390cb5beaf84d8362fcf065f9d649a",
+    "docs/certification/LOT2_PROVIDERS.2000.json": "73722171a624abb25352b5d8afc8e9dcdd040126d9df0389c2662a64ccda503a",
+    "docs/certification/LOT2_PROVIDER_SETUP.md": "f95595fab22e4656fd8da8a08a9f596bbfd84862bad529cb8de40d44e4108018"
+  },
+  "ProofHashes": {
+    "twelve-batch-0.json": "cf0931351113a21c14ff909a3906c7cfc296235cbbb5fec027eee195794d93c0",
+    "alpaca.json": "5b6fbd1f1cba03b0fe227e7d49189a48576802b9ca972587fd916b12c90b83af",
+    "summary.json": "9897d1d35ee47331f12d60d7c1384a42946b9cb2ebdd83a92fc02438c3eeac61",
+    "profile-red.log": "f50c48e2b21f1e482d5dad621c2955e51decd261f6caabf0e79675b9956b4222",
+    "scope-red.log": "9600836f45f182cd005009eceaac4335ef997d3e087de456dd96f06eee6df132",
+    "tests-green.log": "356c0f1db7d0fa26a2fcef4b7d627c30299456b8cfaafe23393cbf31466c3b7d",
+    "qualification-profile.json": "da9556253fe9fe79f8537df03a5803bd34ea80af1a63e5ff376d814a67c52703",
+    "twelve-batch-8.json": "87bbefd9f76e67d7d78aa8f48579ee7bd280caa419f371600e6adf168c577582",
+    "acquisition-plan.json": "19f21c60d386285053680f869c5e44f1ac134c51378216c39706a8f1a4adfe0e"
+  }
+}

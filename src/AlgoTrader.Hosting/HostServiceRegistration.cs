@@ -448,7 +448,8 @@ internal static class HostServiceRegistration
             return new TwelveDataMarketHistoryProvider(
                 httpClient,
                 builder.Configuration["TWELVEDATA_API_KEY"] ?? string.Empty,
-                serviceProvider.GetRequiredService<ILogger<TwelveDataMarketHistoryProvider>>());
+                serviceProvider.GetRequiredService<ILogger<TwelveDataMarketHistoryProvider>>(),
+                builder.Configuration.GetSection("DataHub:TwelveDataHistory").Get<TwelveDataMarketHistoryOptions>());
         });
 
         builder.Services.AddSingleton<IMarketHistoryProvider>(serviceProvider =>
@@ -461,7 +462,8 @@ internal static class HostServiceRegistration
                 httpClient,
                 builder.Configuration["ALPACA_API_KEY_ID"] ?? string.Empty,
                 builder.Configuration["ALPACA_API_SECRET_KEY"] ?? string.Empty,
-                serviceProvider.GetRequiredService<ILogger<AlpacaMarketHistoryProvider>>());
+                serviceProvider.GetRequiredService<ILogger<AlpacaMarketHistoryProvider>>(),
+                builder.Configuration.GetSection("DataHub:AlpacaHistory").Get<AlpacaMarketHistoryOptions>());
         });
     }
 

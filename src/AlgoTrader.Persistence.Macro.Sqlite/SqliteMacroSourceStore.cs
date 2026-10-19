@@ -102,3 +102,4 @@ public sealed class SqliteMacroSourceStore(string connectionString, TimeProvider
         return rows.ToArray();
     }
 }
+

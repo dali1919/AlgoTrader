@@ -1,0 +1,364 @@
+{
+  "Scope": {
+    "From": "2016-01-01",
+    "To": "2026-10-16",
+    "UniverseId": "lot2-current-providers-2016",
+    "TemporalMode": "HistoricalReconstruction"
+  },
+  "TemporalMode": "HistoricalReconstruction",
+  "CalendarReference": {
+    "Package": "exchange_calendars",
+    "Version": "4.13.2",
+    "Calendar": "XNYS",
+    "SourceHashes": {
+      "__init__.py": "a2508ca9193a440ec84ea60c2067b54a7ec11255d39279cf10214dc95044276e",
+      "_version.py": "5c63ae72f1637141df37bb36f8c9212205bebac9943073b047587db60acb487e",
+      "always_open.py": "6cd72c3b06f5b1b141e67c80d1b31e63d7195a579cd7ea046c57e8943a2f25a1",
+      "calendar_helpers.py": "26cc9e2a72e6418b8b36b4c5956500b800060da07a90930d4af609542e98457f",
+      "calendar_utils.py": "7d12d53482fe295bd5a9b272a635df2292528b8dc19538c93649fa4ee84b40e6",
+      "common_holidays.py": "8a4362dd518cdccea64e00fc48922bd38f85d8f0eb8f773d14fc437610d6d8a0",
+      "ecal.py": "1744b47c0a502f5a3ae9baebdf5affac6027da68ce3ab954289691e7f03f6c8f",
+      "errors.py": "e88aa70022beca5279f5486adb17fb65ed985868a0040fd0e16258a6e3c17617",
+      "exchange_calendar.py": "7b8087892b698299fe448afbc4b3fb9300a34ba1605804999436525391c08de6",
+      "exchange_calendar_aixk.py": "5e100a0c08ce979b60c9fd8a1cfb16f37b9f9211040a7fb3502b23a0bc17d6f6",
+      "exchange_calendar_asex.py": "f0a08fa8a122c48ad97cd6f2675daa8bda50f2d30f2ff900d10f6a65e30715b5",
+      "exchange_calendar_bvmf.py": "4a9c0d0adfbadf91d428f0f08d165fdb004b84b82fc6f36aae7a0de0a15d89be",
+      "exchange_calendar_cmes.py": "9818dc489b6958fc8e30429c78c045f6693842476383c7e5b66ac099588db25d",
+      "exchange_calendar_iepa.py": "b03e25b4e45ad739f5923700f317a15d391ade0de5fde7cbf1a3bf04edbe7711",
+      "exchange_calendar_xams.py": "5ebc704e488d307abd9e4c37ab54036af938b0f78ba1b334af9c84177af20d22",
+      "exchange_calendar_xasx.py": "5c549ad03e840d82bb3f97696a69726e8376c594c5c0839bfc71659617e7b5a7",
+      "exchange_calendar_xbda.py": "16da531dd2e2c3b6807282c227efbaf57c2a97805c03d5536dfe7533f22838a0",
+      "exchange_calendar_xbel.py": "eaa449da102c3daaf798119401cc24487aece484f620bb95018da1ea6b21b796",
+      "exchange_calendar_xbkk.py": "c7f88b9e0707899ff5207a175f8d83c712f4c54de3e47667079a8829a8ebe7b9",
+      "exchange_calendar_xbog.py": "a3958c7e767a2b72348a7e782b1d361b1774c1003a6e1cdacfd68e7ba8c11d1f",
+      "exchange_calendar_xbom.py": "131c6c4e1d8a4805b715d24b4489bbde1304c957ecfa0375809cbedd7915aa7e",
+      "exchange_calendar_xbra.py": "edc0112f3fad900fbde46aaadae1fa1e55c1ec069d78ba8b3a8f5dd2bcce8928",
+      "exchange_calendar_xbru.py": "5627b6de11fb5bcf46e25c54ecc88bc4558fb58821710f4ae3f677b386e55de8",
+      "exchange_calendar_xbse.py": "34a4117198ae53d8b2f6944346c4b91246cbcd625b3fe0e0435e019f16199d2f",
+      "exchange_calendar_xbud.py": "c35383addc2f0a6156e3a78950437f51d636e1b58bbcf8887da7e92b3793cec2",
+      "exchange_calendar_xbue.py": "7a3c1b0df6b18649b0f049bdb7629e0232b0061c18556d30586016f4e737022c",
+      "exchange_calendar_xcbf.py": "f83ed25b09b686de641923994ca92fda5cfbb82466a5beee5cfcaf6389750ff5",
+      "exchange_calendar_xcse.py": "c760d3ab8ce6f11427926efdbfadc0701a65173a6bbf44ebd52781d5327c36c3",
+      "exchange_calendar_xcys.py": "1d3caf5b7a8b9fc1550d828571232549ed55afcea261249339efd25b5db1f42a",
+      "exchange_calendar_xdub.py": "d6e1e56ccfe262986a29d8a8bbc399de94767b922ff53cf5526629f7073fccdc",
+      "exchange_calendar_xdus.py": "867f64d052403576d001a9dca908b1713af8aeafc28160a20f54a5748481f30c",
+      "exchange_calendar_xeee.py": "f27d6e0471a7eb2000cd78df76e63d04edf8096832413383f4e55bf6d4eea1d6",
+      "exchange_calendar_xetr.py": "f815afd07b2f17577babaa67d5a9ec71133e88d8a4405828f76796f87ebc721f",
+      "exchange_calendar_xeur.py": "48777d64382046631d8b10ccb85c7204e378a166f70d49cdba60ac07c9a6937c",
+      "exchange_calendar_xfra.py": "776bf8a548468a35c25dc5e727d2519258e6a9281e303fe78811a782339a580f",
+      "exchange_calendar_xham.py": "888b8349b8e457093e0395056a23a6ce4de82d7205e12364674b4a794a39a074",
+      "exchange_calendar_xhel.py": "3ce9967bc754b3de940ecd7ea20cc6acd4e34521214d32b94430a7ba058baedb",
+      "exchange_calendar_xhkg.py": "266d8ce84e88bdadefc1f628e788cdd8f8064fa22265a4fb25d3a28f5bf93b61",
+      "exchange_calendar_xice.py": "fbe475c41942b34bf208df9a92fa33d2be0fc92e81fcc204d04083e7a0178345",
+      "exchange_calendar_xidx.py": "0d6e90b78f85f13490ff097a14fc5e7c352e672c5a3ee9e9e775ef7860896958",
+      "exchange_calendar_xist.py": "a8322eafa7086594136a91f933693a0d503bdd6f6b3d6893aef2d03085e8ab7d",
+      "exchange_calendar_xjse.py": "268876558556f8c9fc8c4cda6eccc1ad8352a7ee7d15011b0c8ccced57701c8f",
+      "exchange_calendar_xkar.py": "7d1e42e38bcbfc2a183b557ce3c3ef4556e4b3f3c83a4a6e820762165b348700",
+      "exchange_calendar_xkls.py": "de07352760259401239c68b75cfae705894373a05e4af3d1e953cd56208dc6e6",
+      "exchange_calendar_xkrx.py": "e6c29c290a7df73c6d8f83899b49ce38bb045ef8be91df64881b1b502dd0d972",
+      "exchange_calendar_xlim.py": "b34477c7fc6f621db0ab5b47007849109fb4dcb128a408c083a2b3dd9f7dc8fa",
+      "exchange_calendar_xlis.py": "fadb88bdd6ff9b0af70dc0ea638edc83934bebd9203188d134c2bbd0eff02ef3",
+      "exchange_calendar_xlit.py": "399d1eb19657d1d281c3de3be761bfc26c97fb9d44544a9dd2fe1021c3725cdb",
+      "exchange_calendar_xlju.py": "bc9a51a41dda21ec9b7bdb05ac1eefd80e44543ec75ece4234a1babb42b38d54",
+      "exchange_calendar_xlon.py": "13791a9d17bb633f1571bdf223c9ef2cb9c68cc2acc9155e45035f6ba8aa8f7e",
+      "exchange_calendar_xlux.py": "a6a620e32cc5521e6b4802fccbc45c953667f4c6d29ae68d8a1d6d1040fe3cac",
+      "exchange_calendar_xmad.py": "dc01d7779a20ebe9acd62adb7951e5fa2bd495c49e7ff2aa18863b8193d94ee9",
+      "exchange_calendar_xmex.py": "00337a769569b856ee18c8396ae59ed3274247b1e71c10389b963288e6920ff4",
+      "exchange_calendar_xmil.py": "8681f03ba84c805c3aa62375856ddbe231cbf883eba7c81bc278029810b31809",
+      "exchange_calendar_xmos.py": "fe1046df98f8b61ece099f8fc519657c4dc9efd78e65cdf724884a056a61b5eb",
+      "exchange_calendar_xnys.py": "baa39f07163abafcf2800b69edc5d920c3db0a64f8bbb30dc7d522883d0b5bd7",
+      "exchange_calendar_xnze.py": "d6cb9af28d8baa431003e7665d3a6593af1462fc32e16d0fe0bca1844bcd29f2",
+      "exchange_calendar_xosl.py": "c2c1fae8a22c8e641fb6ec7b20665742710802f7e8bae8458be78a421675ae87",
+      "exchange_calendar_xpar.py": "f7eb1bfa987fbe273238ba502fbe34a4586bb87119fe03581db9614ac4ab4d53",
+      "exchange_calendar_xphs.py": "07b805b7e481b3d272f3e323e4c7f4798b9146f4977fac8c5f520c3c9269932d",
+      "exchange_calendar_xpra.py": "8a2e85fe93f3160f4e4cbfc1c472b4d2ba7b31bfbe80cc9cf8a9d774f95d9993",
+      "exchange_calendar_xris.py": "3cfcf92e033828d5c38abc2f7992281cc0c147c6306144c64a1cc38062f4138c",
+      "exchange_calendar_xsau.py": "34caaab2c7ecc15b99c4fc11db8c96b9d4b03335396ea1da5e06e389e5db79ed",
+      "exchange_calendar_xses.py": "c3e8e9681e404ed9d21bf5fcaa2298fd8db4f1280f82f16c8d42529a6a4e2aeb",
+      "exchange_calendar_xsgo.py": "3893dabc1a068e19e9cae4387428205520afb59a2675ebf921f187867753fc6c",
+      "exchange_calendar_xshg.py": "0450145f89c503f7311ebdabfa75177b21cd01aa5ec2dcc54cfc5a23f118336a",
+      "exchange_calendar_xsto.py": "25e049de4a31637146cfe5a5955ea12569adaf7e5eb3ec31a2bd3226dea553ce",
+      "exchange_calendar_xstu.py": "2ba3186534b6474a149f9f150b69dab1e1dc5dfcff5cd54faa48eb80c285d181",
+      "exchange_calendar_xswx.py": "f1b0616385ad4000cf0c5cc2e10ae48f9cf4cd0e24d36b464a23b5ce18180867",
+      "exchange_calendar_xtae.py": "7a68406fbb4d214056798c76eb6076b3f25d72e9e6b09aa50eb68d794a704920",
+      "exchange_calendar_xtai.py": "be168baba782c8f3c66f5927a294c69831ce72e8338dfbeb2fd0138ee649d606",
+      "exchange_calendar_xtal.py": "da670c7d4015297898ec12cf1bf3635ae474db4baed814143c8c217ee8546b2e",
+      "exchange_calendar_xtks.py": "404c740eebe0b754c2fb7e180b70f032cb15634603f9640eeb884e5e338fa4d0",
+      "exchange_calendar_xtse.py": "5cff498c02f57e29bec0abfd4142168016f20c866ad20f4579871e476cecd857",
+      "exchange_calendar_xwar.py": "8ac8a1e6aca7c860800ec90a5df66e74597fcd2bae488bdaceb76b2b5b8bc156",
+      "exchange_calendar_xwbo.py": "19e3970dfa6179ced43dfcf0d77679769c26f3613dc5fd317ac292fa81c9a802",
+      "exchange_calendar_xzag.py": "8b6ee417e859058cbd6f91d963d4758b6669378a86e40ffc9d2209e475fd17e4",
+      "lunisolar_holidays.py": "7ed96aecd39083922410babf0a1a730a9d7c654e5819aa0240e770c8e6564f59",
+      "precomputed_exchange_calendar.py": "44e59ac8fe7427f4efcefa95f212f0c91a4db801863bd2965239997ae1a17512",
+      "tase_holidays.py": "e7868c550758eb7b0d5bbffe1d052943afd22fc24498a2442ecc36e8fa433390",
+      "us_futures_calendar.py": "891b6b779399a566df3fdce7276e5a308ca9f1ac188882eead92fec6cc8b5782",
+      "us_holidays.py": "a2444bd7aef3ff651faff3f9117c47a0d41e9e7c312f38ecf42403e4d996830e",
+      "weekday_calendar.py": "3e065fda8bc5e9c790df085e805adb2c3369eb24d7bed7dab80995b9090d4149",
+      "xbkk_holidays.py": "9c594a880522ca4f44abddc38673916752d3b1d3c118b592d4ebf4cbe2fcbb49",
+      "xkls_holidays.py": "bfe66730e3835647a08599dbc0e34df68a9fb9302ccdccb048b963b6cc7f9d5b",
+      "xkrx_holidays.py": "e2e500925821e7601c2667fba546d4eb00d35725879335527cb3ec5f52049e94",
+      "xtks_holidays.py": "e20d7f3c113387bea982c49e1ef740bd9116dcb8cb4109e9715616bbb2e315ee"
+    }
+  },
+  "CalendarDatesCompared": 3942,
+  "Sessions": 2713,
+  "HalfSessions": 21,
+  "CalendarDifferences": [],
+  "Instruments": [
+    {
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "PriceSessions": 2713,
+      "SplitEvents": 1,
+      "CashSessions": 43,
+      "NoSplitsInCapturedInventory": false,
+      "NoCashInCapturedInventory": false
+    },
+    {
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "PriceSessions": 2713,
+      "SplitEvents": 0,
+      "CashSessions": 43,
+      "NoSplitsInCapturedInventory": true,
+      "NoCashInCapturedInventory": false
+    },
+    {
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "PriceSessions": 2713,
+      "SplitEvents": 0,
+      "CashSessions": 43,
+      "NoSplitsInCapturedInventory": true,
+      "NoCashInCapturedInventory": false
+    },
+    {
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "PriceSessions": 2713,
+      "SplitEvents": 0,
+      "CashSessions": 43,
+      "NoSplitsInCapturedInventory": true,
+      "NoCashInCapturedInventory": false
+    },
+    {
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "PriceSessions": 2713,
+      "SplitEvents": 0,
+      "CashSessions": 44,
+      "NoSplitsInCapturedInventory": true,
+      "NoCashInCapturedInventory": false
+    },
+    {
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "PriceSessions": 2713,
+      "SplitEvents": 1,
+      "CashSessions": 21,
+      "NoSplitsInCapturedInventory": false,
+      "NoCashInCapturedInventory": false
+    },
+    {
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "PriceSessions": 2713,
+      "SplitEvents": 0,
+      "CashSessions": 22,
+      "NoSplitsInCapturedInventory": true,
+      "NoCashInCapturedInventory": false
+    },
+    {
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "PriceSessions": 2713,
+      "SplitEvents": 0,
+      "CashSessions": 129,
+      "NoSplitsInCapturedInventory": true,
+      "NoCashInCapturedInventory": false
+    },
+    {
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "PriceSessions": 2713,
+      "SplitEvents": 0,
+      "CashSessions": 129,
+      "NoSplitsInCapturedInventory": true,
+      "NoCashInCapturedInventory": false
+    },
+    {
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "PriceSessions": 2713,
+      "SplitEvents": 0,
+      "CashSessions": 0,
+      "NoSplitsInCapturedInventory": true,
+      "NoCashInCapturedInventory": true
+    }
+  ],
+  "ActionRows": 519,
+  "CurrentFactorRows": 27130,
+  "Sources": [
+    {
+      "Symbol": "AAPL",
+      "File": "AAPL-1.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/AAPL",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:46.787260+00:00",
+      "Sha256": "0e58cfe2bd415d6773d21105075f9979b33c041222b3742db94ef276aa606e3c"
+    },
+    {
+      "Symbol": "XOM",
+      "File": "XOM-3.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/XOM",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:47.483467+00:00",
+      "Sha256": "12ad82519843655d183da10fbd1b46fb3d285e29859e3d0931e8c3bc0cfdf9fd"
+    },
+    {
+      "Symbol": "SPY",
+      "File": "SPY-5.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/SPY",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:48.151565+00:00",
+      "Sha256": "e49217a504b6c9f2e9c62e32f6b3c4edd8d3bfbc84d63002c0acd48313997538"
+    },
+    {
+      "Symbol": "QQQ",
+      "File": "QQQ-7.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/QQQ",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:48.811221+00:00",
+      "Sha256": "795cb274a0c2eb72d5746b4ee40b51377eaea8ea15547770a9664612c396194a"
+    },
+    {
+      "Symbol": "VGK",
+      "File": "VGK-9.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/VGK",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:49.365772+00:00",
+      "Sha256": "886fbeee17a15b2537c6a73c32cb4fe4e6a9d34d04fcddbc1dfd970048d6de74"
+    },
+    {
+      "Symbol": "EWJ",
+      "File": "EWJ-11.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/EWJ",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:50.059914+00:00",
+      "Sha256": "b2107cf9c680dad951de1e7e7e61e39db5f6d136b62061bf387c688b82d141d3"
+    },
+    {
+      "Symbol": "EWH",
+      "File": "EWH-13.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/EWH",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:50.691704+00:00",
+      "Sha256": "6684e1c47f1aa3a1d1397f8f4289fdf74023c25f18fd1c6fccfb626c378d2e6c"
+    },
+    {
+      "Symbol": "SHY",
+      "File": "SHY-15.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/SHY",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:51.280217+00:00",
+      "Sha256": "50eec51a443548ff849cab8029b437832dda2af2fded621c6e3e0314d71abd19"
+    },
+    {
+      "Symbol": "TLT",
+      "File": "TLT-17.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/TLT",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:51.936856+00:00",
+      "Sha256": "65e6c37db09d3d0361de6f68763d862c08de70285c815dbc25fd4686a2f96131"
+    },
+    {
+      "Symbol": "GLD",
+      "File": "GLD-19.json",
+      "Url": "https://query2.finance.yahoo.com/v8/finance/chart/GLD",
+      "Parameters": {
+        "period1": 1451538000,
+        "period2": 1792468800,
+        "interval": "1d",
+        "includePrePost": false,
+        "events": "div,splits,capitalGains"
+      },
+      "HttpStatus": 200,
+      "CapturedAtUtc": "2026-10-19T06:54:52.516307+00:00",
+      "Sha256": "e8fb7151a4aa40a2a54debdcc9375f8305fe807938cc4facb090097b0d02c9e5"
+    }
+  ],
+  "GlobalLot2Certified": false,
+  "ReleaseEligible": false,
+  "Limits": [
+    "Current Yahoo capture inventory only; issuer completeness remains unqualified",
+    "Cash amounts reverse later Yahoo splits; simultaneous split/cash uses pre-event share units",
+    "Yahoo Adj Close is retained, never substituted for gross reinvestment at event close",
+    "Factor versions are observed at capture time; no historical publication/capture dates are invented",
+    "Calendar package corroboration is not original exchange publication evidence",
+    "XNYS core-session comparison does not certify other venues or intraday halts",
+    "Actual Windows deployment inventory, restart receipts and approved RPO/RTO are still required"
+  ]
+}

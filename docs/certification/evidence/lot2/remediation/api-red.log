@@ -1,0 +1,60 @@
+NUnitLite 3.14.0 (.NET Standard 2.0)
+Copyright (c) 2023 Charlie Poole, Rob Prouse
+
+Runtime Environment
+   OS Version: Ubuntu 24.04.3 LTS
+  CLR Version: 8.0.32
+
+Test Files
+    /tmp/algotrader-nunit-runner/bin/Release/net8.0/AlgoTrader.Tests.DataCertification.dll
+
+Test Discovery
+  Start time: 2026-10-18 17:37:10Z
+    End time: 2026-10-18 17:37:10Z
+    Duration: 0.061 seconds
+
+Test Filters
+    Where: method == Select_PersistedProviderDisagreement_BlocksResearchWithoutErasingSourceEvidence
+
+Errors, Failures and Warnings
+
+1) Error : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_PersistedProviderDisagreement_BlocksResearchWithoutErasingSourceEvidence
+System.IO.InvalidDataException : Provider price discrepancy between Primary and Backup exceeds the declared tolerance.
+   at AlgoTrader.HostV6.MarketPriceReconciliation.Compare(Double expected, Double actual, String referenceProvider, String provider, MarketPriceReconciliationPolicy policy) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Runtime/MarketPriceReconciliation.cs:line 60
+   at AlgoTrader.HostV6.MarketPriceReconciliation.ValidatePrices(NativeMarketObservation[] latest, MarketDataAsset asset) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Runtime/MarketPriceReconciliation.cs:line 39
+   at AlgoTrader.HostV6.StoredMarketRevisionSelector.<>c__DisplayClass1_0.<Select>b__3(IGrouping`2 group) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs:line 23
+   at System.Linq.Enumerable.SelectEnumerableIterator`2.ToArray()
+   at System.Linq.Buffer`1..ctor(IEnumerable`1 source)
+   at System.Linq.OrderedEnumerable`1.ToArray()
+   at AlgoTrader.HostV6.StoredMarketRevisionSelector.Select(NativeMarketObservation[] revisions, MarketDataAsset asset, DateTimeOffset cutoff, DateTimeOffset knownBy) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs:line 19
+   at AlgoTrader.HostV6.DiscoveryOrchestrator.RunFromStoredDataAsync(StoredDiscoveryTrainRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs:line 46
+   at AlgoTrader.Host.Controllers.DiscoveryController.RunFromStoredDataAsync(StoredDiscoveryTrainRequest request, CancellationToken cancellationToken) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/src/AlgoTrader.Research.Endpoints/Controllers/DiscoveryController.cs:line 27
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_PersistedProviderDisagreement_BlocksResearchWithoutErasingSourceEvidence() in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 209
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_PersistedProviderDisagreement_BlocksResearchWithoutErasingSourceEvidence() in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 215
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at NUnit.Framework.Internal.ContextUtils.DoIsolated(ContextCallback callback, Object state)
+   at NUnit.Framework.Internal.ContextUtils.DoIsolated[T](Func`1 func)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.PerformWork()
+
+Run Settings
+    Number of Test Workers: 0
+    Work Directory: /workspace/scratch/b1dc752b6e9b/AlgoTrader
+    Internal Trace: Off
+
+Test Run Summary
+  Overall result: Failed
+  Test Count: 1, Passed: 0, Failed: 1, Warnings: 0, Inconclusive: 0, Skipped: 0
+    Failed Tests - Failures: 0, Errors: 1, Invalid: 0
+  Start time: 2026-10-18 17:37:10Z
+    End time: 2026-10-18 17:37:10Z
+    Duration: 0.729 seconds
+
+Results (nunit3) saved as /workspace/scratch/b1dc752b6e9b/AlgoTrader/artifacts/data-certification/lot2-fixes/api-red.nunit.xml

@@ -98,3 +98,4 @@ taskset -c 0-3 dotnet test tests/Integration/AlgoTrader.IntegrationTests/AlgoTra
 ```
 
 AGENTS requires 80% global and 80% changed-source line coverage with blocking gates. The baseline workflows collect/upload reports without an explicit numerical threshold step. The coordinator must verify or restore this control; no denominator is narrowed and no missing check is declared passed. The canonical 124-row verdict remains DataBacktestReady=false.
+

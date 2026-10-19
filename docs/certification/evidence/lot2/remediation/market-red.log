@@ -1,0 +1,190 @@
+NUnitLite 3.14.0 (.NET Standard 2.0)
+Copyright (c) 2023 Charlie Poole, Rob Prouse
+
+Runtime Environment
+   OS Version: Ubuntu 24.04.3 LTS
+  CLR Version: 8.0.32
+
+Test Files
+    /tmp/algotrader-nunit-runner/bin/Release/net8.0/AlgoTrader.Tests.DataCertification.dll
+
+Test Discovery
+  Start time: 2026-10-18 17:21:07Z
+    End time: 2026-10-18 17:21:07Z
+    Duration: 0.067 seconds
+
+Test Filters
+    Where: class == AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests
+
+Errors, Failures and Warnings
+
+1) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues("missing")
+  Expected: <System.IO.InvalidDataException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 101
+
+2) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues("basis")
+  Expected: <System.IO.InvalidDataException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 101
+   at InvokeStub_MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(Object, Span`1)
+
+3) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues("value")
+  Expected: <System.IO.InvalidDataException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 101
+   at InvokeStub_MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(Object, Span`1)
+
+4) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues("nonfinite")
+  Expected: <System.IO.InvalidDataException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 101
+   at InvokeStub_MarketReconciliationCertificationTests.Select_AdjustedReconciliationNeedsMatchingConventionAndFiniteValues(Object, Span`1)
+
+5) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(False)
+  Expected: <System.IO.InvalidDataException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(Boolean reverse) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 145
+
+6) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(True)
+  Expected: <System.IO.InvalidDataException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(Boolean reverse) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 145
+   at InvokeStub_MarketReconciliationCertificationTests.Select_ConflictingEqualCaptureRevisions_RejectsInputOrderDependentChoice(Object, Span`1)
+
+7) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(False)
+  Expected: <System.IO.InvalidDataException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(Boolean reverse) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 38
+
+8) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(True)
+  Expected: <System.IO.InvalidDataException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(Boolean reverse) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 38
+   at InvokeStub_MarketReconciliationCertificationTests.Select_EligibleProvidersDisagreeBeyondTolerance_RejectsRegardlessOfInputOrder(Object, Span`1)
+
+9) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IdenticalEqualCaptureEvidence_UsesStableVersionId(False)
+  String lengths are both 1. Strings differ at index 0.
+  Expected: "a"
+  But was:  "b"
+  -----------^
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IdenticalEqualCaptureEvidence_UsesStableVersionId(Boolean reverse) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 159
+
+10) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts("instrument")
+  Expected: <System.IO.InvalidDataException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 62
+
+11) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts("catalog")
+  Expected: <System.IO.InvalidDataException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 62
+   at InvokeStub_MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(Object, Span`1)
+
+12) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts("size")
+  Expected: <System.IO.InvalidDataException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 62
+   at InvokeStub_MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(Object, Span`1)
+
+13) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts("adjustment")
+  Expected: <System.IO.InvalidDataException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 62
+   at InvokeStub_MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(Object, Span`1)
+
+14) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts("missing-instrument")
+  Expected: <System.IO.InvalidDataException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 62
+   at InvokeStub_MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(Object, Span`1)
+
+15) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts("missing-catalog")
+  Expected: <System.IO.InvalidDataException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(String defect) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 62
+   at InvokeStub_MarketReconciliationCertificationTests.Select_IncomparableProviderEvidence_RejectsInsteadOfReconcilingDifferentProducts(Object, Span`1)
+
+16) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(0)
+  Expected: <System.IO.InvalidDataException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Double close) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 110
+
+17) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(-1)
+  Expected: <System.IO.InvalidDataException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Double close) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 110
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Object, Span`1)
+
+18) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(double.NaN)
+  Expected: <System.IO.InvalidDataException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Double close) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 110
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Object, Span`1)
+
+19) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(double.PositiveInfinity)
+  Expected: <System.IO.InvalidDataException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Double close) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 110
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidRawPrice_RejectsUnreliableEvidence(Object, Span`1)
+
+20) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(double.NaN,0)
+  Expected: <System.ArgumentException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Double absolute, Double relative) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 73
+
+21) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(double.PositiveInfinity,0)
+  Expected: <System.ArgumentException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Double absolute, Double relative) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 73
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Object, Span`1)
+
+22) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(-1,0)
+  Expected: <System.ArgumentException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Double absolute, Double relative) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 73
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Object, Span`1)
+
+23) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(0,double.NaN)
+  Expected: <System.ArgumentException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Double absolute, Double relative) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 73
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Object, Span`1)
+
+24) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(0,double.PositiveInfinity)
+  Expected: <System.ArgumentException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Double absolute, Double relative) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 73
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Object, Span`1)
+
+25) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(0,-1)
+  Expected: <System.ArgumentException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Double absolute, Double relative) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 73
+   at InvokeStub_MarketReconciliationCertificationTests.Select_InvalidTolerance_RejectsEvenWhenNoObservationsExist(Object, Span`1)
+
+26) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(False)
+  Expected: <System.ArgumentException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(Boolean missing) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 82
+
+27) Failed : AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(True)
+  Expected: <System.ArgumentException>
+  But was:  null
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(Boolean missing) in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 82
+   at InvokeStub_MarketReconciliationCertificationTests.Select_MissingOrInconsistentConfiguredIdentity_RejectsReconciliation(Object, Span`1)
+
+Run Settings
+    Number of Test Workers: 0
+    Work Directory: /workspace/scratch/b1dc752b6e9b/AlgoTrader
+    Internal Trace: Off
+
+Test Run Summary
+  Overall result: Failed
+  Test Count: 34, Passed: 7, Failed: 27, Warnings: 0, Inconclusive: 0, Skipped: 0
+    Failed Tests - Failures: 27, Errors: 0, Invalid: 0
+  Start time: 2026-10-18 17:21:07Z
+    End time: 2026-10-18 17:21:07Z
+    Duration: 0.063 seconds
+
+Results (nunit3) saved as /workspace/scratch/b1dc752b6e9b/AlgoTrader/artifacts/data-certification/lot2-fixes/market-red.nunit.xml

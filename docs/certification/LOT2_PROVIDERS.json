@@ -1,0 +1,290 @@
+{
+  "SchemaVersion": 1,
+  "Scope": {
+    "From": "2016-01-01",
+    "To": "2026-10-16",
+    "UniverseId": "lot2-current-providers-2016",
+    "TemporalMode": "HistoricalReconstruction"
+  },
+  "DailyPricePriority": [
+    "TwelveData",
+    "Alpaca"
+  ],
+  "IndependentDailyPairRequired": true,
+  "AllowProxySubstitution": false,
+  "ReferencePolicy": "Original exchange, index administrator, issuer and Treasury publications; captured and dated separately from observed provider snapshots",
+  "Recovery": {
+    "MaximumDataLossSeconds": 900,
+    "MaximumRecoveryIncludingStartupSeconds": 300,
+    "CommittedTransactionsLostAfterCrash": 0,
+    "Target": "Windows local PC; Windows Server CI is supporting evidence"
+  },
+  "Providers": {
+    "TwelveData": {
+      "Role": "PrimaryDaily",
+      "Endpoint": "https://api.twelvedata.com/time_series",
+      "CredentialEnvironment": [
+        "TWELVEDATA_API_KEY"
+      ],
+      "MaximumCreditsPerMinute": 8,
+      "MaximumCreditsPerDay": 800,
+      "MaximumOutputRows": 5000,
+      "Adjustment": "none"
+    },
+    "Alpaca": {
+      "Role": "IndependentDaily",
+      "Endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+      "PaperTradingEndpoint": "https://paper-api.alpaca.markets/v2",
+      "CredentialEnvironment": [
+        "ALPACA_API_KEY_ID",
+        "ALPACA_API_SECRET_KEY"
+      ],
+      "EarliestRequestDate": "2016-01-01",
+      "Feed": "sip",
+      "Adjustment": "raw",
+      "PageSize": 10000,
+      "RequireAllPages": true,
+      "AllowIexFallback": false
+    },
+    "AlphaVantage": {
+      "Role": "WeeklyCrosscheckOnly",
+      "Endpoint": "https://www.alphavantage.co/query",
+      "CredentialEnvironment": [
+        "ALPHAVANTAGE_API_KEY"
+      ],
+      "Function": "TIME_SERIES_WEEKLY_ADJUSTED",
+      "DailySubstitutionAllowed": false
+    },
+    "FRED": {
+      "Role": "MacroAndVintageReferenceOnly",
+      "Endpoint": "https://api.stlouisfed.org/fred/series/observations",
+      "CredentialEnvironment": [
+        "FRED_API_KEY"
+      ],
+      "RequireAlfredVintagesForPointInTime": true,
+      "BondYieldIsNotIndividualBondPrice": true
+    }
+  },
+  "Instruments": [
+    {
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "Kind": "Stock",
+      "Exposure": "Technology equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ],
+      "Currency": "USD",
+      "Exchange": "XNGS",
+      "TimeZoneId": "America/New_York"
+    },
+    {
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "Kind": "Stock",
+      "Exposure": "Energy equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ],
+      "Currency": "USD",
+      "Exchange": "XNYS",
+      "TimeZoneId": "America/New_York"
+    },
+    {
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "Kind": "ETF",
+      "Exposure": "US large-cap equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ],
+      "Currency": "USD",
+      "Exchange": "ARCX",
+      "TimeZoneId": "America/New_York"
+    },
+    {
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "Kind": "ETF",
+      "Exposure": "Nasdaq-100 equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ],
+      "Currency": "USD",
+      "Exchange": "XNMS",
+      "TimeZoneId": "America/New_York"
+    },
+    {
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "Kind": "ETF",
+      "Exposure": "European equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ],
+      "Currency": "USD",
+      "Exchange": "ARCX",
+      "TimeZoneId": "America/New_York"
+    },
+    {
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "Kind": "ETF",
+      "Exposure": "Japan equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ],
+      "Currency": "USD",
+      "Exchange": "ARCX",
+      "TimeZoneId": "America/New_York"
+    },
+    {
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "Kind": "ETF",
+      "Exposure": "Hong Kong equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ],
+      "Currency": "USD",
+      "Exchange": "ARCX",
+      "TimeZoneId": "America/New_York"
+    },
+    {
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "Kind": "ETF",
+      "Exposure": "Short US Treasury ETF",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ],
+      "Currency": "USD",
+      "Exchange": "XNMS",
+      "TimeZoneId": "America/New_York",
+      "PrimaryVenueTransitions": [
+        {
+          "EffectiveFrom": "2017-08-02",
+          "Before": "ARCX",
+          "After": "XNMS",
+          "Source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2017-175"
+        }
+      ]
+    },
+    {
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "Kind": "ETF",
+      "Exposure": "Long US Treasury ETF",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ],
+      "Currency": "USD",
+      "Exchange": "XNMS",
+      "TimeZoneId": "America/New_York",
+      "PrimaryVenueTransitions": [
+        {
+          "EffectiveFrom": "2016-02-02",
+          "Before": "ARCX",
+          "After": "XNMS",
+          "Source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2016-20"
+        }
+      ]
+    },
+    {
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "Kind": "ETF",
+      "Exposure": "Gold trust",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ],
+      "Currency": "USD",
+      "Exchange": "ARCX",
+      "TimeZoneId": "America/New_York"
+    }
+  ],
+  "ScopeLimits": [
+    "Fixed sample of two stocks and eight US-listed funds/trusts; not historical index composition certification",
+    "No direct index or individual bond claim; SHY/TLT prices are fund-share prices",
+    "No claim before 2016; the original mixed 2000 scope is preserved separately",
+    "Current historical snapshots do not establish as-known factor vintages",
+    "All ten Lot 2 requirement artifacts and Windows full-corpus recovery qualification remain required"
+  ],
+  "ReconciliationPolicy": {
+    "AbsoluteTolerance": 0.01,
+    "RelativeTolerance": 0.0001,
+    "CompareAdjustedClose": false,
+    "MinimumProviderCount": 2,
+    "RequireKnownCloseConvention": true
+  },
+  "CalendarReferences": [
+    {
+      "Path": "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/nyse-2025-snapshot.json",
+      "Sha256": "05dec464b9d648c40ee86fdd3531b0d205244e2703acfd10479006eec1ba9e29",
+      "Symbols": [
+        "XOM",
+        "SPY",
+        "VGK",
+        "EWJ",
+        "EWH",
+        "GLD"
+      ],
+      "Scope": "Retained NYSE-family calendar only; other years and Nasdaq venues remain unqualified"
+    },
+    {
+      "Path": "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/nyse-2026-snapshot.json",
+      "Sha256": "17f6aa2af03c7c42a2ff882c2d3cc98786eff84fa66477d7d9ae58522487d4b6",
+      "Symbols": [
+        "XOM",
+        "SPY",
+        "VGK",
+        "EWJ",
+        "EWH",
+        "GLD"
+      ],
+      "Scope": "Retained NYSE-family calendar only; other years and Nasdaq venues remain unqualified"
+    }
+  ],
+  "PrimaryVenueCodeSets": {
+    "ARCX": [
+      "P"
+    ],
+    "XNYS": [
+      "N"
+    ],
+    "XNGS": [
+      "Q",
+      "T"
+    ],
+    "XNMS": [
+      "Q",
+      "T"
+    ]
+  },
+  "PrimaryVenueCodeReference": {
+    "Url": "https://www.nyse.com/publicdocs/nyse/data/Daily_TAQ_Client_Spec_v3.3.pdf",
+    "File": "nyse-taq-participant-codes.pdf",
+    "Sha256": "ecd141c51c54c7f2778cfecd47e3affa6774c7986902aab2782898b977911537",
+    "Scope": "Participant venue identity only. Preserve original provider codes; tape-specific encoding and price qualification are separate controls."
+  }
+}

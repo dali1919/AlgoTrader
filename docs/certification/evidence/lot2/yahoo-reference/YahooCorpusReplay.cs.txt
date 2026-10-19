@@ -1,0 +1,63 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text.Json;
+using System.Threading;
+using System.Threading.Tasks;
+using AlgoTrader.Domain;
+using AlgoTrader.HostV6;
+using AlgoTrader.Infrastructure;
+using AlgoTrader.MarketData;
+using Microsoft.Data.Sqlite;
+using Microsoft.Extensions.Logging.Abstractions;
+
+public static class YahooCorpusReplay
+{
+    public static async Task<int> Main(string[] args)
+    {
+        var packageBytes = File.ReadAllBytes(args[0]);
+        var package = JsonSerializer.Deserialize<MarketCloseReferencePackage>(packageBytes)!;
+        var expectedHash = Convert.ToHexString(SHA256.HashData(packageBytes)).ToLowerInvariant();
+        using var collection = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(args[1], "collection.json")));
+        var captures = package.Sources.ToDictionary(source => source.CaptureSha256, source =>
+        {
+            var receipt = collection.RootElement.GetProperty("Captures").EnumerateArray().Single(row => row.GetProperty("Sha256").GetString() == source.CaptureSha256);
+            return File.ReadAllBytes(Path.Combine(args[1], receipt.GetProperty("File").GetString()!));
+        });
+        using var config = JsonDocument.Parse(File.ReadAllBytes(args[3]));
+        var connection = new SqliteConnectionStringBuilder { DataSource = args[2], Mode = SqliteOpenMode.ReadOnly }.ToString();
+        var repository = new AdoMarketBarRepository(connection, NullLogger<AdoMarketBarRepository>.Instance);
+        var catalogs = new SqliteInstrumentCatalogStore(connection);
+        var totals = new Dictionary<string, int>();
+        var counts = new List<object>();
+        foreach (var instrument in config.RootElement.GetProperty("Instruments").EnumerateArray())
+        {
+            var symbol = instrument.GetProperty("Symbol").GetString()!;
+            var asset = new MarketDataAsset(symbol, symbol, "USD", "US", instrument.GetProperty("Kind").GetString()!,
+                new Dictionary<string, string> { ["TwelveData"] = symbol, ["Alpaca"] = symbol }, "US_EQUITY", package.From,
+                new(instrument.GetProperty("InstrumentId").GetString()!, symbol, symbol, "USD", instrument.GetProperty("Exchange").GetString()!,
+                    "America/New_York", instrument.GetProperty("Kind").GetString()!, "US_EQUITY"), CatalogValidTo: package.To.AddDays(1))
+            { PriceReconciliation = new(0.01, 0.0001, MinimumProviderCount: 2, RequireKnownCloseConvention: true) };
+            var cutoff = new DateTimeOffset(package.To.ToDateTime(TimeOnly.MaxValue), TimeSpan.Zero);
+            var rows = await repository.ReadNativeObservationsAsync(symbol, new DateTimeOffset(package.From.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero),
+                cutoff, "HistoricalReconstruction", CancellationToken.None);
+            var catalog = await catalogs.GetAsync(rows[0].CatalogVersionId!, CancellationToken.None);
+            var result = YahooReferenceQualifiedMarketSelector.Select(rows, asset, cutoff, DateTimeOffset.UtcNow, packageBytes,
+                expectedHash, captures, "HistoricalReconstruction", catalog);
+            var primary = rows.Where(row => row.Provider == "TwelveData").OrderBy(row => row.AvailableAtUtc).ToArray();
+            if (!result.Observations.SequenceEqual(primary) || result.Observations.Length != 2713)
+            { throw new InvalidDataException("Selected source observations changed or coverage is incomplete."); }
+            totals[symbol] = result.Observations.Length;
+        }
+        var report = new { RuleVersion = YahooReferenceQualifiedMarketSelector.PolicyVersion, PriceReferenceQualified = true,
+            SelectedRows = totals.Values.Sum(), OriginalObservationsUnchanged = true, SourceAndCatalogBindingsChecked = true,
+            ReferenceSnapshotSha256 = expectedHash, Counts = totals, ReleaseEligible = false,
+            Scope = "Actual native corpus selected in HistoricalReconstruction using retained Yahoo bytes; not global Lot 2 certification" };
+        var output = JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true });
+        File.WriteAllText(args[4], output + "\n");
+        Console.WriteLine(output);
+        return 0;
+    }
+}

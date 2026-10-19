@@ -1,0 +1,33 @@
+{
+  "Purpose": "Current publisher definitions only; not price truth, historical publication or independent calendar evidence",
+  "ReleaseEligible": false,
+  "Captures": [
+    {
+      "Publisher": "Alpaca",
+      "Url": "https://docs.alpaca.markets/us/docs/market-data-faq",
+      "Path": "alpaca-aggregation.html",
+      "CapturedAtUtc": "2026-10-19T06:16:25.215156+00:00",
+      "Bytes": 614948,
+      "Sha256": "a6cbcdba6e8bc6d5da113f672a7a38738a136450e438fe780289e2a8255e2b5b",
+      "HistoricalAsKnownEvidence": false
+    },
+    {
+      "Publisher": "Twelve Data",
+      "Url": "https://support.twelvedata.com/en/articles/5183240-problems-with-data",
+      "Path": "twelve-eod.html",
+      "CapturedAtUtc": "2026-10-19T06:16:19.827272+00:00",
+      "Bytes": 67100,
+      "Sha256": "eb9a0b6461c8bfaacb6d11b6736619212c95a4287b0cda005c9d5ebf3bdf08e0",
+      "HistoricalAsKnownEvidence": false
+    },
+    {
+      "Publisher": "Twelve Data",
+      "Url": "https://support.twelvedata.com/en/articles/5179064-are-the-prices-adjusted",
+      "Path": "twelve-adjustments.html",
+      "CapturedAtUtc": "2026-10-19T06:16:19.879254+00:00",
+      "Bytes": 66516,
+      "Sha256": "7d818b28ca318c295c78aaa8405c9a9641dc424b7efa268945ed1704d95f8902",
+      "HistoricalAsKnownEvidence": false
+    }
+  ]
+}

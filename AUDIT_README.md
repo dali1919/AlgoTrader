@@ -1,5 +1,7 @@
 # Comprehensive Architectural Audit - AlgoTrader Platform
 
+> Historical audit/planning record. For current implementation and accepted Lot 1/Lot 2 scope, use the [project README](README.md), [documentation index](docs/README.md) and [qualification status](docs/certification/README.md). Earlier scores, proposed work and test counts below are not the current release decision.
+
 ## Overview
 
 This repository now contains a **complete architectural audit** of the AlgoTrader quantitative research platform. The audit was conducted as a senior .NET architect and finance quant expert review.

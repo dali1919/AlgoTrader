@@ -1,0 +1,86 @@
+test_empty_test_list_cannot_become_verified (test_lot2_certification.Lot2PolicyTests.test_empty_test_list_cannot_become_verified) ... FAIL
+test_missing_execution_cannot_reuse_old_passing_proof (test_lot2_certification.Lot2PolicyTests.test_missing_execution_cannot_reuse_old_passing_proof) ... FAIL
+test_missing_parameter_cannot_pass (test_lot2_certification.Lot2PolicyTests.test_missing_parameter_cannot_pass) ... FAIL
+test_one_failed_parameter_blocks_requirement (test_lot2_certification.Lot2PolicyTests.test_one_failed_parameter_blocks_requirement) ... FAIL
+test_passing_partial_mechanics_do_not_close_external_truth_gap (test_lot2_certification.Lot2PolicyTests.test_passing_partial_mechanics_do_not_close_external_truth_gap) ... FAIL
+test_passing_unrun_requirement_becomes_verified_offline (test_lot2_certification.Lot2PolicyTests.test_passing_unrun_requirement_becomes_verified_offline) ... FAIL
+test_skipped_case_blocks_requirement (test_lot2_certification.Lot2PolicyTests.test_skipped_case_blocks_requirement) ... FAIL
+
+======================================================================
+FAIL: test_empty_test_list_cannot_become_verified (test_lot2_certification.Lot2PolicyTests.test_empty_test_list_cannot_become_verified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_certification.py", line 37, in test_empty_test_list_cannot_become_verified
+    self.assertEqual(assess_requirement(requirement, {})["Assessment"], "Gap")
+AssertionError: 'VerifiedOffline' != 'Gap'
+- VerifiedOffline
++ Gap
+
+
+======================================================================
+FAIL: test_missing_execution_cannot_reuse_old_passing_proof (test_lot2_certification.Lot2PolicyTests.test_missing_execution_cannot_reuse_old_passing_proof)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_certification.py", line 20, in test_missing_execution_cannot_reuse_old_passing_proof
+    self.assertEqual(assess_requirement(self.requirement(), {})["Assessment"], "NotRun")
+AssertionError: 'VerifiedOffline' != 'NotRun'
+- VerifiedOffline
++ NotRun
+
+
+======================================================================
+FAIL: test_missing_parameter_cannot_pass (test_lot2_certification.Lot2PolicyTests.test_missing_parameter_cannot_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_certification.py", line 28, in test_missing_parameter_cannot_pass
+    self.assertEqual(assess_requirement(self.requirement(), observed)["Assessment"], "NotRun")
+AssertionError: 'VerifiedOffline' != 'NotRun'
+- VerifiedOffline
++ NotRun
+
+
+======================================================================
+FAIL: test_one_failed_parameter_blocks_requirement (test_lot2_certification.Lot2PolicyTests.test_one_failed_parameter_blocks_requirement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_certification.py", line 24, in test_one_failed_parameter_blocks_requirement
+    self.assertEqual(assess_requirement(self.requirement(), observed)["Assessment"], "Failed")
+AssertionError: 'VerifiedOffline' != 'Failed'
+- VerifiedOffline
++ Failed
+
+
+======================================================================
+FAIL: test_passing_partial_mechanics_do_not_close_external_truth_gap (test_lot2_certification.Lot2PolicyTests.test_passing_partial_mechanics_do_not_close_external_truth_gap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_certification.py", line 32, in test_passing_partial_mechanics_do_not_close_external_truth_gap
+    self.assertEqual(assess_requirement(self.requirement("Partial"), observed)["Assessment"], "Partial")
+AssertionError: 'VerifiedOffline' != 'Partial'
+- VerifiedOffline
++ Partial
+
+
+======================================================================
+FAIL: test_passing_unrun_requirement_becomes_verified_offline (test_lot2_certification.Lot2PolicyTests.test_passing_unrun_requirement_becomes_verified_offline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_certification.py", line 17, in test_passing_unrun_requirement_becomes_verified_offline
+    self.assertEqual(len(row["Evidence"]), 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_skipped_case_blocks_requirement (test_lot2_certification.Lot2PolicyTests.test_skipped_case_blocks_requirement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_lot2_certification.py", line 41, in test_skipped_case_blocks_requirement
+    self.assertEqual(assess_requirement(self.requirement(), observed)["Assessment"], "Failed")
+AssertionError: 'VerifiedOffline' != 'Failed'
+- VerifiedOffline
++ Failed
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+FAILED (failures=7)

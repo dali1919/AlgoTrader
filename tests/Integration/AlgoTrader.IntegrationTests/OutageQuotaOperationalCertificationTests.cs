@@ -97,3 +97,4 @@ public sealed class OutageQuotaOperationalCertificationTests
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) => callback(request, cancellationToken);
     }
 }
+

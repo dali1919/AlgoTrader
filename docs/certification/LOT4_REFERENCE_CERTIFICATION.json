@@ -1,0 +1,308 @@
+{
+  "SchemaVersion": 1,
+  "CertificateId": "Lot4-HistoricalReconstruction-OperationalReference-v1",
+  "CertificateClass": "ScopedReferenceDeployment",
+  "InheritedLot2CertificateId": "Lot2-HistoricalReconstruction-FixedBasket-CurrentVintage-v1",
+  "GlobalLot4Certified": false,
+  "Scope": "The exact Lot2 fixed-basket current-capture HistoricalReconstruction contract; exercised market/API/local-storage surfaces and explicitly synthetic robustness contracts only.",
+  "BenchmarkProfile": {
+    "Storage": "Local filesystem; one machine; no network filesystem",
+    "MaximumIngestionSeconds": 120,
+    "MaximumReadP95Milliseconds": 500,
+    "MaximumCancellationSeconds": 5,
+    "MaximumReplayRssBytes": 2147483648
+  },
+  "ExplicitExclusions": [
+    "Global 32-requirement financial/operational certification",
+    "Arbitrary document fetching, DNS/egress deployment guarantees and nonmarket credential paths not exercised by the reference",
+    "Live supplier SLA, physical SSD equivalence, high availability and the user's unobserved installation",
+    "Real macro/news/equity corpus qualification; synthetic rows do not establish it",
+    "Strict historically observed factor vintages or a survivorship-free historical universe"
+  ],
+  "Requirements": [
+    {
+      "Id": "DBR-057",
+      "Requirement": "Configured provider precedence is explicit",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "MarketPointInTimeCertificationTests.Select_ProviderConflict_UsesConfiguredPriorityBeforeRecency"
+      ],
+      "Boundary": "Configured precedence retained."
+    },
+    {
+      "Id": "DBR-058",
+      "Requirement": "Only temporally eligible fallback is selected",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "MarketPointInTimeCertificationTests.Select_PrimaryNotYetKnown_UsesEligibleBackup"
+      ],
+      "Boundary": "Future-known primary excluded."
+    },
+    {
+      "Id": "DBR-059",
+      "Requirement": "Provider end-date conventions preserve request bounds",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "DataQaProviderRegressionTests.GetDailyBarsAsync_ExclusiveProviderEnd_PreservesInclusiveRequestedDate"
+      ],
+      "Boundary": "Provider end-date clipping tested."
+    },
+    {
+      "Id": "DBR-060",
+      "Requirement": "Fallback persists the actual provider lineage",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "MarketHistorySynchronizerIntegrationTests.SynchronizeAsync_UsesFallbackProviderAndPersistsBothSqliteStores"
+      ],
+      "Boundary": "Actual fallback lineage in both SQLite projections."
+    },
+    {
+      "Id": "DBR-061",
+      "Requirement": "Transient provider retry is bounded",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "DataQaProviderRegressionTests.GetObservationsAsync_RepeatedTransientFailure_StopsAfterBoundedAttempts"
+      ],
+      "Boundary": "Three attempts maximum."
+    },
+    {
+      "Id": "DBR-062",
+      "Requirement": "Caller cancellation stops provider retry",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "DataQaProviderRegressionTests.GetObservationsAsync_CallerCancels_PropagatesWithoutRetry"
+      ],
+      "Boundary": "Caller cancellation propagates without retry."
+    },
+    {
+      "Id": "DBR-063",
+      "Requirement": "Provider financial conventions are independently qualified",
+      "Disposition": "InheritedLot2Reference",
+      "Boundary": "Exact retained ten-instrument vendor EOD adjudication under Lot2 price rule"
+    },
+    {
+      "Id": "DBR-064",
+      "Requirement": "Long Retry-After is not bypassed",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "DataQaProviderRegressionTests.GetObservationsAsync_LongCoolingOffPeriod_DoesNotRetryEarly"
+      ],
+      "Boundary": "Long upstream cooling interval is not bypassed."
+    },
+    {
+      "Id": "DBR-083",
+      "Requirement": "HTTP invalid input contract is stable",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "DataQaHttpRegressionTests.Request_InvalidInput_ReturnsClientErrorsAndRemainsUsable"
+      ],
+      "Boundary": "Real HTTP host and isolated durable stores."
+    },
+    {
+      "Id": "DBR-084",
+      "Requirement": "HTTP date-only and explicit UTC boundaries agree",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "DataQaHttpRegressionTests.ReadBarsAsync_DateOnlyAndExplicitUtc_HaveSameBoundaries"
+      ],
+      "Boundary": "UTC boundaries agree; unzoned timestamp rejected."
+    },
+    {
+      "Id": "DBR-085",
+      "Requirement": "Readiness exposes selected-store failure",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "DataQaHttpRegressionTests.Readiness_SelectedStoreUnavailable_Returns503AndRecoversAfterRestore"
+      ],
+      "Boundary": "Four specialist failure/recovery cases."
+    },
+    {
+      "Id": "DBR-086",
+      "Requirement": "Concurrent bootstrap HTTP contract is explicit",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "DataQaHttpRegressionTests.BootstrapMarketHistoryAsync_ConcurrentRequest_ReturnsConflictThenAllowsNextRun"
+      ],
+      "Boundary": "Competing bootstrap and bulk mutation return 409; later operation succeeds."
+    },
+    {
+      "Id": "DBR-087",
+      "Requirement": "Data purge is scoped and auditable",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "DataQaHttpRegressionTests.ClearMarketHistoryAsync_AuthorizedScope_PreservesUnrelatedSpecialistEvidenceAndReportsRetentionImpact"
+      ],
+      "Boundary": "Operation ID, scope and native-revision destruction disclosed; unrelated Macro/News/Equity source-store hashes preserved."
+    },
+    {
+      "Id": "DBR-088",
+      "Requirement": "HTTP mutation counters match persisted changes",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "DataQaHttpRegressionTests.UpsertBarsAsync_ReplayCorrectionAndDuplicateInputs_ReportsCanonicalChangesAndPreservesRevisions",
+        "UpsertBarsAsync_HistoricalProjectionFails_ReportsFailureAndExactReplayRepairsProjection",
+        "UpsertBarsAsync_LowerCaseSymbolAndOffsetTimestamp_NormalizesBothProjectionsIdentically"
+      ],
+      "Boundary": "Both projections checked after replay/correction/duplicate batches; explicit 500 on historical failure; exact replay repairs without another revision. Cross-database atomicity is not claimed."
+    },
+    {
+      "Id": "DBR-089",
+      "Requirement": "HTTP authorization cannot be bypassed",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "DataQaHttpRegressionTests.Request_UnauthorizedMutationVariants_RejectsBeforeWritingAndAcceptsExactToken"
+      ],
+      "Boundary": "Nine missing/wrong/combined-token and case/encoded-path variants reject before canonical or revision writes."
+    },
+    {
+      "Id": "DBR-090",
+      "Requirement": "Controllers expose storage ports only",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "OperationalControllerPortTests.Controller_StorageDependenciesAndHttpInputs_DoNotExposeProviderTypes"
+      ],
+      "Boundary": "Injected provider ports preserved."
+    },
+    {
+      "Id": "DBR-091",
+      "Requirement": "Repository batch-size guard rejects oversized work",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "OperationalPersistenceCertificationTests.UpsertAsync_OversizedBatch_RejectsBeforeAnyCanonicalOrRevisionWrite"
+      ],
+      "Boundary": "100001 inputs rejected before durable writes."
+    },
+    {
+      "Id": "DBR-092",
+      "Requirement": "Baseline bulk-ingestion throughput budget",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "OperationalPersistenceCertificationTests.UpsertAsync_HundredThousandBars_RetainsCompleteRowsAndResourceMeasurements"
+      ],
+      "Boundary": "Synthetic bounded workload on the declared local filesystem; no production coverage/SLA inference"
+    },
+    {
+      "Id": "DBR-093",
+      "Requirement": "Twenty-asset long-history performance budget",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "LongHistoryOperationalCertificationTests.SynchronizeAsync_TwentyAssetsThirtyYears_RetainsEveryBoundedFixtureSessionAcrossRestart"
+      ],
+      "Boundary": "Synthetic bounded workload on the declared local filesystem; no production coverage/SLA inference"
+    },
+    {
+      "Id": "DBR-094",
+      "Requirement": "Provider history-window saturation is complete",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "LongHistoryOperationalCertificationTests.SynchronizeAsync_TwentyAssetsThirtyYears_RetainsEveryBoundedFixtureSessionAcrossRestart",
+        "MarketAcceptanceTests.SynchronizeAsync_HistoryExceedsProviderLimit_CollectsEveryWindow"
+      ],
+      "Boundary": "All four bounded windows retained; restart adds no rows."
+    },
+    {
+      "Id": "DBR-095",
+      "Requirement": "Read/write contention has a measured latency bound",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "OperationalPersistenceCertificationTests.ReadAsync_EightReadersTwoWriters_RetainsRowsAndMeasuresReadLatency"
+      ],
+      "Boundary": "Synthetic bounded workload on the declared local filesystem; no production coverage/SLA inference"
+    },
+    {
+      "Id": "DBR-096",
+      "Requirement": "Cancellation latency is bounded under large load",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "OperationalPersistenceCertificationTests.UpsertAsync_CancellationDuringLargeLoad_RollsBackWithinFiveSeconds"
+      ],
+      "Boundary": "Synthetic bounded workload on the declared local filesystem; no production coverage/SLA inference"
+    },
+    {
+      "Id": "DBR-097",
+      "Requirement": "Memory remains bounded during bulk replay",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "LongHistoryOperationalCertificationTests.ReplayAsync_HundredThousandBarsAndRetainedDocumentArchive_PreservesRowsWithinMemoryBudget"
+      ],
+      "Boundary": "Synthetic bounded workload on the declared local filesystem; no production coverage/SLA inference"
+    },
+    {
+      "Id": "DBR-098",
+      "Requirement": "Oversized source-version reads fail explicitly",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "OperationalPersistenceCertificationTests.ReadRevisionsAsync_OverHundredThousandVersions_FailsExplicitlyWithoutTruncation",
+        "ReadVintagesAsync_OverHundredThousandVersions_RequiresNarrowingWithoutTruncation"
+      ],
+      "Boundary": "100001 checksum-valid market/native and macro source versions fail explicitly with narrowing instructions."
+    },
+    {
+      "Id": "DBR-099",
+      "Requirement": "Repeated restart stress does not drift state",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "LongHistoryOperationalCertificationTests.SynchronizeAsync_TwoHundredMidImportCancellationsAndRestarts_PreservesEveryRetainedIdentity"
+      ],
+      "Boundary": "Synthetic bounded workload on the declared local filesystem; no production coverage/SLA inference"
+    },
+    {
+      "Id": "DBR-100",
+      "Requirement": "Outage and quota stress remains bounded",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "OutageQuotaOperationalCertificationTests.GetObservationsAsync_AlternatingOutagesQuotaFailuresCancellationAndRecovery_PreservesDurableProgress"
+      ],
+      "Boundary": "Synthetic bounded workload on the declared local filesystem; no production coverage/SLA inference"
+    },
+    {
+      "Id": "DBR-109",
+      "Requirement": "Configured API token comparison is exact",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "ApiRequestAuthorizationTests"
+      ],
+      "Boundary": "Exact UTF-8 configured token comparison, including missing/case/Unicode variants."
+    },
+    {
+      "Id": "DBR-110",
+      "Requirement": "Secrets are redacted from operational evidence",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "OperationalErrorBoundaryTests",
+        "MarketHistorySynchronizerIntegrationTests.SynchronizeAsync_ProviderExceptionContainsCredentials_ExportsOnlySafeFailureMetadata"
+      ],
+      "Boundary": "Exercised market synchronizer and HTTP exception paths; other unexercised surfaces excluded"
+    },
+    {
+      "Id": "DBR-111",
+      "Requirement": "Document fetching enforces network trust boundaries",
+      "Disposition": "OutsideDeclaredReferenceScope",
+      "Boundary": "NoArbitraryDocumentFetching"
+    },
+    {
+      "Id": "DBR-112",
+      "Requirement": "Operational quota accounting survives restart",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "OperationalControllerPortTests.StartAsync_InjectedQuota_ReportsSelectedUsageAcrossHttpAndRestart"
+      ],
+      "Boundary": "Selected owner's persistent usage survives host restart."
+    },
+    {
+      "Id": "DBR-113",
+      "Requirement": "Specialist persistence scopes are distinct",
+      "Disposition": "VerifiedByExecutedContract",
+      "RequiredTests": [
+        "SchemaCertificationTests.InitializeAsync_IsolatedSpecialistDatabases_ProduceStableSchemasAndMigrationLedgers"
+      ],
+      "Boundary": "Distinct durable stores and integrity/foreign-key/migration checks."
+    },
+    {
+      "Id": "DBR-114",
+      "Requirement": "Retention and recovery runbook is executable",
+      "Disposition": "InheritedLot2Reference",
+      "Boundary": "Exact actual Windows WAL reference inventory and accepted 900-second RPO/300-second RTO; real nonmarket stores initially empty"
+    }
+  ]
+}

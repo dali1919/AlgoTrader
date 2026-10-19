@@ -1,0 +1,58 @@
+{
+  "ScopedReleaseEligible": false,
+  "GlobalLot2Certified": false,
+  "FullGlobalReleaseEligible": false,
+  "Verdict": "SupportingLinuxEvidenceOnly",
+  "ActualNativeRowsVerified": 54260,
+  "PrimaryRowsQualified": 27130,
+  "FinancialIntervalsCompared": 54240,
+  "EndToEndRecoverySeconds": 12.86012518199953,
+  "CertificateId": "Lot2-HistoricalReconstruction-FixedBasket-CurrentVintage-v1",
+  "Scope": {
+    "From": "2016-01-01",
+    "To": "2026-10-16",
+    "TemporalMode": "HistoricalReconstruction",
+    "UniverseType": "FixedExPostResearchBasket",
+    "Symbols": [
+      "AAPL",
+      "XOM",
+      "SPY",
+      "QQQ",
+      "VGK",
+      "EWJ",
+      "EWH",
+      "SHY",
+      "TLT",
+      "GLD"
+    ],
+    "Currency": "USD",
+    "BarSize": "1d",
+    "PriceRule": "twelvedata-yahoo-vendor-eod-raw-reconstruction-v1",
+    "AdjustmentConvention": "ReinvestGrossAtEventClose-v1",
+    "FactorKnowledge": "CaptureTimeOnly",
+    "Reinvestment": "Gross cash per pre-event share reinvested at ex-session close",
+    "Fees": 0,
+    "Taxes": 0,
+    "ForeignCurrencyCashAllowed": false
+  },
+  "Exclusions": [
+    "Full global 44-requirement Lot 2 certification is not implied by this scoped certificate",
+    "Historical index constituents, market-wide survivorship-free inference and assets outside the fixed sample",
+    "Strict historical-as-known availability of the current Yahoo captures or adjustment factors",
+    "Issuer-complete or original-exchange-publication completeness beyond retained vendor/reference captures",
+    "Recovery of the user's unobserved local Windows installation",
+    "Root-cause attribution of the earlier physical corruption incident",
+    "Linux rollback-journal corruption reproduced during this campaign remains unresolved; only the explicitly configured WAL reference deployment is in this certificate scope"
+  ],
+  "IssuedAtUtc": "2026-10-19T08:39:48.063491+00:00",
+  "ContractSha256": "e4e2f49ffc7416c6d513d7457bba1dfbeac363f90f48937cd15f2ad2acd94887",
+  "ExecutionCommit": null,
+  "EvidenceRetentionDays": 90,
+  "EvidenceHashes": {
+    "native-reopen.json": "dd2dd2eb934a1fcfebe7b5209500916a7c2431c3bd0a0e94733dca66a61221a8",
+    "recovery.json": "6799893b8129a5a92717a84bd184f46a97266a144224e13ac8874b91adaffba7",
+    "financial-oracle.json": "47f823b0ca8ed8e187e8f71a31ca4bbc1b76d6afa4de29533807b7e32c76a2fc",
+    "production-returns.json": "6368dadcbdfe4d159244cfc641a0ffe043faf67c2f1af59592010ce8b0bb53c2",
+    "native-before.json": "16fa331f7b18c7c04ad67bfbe54668372ab23e9f3c148a9f46fce174aa2714a8"
+  }
+}

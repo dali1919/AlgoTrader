@@ -75,3 +75,4 @@ public sealed class OperationalErrorBoundaryTests
             Func<TState, Exception?, string> formatter) => logs.Enqueue(formatter(state, exception) + exception);
     }
 }
+

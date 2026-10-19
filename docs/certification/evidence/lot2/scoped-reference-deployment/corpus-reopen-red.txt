@@ -1,0 +1,43 @@
+NUnitLite 3.14.0 (.NET Standard 2.0)
+Copyright (c) 2023 Charlie Poole, Rob Prouse
+
+Runtime Environment
+   OS Version: Ubuntu 24.04.3 LTS
+  CLR Version: 8.0.32
+
+Test Files
+    /workspace/scratch/6e16c13b656e/AlgoTrader/artifacts/readiness-runner/AlgoTrader.Tests.DataCertification.dll
+
+Test Discovery
+  Start time: 2026-10-19 08:00:01Z
+    End time: 2026-10-19 08:00:01Z
+    Duration: 0.040 seconds
+
+Test Filters
+    Test: AlgoTrader.Tests.DataCertification.Tests.ReferenceDeploymentCertificationTests
+
+=> AlgoTrader.Tests.DataCertification.Tests.ReferenceDeploymentCertificationTests.Restore_ActualRetainedMarketCorpus_RestartsReferenceApplicationsAndPreservesNativeInputs
+Imported 54260; affected 54260; connection Data Source=/workspace/scratch/6e16c13b656e/AlgoTrader/TestResults/ReferenceDeployment/f8482cfaf83745b09db7498e35f0d8a4/original/risk.db;Foreign Keys=True;Default Timeout=30;Pooling=False; repository /workspace/scratch/6e16c13b656e/AlgoTrader/artifacts/readiness-runner/AlgoTrader.Persistence.Risk.Sqlite.dll
+
+Errors, Failures and Warnings
+
+1) Failed : AlgoTrader.Tests.DataCertification.Tests.ReferenceDeploymentCertificationTests.Restore_ActualRetainedMarketCorpus_RestartsReferenceApplicationsAndPreservesNativeInputs
+  Expected: property Length equal to 5426
+  But was:  0
+   at AlgoTrader.Tests.DataCertification.Tests.ReferenceDeploymentCertificationTests.Restore_ActualRetainedMarketCorpus_RestartsReferenceApplicationsAndPreservesNativeInputs() in /workspace/scratch/6e16c13b656e/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/ReferenceDeploymentCertificationTests.cs:line 85
+   at System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.ExecutionContextCallback(Object s)
+
+Run Settings
+    Number of Test Workers: 0
+    Work Directory: /workspace/scratch/6e16c13b656e/AlgoTrader
+    Internal Trace: Off
+
+Test Run Summary
+  Overall result: Failed
+  Test Count: 1, Passed: 0, Failed: 1, Warnings: 0, Inconclusive: 0, Skipped: 0
+    Failed Tests - Failures: 1, Errors: 0, Invalid: 0
+  Start time: 2026-10-19 08:00:02Z
+    End time: 2026-10-19 08:00:06Z
+    Duration: 4.605 seconds
+
+Results (nunit3) saved as /workspace/scratch/6e16c13b656e/reference-deployment-local.nunit.xml

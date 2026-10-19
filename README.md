@@ -1,174 +1,68 @@
-# AlgoTrader — Modular financial research (.NET 8)
+# AlgoTrader
 
-The current architecture is described in [Architecture and data model](docs/PROJECT_ARCHITECTURE_AND_DATA_MODEL.md), [Business APIs](docs/HOST_MVC_STRUCTURE.md) and [Operations](docs/OPERATIONS.md). The [14 October architecture audit](docs/ARCHITECTURE_AUDIT_2026-10-14.md) records confirmed gaps and acceptance criteria. It reviews the green PR #20 code; that PR was still open at audit time.
+AlgoTrader is a modular .NET 8 financial research platform for collecting and preserving market, macroeconomic and documentary data, investigating anomalies, and evaluating historical signals with explicit temporal controls. The current priority is data qualification before predictive-model validation. Data collection uses configured free-provider access; optional OpenAI and search integrations have separate costs and remain opt-in.
 
-Four independently executable APIs own Data, Analysis, Research and Trading routes/workers. The compatibility Host exposes the existing combined surface. Specialist persistence contracts are provider-independent; SQLite adapters and platform stores have explicit project ownership. Full documentary text is stored inline or encoded in the database and read with integrity checks.
+## Validation status
 
-The reviewed code passed all five GitHub workflows, including Release/Debug builds, 563 discovered NUnit tests, additional architecture/acceptance checks and real startup/restart of the four APIs. Coverage: 89.1% global and 88.1% changed. These are engineering checks, not a financial-performance or deployment certification. Prioritize the audit's market write/read ownership and revision-aware discovery findings before relying on strict historical research. No live broker execution or completed Aggregation is provided.
+| Area | Validated scope | Boundary |
+| --- | --- | --- |
+| Lot 1 | Completed requirements, source/schema audit and evidence baseline: 124 requirements with traceability and owned follow-ups | Completion of the certification foundation, not certification of every requirement |
+| Lot 2 | Issued `CertifiedForDeclaredReferenceScope`: fixed ten-instrument daily historical reconstruction and Windows reference-deployment recovery | Current retained captures; global Lot 2 and full Data Backtest-Ready certification remain ungranted |
+| Other qualification work | Follow the requirement register and evidence for each campaign | No additional lot is declared complete by this documentation update |
 
-## Historical v5 foundation
+The existing Lot 2 certificate already covers the declared retrospective R&D use. No replacement R&D certificate or repeat of its accepted campaign is needed. See [certification status and evidence](docs/certification/README.md) for the exact scope, exclusions and remaining work.
 
-- EF Core trading metadata, order intent/outbox atomic transaction, dedicated industrial SQLite DB.
-- ADO.NET prepared/batched OHLCV upsert and historical queries.
-- Bounded retry helper for idempotent HTTP GET, structured JSON logs, HTTP error trace IDs, liveness/readiness probes.
-- Empirical VaR/CVaR, factor regression, scenario distributions, walk-forward folds, parameterized GARCH(1,1) forecast.
-- Dedicated industrial smoke tests, expanded REST endpoints.
+## Architecture
 
----
+Four business APIs expose separate routes and workers, with shared composition and provider-independent persistence contracts. SQLite adapters implement the selected local storage backend. The compatibility Host exposes the combined surface.
 
-# AlgoTrader — Intelligence + Quantitative Research (.NET 8)
+| Application | Responsibility | Development port |
+| --- | --- | --- |
+| Data.Api | Market/macro collection, documents, archives, source versions and calendars | 5190 |
+| Analysis.Api | Macro, Equity, News, Risk and manual verified aggregation | 5191 |
+| Research.Api | Discovery, historical studies, datasets, quantitative models and backtests | 5192 |
+| Trading.Api | Strategies, order intents, configuration and state | 5193 |
 
-**Status: substantial executable research implementation; NOT production-ready and NOT a complete autonomous trading platform.** The repository extends the original prototype with numerical quantitative models, an event study, a long-only historical backtester, risk controls, a bounded web research agent and HTTP endpoints. Live trading, broker execution, options calibration surfaces and production security are **not** implemented. Free-tier market-data adapters are available for daily history and weekly Alpha Vantage checks. Do not use this code to trade real money.
+Specialist stores own Macro, Equity, News, Risk and Aggregation data. Research/industrial stores retain additional platform and trading duties. API separation does not imply independent deployments or distributed transactions. See [architecture and data model](docs/PROJECT_ARCHITECTURE_AND_DATA_MODEL.md), [dependency boundaries](docs/CLEAN_ARCHITECTURE.md) and [operations](docs/OPERATIONS.md).
 
-## Requirements
-- Visual Studio 2022 with .NET 8 SDK, or `dotnet` CLI.
-- NuGet connectivity for the SQLite/EF adapter and hosting dependencies.
-- No paid APIs required for the numerical modules or smoke tests.
-- Optional `OPENAI_API_KEY` for extraction; optional `BRAVE_API_KEY` for Brave search. Configure `FRED_API_KEY` for FRED, `TWELVEDATA_API_KEY` and Alpaca's `ALPACA_API_KEY_ID`/`ALPACA_API_SECRET_KEY` for daily history, and `ALPHAVANTAGE_API_KEY` for weekly Alpha Vantage checks.
+## Build and run
 
-## Build and test
-```powershell
+Install the .NET 8 SDK (CLI or a compatible Visual Studio installation) and restore NuGet dependencies.
+
+```sh
 dotnet restore AlgoTrader.sln
-dotnet build AlgoTrader.sln -c Release
-dotnet run --project tests/Unit/AlgoTrader.Quant.SmokeTests
-dotnet run --project src/AlgoTrader.Host
-```
-Open http://localhost:5080 if configured with the `ASPNETCORE_URLS=http://localhost:5080` environment variable; otherwise use the address printed by ASP.NET Core.
-
-Swagger UI is available at `/swagger` in the Development environment. Select **Authorize**, enter the exact value configured in `ALGOTRADER_ADMIN_TOKEN` (without a `Bearer` prefix), then use **Try it out**. Swagger sends it as `X-Admin-Token`.
-
-**Validation note:** compiled verification comes from GitHub CI. Local sandbox SDK process-metadata failures are documented separately; they do not invalidate the successful GitHub build. See the audit for the precise verification boundary.
-
-## Modules
-- **Domain**: source documents and observations.
-- **Application**: research pipeline, bounded multi-query agent, budget interfaces.
-- **Infrastructure**: external HTTP/model/extraction adapters and analysis support, without SQLite/EF dependencies. Concrete persistence belongs to the explicit adapters; runtime/legacy storage coupling is documented in the audit.
-- **Quant**: sample covariance, returns, Sharpe, drawdown, CAPM OLS, Black–Scholes European call/put with continuous dividend yield and Greeks, implied volatility via bisection, long-only Markowitz projected-gradient optimization, abnormal-return event study.
-- **Trading**: daily moving-average and momentum strategies, next-open execution backtester with transaction costs, fractional units, cash and position limits, drawdown stop.
-- **Hosting and business APIs**: common DI/logging/authentication/health plus Data, Analysis, Research and Trading endpoint modules. Every business `/api/*` route requires `ALGOTRADER_ADMIN_TOKEN` in the `X-Admin-Token` header. Health is public; Benchmark has its own pipeline. Host remains a compatibility entry point.
-- **Quant.SmokeTests**: executable numerical reference checks, no external testing dependencies.
-
-## API examples
-
-`POST /api/quant/black-scholes`
-```json
-{"isCall":true,"spot":100,"strike":100,"years":1,"rate":0.05,"volatility":0.2,"dividendYield":0}
+dotnet build AlgoTrader.sln -c Release --warnaserror
+dotnet test AlgoTrader.sln -c Release --no-build
+dotnet run --project src/AlgoTrader.Data.Api
 ```
 
-`POST /api/quant/markowitz`
-```json
-{"expectedReturns":[0.08,0.12],"covariance":[[0.04,0.01],[0.01,0.09]],"riskAversion":3}
-```
+Set `ALGOTRADER_ADMIN_TOKEN` in the process environment. Business `/api/*` routes require the same value in `X-Admin-Token`; public health probes are `/health/live` and `/health/ready`. Swagger is available at `/swagger` in Development. Benchmark.Api has a separate access boundary and should be run in a controlled environment.
 
-`POST /api/quant/capm`
-```json
-{"assetReturns":[0.02,-0.01,0.03,0.01],"marketReturns":[0.01,-0.02,0.02,0.005],"annualRiskFreeRate":0.03}
-```
+Configure provider credentials through environment variables: `TWELVEDATA_API_KEY`, `ALPACA_API_KEY_ID`, `ALPACA_API_SECRET_KEY` and `FRED_API_KEY`; `ALPHAVANTAGE_API_KEY` supports supplementary provider checks. Optional extraction/search use `OPENAI_API_KEY` and `BRAVE_API_KEY`. Do not commit secrets. Nested configuration uses double underscores, for example `Research__Enabled`.
 
-`POST /api/quant/event-study`
-```json
-{"assetReturns":[0.02,0.01,0.03],"benchmarkReturns":[0.01,0.01,0.01],"alpha":0,"beta":1}
-```
+Collection and paid research workers are disabled by default. Enable only the intended workflow and coordinate writers when sharing databases. See [API guide](docs/API_GUIDE.md), [provider setup](docs/DATA_PROVIDERS.md) and [cost controls](docs/COST_CONTROLS_V13.md).
 
-`POST /api/backtest`: provide a chronological `bars` array of `{date,open,high,low,close,volume}`, `strategy` = `sma` or `momentum`, plus optional settings. For `momentum`, `fast` is the lookback length. The signal is based only on **previous day's close** and fills at the next bar's open.
+## Data and research conventions
 
-`POST /api/research/run?topic=monetary%20policy`: requires `Research__Enabled=true` and the `X-Admin-Token` header matching `ALGOTRADER_ADMIN_TOKEN`. All `/api/*` routes require this token; `/health/live` and `/health/ready` remain public for monitoring. Research is intentionally disabled until explicitly activated.
+- Twelve Data is the primary historical provider; Alpaca is a fallback and a separate comparison source. Alpha Vantage provides supplementary weekly checks. A successful import is not financial qualification.
+- The certified Lot 2 basket is AAPL, XOM, SPY, QQQ, VGK, EWJ, EWH, SHY, TLT and GLD, daily USD, 2016-01-01 through 2026-10-16. It differs from the default eight configured ETF proxies.
+- Its explicit price rule corroborates Twelve Data raw closes with retained Yahoo captures after split-basis normalization. Alpaca consolidated closes remain a separate diagnostic.
+- Split-only and gross event-close reinvestment calculations are validated for that retained corpus. Optional vendor adjusted close is a separate field; its presence does not automatically qualify a dataset or change every backtester.
+- `HistoricalReconstruction` permits explicitly declared later captures for retrospective research. `StrictObservedAsOf` additionally enforces observed availability where implemented. Today's factor captures cannot prove historical availability.
+- Phase A anomaly research is retrospective. Phase B predictive evaluation needs separately qualified publication/availability, labels, training cutoffs and walk-forward inputs. A fixed ex-post basket is not a survivorship-free historical index universe.
 
-## Research limits and provenance
-- The agent performs at most 3 query variants and 10 new documents per run, with no broker execution.
-- Search via RSS is not semantic Web search. For Brave, configure `Research__SearchProvider=brave` and `BRAVE_API_KEY`.
-- The fetcher allowlists only a few official domains and rejects redirects; it does not fetch arbitrary search hits. It supports HTML/text only, not PDF.
-- The LLM extracts only observations whose quoted evidence appears verbatim in the downloaded text. This does not guarantee factual correctness or source independence.
-- Research results are timestamped when first seen; there is no historical point-in-time reconstruction.
-- Research agent query expansion is **rule-based**, not LLM-generated. There is no general-purpose autonomous planner or claim-verification graph yet.
+Documentary metadata, captured full text, macro vintages and market prices have distinct provenance and coverage requirements. The reference recovery's nonmarket stores start empty; their backup does not certify real macro/news/equity corpora. See [research validation](docs/RESEARCH_VALIDATION.md).
 
-## Budget caveats
-The SQLite budget guard reserves funds atomically with `BEGIN IMMEDIATE` and retains unknown-cost reservations after failures. Search charges use a conservative fixed **accounting estimate**, not reconciled provider billing. The extraction reserves $0.03 and uses reported token usage, but model price, taxes, exchange rates, internal tool calls, provider limits and timeouts must be checked separately. A local guard **cannot guarantee a hard external billing cap**. Keep API account limits and separate credentials enabled.
+## Verification
 
-## Quant model assumptions and limitations
-- Markowitz: arithmetic expected returns, covariance supplied by user, no shorting, full investment, no turnover, transaction costs, sector constraints or robust covariance estimation; projected gradient solves a convex problem if covariance is positive semidefinite. Regularize empirical covariance before optimization.
-- CAPM: simple OLS alpha/beta on aligned periodic returns, arithmetic annualization of expected market return; not an econometric production model.
-- Black–Scholes: European vanilla options, constant volatility/rates/dividend yield, no American exercise, discrete dividends, implied volatility surface or market microstructure.
-- Backtester: single asset, daily bars, long-only, no leverage, no corporate actions, no financing, no market holidays, no partial order book fills, no tax, no data-quality verification. Uses fractional units and executes at next open with bps costs; it is not a live execution engine.
-- Event study: abnormal returns vs supplied alpha/beta; estimation window and event window selection remain caller responsibility.
-- **No demonstrated trading alpha or profits**. Any statistical signal needs point-in-time data, walk-forward validation and out-of-sample evaluation.
+The accepted Lot 2 source head `b79e13d` passed all six workflows: 1,157 NUnit cases, 157 Python tests, 91.7% global C# coverage and 97.5% changed-source coverage. The Windows run issued the scoped certificate and measured recovery, startup and native verification at 15.9988112 seconds. These are retained results for that source, not automatically fresh results for later changes.
 
-## Next engineering milestones
-1. Build/run tests locally and pin dependency versions.
-2. Add official Fed/ECB archives, HTML parsers and full provenance/versioned documents.
-3. Add historical market data adapters with adjusted/unadjusted series and corporate actions.
-4. Build a verified macro event taxonomy and calibrated probability models.
-5. Add portfolio backtesting with walk-forward splits, realistic broker simulator and order/risk persistence.
-6. Add authentication, secrets manager, observability, backup, budget reconciliation and security testing before deployment.
+- [Accepted full CI](https://github.com/dali1919/AlgoTrader/actions/runs/39229664101)
+- [Windows certification and downloadable evidence](https://github.com/dali1919/AlgoTrader/actions/runs/39229664145)
+- [Certification reproduction guide](docs/certification/LOT2_REFERENCE_CERTIFICATE.md)
 
-## Historical Event Intelligence (extension)
+Both 80% C# coverage gates remain mandatory. No trading alpha, profitability, live broker execution, high availability or certification of an unobserved installation is established.
 
-New projects: `AlgoTrader.HistoricalIntelligence` and `AlgoTrader.Historical.SmokeTests`.
+## Documentation
 
-### Capabilities
-- Persist verified historical events, daily/weekly closing prices and event contexts in SQLite.
-- Join market observations on **exact matching timestamps**, using the **last price before the information became known**. Compute actual, benchmark and abnormal returns over 1/N **trading bars**.
-- Find nearest historical analogs using normalized macro-context distances and market regimes; normalize similarity weights.
-- Forecast weighted conditional abnormal-return distribution (mean, standard deviation, empirical 5/50/95 percentiles). Requires at least 3 analogs with outcomes.
-- Query and ingest data through `/api/historical/*`. Writes require `ALGOTRADER_ADMIN_TOKEN` in the `X-Admin-Token` header. Research costs remain disabled by default.
-
-### Examples
-`POST /api/historical/events`: `{ "id":"fed-2022-03","category":"rate_hike","region":"US","occurredAt":"2022-03-16T18:00:00Z","firstKnownAt":"2022-03-16T18:00:00Z","severity":0.25,"surprise":0,"sourceUrl":"https://www.federalreserve.gov/","description":"Illustrative event: replace with verified source" }`
-
-`POST /api/historical/bars`: `[ { "symbol":"SPY", "timestamp":"2022-03-15T20:00:00Z", "close":426.17 } ]` (illustrative price, **not verified**).
-
-`POST /api/historical/contexts`: `{ "eventId":"fed-2022-03","inflation":7.9,"policyRate":0.25,"volatility":30,"expectedProbability":0.9,"regime":"tightening" }` (illustrative only).
-
-`POST /api/historical/impacts`: provide an `event`, `assetBars`, `benchmarkBars`, and `horizons:[1,5,20]` with optional alpha/beta.
-
-`POST /api/historical/forecast`: provide `symbol`, `category`, `horizonBars`, `asOf`, `target` (macro context), `historicalImpacts` (previously computed outcome labels) and optional `maxAnalogs`. **Do not include outcomes after `asOf`**.
-
-### Limitations / required next steps
-This extension implements actual temporal joining, event studies, SQLite persistence, nearest-analog matching and scenario distribution calculations. It does **not** yet automatically download decades of verified market quotes, reconstruct historical consensus/vintages, estimate calibrated future-event probabilities, or independently establish trading alpha. Caller must provide legally sourced and adjusted prices, correct market calendars, vetted event timestamps and as-of-safe macro features. The endpoint accepts precomputed outcomes, so production code must add an explicit label-availability timestamp and enforce as-of constraints server-side to eliminate leakage. Every `/api/*` route now requires the operator token; health probes remain unauthenticated. These are research tools, not trading advice or a production trading system.
-
-Run `dotnet run --project tests/Unit/AlgoTrader.Historical.SmokeTests` after restoring packages. The reviewed PR #20 code was compiled and tested by GitHub CI; see the current audit for scope and limitations.
-
-
-## v3 — Multi-strategy engine
-
-See [docs/STRATEGY_ENGINE.md](docs/STRATEGY_ENGINE.md) for architecture, API examples, limits and smoke tests. The strategy registry, capital-weighted coordinator, and multi-asset next-open backtester are implemented in `AlgoTrader.Trading`.
-
-
-## V4 — strategy lifecycle, trusted plugins and paper execution
-
-- `StrategyConfigurationStore`: persistent named configurations in SQLite, `GET/PUT /api/strategy-configurations/{id}`; writes require `ALGOTRADER_ADMIN_TOKEN`.
-- `EventDrivenStateMachine`: defensive exit, hysteresis and incremental reentry, persisted via `PositionStateStore`. API `POST /api/strategy-state/{portfolio}/{symbol}` with `{ "riskProbability": 0.2, "asOf": "2026-10-09T12:00:00Z" }`. **This state API is not yet automatically wired into the multi-strategy backtester**.
-- `TrustedStrategyPluginLoader`: discovers parameterless `IPortfolioStrategy` implementations from local `plugins/*.dll` only if a SHA-256 hash is explicitly approved in `StrategyPlugins:ApprovedSha256:{filename}`. **Trusted assemblies run in-process with full privileges; no sandbox.** Do not load untrusted plugins.
-- `PaperTradingBroker`: in-memory long-only paper orders with quote provider, limit checks, cash checks, duplicate client-order IDs and position accounting. State is **not durable** and quotes must be supplied by the caller.
-- `DisabledLiveBroker`: intentionally refuses all real trades. **No live broker connectivity is implemented**; broker-specific auth, order reconciliation, market hours, corporate actions and safeguards require further work.
-- No automatic trading is triggered by the API; strategy output remains advisory until an explicitly configured execution workflow is added.
-
-### Verification
-Run `dotnet restore AlgoTrader.sln && dotnet build AlgoTrader.sln` on a machine with .NET 8 installed. Then run the smoke tests. This environment may not include the .NET SDK; compilation is not claimed without it.
-
-## V6: Market, macro and geopolitical news connectors
-
-See [`docs/DATA_PREDICTION_V6.md`](docs/DATA_PREDICTION_V6.md) for new Alpha Vantage daily OHLCV, FRED latest-revision macro series, GDELT news candidate ingestion, automatic opt-in synchronization, and a benchmark-adjusted empirical event-impact prediction endpoint. **This is not a calibrated probability-of-future-event model.** Research/data sync are disabled by default. Do not use for live trades without independent verification and tests.
-
-
-## v7 — AI Prediction
-See `docs/AI_PREDICTION_V7.md` for the new training/inference API, validation guards, model persistence and remaining limitations.
-
-## V8 — Historical Training and Walk-Forward Validation
-See `docs/HISTORICAL_TRAINING_V8.md` for real-data import, point-in-time validation, four case protocols and the 500-asset limit. Real historical model training has **not** been executed or validated.
-
-## v9: Unsupervised discovery
-See `docs/UNSUPERVISED_DISCOVERY_V9.md` for generic market-shock discovery and historical precursor association without hard-coded crisis labels.
-
-
-## v10: unsupervised discovery + chronological learning
-
-See `docs/DISCOVERY_LEARNING_V10.md` for Phase A retrospective investigations, Phase B out-of-sample walk-forward validation, JSON runner and methodological limits.
-
-
-## v11 — Free historical documentary archives
-
-Bounded GDELT daily historical event metadata importer and Common Crawl CDXJ capture lookup are implemented as operator-controlled adapters. See `docs/FREE_HISTORICAL_ARCHIVES_V11.md`. Neither provides licensed full Reuters article text or guarantees point-in-time historical fidelity.
-
-## v13 configurable cost controls
-See `docs/COST_CONTROLS_V13.md` for 10,000 monthly OpenAI document attempts, lexical prefilter, and configurable 20-asset universe.
+Use the [documentation index](docs/README.md) for setup, architecture, providers, research and qualification. The README describes current capabilities; dated audits, campaign reports and earlier increment guides retain historical context in their own documents and Git history.

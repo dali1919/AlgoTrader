@@ -5,7 +5,8 @@ using Microsoft.Extensions.Logging;
 
 namespace AlgoTrader.MarketData;
 
-public sealed class TwelveDataMarketHistoryProvider(HttpClient http, string apiKey, ILogger<TwelveDataMarketHistoryProvider>? logger = null) : IMarketHistoryProvider
+public sealed class TwelveDataMarketHistoryProvider(HttpClient http, string apiKey, ILogger<TwelveDataMarketHistoryProvider>? logger = null,
+    TwelveDataMarketHistoryOptions? options = null) : IMarketHistoryProvider
 {
     // The Basic plan allows 8 credits per minute; one daily series consumes one credit.
     private static readonly DateOnly MinimumRequestDate = new(1990, 1, 1);
@@ -28,6 +29,15 @@ public sealed class TwelveDataMarketHistoryProvider(HttpClient http, string apiK
         }
 
         ValidateRequest(request);
+        var settings = options ?? new TwelveDataMarketHistoryOptions();
+        var adjustmentBasis = settings.Adjustment switch
+        {
+            "none" => "Raw",
+            "splits" => "SplitAdjusted",
+            "dividends" => "DividendAdjusted",
+            "all" => "SplitAndDividendAdjusted",
+            _ => throw new ArgumentException("Unsupported Twelve Data history adjustment.", nameof(options))
+        };
         var results = new List<MarketBarInput>();
         foreach (var chunk in request.Assets.Chunk(MaximumSymbolsPerRequest))
         {
@@ -40,7 +50,7 @@ public sealed class TwelveDataMarketHistoryProvider(HttpClient http, string apiK
                 ["outputsize"] = "5000",
                 ["start_date"] = request.From.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
                 ["end_date"] = request.To.AddDays(1).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-                ["adjust"] = "all",
+                ["adjust"] = settings.Adjustment,
                 ["apikey"] = apiKey,
                 ["format"] = "JSON"
             };
@@ -69,7 +79,8 @@ public sealed class TwelveDataMarketHistoryProvider(HttpClient http, string apiK
                 creditsLeft ?? "unknown");
             await using var body = await response.Content.ReadAsStreamAsync(cancellationToken);
             using var document = await JsonDocument.ParseAsync(body, cancellationToken: cancellationToken);
-            results.AddRange(ParseResponse(document.RootElement, chunk, DateTimeOffset.UtcNow));
+            results.AddRange(ParseResponse(document.RootElement, chunk, DateTimeOffset.UtcNow)
+                .Select(bar => bar with { Adjustment = adjustmentBasis, CloseConvention = "ExchangeEndOfDay" }));
         }
 
         return results.Where(bar => DateOnly.FromDateTime(bar.TimestampUtc.UtcDateTime) >= request.From

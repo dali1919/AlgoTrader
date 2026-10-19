@@ -1,0 +1,2 @@
+# Optional acquisition tool only. Offline qualification and the .NET runtime do not import yfinance.
+yfinance==1.7.0

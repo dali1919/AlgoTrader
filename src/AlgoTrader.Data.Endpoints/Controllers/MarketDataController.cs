@@ -78,3 +78,4 @@ public sealed class MarketDataController(
         throw new ArgumentException("Use yyyy-MM-dd (UTC midnight) or an ISO timestamp with an explicit UTC offset.");
     }
 }
+

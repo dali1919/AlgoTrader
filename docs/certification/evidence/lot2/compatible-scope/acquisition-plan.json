@@ -1,0 +1,3141 @@
+{
+  "Scope": {
+    "From": "2016-01-01",
+    "To": "2026-10-16",
+    "UniverseId": "lot2-current-providers-2016",
+    "TemporalMode": "HistoricalReconstruction",
+    "Instruments": [
+      "US-AAPL",
+      "US-XOM",
+      "US-ETF-SPY",
+      "US-ETF-QQQ",
+      "US-ETF-VGK",
+      "US-ETF-EWJ",
+      "US-ETF-EWH",
+      "US-ETF-SHY",
+      "US-ETF-TLT",
+      "US-ETF-GLD"
+    ],
+    "Calendars": [
+      "US_EQUITY"
+    ],
+    "InstrumentCalendars": {
+      "US-AAPL": "US_EQUITY",
+      "US-XOM": "US_EQUITY",
+      "US-ETF-SPY": "US_EQUITY",
+      "US-ETF-QQQ": "US_EQUITY",
+      "US-ETF-VGK": "US_EQUITY",
+      "US-ETF-EWJ": "US_EQUITY",
+      "US-ETF-EWH": "US_EQUITY",
+      "US-ETF-SHY": "US_EQUITY",
+      "US-ETF-TLT": "US_EQUITY",
+      "US-ETF-GLD": "US_EQUITY"
+    }
+  },
+  "Instruments": [
+    {
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "Kind": "Stock",
+      "Exposure": "Technology equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    },
+    {
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "Kind": "Stock",
+      "Exposure": "Energy equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    },
+    {
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "Kind": "ETF",
+      "Exposure": "US large-cap equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    },
+    {
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "Kind": "ETF",
+      "Exposure": "Nasdaq-100 equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    },
+    {
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "Kind": "ETF",
+      "Exposure": "European equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    },
+    {
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "Kind": "ETF",
+      "Exposure": "Japan equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    },
+    {
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "Kind": "ETF",
+      "Exposure": "Hong Kong equity",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    },
+    {
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "Kind": "ETF",
+      "Exposure": "Short US Treasury ETF",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    },
+    {
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "Kind": "ETF",
+      "Exposure": "Long US Treasury ETF",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    },
+    {
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "Kind": "ETF",
+      "Exposure": "Gold trust",
+      "Calendar": "US_EQUITY",
+      "Providers": [
+        "TwelveData",
+        "Alpaca"
+      ]
+    }
+  ],
+  "DailyPricePriority": [
+    "TwelveData",
+    "Alpaca"
+  ],
+  "Requests": [
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-AAPL",
+      "Symbol": "AAPL",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-XOM",
+      "Symbol": "XOM",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SPY",
+      "Symbol": "SPY",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-QQQ",
+      "Symbol": "QQQ",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-VGK",
+      "Symbol": "VGK",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWJ",
+      "Symbol": "EWJ",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-EWH",
+      "Symbol": "EWH",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-SHY",
+      "Symbol": "SHY",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-TLT",
+      "Symbol": "TLT",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "TwelveData",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "adjust": "none",
+        "interval": "1day",
+        "outputsize": 5000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2016-01-01",
+      "To": "2016-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2017-01-01",
+      "To": "2017-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2018-01-01",
+      "To": "2018-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2019-01-01",
+      "To": "2019-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2020-01-01",
+      "To": "2020-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2021-01-01",
+      "To": "2021-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2022-01-01",
+      "To": "2022-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2023-01-01",
+      "To": "2023-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2024-01-01",
+      "To": "2024-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2025-01-01",
+      "To": "2025-12-31",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    },
+    {
+      "Provider": "Alpaca",
+      "InstrumentId": "US-ETF-GLD",
+      "Symbol": "GLD",
+      "From": "2026-01-01",
+      "To": "2026-10-16",
+      "Convention": "Raw",
+      "Parameters": {
+        "feed": "sip",
+        "adjustment": "raw",
+        "timeframe": "1Day",
+        "limit": 10000
+      }
+    }
+  ],
+  "Unresolved": [],
+  "RequiresCompletePagination": true,
+  "RequiresIndependentDailyPair": true,
+  "Recovery": {
+    "MaximumDataLossSeconds": 900,
+    "MaximumRecoveryIncludingStartupSeconds": 300,
+    "CommittedTransactionsLostAfterCrash": 0,
+    "Target": "Windows local PC; Windows Server CI is supporting evidence"
+  },
+  "ScopeLimits": [
+    "Fixed sample of two stocks and eight US-listed funds/trusts; not historical index composition certification",
+    "No direct index or individual bond claim; SHY/TLT prices are fund-share prices",
+    "No claim before 2016; the original mixed 2000 scope is preserved separately",
+    "Current historical snapshots do not establish as-known factor vintages",
+    "All ten Lot 2 requirement artifacts and Windows full-corpus recovery qualification remain required"
+  ],
+  "ReleaseEligible": false,
+  "Status": "AcquisitionPlanOnly; access probes do not qualify full historical coverage or factor vintages"
+}

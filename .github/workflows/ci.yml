@@ -13,10 +13,14 @@ jobs:
         with:
           dotnet-version: '8.0.x'
       - run: dotnet restore AlgoTrader.sln
+      - name: Generate scoped provider configuration offline
+        run: python3 scripts/configure-lot2-providers.py --output TestResults/Lot2Providers
       - name: Verify coverage aggregation
         run: python3 -m unittest discover -s scripts/tests -v
       - name: Verify certification requirement traceability
         run: python3 scripts/verify-data-certification.py
+      - name: Verify retained Lot 2 integrity evidence
+        run: python3 scripts/verify-lot2-certification.py --check
       - run: dotnet build AlgoTrader.sln --configuration Release --no-restore --warnaserror
       - run: dotnet build AlgoTrader.sln --configuration Debug --no-restore --warnaserror
       - run: dotnet run --project tests/Unit/AlgoTrader.Quant.SmokeTests/AlgoTrader.Quant.SmokeTests.csproj --configuration Release --no-build
@@ -36,6 +40,12 @@ jobs:
 
       - name: Run data certification acceptance
         run: dotnet test tests/Certification/AlgoTrader.Tests.DataCertification/AlgoTrader.Tests.DataCertification.csproj --configuration Release --no-build --results-directory TestResults/DataCertification --logger "trx;LogFileName=DataCertification.trx" --collect:"XPlat Code Coverage"
+      - name: Verify independent financial return oracle
+        run: python3 scripts/test-market-return-reference.py
+      - name: Verify every remaining Lot 2 qualification contract
+        run: python3 scripts/test-lot2-qualification.py
+      - name: Verify offline recovery against production-schema fixtures
+        run: python3 scripts/test-recovery-drill.py
       - name: Verify NUnit test discovery
         run: python3 scripts/verify-test-results.py
       - name: Verify actual host startup and restart offline
@@ -53,3 +63,16 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Publish recovery drill evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovery-drill-evidence
+          path: |
+            TestResults/RecoveryDrill/drill.json
+            TestResults/RecoveryReopen/reopen.json
+            TestResults/FinancialReference/oracle.json
+            TestResults/Lot2Qualification/*.json
+            TestResults/Lot2Providers/**
+          if-no-files-found: error
+          retention-days: 14

@@ -905,3 +905,4 @@ public sealed class DataProviderTests
         };
     }
 }
+

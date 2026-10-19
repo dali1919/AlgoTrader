@@ -223,3 +223,4 @@ public sealed class MarketHistorySynchronizerIntegrationTests
     }
 }
 
+

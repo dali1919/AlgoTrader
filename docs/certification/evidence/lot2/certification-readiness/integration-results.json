@@ -1,0 +1,2273 @@
+{
+  "Result": "Passed",
+  "Passed": 566,
+  "Failed": 0,
+  "Skipped": 0,
+  "Runner": "NUnitLite 3.14.0 / .NET 8.0.32",
+  "Cases": [
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.CopyAsync_OldOrIncompleteSourceSchema_PreservesNullsOrRejectsWithoutPartialCopy(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.CopyAsync_OldOrIncompleteSourceSchema_PreservesNullsOrRejectsWithoutPartialCopy(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.InitializeAsync_LegacyAdjustedHistory_TransfersCanonicalAndImmutableQuoteWithoutLoss(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.InitializeAsync_LegacyAdjustedHistory_TransfersCanonicalAndImmutableQuoteWithoutLoss(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.InsertMissingAsync_BackupAdjustedQuote_DoesNotReplaceCanonicalProvider",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.ReadAsync_LegacyDatabase_MigratesOnceWithoutChangingExistingPrices",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.ReadRevisionsAsync_AdjustedPayloadTampering_RejectsChecksumMismatch",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.ReadRevisionsAsync_LegacyPayloadAndHash_StayByteCompatible",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.UpdateAsync_InvalidAdjustedSql_RejectsInvalidDirectWrites(0,\"SplitAdjusted\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.UpdateAsync_InvalidAdjustedSql_RejectsInvalidDirectWrites(50,null)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.UpdateAsync_InvalidAdjustedSql_RejectsInvalidDirectWrites(null,\"SplitAdjusted\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.UpdateAsync_InvalidAdjustedSql_RejectsInvalidDirectWrites(double.PositiveInfinity,\"SplitAdjusted\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.UpsertAsync_AdjustedOnlyRevision_ReplayReversionAndKnowledgeCutoffPreserveVersions",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.UpsertAsync_AdjustedQuote_RoundTripsWithoutChangingOhlcvAndSurvivesRestart",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.UpsertAsync_AdjustedWriteFailure_RollsBackCanonicalAndRevisionTogether",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.UpsertAsync_ConcurrentAdjustedQuotes_CountsOneInsertionAndOneRevision",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.UpsertAsync_ConventionOnlyChange_IsARevisionWithoutChangingEitherPrice",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.UpsertAsync_InvalidAdjustedQuote_RejectsWholeBatch(0,\"SplitAdjusted\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.UpsertAsync_InvalidAdjustedQuote_RejectsWholeBatch(-1,\"SplitAdjusted\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.UpsertAsync_InvalidAdjustedQuote_RejectsWholeBatch(double.NaN,\"SplitAdjusted\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.UpsertAsync_InvalidAdjustedQuote_RejectsWholeBatch(double.PositiveInfinity,\"SplitAdjusted\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.UpsertAsync_InvalidAdjustedQuote_RejectsWholeBatch(50,null)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.UpsertAsync_InvalidAdjustedQuote_RejectsWholeBatch(null,\"SplitAdjusted\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.UpsertAsync_InvalidAdjustedQuote_RejectsWholeBatch(50,\"Raw\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.UpsertAsync_InvalidAdjustedQuote_RejectsWholeBatch(50,\"Unknown\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedClosePersistenceTests.UpsertAsync_RawReplacement_ClearsPreviousAdjustedQuoteWithoutInventingValue",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedCloseProviderTests.ParseResponse_AdjustedWeeklySeries_SeparatesCloseFromAdjustedCloseAndVolume",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedCloseProviderTests.ParseResponse_InvalidAdjustedClose_RejectsUnusableAdjustedSeries(\"0\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AdjustedCloseProviderTests.ParseResponse_InvalidAdjustedClose_RejectsUnusableAdjustedSeries(\"not-a-price\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AgentModuleAvailabilityTests.AgentModuleCatalog_RegisteredImplementation_EnablesOnlyExplicitlyConfiguredModule(\"Macro\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AgentModuleAvailabilityTests.AgentModuleCatalog_RegisteredImplementation_EnablesOnlyExplicitlyConfiguredModule(\"Equity\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AgentModuleAvailabilityTests.AgentModuleCatalog_RegisteredImplementation_EnablesOnlyExplicitlyConfiguredModule(\"News\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AgentModuleAvailabilityTests.AgentModuleCatalog_RegisteredImplementation_EnablesOnlyExplicitlyConfiguredModule(\"Risk\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AgentModuleAvailabilityTests.AgentModuleCatalog_RegisteredImplementation_EnablesOnlyExplicitlyConfiguredModule(\"Aggregation\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AggregationWorkflowTests.Controller_ManualEnablement_ReturnsConfigurationResultsAndValidationErrors",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AggregationWorkflowTests.RunAsync_InvalidPoliciesParentsAndTemporalWindows_RejectsWithoutPersisting",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AggregationWorkflowTests.RunAsync_VerifiedNativeParents_RetainsProofsAndReplaysAfterRestart",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AggregationWorkflowTests.SaveAsync_ImmutableAndChecksummedLineage_RejectsTampering",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AnalysisContractPersistenceTests.SaveResultAsync_CompatiblePublishedParent_AggregationPersistsImmutableDependency",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AnalysisContractPersistenceTests.SaveResultAsync_ExactReplayAfterRestart_PreservesContextPayloadAndRecordingTime",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.AnalysisContractPersistenceTests.SaveResultAsync_MissingOrIncompatibleParent_RejectsWithoutPartialPublication",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ApiRequestAuthorizationTests.IsAuthorized_AcceptsExactConfiguredToken",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ApiRequestAuthorizationTests.IsAuthorized_RejectsMissingOrMismatchedTokens(null,\"supplied\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ApiRequestAuthorizationTests.IsAuthorized_RejectsMissingOrMismatchedTokens(\"\",\"supplied\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ApiRequestAuthorizationTests.IsAuthorized_RejectsMissingOrMismatchedTokens(\"configured\",null)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ApiRequestAuthorizationTests.IsAuthorized_RejectsMissingOrMismatchedTokens(\"configured\",\"\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ApiRequestAuthorizationTests.IsAuthorized_RejectsMissingOrMismatchedTokens(\"configured\",\"wrong\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ApiRequestAuthorizationTests.IsAuthorized_RejectsMissingOrMismatchedTokens(\"configured\",\"Configured\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ApiRequestAuthorizationTests.IsAuthorized_RejectsUnicodeTokenWithDifferentUtf8Length",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveCorrectionsRegressionTests.ExtractReadableText_EmptyHtml_ReturnsEmpty(null)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveCorrectionsRegressionTests.ExtractReadableText_EmptyHtml_ReturnsEmpty(\"\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveCorrectionsRegressionTests.ExtractReadableText_EmptyHtml_ReturnsEmpty(\"  \")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveCorrectionsRegressionTests.ExtractReadableText_FedPageChrome_SelectsArticleAndPreservesArticleHeader",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveCorrectionsRegressionTests.ExtractReadableText_HiddenNodesAndMainRole_RemovesChromeByStructure",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveCorrectionsRegressionTests.ExtractReadableText_MainWithNestedBoilerplate_RemovesWholeNestedSectionsWithoutDeletingProse",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveCorrectionsRegressionTests.ExtractReadableText_NoMainMarkup_FallsBackToBodyWithStableWhitespaceAndFullContent",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveCorrectionsRegressionTests.FindCommonCrawlCapturesAsync_HistoricalHttpLookup_AcceptsAndPreservesIndexedIdentity",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveCorrectionsRegressionTests.FindCommonCrawlCapturesAsync_InvalidRequest_Returns400BeforeCreatingRun(\"file:///tmp/article\",1)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveCorrectionsRegressionTests.FindCommonCrawlCapturesAsync_InvalidRequest_Returns400BeforeCreatingRun(\"https://user:password@example.org/policy\",1)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveCorrectionsRegressionTests.FindCommonCrawlCapturesAsync_InvalidRequest_Returns400BeforeCreatingRun(\"https://example.org/policy\",0)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveCorrectionsRegressionTests.FindCommonCrawlCapturesAsync_InvalidRequest_Returns400BeforeCreatingRun(\"https://example.org/policy\",13)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveCorrectionsRegressionTests.FindCommonCrawlCapturesAsync_InvalidRequest_Returns400BeforeCreatingRun(\"http://localhost/policy\",1)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveCorrectionsRegressionTests.FindCommonCrawlCapturesAsync_InvalidRequest_Returns400BeforeCreatingRun(\"http://[::1]/policy\",1)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveCorrectionsRegressionTests.ImportGdeltDailyAsync_MetadataRow_PersistsHashedVersionAndRejectsArticleEvidence",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveCorrectionsRegressionTests.ImportGdeltDailyAsync_OutputWriteFailure_RollsBackVersionAndProjectionWhileRetainingRawCapture",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveCorrectionsRegressionTests.ReplayAsync_LegacyWarcText_AppendsCleanVersionAndUpdatesProjectionWithoutNetworkOrEvidenceLoss",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchivedArticleChainAcceptanceTests.ImportAsync_GdeltThenIndexThenWarc_ResolvesFullTextWithTemporalEvidenceAndNoLiveFallback",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveFederationCoverageTests.ReadWindowAsync_ConflictBeyondSelectedPage_RejectsHiddenConflict",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveFederationCoverageTests.ReadWindowAsync_TruncatedDuplicateOwners_CountsUniqueEligibleAndExcludedIdentities(1)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveFederationCoverageTests.ReadWindowAsync_TruncatedDuplicateOwners_CountsUniqueEligibleAndExcludedIdentities(2)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveFederationCoverageTests.ReadWindowAsync_TruncatedDuplicateOwners_CountsUniqueEligibleAndExcludedIdentities(3)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveFederationIntegrityTests.ReadWindowAsync_DuplicateDocument_RejectsMetadataConflictsInEitherOwnerOrder(\"identical\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveFederationIntegrityTests.ReadWindowAsync_DuplicateDocument_RejectsMetadataConflictsInEitherOwnerOrder(\"availability\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveFederationIntegrityTests.ReadWindowAsync_DuplicateDocument_RejectsMetadataConflictsInEitherOwnerOrder(\"publication\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveFederationIntegrityTests.ReadWindowAsync_DuplicateDocument_RejectsMetadataConflictsInEitherOwnerOrder(\"url\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveFederationIntegrityTests.ReadWindowAsync_DuplicateDocument_RejectsMetadataConflictsInEitherOwnerOrder(\"publisher\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveFederationIntegrityTests.ReadWindowAsync_DuplicateDocument_RejectsMetadataConflictsInEitherOwnerOrder(\"kind\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveFederationIntegrityTests.ReadWindowAsync_DuplicateDocument_RejectsMetadataConflictsInEitherOwnerOrder(\"symbols\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveFederationIntegrityTests.ReadWindowAsync_DuplicateDocument_RejectsMetadataConflictsInEitherOwnerOrder(\"claims\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveFederationSamplingTests.ReadWindowAsync_PartitionedMonthlyDocuments_MatchesSingleStoreSamplingAndCoverage(1)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveFederationSamplingTests.ReadWindowAsync_PartitionedMonthlyDocuments_MatchesSingleStoreSamplingAndCoverage(2)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveFederationSamplingTests.ReadWindowAsync_PartitionedMonthlyDocuments_MatchesSingleStoreSamplingAndCoverage(3)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveFederationSamplingTests.ReadWindowAsync_PartitionedMonthlyDocuments_MatchesSingleStoreSamplingAndCoverage(4)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveFederationSamplingTests.ReadWindowAsync_PartitionedMonthlyDocuments_MatchesSingleStoreSamplingAndCoverage(10)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveIdentityPortTests.ReadWindowAsync_IndexedInlineOrExternalContent_HydratesOnlySelectedTextAndPreservesExactCutoff(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveIdentityPortTests.ReadWindowAsync_IndexedInlineOrExternalContent_HydratesOnlySelectedTextAndPreservesExactCutoff(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveIdentityPortTests.ReadWindowAsync_StorageChangesAfterIndex_RejectsChangedOrMissingSelectedContent(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveIdentityPortTests.ReadWindowAsync_StorageChangesAfterIndex_RejectsChangedOrMissingSelectedContent(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveImportIntegrationTests.ImportGdeltDaily_IdempotentAndQueryable",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveProgressAcceptanceTests.ClaimAsync_ExpiredWorkerLease_IsReclaimedWithoutLosingCursor",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveProgressAcceptanceTests.ClaimAsync_SeparateWorkers_ResumesCommittedProgressAndRejectsStaleOwners",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ArchiveProgressAcceptanceTests.ClaimCaptureAsync_FailedHeadAndConcurrentWorkers_AdvancesQueueAndBoundsRetries",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.BusinessApplicationsIntegrationTests.ConfigureUrls_ExplicitOverrides_PreservesConfigurationPriority(\"http://127.0.0.1:6201\",null,\"http://127.0.0.1:6201\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.BusinessApplicationsIntegrationTests.ConfigureUrls_ExplicitOverrides_PreservesConfigurationPriority(\"http://127.0.0.1:6201\",\"http://127.0.0.1:6202\",\"http://127.0.0.1:6202\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.BusinessApplicationsIntegrationTests.ConfigureUrls_ExplicitOverrides_PreservesConfigurationPriority(null,null,\"http://127.0.0.1:6200\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.BusinessApplicationsIntegrationTests.ControllerAssemblies_Composite_PreservesAllBusinessModules",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.BusinessApplicationsIntegrationTests.ControllerAssemblies_UnknownApplication_RejectsSelection",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.BusinessApplicationsIntegrationTests.RegisterAsync_BusinessApplication_IsolatesControllersAndWorkers(Data,\"SourcesController\",AlgoTrader.HostV6.DataHubWorker)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.BusinessApplicationsIntegrationTests.RegisterAsync_BusinessApplication_IsolatesControllersAndWorkers(Analysis,\"MacroEquityAnalysisController\",null)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.BusinessApplicationsIntegrationTests.RegisterAsync_BusinessApplication_IsolatesControllersAndWorkers(Research,\"DiscoveryController\",ResearchWorker)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.BusinessApplicationsIntegrationTests.RegisterAsync_BusinessApplication_IsolatesControllersAndWorkers(Trading,\"OrdersController\",AlgoTrader.Infrastructure.OutboxDispatcher)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CatalogImportWorkflowTests.SynchronizeAsync_DatedSymbolsPersistStableInstrumentLineageAndReplayWithoutNewObservations",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CatalogMarketHistoryRequestTests.Create_InvalidWindowAndBindingGapRejectsAmbiguousImport",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CatalogMarketHistoryRequestTests.Create_PeriodBeforeUniverseEntryIsNotSilentlyBackfilled",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CatalogMarketHistoryRequestTests.Create_RenamedProviderSymbolSplitsHistoryInsteadOfUsingCurrentTickerForPastDates",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CertificationProviderConventionTests.Bind_CertificationSections_PreservesExplicitFeedAndAdjustment",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(\"raw\",\"Raw\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(\"split\",\"SplitAdjusted\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(\"dividend\",\"DividendAdjusted\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitAlpacaConvention_UsesRequestedFeedAndLabelsPrices(\"all\",\"SplitAndDividendAdjusted\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(\"none\",\"Raw\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(\"splits\",\"SplitAdjusted\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(\"dividends\",\"DividendAdjusted\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_ExplicitTwelveDataConvention_LabelsPricesWithoutRewritingSource(\"all\",\"SplitAndDividendAdjusted\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork(\"AlpacaFeed\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork(\"AlpacaAdjustment\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CertificationProviderConventionTests.GetDailyBarsAsync_InvalidConvention_RejectsBeforeNetwork(\"TwelveDataAdjustment\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlIndexProvenanceTests.FetchAsync_PartialAndTransportFailure_RetainsEvidenceWithoutInventingCompleteBytes",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlIndexProvenanceTests.FindCommonCrawlCapturesAsync_CanonicalIndexVariant_PreservesTheActualIndexedUrl(\"http://example.org/policy\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlIndexProvenanceTests.FindCommonCrawlCapturesAsync_CanonicalIndexVariant_PreservesTheActualIndexedUrl(\"https://www.example.org/policy\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlIndexProvenanceTests.FindCommonCrawlCapturesAsync_RowsOrMissingIndex_ArchivesInputsAndExplainsRejectedRecords(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlIndexProvenanceTests.FindCommonCrawlCapturesAsync_RowsOrMissingIndex_ArchivesInputsAndExplainsRejectedRecords(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlLookupAcceptanceTests.FindAsync_CapturePersistenceFailure_QuarantinesTheAttemptWithoutLeavingPendingRows",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlLookupAcceptanceTests.FindAsync_HistoricalCollectionWithMultiplePages_ExposesAndConsumesExplicitContinuation",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlLookupAcceptanceTests.FindAsync_IndexSelectionOffsetAndUnknownScope_RemainsExplicitAndBounded",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlLookupAcceptanceTests.FindAsync_LegacyMultiYearCollection_SelectsAnOverlappingYearWithoutMisclassifyingTheIndex",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlLookupAcceptanceTests.FindAsync_MoreThanOneHundredRows_ProcessesEntireRetainedPage",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlLookupAcceptanceTests.FindAsync_NonObjectIndexRow_QuarantinesTheRowAndFinishesTheRun(\"null\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlLookupAcceptanceTests.FindAsync_NonObjectIndexRow_QuarantinesTheRowAndFinishesTheRun(\"[]\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlLookupAcceptanceTests.FindAsync_NonObjectIndexRow_QuarantinesTheRowAndFinishesTheRun(\"42\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlLookupAcceptanceTests.FindAsync_RemoteOutcome_ExposesDiagnosticsInsteadOfAnUnqualifiedEmptyList(504,\"failed\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlLookupAcceptanceTests.FindAsync_RemoteOutcome_ExposesDiagnosticsInsteadOfAnUnqualifiedEmptyList(404,\"empty\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlLookupAcceptanceTests.FindAsync_TransientMetadataFailure_RetriesWithinBudgetAndPreservesEveryAttempt",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlLookupAcceptanceTests.FindAsync_UnusableRemoteEvidence_NeverReportsConfirmedAbsence(\"truncated-404\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlLookupAcceptanceTests.FindAsync_UnusableRemoteEvidence_NeverReportsConfirmedAbsence(\"oversized-404\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlLookupAcceptanceTests.FindAsync_UnusableRemoteEvidence_NeverReportsConfirmedAbsence(\"invalid-pages\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlLookupAcceptanceTests.FindAsync_UnusableRemoteEvidence_NeverReportsConfirmedAbsence(\"past-last-page\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlLookupAcceptanceTests.FindAsync_UnusableRemoteEvidence_NeverReportsConfirmedAbsence(\"data-504\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlLookupAcceptanceTests.FindAsync_UnusableRemoteEvidence_NeverReportsConfirmedAbsence(\"invalid-collections\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportAsync_CorruptOrUnboundedTransport_ReportsFailureAndWritesNoDocuments(\"ignored-range\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportAsync_CorruptOrUnboundedTransport_ReportsFailureAndWritesNoDocuments(\"truncated\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportAsync_CorruptOrUnboundedTransport_ReportsFailureAndWritesNoDocuments(\"excess-bytes\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportAsync_CorruptOrUnboundedTransport_ReportsFailureAndWritesNoDocuments(\"invalid-gzip\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportAsync_MultipleBatchesAcrossRestart_FailedCaptureDoesNotStarveTheNextCapture",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportAsync_OutputFailure_RollsBackProjectionAndVersionThenReplaysRetainedCaptureOffline",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportAsync_PathTraversalAndShortBody_SkipsUnsafeCaptureAndRejectsLowInformationText",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportAsync_ValidByteRange_ExtractsBodyAndPreservesCaptureTimeWithoutDuplicates",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportAsync_WarcIdentityDoesNotMatchIndex_QuarantinesWithoutMisattributingTheDocument(\"target\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportAsync_WarcIdentityDoesNotMatchIndex_QuarantinesWithoutMisattributingTheDocument(\"date\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportAsync_WarcIdentityDoesNotMatchIndex_QuarantinesWithoutMisattributingTheDocument(\"missing\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportGdeltDailyAsync_InvalidBounds_ReturnsBadRequest(\"before-minimum\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportGdeltDailyAsync_InvalidBounds_ReturnsBadRequest(\"future\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportGdeltDailyAsync_InvalidBounds_ReturnsBadRequest(\"reversed\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportGdeltDailyAsync_InvalidBounds_ReturnsBadRequest(\"too-many-days\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportGdeltDailyAsync_InvalidBounds_ReturnsBadRequest(\"zero-days\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportGdeltDailyAsync_InvalidBounds_ReturnsBadRequest(\"oversized-days\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportGdeltDailyAsync_InvalidBounds_ReturnsBadRequest(\"zero-rows\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.ImportGdeltDailyAsync_InvalidBounds_ReturnsBadRequest(\"oversized-rows\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CommonCrawlWorkflowIntegrationTests.InitializeAsync_PreexistingSuccessfulJournal_BootstrapsCompletedQueueWithoutDownloadingAgain",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.CorporateReportPersistenceTests.SaveAsync_OfficialFilingAndFacts_PreservesUnitsReplayAndBothTemporalModes",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataCollectionPortTests.CompleteArchiveAsync_InvalidAttempt_RollsBackJournalAndRetainsRawCapture",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataCollectionPortTests.ImportGdeltDailyAsync_InjectedRealAdapterDecorator_CompletesJournalWithoutOrchestratorChanges",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataCollectionPortTests.PersistMacroAsync_InvalidLaterObservation_RollsBackNativeVersionsVintagesAndProjection",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataCollectionPortTests.PersistNewsAsync_InvalidLaterCandidate_RollsBackCandidatesAndTitleSnapshots",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataCollectionPortTests.SaveCrawlCaptureAsync_MissingJournalItem_RollsBackCaptureProjection",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataHubOptionsValidationTests.Validate_AppliesSafeDefaultsAndPreservesAssetCalendarMetadata",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataHubOptionsValidationTests.Validate_RejectsInvalidAssetCapsAndDuplicateSymbols",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataHubOptionsValidationTests.Validate_RejectsMalformedMacroSeriesIdentifiers",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataHubOptionsValidationTests.Validate_RejectsMissingProviderNamesAndUnsafeFederalFeeds",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataHubOptionsValidationTests.Validate_RequiresValidAssetFieldsAndMarketProviderMapping",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataModelMigrationTests.ApplyAsync_FailedScriptRollsBackSchemaAndLedgerThenAllowsRetry",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataModelMigrationTests.ApplyAsync_InvalidMigrationIdentityRejectsBeforeOpeningDatabase",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataModelMigrationTests.ApplyAsync_ReplayAndChecksumMismatchPreserveExistingData",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaHttpRegressionTests.BootstrapMarketHistoryAsync_ConcurrentRequest_ReturnsConflictThenAllowsNextRun",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaHttpRegressionTests.ReadBarsAsync_DateOnlyAndExplicitUtc_HaveSameBoundaries",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaHttpRegressionTests.Readiness_SelectedStoreUnavailable_Returns503AndRecoversAfterRestore(Risk,\"MarketBars\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaHttpRegressionTests.Readiness_SelectedStoreUnavailable_Returns503AndRecoversAfterRestore(Macro,\"macro_source_versions\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaHttpRegressionTests.Readiness_SelectedStoreUnavailable_Returns503AndRecoversAfterRestore(News,\"news_event_versions\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaHttpRegressionTests.Readiness_SelectedStoreUnavailable_Returns503AndRecoversAfterRestore(Equity,\"equity_filing_versions\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaHttpRegressionTests.Request_InvalidInput_ReturnsClientErrorsAndRemainsUsable",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaHttpRegressionTests.UpsertBarsAsync_AdjustedClose_RoundTripsAndLegacyRequestStillWorks",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaHttpRegressionTests.UpsertBarsAsync_ReplayCorrectionAndDuplicateInputs_ReportsCanonicalChangesAndPreservesRevisions",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaHttpRegressionTests.WriteBarsAsync_FutureObservationInMixedBatch_RejectsWholeBatch",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetDailyBarsAsync_AlpacaEndOfDayAndResponseClipping_PreservesOnlyRequestedSessions",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetDailyBarsAsync_ExclusiveProviderEnd_PreservesInclusiveRequestedDate(\"1999-12-29\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetDailyBarsAsync_ExclusiveProviderEnd_PreservesInclusiveRequestedDate(\"2019-12-24\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetDailyBarsAsync_ExclusiveProviderEnd_PreservesInclusiveRequestedDate(\"2024-03-10\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetObservationsAsync_BrokenPagination_FailsInsteadOfCertifyingPartialHistory(\"empty\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetObservationsAsync_BrokenPagination_FailsInsteadOfCertifyingPartialHistory(\"offset\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetObservationsAsync_BrokenPagination_FailsInsteadOfCertifyingPartialHistory(\"count\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetObservationsAsync_CallerCancels_PropagatesWithoutRetry",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetObservationsAsync_ClippedBatchBaseline_DoesNotInventUnchangedReleases",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetObservationsAsync_LongCoolingOffPeriod_DoesNotRetryEarly",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetObservationsAsync_MissingPaginationMetadata_RejectsUncertifiableHistory",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetObservationsAsync_MultiplePages_AdvancesByRawRowsIncludingMissingValues",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetObservationsAsync_RepeatedTransientFailure_StopsAfterBoundedAttempts",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetObservationsAsync_SourcePredatesObservation_UsesConservativeEligibilityAndPreservesValue",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetObservationsAsync_TransientFailure_RetriesAndReturnsCompletePage(429)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetObservationsAsync_TransientFailure_RetriesAndReturnsCompletePage(503)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetObservationsAsync_TransientFailure_RetriesAndReturnsCompletePage(0)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetObservationsAsync_VintageLimit_DiscoversAndBatchesActualVintageDates",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentCatalogAcceptanceTests.ReadAsync_CursorAcrossEqualDatesAndOwners_ReachesEveryVersionWithoutOffsetGrowth",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentCatalogAcceptanceTests.ReadAsync_DirectSelectedCatalog_EnforcesPublicPageBounds",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentCatalogAcceptanceTests.ReadAsync_InvalidCursor_Returns400(\"syntax\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentCatalogAcceptanceTests.ReadAsync_InvalidCursor_Returns400(\"json\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentCatalogAcceptanceTests.ReadAsync_InvalidCursor_Returns400(\"scope\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentCatalogAcceptanceTests.ReadAsync_InvalidCursor_Returns400(\"negative\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentCatalogAcceptanceTests.ReadAsync_InvalidCursor_Returns400(\"reversed\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentCatalogAcceptanceTests.ReadAsync_InvalidCursor_Returns400(\"empty-id\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentCatalogAcceptanceTests.ReadAsync_InvalidCursor_Returns400(\"too-long\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentCatalogAcceptanceTests.ReadAsync_InvalidCursor_Returns400(\"offset\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentCatalogAcceptanceTests.ReadAsync_InvalidFilters_Returns400WithoutExecutingAnUnboundedQuery(\"scope\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentCatalogAcceptanceTests.ReadAsync_InvalidFilters_Returns400WithoutExecutingAnUnboundedQuery(\"status\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentCatalogAcceptanceTests.ReadAsync_InvalidFilters_Returns400WithoutExecutingAnUnboundedQuery(\"limit\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentCatalogAcceptanceTests.ReadAsync_InvalidFilters_Returns400WithoutExecutingAnUnboundedQuery(\"offset\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentCatalogAcceptanceTests.ReadAsync_InvalidFilters_Returns400WithoutExecutingAnUnboundedQuery(\"dates\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentCatalogAcceptanceTests.ReadAsync_LaterPartialRevision_DoesNotResurrectAnOlderCompleteVersionOrBackdateAvailability",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentCatalogAcceptanceTests.ReadAsync_RestartedCatalog_PreservesDurableReasonsAndSeparatesLandingPagesFromOcr",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentCatalogAcceptanceTests.ReadAsync_SeparateOwners_PaginatesTheGlobalOrderAndRetainsScopeForCollidingVersionIds",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentIngestionPersistenceTests.BeginItemAsync_InvalidInputsAndCancellation_DoNotPersistItems",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentIngestionPersistenceTests.CompleteItemAsync_QuarantineAndReplay_ProtectsImmutableJournalAndForeignKeys",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentIngestionPersistenceTests.InitializeAsync_ExistingDocumentsAndRestart_PreservesDataAndPendingItems",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentIngestionWorkflowTests.CompleteInTransactionAsync_QuarantinedItem_RejectsOutputPublication",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentIngestionWorkflowTests.ImportGdeltDailyAsync_ConflictingLegacyIdentity_QuarantinesRatherThanLinkingToDifferentContent",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentIngestionWorkflowTests.ImportGdeltDailyAsync_InvalidArchive_RetainsRawCaptureAndFailedOutcome",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentIngestionWorkflowTests.ImportGdeltDailyAsync_InvalidRow_ArchivesBytesAndQuarantinesWithoutSilentLoss",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentIngestionWorkflowTests.ReplayAsync_CappedArchiveAfterRestart_UsesStoredBytesAndIsIdempotent",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentIngestionWorkflowTests.ReplayAsync_InterruptedCapturedInputAfterRestart_PreservesOriginalPendingStateAndRecoversOffline",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentProvenancePersistenceTests.CompleteAttemptAsync_FailedExtractionAndNotModified_RetainsDistinctOutcomes",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentProvenancePersistenceTests.GetCaptureAsync_ImmutableBytesAndCorruption_RejectsTamperedPayload",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentProvenancePersistenceTests.InitializeAsync_LegacyVersionUpgrade_PreservesIdsAndMarksObservedMetadataWithoutInventingCaptures",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentProvenancePersistenceTests.SaveCaptureAsync_FailedCaptureInsert_RollsBackNewRawBlob",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentProvenancePersistenceTests.SaveCaptureAsync_InvalidCompleteBodyAndCancellation_DoNotWriteData",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentProvenancePersistenceTests.SaveCaptureAsync_ReplayAndIndependentFetches_DeduplicatesBytesWithoutConflatingCaptures",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentSourceConflictTests.GetDocumentAsync_DuplicateVersion_RejectsConflictingAvailabilityInEitherReaderOrder(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentSourceConflictTests.GetDocumentAsync_DuplicateVersion_RejectsConflictingAvailabilityInEitherReaderOrder(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentSourceConflictTests.GetDocumentAsync_ProviderFallback_UsesSameConflictPolicy(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentSourceConflictTests.GetDocumentAsync_ProviderFallback_UsesSameConflictPolicy(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentVersionProvenanceWorkflowTests.SynchronizeAsync_PublicationCorrection_DoesNotRewriteOldVersionMetadata",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentVersionProvenanceWorkflowTests.SynchronizeAsync_ResultWriteFailure_RollsBackProjectionAndVersionWhileRetainingCapture",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentVersionProvenanceWorkflowTests.SynchronizeAsync_ReversionAndReplay_RetainsAllSemanticVersionsAndEachFetchAttempt",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.DocumentVersionProvenanceWorkflowTests.SynchronizeAsync_SameTextPartialThenComplete_DoesNotPromoteTheEarlierExtraction",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.EventEvidencePersistenceTests.Controller_ValidMissingAndConflictingVersions_ReturnsExpectedResponses",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.EventEvidencePersistenceTests.GetAsync_RelationalMutationAndCorruptHash_RejectsInvalidEvidence",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.EventEvidencePersistenceTests.SaveAsync_FailedEvidenceWriteAndCancellation_RollBackValidation",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.EventEvidencePersistenceTests.SaveAsync_OriginalHistoricalVersion_DoesNotSubstituteCorrectedCurrentText",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.EventEvidencePersistenceTests.SaveAsync_ReplayAfterSourceChange_KeepsFrozenEvidenceAndOriginalRecordingTime",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.EventEvidencePersistenceTests.SaveAsync_UnprovenOrUnavailableEvidence_RejectsValidation(\"hash\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.EventEvidencePersistenceTests.SaveAsync_UnprovenOrUnavailableEvidence_RejectsValidation(\"excerpt\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.EventEvidencePersistenceTests.SaveAsync_UnprovenOrUnavailableEvidence_RejectsValidation(\"future\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.EventEvidencePersistenceTests.SaveAsync_UnprovenOrUnavailableEvidence_RejectsValidation(\"metadata\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.EventEvidencePersistenceTests.SaveAsync_UnprovenOrUnavailableEvidence_RejectsValidation(\"tampered\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.EventEvidencePersistenceTests.SaveAsync_UnprovenOrUnavailableEvidence_RejectsValidation(\"missing\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.EventEvidencePersistenceTests.SaveAsync_UnprovenOrUnavailableEvidence_RejectsValidation(\"future-review\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ExactNativeSourceResolutionTests.GetDocumentAndNewsAsync_ExactStoredSources_LoadsFullUnicodeTextAndNativeRowAfterRestart(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ExactNativeSourceResolutionTests.GetDocumentAndNewsAsync_ExactStoredSources_LoadsFullUnicodeTextAndNativeRowAfterRestart(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ExactNativeSourceResolutionTests.GetMacroAsync_CorrectedSeries_ResolvesFrozenVersionAndRejectsMissingOrCorruptSource",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ExactNativeSourceResolutionTests.GetMarketAsync_RevisedPrice_ResolvesOriginalVersionAndChecksPayload",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ExternalDataHubWorkflowTests.Constructor_MissingOrDuplicateProvider_RejectsAmbiguousConfiguration",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ExternalDataHubWorkflowTests.SynchronizeAsync_MissingOrInvalidNewsFields_SkipsCandidates(\"{}\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ExternalDataHubWorkflowTests.SynchronizeAsync_MissingOrInvalidNewsFields_SkipsCandidates(\"{\\\"articles\\\":{}}\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ExternalDataHubWorkflowTests.SynchronizeAsync_MissingOrInvalidNewsFields_SkipsCandidates(\"{\\\"articles\\\":[{\\\"url\\\":42},{\\\"url\\\":\\\"https://example.org/a\\\",\\\"seendate\\\":null}]}\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ExternalDataHubWorkflowTests.SynchronizeAsync_OversizedNewsAndFailedFedFeed_IsolatesFailures",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ExternalDataHubWorkflowTests.SynchronizeAsync_ReplayedFeed_PreservesVintagesAndDeduplicatesNewsAndSnapshots",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ExternalDataHubWorkflowTests.SynchronizeMacroAsync_CancelledProvider_ReleasesGateAndPreventsConcurrentSynchronization",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ExternalDataHubWorkflowTests.SynchronizeMacroAsync_InvalidSecondRow_RollsBackWholeSeriesTransaction",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ExternalDataHubWorkflowTests.SynchronizeMacroAsync_OneSeriesFails_ContinuesWithOtherSeriesAndRedactsErrorMessage",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FedArchiveBackfillIntegrationTests.BackfillArchivesAsync_ImportsAnnualArchivesAndIsIdempotent",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FedArchiveBackfillIntegrationTests.BackfillArchivesAsync_ImportsFomcMinutesWithReleaseDate",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FedArchiveBackfillIntegrationTests.BackfillArchivesAsync_PrefersExplicitReleaseDatesForFomcFilesAndBeigeBook",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FedArchiveBackfillIntegrationTests.SynchronizeAsync_SharedAssetCanBeLinkedFromMultipleMinutes",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FedDocumentDiscoveryAcceptanceTests.GetFedDocuments_WithoutAnInternalIdentifier_ExposesTheMacroCatalog",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FedDocumentResearchWorkflowTests.SynchronizeAsync_RefreshReplayAndRestartPreservePointInTimeEvidence",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FederatedArchiveTests.ReadWindowAsync_DuplicateIdentity_DeduplicatesOrRejectsConflictingText(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FederatedArchiveTests.ReadWindowAsync_DuplicateIdentity_DeduplicatesOrRejectsConflictingText(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FederatedArchiveTests.ReadWindowAsync_InjectedMacroAndEquityArchives_ReadsSelectedOwnersWithTemporalCutoff",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FedPdfUpgradeAcceptanceTests.SynchronizeAsync_OldPdfProfile_RequiresAFullBodyBeforeRequalifyingTheVersion(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FedPdfUpgradeAcceptanceTests.SynchronizeAsync_OldPdfProfile_RequiresAFullBodyBeforeRequalifyingTheVersion(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FedRevisionCoverageAcceptanceTests.BackfillArchivesAsync_PriorYearAndStableUrlRevision_RetainsTextsAndExplicitDiscoveryScope(1936)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FedRevisionCoverageAcceptanceTests.BackfillArchivesAsync_PriorYearAndStableUrlRevision_RetainsTextsAndExplicitDiscoveryScope(2008)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FedRevisionCoverageAcceptanceTests.BackfillArchivesAsync_PriorYearAndStableUrlRevision_RetainsTextsAndExplicitDiscoveryScope(2025)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FedRevisionCoverageAcceptanceTests.SynchronizeAsync_SourceOutcome_SeparatesRetrievalUsabilityAndUncertifiedCoverage(\"empty\",\"empty\",\"complete\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FedRevisionCoverageAcceptanceTests.SynchronizeAsync_SourceOutcome_SeparatesRetrievalUsabilityAndUncertifiedCoverage(\"failed\",\"failed\",\"partial\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FedRevisionCoverageAcceptanceTests.SynchronizeAsync_SourceOutcome_SeparatesRetrievalUsabilityAndUncertifiedCoverage(\"landing\",\"complete\",\"partial\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FedRevisionCoverageAcceptanceTests.SynchronizeAsync_SourceOutcome_SeparatesRetrievalUsabilityAndUncertifiedCoverage(\"capped\",\"partial\",\"partial\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FedRssDocumentSynchronizerIntegrationTests.SynchronizeAsync_ImportsAndRepairsCachedDocuments_PreservesStatusRevisions",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FullContentFoundationTests.InitializeAsync_AdditiveContentMigration_PreservesVersionOneChecksumAndInstallsExternalStorage",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FullContentFoundationTests.SaveCaptureAsync_LargerThanLegacyBlobLimit_PreservesAllBytesAndExistingCaptureIdentity",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FullContentFoundationTests.SaveCaptureAsync_PartialCaptureBodyPresenceChanged_RejectsMutationOfExistingCapture(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FullContentFoundationTests.SaveCaptureAsync_PartialCaptureBodyPresenceChanged_RejectsMutationOfExistingCapture(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FullTextConsumerTests.AppendAsync_InlineOrCompressedVersion_LoadsExactTextAfterRestartAndDeduplicates(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FullTextConsumerTests.AppendAsync_InlineOrCompressedVersion_LoadsExactTextAfterRestartAndDeduplicates(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FullTextConsumerTests.ReadTextAsync_CompressedPayloadTampered_RejectsCorruptionAndDatabaseProtectsNormalUpdates",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FullTextConsumerTests.ReadTextAsync_HttpStreamingEndpoint_ReturnsCompleteUtf8WithHashAndExplicitFailures",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FullTextConsumerTests.ReadTextAsync_IdentityPayloadOrLegacySignature_PreservesCanonicalCharacters(\"x\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FullTextConsumerTests.ReadTextAsync_IdentityPayloadOrLegacySignature_PreservesCanonicalCharacters(\"\ufeffLegacy UTF-8 signature text \ud83d\ude00\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FullTextConsumerTests.ReadTextAsync_LargeTextOrResponseLimit_RestoresLastCharacterOrThrowsExplicitLimit",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FullTextConsumerTests.ReadWindowAsync_CompressedContent_ResearchAndEvidenceReadEntireVersionAtExactCutoff",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FullWarcTextTests.ExtractReadableText_AnalysisPreviewLimit_PreservesFullStoredArticle",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FullWarcTextTests.ParseHtmlPayload_HttpDeclaredBodyLongerThanCapture_RejectsTruncatedArticle",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FullWarcTextTests.ParseHtmlPayload_TruncatedOrUnprovenRecord_RejectsCompleteness(\"Content-Length: 500\\r\\n\",\"\",\"<article>short</article>\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FullWarcTextTests.ParseHtmlPayload_TruncatedOrUnprovenRecord_RejectsCompleteness(\"\",\"\",\"<article>unproven length</article>\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.FullWarcTextTests.ParseHtmlPayload_TruncatedOrUnprovenRecord_RejectsCompleteness(\"Content-Length: 113\\r\\n\",\"Transfer-Encoding: chunked\\r\\n\",\"<article>short</article>\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.GdeltDailyFormatRegressionTests.ImportGdeltDailyAsync_BatchesAcrossNewInstances_ConsumesSuffixAfterRestart",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.GdeltDailyFormatRegressionTests.ImportGdeltDailyAsync_InvalidDailyDateOrUrl_QuarantinesWithoutPublishing(56,\"99991231\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.GdeltDailyFormatRegressionTests.ImportGdeltDailyAsync_InvalidDailyDateOrUrl_QuarantinesWithoutPublishing(56,\"20251306\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.GdeltDailyFormatRegressionTests.ImportGdeltDailyAsync_InvalidDailyDateOrUrl_QuarantinesWithoutPublishing(1,\"20241307\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.GdeltDailyFormatRegressionTests.ImportGdeltDailyAsync_InvalidDailyDateOrUrl_QuarantinesWithoutPublishing(1,\"20250107\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.GdeltDailyFormatRegressionTests.ImportGdeltDailyAsync_InvalidDailyDateOrUrl_QuarantinesWithoutPublishing(57,\"file:///tmp/article\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.GdeltDailyFormatRegressionTests.ImportGdeltDailyAsync_ProjectionFailureAfterFirstRow_ResumesFailedRowWithoutLosingCommittedCounters",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.GdeltDailyFormatRegressionTests.ImportGdeltDailyAsync_RealDailyRecords_PreservesMetadataAvailabilityAndRepeatIdentity",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.GdeltDailyFormatRegressionTests.ImportGdeltDailyAsync_UnsupportedDailyColumnCount_QuarantinesExactRawInput(57)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.GdeltDailyFormatRegressionTests.ImportGdeltDailyAsync_UnsupportedDailyColumnCount_QuarantinesExactRawInput(59)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.GdeltDailyFormatRegressionTests.ImportGdeltDailyAsync_UnsupportedDailyColumnCount_QuarantinesExactRawInput(61)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.GdeltDailyFormatRegressionTests.ReplayAsync_PreviouslyQuarantinedDailyRow_RecoversStoredArchiveOfflineWithoutChangingOriginalOutcome",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.HistoricalDocumentIntegritySchemaTests.InitializeAsync_AddsIntegrityMetadataWithoutChangingLegacyRows",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.HistoricalDocumentIntegritySchemaTests.InitializeAsync_MergesFragmentDuplicatesAndPreservesRelations",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.HostHttpWorkflowIntegrationTests.StartAsync_AuthenticatedWorkflowAndRestart_PreservesDataAndReportsReadiness(\"Production\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.HostHttpWorkflowIntegrationTests.StartAsync_AuthenticatedWorkflowAndRestart_PreservesDataAndReportsReadiness(\"Development\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.HostPersistenceSubstitutionTests.InitializeAsync_ReplacedDomainScopes_InitializesSelectedStoresWithoutDefaultSchemas",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.HostPersistenceSubstitutionTests.InitializeAsync_ReplacedPersistencePorts_UsesSelectedBootstrapAndSkipsDefaultLegacyMigration",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.HostPersistenceSubstitutionTests.RegisterAsync_DefaultProviders_DoesNotOpenDatabasesBeforeStartup",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.HostPersistenceSubstitutionTests.StartAsync_ReplacedNewsCollection_CollectorEndpointsAndReplayUseSameStore(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.HostPersistenceSubstitutionTests.StartAsync_ReplacedNewsCollection_CollectorEndpointsAndReplayUseSameStore(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.HostServiceRegistrationIntegrationTests.RegisterAsync_ResolvesStoredDiscoveryWorkflowFromConfiguredSqliteServices",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.IndependentCalendarWorkflowTests.CalendarApi_SaveReadInvalidScheduleAndConflictingVersionUseRealDatabase",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.IndependentCalendarWorkflowTests.Evaluate_DeclaredClosedWindowIsCompleteWithoutFalseMissingDataWarnings",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.IndependentCalendarWorkflowTests.Evaluate_IdenticalPeerHolesCannotClaimAnIndependentCalendar",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.IndependentCalendarWorkflowTests.Evaluate_IndependentScheduleFindsCommonHoleAndRejectsUnexpectedClosedDayBar",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.IndependentCalendarWorkflowTests.SaveAsync_RestartRetainsClosedDaysAndHalfDaySessionTimes",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.IndependentCalendarWorkflowTests.Validate_IncompleteOrInconsistentScheduleRejectsFalseCoverage(\"missing-day\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.IndependentCalendarWorkflowTests.Validate_IncompleteOrInconsistentScheduleRejectsFalseCoverage(\"duplicate-day\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.IndependentCalendarWorkflowTests.Validate_IncompleteOrInconsistentScheduleRejectsFalseCoverage(\"reversed-session\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.IndependentCalendarWorkflowTests.Validate_IncompleteOrInconsistentScheduleRejectsFalseCoverage(\"closure-with-session\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.IndependentCalendarWorkflowTests.Validate_IncompleteOrInconsistentScheduleRejectsFalseCoverage(\"unknown-zone\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.InstrumentCatalogConfigurationTests.Create_ConflictingStableIdentityRejectsConfigurationBeforePersistence",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.InstrumentCatalogConfigurationTests.Create_LegacyConfigurationIsExplicitlyUnverifiedRatherThanClaimedAsAnIndex",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.InstrumentCatalogConfigurationTests.Create_ReorderedAssetsKeepVersionIdWhileProviderChangeCreatesNewSnapshot",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.InstrumentCatalogConfigurationTests.ToMarketDataAsset_ExplicitInstrumentRetainsIdentityProxyAndEffectiveMappings",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.InstrumentCatalogPersistenceTests.GetAsync_CorruptedHashRejectsUnreliableCatalog",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.InstrumentCatalogPersistenceTests.SaveAsync_ConflictingVersionIdRejectsMutationAndKeepsStoredEvidence",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.InstrumentCatalogPersistenceTests.SaveAsync_DatabaseFailureRollsBackRootAndAllRelations",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.InstrumentCatalogPersistenceTests.SaveAsync_InvalidRelationAndCancellationDoNotPartiallyPersistCatalog",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.InstrumentCatalogPersistenceTests.SaveAsync_RelationalConstraintsRejectOrphansOverlapsAndVersionMutation",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.InstrumentCatalogPersistenceTests.SaveAsync_ReplayRestartAndNewSnapshotPreserveHistoricalIdentity",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.LegacyCommonCrawlQualificationTests.FindAsync_RetainedLegacyArcDescriptors_ReportsUnsupportedFormatAndPreservesReplayEvidence",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MacroEquityExecutionTests.RunAsync_FrozenMacroCorrection_PersistsTypedResultAndReplaysAcrossRestart",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MacroEquityExecutionTests.RunAsync_OfficialAnnualFiling_PersistsEvidenceAndReportsUnsupportedValuation",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MacroRevisionRecoveryAcceptanceTests.GetObservationsAsync_NewRemoteAlfredRevision_IsReconstructedOnlyWhenExplicitAndNeverBackdatesObservation",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MacroRevisionRecoveryAcceptanceTests.PersistMacroAsync_CorrectedValueAtSameVintage_AlignsProjectionsAndRetainsBothObservedVersions",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MacroRevisionRecoveryAcceptanceTests.PersistMacroAsync_OlderReleaseReplayedAfterRevision_DoesNotRegressCurrentProjection",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MacroRevisionRecoveryAcceptanceTests.PersistMacroAsync_ProjectionWriteFails_RollsBackAllTablesAndResumesWithoutDuplicates",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketAcceptanceTests.SynchronizeAsync_ClosedCalendarWithoutBars_DoesNotRequestProvider",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketAcceptanceTests.SynchronizeAsync_HistoricalCommitFails_RepairsAfterRestartWithoutRefetch",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketAcceptanceTests.SynchronizeAsync_HistoricalProjectionMissing_RepairsWithoutNetwork",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketAcceptanceTests.SynchronizeAsync_HistoryExceedsProviderLimit_CollectsEveryWindow",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketAcceptanceTests.SynchronizeAsync_LaterWindowFails_RestartRetainsProgress",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketAcceptanceTests.SynchronizeAsync_PreexistingOffCalendarBars_QuarantinesBothProjections",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketAcceptanceTests.SynchronizeAsync_ReferenceClosure_QuarantinesBarAndCertifiesValidSessions",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketAcceptanceTests.SynchronizeAsync_RetainedEwjChristmasBar_QuarantinesBothProjectionsAndRetainsAudit",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketAcceptanceTests.SynchronizeAsync_SingleAssetRiskGap_RepairsWithoutDuplicatingHistory",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketAdjustmentPersistenceTests.SynchronizeAsync_StartBeforeAdapterPolicy_LoadsSupportedHistoryWithoutCertifyingEarlierScope(\"all\",\"SplitAndDividendAdjusted\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketAdjustmentPersistenceTests.SynchronizeAsync_StartBeforeAdapterPolicy_LoadsSupportedHistoryWithoutCertifyingEarlierScope(\"dividends\",\"DividendAdjusted\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketAdjustmentPersistenceTests.SynchronizeAsync_StartBeforeAdapterPolicy_LoadsSupportedHistoryWithoutCertifyingEarlierScope(\"none\",\"Raw\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketAdjustmentPersistenceTests.SynchronizeAsync_StartBeforeAdapterPolicy_LoadsSupportedHistoryWithoutCertifyingEarlierScope(\"splits\",\"SplitAdjusted\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketCoverageEvaluatorTests.Evaluate_FindsMissingPeerSessionAndReportsCoverageRatio",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketCoverageEvaluatorTests.Evaluate_OneSymbolCannotClaimVerifiedCalendarCoverage",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketCoverageEvaluatorTests.Evaluate_RejectsInvertedDateWindowAndFlagsLateInitialHistory",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketCoverageEvaluatorTests.Evaluate_ReportsMissingBarsAndEmptyExpectedCalendarWithoutClaimingCoverage",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketCoverageEvaluatorTests.Evaluate_UsesConfiguredHistoryStartAndSeparatesCalendarGroups",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketHistoryProbeWorkflowTests.SynchronizeAsync_EmptyPrefix_RestartDefersOnlyPrefixRepairsInternalGapAndRetriesAfterExpiry(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketHistoryProbeWorkflowTests.SynchronizeAsync_EmptyPrefix_RestartDefersOnlyPrefixRepairsInternalGapAndRetriesAfterExpiry(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketHistoryProbeWorkflowTests.SynchronizeAsync_NoStoredHistory_OnlySuccessfulEmptySearchCanBeDeferred(\"empty\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketHistoryProbeWorkflowTests.SynchronizeAsync_NoStoredHistory_OnlySuccessfulEmptySearchCanBeDeferred(\"network\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketHistoryProbeWorkflowTests.SynchronizeAsync_NoStoredHistory_OnlySuccessfulEmptySearchCanBeDeferred(\"invalid\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketHistoryProbeWorkflowTests.SynchronizeAsync_NoStoredHistory_OnlySuccessfulEmptySearchCanBeDeferred(\"cancel\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketHistorySynchronizerIntegrationTests.SynchronizeAsync_LargeUniverse_SplitsProviderBatchesWithoutLosingAssets(21)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketHistorySynchronizerIntegrationTests.SynchronizeAsync_LargeUniverse_SplitsProviderBatchesWithoutLosingAssets(28)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketHistorySynchronizerIntegrationTests.SynchronizeAsync_LargeUniverse_SplitsProviderBatchesWithoutLosingAssets(500)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketHistorySynchronizerIntegrationTests.SynchronizeAsync_StartBeforeAdapterPolicy_LoadsSupportedHistoryWithoutCertifyingEarlierScope",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketHistorySynchronizerIntegrationTests.SynchronizeAsync_UsesFallbackProviderAndPersistsBothSqliteStores",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketIndependentProviderCollectionTests.SynchronizeAsync_IndependentPolicy_CollectsBothSourcesEvenAfterPrimaryCoverageIsComplete(False,False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketIndependentProviderCollectionTests.SynchronizeAsync_IndependentPolicy_CollectsBothSourcesEvenAfterPrimaryCoverageIsComplete(True,False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketIndependentProviderCollectionTests.SynchronizeAsync_IndependentPolicy_CollectsBothSourcesEvenAfterPrimaryCoverageIsComplete(True,True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketIndependentProviderCollectionTests.SynchronizeAsync_MissingIndependentProvider_DoesNotDeclareCompleteCoverage",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketIndependentProviderCollectionTests.UpsertAsync_InjectedClock_RecordsTheSameCaptureTimeUsedByTheWorkflow",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketPriceQualityTests.UpsertAsync_NonfiniteOhlcRejectsWholeBatchBeforeDatabaseIO(\"open\",double.NaN)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketPriceQualityTests.UpsertAsync_NonfiniteOhlcRejectsWholeBatchBeforeDatabaseIO(\"high\",double.NaN)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketPriceQualityTests.UpsertAsync_NonfiniteOhlcRejectsWholeBatchBeforeDatabaseIO(\"high\",double.PositiveInfinity)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketPriceQualityTests.UpsertAsync_NonfiniteOhlcRejectsWholeBatchBeforeDatabaseIO(\"low\",double.NaN)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketResearchRoutingRegressionTests.InitializeAsync_ExistingRiskAndLaterLegacyRevision_PreservesIdentityAndRejectsConflict",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketResearchRoutingRegressionTests.RunFromStoredDataAsync_LaterCorrection_PreservesMarketValueKnownAtCutoff(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketResearchRoutingRegressionTests.RunFromStoredDataAsync_LaterCorrection_PreservesMarketValueKnownAtCutoff(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketResearchRoutingRegressionTests.UpsertBarsAsync_DataApiWrite_IsVisibleToRiskAfterRestart(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketResearchRoutingRegressionTests.UpsertBarsAsync_DataApiWrite_IsVisibleToRiskAfterRestart(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketRevisionPersistenceTests.InsertMissingAsync_PreservesProviderDisagreementWhileKeepingCanonicalPriority",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketRevisionPersistenceTests.ReadRevisionsAsync_InvalidWindowAndTamperedDataRejectsUnreliableEvidence",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketRevisionPersistenceTests.UpsertAsync_CanonicalWriteFailureRollsBackRevisionAndClearPurgesBothStores",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketRevisionPersistenceTests.UpsertAsync_ContradictorySameKeyBatchRejectsBeforeAnyWrite",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketRevisionPersistenceTests.UpsertAsync_CorrectionReplayAndReversionPreserveChronologicalObservations",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketRevisionPersistenceTests.UpsertWithResultAsync_ConcurrentIdenticalBatches_CountsInsertionOnlyOnce",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.MarketRevisionPersistenceTests.UpsertWithResultAsync_UpdateFailure_RollsBackEarlierInsertAndEveryRevision",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.NativeAgentDependencyTests.FreezeAsync_DerivedParentComputedAfterCutoff_UsesItsVerifiedInputCutoffRatherThanInventingNewSourceAvailability",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.NativeArticleSourceTests.ReadArticleAsync_TwoEventsShareArchiveText_ResolvesOneVersionAndNeverFallsBackToLive",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.NativeNewsSourceTests.SaveGdeltAsync_CaptureFromAfterLocalObservation_RejectsContradictoryTemporalEvidence",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.NativeNewsSourceTests.SaveGdeltAsync_SharedArticleAndRevision_PreservesNativeFieldsAndObservedCutoff",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.NativeQuantSourceTests.FreezeAsync_MarketCatalogMapping_MatchesProviderInstrumentAndRejectsInventedProviderSymbol",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.NativeQuantSourceTests.ReadObservationsAsync_ProviderCorrections_PreservesExactVersionsAndObservationBoundary",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.NativeQuantSourceTests.SaveAsync_ConservativeVintageEmbargo_PreservesObservedSourceButHidesItUntilAvailability",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.NativeQuantSourceTests.SaveAsync_MacroCorrection_PreservesFirstObservationAndVerifiesSnapshotCutoffs",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.NativeSourceApiTests.ReadAndFreezeAsync_NativeReference_UsesExactReaderHashAndMapsMissingInvalidConflictAndCorruption",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.NewsRiskAgentTests.TryClaimAsync_ConcurrentWorkers_OnlyOneOwnerAndImmutableCachedOutput",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.NewsRiskAgentTests.TryReserveAsync_SharedQuotaAndFailedModelClaim_SpentReservationSurvivesRestart",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.NewsRiskManualApiTests.RunAsync_DefaultConfiguration_DisablesBothModulesWithoutResolvingSourcesOrSpendingQuota",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.NewsRiskPolicyTests.RunAsync_UnsupportedNativePolicy_RejectsBeforeAnySourceOrSnapshotLookup",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.OperationalControllerPortTests.Controller_StorageDependenciesAndHttpInputs_DoNotExposeProviderTypes(AlgoTrader.Host.Controllers.OrdersController)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.OperationalControllerPortTests.Controller_StorageDependenciesAndHttpInputs_DoNotExposeProviderTypes(AlgoTrader.Host.Controllers.SystemController)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.OperationalControllerPortTests.Controller_StorageDependenciesAndHttpInputs_DoNotExposeProviderTypes(AlgoTrader.Host.Controllers.SourcesController)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.OperationalControllerPortTests.StartAsync_InjectedQuota_ReportsSelectedUsageAcrossHttpAndRestart",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.OrderHttpPortTests.StartAsync_InjectedOrderStore_PreservesHttpShapeDefaultsIdempotencyAndRestart",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.OrderStoragePortTests.InsertOrderIntentAsync_Canceled_DoesNotPersistOrderOrEvent",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.OrderStoragePortTests.InsertOrderIntentAsync_DuplicateAndRestart_PreservesOneOrderAndMatchingOutboxEvent(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.OrderStoragePortTests.InsertOrderIntentAsync_DuplicateAndRestart_PreservesOneOrderAndMatchingOutboxEvent(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.OrderStoragePortTests.InsertOrderIntentAsync_InvalidIntent_RejectsWithoutOrderOrEvent(\"\",\"SPY\",1)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.OrderStoragePortTests.InsertOrderIntentAsync_InvalidIntent_RejectsWithoutOrderOrEvent(\"client\",\" \",1)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.OrderStoragePortTests.InsertOrderIntentAsync_InvalidIntent_RejectsWithoutOrderOrEvent(\"client\",\"SPY\",0)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.OrderStoragePortTests.InsertOrderIntentAsync_InvalidIntent_RejectsWithoutOrderOrEvent(\"client\",\"SPY\",-1)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.OrderStoragePortTests.InsertOrderIntentAsync_OutboxWriteFails_RollsBackOrderAndAllowsRetry",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.OrderStoragePortTests.RecentOrdersAsync_ExtremeLimits_KeepsDescendingOrderAndOneToFiveHundredBounds",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PartialCalendarRegressionTests.Evaluate_PartialReference_FindsKnownGapWithoutInventingUnknownSessions",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PartialCalendarRegressionTests.GetIntersectingAsync_BoundedWindow_ReturnsOnlyIntersectingVersionsAfterRestart(-5,-3,0)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PartialCalendarRegressionTests.GetIntersectingAsync_BoundedWindow_ReturnsOnlyIntersectingVersionsAfterRestart(-2,0,1)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PartialCalendarRegressionTests.GetIntersectingAsync_BoundedWindow_ReturnsOnlyIntersectingVersionsAfterRestart(0,2,1)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PartialCalendarRegressionTests.GetIntersectingAsync_BoundedWindow_ReturnsOnlyIntersectingVersionsAfterRestart(-2,2,1)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PartialCalendarRegressionTests.GetIntersectingAsync_BoundedWindow_ReturnsOnlyIntersectingVersionsAfterRestart(3,5,0)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PartialCalendarRegressionTests.SynchronizeAsync_MultipleReferenceWindows_CertifiesOnlyAContiguousUnion(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PartialCalendarRegressionTests.SynchronizeAsync_MultipleReferenceWindows_CertifiesOnlyAContiguousUnion(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PartialCalendarRegressionTests.SynchronizeAsync_OverlappingVersionsWithNewerClosure_UsesLatestDays",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PartialCalendarRegressionTests.SynchronizeAsync_PartialCalendar_RejectsKnownHolidayAndPreservesUnknownDays(-2,0,1)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PartialCalendarRegressionTests.SynchronizeAsync_PartialCalendar_RejectsKnownHolidayAndPreservesUnknownDays(0,2,1)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PartialCalendarRegressionTests.SynchronizeAsync_PartialCalendar_RejectsKnownHolidayAndPreservesUnknownDays(-2,2,1)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PartialCalendarRegressionTests.SynchronizeAsync_PartialCalendar_RejectsKnownHolidayAndPreservesUnknownDays(-5,-3,0)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PartialCalendarRegressionTests.SynchronizeAsync_PartialCalendar_RejectsKnownHolidayAndPreservesUnknownDays(3,5,0)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PartialCalendarRegressionTests.SynchronizeAsync_PartialCalendarReplay_DoesNotFetchVerifiedCompleteDays",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PartialCalendarRegressionTests.SynchronizeAsync_RetainedPartialCalendar_RestartQuarantinesBothProjections",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PdfManifestIntegrationTests.SynchronizeAsync_PdfSource_PreservesNativeTextAndSealsPageManifestTransactionally(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PdfManifestIntegrationTests.SynchronizeAsync_PdfSource_PreservesNativeTextAndSealsPageManifestTransactionally(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PredictionPersistenceWorkflowTests.Controller_InvalidTrainingAndPrediction_ReturnsErrorsWithoutWritingForecasts",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PredictionPersistenceWorkflowTests.Controller_TrainReloadAndPredict_PersistsActualModelAndForecast",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PredictionPersistenceWorkflowTests.GetMatureRowsAsync_OffsetsAndBoundary_UsesActualUtcAvailabilityWithoutLookahead",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PredictionPersistenceWorkflowTests.UpsertRowsAsync_InvalidRowAfterUpdate_RollsBackExistingAndNewRows",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PredictionPersistenceWorkflowTests.UpsertRowsAsync_NonfiniteOutcome_RejectsDataBeforeCommit(double.NaN)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PredictionPersistenceWorkflowTests.UpsertRowsAsync_NonfiniteOutcome_RejectsDataBeforeCommit(double.PositiveInfinity)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.PredictionPersistenceWorkflowTests.UpsertRowsAsync_NonfiniteOutcome_RejectsDataBeforeCommit(double.NegativeInfinity)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.RemainingSqlAbstractionTests.OutboxDispatcher_RuntimeAssembly_DoesNotDependOnSqliteAdapter",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.RemainingSqlAbstractionTests.ReadTextAsync_SelectedMacroScope_ReadsFullTextAndRejectsCrossOwnerConflict",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.RemainingSqlAbstractionTests.RegisterAsync_ExplicitPersistencePorts_PreservesAllSelectedOwners",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ResearchArchiveInitializationTests.InitializeAsync_IndependentArchive_SupportsEmptyReadsWritesAndRestartWithoutCollectionInitialization",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ResearchCatalogManifestTests.RunAsync_CatalogChangeChangesInputHashAndKeepsEarlierPersistedManifest",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ResearchDocumentTemporalIntegrityTests.InitializeAsync_RepeatedUpgradePreservesVersionEvidence",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ResearchDocumentTemporalIntegrityTests.ReadDocumentsAsync_ArchiveEndpointDoesNotBypassVersionCutoff",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ResearchDocumentTemporalIntegrityTests.ReadWindowAsync_AfterCorrectionRetainsVersionsForFoldLocalAvailability",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ResearchDocumentTemporalIntegrityTests.ReadWindowAsync_BeforeFirstCaptureDoesNotBackdateModernText",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ResearchDocumentTemporalIntegrityTests.ReadWindowAsync_CorrectionAfterCutoffReturnsOriginalVersion",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ResearchDocumentTemporalIntegrityTests.ReadWindowAsync_IncompleteExtractionDoesNotBecomeResearchEvidence(\"partial\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ResearchDocumentTemporalIntegrityTests.ReadWindowAsync_IncompleteExtractionDoesNotBecomeResearchEvidence(\"failed\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ResearchDocumentTemporalIntegrityTests.ReadWindowAsync_IncompleteExtractionDoesNotBecomeResearchEvidence(\"landing_page_only\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ResearchDocumentTemporalIntegrityTests.ReadWindowAsync_LegacyDocumentWithoutVersionUsesCollectionBound",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ResearchDocumentTemporalIntegrityTests.ReadWindowAsync_OffsetCaptureUsesInstantAndIncludesExactBoundary",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ResearchDocumentTemporalIntegrityTests.ReadWindowAsync_SnapshotAtExactTickDoesNotLeakOneTickEarlier",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ResearchDocumentTemporalIntegrityTests.ReadWindowAsync_UnprovenCaptureIsExcludedRatherThanBackdated(\"not-a-date\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ResearchDocumentTemporalIntegrityTests.ReadWindowAsync_UnprovenCaptureIsExcludedRatherThanBackdated(\"\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.ResearchDocumentTemporalIntegrityTests.ReadWindowAsync_VersionCapturedBeforePublicationCannotBeUsedBeforePublication",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.RssSearchTests.SearchAsync_EcbScopedQueryUsesEcbFeed",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.RssSearchTests.SearchAsync_GenericQueryInterleavesFedAndEcbSources",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SecCorporateImportTests.ImportAsync_OfficialApiUnavailable_RecordsGapAndNeverSynthesizesReport(429)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SecCorporateImportTests.ImportAsync_OfficialApiUnavailable_RecordsGapAndNeverSynthesizesReport(404)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SecCorporateImportTests.ImportAsync_OfficialReport_PersistsFullTextNativeFactsAndCachesSharedReport(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SecCorporateImportTests.ImportAsync_OfficialReport_PersistsFullTextNativeFactsAndCachesSharedReport(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SecRevisionRecoveryAcceptanceTests.ImportAsync_AnnualReportThenAmendment_PreservesExactSourcesAndLocalObservationBoundary(\"10-K\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SecRevisionRecoveryAcceptanceTests.ImportAsync_AnnualReportThenAmendment_PreservesExactSourcesAndLocalObservationBoundary(\"20-F\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SecRevisionRecoveryAcceptanceTests.ImportAsync_AnnualReportThenAmendment_PreservesExactSourcesAndLocalObservationBoundary(\"40-F\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SecRevisionRecoveryAcceptanceTests.ImportAsync_StorageFailsBetweenStages_RecordsFailureAndRepairsOnRestart(\"document_extraction_versions\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SecRevisionRecoveryAcceptanceTests.ImportAsync_StorageFailsBetweenStages_RecordsFailureAndRepairsOnRestart(\"equity_filing_versions\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SelectedDocumentEvidenceTests.ResolveAsync_CollectionWithoutArchiveOverride_MissingVersionUsesPortContract",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SelectedDocumentEvidenceTests.ResolveAsync_DefaultOrSelectedCollection_ResolvesValidEvidenceWithoutLegacySchemas(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SelectedDocumentEvidenceTests.ResolveAsync_DefaultOrSelectedCollection_ResolvesValidEvidenceWithoutLegacySchemas(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SelectedProviderCollectionTests.PersistAsync_SelectedProvider_MacroNewsAndArchiveReadsShareOwnerAcrossRestart",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SelectedRiskPersistenceTests.UpsertAsync_SelectedRiskOwner_CatalogCalendarExactSourcesAndSnapshotSurviveRestart(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SelectedRiskPersistenceTests.UpsertAsync_SelectedRiskOwner_CatalogCalendarExactSourcesAndSnapshotSurviveRestart(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SelectedSecPersistenceTests.ImportAsync_SelectedEquityOwner_RetainsReportJournalExactSourcesAndCacheAcrossRestart(False,False,False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SelectedSecPersistenceTests.ImportAsync_SelectedEquityOwner_RetainsReportJournalExactSourcesAndCacheAcrossRestart(False,True,False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SelectedSecPersistenceTests.ImportAsync_SelectedEquityOwner_RetainsReportJournalExactSourcesAndCacheAcrossRestart(True,False,False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SelectedSecPersistenceTests.ImportAsync_SelectedEquityOwner_RetainsReportJournalExactSourcesAndCacheAcrossRestart(True,True,False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SelectedSecPersistenceTests.ImportAsync_SelectedEquityOwner_RetainsReportJournalExactSourcesAndCacheAcrossRestart(False,False,True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SelectedSecPersistenceTests.ImportAsync_SelectedEquityOwner_RetainsReportJournalExactSourcesAndCacheAcrossRestart(False,True,True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SelectedSnapshotVerificationTests.FreezeAsync_SelectedMacroDocument_VerifiesProofAndPersistsNewsSnapshotWithoutCopyingSource",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SharedDocumentVerifierTests.VerifyAsync_SharedDocumentOwner_VerifiesEachInputOnceAndRetainsIntegrityChecks(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SharedDocumentVerifierTests.VerifyAsync_SharedDocumentOwner_VerifiesEachInputOnceAndRetainsIntegrityChecks(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistDatabaseIntegrityTests.InitializeAsync_Cancelled_DoesNotCreateDirectory",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistDatabaseIntegrityTests.InitializeAsync_CorruptUnusedIndex_RejectsBeforeAnyDatabaseChanges(Macro)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistDatabaseIntegrityTests.InitializeAsync_CorruptUnusedIndex_RejectsBeforeAnyDatabaseChanges(News)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistDatabaseIntegrityTests.InitializeAsync_CorruptUnusedIndex_RejectsBeforeAnyDatabaseChanges(Risk)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistDatabaseIntegrityTests.InitializeAsync_HotRollbackJournal_RecoversCommittedStateBeforeIntegrityCheck(Macro)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistDatabaseIntegrityTests.InitializeAsync_HotRollbackJournal_RecoversCommittedStateBeforeIntegrityCheck(News)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistDatabaseIntegrityTests.InitializeAsync_HotRollbackJournal_RecoversCommittedStateBeforeIntegrityCheck(Risk)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistDatabaseIntegrityTests.InitializeAsync_InvalidHeader_RejectsWithoutChangingFiles(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistDatabaseIntegrityTests.InitializeAsync_InvalidHeader_RejectsWithoutChangingFiles(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistDatabaseIntegrityTests.VerifyExistingAsync_HealthyDatabase_DoesNotChangeBytes",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistDatabaseIntegrityTests.VerifyExistingAsync_MissingDatabase_DoesNotCreateFile",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistModuleConfigurationTests.AgentModuleCatalog_DefaultConfiguration_DeclaresFiveDisabledIndependentContracts",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistModuleConfigurationTests.AgentModuleCatalog_EnablingUnavailableImplementation_RejectsInsteadOfStartingFakeAnalysis(\"Macro\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistModuleConfigurationTests.AgentModuleCatalog_EnablingUnavailableImplementation_RejectsInsteadOfStartingFakeAnalysis(\"Equity\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistModuleConfigurationTests.AgentModuleCatalog_EnablingUnavailableImplementation_RejectsInsteadOfStartingFakeAnalysis(\"News\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistModuleConfigurationTests.AgentModuleCatalog_EnablingUnavailableImplementation_RejectsInsteadOfStartingFakeAnalysis(\"Risk\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistModuleConfigurationTests.AgentModuleCatalog_EnablingUnavailableImplementation_RejectsInsteadOfStartingFakeAnalysis(\"Aggregation\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistPersistenceTests.FreezeAsync_MacroSource_PersistsOnlyInMacroAndReplaysAfterRestart",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistPersistenceTests.InitializeAsync_FourScopes_UsesDistinctDatabasesAndLocalResults",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistPersistenceTests.MigrateAsync_LegacyMacroVintage_PreservesVersionAndLeavesOriginalUntouched",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistPersistenceTests.SaveAsync_DocumentInAnotherDatabase_FreezesVerifiedEvidenceLocally",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SpecialistPersistenceTests.Validate_ReusedDatabasePath_RejectsCrossDomainSharing",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SqliteStoreIntegrationTests.ReserveAsync_EnforcesDailyBudgetAndPersistsSettlement",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SqliteStoreIntegrationTests.SaveDocumentAsync_PersistsAndDeduplicatesSqliteRows",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.SqliteStoreIntegrationTests.SaveSignalAsync_PersistsAndCanBeQueriedByDocumentAndModel",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.StoragePortSubstitutionTests.Controller_InjectedRealAdapterDecorator_PersistsModelsWithoutControllerChanges",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.StoragePortSubstitutionTests.DiscoveryRunStore_TwoInjectedDatabaseOwners_PreservesIndependentReportsAcrossRestart",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.StoragePortSubstitutionTests.UpsertRowsAsync_InjectedPort_PreservesAtomicBatchRollback",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.StoredDiscoveryValidationIntegrationTests.RunFromStoredDataAsync_ExplicitExploratoryOptInPersistsUnverifiableCoverage",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.StoredDiscoveryValidationIntegrationTests.RunFromStoredDataAsync_LowercaseConfiguredIdentityMatchesNormalizedSqliteSymbols",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.StoredDiscoveryValidationIntegrationTests.RunFromStoredDataAsync_MapsInvalidRequestToBadRequest",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.StoredDiscoveryValidationIntegrationTests.RunFromStoredDataAsync_ReadsSqliteInputsAndPersistsReproducibleValidation",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.StoredDiscoveryValidationIntegrationTests.RunFromStoredDataAsync_RejectsUnverifiableCoverageUnlessExplicitlyAllowed",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.StoredMarketRevisionSelectionTests.Select_ProviderOverlapAndLaterCorrection_PreservesDeclaredSourcePriority",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TradingBackendTests.AcknowledgeAsync_FailingBatch_RollsBackAndRetryIsIdempotent",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TradingBackendTests.CheckHealthAsync_UnavailableSelectedStore_IsUnhealthy",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TradingBackendTests.InitializeAsync_SelectedBackend_OrdersDispatchAndReadinessShareOwner",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TradingStatePersistenceIntegrationTests.PositionStateStore_PersistsChronologicalTransitionsAndRejectsStaleWrites",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TradingStatePersistenceIntegrationTests.StrategyConfigurationStore_RejectsInvalidIdsAndNonfiniteOrOverallocatedWeights",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TradingStatePersistenceIntegrationTests.StrategyConfigurationStore_RoundTripsUpdatesAndListsPersistedSettings",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TrainingDatasetApiWorkflowTests.Controllers_InvalidDatasetAndSelection_ReturnErrorsWithoutFallback",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TrainingDatasetApiWorkflowTests.Controllers_TrainReloadPredictDataset_KeepSchemaAndDatasetManifest",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TrainingDatasetPersistenceTests.GetAsync_TamperingAndRelationalMutation_RejectsUnreliableEvidence",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TrainingDatasetPersistenceTests.SaveAsync_DirectAppendAfterSnapshotCompletion_RejectsProjectionMutation(\"feature\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TrainingDatasetPersistenceTests.SaveAsync_DirectAppendAfterSnapshotCompletion_RejectsProjectionMutation(\"label\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TrainingDatasetPersistenceTests.SaveAsync_FailedLabelInsert_RollsBackWholeSnapshot",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TrainingDatasetPersistenceTests.SaveAsync_ReplayRestartAndMultipleHorizons_PreservesSeparateFeaturesAndLabels",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TrainingDatasetPersistenceTests.SaveAsync_ReusedImmutableIdentity_RejectsConflictsWithoutPartialWrites(\"dataset\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TrainingDatasetPersistenceTests.SaveAsync_ReusedImmutableIdentity_RejectsConflictsWithoutPartialWrites(\"schema\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TrainingDatasetPersistenceTests.SaveAsync_ReusedImmutableIdentity_RejectsConflictsWithoutPartialWrites(\"label\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TrainingDatasetPersistenceTests.SaveAsync_UnknownInstrumentAndCancelledWrite_RollBackDefinitionsAndDataset",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TrainingEvidenceLineageTests.Controller_ChronologicalValidatedDatasetTraining_RetainsExactEvidenceManifest",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TrainingEvidenceLineageTests.InitializeAsync_ExistingVersionOneDataset_PreservesHashesAndIdempotentReplay",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TrainingEvidenceLineageTests.SaveAsync_StrictReferencesReplayAndLegacyCompatibility_PreservesImmutableLineage",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TrainingEvidenceLineageTests.SaveAsync_UnregisteredOrAlteredValidation_RejectsDataset(\"missing\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.TrainingEvidenceLineageTests.SaveAsync_UnregisteredOrAlteredValidation_RejectsDataset(\"forged\")",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.VerifiedInputSnapshotTests.FreezeAsync_ExactNativeNewsVersion_SealsReplayAndRejectsChangedUnknownOrMisdatedInputs",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.VerifiedNewsAgentTests.RunAsync_VerifiedFullDocument_CachesEvidenceAndKeepsFailedCallSpent(False,False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.VerifiedNewsAgentTests.RunAsync_VerifiedFullDocument_CachesEvidenceAndKeepsFailedCallSpent(True,False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.VerifiedNewsAgentTests.RunAsync_VerifiedFullDocument_CachesEvidenceAndKeepsFailedCallSpent(False,True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.VerifiedRiskAgentTests.RunAsync_ExactFrozenPrices_PersistsReproducibleResultsAndFeaturesAcrossRestart(False)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.VerifiedRiskAgentTests.RunAsync_ExactFrozenPrices_PersistsReproducibleResultsAndFeaturesAcrossRestart(True)",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.IntegrationTests.VerifiedRiskAgentTests.SaveAsync_RiskFeatureIdentity_RejectsChangedFeatures",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.UnitTests.SqliteHistoricalStoreTests.AnalogsAsync_FiltersCategoryAvailabilityAndMissingContexts",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.UnitTests.SqliteHistoricalStoreTests.BarsAsync_UpsertsPricesAndAppliesExclusiveAsOfFiltering",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.UnitTests.SqliteHistoricalStoreTests.EventsAsync_UsesStrictFirstKnownCutoffAndEventUpserts",
+      "Result": "Passed"
+    },
+    {
+      "Name": "AlgoTrader.UnitTests.SqliteHistoricalStoreTests.UpsertBarsAsync_InvalidPrice_RollsBackTheWholeBatch",
+      "Result": "Passed"
+    }
+  ]
+}

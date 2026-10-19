@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.Tests.DataCertification.dll" fullname="/tmp/algotrader-nunit-runner/bin/Release/net8.0/AlgoTrader.Tests.DataCertification.dll" testcasecount="131" result="Failed" start-time="2026-10-18T17:34:52.5437040Z" end-time="2026-10-18T17:34:53.4559319Z" duration="0.912193" total="1" passed="0" failed="1" inconclusive="0" skipped="0" warnings="0" asserts="1" random-seed="507466715">
+  <command-line><![CDATA[/tmp/algotrader-nunit-runner/bin/Release/net8.0/Runner.dll certification --workers=0 "--where=method == RunFromStoredDataAsync_ChangedTolerance_BindsPolicyToRetainedManifestAndInputHash" --result=artifacts/data-certification/lot2-fixes/manifest-red.nunit.xml]]></command-line>
+  <filter>
+    <method>RunFromStoredDataAsync_ChangedTolerance_BindsPolicyToRetainedManifestAndInputHash</method>
+  </filter>
+  <test-suite type="Assembly" id="1166" name="AlgoTrader.Tests.DataCertification.dll" fullname="/tmp/algotrader-nunit-runner/bin/Release/net8.0/AlgoTrader.Tests.DataCertification.dll" runstate="Runnable" testcasecount="131" result="Failed" site="Child" start-time="2026-10-18T17:34:52.5437040Z" end-time="2026-10-18T17:34:53.4559319Z" duration="0.912193" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+    <environment framework-version="3.14.0.0" clr-version="8.0.32" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/b1dc752b6e9b/AlgoTrader" machine-name="21dd1c42aa31" user="root" user-domain="21dd1c42aa31" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="NumberOfTestWorkers" value="0" />
+      <setting name="WorkDirectory" value="/workspace/scratch/b1dc752b6e9b/AlgoTrader" />
+    </settings>
+    <properties>
+      <property name="_PID" value="5" />
+      <property name="_APPDOMAIN" value="Runner" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="TestSuite" id="1167" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="131" result="Failed" site="Child" start-time="2026-10-18T17:34:52.5474292Z" end-time="2026-10-18T17:34:53.4559285Z" duration="0.908499" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1168" name="Tests" fullname="AlgoTrader.Tests" runstate="Runnable" testcasecount="131" result="Failed" site="Child" start-time="2026-10-18T17:34:52.5477259Z" end-time="2026-10-18T17:34:53.4559256Z" duration="0.908200" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1169" name="DataCertification" fullname="AlgoTrader.Tests.DataCertification" runstate="Runnable" testcasecount="131" result="Failed" site="Child" start-time="2026-10-18T17:34:52.5477370Z" end-time="2026-10-18T17:34:53.4559216Z" duration="0.908185" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1170" name="Tests" fullname="AlgoTrader.Tests.DataCertification.Tests" runstate="Runnable" testcasecount="131" result="Failed" site="Child" start-time="2026-10-18T17:34:52.5477393Z" end-time="2026-10-18T17:34:53.4558903Z" duration="0.908151" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1114" name="MarketReconciliationCertificationTests" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" testcasecount="38" result="Failed" site="Child" start-time="2026-10-18T17:34:52.5477411Z" end-time="2026-10-18T17:34:53.4556308Z" duration="0.907890" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+              <properties>
+                <property name="Category" value="DataCertification" />
+                <property name="Category" value="Offline" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1161" name="RunFromStoredDataAsync_ChangedTolerance_BindsPolicyToRetainedManifestAndInputHash" fullname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.RunFromStoredDataAsync_ChangedTolerance_BindsPolicyToRetainedManifestAndInputHash" methodname="RunFromStoredDataAsync_ChangedTolerance_BindsPolicyToRetainedManifestAndInputHash" classname="AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests" runstate="Runnable" seed="1670646116" result="Failed" start-time="2026-10-18T17:34:52.5492017Z" end-time="2026-10-18T17:34:53.4535762Z" duration="0.904422" asserts="1">
+                <failure>
+                  <message><![CDATA[  Expected: not equal to "8D6EA392D783AF8C74846EA8F430E3204CD0AFFCE01875182D706EF635BDE66B"
+  But was:  "8D6EA392D783AF8C74846EA8F430E3204CD0AFFCE01875182D706EF635BDE66B"
+]]></message>
+                  <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.RunFromStoredDataAsync_ChangedTolerance_BindsPolicyToRetainedManifestAndInputHash() in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 239
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.RunFromStoredDataAsync_ChangedTolerance_BindsPolicyToRetainedManifestAndInputHash() in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 242
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+]]></stack-trace>
+                </failure>
+                <assertions>
+                  <assertion result="Failed">
+                    <message><![CDATA[  Expected: not equal to "8D6EA392D783AF8C74846EA8F430E3204CD0AFFCE01875182D706EF635BDE66B"
+  But was:  "8D6EA392D783AF8C74846EA8F430E3204CD0AFFCE01875182D706EF635BDE66B"
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.RunFromStoredDataAsync_ChangedTolerance_BindsPolicyToRetainedManifestAndInputHash() in /workspace/scratch/b1dc752b6e9b/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/MarketReconciliationCertificationTests.cs:line 239
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.Tests.DataCertification.Tests.MarketReconciliationCertificationTests.RunFromStoredDataAsync_ChangedTolerance_BindsPolicyToRetainedManifestAndInputHash()
+]]></stack-trace>
+                  </assertion>
+                </assertions>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

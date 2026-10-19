@@ -1,0 +1,157 @@
+{
+  "Scope": {
+    "From": "2016-01-01",
+    "To": "2026-10-16",
+    "UniverseId": "lot2-current-providers-2016",
+    "TemporalMode": "HistoricalReconstruction"
+  },
+  "ReleaseEligible": false,
+  "ExpectedProviderSessions": 2713,
+  "OriginalConflicts": 933,
+  "Classifications": {
+    "MissingOrAmbiguousPrimaryAuction": 77,
+    "PrimaryAuctionSupportsTwelveData": 302,
+    "DifferentClosingVenuePrints": 545,
+    "PrimaryAuctionDisagreesWithTwelveData": 9
+  },
+  "CalendarCrosschecks": [
+    {
+      "Reference": "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/nyse-2025-snapshot.json",
+      "ComparedDates": 365,
+      "DifferentDates": []
+    },
+    {
+      "Reference": "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/nyse-2026-snapshot.json",
+      "ComparedDates": 289,
+      "DifferentDates": []
+    }
+  ],
+  "Limits": [
+    "Auction prices are a distinct convention, not a blanket replacement for daily bars",
+    "Historical Nasdaq provider exchange-code normalization still requires supplier confirmation",
+    "Current metadata is not complete historical listing/lifetime proof",
+    "Provider calendar is a scoped crosscheck; original exchange authority and capture/publication qualification remain required",
+    "No adjudication approval, price replacement, or full release certificate is produced"
+  ],
+  "FullSeriesAuctionDisagreements": 113,
+  "MissingDailySessions": 0,
+  "OffCalendarAuctionRecords": 10,
+  "Symbols": [
+    {
+      "Symbol": "AAPL",
+      "OriginalConflicts": 32,
+      "Classifications": {
+        "MissingOrAmbiguousPrimaryAuction": 31,
+        "PrimaryAuctionSupportsTwelveData": 1
+      },
+      "UnambiguousPrimaryAuctions": 1333,
+      "PrimaryVenueTransitions": []
+    },
+    {
+      "Symbol": "XOM",
+      "OriginalConflicts": 5,
+      "Classifications": {
+        "MissingOrAmbiguousPrimaryAuction": 1,
+        "PrimaryAuctionSupportsTwelveData": 2,
+        "DifferentClosingVenuePrints": 2
+      },
+      "UnambiguousPrimaryAuctions": 2701,
+      "PrimaryVenueTransitions": []
+    },
+    {
+      "Symbol": "SPY",
+      "OriginalConflicts": 585,
+      "Classifications": {
+        "DifferentClosingVenuePrints": 481,
+        "PrimaryAuctionSupportsTwelveData": 104
+      },
+      "UnambiguousPrimaryAuctions": 2713,
+      "PrimaryVenueTransitions": []
+    },
+    {
+      "Symbol": "QQQ",
+      "OriginalConflicts": 17,
+      "Classifications": {
+        "MissingOrAmbiguousPrimaryAuction": 17
+      },
+      "UnambiguousPrimaryAuctions": 1329,
+      "PrimaryVenueTransitions": []
+    },
+    {
+      "Symbol": "VGK",
+      "OriginalConflicts": 71,
+      "Classifications": {
+        "PrimaryAuctionDisagreesWithTwelveData": 5,
+        "PrimaryAuctionSupportsTwelveData": 64,
+        "DifferentClosingVenuePrints": 2
+      },
+      "UnambiguousPrimaryAuctions": 2711,
+      "PrimaryVenueTransitions": []
+    },
+    {
+      "Symbol": "EWJ",
+      "OriginalConflicts": 80,
+      "Classifications": {
+        "PrimaryAuctionSupportsTwelveData": 50,
+        "DifferentClosingVenuePrints": 30
+      },
+      "UnambiguousPrimaryAuctions": 2712,
+      "PrimaryVenueTransitions": []
+    },
+    {
+      "Symbol": "EWH",
+      "OriginalConflicts": 16,
+      "Classifications": {
+        "PrimaryAuctionSupportsTwelveData": 6,
+        "DifferentClosingVenuePrints": 10
+      },
+      "UnambiguousPrimaryAuctions": 2712,
+      "PrimaryVenueTransitions": []
+    },
+    {
+      "Symbol": "SHY",
+      "OriginalConflicts": 3,
+      "Classifications": {
+        "PrimaryAuctionDisagreesWithTwelveData": 2,
+        "MissingOrAmbiguousPrimaryAuction": 1
+      },
+      "UnambiguousPrimaryAuctions": 1728,
+      "PrimaryVenueTransitions": [
+        {
+          "EffectiveFrom": "2017-08-02",
+          "Before": "ARCX",
+          "After": "XNMS",
+          "Source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2017-175"
+        }
+      ]
+    },
+    {
+      "Symbol": "TLT",
+      "OriginalConflicts": 26,
+      "Classifications": {
+        "MissingOrAmbiguousPrimaryAuction": 26
+      },
+      "UnambiguousPrimaryAuctions": 1347,
+      "PrimaryVenueTransitions": [
+        {
+          "EffectiveFrom": "2016-02-02",
+          "Before": "ARCX",
+          "After": "XNMS",
+          "Source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2016-20"
+        }
+      ]
+    },
+    {
+      "Symbol": "GLD",
+      "OriginalConflicts": 98,
+      "Classifications": {
+        "PrimaryAuctionDisagreesWithTwelveData": 2,
+        "PrimaryAuctionSupportsTwelveData": 75,
+        "DifferentClosingVenuePrints": 20,
+        "MissingOrAmbiguousPrimaryAuction": 1
+      },
+      "UnambiguousPrimaryAuctions": 2711,
+      "PrimaryVenueTransitions": []
+    }
+  ]
+}

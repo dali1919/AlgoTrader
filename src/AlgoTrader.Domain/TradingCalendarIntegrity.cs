@@ -15,6 +15,10 @@ public static class TradingCalendarIntegrity
             throw new ArgumentException("A reference calendar must explicitly describe every day in its declared window.");
         }
 
+        if (snapshot.ReferenceSources is not null)
+        {
+            ReferenceSourceIntegrity.Validate(snapshot.ReferenceSources);
+        }
         TimeZoneInfo zone;
         try
         {

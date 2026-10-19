@@ -1,0 +1,23 @@
+[
+  {
+    "File": "ewj-2016-reverse-split.html",
+    "Url": "https://www.sec.gov/Archives/edgar/data/1100663/000119312516737785/d231942d497.htm",
+    "Status": 200,
+    "CapturedAtUtc": "2026-10-19T07:38:07.111412+00:00",
+    "Sha256": "4b221626c71376390dccf996f153692f1263c8453ca510a9310bc5d68a7f6365"
+  },
+  {
+    "File": "nyse-2018-bush-closure.html",
+    "Url": "https://ir.theice.com/press/news-details/2018/New-York-Stock-Exchange-to-Honor-President-George-H-W-Bush/default.aspx",
+    "Status": 200,
+    "CapturedAtUtc": "2026-10-19T07:38:11.839633+00:00",
+    "Sha256": "14396f97fd1ba42a489d782e43a37939829cba1488a7eb6b699f70d9b5cbfd98"
+  },
+  {
+    "File": "nasdaq-2025-carter-closure.html",
+    "Url": "https://ir.nasdaq.com/news-releases/news-release-details/nasdaq-announces-closure-its-us-markets-honor-national-day-0",
+    "Status": 200,
+    "CapturedAtUtc": "2026-10-19T07:38:16.476091+00:00",
+    "Sha256": "3435cc3025a938336197e947fcb4cef991d31a40abf4306cb767151092a49fac"
+  }
+]

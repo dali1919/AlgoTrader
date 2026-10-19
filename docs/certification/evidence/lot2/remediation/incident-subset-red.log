@@ -1,0 +1,20 @@
+test_incident_subset_preserves_only_supplied_original_domains (test_sqlite_recovery.SqliteRecoveryTests.test_incident_subset_preserves_only_supplied_original_domains) ... ERROR
+
+======================================================================
+ERROR: test_incident_subset_preserves_only_supplied_original_domains (test_sqlite_recovery.SqliteRecoveryTests.test_incident_subset_preserves_only_supplied_original_domains)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/tests/test_sqlite_recovery.py", line 183, in test_incident_subset_preserves_only_supplied_original_domains
+    report = capture_incident(subset, self.root / "incident-subset", incident_id="retained-subset",
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/sqlite_recovery.py", line 190, in capture_incident
+    databases = _databases(databases)
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b1dc752b6e9b/AlgoTrader/scripts/sqlite_recovery.py", line 34, in _databases
+    raise ValueError("All four specialist domains are required; add other research/trading stores explicitly")
+ValueError: All four specialist domains are required; add other research/trading stores explicitly
+
+----------------------------------------------------------------------
+Ran 1 test in 0.018s
+
+FAILED (errors=1)

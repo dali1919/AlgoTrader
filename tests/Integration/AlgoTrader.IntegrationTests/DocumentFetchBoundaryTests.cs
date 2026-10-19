@@ -70,3 +70,4 @@ public sealed class DocumentFetchBoundaryTests
             Task.FromResult(callback(request));
     }
 }
+

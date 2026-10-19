@@ -1,0 +1,55 @@
+{
+  "Scope": "Retained PR28 actual damaged database bytes; forensic preservation only, not operational recovery qualification",
+  "ArchiveName": "AlgoTrader_QA_PR28_Preuves_2026-10-16.zip",
+  "ArchiveSha256": "36117fa828d677ef2355cab9242532c54e9350591bfbff58b477634fb934831d",
+  "ManifestSha256": "480f5e647e451ffafedce5a2f45a25f6d5543686c4b86fe9f7d7f9eae4c074fd",
+  "Originals": {
+    "Macro": {
+      "ArchiveMember": "corrupted-stores/macro.db",
+      "Bytes": 9687040,
+      "Sha256": "402d776ad58e9f9d8da1d5177b4691b717839717da6b7221cbe8cb75faed4344"
+    },
+    "News": {
+      "ArchiveMember": "corrupted-stores/archives/news.db",
+      "Bytes": 124469248,
+      "Sha256": "42d894a2d1118589cfe6fcc9221d95d2720af63ee73c4279b4995b6f22f7389b"
+    },
+    "Risk": {
+      "ArchiveMember": "corrupted-stores/stress-maximum-universe-500/risk.db",
+      "Bytes": 74444800,
+      "Sha256": "ccb3f80a70ae810a72ab9ac97d1d7e76ec3336427656ae990e0a31dbfb95ad00"
+    }
+  },
+  "IntegrityResults": {
+    "Macro": {
+      "Integrity": "Failed",
+      "Error": "database disk image is malformed"
+    },
+    "News": {
+      "Integrity": "Failed",
+      "Error": "database disk image is malformed"
+    },
+    "Risk": {
+      "Integrity": "Failed",
+      "Error": "database disk image is malformed"
+    }
+  },
+  "OriginalsUnchanged": true,
+  "RootCause": "Unresolved",
+  "RepairPerformed": false,
+  "ReleaseEligible": false,
+  "MissingEvidence": [
+    "Original incident sidecars not delivered in retained archive; absence at incident time is not established",
+    "Independent original host and storage health logs",
+    "Complete deployed database/content inventory and approved production recovery budgets"
+  ],
+  "SourceSha256": "c94926347b5d31fee69996579acc9ac954ebfaa39a82438ad2e6d5a2d6ad4d0e",
+  "ProductionStartupCasesPassed": 3,
+  "ProductionStartupOriginalsUnchanged": true,
+  "ProductionStartupCreatedOtherStores": false,
+  "EvidenceSourceHashes": {
+    "docs/certification/evidence/lot2/remediation/RetainedIncidentValidation.cs.txt": "796e7caf8296a94085cd1672dc51ab851d18053529ce8fa30536592df90c1b50",
+    "docs/certification/evidence/lot2/remediation/retained-incident-audit.py.txt": "fcbd6035dfb6653111cea37fbcf7b04c0edef3e25540d07438fbdfe35747dc55",
+    "src/AlgoTrader.Persistence.Sqlite/SqliteSpecialistPersistenceProvider.cs": "f15279650761696764c9e49ba597f0b5d116019a3dac016d270ff728f90be3c7"
+  }
+}

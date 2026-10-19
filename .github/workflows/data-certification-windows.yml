@@ -1,0 +1,78 @@
+name: Windows data certification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-certification:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - name: Preserve committed evidence bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install IANA time zone data required by Python on Windows
+        run: python -m pip install -r scripts/requirements-certification.txt
+      - name: Make the recovery CLI interpreter available to .NET tests
+        shell: pwsh
+        run: |
+          $python = (Get-Command python).Source
+          $python3 = Join-Path (Split-Path $python) 'python3.exe'
+          if (-not (Test-Path $python3)) { Copy-Item $python $python3 }
+          python3 --version
+      - name: Record actual Windows runtime
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force TestResults/Windows | Out-Null
+          dotnet --info | Out-File TestResults/Windows/dotnet-info.txt
+          Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, OSArchitecture | ConvertTo-Json | Out-File TestResults/Windows/operating-system.json
+          Get-Volume | Select-Object DriveLetter, FileSystem, HealthStatus | ConvertTo-Json | Out-File TestResults/Windows/volumes.json
+      - name: Generate scoped provider configuration offline
+        run: python scripts/configure-lot2-providers.py --output TestResults/Lot2Providers
+      - name: Run Python verification on Windows
+        run: python -m unittest discover -s scripts/tests -v
+      - name: Restore and build certification tests
+        run: dotnet build AlgoTrader.sln --configuration Release --warnaserror
+      - name: Run production SQLite certification and restart tests on Windows
+        run: dotnet test tests/Certification/AlgoTrader.Tests.DataCertification/AlgoTrader.Tests.DataCertification.csproj --configuration Release --no-build --results-directory TestResults/Windows --logger "trx;LogFileName=DataCertification.trx"
+      - name: Qualify actual-corpus Windows reference deployment
+        shell: pwsh
+        run: |
+          $evidenceDirectory = Get-Content TestResults/ReferenceDeployment/latest.txt -Raw
+          python scripts/qualify-lot2-reference.py --directory $evidenceDirectory.Trim()
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify recovered production-schema fixture on Windows
+        run: python scripts/test-recovery-drill.py
+      - name: Verify requirement-specific qualification contracts on Windows
+        run: python scripts/test-lot2-qualification.py
+      - name: Publish Windows evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-data-certification-evidence
+          path: |
+            TestResults/Windows/**
+            TestResults/Lot2Providers/**
+            TestResults/RecoveryDrill/drill.json
+            TestResults/RecoveryReopen/reopen.json
+            TestResults/Lot2Qualification/*.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Publish full actual-corpus reference deployment evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lot2-reference-deployment-certificate
+          path: TestResults/ReferenceDeployment/**
+          if-no-files-found: error
+          retention-days: 90

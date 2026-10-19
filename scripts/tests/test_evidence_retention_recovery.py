@@ -104,3 +104,4 @@ class EvidenceRetentionRecoveryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 module.retain(root, ['reference.txt'], protection, root / 'audit.jsonl')
             self.assertTrue(reference.exists())
+

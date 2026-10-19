@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="SelectionTests.dll" fullname="/workspace/scratch/b1dc752b6e9b/AlgoTrader/artifacts/lot2-validation/SelectionTests.dll" testcasecount="5" result="Failed" start-time="2026-10-18T19:22:05.3508300Z" end-time="2026-10-18T19:22:05.3884719Z" duration="0.037607" total="5" passed="0" failed="5" inconclusive="0" skipped="0" warnings="0" asserts="4" random-seed="642921923">
+  <command-line><![CDATA[/workspace/scratch/b1dc752b6e9b/AlgoTrader/artifacts/lot2-validation/ValidationRunner.dll artifacts/lot2-validation/SelectionTests.dll --workers=0 --result=artifacts/lot2-validation/selection-red.xml]]></command-line>
+  <filter />
+  <test-suite type="Assembly" id="1007" name="SelectionTests.dll" fullname="/workspace/scratch/b1dc752b6e9b/AlgoTrader/artifacts/lot2-validation/SelectionTests.dll" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-10-18T19:22:05.3508300Z" end-time="2026-10-18T19:22:05.3884719Z" duration="0.037607" total="5" passed="0" failed="5" warnings="0" inconclusive="0" skipped="0" asserts="4">
+    <environment framework-version="3.14.0.0" clr-version="8.0.32" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/b1dc752b6e9b/AlgoTrader" machine-name="8f0ad6c5d5a6" user="root" user-domain="8f0ad6c5d5a6" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="NumberOfTestWorkers" value="0" />
+      <setting name="WorkDirectory" value="/workspace/scratch/b1dc752b6e9b/AlgoTrader" />
+    </settings>
+    <properties>
+      <property name="_PID" value="2" />
+      <property name="_APPDOMAIN" value="ValidationRunner" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="TestSuite" id="1008" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-10-18T19:22:05.3544590Z" end-time="2026-10-18T19:22:05.3884686Z" duration="0.034009" total="5" passed="0" failed="5" warnings="0" inconclusive="0" skipped="0" asserts="4">
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1009" name="Tests" fullname="AlgoTrader.Tests" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-10-18T19:22:05.3548515Z" end-time="2026-10-18T19:22:05.3884663Z" duration="0.033615" total="5" passed="0" failed="5" warnings="0" inconclusive="0" skipped="0" asserts="4">
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1010" name="DataCertification" fullname="AlgoTrader.Tests.DataCertification" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-10-18T19:22:05.3548619Z" end-time="2026-10-18T19:22:05.3884589Z" duration="0.033597" total="5" passed="0" failed="5" warnings="0" inconclusive="0" skipped="0" asserts="4">
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1011" name="Tests" fullname="AlgoTrader.Tests.DataCertification.Tests" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-10-18T19:22:05.3548646Z" end-time="2026-10-18T19:22:05.3884558Z" duration="0.033591" total="5" passed="0" failed="5" warnings="0" inconclusive="0" skipped="0" asserts="4">
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1000" name="HistoricalCatalogSelectionCertificationTests" fullname="AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests" classname="AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-10-18T19:22:05.3548676Z" end-time="2026-10-18T19:22:05.3884274Z" duration="0.033560" total="5" passed="0" failed="5" warnings="0" inconclusive="0" skipped="0" asserts="4">
+              <properties>
+                <property name="Category" value="DataCertification" />
+                <property name="Category" value="Offline" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1006" name="Select_RemovedHistoricalMemberAndReusedTicker_ResolvesPastIssuerRatherThanCurrentConfiguration" fullname="AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select_RemovedHistoricalMemberAndReusedTicker_ResolvesPastIssuerRatherThanCurrentConfiguration" methodname="Select_RemovedHistoricalMemberAndReusedTicker_ResolvesPastIssuerRatherThanCurrentConfiguration" classname="AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests" runstate="Runnable" seed="1881394147" result="Failed" start-time="2026-10-18T19:22:05.3566408Z" end-time="2026-10-18T19:22:05.3783602Z" duration="0.021782" asserts="0">
+                <failure>
+                  <message><![CDATA[Stored selection must accept and enforce the dated catalog.]]></message>
+                  <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select(NativeMarketObservation[] rows, InstrumentCatalogSnapshot catalog)
+   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select_RemovedHistoricalMemberAndReusedTicker_ResolvesPastIssuerRatherThanCurrentConfiguration()
+]]></stack-trace>
+                </failure>
+                <assertions>
+                  <assertion result="Failed">
+                    <message><![CDATA[Stored selection must accept and enforce the dated catalog.]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select(NativeMarketObservation[] rows, InstrumentCatalogSnapshot catalog)
+   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select_RemovedHistoricalMemberAndReusedTicker_ResolvesPastIssuerRatherThanCurrentConfiguration()
+]]></stack-trace>
+                  </assertion>
+                </assertions>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1005" name="Select_StoredIdentityDisagreesWithDatedCatalog_Rejects" fullname="AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects" classname="AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-10-18T19:22:05.3797132Z" end-time="2026-10-18T19:22:05.3881294Z" duration="0.008416" total="4" passed="0" failed="4" warnings="0" inconclusive="0" skipped="0" asserts="4">
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1001" name="Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(&quot;membership&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(&quot;membership&quot;)" methodname="Select_StoredIdentityDisagreesWithDatedCatalog_Rejects" classname="AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests" runstate="Runnable" seed="1074750952" result="Failed" start-time="2026-10-18T19:22:05.3798862Z" end-time="2026-10-18T19:22:05.3849193Z" duration="0.005033" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  <NUnit.Framework.AssertionException: Stored selection must accept and enforce the dated catalog.
+   at NUnit.Framework.Assert.ReportFailure(String message)
+   at NUnit.Framework.Assert.Fail(String message, Object[] args)
+   at NUnit.Framework.Assert.Fail(String message)
+   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select(NativeMarketObservation[] rows, InstrumentCatalogSnapshot catalog)
+   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.<>c__DisplayClass0_0.<Select_StoredIdentityDisagreesWithDatedCatalog_Rejects>b__0()
+   at NUnit.Framework.Assert.Throws(IResolveConstraint expression, TestDelegate code, String message, Object[] args)>
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(String defect)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  <NUnit.Framework.AssertionException: Stored selection must accept and enforce the dated catalog.
+   at NUnit.Framework.Assert.ReportFailure(String message)
+   at NUnit.Framework.Assert.Fail(String message, Object[] args)
+   at NUnit.Framework.Assert.Fail(String message)
+   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select(NativeMarketObservation[] rows, InstrumentCatalogSnapshot catalog)
+   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.<>c__DisplayClass0_0.<Select_StoredIdentityDisagreesWithDatedCatalog_Rejects>b__0()
+   at NUnit.Framework.Assert.Throws(IResolveConstraint expression, TestDelegate code, String message, Object[] args)>
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(String defect)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1002" name="Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(&quot;instrument&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(&quot;instrument&quot;)" methodname="Select_StoredIdentityDisagreesWithDatedCatalog_Rejects" classname="AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests" runstate="Runnable" seed="1549622615" result="Failed" start-time="2026-10-18T19:22:05.3849620Z" end-time="2026-10-18T19:22:05.3864921Z" duration="0.001530" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  <NUnit.Framework.AssertionException: Stored selection must accept and enforce the dated catalog.
+   at NUnit.Framework.Assert.ReportFailure(String message)
+   at NUnit.Framework.Assert.Fail(String message, Object[] args)
+   at NUnit.Framework.Assert.Fail(String message)
+   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select(NativeMarketObservation[] rows, InstrumentCatalogSnapshot catalog)
+   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.<>c__DisplayClass0_0.<Select_StoredIdentityDisagreesWithDatedCatalog_Rejects>b__0()
+   at NUnit.Framework.Assert.Throws(IResolveConstraint expression, TestDelegate code, String message, Object[] args)>
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(String defect)
+   at InvokeStub_HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  <NUnit.Framework.AssertionException: Stored selection must accept and enforce the dated catalog.
+   at NUnit.Framework.Assert.ReportFailure(String message)
+   at NUnit.Framework.Assert.Fail(String message, Object[] args)
+   at NUnit.Framework.Assert.Fail(String message)
+   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select(NativeMarketObservation[] rows, InstrumentCatalogSnapshot catalog)
+   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.<>c__DisplayClass0_0.<Select_StoredIdentityDisagreesWithDatedCatalog_Rejects>b__0()
+   at NUnit.Framework.Assert.Throws(IResolveConstraint expression, TestDelegate code, String message, Object[] args)>
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(String defect)
+   at InvokeStub_HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1003" name="Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(&quot;provider-symbol&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(&quot;provider-symbol&quot;)" methodname="Select_StoredIdentityDisagreesWithDatedCatalog_Rejects" classname="AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests" runstate="Runnable" seed="843044917" result="Failed" start-time="2026-10-18T19:22:05.3865168Z" end-time="2026-10-18T19:22:05.3870471Z" duration="0.000530" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  <NUnit.Framework.AssertionException: Stored selection must accept and enforce the dated catalog.
+   at NUnit.Framework.Assert.ReportFailure(String message)
+   at NUnit.Framework.Assert.Fail(String message, Object[] args)
+   at NUnit.Framework.Assert.Fail(String message)
+   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select(NativeMarketObservation[] rows, InstrumentCatalogSnapshot catalog)
+   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.<>c__DisplayClass0_0.<Select_StoredIdentityDisagreesWithDatedCatalog_Rejects>b__0()
+   at NUnit.Framework.Assert.Throws(IResolveConstraint expression, TestDelegate code, String message, Object[] args)>
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(String defect)
+   at InvokeStub_HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  <NUnit.Framework.AssertionException: Stored selection must accept and enforce the dated catalog.
+   at NUnit.Framework.Assert.ReportFailure(String message)
+   at NUnit.Framework.Assert.Fail(String message, Object[] args)
+   at NUnit.Framework.Assert.Fail(String message)
+   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select(NativeMarketObservation[] rows, InstrumentCatalogSnapshot catalog)
+   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.<>c__DisplayClass0_0.<Select_StoredIdentityDisagreesWithDatedCatalog_Rejects>b__0()
+   at NUnit.Framework.Assert.Throws(IResolveConstraint expression, TestDelegate code, String message, Object[] args)>
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(String defect)
+   at InvokeStub_HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1004" name="Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(&quot;catalog&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(&quot;catalog&quot;)" methodname="Select_StoredIdentityDisagreesWithDatedCatalog_Rejects" classname="AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests" runstate="Runnable" seed="1692165561" result="Failed" start-time="2026-10-18T19:22:05.3870757Z" end-time="2026-10-18T19:22:05.3875454Z" duration="0.000470" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  <NUnit.Framework.AssertionException: Stored selection must accept and enforce the dated catalog.
+   at NUnit.Framework.Assert.ReportFailure(String message)
+   at NUnit.Framework.Assert.Fail(String message, Object[] args)
+   at NUnit.Framework.Assert.Fail(String message)
+   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select(NativeMarketObservation[] rows, InstrumentCatalogSnapshot catalog)
+   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.<>c__DisplayClass0_0.<Select_StoredIdentityDisagreesWithDatedCatalog_Rejects>b__0()
+   at NUnit.Framework.Assert.Throws(IResolveConstraint expression, TestDelegate code, String message, Object[] args)>
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(String defect)
+   at InvokeStub_HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(Object, Span`1)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: <System.IO.InvalidDataException>
+  But was:  <NUnit.Framework.AssertionException: Stored selection must accept and enforce the dated catalog.
+   at NUnit.Framework.Assert.ReportFailure(String message)
+   at NUnit.Framework.Assert.Fail(String message, Object[] args)
+   at NUnit.Framework.Assert.Fail(String message)
+   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select(NativeMarketObservation[] rows, InstrumentCatalogSnapshot catalog)
+   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.<>c__DisplayClass0_0.<Select_StoredIdentityDisagreesWithDatedCatalog_Rejects>b__0()
+   at NUnit.Framework.Assert.Throws(IResolveConstraint expression, TestDelegate code, String message, Object[] args)>
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(String defect)
+   at InvokeStub_HistoricalCatalogSelectionCertificationTests.Select_StoredIdentityDisagreesWithDatedCatalog_Rejects(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

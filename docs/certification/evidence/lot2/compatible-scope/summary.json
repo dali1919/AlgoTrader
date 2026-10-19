@@ -1,0 +1,350 @@
+{
+  "Scope": "Live availability sample 2016-01-04 through 2016-01-08; not full-window certification",
+  "CapturedAtUtc": "2026-10-18T21:25:20.746400+00:00",
+  "Symbols": [
+    "AAPL",
+    "XOM",
+    "SPY",
+    "QQQ",
+    "VGK",
+    "EWJ",
+    "EWH",
+    "SHY",
+    "TLT",
+    "GLD"
+  ],
+  "Results": [
+    {
+      "Provider": "TwelveData",
+      "Symbol": "AAPL",
+      "HttpStatus": 200,
+      "ProviderCode": null,
+      "Rows": 4,
+      "Dates": [
+        "2016-01-07",
+        "2016-01-06",
+        "2016-01-05",
+        "2016-01-04"
+      ],
+      "Accepted": true,
+      "Message": null,
+      "CaptureSha256": "cf0931351113a21c14ff909a3906c7cfc296235cbbb5fec027eee195794d93c0"
+    },
+    {
+      "Provider": "TwelveData",
+      "Symbol": "XOM",
+      "HttpStatus": 200,
+      "ProviderCode": null,
+      "Rows": 4,
+      "Dates": [
+        "2016-01-07",
+        "2016-01-06",
+        "2016-01-05",
+        "2016-01-04"
+      ],
+      "Accepted": true,
+      "Message": null,
+      "CaptureSha256": "cf0931351113a21c14ff909a3906c7cfc296235cbbb5fec027eee195794d93c0"
+    },
+    {
+      "Provider": "TwelveData",
+      "Symbol": "SPY",
+      "HttpStatus": 200,
+      "ProviderCode": null,
+      "Rows": 4,
+      "Dates": [
+        "2016-01-07",
+        "2016-01-06",
+        "2016-01-05",
+        "2016-01-04"
+      ],
+      "Accepted": true,
+      "Message": null,
+      "CaptureSha256": "cf0931351113a21c14ff909a3906c7cfc296235cbbb5fec027eee195794d93c0"
+    },
+    {
+      "Provider": "TwelveData",
+      "Symbol": "QQQ",
+      "HttpStatus": 200,
+      "ProviderCode": null,
+      "Rows": 4,
+      "Dates": [
+        "2016-01-07",
+        "2016-01-06",
+        "2016-01-05",
+        "2016-01-04"
+      ],
+      "Accepted": true,
+      "Message": null,
+      "CaptureSha256": "cf0931351113a21c14ff909a3906c7cfc296235cbbb5fec027eee195794d93c0"
+    },
+    {
+      "Provider": "TwelveData",
+      "Symbol": "VGK",
+      "HttpStatus": 200,
+      "ProviderCode": null,
+      "Rows": 4,
+      "Dates": [
+        "2016-01-07",
+        "2016-01-06",
+        "2016-01-05",
+        "2016-01-04"
+      ],
+      "Accepted": true,
+      "Message": null,
+      "CaptureSha256": "cf0931351113a21c14ff909a3906c7cfc296235cbbb5fec027eee195794d93c0"
+    },
+    {
+      "Provider": "TwelveData",
+      "Symbol": "EWJ",
+      "HttpStatus": 200,
+      "ProviderCode": null,
+      "Rows": 4,
+      "Dates": [
+        "2016-01-07",
+        "2016-01-06",
+        "2016-01-05",
+        "2016-01-04"
+      ],
+      "Accepted": true,
+      "Message": null,
+      "CaptureSha256": "cf0931351113a21c14ff909a3906c7cfc296235cbbb5fec027eee195794d93c0"
+    },
+    {
+      "Provider": "TwelveData",
+      "Symbol": "EWH",
+      "HttpStatus": 200,
+      "ProviderCode": null,
+      "Rows": 4,
+      "Dates": [
+        "2016-01-07",
+        "2016-01-06",
+        "2016-01-05",
+        "2016-01-04"
+      ],
+      "Accepted": true,
+      "Message": null,
+      "CaptureSha256": "cf0931351113a21c14ff909a3906c7cfc296235cbbb5fec027eee195794d93c0"
+    },
+    {
+      "Provider": "TwelveData",
+      "Symbol": "SHY",
+      "HttpStatus": 200,
+      "ProviderCode": null,
+      "Rows": 4,
+      "Dates": [
+        "2016-01-07",
+        "2016-01-06",
+        "2016-01-05",
+        "2016-01-04"
+      ],
+      "Accepted": true,
+      "Message": null,
+      "CaptureSha256": "cf0931351113a21c14ff909a3906c7cfc296235cbbb5fec027eee195794d93c0"
+    },
+    {
+      "Provider": "TwelveData",
+      "Symbol": "TLT",
+      "HttpStatus": 200,
+      "ProviderCode": null,
+      "Rows": 4,
+      "Dates": [
+        "2016-01-07",
+        "2016-01-06",
+        "2016-01-05",
+        "2016-01-04"
+      ],
+      "Accepted": true,
+      "Message": null,
+      "CaptureSha256": "87bbefd9f76e67d7d78aa8f48579ee7bd280caa419f371600e6adf168c577582"
+    },
+    {
+      "Provider": "TwelveData",
+      "Symbol": "GLD",
+      "HttpStatus": 200,
+      "ProviderCode": null,
+      "Rows": 4,
+      "Dates": [
+        "2016-01-07",
+        "2016-01-06",
+        "2016-01-05",
+        "2016-01-04"
+      ],
+      "Accepted": true,
+      "Message": null,
+      "CaptureSha256": "87bbefd9f76e67d7d78aa8f48579ee7bd280caa419f371600e6adf168c577582"
+    },
+    {
+      "Provider": "Alpaca",
+      "Symbol": "AAPL",
+      "Feed": "sip",
+      "Adjustment": "raw",
+      "HttpStatus": 200,
+      "Rows": 5,
+      "Dates": [
+        "2016-01-04",
+        "2016-01-05",
+        "2016-01-06",
+        "2016-01-07",
+        "2016-01-08"
+      ],
+      "Accepted": true,
+      "CaptureSha256": "5b6fbd1f1cba03b0fe227e7d49189a48576802b9ca972587fd916b12c90b83af"
+    },
+    {
+      "Provider": "Alpaca",
+      "Symbol": "XOM",
+      "Feed": "sip",
+      "Adjustment": "raw",
+      "HttpStatus": 200,
+      "Rows": 5,
+      "Dates": [
+        "2016-01-04",
+        "2016-01-05",
+        "2016-01-06",
+        "2016-01-07",
+        "2016-01-08"
+      ],
+      "Accepted": true,
+      "CaptureSha256": "5b6fbd1f1cba03b0fe227e7d49189a48576802b9ca972587fd916b12c90b83af"
+    },
+    {
+      "Provider": "Alpaca",
+      "Symbol": "SPY",
+      "Feed": "sip",
+      "Adjustment": "raw",
+      "HttpStatus": 200,
+      "Rows": 5,
+      "Dates": [
+        "2016-01-04",
+        "2016-01-05",
+        "2016-01-06",
+        "2016-01-07",
+        "2016-01-08"
+      ],
+      "Accepted": true,
+      "CaptureSha256": "5b6fbd1f1cba03b0fe227e7d49189a48576802b9ca972587fd916b12c90b83af"
+    },
+    {
+      "Provider": "Alpaca",
+      "Symbol": "QQQ",
+      "Feed": "sip",
+      "Adjustment": "raw",
+      "HttpStatus": 200,
+      "Rows": 5,
+      "Dates": [
+        "2016-01-04",
+        "2016-01-05",
+        "2016-01-06",
+        "2016-01-07",
+        "2016-01-08"
+      ],
+      "Accepted": true,
+      "CaptureSha256": "5b6fbd1f1cba03b0fe227e7d49189a48576802b9ca972587fd916b12c90b83af"
+    },
+    {
+      "Provider": "Alpaca",
+      "Symbol": "VGK",
+      "Feed": "sip",
+      "Adjustment": "raw",
+      "HttpStatus": 200,
+      "Rows": 5,
+      "Dates": [
+        "2016-01-04",
+        "2016-01-05",
+        "2016-01-06",
+        "2016-01-07",
+        "2016-01-08"
+      ],
+      "Accepted": true,
+      "CaptureSha256": "5b6fbd1f1cba03b0fe227e7d49189a48576802b9ca972587fd916b12c90b83af"
+    },
+    {
+      "Provider": "Alpaca",
+      "Symbol": "EWJ",
+      "Feed": "sip",
+      "Adjustment": "raw",
+      "HttpStatus": 200,
+      "Rows": 5,
+      "Dates": [
+        "2016-01-04",
+        "2016-01-05",
+        "2016-01-06",
+        "2016-01-07",
+        "2016-01-08"
+      ],
+      "Accepted": true,
+      "CaptureSha256": "5b6fbd1f1cba03b0fe227e7d49189a48576802b9ca972587fd916b12c90b83af"
+    },
+    {
+      "Provider": "Alpaca",
+      "Symbol": "EWH",
+      "Feed": "sip",
+      "Adjustment": "raw",
+      "HttpStatus": 200,
+      "Rows": 5,
+      "Dates": [
+        "2016-01-04",
+        "2016-01-05",
+        "2016-01-06",
+        "2016-01-07",
+        "2016-01-08"
+      ],
+      "Accepted": true,
+      "CaptureSha256": "5b6fbd1f1cba03b0fe227e7d49189a48576802b9ca972587fd916b12c90b83af"
+    },
+    {
+      "Provider": "Alpaca",
+      "Symbol": "SHY",
+      "Feed": "sip",
+      "Adjustment": "raw",
+      "HttpStatus": 200,
+      "Rows": 5,
+      "Dates": [
+        "2016-01-04",
+        "2016-01-05",
+        "2016-01-06",
+        "2016-01-07",
+        "2016-01-08"
+      ],
+      "Accepted": true,
+      "CaptureSha256": "5b6fbd1f1cba03b0fe227e7d49189a48576802b9ca972587fd916b12c90b83af"
+    },
+    {
+      "Provider": "Alpaca",
+      "Symbol": "TLT",
+      "Feed": "sip",
+      "Adjustment": "raw",
+      "HttpStatus": 200,
+      "Rows": 5,
+      "Dates": [
+        "2016-01-04",
+        "2016-01-05",
+        "2016-01-06",
+        "2016-01-07",
+        "2016-01-08"
+      ],
+      "Accepted": true,
+      "CaptureSha256": "5b6fbd1f1cba03b0fe227e7d49189a48576802b9ca972587fd916b12c90b83af"
+    },
+    {
+      "Provider": "Alpaca",
+      "Symbol": "GLD",
+      "Feed": "sip",
+      "Adjustment": "raw",
+      "HttpStatus": 200,
+      "Rows": 5,
+      "Dates": [
+        "2016-01-04",
+        "2016-01-05",
+        "2016-01-06",
+        "2016-01-07",
+        "2016-01-08"
+      ],
+      "Accepted": true,
+      "CaptureSha256": "5b6fbd1f1cba03b0fe227e7d49189a48576802b9ca972587fd916b12c90b83af"
+    }
+  ],
+  "AllPairsAccessible": true,
+  "ReleaseEligible": false
+}

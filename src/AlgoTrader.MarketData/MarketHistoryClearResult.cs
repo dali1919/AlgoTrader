@@ -10,3 +10,4 @@ public sealed record MarketHistoryClearResult(
 
     public string RetentionImpact => "Deletes canonical market bars, native market revisions, historical market bars and provider probe state. Restore retained research inputs from a verified snapshot before reproducing dependent research. Other specialist evidence is outside this scope.";
 }
+

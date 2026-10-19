@@ -1,5 +1,12 @@
 # Market data providers
 
+## Lot 2 qualification versus normal ingestion
+
+The default eight ETF proxies and 2015 history start are configuration defaults, not the certified basket. The accepted Lot 2 scope is ten instruments (adding AAPL and XOM), 2016-01-01 through 2026-10-16, daily USD, current-vintage HistoricalReconstruction. Its explicit collector requests raw conventions; its reviewed price rule selects Twelve Data only after retained Yahoo corroboration and split-basis normalization. Alpaca consolidated close remains a separate diagnostic. Normal fallback ingestion does not automatically apply that certificate to new rows, assets or dates.
+
+Provider adjustment/feed settings are explicit and may differ between the normal workflow and certification. An adjusted value or matching adjustment intent does not prove equivalent close definitions, reinvestment economics or historical factor availability. See [qualification status](certification/README.md) and [the reference rule](certification/LOT2_YAHOO_REFERENCE_QUALIFICATION.md). Account entitlements and quotas must be checked with the provider; the campaign does not promise future free access.
+
+
 ## Provider roles
 
 | Provider | Role | Request strategy |
@@ -50,7 +57,7 @@ X-Admin-Token: <ALGOTRADER_ADMIN_TOKEN>
 
 It returns the deleted row count from `MarketBars` and `historical_bars`. The endpoint runs `DELETE FROM MarketBars;` and `DELETE FROM historical_bars;` against their respective SQLite connections. It keeps the tables, indexes, and unrelated data intact. Run bootstrap again to reimport history. `POST /api/data/sync` additionally runs the existing macro and news synchronization.
 
-The market bars are stored in the Host's industrial SQLite database (`data/algtrader-industrial.db` by default). Check `GET /api/market/bars/{symbol}` after the bootstrap. Configured IDs such as `sp500` are the local bar symbols; provider tickers such as `SPY` remain in `ProviderSymbols`.
+Canonical market writes and native Risk reads use the selected Risk store; legacy market versions are transferred additively from the industrial store with retained proofs. Platform/industrial data still have separate duties. Check `GET /api/market/bars/{symbol}` after bootstrap. Configured IDs such as `SPX` are distinct from provider tickers such as `SPY`; inspect the effective `DataHub:Assets` and dated instrument catalog.
 
 ## Default free-tier test universe
 
@@ -58,14 +65,14 @@ The default configuration uses U.S.-listed ETF proxies so the free U.S. equity f
 
 | Local ID | ETF | Exposure |
 | --- | --- | --- |
-| `sp500` | SPY | U.S. large-cap equities |
-| `nasdaq100` | QQQ | U.S. technology-heavy equities |
-| `europe` | VGK | Europe equities |
-| `nikkei225` | EWJ | Japan equities |
-| `hangseng` | EWH | Hong Kong equities |
-| `us-treasury-short-etf` | SHY | Short U.S. Treasuries |
-| `us-treasury-long-etf` | TLT | Long U.S. Treasuries |
-| `gold-etf` | GLD | Gold |
+| `SPX` | SPY | U.S. large-cap equities |
+| `NDX` | QQQ | U.S. technology-heavy equities |
+| `STOXX600` | VGK | Europe equities |
+| `NIKKEI225` | EWJ | Japan equities |
+| `HSI` | EWH | Hong Kong equities |
+| `UST_SHORT` | SHY | Short U.S. Treasuries |
+| `UST_LONG` | TLT | Long U.S. Treasuries |
+| `GOLD` | GLD | Gold |
 
 These are ETF proxies, not the cash index or direct bond/gold spot series. Their common U.S. listing also keeps the provider symbol mapping compatible across these plans.
 

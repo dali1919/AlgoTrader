@@ -17,10 +17,12 @@ def capture_sources(root):
     paths = set(contract["BoundSourcePaths"])
     for folder in ("src", "tests", "scripts"):
         for path in (root / folder).rglob("*"):
-            if path.is_file() and path.suffix in (".cs", ".csproj", ".py") and not any(
+            if path.is_file() and not any(
                     part in ("obj", "bin", "artifacts", "__pycache__") for part in path.relative_to(root).parts):
                 paths.add(path.relative_to(root).as_posix())
     paths.update(path.relative_to(root).as_posix() for path in root.glob("*.sln"))
+    for pattern in ("*.props", "*.targets", "global.json", "nuget.config", "NuGet.Config", ".github/workflows/*.yml"):
+        paths.update(path.relative_to(root).as_posix() for path in root.glob(pattern) if path.is_file())
     paths.update(("docs/certification/LOT3_SCOPE.json", "docs/certification/LOT2_REFERENCE_CERTIFICATION.json"))
     return {path: digest(root / path) for path in sorted(paths)}
 

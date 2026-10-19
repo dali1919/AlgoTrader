@@ -86,6 +86,15 @@ class Lot3QualificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Source changed"):
             MODULE.qualify(self.root, [self.receipt], baseline)
 
+    def test_test_fixture_changed_after_execution_rejected(self):
+        fixture = self.root / "tests/Catalog/fixture.json"
+        fixture.parent.mkdir(parents=True)
+        fixture.write_text('{"price":100}', encoding="utf-8")
+        baseline = MODULE.capture_sources(self.root)
+        fixture.write_text('{"price":99}', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Source changed"):
+            MODULE.qualify(self.root, [self.receipt], baseline)
+
     def test_missing_pre_execution_source_binding_rejected(self):
         with self.assertRaisesRegex(ValueError, "captured before execution"):
             MODULE.qualify(self.root, [self.receipt])

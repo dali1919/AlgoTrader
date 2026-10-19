@@ -187,6 +187,8 @@ def build_report(repository):
     history = json.loads((repository / EVIDENCE / "lot1-source-history.json").read_text())
     files.update(history["SourceArchives"])
     files.update(history["SourceArchives"].values())
+    files.update(history.get("TestArchives", {}))
+    files.update(history.get("TestArchives", {}).values())
     files.update(str(path.relative_to(repository)) for path in (repository / EVIDENCE / "remediation").glob("*") if path.is_file())
     drill = json.loads((repository / EVIDENCE / "remediation/recovery-drill.json").read_text())
     if not drill["Recovery"]["Accepted"] or any(sha256(repository / path) != expected for path, expected in drill["SourceHashes"].items()):

@@ -2,7 +2,6 @@
   "BaselineCommit": "404b79c37d588e0f3a23825a51cdb5bed71e968b",
   "AssessmentScope": "HistoricalLot1Only",
   "SourceArchives": {
-    "src/AlgoTrader.Data.Runtime/FredAlfredMacroDataProvider.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Data.Runtime/FredAlfredMacroDataProvider.cs",
     "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs",
     "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs",
     "src/AlgoTrader.Domain/InstrumentCatalog.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Domain/InstrumentCatalog.cs",
@@ -12,6 +11,13 @@
     "src/AlgoTrader.MarketData/MarketCoverageEvaluator.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.MarketData/MarketCoverageEvaluator.cs",
     "src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs",
     "src/AlgoTrader.MarketData/TwelveDataMarketHistoryProvider.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.MarketData/TwelveDataMarketHistoryProvider.cs",
-    "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs"
+    "src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.MarketData/MarketHistorySynchronizer.cs",
+    "src/AlgoTrader.Data.Endpoints/Controllers/MarketDataController.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Data.Endpoints/Controllers/MarketDataController.cs",
+    "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs",
+    "src/AlgoTrader.Data.Runtime/FredAlfredMacroDataProvider.cs": "docs/certification/evidence/lot2/baseline-src/src/AlgoTrader.Data.Runtime/FredAlfredMacroDataProvider.cs"
+  },
+  "TestArchives": {
+    "tests/Integration/AlgoTrader.IntegrationTests/DataQaHttpRegressionTests.cs": "docs/certification/evidence/lot2/baseline-src/tests/Integration/AlgoTrader.IntegrationTests/DataQaHttpRegressionTests.cs",
+    "tests/Integration/AlgoTrader.IntegrationTests/MarketHistorySynchronizerIntegrationTests.cs": "docs/certification/evidence/lot2/baseline-src/tests/Integration/AlgoTrader.IntegrationTests/MarketHistorySynchronizerIntegrationTests.cs"
   }
 }

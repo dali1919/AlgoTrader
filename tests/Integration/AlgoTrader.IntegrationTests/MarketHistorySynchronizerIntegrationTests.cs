@@ -79,13 +79,47 @@ public sealed class MarketHistorySynchronizerIntegrationTests
         Assert.That(result.NewlyAddedRows, Is.EqualTo(1));
         Assert.That(result.NewlyAddedHistoricalRows, Is.EqualTo(1));
         Assert.That(result.ProvidersUsed, Is.EqualTo(new[] { "Backup" }));
-        Assert.That(result.Errors, Has.Some.Contains("Primary: temporary outage"));
+        Assert.That(result.Errors, Has.Some.Contains("Primary: HttpRequestException"));
         Assert.That(result.Coverage!.Single().IsComplete, Is.False);
         Assert.That(result.CoverageStatus, Is.EqualTo("partial"));
         Assert.That(marketBars, Has.Count.EqualTo(1));
         Assert.That(marketBars[0].Provider, Is.EqualTo("Backup"));
         Assert.That(historicalBars, Has.Count.EqualTo(1));
         Assert.That(historicalBars[0].Provider, Is.EqualTo("Backup"));
+    }
+
+    [Test]
+    public async Task SynchronizeAsync_ProviderExceptionContainsCredentials_ExportsOnlySafeFailureMetadata()
+    {
+        // Arrange
+        const string secret = "lot4-provider-synthetic-credential";
+        await using var database = SqliteTestDatabase.Create("ProviderErrorRedaction");
+        await using (var connection = await database.OpenConnectionAsync())
+        {
+            await using var command = connection.CreateCommand();
+            command.CommandText = CreateMarketBarsTableSql;
+            await command.ExecuteNonQueryAsync();
+        }
+        var history = new SqliteHistoricalStore(database.ConnectionString);
+        await history.InitializeAsync();
+        var day = new DateOnly(2020, 1, 2);
+        var asset = new MarketDataAsset("QA", "Synthetic", "USD", "US", "ETF",
+            new Dictionary<string, string> { ["FailingProvider"] = "QA" }, "US_EQUITY", day);
+        var provider = new StubHistoryProvider("FailingProvider", _ => throw new HttpRequestException("https://provider.example?apikey=" + secret));
+        var logger = new Moq.Mock<Microsoft.Extensions.Logging.ILogger<MarketHistorySynchronizer>>();
+        var synchronizer = new MarketHistorySynchronizer(
+            new AdoMarketBarRepository(database.ConnectionString, NullLogger<AdoMarketBarRepository>.Instance),
+            history, [asset], [provider], day, logger.Object);
+
+        // Act
+        var result = await synchronizer.SynchronizeAsync(CancellationToken.None);
+
+        // Assert
+        Assert.That(string.Join(";", result.Errors), Does.Not.Contain(secret));
+        Assert.That(result.Errors, Has.Some.Contains("FailingProvider: HttpRequestException"));
+        Assert.That(string.Join(";", logger.Invocations.SelectMany(call => call.Arguments).Select(argument => argument?.ToString())), Does.Not.Contain(secret));
+        Assert.That(result.CoverageStatus, Is.Not.EqualTo("complete"));
+        Assert.That(result.NewlyAddedRows, Is.Zero);
     }
 
     [TestCase(21)]
@@ -188,4 +222,5 @@ public sealed class MarketHistorySynchronizerIntegrationTests
         }
     }
 }
+
 

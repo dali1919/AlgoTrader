@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Text.Json;
 using AlgoTrader.HostV6;
-using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
@@ -89,37 +88,56 @@ internal static class HostApplicationPipeline
 
     private static void UseExceptionHandling(WebApplication app)
     {
-        app.UseExceptionHandler(handler => handler.Run(async context =>
+        // Handle exceptions before the framework diagnostics middleware can log provider
+        // URLs, response bodies or credential-bearing exception messages verbatim.
+        app.Use(async (context, next) =>
         {
-            var exception = context.Features.Get<IExceptionHandlerFeature>()?.Error;
-            var logger = context.RequestServices
-                .GetRequiredService<ILoggerFactory>()
-                .CreateLogger("UnhandledException");
-
-            var status = exception switch
+            try
             {
-                ArgumentException => StatusCodes.Status400BadRequest,
-                AlgoTrader.Application.OperationInProgressException => StatusCodes.Status409Conflict,
-                AlgoTrader.Domain.ContentReadLimitExceededException => StatusCodes.Status413PayloadTooLarge,
-                _ => StatusCodes.Status500InternalServerError
-            };
-            logger.Log(status == StatusCodes.Status500InternalServerError ? LogLevel.Error : LogLevel.Warning,
-                exception,
-                "Unhandled request error {TraceId}",
-                context.TraceIdentifier);
-
-            context.Response.StatusCode = status;
-
-            var problem = Results.Problem(
-                title: status == 500 ? "Unexpected server error" : "Request rejected",
-                detail: status == 500 ? "See server logs with trace identifier" : exception?.Message,
-                statusCode: status,
-                extensions: new Dictionary<string, object?>
+                await next();
+            }
+            catch (OperationCanceledException) when (context.RequestAborted.IsCancellationRequested)
+            {
+                context.Abort();
+            }
+            catch (Exception exception)
+            {
+                var logger = context.RequestServices
+                    .GetRequiredService<ILoggerFactory>()
+                    .CreateLogger("UnhandledException");
+                var status = exception switch
                 {
-                    ["traceId"] = context.TraceIdentifier
-                });
+                    ArgumentException => StatusCodes.Status400BadRequest,
+                    AlgoTrader.Application.OperationInProgressException => StatusCodes.Status409Conflict,
+                    AlgoTrader.Domain.ContentReadLimitExceededException => StatusCodes.Status413PayloadTooLarge,
+                    _ => StatusCodes.Status500InternalServerError
+                };
+                logger.Log(status == StatusCodes.Status500InternalServerError ? LogLevel.Error : LogLevel.Warning,
+                    "Request rejected with {ExceptionType}; trace {TraceId}",
+                    exception.GetType().Name,
+                    context.TraceIdentifier);
 
-            await problem.ExecuteAsync(context);
-        }));
+                if (context.Response.HasStarted)
+                {
+                    // A partial response cannot safely be replaced with a second body.
+                    context.Abort();
+                    return;
+                }
+
+                context.Response.Clear();
+                var problem = Results.Problem(
+                    title: status == 500 ? "Unexpected server error" : "Request rejected",
+                    detail: status == StatusCodes.Status413PayloadTooLarge
+                        ? "Narrow the date range or requested scope and retry with the trace identifier."
+                        : "Use the trace identifier to investigate the rejected request.",
+                    statusCode: status,
+                    extensions: new Dictionary<string, object?>
+                    {
+                        ["traceId"] = context.TraceIdentifier
+                    });
+                await problem.ExecuteAsync(context);
+            }
+        });
     }
 }
+

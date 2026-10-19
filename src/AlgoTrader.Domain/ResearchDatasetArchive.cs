@@ -59,9 +59,14 @@ public static class ResearchDatasetArchive
             Require(document.RootElement.ValueKind == JsonValueKind.Object, "Retained source payload must be a JSON object.");
             sources.Add(new(reference, source.PayloadJson));
         }
-        return package with { Context = context, Catalog = catalog, Dataset = dataset,
+        return package with
+        {
+            Context = context,
+            Catalog = catalog,
+            Dataset = dataset,
             Sources = sources.OrderBy(row => row.Reference.Family, StringComparer.Ordinal)
-                .ThenBy(row => row.Reference.VersionId, StringComparer.Ordinal).ToArray() };
+                .ThenBy(row => row.Reference.VersionId, StringComparer.Ordinal).ToArray()
+        };
     }
 
     private static string Hash(string value) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value)));

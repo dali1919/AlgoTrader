@@ -1,0 +1,311 @@
+{
+  "SchemaVersion": 1,
+  "CertificateId": "Lot3-HistoricalReconstruction-TemporalSafety-v1",
+  "InheritedCertificateId": "Lot2-HistoricalReconstruction-FixedBasket-CurrentVintage-v1",
+  "InheritedScope": {
+    "From": "2016-01-01",
+    "To": "2026-10-16",
+    "TemporalMode": "HistoricalReconstruction",
+    "UniverseType": "FixedExPostResearchBasket",
+    "Symbols": [
+      "AAPL",
+      "XOM",
+      "SPY",
+      "QQQ",
+      "VGK",
+      "EWJ",
+      "EWH",
+      "SHY",
+      "TLT",
+      "GLD"
+    ],
+    "Currency": "USD",
+    "BarSize": "1d",
+    "PriceRule": "twelvedata-yahoo-vendor-eod-raw-reconstruction-v1",
+    "AdjustmentConvention": "ReinvestGrossAtEventClose-v1",
+    "FactorKnowledge": "CaptureTimeOnly",
+    "Reinvestment": "Gross cash per pre-event share reinvested at ex-session close",
+    "Fees": 0,
+    "Taxes": 0,
+    "ForeignCurrencyCashAllowed": false
+  },
+  "Qualification": "Real fixed-basket market reconstruction with mandatory offline macro/document temporal safety controls",
+  "GlobalLot3Certified": false,
+  "FullGlobalReleaseEligible": false,
+  "Requirements": [
+    {
+      "Id": "DBR-027",
+      "Requirement": "Macro release and observed capture boundaries",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-028",
+      "Requirement": "Later macro release preserves old knowledge",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-029",
+      "Requirement": "Same-release macro corrections retain identity",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-030",
+      "Requirement": "Invalid macro observations are not retained",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-031",
+      "Requirement": "FRED pagination and vintage batching completeness",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-032",
+      "Requirement": "Missing macro values do not break pagination",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-033",
+      "Requirement": "Macro unit and selection reference qualification",
+      "OriginalAssessment": "Gap",
+      "ScopedDisposition": "OutsideDeclaredCorpus",
+      "Reason": "Real macro units/frequency and revision-selection qualification is outside the market-only Lot 2 corpus; no model may infer macro qualification from this certificate."
+    },
+    {
+      "Id": "DBR-034",
+      "Requirement": "Real macro intraday availability proof",
+      "OriginalAssessment": "Gap",
+      "ScopedDisposition": "OutsideDeclaredCorpus",
+      "Reason": "No real intraday macro publication corpus is retained by Lot 2; conservative provider eligibility and strict capture guards remain tested without claiming real publication proof."
+    },
+    {
+      "Id": "DBR-035",
+      "Requirement": "Retain verified raw document bytes",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-036",
+      "Requirement": "Distinct fetches share bytes without sharing capture identity",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-037",
+      "Requirement": "Frozen document publication metadata",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-038",
+      "Requirement": "Live document availability equals capture",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-039",
+      "Requirement": "Incomplete extraction is not research evidence",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-040",
+      "Requirement": "Immutable ingestion capture and output lineage",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-041",
+      "Requirement": "Legacy evidence cannot invent historical capture",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-042",
+      "Requirement": "Snapshot text and metadata cannot be rewritten",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-043",
+      "Requirement": "Deterministic raw-to-extraction replay",
+      "OriginalAssessment": "Partial",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-044",
+      "Requirement": "Independent multilingual extraction quality",
+      "OriginalAssessment": "Gap",
+      "ScopedDisposition": "OutsideDeclaredCorpus",
+      "Reason": "Independent multilingual extraction-quality qualification needs a declared real multilingual corpus; synthetic snapshot integrity does not certify text quality."
+    },
+    {
+      "Id": "DBR-045",
+      "Requirement": "Market availability cutoff is tick-exact",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-046",
+      "Requirement": "Market observed-knowledge cutoff is tick-exact",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-047",
+      "Requirement": "Historical backfill is absent from past strict knowledge",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-048",
+      "Requirement": "Later market correction does not rewrite old cutoff",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-049",
+      "Requirement": "Macro strict mode excludes later observed backfill",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-050",
+      "Requirement": "Document corrections remain fold-local",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-051",
+      "Requirement": "Equivalent timezone offsets use the same instant",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-052",
+      "Requirement": "Market selection is permutation-stable",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-053",
+      "Requirement": "Consistent cross-domain strict cutoff propagation",
+      "OriginalAssessment": "Partial",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-054",
+      "Requirement": "Future-known labels cannot enter earlier features",
+      "OriginalAssessment": "NotRun",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-055",
+      "Requirement": "Replayed old macro vintage keeps first capture",
+      "OriginalAssessment": "VerifiedOffline",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    },
+    {
+      "Id": "DBR-056",
+      "Requirement": "Equal-time conflicting revisions fail deterministically",
+      "OriginalAssessment": "Gap",
+      "ScopedDisposition": "MandatorySafetyControl",
+      "Reason": "The original temporal safety behavior remains mandatory under historical reconstruction; passing offline controls does not qualify an unobserved real corpus."
+    }
+  ],
+  "RequiredMethods": [
+    "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.ReadVintagesAsync_PublicationAndObservationBoundaries_ApplyDeclaredTemporalMode",
+    "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.ReadVintagesAsync_LaterRevision_DoesNotRewriteEarlierKnowledge",
+    "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.ReadVintagesAsync_SameReleaseCorrectedAfterCapture_RetainsBothObservedValues",
+    "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.SaveAsync_NonFiniteObservation_RejectsWithoutRetainingVersion",
+    "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.SaveAsync_ReleaseBeforeObservation_RejectsImpossibleChronology",
+    "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetObservationsAsync_VintageLimit_DiscoversAndBatchesActualVintageDates",
+    "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetObservationsAsync_BrokenPagination_FailsInsteadOfCertifyingPartialHistory",
+    "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetObservationsAsync_MissingPaginationMetadata_RejectsUncertifiableHistory",
+    "AlgoTrader.IntegrationTests.DataQaProviderRegressionTests.GetObservationsAsync_MultiplePages_AdvancesByRawRowsIncludingMissingValues",
+    "AlgoTrader.IntegrationTests.DocumentProvenancePersistenceTests.GetCaptureAsync_ImmutableBytesAndCorruption_RejectsTamperedPayload",
+    "AlgoTrader.IntegrationTests.DocumentProvenancePersistenceTests.SaveCaptureAsync_ReplayAndIndependentFetches_DeduplicatesBytesWithoutConflatingCaptures",
+    "AlgoTrader.IntegrationTests.DocumentVersionProvenanceWorkflowTests.SynchronizeAsync_PublicationCorrection_DoesNotRewriteOldVersionMetadata",
+    "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.ReadWindowAsync_LiveCaptureBoundary_UsesCollectionInsteadOfPublication",
+    "AlgoTrader.IntegrationTests.ResearchDocumentTemporalIntegrityTests.ReadWindowAsync_IncompleteExtractionDoesNotBecomeResearchEvidence",
+    "AlgoTrader.IntegrationTests.DocumentIngestionPersistenceTests.CompleteItemAsync_QuarantineAndReplay_ProtectsImmutableJournalAndForeignKeys",
+    "AlgoTrader.IntegrationTests.DocumentProvenancePersistenceTests.InitializeAsync_LegacyVersionUpgrade_PreservesIdsAndMarksObservedMetadataWithoutInventingCaptures",
+    "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.SaveAsync_ConflictingIdentity_RejectsTextOrMetadataRewrite",
+    "AlgoTrader.IntegrationTests.DocumentProvenancePersistenceTests.CompleteAttemptAsync_FailedExtractionAndNotModified_RetainsDistinctOutcomes",
+    "AlgoTrader.IntegrationTests.DocumentIngestionWorkflowTests.ReplayAsync_InterruptedCapturedInputAfterRestart_PreservesOriginalPendingStateAndRecoversOffline",
+    "AlgoTrader.IntegrationTests.DocumentIngestionWorkflowTests.ReplayAsync_CappedArchiveAfterRestart_UsesStoredBytesAndIsIdempotent",
+    "AlgoTrader.IntegrationTests.DocumentVersionProvenanceWorkflowTests.SynchronizeAsync_ReversionAndReplay_RetainsAllSemanticVersionsAndEachFetchAttempt",
+    "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_AvailabilityBoundary_UsesInclusiveCutoff",
+    "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_KnowledgeBoundary_UsesInclusiveCaptureCutoff",
+    "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_HistoricalBackfill_IsAbsentBeforeFirstCapture",
+    "AlgoTrader.Tests.DataCertification.Tests.MarketPersistenceCertificationTests.ReadNativeObservationsAsync_HistoricalBackfill_StrictModeExcludesLateCapture",
+    "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_LaterCorrection_PreservesEarlierKnowledgeSnapshot",
+    "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.ReadWindowAsync_LaterCorrection_PreservesOriginalTextAtEarlierCutoff",
+    "AlgoTrader.Tests.DataCertification.Tests.DocumentTemporalCertificationTests.ReadWindowAsync_EquivalentOffsetCapture_UsesSameInstantAtBoundary",
+    "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.SaveAsync_EquivalentOffsetRelease_DoesNotCreateAnotherVintage",
+    "AlgoTrader.Tests.DataCertification.Tests.MarketPointInTimeCertificationTests.Select_InputPermutation_ProducesSameOrderedVersions",
+    "AlgoTrader.IntegrationTests.SelectedSnapshotVerificationTests.FreezeAsync_SelectedMacroDocument_VerifiesProofAndPersistsNewsSnapshotWithoutCopyingSource",
+    "AlgoTrader.IntegrationTests.VerifiedInputSnapshotTests.FreezeAsync_ExactNativeNewsVersion_SealsReplayAndRejectsChangedUnknownOrMisdatedInputs",
+    "AlgoTrader.IntegrationTests.MacroRevisionRecoveryAcceptanceTests.GetObservationsAsync_NewRemoteAlfredRevision_IsReconstructedOnlyWhenExplicitAndNeverBackdatesObservation",
+    "AlgoTrader.UnitTests.MacroEquitySelectionRegressionTests.Compute_ConflictingVintageAtSamePublication_ReportsAmbiguityRatherThanInventingTieBreak",
+    "AlgoTrader.UnitTests.TrainingDatasetIntegrityTests.Canonicalize_InvalidIntegrity_RejectsSnapshot",
+    "AlgoTrader.Tests.DataCertification.Tests.MacroTemporalCertificationTests.SaveAsync_ReplayAtLaterCapture_PreservesFirstObservedIdentity",
+    "AlgoTrader.Tests.DataCertification.Tests.Lot3TemporalSafetyTests.ParseObservations_SameVintageConflictingValues_RejectsBothInputOrders",
+    "AlgoTrader.Tests.DataCertification.Tests.Lot3TemporalSafetyTests.ParseObservations_IdenticalVintageReplay_PreservesSingleValue",
+    "AlgoTrader.Tests.DataCertification.Tests.Lot3TemporalSafetyTests.ParseObservations_DateOnlyVintage_UsesConservativeUtcEligibility",
+    "AlgoTrader.Tests.DataCertification.Tests.Lot3TemporalSafetyTests.Select_SameCaptureConflictingValues_RejectsBothInputOrders",
+    "AlgoTrader.Tests.DataCertification.Tests.Lot3TemporalSafetyTests.Select_SameCaptureIdenticalValues_UsesStableIdentity",
+    "AlgoTrader.Tests.DataCertification.Tests.Lot3TemporalSafetyTests.Select_ConflictingFutureCapture_DoesNotInvalidateEarlierKnowledge",
+    "AlgoTrader.Tests.DataCertification.Tests.Lot3TemporalSafetyTests.Canonicalize_FutureFeatureOrPrematureOutcome_RejectsTemporalLeakage"
+  ],
+  "BoundSourcePaths": [
+    "src/AlgoTrader.Data.Runtime/FredAlfredMacroDataProvider.cs",
+    "src/AlgoTrader.Persistence.Macro.Sqlite/SqliteMacroSourceStore.cs",
+    "src/AlgoTrader.Persistence.Macro.Sqlite/MacroSourceSql.cs",
+    "src/AlgoTrader.Macro/DeterministicMacroAgent.cs",
+    "src/AlgoTrader.Persistence.Sqlite.Common/DocumentProvenanceSql.cs",
+    "src/AlgoTrader.Persistence.Sqlite.Common/SqliteDocumentProvenanceStore.cs",
+    "src/AlgoTrader.Persistence.Sqlite.Common/DocumentIngestionSql.cs",
+    "src/AlgoTrader.Persistence.Research.Sqlite/ResearchArchive.cs",
+    "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs",
+    "src/AlgoTrader.Domain/TrainingDatasetIntegrity.cs"
+  ],
+  "ExplicitExclusions": [
+    "Full global Lot 3 and full Data Backtest-Ready certification",
+    "Historically observed availability of current market captures or adjustment factors",
+    "Qualification of real macro, multilingual document, news or extraction corpora absent from Lot 2",
+    "Predictive alpha, walk-forward model validity and live trading",
+    "Original global requirement dispositions are preserved; scoped applicability does not close their broader evidence gaps"
+  ]
+}

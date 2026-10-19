@@ -1,5 +1,7 @@
 # ⚡ QUICK WINS - ALGOTRADER (Actions Immédiates < 1 semaine)
 
+> Historical audit/planning record. For current implementation and accepted Lot 1/Lot 2 scope, use the [project README](README.md), [documentation index](docs/README.md) and [qualification status](docs/certification/README.md). Earlier scores, proposed work and test counts below are not the current release decision.
+
 ## 1. Ajout d'un Health Check Budget (30 min)
 
 **Fichier:** `src/AlgoTrader.Infrastructure/HealthChecks/BudgetHealthCheck.cs`

@@ -1,5 +1,7 @@
 # Lot 2 residual divergence analysis and native collection correction
 
+> Historical campaign record. Read [current Lot 1/Lot 2 status](README.md) first. The later retained Yahoo reference rule adjudicated all 933 raw-close differences for the declared reconstruction scope, and Windows issued the scoped reference-deployment certificate. Earlier counts, unresolved price statements and local/Windows execution limitations below are not the latest scoped verdict. The separate global qualification remains ungranted.
+
 ## Decision
 
 Financial verdict remains **NotCertified / ReleaseEligible=false**. The same ten instruments and 2016-01-01–2026-10-16 window retain 933 daily-close conflicts under the unchanged additive tolerance (0.01 + 1 bp). Numerical corroboration is now available for every case, at different evidence tiers; this does not establish interchangeable closing definitions or authorize a price correction. The configured daily providers remain Twelve Data and Alpaca, in the same priority order. Supplemental references are not additional configured providers.

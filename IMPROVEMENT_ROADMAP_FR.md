@@ -1,5 +1,7 @@
 # 🔧 PROPOSITION D'AXES D'AMÉLIORATION - ALGOTRADER
 
+> Historical audit/planning record. For current implementation and accepted Lot 1/Lot 2 scope, use the [project README](README.md), [documentation index](docs/README.md) and [qualification status](docs/certification/README.md). Earlier scores, proposed work and test counts below are not the current release decision.
+
 ## Table des Matières
 1. [Correction des Risques Critiques](#1-correction-des-risques-critiques)
 2. [Amélioration de l'Observabilité](#2-amélioration-de-lobservabilité)

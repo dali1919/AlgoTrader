@@ -1,5 +1,7 @@
 # Lot 2 supplier review package — not sent
 
+> Historical campaign record. Read [current Lot 1/Lot 2 status](README.md) first. The later retained Yahoo reference rule adjudicated all 933 raw-close differences for the declared reconstruction scope, and Windows issued the scoped reference-deployment certificate. Earlier counts, unresolved price statements and local/Windows execution limitations below are not the latest scoped verdict. The separate global qualification remains ungranted.
+
 Scope: AAPL, XOM, SPY, QQQ, VGK, EWJ, EWH, SHY, TLT, GLD; 2016-01-01–2026-10-16; USD, unadjusted daily prices. The complete case inventory is `evidence/lot2/closing-reference-investigation/price-cases.csv`; captured request parameters and SHA-256 values are in `source-receipts.json`. Credentials are deliberately omitted.
 
 ## Alpaca

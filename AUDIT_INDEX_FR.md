@@ -1,5 +1,7 @@
 # 📑 INDEX COMPLET DE L'AUDIT ALGOTRADER
 
+> Historical audit/planning record. For current implementation and accepted Lot 1/Lot 2 scope, use the [project README](README.md), [documentation index](docs/README.md) and [qualification status](docs/certification/README.md). Earlier scores, proposed work and test counts below are not the current release decision.
+
 # Current audit reference
 
 The current architecture audit is [14 October 2026](docs/ARCHITECTURE_AUDIT_2026-10-14.md). The reports indexed below describe earlier snapshots and do not supersede the current architecture, database-routing findings or validation evidence.

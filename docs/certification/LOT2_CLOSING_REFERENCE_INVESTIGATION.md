@@ -1,5 +1,7 @@
 # Lot 2 closing-reference investigation
 
+> Historical campaign record. Read [current Lot 1/Lot 2 status](README.md) first. The later retained Yahoo reference rule adjudicated all 933 raw-close differences for the declared reconstruction scope, and Windows issued the scoped reference-deployment certificate. Earlier counts, unresolved price statements and local/Windows execution limitations below are not the latest scoped verdict. The separate global qualification remains ungranted.
+
 ## Outcome
 
 The remaining software comparison defect is fixed. Full financial qualification remains blocked by provider facts and incomplete authoritative evidence. Do not report 847 corroborated observations as 847 approved price corrections.

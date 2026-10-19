@@ -1,6 +1,6 @@
 # Dependency boundaries and current Clean Architecture
 
-Reference: audited PR #20 code. [Current overview](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md) and [audit](ARCHITECTURE_AUDIT_2026-10-14.md) are the authoritative current description.
+[Current overview](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md) describes implemented boundaries, including the selected-provider follow-ups below. The [dated audit](ARCHITECTURE_AUDIT_2026-10-14.md) is historical. [Certification status](certification/README.md) defines the separately accepted Lot 1/Lot 2 scope.
 
 ## Enforced boundaries
 

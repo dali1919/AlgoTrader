@@ -1,5 +1,7 @@
 # Recherche reproductible et limites de validation
 
+> Accepted data scope: [Lot 1/Lot 2 status](certification/README.md). Lot 2 already supports retrospective R&D on the fixed ten-instrument current-vintage basket. It does not certify full macro/news corpora, historically observed factors or predictive backtests. Reuse the accepted market proofs; qualify the additional Phase B inputs and availability separately.
+
 Update (14 October 2026): stored discovery now freezes immutable market revisions and defaults to StrictObservedAsOf for market inputs. Later-ingested backfills require explicit HistoricalReconstruction; IDs/hashes, known-by bounds and provider policy are retained in the input snapshot. See [ADR 0008](adr/0008-risk-market-routing-and-revision-aware-research.md). These market guarantees do not certify every legacy document/calendar path as strict observed-as-of; chronological folds and embargo remain insufficient on their own.
 
 ## Utilisation
@@ -38,7 +40,7 @@ Une CI verte ne valide pas un avantage de trading. Avant toute sélection de mod
 
 1. Constituer un corpus historique réel avec preuve de disponibilité et couverture suffisante ; les titres GDELT ne remplacent pas les articles archivés.
 2. Importer des vintages historiques ALFRED ou une autre source point-in-time pour les périodes précédant la collecte. Les anciennes valeurs FRED écrasées ne sont pas récupérables par ce correctif. Les vintages ne sont pas encore des variables du classifieur de découverte.
-3. Valider ajustements, dividendes, radiations, composition historique de l'univers, calendriers et conversions FX. Le backtest utilise des unités fractionnaires et les sessions communes ; il ne simule ni fiscalité, ni liquidité, ni impact dynamique, et ne liquide pas artificiellement la dernière position. `MaximumWeight` borne les nouvelles allocations, pas leur dérive ultérieure.
+3. Reuse the accepted Lot 2 adjustment/calendar evidence only within its exact fixed-basket reconstruction scope. Historical universe membership, delistings, factor availability, FX and any broader predictive scope still need their own qualification. Le backtest utilise des unités fractionnaires et les sessions communes ; il ne simule ni fiscalité, ni liquidité, ni impact dynamique, et ne liquide pas artificiellement la dernière position. `MaximumWeight` borne les nouvelles allocations, pas leur dérive ultérieure.
 4. Fixer les paramètres avant un holdout, puis effectuer un suivi prospectif. Le gel technique de la date d'entraînement n'empêche pas un opérateur de tester plusieurs configurations sur le même holdout. Un registre prospectif signé, l'export du modèle entraîné et la promotion automatique vers production ne font pas partie de cette version.
 5. Estimer l'incertitude par blocs temporels/événements et tenir compte des essais multiples. Les horizons chevauchants et actifs corrélés ne constituent pas des observations indépendantes. Aucun seuil automatique de rentabilité ou intervalle de confiance fallacieux n'est fourni.
 
@@ -48,8 +50,7 @@ Un LLM récent peut connaître l'histoire financière. Les analyses IA effectué
 
 ```bash
 git fetch origin
-git switch --track origin/codex/research-pipeline-v14
-# Si la branche existe déjà : git switch codex/research-pipeline-v14
+git switch master
 git pull --ff-only
 ```
 

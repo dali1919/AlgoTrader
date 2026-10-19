@@ -1,5 +1,7 @@
 # Lot 2 certification readiness — 2026-10-19
 
+> Current decision: [Lot 2 is certified for its declared reference scope](README.md), including the retained market corpus and actual Windows WAL recovery. The NotCertified/global operational-intake statements in this document concern the separate global gate or earlier campaign stage. They are not a blocker to using the accepted retrospective R&D scope and do not require recollecting its evidence.
+
 ## Decision and exact scope
 
 **NotCertified; ReleaseEligible=false.** The current scope is unchanged: AAPL, XOM,

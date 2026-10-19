@@ -1,5 +1,7 @@
 # Lot 2 engineering remediation
 
+> Historical campaign record. Read [current Lot 1/Lot 2 status](README.md) first. The later retained Yahoo reference rule adjudicated all 933 raw-close differences for the declared reconstruction scope, and Windows issued the scoped reference-deployment certificate. Earlier counts, unresolved price statements and local/Windows execution limitations below are not the latest scoped verdict. The separate global qualification remains ungranted.
+
 This increment enforces dated instrument/universe identity and adjustment-factor vintages in the stored-market research path, adds an independent split/dividend/FX oracle, extends NYSE references to 2025/2026, and verifies persistence restart/native source reads after controlled-corruption recovery. It also retains provider reconciliation, equal-capture safeguards and the corrected DBR-004 disposition. It does not issue a complete financial certificate.
 
 ## Price selection

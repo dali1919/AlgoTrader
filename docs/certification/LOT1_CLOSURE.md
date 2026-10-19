@@ -1,5 +1,7 @@
 # Lot 1 closure — Data Backtest-Ready certification foundation
 
+> Later qualification: [current Lot 1/Lot 2 status](README.md) records the accepted scoped Lot 2 certificate. The counts and follow-ups here remain the Lot 1 closure baseline; no global certificate or later-lot completion is implied.
+
 **Decision: Lot 1 specification/audit/evidence baseline completed. Full Data Backtest-Ready release remains NotReady.**
 
 Lot 1 establishes what must be qualified, what the code already implements, what the tests actually prove, and which follow-up work remains. It does not silently include or claim completion of the subsequent financial-reference, operational, API and reproducibility qualification campaigns.

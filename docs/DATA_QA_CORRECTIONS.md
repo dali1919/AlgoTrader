@@ -1,5 +1,7 @@
 # Data QA corrections: QA01–QA09
 
+> Qualification update (19 October 2026): [Lot 1/Lot 2 status](certification/README.md) records the later accepted fixed-basket price/return and Windows WAL reference-recovery campaign. Earlier local-run limitations and open recovery statements below describe their original execution. They do not negate that scoped certificate. The earlier corruption root cause remains unresolved; originals and global qualification limits are preserved.
+
 This increment follows the extreme-history Data validation on merged PR #26
 (`a195005dc296c9aa1248dddffb6ed740193ce50e`). It changes ingestion and API
 contracts; it does not certify universal historical coverage or profitability.

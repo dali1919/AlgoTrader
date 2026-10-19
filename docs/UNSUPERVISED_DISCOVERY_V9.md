@@ -1,5 +1,7 @@
 # v9: Discovery-first intelligence
 
+> Earlier feature-increment guide. Use the [documentation index](README.md), [current data model](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md) and [accepted Lot 1/Lot 2 status](certification/README.md) for current scope. Historical implementation/validation statements below are limited to this increment; they do not establish predictive-model qualification.
+
 Historical version guide. Current topology, validation status and limitations are maintained in [Architecture and data model](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md) and [the dated audit](ARCHITECTURE_AUDIT_2026-10-14.md).
 
 This module deliberately contains **no hard-coded historical event labels or dates**. It starts with adjusted-price time series, calculates trailing median/MAD log-return shock scores, and identifies statistically unusual moves. For each decision day, it creates a future shock label and checks which **previously published and observed** evidence features were present in the trailing window. It reports exposed and unexposed shock rates with smoothed relative risk.

@@ -1,5 +1,7 @@
 # Data certification — Lot 1 baseline
 
+> Current status: Lot 1 is complete for its foundation scope. Counts below belong to its closure baseline; they are not a consolidated current gap count after Lot 2. See [qualification status](README.md) for the accepted later campaign.
+
 The specification, source/schema/test audit and evidence-linkage work for Lot 1 are complete. The full Data Backtest-Ready certification is not granted.
 
 - Production commit: `404b79c37d588e0f3a23825a51cdb5bed71e968b`.

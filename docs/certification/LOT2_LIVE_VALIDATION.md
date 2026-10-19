@@ -1,5 +1,7 @@
 # Lot 2 local live-data validation — 2026-10-18
 
+> Historical campaign record. Read [current Lot 1/Lot 2 status](README.md) first. The later retained Yahoo reference rule adjudicated all 933 raw-close differences for the declared reconstruction scope, and Windows issued the scoped reference-deployment certificate. Earlier counts, unresolved price statements and local/Windows execution limitations below are not the latest scoped verdict. The separate global qualification remains ungranted.
+
 **Verdict: NOT CERTIFIED. ReleaseEligible: false.**
 
 The campaign executed locally on the configured ten-instrument 2016-01-01–2026-10-16 scope. Authentication/collection and the technical tests passed; financial data reconciliation did not.

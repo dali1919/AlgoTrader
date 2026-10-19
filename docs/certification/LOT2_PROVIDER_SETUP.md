@@ -1,5 +1,7 @@
 # Lot 2 provider configuration
 
+> Historical campaign record. Read [current Lot 1/Lot 2 status](README.md) first. The later retained Yahoo reference rule adjudicated all 933 raw-close differences for the declared reconstruction scope, and Windows issued the scoped reference-deployment certificate. Earlier counts, unresolved price statements and local/Windows execution limitations below are not the latest scoped verdict. The separate global qualification remains ungranted.
+
 The certification acquisition configuration is `LOT2_PROVIDERS.json`. It is consumed by `scripts/configure-lot2-providers.py`, which generates a daily acquisition plan, a ten-instrument qualification profile and a credential-free access report. It does not change the application's default eight-ETF universe or silently import provider snapshots as certified data.
 
 ## Priority by purpose

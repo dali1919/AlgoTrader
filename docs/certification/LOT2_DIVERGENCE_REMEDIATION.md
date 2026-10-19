@@ -1,5 +1,7 @@
 # Lot 2 divergence analysis and remediation
 
+> Historical campaign record. Read [current Lot 1/Lot 2 status](README.md) first. The later retained Yahoo reference rule adjudicated all 933 raw-close differences for the declared reconstruction scope, and Windows issued the scoped reference-deployment certificate. Earlier counts, unresolved price statements and local/Windows execution limitations below are not the latest scoped verdict. The separate global qualification remains ungranted.
+
 ## Decision
 
 The implementation defects are corrected; the historical data remain **NotCertified**. Keep Twelve Data primary, Alpaca independent, and Alpha Vantage supplementary weekly. Retain the ten-instrument 2016-01-01–2026-10-16 scope and original financial tolerance parameters.

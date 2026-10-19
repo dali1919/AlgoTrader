@@ -1,5 +1,12 @@
 # Historical Data Providers
 
+## Lot 2 qualification versus normal ingestion
+
+The default eight ETF proxies and 2015 history start are configuration defaults, not the certified basket. The accepted Lot 2 scope is ten instruments (adding AAPL and XOM), 2016-01-01 through 2026-10-16, daily USD, current-vintage HistoricalReconstruction. Its explicit collector requests raw conventions; its reviewed price rule selects Twelve Data only after retained Yahoo corroboration and split-basis normalization. Alpaca consolidated close remains a separate diagnostic. Normal fallback ingestion does not automatically apply that certificate to new rows, assets or dates.
+
+Provider adjustment/feed settings are explicit and may differ between the normal workflow and certification. An adjusted value or matching adjustment intent does not prove equivalent close definitions, reinvestment economics or historical factor availability. See [qualification status](certification/README.md) and [the reference rule](certification/LOT2_YAHOO_REFERENCE_QUALIFICATION.md). Account entitlements and quotas must be checked with the provider; the campaign does not promise future free access.
+
+
 ## Provider routing
 
 | Provider | Use in AlgoTrader | Quota strategy |
@@ -29,7 +36,7 @@ These are U.S.-listed ETF proxies selected for common provider coverage, not cas
 
 ## Credentials
 
-Set the values directly in the `appsettings.json` for the project you run. The Host reads `src/AlgoTrader.Host/appsettings.json`; Benchmark Test reads `src/AlgoTrader.Benchmark.Api/appsettings.json`. Both files expose the provider credential fields below. Environment variables with the same names override JSON values.
+Set credentials in the environment or an untracked local secret configuration for the executable you run. Tracked appsettings files contain empty placeholders; do not commit keys. Business APIs load shared defaults from their executable directory. Environment variables with the same names override JSON values.
 
 | Configuration key | Provider or purpose |
 | --- | --- |
@@ -41,11 +48,11 @@ Set the values directly in the `appsettings.json` for the project you run. The H
 | `OPENAI_API_KEY` | OpenAI document extraction |
 | `ALGOTRADER_ADMIN_TOKEN` | Host API access via `X-Admin-Token` |
 
-The Alpaca error `credentials are not configured` means one or both Alpaca values are blank in the effective configuration. Restart the project after editing `appsettings.json`.
+The Alpaca error `credentials are not configured` means one or both Alpaca values are blank in the effective configuration. Restart the process after changing its configuration.
 
 ## Initial local import
 
-Run the Host API and call the protected endpoint once:
+Run Data.Api (or the compatibility Host) and call the protected endpoint once:
 
 ```http
 POST /api/data/market/bootstrap

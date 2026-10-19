@@ -1,5 +1,7 @@
 # Lot 2 completion campaign — 2026-10-19
 
+> Historical campaign record. Read [current Lot 1/Lot 2 status](README.md) first. The later retained Yahoo reference rule adjudicated all 933 raw-close differences for the declared reconstruction scope, and Windows issued the scoped reference-deployment certificate. Earlier counts, unresolved price statements and local/Windows execution limitations below are not the latest scoped verdict. The separate global qualification remains ungranted.
+
 ## Executed current-corpus checks
 
 The scope remains ten instruments, 2016-01-01 through 2026-10-16,

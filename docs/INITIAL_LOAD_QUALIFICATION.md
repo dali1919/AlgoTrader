@@ -1,5 +1,7 @@
 # Initial-load qualification: BA01–BA11 and Q01–Q03
 
+> Qualification update (19 October 2026): [Lot 1/Lot 2 status](certification/README.md) records the later accepted fixed-basket price/return and Windows WAL reference-recovery campaign. Earlier local-run limitations and open recovery statements below describe their original execution. They do not negate that scoped certificate. The earlier corruption root cause remains unresolved; originals and global qualification limits are preserved.
+
 Validated on 2026-10-15 from merged PR #25, commit `e9b48e48c390148466242c5628720888691fb223`. The baseline passed 429 integration, 281 unit, 30 architecture and 22 ingestion tests. The corrective increment passes the full 446-test integration suite plus the added EWJ holiday regression, covering 18 new scenarios in total. Machine-readable results and source fingerprints are in [qualification evidence](evidence/initial-load-qualification-2026-10-15.json).
 
 ## BA acceptance matrix

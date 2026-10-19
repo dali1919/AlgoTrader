@@ -718,7 +718,8 @@ public sealed class DataProviderTests
             Assert.That(primary.CallCount, Is.EqualTo(1));
             Assert.That(fallback.CallCount, Is.EqualTo(1));
             Assert.That(result.ProvidersUsed, Is.EqualTo(new[] { "Backup" }));
-            Assert.That(result.Errors, Has.Some.Contains("Primary: temporary provider outage"));
+            Assert.That(result.Errors, Has.Some.Contains("Primary: HttpRequestException"));
+            Assert.That(result.Errors, Has.None.Contains("temporary provider outage"));
             Assert.That(result.Coverage!.Single().IsComplete, Is.False);
             Assert.That(result.CoverageStatus, Is.EqualTo("partial"));
             Assert.That(stored, Has.Count.EqualTo(1));
@@ -904,3 +905,4 @@ public sealed class DataProviderTests
         };
     }
 }
+

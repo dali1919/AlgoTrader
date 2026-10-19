@@ -66,6 +66,10 @@ public sealed class DataQaHttpRegressionTests
             Assert.That(result.GetProperty("updated").GetInt32(), Is.EqualTo(expected[index].Item2));
             Assert.That(result.GetProperty("unchanged").GetInt32(), Is.EqualTo(expected[index].Item3));
             Assert.That(result.GetProperty("affected").GetInt32(), Is.EqualTo(expected[index].Item1 + expected[index].Item2));
+            var historical = await app.Services.GetRequiredService<IHistoricalStore>().BarsAsync("QA", DateTimeOffset.MaxValue, CancellationToken.None);
+            Assert.That(historical, Has.Count.EqualTo(1), $"Historical projection after batch {index}");
+            Assert.That(historical.Single().Close, Is.EqualTo(new[] { 100d, 100d, 101d, 101d, 100d, 100d }[index]));
+            Assert.That(historical.Single().Provider, Is.EqualTo("Fixture"));
         }
         var repository = app.Services.GetRequiredService<IMarketBarRepository>();
         var revisions = await repository.ReadRevisionsAsync("QA", DateTimeOffset.UtcNow, CancellationToken.None);
@@ -188,6 +192,8 @@ public sealed class DataQaHttpRegressionTests
         {
             using var busy = await client.PostAsync("/api/data/market/bootstrap", null);
             Assert.That(busy.StatusCode, Is.EqualTo(HttpStatusCode.Conflict));
+            using var busyWrite = await client.PostAsJsonAsync("/api/market/bars/bulk", new[] { Bar(new DateTimeOffset(2020, 1, 2, 0, 0, 0, TimeSpan.Zero)) });
+            Assert.That(busyWrite.StatusCode, Is.EqualTo(HttpStatusCode.Conflict));
         }
         finally
         {
@@ -197,6 +203,142 @@ public sealed class DataQaHttpRegressionTests
         Assert.That(completed.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         using var next = await client.PostAsync("/api/data/market/bootstrap", null);
         Assert.That(next.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+    }
+
+    [Test]
+    [Property("Requirement", "DBR-089")]
+    public async Task Request_UnauthorizedMutationVariants_RejectsBeforeWritingAndAcceptsExactToken()
+    {
+        // Arrange
+        await using var database = SqliteTestDatabase.Create($"AuthorizationBoundary/{Guid.NewGuid():N}");
+        await using var app = await StartAsync(database.DatabasePath);
+        using var client = Client(app);
+        var repository = app.Services.GetRequiredService<IMarketBarRepository>();
+        var bar = Bar(new DateTimeOffset(2020, 1, 2, 0, 0, 0, TimeSpan.Zero));
+        client.DefaultRequestHeaders.Remove("X-Admin-Token");
+
+        // Act / Assert
+        foreach (var path in new[] { "/api/market/bars/bulk", "/API/market/bars/bulk", "/%61pi/market/bars/bulk" })
+        {
+            foreach (var supplied in new string?[] { null, "wrong-token", "qa-test-token,wrong-token" })
+            {
+                client.DefaultRequestHeaders.Remove("X-Admin-Token");
+                if (supplied is not null)
+                {
+                    client.DefaultRequestHeaders.Add("X-Admin-Token", supplied);
+                }
+                using var rejected = await client.PostAsJsonAsync(path, new[] { bar });
+                Assert.That(rejected.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized), $"Path {path}");
+                Assert.That(await repository.ReadAsync("QA", DateTimeOffset.MinValue, DateTimeOffset.MaxValue, 10, CancellationToken.None), Is.Empty);
+                Assert.That(await repository.ReadRevisionsAsync("QA", DateTimeOffset.MaxValue, CancellationToken.None), Is.Empty);
+            }
+        }
+        client.DefaultRequestHeaders.Remove("X-Admin-Token");
+        client.DefaultRequestHeaders.Add("X-Admin-Token", "qa-test-token");
+        using var accepted = await client.PostAsJsonAsync("/api/market/bars/bulk", new[] { bar });
+        Assert.That(accepted.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        Assert.That(await repository.ReadAsync("QA", DateTimeOffset.MinValue, DateTimeOffset.MaxValue, 10, CancellationToken.None), Has.Count.EqualTo(1));
+        Assert.That(await repository.ReadRevisionsAsync("QA", DateTimeOffset.MaxValue, CancellationToken.None), Has.Length.EqualTo(1));
+    }
+
+    [Test]
+    [Property("Requirement", "DBR-087")]
+    public async Task ClearMarketHistoryAsync_AuthorizedScope_PreservesUnrelatedSpecialistEvidenceAndReportsRetentionImpact()
+    {
+        // Arrange
+        await using var database = SqliteTestDatabase.Create($"ScopedPurge/{Guid.NewGuid():N}");
+        await using var app = await StartAsync(database.DatabasePath);
+        using var client = Client(app);
+        var options = app.Services.GetRequiredService<SpecialistDatabaseOptions>();
+        var protectedHashes = new Dictionary<PersistenceDomain, string>();
+        foreach (var domain in new[] { PersistenceDomain.Macro, PersistenceDomain.News, PersistenceDomain.Equity })
+        {
+            var provenance = new SqliteDocumentProvenanceStore(options.Connection(domain));
+            await provenance.SaveCaptureAsync(new("purge-reference-" + domain, "https://example.org/" + domain,
+                "https://example.org/" + domain, DateTimeOffset.UtcNow, 200, "text/plain", null, null,
+                System.Text.Encoding.UTF8.GetBytes("Immutable unrelated " + domain + " source"), true, null), CancellationToken.None);
+            protectedHashes[domain] = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(await File.ReadAllBytesAsync(options.Paths[domain])));
+        }
+        var repository = app.Services.GetRequiredService<IMarketBarRepository>();
+        var history = app.Services.GetRequiredService<IHistoricalStore>();
+        var bar = Bar(new DateTimeOffset(2020, 1, 2, 0, 0, 0, TimeSpan.Zero));
+        await repository.UpsertAsync([bar], CancellationToken.None);
+        await history.InsertMissingBarsAsync([new AlgoTrader.HistoricalIntelligence.HistoricalBar("QA", bar.TimestampUtc, bar.Close, bar.Provider)], CancellationToken.None);
+
+        // Act
+        using var cleared = await client.DeleteAsync("/api/data/market/history");
+        var result = await cleared.Content.ReadFromJsonAsync<JsonElement>();
+
+        // Assert
+        Assert.That(cleared.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        Assert.That(result.GetProperty("marketBarsDeleted").GetInt32(), Is.EqualTo(1));
+        Assert.That(result.GetProperty("historicalBarsDeleted").GetInt32(), Is.EqualTo(1));
+        Assert.That(result.GetProperty("scope").GetString(), Is.EqualTo("MarketHistory"));
+        Assert.That(result.GetProperty("operationId").GetString(), Is.Not.Empty);
+        Assert.That(result.GetProperty("retentionImpact").GetString(), Does.Contain("native market revisions"));
+        Assert.That(await repository.ReadRevisionsAsync("QA", DateTimeOffset.MaxValue, CancellationToken.None), Is.Empty);
+        Assert.That(await history.BarsAsync("QA", DateTimeOffset.MaxValue, CancellationToken.None), Is.Empty);
+        foreach (var (domain, expected) in protectedHashes)
+        {
+            Assert.That(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(await File.ReadAllBytesAsync(options.Paths[domain]))), Is.EqualTo(expected), domain.ToString());
+        }
+    }
+
+    [Test]
+    [Property("Requirement", "DBR-088")]
+    public async Task UpsertBarsAsync_HistoricalProjectionFails_ReportsFailureAndExactReplayRepairsProjection()
+    {
+        // Arrange
+        await using var database = SqliteTestDatabase.Create($"ProjectionFailure/{Guid.NewGuid():N}");
+        await using var app = await StartAsync(database.DatabasePath);
+        using var client = Client(app);
+        var bar = Bar(new DateTimeOffset(2020, 1, 2, 0, 0, 0, TimeSpan.Zero));
+        await using var connection = await database.OpenConnectionAsync();
+        await using var command = connection.CreateCommand();
+        command.CommandText = "CREATE TRIGGER lot4_projection_failure BEFORE INSERT ON historical_bars BEGIN SELECT RAISE(ABORT,'Injected projection failure'); END;";
+        await command.ExecuteNonQueryAsync();
+
+        // Act
+        using var failed = await client.PostAsJsonAsync("/api/market/bars/bulk", new[] { bar });
+        command.CommandText = "DROP TRIGGER lot4_projection_failure";
+        await command.ExecuteNonQueryAsync();
+        using var replayed = await client.PostAsJsonAsync("/api/market/bars/bulk", new[] { bar });
+        var result = await replayed.Content.ReadFromJsonAsync<JsonElement>();
+
+        // Assert
+        Assert.That(failed.StatusCode, Is.EqualTo(HttpStatusCode.InternalServerError));
+        Assert.That(replayed.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        Assert.That(result.GetProperty("unchanged").GetInt32(), Is.EqualTo(1));
+        Assert.That(result.GetProperty("affected").GetInt32(), Is.Zero);
+        Assert.That(await app.Services.GetRequiredService<IHistoricalStore>().BarsAsync("QA", DateTimeOffset.MaxValue, CancellationToken.None), Has.Count.EqualTo(1));
+        Assert.That(await app.Services.GetRequiredService<IMarketBarRepository>().ReadRevisionsAsync("QA", DateTimeOffset.MaxValue, CancellationToken.None), Has.Length.EqualTo(1));
+    }
+
+    [Test]
+    [Property("Requirement", "DBR-088")]
+    public async Task UpsertBarsAsync_LowerCaseSymbolAndOffsetTimestamp_NormalizesBothProjectionsIdentically()
+    {
+        // Arrange
+        await using var database = SqliteTestDatabase.Create($"ProjectionNormalization/{Guid.NewGuid():N}");
+        await using var app = await StartAsync(database.DatabasePath);
+        using var client = Client(app);
+        var bar = Bar(new DateTimeOffset(2020, 1, 2, 10, 0, 0, TimeSpan.FromHours(2))) with { Symbol = "qa", Provider = " Fixture " };
+
+        // Act
+        using var written = await client.PostAsJsonAsync("/api/market/bars/bulk", new[] { bar });
+        using var replayed = await client.PostAsJsonAsync("/api/market/bars/bulk", new[] { bar });
+        var canonical = await app.Services.GetRequiredService<IMarketBarRepository>().ReadAsync("QA", DateTimeOffset.MinValue, DateTimeOffset.MaxValue, 10, CancellationToken.None);
+        var historical = await app.Services.GetRequiredService<IHistoricalStore>().BarsAsync("QA", DateTimeOffset.MaxValue, CancellationToken.None);
+
+        // Assert
+        Assert.That(written.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        Assert.That(replayed.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        Assert.That(canonical, Has.Count.EqualTo(1));
+        Assert.That(historical, Has.Count.EqualTo(1));
+        Assert.That(historical.Single().Symbol, Is.EqualTo(canonical.Single().Symbol));
+        Assert.That(historical.Single().Timestamp.Offset, Is.EqualTo(TimeSpan.Zero));
+        Assert.That(historical.Single().Timestamp, Is.EqualTo(canonical.Single().TimestampUtc));
+        Assert.That(historical.Single().Provider, Is.EqualTo(canonical.Single().Provider));
     }
 
     private static MarketBarInput Bar(DateTimeOffset timestamp) => new("QA", timestamp, 100, 100, 100, 100, 1, "Fixture");
@@ -231,3 +373,4 @@ public sealed class DataQaHttpRegressionTests
         return client;
     }
 }
+

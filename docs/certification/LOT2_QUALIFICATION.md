@@ -104,3 +104,22 @@ complete deployed inventory, full host restart, or approved production RPO/RTO.
 Those qualifications remain open. The operational template is unapproved and the
 global certificate remains blocked. Evidence is accepted only for its exact
 reviewed scope, never for an untested instrument, venue or year.
+
+## Readiness inspection before review
+
+```sh
+python3 scripts/qualify-lot2.py /evidence/profile.json --preflight --output /evidence/preflight.json
+```
+
+Preflight reports all ten requirement outcomes and checks every declared artifact,
+including unused files, before review is available. It preserves the original
+profile and its scope/package digests. It always returns exit 2 and
+`ReleaseEligible=false`, even when comparisons pass. `ReadyForReview` means the
+mechanical evidence is complete; source authority and actual deployment still
+require review. Normal qualification retains its exact-package approval gate.
+
+DBR-018 rows must now include `CloseConvention`, with the same known value on both
+sides: `ExchangeEndOfDay`, `ConsolidatedDaily` or `PrimaryExchangeAuction`. Missing,
+unknown and differing definitions fail even at equal prices. The enum matches the
+native financial selection policy; assigning a convention is not proof of it.
+Adjusted-factor rows and operational approvals cannot be dated in the future.

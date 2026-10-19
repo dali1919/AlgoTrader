@@ -12,7 +12,8 @@ import unittest
 def main():
     repository = Path(__file__).resolve().parents[1]
     sources = ["scripts/lot2_qualification.py", "scripts/qualify-lot2.py", "scripts/test-lot2-qualification.py",
-               "scripts/tests/test_lot2_qualification.py", "docs/certification/LOT2_QUALIFICATION_PROFILE.template.json"]
+               "scripts/tests/test_lot2_qualification.py", "docs/certification/LOT2_QUALIFICATION_PROFILE.template.json",
+               "scripts/lot2_preflight.py", "scripts/tests/test_lot2_preflight.py"]
     spec = importlib.util.spec_from_file_location("qualification_tests", repository / sources[3])
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -30,13 +31,13 @@ def main():
                  "DBR-070": "test_recovery_recomputes_database_and_native_hashes_and_includes_startup_in_rto",
                  "DBR-074": "test_incident_preserves_originals_and_retains_unknown_cause_with_missing_log_reasons"}
     output.write_text(json.dumps({"Scope": "Synthetic requirement-specific qualification contracts; no operational certificate",
-        "Accepted": result.wasSuccessful() and result.testsRun == 19, "Executed": result.testsRun, "Contracts": contracts,
+        "Accepted": result.wasSuccessful() and result.testsRun == 24, "Executed": result.testsRun, "Contracts": contracts,
         "OperationalReleaseAuthorized": False,
         "SourceHashes": {path: hashlib.sha256((repository / path).read_bytes()).hexdigest() for path in sources}}, indent=2) + "\n")
     intake = repository / "TestResults/Lot2Qualification/operational-inputs.json"
     process = subprocess.run([sys.executable, str(repository / sources[1]), str(repository / sources[4]), "--output", str(intake)], capture_output=True, text=True)
     rejected = process.returncode == 1 and json.loads(intake.read_text())["ReleaseEligible"] is False
-    return 0 if result.wasSuccessful() and result.testsRun == 19 and rejected else 1
+    return 0 if result.wasSuccessful() and result.testsRun == 24 and rejected else 1
 
 
 if __name__ == "__main__":

@@ -115,7 +115,7 @@ class Lot2QualificationTests(unittest.TestCase):
     def test_prices_compare_full_exchange_sessions_and_reject_unresolved_discrepancy(self):
         self.calendar_claim()
         row = {"InstrumentId": "issuer", "Session": "2020-01-02", "Provider": "Independent", "Currency": "USD",
-               "BarSize": "1d", "Adjustment": "Raw", "Close": "100"}
+               "BarSize": "1d", "Adjustment": "Raw", "CloseConvention": "ExchangeEndOfDay", "Close": "100"}
         self.claim("DBR-018", {"Observed": self.artifact("prices-actual", [{**row, "Provider": "Observed", "Close": "100.5"}]),
             "Reference": self.artifact("prices-reference", [row], True),
             "ReviewedTolerances": {"issuer": {"AbsoluteTolerance": "0.5", "RelativeTolerance": "0", "ReviewedBy": "fixture-reviewer"}}})
@@ -255,3 +255,48 @@ class Lot2QualificationTests(unittest.TestCase):
         self.claim("DBR-007", {"Observed": self.artifact("actual", [row]), "Reference": self.artifact("compiled-reference", [row], True)})
         self.profile["Artifacts"]["compiled-reference"].update(PublishedAtUtc="2021-01-01T00:00:00Z", CapturedAtUtc="2021-01-02T00:00:00Z")
         self.assertEqual(self.result("DBR-007")["Status"], "VerifiedForScope")
+
+    def price_claim(self, observed_convention, reference_convention):
+        self.calendar_claim()
+        row = {"InstrumentId": "issuer", "Session": "2020-01-02", "Provider": "Reference", "Currency": "USD",
+               "BarSize": "1d", "Adjustment": "Raw", "Close": "100"}
+        reference, actual = dict(row), {**row, "Provider": "Observed"}
+        if observed_convention is not None:
+            actual["CloseConvention"] = observed_convention
+        if reference_convention is not None:
+            reference["CloseConvention"] = reference_convention
+        self.claim("DBR-018", {"Observed": self.artifact("prices-actual", [actual]),
+            "Reference": self.artifact("prices-reference", [reference], True),
+            "ReviewedTolerances": {"issuer": {"AbsoluteTolerance": "0.01", "RelativeTolerance": "0.0001", "ReviewedBy": "fixture-reviewer"}}})
+
+    def test_prices_reject_equal_values_with_different_closing_definitions(self):
+        self.price_claim("ExchangeEndOfDay", "ConsolidatedDaily")
+        self.assertEqual(self.result("DBR-018")["Status"], "Failed")
+
+    def test_prices_reject_missing_or_unknown_closing_definitions(self):
+        for convention in (None, "", "Unknown", "MadeUpClose"):
+            with self.subTest(convention=convention):
+                self.price_claim(convention, convention)
+                self.assertEqual(self.result("DBR-018")["Status"], "Failed")
+
+    def test_prices_accept_equal_known_closing_definitions(self):
+        for convention in ("ExchangeEndOfDay", "ConsolidatedDaily", "PrimaryExchangeAuction"):
+            with self.subTest(convention=convention):
+                self.price_claim(convention, convention)
+                self.assertEqual(self.result("DBR-018")["Status"], "VerifiedForScope")
+
+    def test_factor_vintages_reject_future_evidence_even_when_both_copies_match(self):
+        rows = [{"InstrumentId": "issuer", "VersionId": "future", "FactorVersionId": "future-factor",
+                 "PublishedAtUtc": "2099-01-01T00:00:00Z", "CapturedAtUtc": "2099-01-02T00:00:00Z", "AdjustedClose": "50"}]
+        self.claim("DBR-017", {"Versions": self.artifact("versions", rows),
+            "IndependentFactors": self.artifact("factors", rows, True), "CutoffUtc": "2020-01-02T00:00:00Z",
+            "KnownByUtc": "2020-01-02T00:00:00Z", "ExpectedEligibleVersionIds": []})
+        self.assertEqual(self.result("DBR-017")["Status"], "Failed")
+
+    def test_operational_review_cannot_be_future_dated(self):
+        from lot2_qualification import scope_hash, package_hash
+        self.profile.update(Kind="Operational")
+        self.profile["Review"] = {"ApprovedBy": "reviewer", "ApprovedAtUtc": "2099-01-01T00:00:00Z",
+                                  "ScopeSha256": scope_hash(self.profile["Scope"]), "PackageSha256": package_hash(self.profile)}
+        with self.assertRaisesRegex(ValueError, "future"):
+            qualify(self.profile, self.root)

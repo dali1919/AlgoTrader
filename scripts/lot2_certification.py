@@ -99,7 +99,7 @@ def build_report(repository):
     qualification_path = f"{EVIDENCE}/remediation/qualification-contracts.json"
     qualification = json.loads((repository / qualification_path).read_text())
     expected_controls = {"DBR-006", "DBR-007", "DBR-015", "DBR-016", "DBR-017", "DBR-018", "DBR-023", "DBR-026", "DBR-070", "DBR-074"}
-    if not qualification["Accepted"] or qualification["Executed"] != 19 or set(qualification["Contracts"]) != expected_controls or qualification["OperationalReleaseAuthorized"] is not False or any(
+    if not qualification["Accepted"] or qualification["Executed"] != 24 or set(qualification["Contracts"]) != expected_controls or qualification["OperationalReleaseAuthorized"] is not False or any(
             sha256(repository / path) != expected for path, expected in qualification["SourceHashes"].items()):
         raise ValueError("The ten qualification controls require current, passing, explicitly non-operational proof")
     files.add(qualification_path)

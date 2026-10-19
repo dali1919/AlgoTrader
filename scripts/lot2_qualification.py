@@ -43,7 +43,7 @@ class EvidencePackage:
             review = profile.get("Review") or {}
             _require(isinstance(review.get("ApprovedBy"), str) and bool(review["ApprovedBy"].strip()) and review.get("ScopeSha256") == scope_hash(self.scope)
                      and review.get("PackageSha256") == package_hash(profile), "Operational scope requires an exact reviewed scope hash")
-            _instant(review.get("ApprovedAtUtc"))
+            _require(_instant(review.get("ApprovedAtUtc")) <= datetime.now(timezone.utc), "Operational review cannot be future dated")
 
     def path(self, relative):
         path = (self.root / relative).resolve()
@@ -179,7 +179,7 @@ class EvidencePackage:
         eligible = []
         for row in rows:
             published, captured = _instant(row["PublishedAtUtc"]), _instant(row["CapturedAtUtc"])
-            _require(captured >= published and row["FactorVersionId"].strip(), "Invalid factor chronology/version")
+            _require(published <= captured <= datetime.now(timezone.utc) and row["FactorVersionId"].strip(), "Invalid or future factor chronology/version")
             _number(row["AdjustedClose"], positive=True)
             if published <= cutoff and captured <= known:
                 eligible.append(row["VersionId"])
@@ -201,6 +201,9 @@ class EvidencePackage:
         for key, expected in right.items():
             observed = left[key]; policy = tolerances[key[0]]
             _require(policy["ReviewedBy"].strip() and observed["Provider"] != expected["Provider"], "Independent providers and reviewed tolerances are required")
+            convention = observed.get("CloseConvention")
+            _require(convention in {"ConsolidatedDaily", "ExchangeEndOfDay", "PrimaryExchangeAuction"}
+                     and convention == expected.get("CloseConvention"), "Missing, unknown or incomparable closing definitions")
             _require((observed["Currency"], observed["BarSize"], observed["Adjustment"]) ==
                      (expected["Currency"], expected["BarSize"], expected["Adjustment"]), "Incomparable price conventions")
             value, actual_value = _number(expected["Close"], positive=True), _number(observed["Close"], positive=True)

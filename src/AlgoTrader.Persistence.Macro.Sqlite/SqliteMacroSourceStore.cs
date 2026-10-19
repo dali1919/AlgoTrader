@@ -97,7 +97,7 @@ public sealed class SqliteMacroSourceStore(string connectionString, TimeProvider
         }
         if (rows.Count > 100000)
         {
-            throw new ContentReadLimitExceededException("Macro source window exceeds the bounded profile.");
+            throw new ContentReadLimitExceededException("Macro source window exceeds the bounded profile; request a narrower date range or series scope.");
         }
         return rows.ToArray();
     }

@@ -1,4 +1,5 @@
 using System.Text.Json;
+using AlgoTrader.Application;
 using AlgoTrader.Application.Ports;
 using AlgoTrader.Domain;
 using AlgoTrader.HistoricalIntelligence;
@@ -583,6 +584,31 @@ public sealed class MarketHistorySynchronizer(
             CatalogId = catalog?.Id
         })));
 
+    public async Task<MarketBarWriteResult> UpsertBarsAsync(IReadOnlyList<MarketBarInput> bars, CancellationToken cancellationToken)
+    {
+        if (!await _syncGate.WaitAsync(0, cancellationToken))
+        {
+            throw new AlgoTrader.Application.OperationInProgressException("A market history synchronization or cleanup is already running.");
+        }
+
+        try
+        {
+            var result = await marketRepository.UpsertWithResultAsync(bars, cancellationToken);
+            // Separate stores cannot share a transaction. A projection failure remains
+            // an explicit failed request; exact replay repairs it without new revisions.
+            await historicalStore.UpsertBarsAsync(bars.Select(bar => new HistoricalBar(
+                bar.Symbol.ToUpperInvariant(),
+                bar.TimestampUtc.ToUniversalTime(),
+                bar.Close,
+                bar.Provider)), cancellationToken);
+            return result;
+        }
+        finally
+        {
+            _syncGate.Release();
+        }
+    }
+
     public async Task<MarketHistoryClearResult> ClearAsync(CancellationToken cancellationToken)
     {
         if (!await _syncGate.WaitAsync(0, cancellationToken))
@@ -598,7 +624,13 @@ public sealed class MarketHistorySynchronizer(
             }
             var marketBarsDeleted = await marketRepository.DeleteAllAsync(cancellationToken);
             var historicalBarsDeleted = await historicalStore.DeleteAllBarsAsync(cancellationToken);
-            return new MarketHistoryClearResult(marketBarsDeleted, historicalBarsDeleted);
+            var result = new MarketHistoryClearResult(marketBarsDeleted, historicalBarsDeleted);
+            logger.LogInformation(
+                "Market history cleanup {OperationId} deleted {MarketRows} canonical rows and {HistoricalRows} historical rows; native market revisions and probe state are included in the declared retention impact",
+                result.OperationId,
+                marketBarsDeleted,
+                historicalBarsDeleted);
+            return result;
         }
         finally
         {

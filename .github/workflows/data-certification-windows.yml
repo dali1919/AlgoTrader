@@ -42,9 +42,15 @@ jobs:
       - name: Run Python verification on Windows
         run: python -m unittest discover -s scripts/tests -v
       - name: Restore and build certification tests
-        run: dotnet build tests/Certification/AlgoTrader.Tests.DataCertification/AlgoTrader.Tests.DataCertification.csproj --configuration Release --warnaserror
+        run: dotnet build AlgoTrader.sln --configuration Release --warnaserror
       - name: Run production SQLite certification and restart tests on Windows
         run: dotnet test tests/Certification/AlgoTrader.Tests.DataCertification/AlgoTrader.Tests.DataCertification.csproj --configuration Release --no-build --results-directory TestResults/Windows --logger "trx;LogFileName=DataCertification.trx"
+      - name: Qualify actual-corpus Windows reference deployment
+        shell: pwsh
+        run: |
+          $evidenceDirectory = Get-Content TestResults/ReferenceDeployment/latest.txt -Raw
+          python scripts/qualify-lot2-reference.py --directory $evidenceDirectory.Trim()
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Verify recovered production-schema fixture on Windows
         run: python scripts/test-recovery-drill.py
       - name: Verify requirement-specific qualification contracts on Windows
@@ -62,3 +68,11 @@ jobs:
             TestResults/Lot2Qualification/*.json
           if-no-files-found: error
           retention-days: 14
+      - name: Publish full actual-corpus reference deployment evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lot2-reference-deployment-certificate
+          path: TestResults/ReferenceDeployment/**
+          if-no-files-found: error
+          retention-days: 90

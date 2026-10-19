@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/6e16c13b656e/AlgoTrader/artifacts/readiness-runner/AlgoTrader.Tests.DataCertification.dll" testcasecount="1" result="Passed" start-time="2026-10-19T08:38:44.2269376Z" end-time="2026-10-19T08:39:18.0804604Z" duration="33.853490" total="1" passed="1" failed="0" inconclusive="0" skipped="0" warnings="0" asserts="54333" random-seed="356729943">
+  <command-line><![CDATA[/workspace/scratch/6e16c13b656e/AlgoTrader/artifacts/readiness-runner/Runner.dll artifacts/readiness-runner/AlgoTrader.Tests.DataCertification.dll --test=AlgoTrader.Tests.DataCertification.Tests.ReferenceDeploymentCertificationTests --workers=0 --result=/workspace/scratch/6e16c13b656e/reference-final-deployment.nunit.xml]]></command-line>
+  <filter>
+    <test>AlgoTrader.Tests.DataCertification.Tests.ReferenceDeploymentCertificationTests</test>
+  </filter>
+  <test-suite type="Assembly" id="1002" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/6e16c13b656e/AlgoTrader/artifacts/readiness-runner/AlgoTrader.Tests.DataCertification.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-19T08:38:44.2269376Z" end-time="2026-10-19T08:39:18.0804604Z" duration="33.853490" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="54333">
+    <environment framework-version="3.14.0.0" clr-version="8.0.32" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/6e16c13b656e/AlgoTrader" machine-name="09bfb0791b18" user="root" user-domain="09bfb0791b18" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="LOAD" value="System.Collections.Generic.List`1[System.String]" />
+      <setting name="NumberOfTestWorkers" value="0" />
+      <setting name="WorkDirectory" value="/workspace/scratch/6e16c13b656e/AlgoTrader" />
+    </settings>
+    <properties>
+      <property name="_PID" value="7" />
+      <property name="_APPDOMAIN" value="Runner" />
+    </properties>
+    <test-suite type="TestSuite" id="1003" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-19T08:38:44.2315561Z" end-time="2026-10-19T08:39:18.0804570Z" duration="33.848900" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="54333">
+      <test-suite type="TestSuite" id="1004" name="Tests" fullname="AlgoTrader.Tests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-19T08:38:44.2319223Z" end-time="2026-10-19T08:39:18.0804547Z" duration="33.848532" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="54333">
+        <test-suite type="TestSuite" id="1005" name="DataCertification" fullname="AlgoTrader.Tests.DataCertification" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-19T08:38:44.2319337Z" end-time="2026-10-19T08:39:18.0804512Z" duration="33.848518" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="54333">
+          <test-suite type="TestSuite" id="1006" name="Tests" fullname="AlgoTrader.Tests.DataCertification.Tests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-19T08:38:44.2319363Z" end-time="2026-10-19T08:39:18.0804197Z" duration="33.848484" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="54333">
+            <test-suite type="TestFixture" id="1000" name="ReferenceDeploymentCertificationTests" fullname="AlgoTrader.Tests.DataCertification.Tests.ReferenceDeploymentCertificationTests" classname="AlgoTrader.Tests.DataCertification.Tests.ReferenceDeploymentCertificationTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-19T08:38:44.2319395Z" end-time="2026-10-19T08:39:18.0800034Z" duration="33.848064" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="54333">
+              <properties>
+                <property name="Category" value="ReferenceDeployment" />
+                <property name="ParallelScope" value="None" />
+              </properties>
+              <test-case id="1001" name="Restore_ActualRetainedMarketCorpus_RestartsReferenceApplicationsAndPreservesNativeInputs" fullname="AlgoTrader.Tests.DataCertification.Tests.ReferenceDeploymentCertificationTests.Restore_ActualRetainedMarketCorpus_RestartsReferenceApplicationsAndPreservesNativeInputs" methodname="Restore_ActualRetainedMarketCorpus_RestartsReferenceApplicationsAndPreservesNativeInputs" classname="AlgoTrader.Tests.DataCertification.Tests.ReferenceDeploymentCertificationTests" runstate="Runnable" seed="1156688387" result="Passed" start-time="2026-10-19T08:38:44.2337175Z" end-time="2026-10-19T08:39:18.0762771Z" duration="33.842760" asserts="54333">
+                <attachments>
+                  <attachment>
+                    <filePath>/workspace/scratch/6e16c13b656e/AlgoTrader/TestResults/ReferenceDeployment/f5183fd581b742ddbb67f64ad69c2560/native-reopen.json</filePath>
+                  </attachment>
+                </attachments>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/AlgoTrader.Tests.DataCertification.dll" testcasecount="310" result="Failed" start-time="2026-10-19T21:03:16.6161794Z" end-time="2026-10-19T21:03:17.2445141Z" duration="0.628307" total="2" passed="0" failed="2" inconclusive="0" skipped="0" warnings="0" asserts="2" random-seed="230968008">
+  <command-line><![CDATA[/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/Runner.dll artifacts/local-current/AlgoTrader.Tests.DataCertification.dll --where "class =~ SqliteConcurrencyConfigurationSupplementTests" --result=/workspace/scratch/53909dd3731a/wal-red.xml]]></command-line>
+  <filter>
+    <class re="1">SqliteConcurrencyConfigurationSupplementTests</class>
+  </filter>
+  <test-suite type="Assembly" id="1407" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/AlgoTrader.Tests.DataCertification.dll" runstate="Runnable" testcasecount="310" result="Failed" site="Child" start-time="2026-10-19T21:03:16.6161794Z" end-time="2026-10-19T21:03:17.2445141Z" duration="0.628307" total="2" passed="0" failed="2" warnings="0" inconclusive="0" skipped="0" asserts="2">
+    <environment framework-version="3.14.0.0" clr-version="8.0.28" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/53909dd3731a/AlgoTrader" machine-name="583f7d061587" user="root" user-domain="583f7d061587" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="WorkDirectory" value="/workspace/scratch/53909dd3731a/AlgoTrader" />
+      <setting name="NumberOfTestWorkers" value="8" />
+    </settings>
+    <properties>
+      <property name="_PID" value="31" />
+      <property name="_APPDOMAIN" value="Runner" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="TestSuite" id="1408" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="310" result="Failed" site="Child" start-time="2026-10-19T21:03:16.6197686Z" end-time="2026-10-19T21:03:17.2445098Z" duration="0.624741" total="2" passed="0" failed="2" warnings="0" inconclusive="0" skipped="0" asserts="2">
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1409" name="Tests" fullname="AlgoTrader.Tests" runstate="Runnable" testcasecount="310" result="Failed" site="Child" start-time="2026-10-19T21:03:16.6201060Z" end-time="2026-10-19T21:03:17.2445001Z" duration="0.624394" total="2" passed="0" failed="2" warnings="0" inconclusive="0" skipped="0" asserts="2">
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1410" name="DataCertification" fullname="AlgoTrader.Tests.DataCertification" runstate="Runnable" testcasecount="310" result="Failed" site="Child" start-time="2026-10-19T21:03:16.6201180Z" end-time="2026-10-19T21:03:17.2444970Z" duration="0.624379" total="2" passed="0" failed="2" warnings="0" inconclusive="0" skipped="0" asserts="2">
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1411" name="Tests" fullname="AlgoTrader.Tests.DataCertification.Tests" runstate="Runnable" testcasecount="310" result="Failed" site="Child" start-time="2026-10-19T21:03:16.6201225Z" end-time="2026-10-19T21:03:17.2444931Z" duration="0.624371" total="2" passed="0" failed="2" warnings="0" inconclusive="0" skipped="0" asserts="2">
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1403" name="SqliteConcurrencyConfigurationSupplementTests" fullname="AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests" classname="AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-10-19T21:03:16.6208892Z" end-time="2026-10-19T21:03:17.2444630Z" duration="0.623574" total="2" passed="0" failed="2" warnings="0" inconclusive="0" skipped="0" asserts="2">
+              <properties>
+                <property name="Category" value="DataCertification" />
+                <property name="Category" value="QuantSupplement" />
+                <property name="Category" value="Offline" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-suite type="ParameterizedMethod" id="1406" name="InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync" fullname="AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests.InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync" classname="AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-10-19T21:03:16.6224912Z" end-time="2026-10-19T21:03:17.2439629Z" duration="0.621472" total="2" passed="0" failed="2" warnings="0" inconclusive="0" skipped="0" asserts="2">
+                <properties>
+                  <property name="Requirement" value="DBR-095" />
+                </properties>
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1404" name="InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync(False)" fullname="AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests.InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync(False)" methodname="InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync" classname="AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests" runstate="Runnable" seed="1450941126" result="Failed" start-time="2026-10-19T21:03:16.6227084Z" end-time="2026-10-19T21:03:17.1436862Z" duration="0.521055" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected string length 3 but was 6. Strings differ at index 0.
+  Expected: "wal"
+  But was:  "delete"
+  -----------^
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests.InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync(Boolean specialist) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SqliteConcurrencyConfigurationSupplementTests.cs:line 45
+   at AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests.InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync(Boolean specialist) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SqliteConcurrencyConfigurationSupplementTests.cs:line 49
+   at AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests.InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync(Boolean specialist) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SqliteConcurrencyConfigurationSupplementTests.cs:line 49
+   at AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests.InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync(Boolean specialist) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SqliteConcurrencyConfigurationSupplementTests.cs:line 49
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected string length 3 but was 6. Strings differ at index 0.
+  Expected: "wal"
+  But was:  "delete"
+  -----------^
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests.InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync(Boolean specialist) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SqliteConcurrencyConfigurationSupplementTests.cs:line 45
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests.InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync(Boolean specialist)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1405" name="InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync(True)" fullname="AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests.InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync(True)" methodname="InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync" classname="AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests" runstate="Runnable" seed="377900519" result="Failed" start-time="2026-10-19T21:03:17.1449766Z" end-time="2026-10-19T21:03:17.2431427Z" duration="0.098166" asserts="1">
+                  <failure>
+                    <message><![CDATA[  Expected string length 3 but was 6. Strings differ at index 0.
+  Expected: "wal"
+  But was:  "delete"
+  -----------^
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests.InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync(Boolean specialist) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SqliteConcurrencyConfigurationSupplementTests.cs:line 45
+   at AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests.InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync(Boolean specialist) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SqliteConcurrencyConfigurationSupplementTests.cs:line 49
+   at AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests.InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync(Boolean specialist) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SqliteConcurrencyConfigurationSupplementTests.cs:line 49
+   at AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests.InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync(Boolean specialist) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SqliteConcurrencyConfigurationSupplementTests.cs:line 49
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected string length 3 but was 6. Strings differ at index 0.
+  Expected: "wal"
+  But was:  "delete"
+  -----------^
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests.InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync(Boolean specialist) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SqliteConcurrencyConfigurationSupplementTests.cs:line 45
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.Tests.DataCertification.Tests.SqliteConcurrencyConfigurationSupplementTests.InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync(Boolean specialist)
+   at InvokeStub_SqliteConcurrencyConfigurationSupplementTests.InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

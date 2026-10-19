@@ -19,6 +19,7 @@ METHODS = {
     "FetchDocumentAsync_AllowedRedirectLoop_StopsAfterSixRequestsAsync": ("DBR-111", 1),
     "UpsertAsync_HundredThousandRowsAndThreeReplays_MeasuresResourcesWithoutRevisionDriftAsync": ("DBR-092,DBR-097", 1),
     "ReadAsync_SteadyStateAndColdOwnerStorm_RecordsSeparateLatencyDistributionsAsync": ("DBR-095", 2),
+    "InitializeAsync_LegacyAndSpecialistRiskFiles_EnableWalWithoutReducingDurabilityAsync": ("DBR-095", 2),
     "RestoreBackup_CorruptionThenHttpRestart_RetainsNativeVersionsAndDetectsTamperedBackupAsync": ("DBR-114", 1),
 }
 

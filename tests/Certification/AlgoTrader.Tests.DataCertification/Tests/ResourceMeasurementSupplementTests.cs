@@ -96,7 +96,7 @@ public sealed class ResourceMeasurementSupplementTests
         {
             Requirement = "DBR-092,DBR-097", Rows = bars.Length, Replays = 3, Seconds = elapsed,
             CpuSeconds = cpu, SampledResidentPeaks = residentPeaks, SampledManagedPeaks = managedPeaks,
-            SamplingMilliseconds = 10, NativeTelemetryAvailable = nativeTelemetryAvailable, NativeTelemetryErrors = nativeTelemetryErrors.ToArray(), RevisionIdentityDrift = 0,
+            SamplingMilliseconds = 10, NativeTelemetryAvailable = nativeTelemetryAvailable, NativeTelemetryErrors = nativeTelemetryErrors.Distinct().ToArray(), RevisionIdentityDrift = 0,
             Framework = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,
             OperatingSystem = System.Runtime.InteropServices.RuntimeInformation.OSDescription,
             LogicalCpu = Environment.ProcessorCount,

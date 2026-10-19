@@ -42,7 +42,7 @@ class QuantSupplementEvidenceTests(unittest.TestCase):
 
     def test_complete_receipt_preserves_global_exclusions(self):
         report = self.qualify()
-        self.assertEqual(36, report["MandatoryCases"])
+        self.assertEqual(37, report["MandatoryCases"])
         self.assertFalse(report["GlobalCertificationPromoted"])
         self.assertFalse(report["HistoricalCertificatesModified"])
 
@@ -100,7 +100,7 @@ class QuantSupplementEvidenceTests(unittest.TestCase):
         summary = ET.SubElement(self.tree, tag("ResultSummary"))
         ET.SubElement(summary, tag("Counters"), total=str(number), passed=str(number))
         self.save()
-        self.assertEqual(36, self.qualify()["MandatoryCases"])
+        self.assertEqual(37, self.qualify()["MandatoryCases"])
         results[0].set("testId", results[1].get("testId"))
         self.save()
         with self.assertRaisesRegex(ValueError, "Missing or duplicate"):

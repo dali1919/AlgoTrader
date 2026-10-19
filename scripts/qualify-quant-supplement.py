@@ -18,7 +18,7 @@ METHODS = {
     "FetchDocumentAsync_AllowedRelativeRedirectThenPrivateHop_ValidatesEveryHopAsync": ("DBR-111", 1),
     "FetchDocumentAsync_AllowedRedirectLoop_StopsAfterSixRequestsAsync": ("DBR-111", 1),
     "UpsertAsync_HundredThousandRowsAndThreeReplays_MeasuresResourcesWithoutRevisionDriftAsync": ("DBR-092,DBR-097", 1),
-    "ReadAsync_SynchronizedReadersAndWriters_RecordsBothLatencyDistributionsAsync": ("DBR-095", 1),
+    "ReadAsync_SteadyStateAndColdOwnerStorm_RecordsSeparateLatencyDistributionsAsync": ("DBR-095", 2),
     "RestoreBackup_CorruptionThenHttpRestart_RetainsNativeVersionsAndDetectsTamperedBackupAsync": ("DBR-114", 1),
 }
 
@@ -102,7 +102,7 @@ def qualify(root, receipt, result_path):
             "DBR-034: actual provider intraday publication/accessibility instant",
             "DBR-044: independently annotated natural multilingual corpus and OCR/PDF quality",
             "DBR-063: independent provider product/calendar/currency/price adjudication",
-            "DBR-092/095/097: deployment hardware and long-duration load/leak qualification",
+            "DBR-092/095/097: deployment hardware and long-duration load/leak qualification; cold-owner storm latency remains unqualified",
             "DBR-110: outbound HttpClient diagnostics, remaining importers and deployed artifacts",
             "DBR-111: DNS resolution/address pinning and deployed egress",
             "DBR-114: full deployed host, operator and production-corpus incident qualification",

@@ -4,8 +4,8 @@
   "GlobalCertificationPromoted": false,
   "HistoricalCertificatesModified": false,
   "Runner": "NUnitLite; not standard SDK build/adapter/coverage evidence",
-  "MandatoryCases": 36,
-  "ExecutionSha256": "02502320b63005223f904473880b30cf37097c765cdd44c9c49da09fbbd80ffa",
+  "MandatoryCases": 37,
+  "ExecutionSha256": "c2b8463e305fbc237d085ede021fbdad60a4c192ad9f3208b1b0e577cbfaa8e1",
   "SourceSha256": {
     ".github/workflows/ci.yml": "a1d3a4b67a278ffb1d4842c51addc0018b71ea878653b1d411508b46874c0fb7",
     ".github/workflows/content-foundation-acceptance.yml": "af59d679b064ffe1af7a6a10645639b89a0151f5e1ac6eeb5b4360f00e908c51",
@@ -43,7 +43,7 @@
     "scripts/qualify-lot2.py": "92cc9fc14e327083b3ef2dd23ca5d0d9ed59bdc52f84cf81da359b9ab2ada551",
     "scripts/qualify-lot4-reference.py": "ab4f4e9c25e0db443bc8baaea076b94f9ce739241c11bab89290dd28c0534759",
     "scripts/qualify-lot5.py": "98bde3a44642bce6cad5df7bfc57a33dacfaf8fd6772e409853ce81c698e1de3",
-    "scripts/qualify-quant-supplement.py": "de56de5c0f3ac0830ad7eb184202d6b2bf2462d3fc94f2c1e3e26cdfd79dbf0e",
+    "scripts/qualify-quant-supplement.py": "ca3a729f9e01c2eda01360004e70d6ab0431e94b27fd211f17e0c07dd4f1a97c",
     "scripts/qualify-yahoo-close-reference.py": "c937e276619c1e231bc2b07578a6657c2fc4b1f924e319b8e88ea4ece9ba81b0",
     "scripts/sqlite_recovery.py": "c94926347b5d31fee69996579acc9ac954ebfaa39a82438ad2e6d5a2d6ad4d0e",
     "scripts/test-business-applications.py": "6fb35fe548babeb8c927fb5c387308fae014a24fb00c7872b8f7e0817832bba5",
@@ -71,7 +71,7 @@
     "scripts/tests/test_market_return_reference.py": "c06e5a4916ca3e6a75bbf349acae3092a65290dbd6932cd6249d29fff0714dee",
     "scripts/tests/test_provider_transport.py": "82d16491ec725bdf2f752d29552061b1a119eacf725b9c021a1fd99cf212d196",
     "scripts/tests/test_qualify_lot5.py": "ad8baf18ff0bcf8531544393412f1e52b12032919b375e6b3890f1b8c7be30ca",
-    "scripts/tests/test_quant_supplement.py": "7c0a57723d2d4ea2eb2715991e78721c78aa3beff515034f7d18d72f0bb0d946",
+    "scripts/tests/test_quant_supplement.py": "79fae44f28783ea06258587f1f3576190fb42a538dd8ced53806a1a102ca52a8",
     "scripts/tests/test_recovery_fixture_selection.py": "4297c5151b37327ab39cdf11bfd1819aff247f45b6e899828624b18d5b6be3cf",
     "scripts/tests/test_sqlite_recovery.py": "9267acd51390fddc2ca0e114b1b39a6f5a8632b73fd1ff6a8693d19f9023470d",
     "scripts/tests/test_verify_lot3_certification.py": "3c4fe10fde6a1049a03c5ac624b2d52cceeb35993a516148fa49a79a93ff32ce",
@@ -806,7 +806,7 @@
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/RecoveryReopenCertificationTests.cs": "a416336aca4c4021a72e1082c2afa2348c01a5b6ae32009aa767024da1d63d85",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/ReferenceDeploymentCertificationTests.cs": "b7567b57620cbb3e54f59b7da4cb795f96348364cae5ac4e3b21b65e14638608",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/ReferenceSourceIntegrityCertificationTests.cs": "c20b6c71fb9e320d7b0e03502cf313775061c1cd405d8a5c7fa2785ae719b944",
-    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/ResourceMeasurementSupplementTests.cs": "f7dbc78acd761b403b1a00fe8c4bfa282ae90ffe02e2bb6131d8d9d6376227df",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/ResourceMeasurementSupplementTests.cs": "a734fa57b8409351cd89df09f7d3df765cac3c3ea171e9ad73b556c409280ecf",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SchemaCertificationTests.cs": "0188d70780f78b4a6a1a1c11b93f7aa11dc37203a8cb8e053b93726f0a0bb833",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SecretLeakageSupplementTests.cs": "3f1371d3b85fcfb062529d29361ad856a5dc041e4263960ee45f6fc4f06e09a7",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StoredReferenceQualificationCertificationTests.cs": "c30f2c210842b6a94687fcb733f5d8c001ba6e37ba123a971e9cfb1aa3cb701d",
@@ -1060,9 +1060,9 @@
       "Requirement": "DBR-092,DBR-097",
       "PassedCases": 1
     },
-    "ReadAsync_SynchronizedReadersAndWriters_RecordsBothLatencyDistributionsAsync": {
+    "ReadAsync_SteadyStateAndColdOwnerStorm_RecordsSeparateLatencyDistributionsAsync": {
       "Requirement": "DBR-095",
-      "PassedCases": 1
+      "PassedCases": 2
     },
     "RestoreBackup_CorruptionThenHttpRestart_RetainsNativeVersionsAndDetectsTamperedBackupAsync": {
       "Requirement": "DBR-114",
@@ -1075,7 +1075,7 @@
     "DBR-034: actual provider intraday publication/accessibility instant",
     "DBR-044: independently annotated natural multilingual corpus and OCR/PDF quality",
     "DBR-063: independent provider product/calendar/currency/price adjudication",
-    "DBR-092/095/097: deployment hardware and long-duration load/leak qualification",
+    "DBR-092/095/097: deployment hardware and long-duration load/leak qualification; cold-owner storm latency remains unqualified",
     "DBR-110: outbound HttpClient diagnostics, remaining importers and deployed artifacts",
     "DBR-111: DNS resolution/address pinning and deployed egress",
     "DBR-114: full deployed host, operator and production-corpus incident qualification"

@@ -210,6 +210,6 @@ test_reverse_split_is_not_inverted_or_applied_on_ex_date (test_yahoo_close_refer
 test_symbol_currency_timezone_and_duplicate_sessions_are_validated (test_yahoo_close_reference.YahooCloseReferenceTests.test_symbol_currency_timezone_and_duplicate_sessions_are_validated) ... ok
 
 ----------------------------------------------------------------------
-Ran 210 tests in 2.592s
+Ran 210 tests in 4.354s
 
 OK

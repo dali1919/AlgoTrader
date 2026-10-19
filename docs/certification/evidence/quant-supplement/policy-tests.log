@@ -1,0 +1,13 @@
+test_changed_historical_certificate_is_rejected (test_quant_supplement.QuantSupplementEvidenceTests.test_changed_historical_certificate_is_rejected) ... ok
+test_complete_receipt_preserves_global_exclusions (test_quant_supplement.QuantSupplementEvidenceTests.test_complete_receipt_preserves_global_exclusions) ... ok
+test_duplicate_case_cannot_substitute_missing_parameter (test_quant_supplement.QuantSupplementEvidenceTests.test_duplicate_case_cannot_substitute_missing_parameter) ... ok
+test_empty_run_is_rejected (test_quant_supplement.QuantSupplementEvidenceTests.test_empty_run_is_rejected) ... ok
+test_failed_or_skipped_case_is_rejected (test_quant_supplement.QuantSupplementEvidenceTests.test_failed_or_skipped_case_is_rejected) ... ok
+test_missing_case_is_rejected (test_quant_supplement.QuantSupplementEvidenceTests.test_missing_case_is_rejected) ... ok
+test_stale_source_is_rejected (test_quant_supplement.QuantSupplementEvidenceTests.test_stale_source_is_rejected) ... ok
+test_trx_parameterized_definitions_are_counted_separately (test_quant_supplement.QuantSupplementEvidenceTests.test_trx_parameterized_definitions_are_counted_separately) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.010s
+
+OK

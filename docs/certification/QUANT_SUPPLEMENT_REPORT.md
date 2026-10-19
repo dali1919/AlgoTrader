@@ -25,6 +25,17 @@ The first executed NUnitLite supplement run contained 33 cases: 30 passed and th
 
 After correction the 36-case suite passed without skips. Raw red/green receipts and source-bound final verification are retained under `evidence/quant-supplement/`. The local harness uses .NET 8.0.28, NUnitLite 3.14.0 and Roslyn 8.0.422 compilation with warnings as errors. This supplements standard SDK/adapter CI; it is not a substitute for its build/analyzer/coverage gates.
 
+## Executed local validation
+
+- Full Release solution restore/build via SDK MSBuild, warnings as errors: passed. Final changed certification and integration projects were also rebuilt successfully.
+- Final SDK-built supplement assembly through NUnitLite: **36/36 passed**, no skipped cases (21.73 s).
+- Targeted ingestion/error-boundary/network integration regressions: **38/38 passed**, no skipped cases.
+- Python infrastructure and qualification tests: **210/210 passed**, including eight new adverse evidence-policy cases.
+- Lot 1 traceability and retained Lot 2 integrity checks: passed; historical requirement dispositions and certificate bytes remain unchanged.
+- Broader 307-case local certification run: 305 passed and two process-counter environment errors (one legacy benchmark and the new benchmark before its explicit unavailable-telemetry handling). This run is not represented as fully passing evidence. The final 36-case rerun passed with the corrected telemetry reporting. Standard adapter execution aborted in VSTest before test execution; normal adapter results and coverage require GitHub CI.
+
+The source-bound `evidence/quant-supplement/report.json` proves the final 36-case controls, while the raw red receipt retains the three credential leaks before correction. It makes no global certificate decision.
+
 ## Measured observations
 
 The first complete local run ingested 100,000 rows in 5.56 s, then replayed them in 4.14/4.16/4.09 s including native revision and exact canonical readback. No revision identity drift occurred. Managed peak samples were approximately 115/145/139/162 MB. Native process counters returned zero CPU and an implausible 2.1 MB RSS; these are **not qualified resource evidence**. Subsequent runs report raw observations plus `NativeTelemetryAvailable`; the managed heap bound remains checked. Neither sampled peaks nor these four runs prove absence of a memory leak.

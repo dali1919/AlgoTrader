@@ -42,6 +42,12 @@ The first complete local run ingested 100,000 rows in 5.56 s, then replayed them
 
 The same run measured read p50/p95/p99 at 1.02/152.26/1052.70 ms and write p50/p95/p99 at 4.11/7.59/17.60 ms, with no failed operations. Read maximum reached 2109.77 ms. The local p95 gate passed, but the tail shows SQLite read contention worth monitoring. Restore plus HTTP restart/readback took 0.132 s on the tiny synthetic fixture; this is not a production RTO claim. Use raw final receipts and fresh CI observations for the exact current measurements.
 
+## GitHub SDK execution proof
+
+The dedicated [push campaign](https://github.com/dali1919/AlgoTrader/actions/runs/39320812308) on executable source commit `bf402da2f18ebdd3d6001d7cf06a562f62b341cf` successfully built the full solution with zero warnings/errors, executed all **36/36** supplement cases through `dotnet test` with no skips, passed the eight evidence-policy tests, and issued `AdditionalOfflineControlsExecuted` from its fresh TRX/source receipt. The [retained artifact](https://github.com/dali1919/AlgoTrader/actions/runs/39320812308/artifacts/12220615251) has ZIP SHA-256 `79343f0392c684c5c7f8a24c82368f28758e179b35e48e3959443e92fa8c8519` and 90-day retention. Later documentation/evidence commits do not change the bound executable sources.
+
+On this Ubuntu/.NET 8.0.32 runner (two logical CPUs), CPU/RSS telemetry was available for all four passes. The 100k ingest/replays took 11.30/5.05/4.14/4.28 s, with sampled RSS peaks 284/324/346/366 MB and zero revision drift. Read p50/p95/p99 was 1.74/152.05/604.73 ms; write p50/p95/p99 was 5.67/17.36/1214.57 ms. This confirms the local observation that long-tail SQLite contention remains relevant even when p95 passes. Restore plus HTTP restart/readback took 0.189 s on the synthetic fixture. These observations do not expand the financial/deployment qualification scope.
+
 ## Reproduction and evidence policy
 
 Before building/executing, capture the current sources:

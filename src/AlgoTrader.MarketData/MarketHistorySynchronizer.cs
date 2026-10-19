@@ -147,10 +147,10 @@ public sealed class MarketHistorySynchronizer(
                 catch (Exception exception) when (exception is not OperationCanceledException)
                 {
                     logger.LogWarning(
-                        exception,
-                        "Historical market sync failed for provider {Provider}",
-                        provider.Name);
-                    errors.Add($"{provider.Name}: {exception.Message}");
+                        "Historical market sync failed for provider {Provider} with {ExceptionType}",
+                        provider.Name,
+                        exception.GetType().Name);
+                    errors.Add($"{provider.Name}: {exception.GetType().Name}");
                 }
             }
 

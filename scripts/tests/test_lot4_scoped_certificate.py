@@ -23,6 +23,7 @@ class ScopedOperationalCertificateTests(unittest.TestCase):
             "SourceSha256": "a" * 64, "TestedSourceSha256": "a" * 64,
             "PassedTests": ["Suite.RequiredTest"], "Failed": 0, "Skipped": 0,
             "GlobalCoveragePercent": 91, "ChangedCoveragePercent": 97,
+            "InheritedCertificateSha256": "7d6bdd9fa18903a8415444ac6a7ece41475535935420acac1ca14620e5e93b55",
             "Lot2": {"CertificateId": self.contract["InheritedLot2CertificateId"],
                      "Verdict": "CertifiedForDeclaredReferenceScope", "ScopedReleaseEligible": True,
                      "GlobalLot2Certified": False, "FullGlobalReleaseEligible": False},
@@ -64,6 +65,11 @@ class ScopedOperationalCertificateTests(unittest.TestCase):
                 self.receipt["Lot2"][field] = value
                 with self.assertRaises(ValueError):
                     module.assess(self.contract, self.receipt)
+
+    def test_Assess_RewrittenInheritedCertificate_Rejects(self):
+        self.receipt["InheritedCertificateSha256"] = "b" * 64
+        with self.assertRaises(ValueError):
+            module.assess(self.contract, self.receipt)
 
 
 if __name__ == "__main__":

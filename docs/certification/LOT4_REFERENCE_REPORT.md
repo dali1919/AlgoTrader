@@ -8,11 +8,15 @@ The 32 original requirement IDs remain in `LOT4_REFERENCE_CERTIFICATION.json`. D
 
 The operational stress profile uses a local single-machine filesystem. Physical SSD equivalence is not part of the inherited Lot 2 storage contract. The 20-asset/30-year and retained-document stress inputs are synthetic capacity tests; they do not extend financial qualification beyond the accepted ten-instrument corpus or establish real nonmarket coverage.
 
+The inherited original Windows certificate is retained byte-for-byte at `evidence/lot4/inherited/certificate.json`, SHA-256 `7d6bdd9fa18903a8415444ac6a7ece41475535935420acac1ca14620e5e93b55`. It was extracted from accepted workflow artifact `12176033597`, whose complete downloaded ZIP matched the already accepted SHA-256 `0f4e4f7b77ed18559c203aa3972bfae589c9d7634eb4b4fe677bb345c658e7e0`. Its exact scope and exclusions remain unchanged. The issuance gate rejects any replaced or rewritten inherited receipt.
+
 ## Iterative BA and development review
 
 The merged Lot 2 closes the former financial-reference and actual-reference recovery dependencies for the declared scope. It does not automatically validate newly integrated source. Master integration retains the Lot 4 market/API/error-boundary repairs and all their non-regression tests. Historical Lot 1 source fingerprints stay historical; current source must be bound separately rather than relabelling earlier executions.
 
-The executable scope gate was developed with failing checks followed by five passing adversarial tests. It rejects stale source fingerprints, missing executed methods, failed/skipped tests, either production C# coverage ratio below 80%, non-finite ratios, an unrelated/Linux-only inherited certificate, unknown exclusions and unsupported global certification. The five existing real-SQLite retention/recovery tests also passed locally. Complete .NET execution and the inherited artifact verification are still required before issuance.
+The executable scope gate was developed with failing checks followed by six passing adversarial tests. It rejects stale source fingerprints, missing executed methods, failed/skipped tests, either production C# coverage ratio below 80%, non-finite ratios, an unrelated/Linux-only or replaced inherited certificate, unknown exclusions and unsupported global certification. All 170 Python tests passed locally, including six real-SQLite retention/recovery cases and six historical source/test binding cases. The original accepted Windows artifact and certificate bytes were independently checked; current-source CI execution remains required before issuance.
+
+The first current-source Windows campaign exposed an actual resource-lifetime defect: SQLite connection context managers committed transactions but left database handles open, preventing Windows cleanup. A tracked-connection regression reproduced this on Linux before the fix. Every production backup/restore connection now uses explicit closing; fixture seed/read connections do so as well. The same regression then passed without weakening assertions. The next Windows execution must confirm the correction on its original operating system.
 
 ## Reproduction and retained receipts
 

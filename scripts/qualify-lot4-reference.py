@@ -81,11 +81,13 @@ def main():
     log = args.coverage_log.read_text()
     require("Verified " in log and "NUnit tests across" in log and "ERROR:" not in log,
             "Retain the successful blocking verify-test-results.py log")
-    inherited = json.loads(args.lot2_certificate.read_text())
+    inherited_bytes = args.lot2_certificate.read_bytes()
+    inherited = json.loads(inherited_bytes)
     receipt = {"SourceSha256": current, "TestedSourceSha256": args.tested_source.read_text().strip(),
                "PassedTests": passed, "Failed": failed, "Skipped": skipped,
                "GlobalCoveragePercent": coverage_percent(log, "Solution line coverage"),
                "ChangedCoveragePercent": coverage_percent(log, "Changed C# line coverage"),
+               "InheritedCertificateSha256": hashlib.sha256(inherited_bytes).hexdigest(),
                "Lot2": inherited}
     verdict = assess(contract, receipt)
     args.output.parent.mkdir(parents=True, exist_ok=True)

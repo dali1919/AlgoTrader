@@ -4,6 +4,7 @@ from math import isfinite
 EXPECTED_IDS = {f"DBR-{index:03d}" for index in
                 [*range(57, 65), *range(83, 101), *range(109, 115)]}
 CERTIFICATE_ID = "Lot2-HistoricalReconstruction-FixedBasket-CurrentVintage-v1"
+INHERITED_CERTIFICATE_SHA256 = "7d6bdd9fa18903a8415444ac6a7ece41475535935420acac1ca14620e5e93b55"
 
 
 def require(condition, reason):
@@ -16,6 +17,8 @@ def assess(contract, receipt):
             and contract["GlobalLot4Certified"] is False,
             "The reference scope cannot grant global certification")
     inherited = receipt["Lot2"]
+    require(receipt["InheritedCertificateSha256"] == INHERITED_CERTIFICATE_SHA256,
+            "The inherited original Windows receipt has been rewritten or replaced")
     require(contract["InheritedLot2CertificateId"] == CERTIFICATE_ID
             and inherited["CertificateId"] == CERTIFICATE_ID
             and inherited["Verdict"] == "CertifiedForDeclaredReferenceScope"

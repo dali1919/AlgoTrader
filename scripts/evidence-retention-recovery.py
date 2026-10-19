@@ -6,6 +6,7 @@ come from the operator's complete research-reference inventory; this utility doe
 not infer references or authorize deletion of source versions from application DBs.
 """
 import argparse
+from contextlib import closing
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -71,8 +72,8 @@ def snapshot(root, destination, databases, evidence, protection):
             if name in databases:
                 # SQLite's backup API includes committed WAL state; ordinary file
                 # copying of a live database and its sidecars is deliberately avoided.
-                with sqlite3.connect(source.as_uri() + '?mode=ro', uri=True) as original:
-                    with sqlite3.connect(target) as copied:
+                with closing(sqlite3.connect(source.as_uri() + '?mode=ro', uri=True)) as original:
+                    with closing(sqlite3.connect(target)) as copied, copied:
                         original.backup(copied)
                         _check_database(copied)
             else:
@@ -146,7 +147,7 @@ def restore(snapshot_directory, destination, audit):
         if _hash(path) != metadata['sha256']:
             raise ValueError('Snapshot checksum mismatch')
         if metadata['database']:
-            with sqlite3.connect(path.as_uri() + '?mode=ro', uri=True) as connection:
+            with closing(sqlite3.connect(path.as_uri() + '?mode=ro', uri=True)) as connection:
                 _check_database(connection)
     target.mkdir(parents=True)
     try:
@@ -157,7 +158,7 @@ def restore(snapshot_directory, destination, audit):
             if _hash(copied) != metadata['sha256']:
                 raise ValueError('Restored checksum mismatch')
             if metadata['database']:
-                with sqlite3.connect(copied.as_uri() + '?mode=ro', uri=True) as connection:
+                with closing(sqlite3.connect(copied.as_uri() + '?mode=ro', uri=True)) as connection:
                     _check_database(connection)
         shutil.copy2(source / 'snapshot.json', target / 'snapshot.json')
         _audit(audit, {'operation': 'restore', 'status': 'complete',

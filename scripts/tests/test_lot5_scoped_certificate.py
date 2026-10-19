@@ -20,6 +20,8 @@ class Lot5PolicyTests(unittest.TestCase):
                     'Methods': contract['RequiredMethods'], 'Oracle': {'Accepted': True, 'ComparedSeriesPoints': 54260,
                         'Windows': [{'Symbol': symbol, 'Window': window['Id'], 'Rows': 1, 'DatasetSha256': 'A' * 64}
                                     for symbol in contract['Scope']['Symbols'] for window in contract['Windows']]},
+                    'Portable': {'Accepted': True, 'SourceFamilies': ['document', 'macro', 'market'],
+                                 'FeatureRows': 1, 'ArchiveSha256': 'A' * 64, 'FeaturePayloadSha256': 'B' * 64},
                     'GlobalCoveragePercent': 91, 'ChangedCoveragePercent': 93}
         return contract, evidence
 
@@ -35,7 +37,7 @@ class Lot5PolicyTests(unittest.TestCase):
         for defect in ('empty-source', 'stale-source', 'lot2', 'scope', 'temporal', 'operational', 'method',
                        'oracle', 'count', 'window', 'duplicate-window', 'coverage', 'changed-coverage',
                        'global', 'execution', 'requirement', 'duplicate-requirement', 'exclusion', 'weaken-methods',
-                       'infinite-coverage', 'impossible-coverage'):
+                       'infinite-coverage', 'impossible-coverage', 'portable'):
             with self.subTest(defect=defect):
                 contract, evidence = self.inputs()
                 if defect == 'empty-source': evidence['SourceBefore'] = evidence['SourceAfter'] = {}
@@ -53,6 +55,7 @@ class Lot5PolicyTests(unittest.TestCase):
                 elif defect == 'changed-coverage': evidence['ChangedCoveragePercent'] = 79.9
                 elif defect == 'infinite-coverage': evidence['GlobalCoveragePercent'] = float('inf')
                 elif defect == 'impossible-coverage': evidence['ChangedCoveragePercent'] = 101
+                elif defect == 'portable': evidence['Portable']['Accepted'] = False
                 elif defect == 'global': contract['FullGlobalReleaseEligible'] = True
                 elif defect == 'execution': contract['ExecutionReady'] = True
                 elif defect == 'requirement': contract['Requirements'].pop()

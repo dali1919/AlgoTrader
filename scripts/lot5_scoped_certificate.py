@@ -54,6 +54,10 @@ def assess(contract, evidence):
     require(set(MANDATORY_METHODS).issubset(evidence['Methods']), 'Missing mandatory research execution')
     require(evidence['SourceBefore'] and evidence['SourceBefore'] == evidence['SourceAfter'],
             'Source must be captured before execution and unchanged at issuance')
+    portable = evidence['Portable']
+    require(portable['Accepted'] is True and portable['SourceFamilies'] == ['document', 'macro', 'market']
+            and portable['FeatureRows'] > 0 and len(portable['ArchiveSha256']) == 64
+            and len(portable['FeaturePayloadSha256']) == 64, 'Independent cross-source archive replay required')
     require(evidence['Temporal']['Decision'] == 'CertifiedForDeclaredTemporalSafetyScope'
             and evidence['Temporal']['GlobalLot3Certified'] is False, 'Fresh temporal safety qualification required')
     operational = evidence['Operational']

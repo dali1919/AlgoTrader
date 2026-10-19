@@ -9,7 +9,7 @@ from pathlib import Path
 import runpy
 import xml.etree.ElementTree as ET
 
-from lot5_research_oracle import verify_series
+from lot5_research_oracle import verify_series, verify_portable_archive
 from lot5_scoped_certificate import assess, require
 
 HERE = Path(__file__).resolve().parent
@@ -77,8 +77,9 @@ def qualify(root, before, receipts, coverage_path, operational_path):
             'Operational certificate does not match the current source and actual receipts')
     series_path = root / 'TestResults/Lot5/production-series.json'
     oracle = verify_frozen_market(root, series_path, contract)
+    portable = verify_portable_archive((root / 'TestResults/Lot5/portable-archive.json').read_text())
     evidence = {'SourceBefore': before, 'SourceAfter': after, 'Methods': sorted(methods), 'Lot2': inherited,
-                'Temporal': temporal, 'Operational': operational, 'Oracle': oracle,
+                'Temporal': temporal, 'Operational': operational, 'Oracle': oracle, 'Portable': portable,
                 'GlobalCoveragePercent': global_coverage, 'ChangedCoveragePercent': changed_coverage}
     decision = assess(contract, evidence)
     return {**decision, 'CertificateId': contract['CertificateId'], 'Scope': contract['Scope'],
@@ -86,7 +87,7 @@ def qualify(root, before, receipts, coverage_path, operational_path):
             'PreExecutionSourceSha256': before, 'ExecutionReceiptSha256': {str(path): sha(path) for path in receipts},
             'CoverageLogSha256': sha(coverage_path), 'ProductionSeriesSha256': sha(series_path),
             'InheritedLot2CertificateSha256': sha(inherited_path), 'TemporalQualification': temporal,
-            'OperationalQualification': operational, 'IndependentResearchOracle': oracle,
+            'OperationalQualification': operational, 'IndependentResearchOracle': oracle, 'IndependentPortableArchive': portable,
             'Requirements': contract['Requirements']}
 
 

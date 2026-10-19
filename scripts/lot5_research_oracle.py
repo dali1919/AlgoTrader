@@ -1,7 +1,9 @@
 """Independent Decimal recurrence for frozen research data; no production imports."""
 from decimal import Decimal, localcontext
+from datetime import datetime, timedelta
 import hashlib
 import json
+from math import isfinite
 
 
 def require(condition, message):
@@ -11,6 +13,53 @@ def require(condition, message):
 
 def fingerprint(rows):
     return hashlib.sha256(json.dumps(rows, separators=(',', ':'), sort_keys=True).encode()).hexdigest()
+
+
+def verify_portable_archive(archive):
+    envelope = json.loads(archive)
+    payload = envelope['PayloadJson']
+    require(hashlib.sha256(payload.encode()).hexdigest().upper() == envelope['Sha256'], 'Portable envelope changed')
+    package = json.loads(payload)
+    require(package['SchemaVersion'] == 1, 'Unsupported portable schema')
+    context, dataset, catalog = package['Context'], package['Dataset'], package['Catalog']
+    require(dataset['CatalogVersionId'] == catalog['Id']
+            and dataset['InstrumentId'] in {row['Id'] for row in catalog['Instruments']}, 'Portable catalog identity changed')
+    def instant(value):
+        result = datetime.fromisoformat(value.replace('Z', '+00:00'))
+        require(result.utcoffset() is not None, 'An explicit UTC offset is required')
+        return result
+    cutoff = instant(context['AsOfUtc'])
+    expected = {(row['Family'], row['VersionId']): row for row in context['Inputs']}
+    require(expected and len(expected) == len(context['Inputs']) == len(package['Sources']), 'Invalid source inventory')
+    families = set()
+    for source in package['Sources']:
+        reference = source['Reference']
+        key = reference['Family'], reference['VersionId']
+        require(key in expected and expected.pop(key) == reference, 'Portable reference identity changed')
+        require(hashlib.sha256(source['PayloadJson'].encode()).hexdigest().upper() == reference['ContentHash']
+                and instant(reference['AvailableAtUtc']) <= cutoff, 'Portable source payload or eligibility changed')
+        families.add(reference['Family'])
+    observations = {}
+    for row in dataset['Observations']:
+        at = instant(row['AsOf'])
+        key = row['EventId'], at
+        require(key not in observations and instant(row['AvailableAt']) <= at <= cutoff
+                and len(row['Values']) == len(dataset['FeatureSchema']['FeatureNames'])
+                and all(isinstance(value, (int, float)) and not isinstance(value, bool) and isfinite(value)
+                        for value in row['Values']), 'Invalid frozen feature observation')
+        observations[key] = row
+    require(observations, 'A portable dataset requires feature observations')
+    labels = set()
+    for row in dataset['Labels']:
+        at = instant(row['AsOf'])
+        key = row['EventId'], at
+        require(key in observations and key not in labels
+                and instant(row['AvailableAt']) >= instant(row['OutcomeKnownAt'])
+                >= at + timedelta(days=dataset['OutcomeDefinition']['HorizonDays']), 'Invalid independent label maturity')
+        labels.add(key)
+    return {'Accepted': True, 'ArchiveSha256': hashlib.sha256(archive.encode()).hexdigest(),
+            'FeaturePayloadSha256': fingerprint(dataset), 'SourceFamilies': sorted(families),
+            'FeatureRows': len(observations), 'LabelRows': len(labels)}
 
 def verify_series(corpus, actual, scope, windows):
     require(len(actual) == len(scope['Symbols']) and {row['Symbol'] for row in actual} == set(scope['Symbols'])

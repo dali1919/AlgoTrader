@@ -1,14 +1,46 @@
 import copy
+import hashlib
+import json
 from decimal import Decimal
 from pathlib import Path
 import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lot5_research_oracle import verify_series
+from lot5_research_oracle import verify_series, verify_portable_archive
 
 
 class ResearchOracleTests(unittest.TestCase):
+    def test_independent_archive_decode_rejects_tampered_features_and_source_identity(self):
+        at = '2020-01-01T00:00:00+00:00'
+        reference = {'Family': 'market', 'VersionId': 'v1', 'AvailableAtUtc': at,
+                     'ContentHash': hashlib.sha256(b'{}').hexdigest().upper()}
+        package = {'SchemaVersion': 1, 'Context': {'Inputs': [reference], 'AsOfUtc': at},
+                   'Sources': [{'Reference': reference, 'PayloadJson': '{}'}],
+                   'Catalog': {'Id': 'catalog', 'Instruments': [{'Id': 'instrument'}]},
+                   'Dataset': {'CatalogVersionId': 'catalog', 'InstrumentId': 'instrument',
+                               'FeatureSchema': {'FeatureNames': ['x']}, 'OutcomeDefinition': {'HorizonDays': 2},
+                               'Observations': [{'EventId': 'event', 'AsOf': at, 'AvailableAt': at, 'Values': [1]}],
+                               'Labels': [{'EventId': 'event', 'AsOf': at, 'OutcomeKnownAt': '2020-01-03T00:00:00+00:00',
+                                           'AvailableAt': '2020-01-03T00:00:00+00:00'}]}}
+        def encode(value):
+            payload = json.dumps(value)
+            return json.dumps({'PayloadJson': payload, 'Sha256': hashlib.sha256(payload.encode()).hexdigest().upper()})
+
+        self.assertTrue(verify_portable_archive(encode(package))['Accepted'])
+        for defect in ('payload', 'reference', 'future', 'orphan', 'maturity', 'dimension'):
+            changed = copy.deepcopy(package)
+            if defect == 'payload': changed['Sources'][0]['PayloadJson'] = '{"changed":true}'
+            elif defect == 'reference': changed['Sources'][0]['Reference'] = {**reference, 'VersionId': 'changed'}
+            elif defect == 'future': changed['Dataset']['Observations'][0]['AvailableAt'] = '2020-01-02T00:00:00Z'
+            elif defect == 'orphan': changed['Dataset']['Labels'][0]['EventId'] = 'orphan'
+            elif defect == 'maturity': changed['Dataset']['Labels'][0]['OutcomeKnownAt'] = at
+            else: changed['Dataset']['Observations'][0]['Values'] = []
+
+            with self.subTest(defect=defect), self.assertRaises(ValueError): verify_portable_archive(encode(changed))
+        outer = json.loads(encode(package)); outer['PayloadJson'] += ' '
+        with self.assertRaises(ValueError): verify_portable_archive(json.dumps(outer))
+
     def fixture(self):
         dates = ['2020-02-03', '2020-03-02', '2022-02-01', '2022-03-01', '2022-06-01', '2026-01-02']
         corpus = {'MarketRows': [{'Input': {'Provider': 'TwelveData', 'SourceInstrumentId': 'id',

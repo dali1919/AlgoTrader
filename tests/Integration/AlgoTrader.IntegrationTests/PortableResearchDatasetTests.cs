@@ -50,5 +50,14 @@ public sealed class PortableResearchDatasetTests
         Assert.That(imported.Sources.Select(row => row.PayloadJson), Is.EquivalentTo(sources.Select(row => row.PayloadJson)));
         Assert.ThrowsAsync<InvalidOperationException>(() => targetStore.SaveAsync(imported.Dataset with
             { Observations = [imported.Dataset.Observations[0] with { Values = [999.0] }] }, CancellationToken.None));
+        var directory = new DirectoryInfo(Environment.CurrentDirectory);
+        while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "AlgoTrader.sln")))
+        {
+            directory = directory.Parent;
+        }
+        var root = directory?.FullName ?? throw new InvalidOperationException("Repository root is required.");
+        var output = Path.Combine(root, "TestResults", "Lot5");
+        Directory.CreateDirectory(output);
+        await File.WriteAllTextAsync(Path.Combine(output, "portable-archive.json"), exported);
     }
 }

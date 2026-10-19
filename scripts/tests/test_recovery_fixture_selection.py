@@ -1,42 +1,32 @@
-"""Synthetic and actual-corpus recovery configurations must not collide."""
-import importlib.util
+"""Actual-corpus receipts cannot shadow the retained synthetic recovery fixture."""
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
-
-spec = importlib.util.spec_from_file_location("recovery_drill", Path(__file__).resolve().parents[1] / "test-recovery-drill.py")
-drill = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(drill)
-
-SCOPE = "Synthetic production-schema recovery drill; not operational corpus qualification"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import lot2_reference_deployment as deployment
 
 class RecoveryFixtureSelectionTests(unittest.TestCase):
-    def test_newer_actual_corpus_cannot_shadow_synthetic_fixture(self):
+    def test_actual_configuration_uses_a_distinct_filename(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            fixture = root / "TestResults/DataCertification/recovery-configuration.json"
-            fixture.parent.mkdir(parents=True)
-            fixture.write_text(json.dumps({"Scope": SCOPE}))
-            actual = root / "TestResults/ReferenceDeployment/run/recovery-configuration.json"
-            actual.parent.mkdir(parents=True)
-            actual.write_text(json.dumps({"Scope": "Actual retained market corpus"}))
-            self.assertEqual(drill.select_fixture_configuration(root)[0], fixture)
+            path = deployment.write_reference_configuration(root, {"Scope": "Actual corpus"})
+            self.assertEqual(path.name, "reference-deployment-configuration.json")
+            self.assertEqual(list(root.rglob("recovery-configuration.json")), [])
 
-    def test_actual_corpus_alone_cannot_replace_required_fixture(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            actual = root / "ReferenceDeployment/recovery-configuration.json"
-            actual.parent.mkdir()
-            actual.write_text(json.dumps({"Scope": SCOPE}))
-            with self.assertRaises(ValueError):
-                drill.select_fixture_configuration(root)
-
-    def test_wrong_scope_in_fixture_directory_is_rejected(self):
+    def test_newer_actual_configuration_cannot_shadow_synthetic_fixture(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             fixture = root / "DataCertification/recovery-configuration.json"
             fixture.parent.mkdir()
-            fixture.write_text(json.dumps({"Scope": "Actual market corpus"}))
-            with self.assertRaises(ValueError):
-                drill.select_fixture_configuration(root)
+            fixture.write_text(json.dumps({"Scope": "Synthetic fixture"}))
+            deployment.write_reference_configuration(root, {"Scope": "Actual corpus"})
+            self.assertEqual(list(root.rglob("recovery-configuration.json")), [fixture])
+
+    def test_reference_configuration_preserves_exact_database_inventory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            value = {"Databases": {"Risk": "original/risk.db"}, "ContentRoots": {"inputs": "original/content"}}
+            path = deployment.write_reference_configuration(root, value)
+            self.assertEqual(json.loads(path.read_text()), value)

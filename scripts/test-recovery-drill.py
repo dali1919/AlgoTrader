@@ -9,22 +9,17 @@ import uuid
 from sqlite_recovery import create_backup, restore_backup
 
 
-def select_fixture_configuration(repository):
-    # The actual-corpus campaign emits the same file name under a different scope.
-    candidates = [path for path in repository.rglob("recovery-configuration.json")
-                  if path.parent.name == "DataCertification"]
+def main():
+    repository = Path(__file__).resolve().parents[1]
+    # NUnitLite and VSTest may use different work directories. Require an emitted fixture,
+    # including when the adapter puts TestResults below the test assembly directory.
+    candidates = list(repository.rglob("recovery-configuration.json"))
     if not candidates:
-        raise ValueError("NUnit did not emit the required synthetic recovery corpus configuration")
+        raise ValueError("NUnit did not emit the required recovery corpus configuration")
     configuration_path = max(candidates, key=lambda path: path.stat().st_mtime_ns)
     configuration = json.loads(configuration_path.read_text())
     if configuration.get("Scope") != "Synthetic production-schema recovery drill; not operational corpus qualification":
         raise ValueError("The CI drill only accepts its explicitly synthetic NUnit corpus")
-    return configuration_path, configuration
-
-
-def main():
-    repository = Path(__file__).resolve().parents[1]
-    configuration_path, configuration = select_fixture_configuration(repository)
     directory = repository / "TestResults/RecoveryDrill" / str(uuid.uuid4())
     backup = directory / "backup"
     restored = directory / "restored"

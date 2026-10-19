@@ -124,6 +124,9 @@ test_reinvestment_compounds_and_does_not_hide_offsetting_errors (test_market_ret
 test_reverse_split_preserves_wealth (test_market_return_reference.MarketReturnReferenceTests.test_reverse_split_preserves_wealth) ... ok
 test_split_preserves_wealth_and_detects_unadjusted_series (test_market_return_reference.MarketReturnReferenceTests.test_split_preserves_wealth_and_detects_unadjusted_series) ... ok
 test_query_parameters_are_appended_without_changing_existing_publisher_id (test_provider_transport.ProviderTransportTests.test_query_parameters_are_appended_without_changing_existing_publisher_id) ... ok
+test_actual_configuration_uses_a_distinct_filename (test_recovery_fixture_selection.RecoveryFixtureSelectionTests.test_actual_configuration_uses_a_distinct_filename) ... ok
+test_newer_actual_configuration_cannot_shadow_synthetic_fixture (test_recovery_fixture_selection.RecoveryFixtureSelectionTests.test_newer_actual_configuration_cannot_shadow_synthetic_fixture) ... ok
+test_reference_configuration_preserves_exact_database_inventory (test_recovery_fixture_selection.RecoveryFixtureSelectionTests.test_reference_configuration_preserves_exact_database_inventory) ... ok
 test_content_symlink_and_backup_inside_content_root_are_rejected (test_sqlite_recovery.SqliteRecoveryTests.test_content_symlink_and_backup_inside_content_root_are_rejected) ... ok
 test_existing_destination_is_never_overwritten (test_sqlite_recovery.SqliteRecoveryTests.test_existing_destination_is_never_overwritten) ... ok
 test_foreign_key_violation_blocks_backup (test_sqlite_recovery.SqliteRecoveryTests.test_foreign_key_violation_blocks_backup) ... ok
@@ -154,6 +157,6 @@ test_reverse_split_is_not_inverted_or_applied_on_ex_date (test_yahoo_close_refer
 test_symbol_currency_timezone_and_duplicate_sessions_are_validated (test_yahoo_close_reference.YahooCloseReferenceTests.test_symbol_currency_timezone_and_duplicate_sessions_are_validated) ... ok
 
 ----------------------------------------------------------------------
-Ran 154 tests in 1.282s
+Ran 157 tests in 1.323s
 
 OK

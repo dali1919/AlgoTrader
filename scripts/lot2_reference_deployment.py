@@ -29,6 +29,12 @@ def write(path, value):
     path.write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8')
 
 
+def write_reference_configuration(directory, configuration):
+    path = directory / 'reference-deployment-configuration.json'
+    write(path, configuration)
+    return path
+
+
 def run_applications(repository, directory, databases, logs, *, force_stop=False):
     logs.mkdir(parents=True)
     results = []
@@ -190,7 +196,7 @@ def main():
     configuration = {'Databases': {key: str(path) for key, path in databases.items()},
                      'ContentRoots': {key: str(path) for key, path in content_roots.items()},
                      'Scope': 'Every actual database/content input in this isolated market-reference deployment; not the user installation'}
-    write(directory / 'recovery-configuration.json', configuration)
+    write_reference_configuration(directory, configuration)
     backup = directory / 'backup'
     create_backup(databases, backup, writers_stopped=True, content_roots=content_roots)
     incident_source = directory / 'incident-source'

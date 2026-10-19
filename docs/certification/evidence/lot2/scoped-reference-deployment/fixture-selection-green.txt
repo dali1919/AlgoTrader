@@ -1,23 +1,8 @@
-test_recovery_fixture_selection (unittest.loader._FailedTest.test_recovery_fixture_selection) ... ERROR
-
-======================================================================
-ERROR: test_recovery_fixture_selection (unittest.loader._FailedTest.test_recovery_fixture_selection)
-----------------------------------------------------------------------
-ImportError: Failed to import test module: test_recovery_fixture_selection
-Traceback (most recent call last):
-  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
-    module = self._get_module_from_name(name)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
-    __import__(name)
-  File "/workspace/scratch/6e16c13b656e/AlgoTrader/scripts/tests/test_recovery_fixture_selection.py", line 10, in <module>
-    spec.loader.exec_module(drill)
-  File "/workspace/scratch/6e16c13b656e/AlgoTrader/scripts/test-recovery-drill.py", line 9, in <module>
-    from sqlite_recovery import create_backup, restore_backup
-ModuleNotFoundError: No module named 'sqlite_recovery'
-
+test_actual_configuration_uses_a_distinct_filename (test_recovery_fixture_selection.RecoveryFixtureSelectionTests.test_actual_configuration_uses_a_distinct_filename) ... ok
+test_newer_actual_configuration_cannot_shadow_synthetic_fixture (test_recovery_fixture_selection.RecoveryFixtureSelectionTests.test_newer_actual_configuration_cannot_shadow_synthetic_fixture) ... ok
+test_reference_configuration_preserves_exact_database_inventory (test_recovery_fixture_selection.RecoveryFixtureSelectionTests.test_reference_configuration_preserves_exact_database_inventory) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.000s
+Ran 3 tests in 0.001s
 
-FAILED (errors=1)
+OK

@@ -1,0 +1,2 @@
+# Optional evidence-only calendar implementation; not a .NET or CI dependency.
+exchange_calendars==4.13.2

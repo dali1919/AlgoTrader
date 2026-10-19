@@ -4155,7 +4155,7 @@
     "src/AlgoTrader.Research.Runtime/DiscoveryOrchestrator.cs": "a8b211ea768607bcec76ffade34eb76b78cd81b57c175416e99bb6e3d594b7cf",
     "src/AlgoTrader.Research.Runtime/MarketPriceReconciliation.cs": "0ef5333385869635c55ec79c8c782ef6d7638f7a35fcf1c625a777217a45c112",
     "src/AlgoTrader.Research.Runtime/StoredMarketRevisionSelector.cs": "8a0708f854062f6400f0a41e928cde2271a29c75d75f3caab0f4d79c90849799",
-    "tests/Certification/AlgoTrader.Tests.DataCertification/AlgoTrader.Tests.DataCertification.csproj": "e03f427d8c547e8ce99239695c00800a27095113e7871bb3a3070850dedd0860",
+    "tests/Certification/AlgoTrader.Tests.DataCertification/AlgoTrader.Tests.DataCertification.csproj": "990a06a588c10d55c0dcd81c915c334bd568d9662318a4cf36f0b040b0895e58",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/certification-requirements.json": "2d7c9299d296c9cc534e63bafca1bad5d85d26a88d01ca3483d9050d24a4cc76",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/nyse-2025-reference.json": "3d82069b8d492e9b8796de5641e3e9605a01f882718b1b246677680118fbf192",
     "tests/Certification/AlgoTrader.Tests.DataCertification/Catalog/nyse-2025-snapshot.json": "05dec464b9d648c40ee86fdd3531b0d205244e2703acfd10479006eec1ba9e29",

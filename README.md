@@ -8,9 +8,11 @@ AlgoTrader is a modular .NET 8 financial research platform for collecting and pr
 | --- | --- | --- |
 | Lot 1 | Completed requirements, source/schema audit and evidence baseline: 124 requirements with traceability and owned follow-ups | Completion of the certification foundation, not certification of every requirement |
 | Lot 2 | Issued `CertifiedForDeclaredReferenceScope`: fixed ten-instrument daily historical reconstruction and Windows reference-deployment recovery | Current retained captures; global Lot 2 and full Data Backtest-Ready certification remain ungranted |
-| Other qualification work | Follow the requirement register and evidence for each campaign | No additional lot is declared complete by this documentation update |
+| Lot 3 | Temporal safety controls for the inherited reconstruction scope; PR #35 merged | Real macro/document corpus completeness and strict historical factor availability remain excluded |
+| Lot 4 | Operational reference workflows; PR #34 merged | Exercised local/API/storage scope; full global release remains ungranted |
+| Lot 5 | Source-bound Quant Research dossier, portable frozen datasets, purge/embargo and independent market-window replay | Issuance requires the current CI artifact; research-data readiness does not certify prediction or execution |
 
-The existing Lot 2 certificate already covers the declared retrospective R&D use. No replacement R&D certificate or repeat of its accepted campaign is needed. See [certification status and evidence](docs/certification/README.md) for the exact scope, exclusions and remaining work.
+The existing Lot 2 certificate already covers the declared retrospective R&D use. Later lots reuse its retained evidence. See [certification status and evidence](docs/certification/README.md) and the [Lot 5 research-data dossier](docs/certification/LOT5_RESEARCH_DATA.md) for scope, reproducibility and remaining boundaries.
 
 ## Architecture
 

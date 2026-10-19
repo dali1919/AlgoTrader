@@ -1,6 +1,6 @@
 # Data qualification status
 
-Status reviewed on 19 October 2026 against PR #33 source head `b79e13dcfd9ff380c3650c5951b1988a0f093afd`. The PR contains the accepted Lot 2 implementation and evidence; acceptance of a scoped campaign is distinct from merging its source.
+Lots 1–4 are integrated in master as of 19 October 2026 (merge `dd15b054f52c630d2e7fd032236c79ba6dae8d84`). The accepted Lot 2 evidence below retains its original identity. Lot 5 adds the [source-bound Quant Research data dossier](LOT5_RESEARCH_DATA.md); its generated CI certificate supplies the execution decision.
 
 ## Decisions
 
@@ -9,6 +9,9 @@ Status reviewed on 19 October 2026 against PR #33 source head `b79e13dcfd9ff380c
 | Lot 1 certification foundation | Completed | Explicit requirements, source/schema audit, test/proof mapping and owned follow-ups |
 | Lot 2 reference scope | `CertifiedForDeclaredReferenceScope`; `ScopedReleaseEligible=true` | Fixed-basket current-vintage historical reconstruction and the tested Windows reference deployment |
 | Global Lot 2 | `GlobalLot2Certified=false` | The separate 44-requirement global gate is not satisfied |
+| Lot 3 temporal safety | `CertifiedForDeclaredTemporalSafetyScope` | Declared reconstruction-safety controls; PR #35 merged |
+| Lot 4 operational reference | `CertifiedForDeclaredReferenceScope` | Exercised API/storage/replay/recovery controls; PR #34 merged |
+| Lot 5 research data | `CertifiedForDeclaredResearchDataScope` only when issued from fresh receipts | Frozen dataset transport, purge/embargo, independent ten-asset/four-window replay and composed scoped decision |
 | Full Data Backtest-Ready release | `FullGlobalReleaseEligible=false` | No certification of the entire data module or every later campaign |
 
 The issued scoped certificate already supports the declared retrospective R&D use with retained free-provider captures. No new R&D standard, relabelled global verdict or repeat of accepted evidence collection is needed.
@@ -60,7 +63,7 @@ The nonmarket stores in the recovery reference start empty. Real macro, filing, 
 
 For Phase A, use the declared reconstruction scope and retain these limits. For Phase B, qualify every input's historical availability, including macro revisions, documents, labels and training boundaries; the market certificate alone cannot establish leakage-free predictive evaluation.
 
-The global [44-requirement assessment](LOT2_INTEGRITY.md) and [ten operational evidence contracts](LOT2_QUALIFICATION.md) remain separate. Their strict/global open dispositions must not be presented as reasons to repeat the already accepted scoped campaign. Any broader certification requires evidence for its intended scope. This update makes no completion claim for Lots 3–5.
+The global [44-requirement assessment](LOT2_INTEGRITY.md) and [ten operational evidence contracts](LOT2_QUALIFICATION.md) remain separate. Their strict/global open dispositions must not be presented as reasons to repeat the accepted scoped campaign. Lots 3–5 preserve those exclusions. The final dossier qualifies only the declared research-data scope; broader certification requires evidence for its intended use.
 
 ## Reading earlier reports
 

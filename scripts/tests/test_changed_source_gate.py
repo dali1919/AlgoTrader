@@ -6,7 +6,8 @@ import unittest
 
 
 class ChangedSourceGateTests(unittest.TestCase):
-    def verify(self, production_change=False, changed_hits=1, instrument_changed=True, unchanged_hits=1):
+    def verify(self, production_change=False, changed_hits=1, instrument_changed=True, unchanged_hits=1,
+               event_environment=None):
         with tempfile.TemporaryDirectory() as directory:
             repository = Path(directory)
 
@@ -47,7 +48,9 @@ class ChangedSourceGateTests(unittest.TestCase):
                 '<lines>' + lines + '</lines></class></classes></package></packages></coverage>')
             script = Path(__file__).resolve().parents[1] / "verify-test-results.py"
             return subprocess.run(["python3", str(script)], cwd=repository, capture_output=True,
-                                  text=True, env={**os.environ, "GITHUB_BASE_REF": "baseline"})
+                                  text=True, env={**os.environ, "ALGOTRADER_COVERAGE_BASE_REF": "",
+                                                  "GITHUB_BASE_REF": "baseline",
+                                                  **(event_environment or {})})
 
     def test_test_only_change_keeps_global_gate_and_skips_empty_changed_source_metric(self):
         result = self.verify()
@@ -78,6 +81,35 @@ class ChangedSourceGateTests(unittest.TestCase):
 
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("Changed C# line coverage: 1/1 (100.0%)", result.stdout)
+
+    def test_push_with_empty_github_base_still_measures_changed_source(self):
+        result = self.verify(production_change=True, event_environment={
+            "GITHUB_BASE_REF": "", "ALGOTRADER_COVERAGE_BASE_REF": "baseline"})
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Changed C# line coverage: 1/1 (100.0%)", result.stdout)
+
+    def test_push_with_uncovered_changed_source_still_fails(self):
+        result = self.verify(production_change=True, changed_hits=0, event_environment={
+            "GITHUB_BASE_REF": "", "ALGOTRADER_COVERAGE_BASE_REF": "baseline"})
+
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("changed C# source line coverage is below 80.0%", result.stderr)
+
+    def test_explicit_coverage_base_overrides_event_specific_base(self):
+        result = self.verify(production_change=True, event_environment={
+            "GITHUB_BASE_REF": "missing-event-ref", "ALGOTRADER_COVERAGE_BASE_REF": "baseline"})
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Changed C# line coverage: 1/1 (100.0%)", result.stdout)
+
+    def test_github_actions_without_any_coverage_base_fails_closed(self):
+        result = self.verify(production_change=True, event_environment={
+            "GITHUB_ACTIONS": "true", "GITHUB_BASE_REF": "",
+            "ALGOTRADER_COVERAGE_BASE_REF": ""})
+
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("coverage base reference is required", result.stderr)
 
 
 if __name__ == "__main__":

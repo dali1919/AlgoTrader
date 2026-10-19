@@ -1,0 +1,9 @@
+{
+  "Endpoint": "https://paper-api.alpaca.markets/v2/calendar",
+  "Parameters": {
+    "start": "2016-01-01",
+    "end": "2026-10-17"
+  },
+  "CapturedAtUtc": "2026-10-18T23:06:28.867026+00:00",
+  "Sha256": "7bfc9e6cd5745bfaa435940fb627c7ec41ab31e146d0e60c90ddf4823dfe3da0"
+}

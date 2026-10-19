@@ -71,3 +71,35 @@ class AuctionCaptureTests(unittest.TestCase):
             with self.assertRaises(ValueError):read_auction_captures(root,['SPY'],'2016-01-01','2026-10-16')
             data['next_page_token']='missing';raw=json.dumps(data).encode();receipt['Sha256']=hashlib.sha256(raw).hexdigest();(root/'auctions-0.json').write_bytes(raw);(root/'auctions-0.receipt.json').write_text(json.dumps(receipt))
             with self.assertRaises(ValueError):read_auction_captures(root,['SPY'],'2016-01-01','2026-10-16')
+
+class PrimaryVenueIdentityTests(unittest.TestCase):
+    def test_documented_same_venue_codes_preserve_the_original_code(self):
+        row={'d':'2016-07-05','c':[{'x':'T','p':94.99,'s':100,'c':'6','t':'2016-07-05T20:00:00Z'}]}
+        result=primary_auction_closes([row],['Q','T'],'2016-07-05','2016-07-05')
+        self.assertEqual(result[0]['ExchangeCode'],'T')
+        self.assertEqual(result[0]['AcceptedVenueCodes'],['Q','T'])
+    def test_conflicting_aliases_do_not_allow_price_based_selection(self):
+        prints=[{'x':code,'p':price,'s':100,'c':'6','t':'2016-07-05T20:00:00Z'} for code,price in [('Q',94.99),('T',95.04)]]
+        with self.assertRaises(ValueError):primary_auction_closes([{'d':'2016-07-05','c':prints}],['Q','T'],'2016-07-05','2016-07-05')
+    def test_empty_or_duplicate_venue_code_sets_are_rejected(self):
+        for codes in [[],['Q','Q'],['NASDAQ'],['q']]:
+            with self.subTest(codes=codes), self.assertRaises(ValueError):primary_auction_closes([],codes,'2016-07-05','2016-07-05')
+
+class SupplementalMinuteTests(unittest.TestCase):
+    def test_minute_corroboration_is_not_daily_price_substitution(self):
+        from lot2_close_reference import assess_last_regular_minute
+        row={'t':'2016-03-31T19:59:00Z','o':48.53,'h':48.54,'l':48.51,'c':48.52,'v':10,'vw':48.53}
+        result=assess_last_regular_minute([row],'2016-03-31T20:00:00Z',48.52,.01,.0001)
+        self.assertTrue(result['NumericallySupportsPrimary'])
+        self.assertFalse(result['EligibleForDailySubstitution'])
+        self.assertEqual(result['Convention'],'ConsolidatedLastRegularMinuteClose')
+    def test_matching_vwap_is_not_selected_when_close_disagrees(self):
+        from lot2_close_reference import assess_last_regular_minute
+        row={'t':'2020-07-09T19:59:00Z','o':382.95,'h':383.2,'l':382.59,'c':382.6599,'v':10,'vw':383.01}
+        self.assertFalse(assess_last_regular_minute([row],'2020-07-09T20:00:00Z',383.01,.01,.0001)['NumericallySupportsPrimary'])
+    def test_missing_or_incomplete_minutes_never_prove_a_close(self):
+        from lot2_close_reference import assess_last_regular_minute
+        self.assertEqual(assess_last_regular_minute([],'2020-07-09T20:00:00Z',383.01,.01,.0001)['Status'],'MissingMinute')
+        row={'t':'2020-07-09T20:00:00Z','o':383.01,'h':383.01,'l':383.01,'c':383.01,'v':10}
+        with self.assertRaises(ValueError):assess_last_regular_minute([row],'2020-07-09T20:00:00Z',383.01,.01,.0001)
+        with self.assertRaises(ValueError):assess_last_regular_minute([row,row],'2020-07-09T20:00:00Z',383.01,.01,.0001)

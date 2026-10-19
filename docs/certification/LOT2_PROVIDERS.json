@@ -264,5 +264,27 @@
       ],
       "Scope": "Retained NYSE-family calendar only; other years and Nasdaq venues remain unqualified"
     }
-  ]
+  ],
+  "PrimaryVenueCodeSets": {
+    "ARCX": [
+      "P"
+    ],
+    "XNYS": [
+      "N"
+    ],
+    "XNGS": [
+      "Q",
+      "T"
+    ],
+    "XNMS": [
+      "Q",
+      "T"
+    ]
+  },
+  "PrimaryVenueCodeReference": {
+    "Url": "https://www.nyse.com/publicdocs/nyse/data/Daily_TAQ_Client_Spec_v3.3.pdf",
+    "File": "nyse-taq-participant-codes.pdf",
+    "Sha256": "ecd141c51c54c7f2778cfecd47e3affa6774c7986902aab2782898b977911537",
+    "Scope": "Participant venue identity only. Preserve original provider codes; tape-specific encoding and price qualification are separate controls."
+  }
 }

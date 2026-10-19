@@ -5,8 +5,9 @@ from zoneinfo import ZoneInfo
 
 
 def primary_auction_closes(rows, exchange, start, end):
-    if not exchange or len(exchange) != 1:
-        raise ValueError('An explicit primary exchange code is required')
+    codes=[exchange] if isinstance(exchange,str) else list(exchange) if isinstance(exchange,(list,tuple)) else []
+    if not codes or len(codes)!=len(set(codes)) or any(not isinstance(code,str) or len(code)!=1 or not 'A'<=code<='Z' for code in codes):
+        raise ValueError('Explicit unique primary venue codes are required')
     first,last=date.fromisoformat(start),date.fromisoformat(end)
     if first>last:raise ValueError('Invalid auction reference window')
     output=[];seen=set()
@@ -15,7 +16,7 @@ def primary_auction_closes(rows, exchange, start, end):
         if not first<=session<=last:continue
         if session in seen:raise ValueError('Duplicate auction session')
         seen.add(session)
-        prints=[p for p in (row.get('c') or []) if p['x']==exchange]
+        prints=[p for p in (row.get('c') or []) if p['x'] in codes]
         if not prints:continue
         for p in prints:
             timestamp=datetime.fromisoformat(p['t'].replace('Z','+00:00'))
@@ -24,7 +25,7 @@ def primary_auction_closes(rows, exchange, start, end):
             if timestamp.tzinfo is None or timestamp.astimezone(ZoneInfo('America/New_York')).date()!=session:
                 raise ValueError('Closing print timestamp does not match exchange session')
         if len({p['p'] for p in prints})!=1:raise ValueError('Conflicting primary closing prices require explicit adjudication')
-        output.append({'Session':session.isoformat(),'Close':prints[0]['p'],'ExchangeCode':exchange,
+        output.append({'Session':session.isoformat(),'Close':prints[0]['p'],'ExchangeCode':prints[0]['x'],'AcceptedVenueCodes':sorted(codes),
                        'Convention':'PrimaryExchangeAuction','Prints':prints})
     return sorted(output,key=lambda row:row['Session'])
 
@@ -97,3 +98,21 @@ def read_auction_captures(directory, symbols, start, end):
         if token:seen.add(token)
     if token:raise ValueError('Incomplete auction pagination')
     return result,receipts
+
+
+def assess_last_regular_minute(rows, close_utc, primary_close, absolute, relative):
+    from datetime import timedelta
+    import sys
+    closing=datetime.fromisoformat(close_utc.replace('Z','+00:00'))
+    if closing.tzinfo is None or not all(math.isfinite(v) and v>=0 for v in [absolute,relative]) or not math.isfinite(primary_close) or primary_close<=0:
+        raise ValueError('Invalid minute diagnostic policy or calendar close')
+    result={'Convention':'ConsolidatedLastRegularMinuteClose','EligibleForDailySubstitution':False,'NumericallySupportsPrimary':False}
+    if not rows:return {**result,'Status':'MissingMinute'}
+    if len(rows)!=1:raise ValueError('Ambiguous final regular-session minute')
+    row=rows[0];at=datetime.fromisoformat(row['t'].replace('Z','+00:00'))
+    if at.tzinfo is None or at!=closing-timedelta(minutes=1):raise ValueError('Minute is not the final regular-session interval')
+    if not all(math.isfinite(row[k]) and row[k]>0 for k in ['o','h','l','c','v']) or not row['l']<=min(row['o'],row['c'])<=max(row['o'],row['c'])<=row['h']:
+        raise ValueError('Invalid final-minute OHLCV')
+    allowance=absolute+relative*abs(primary_close);roundoff=4*sys.float_info.epsilon*max(1,abs(primary_close),abs(row['c'])) if allowance>0 else 0
+    return {**result,'Status':'ObservedMinute','ReferenceClose':row['c'],'Difference':abs(primary_close-row['c']),'Tolerance':allowance,
+            'NumericallySupportsPrimary':abs(primary_close-row['c'])<=allowance+roundoff,'Bar':row}

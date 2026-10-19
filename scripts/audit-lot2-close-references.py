@@ -20,7 +20,12 @@ def audit(configuration, captures, campaign, output):
     days=calendar_days(json.loads(calendar_raw),start,end);sessions={d['Date'] for d in days if d['CloseUtc'] is not None}
     (output/'provider-calendar-days.json').write_text(json.dumps(days,indent=2)+'\n')
     policy=configuration['ReconciliationPolicy'];absolute,relative=policy['AbsoluteTolerance'],policy['RelativeTolerance'];results=[]
-    codes={'ARCX':'P','XNYS':'N','XNGS':'Q','XNMS':'Q'}
+    codes=configuration.get('PrimaryVenueCodeSets',{'ARCX':['P'],'XNYS':['N'],'XNGS':['Q'],'XNMS':['Q']})
+    venue_reference=configuration.get('PrimaryVenueCodeReference')
+    if venue_reference:
+        reference_file=(captures/venue_reference['File']).resolve()
+        if not reference_file.is_relative_to(captures.resolve()) or hashlib.sha256(reference_file.read_bytes()).hexdigest()!=venue_reference['Sha256']:
+            raise ValueError('Venue identity source hash mismatch')
     for instrument in instruments:
         symbol=instrument['Symbol'];p=json.loads((campaign/'normalized'/('TwelveData-'+symbol+'.json')).read_text())['Rows'];r=json.loads((campaign/'normalized'/('Alpaca-'+symbol+'.json')).read_text())['Rows']
         original=compare_prices(p,r,absolute,relative);original_conflicts={x['Session']:x for x in original['Discrepancies']};references=[];ambiguous=[]
@@ -40,7 +45,7 @@ def audit(configuration, captures, campaign, output):
             if day in refs:
                 status='PrimaryAuctionDisagreesWithTwelveData' if day in mismatch else 'PrimaryAuctionSupportsTwelveData'
                 if status=='PrimaryAuctionSupportsTwelveData':
-                    alternate=[x for x in auction_by_day[day].get('c') or [] if x['x']!=refs[day]['ExchangeCode'] and abs(x['p']-conflict['ReferenceClose'])<=absolute+relative*abs(conflict['ReferenceClose'])]
+                    alternate=[x for x in auction_by_day[day].get('c') or [] if x['x'] not in refs[day]['AcceptedVenueCodes'] and abs(x['p']-conflict['ReferenceClose'])<=absolute+relative*abs(conflict['ReferenceClose'])]
                     if alternate:status='DifferentClosingVenuePrints'
             classified.append({'Session':day,'Classification':status,'OriginalComparison':conflict,'PrimaryAuction':refs.get(day),'ClosingPrints':auction_by_day.get(day,{}).get('c')})
         off_calendar=[{'Provider':provider,'Session':row['Session'],'Observation':row} for provider,rows in [('TwelveData',p),('Alpaca',r)] for row in rows if row['Session'] not in sessions]
@@ -59,9 +64,9 @@ def audit(configuration, captures, campaign, output):
         reference_crosschecks.append({'Reference':record['Path'],'ComparedDates':len(overlap),'DifferentDates':differences})
     totals=Counter()
     for row in results:totals.update(row['Classifications'])
-    report={'Scope':configuration['Scope'],'ReleaseEligible':False,'SourceCaptureReceipts':receipts,'CalendarReceipt':calendar_receipt,'ExpectedProviderSessions':len(sessions),'OriginalConflicts':sum(x['OriginalConflicts'] for x in results),
+    report={'Scope':configuration['Scope'],'ReleaseEligible':False,'VenueIdentityReference':venue_reference,'SourceCaptureReceipts':receipts,'CalendarReceipt':calendar_receipt,'ExpectedProviderSessions':len(sessions),'OriginalConflicts':sum(x['OriginalConflicts'] for x in results),
             'Classifications':dict(totals),'Symbols':results,'CalendarCrosschecks':reference_crosschecks,
-            'Limits':['Auction prices are a distinct convention, not a blanket replacement for daily bars','Historical Nasdaq provider exchange-code normalization still requires supplier confirmation','Current metadata is not complete historical listing/lifetime proof','Provider calendar is a scoped crosscheck; original exchange authority and capture/publication qualification remain required','No adjudication approval, price replacement, or full release certificate is produced']}
+            'Limits':['Auction prices are a distinct convention, not a blanket replacement for daily bars','Participant identity normalization does not establish tape-code conformance or financial quote authority','Current metadata is not complete historical listing/lifetime proof','Provider calendar is a scoped crosscheck; original exchange authority and capture/publication qualification remain required','No adjudication approval, price replacement, or full release certificate is produced']}
     (output/'close-reference-audit.json').write_text(json.dumps(report,indent=2)+'\n')
     return report
 

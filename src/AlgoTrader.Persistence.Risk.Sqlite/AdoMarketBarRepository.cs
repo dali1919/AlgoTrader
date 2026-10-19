@@ -116,7 +116,7 @@ public sealed class AdoMarketBarRepository(
         updateCommand.Prepare();
         var insertedRows = 0;
         var updatedRows = 0;
-        var capturedTicks = DateTimeOffset.UtcNow.UtcDateTime.Ticks;
+        var capturedTicks = (clock ?? TimeProvider.System).GetUtcNow().UtcTicks;
 
         foreach (var bar in bars)
         {

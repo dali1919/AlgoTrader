@@ -1,0 +1,47 @@
+# Lots 3–4 Quant QA supplement
+
+Baseline: merged master `59a74112aab79138cc9355bd95c4c815f65b6f38` (19 October 2026). This report supplements the accepted R&D reconstruction scope. It does not replace or promote an issued certificate. The four retained certificate JSON files are bound by `QUANT_SUPPLEMENT_BASELINE.json`; the qualification script rejects changed bytes.
+
+## Acceptance and traceability
+
+All tests are in `tests/Certification/AlgoTrader.Tests.DataCertification`, category `QuantSupplement`. External HTTP boundaries use deterministic handlers; persistence uses real isolated SQLite databases. Synthetic references below are authored acceptance oracles, not independently acquired historical observations.
+
+| Priority | Requirement | Added scenario / fixture | Qualification boundary |
+|---|---|---|---|
+| P0 | DBR-033 | `MacroReferenceSupplementTests`: persisted FEDFUNDS/UNRATE revisions, percent versus percentage-point changes, CPI index/YoY arithmetic, missing months, unsupported quarterly frequency | Synthetic reference controls; authoritative real-series profile/corpus qualification remains open |
+| P0 | DBR-034 | ALFRED date-only parser → immutable SQLite store → cutoff checks before eligibility and before/at actual capture | Conservative eligibility is not the provider publication/accessibility instant; remains partial |
+| P0 | DBR-044 | `MultilingualExtractionSupplementTests`: manually annotated English, French, German, Arabic and Japanese HTML; exact normalized text and raw UTF-8 bytes, financial numbers, punctuation, Unicode and boilerplate removal | Five synthetic documents; natural corpus, independently reviewed annotations, PDF/OCR quality remain open |
+| P0 | DBR-063 | `FinancialConventionSupplementTests`: equal-price observations with different instrument/catalog/currency/bar-size/split/dividend/close metadata rejected in both input orders | No independent provider product/calendar/price adjudication is inferred |
+| P1 | DBR-092 | `ResourceMeasurementSupplementTests`: 100,000 rows, exact readback, elapsed time and resource observations | Local bounded workload; no deployment SLA |
+| P1 | DBR-095 | Eight readers/two writers released together; 400 reads/100 writes; nearest-rank p50/p95/p99 and max for each operation, exact final rows/revisions | Zero failed operations required; p95 < 500 ms; p99 is reported without inventing a new SLA |
+| P1 | DBR-097 | Three complete replays of the 100k corpus; all revision IDs and rows retained, zero inserted/updated rows on replay; 10ms managed/native peak sampling | Sampling is not a long-duration leak proof; virtualized CPU/RSS is explicitly unqualified |
+| P1 | DBR-110 | `SecretLeakageSupplementTests`: query keys, bearer tokens and nested exceptions in GDELT/Fed failure paths; report JSON and logger capture checked | Other importers, outbound HttpClient diagnostics and deployed artifact leakage remain open |
+| P1 | DBR-111 | `NetworkBoundarySupplementTests`: alternate IPv4 forms, IPv4-mapped IPv6, link-local/ULA/CGNAT/metadata targets, authority confusion; initial, redirect chain and redirect loop checks | URL/redirect policy only; no DNS/address pinning or deployed egress proof |
+| P1 | DBR-114 | `RecoveryApiSupplementTests`: four production stores, verified backup, controlled header corruption, new-directory restore, fresh HTTP read of identical native version, tampered backup rejection | HTTP harness uses production persistence; full deployed host/operator/production-corpus incident qualification remains open |
+
+## Behavior correction and TDD
+
+The first executed NUnitLite supplement run contained 33 cases: 30 passed and three failed. All failures demonstrated that `ExternalDataHub` exported GDELT exception messages containing synthetic credentials. Inspection also confirmed that GDELT and Fed exception objects were passed to the logger. The minimal fix keeps provider/query context and exception type, while omitting exception messages/inner exceptions from those two failure paths. No parser, financial tolerance, schema, provider dependency or architecture changed.
+
+After correction the 36-case suite passed without skips. Raw red/green receipts and source-bound final verification are retained under `evidence/quant-supplement/`. The local harness uses .NET 8.0.28, NUnitLite 3.14.0 and Roslyn 8.0.422 compilation with warnings as errors. This supplements standard SDK/adapter CI; it is not a substitute for its build/analyzer/coverage gates.
+
+## Measured observations
+
+The first complete local run ingested 100,000 rows in 5.56 s, then replayed them in 4.14/4.16/4.09 s including native revision and exact canonical readback. No revision identity drift occurred. Managed peak samples were approximately 115/145/139/162 MB. Native process counters returned zero CPU and an implausible 2.1 MB RSS; these are **not qualified resource evidence**. Subsequent runs report raw observations plus `NativeTelemetryAvailable`; the managed heap bound remains checked. Neither sampled peaks nor these four runs prove absence of a memory leak.
+
+The same run measured read p50/p95/p99 at 1.02/152.26/1052.70 ms and write p50/p95/p99 at 4.11/7.59/17.60 ms, with no failed operations. Read maximum reached 2109.77 ms. The local p95 gate passed, but the tail shows SQLite read contention worth monitoring. Restore plus HTTP restart/readback took 0.132 s on the tiny synthetic fixture; this is not a production RTO claim. Use raw final receipts and fresh CI observations for the exact current measurements.
+
+## Reproduction and evidence policy
+
+Before building/executing, capture the current sources:
+
+```bash
+python3 scripts/qualify-quant-supplement.py --capture-source TestResults/QuantSupplement/pre-execution-source.json
+dotnet build AlgoTrader.sln -c Release --warnaserror
+dotnet test tests/Certification/AlgoTrader.Tests.DataCertification/AlgoTrader.Tests.DataCertification.csproj -c Release --no-build --results-directory TestResults/DataCertification --logger 'trx;LogFileName=DataCertification.trx' --collect:'XPlat Code Coverage'
+python3 scripts/qualify-quant-supplement.py --source-receipt TestResults/QuantSupplement/pre-execution-source.json --results TestResults/DataCertification/DataCertification.trx --output TestResults/QuantSupplement/report.json
+```
+
+CI runs the supplement as part of the complete certification project, retains the source receipt, TRX and machine report for 90 days, and keeps the existing global/changed-production C# 80% coverage gates. The qualifier requires all 13 mandatory methods / 36 cases, rejects missing/duplicate/failed/skipped results, stale source and altered historical certificates, and records every source hash and execution receipt hash. Its decision is only `AdditionalOfflineControlsExecuted`, with `GlobalCertificationPromoted=false`. Evidence-policy tests exercise both NUnit XML and TRX parsing, adverse execution cases, source drift and certificate mutation.
+
+The full Release solution was restored and built with the SDK MSBuild 17.11 entry point and warnings as errors. The `dotnet` CLI launcher reports process/thread metadata errors here; invoking SDK MSBuild directly works. A direct standard VSTest execution was also attempted and aborted in `TestEngine.ShouldRunInProcess` before test execution. Local NUnitLite receipts and GitHub adapter/coverage CI are therefore reported separately. Historical certificate bytes, requirement dispositions and the global gaps are unchanged. No new global or financial corpus certification is granted by these tests.

@@ -12,6 +12,8 @@ AlgoTrader is a modular .NET 8 financial research platform for collecting and pr
 | Lot 4 | Operational reference workflows; PR #34 merged | Exercised local/API/storage scope; full global release remains ungranted |
 | Lot 5 | Issued `CertifiedForDeclaredResearchDataScope`: portable frozen datasets, purge/embargo and independent market-window replay | Same accepted R&D scope; predictive performance, live execution and global certification remain ungranted |
 
+Additional Lots 3–4 P0/P1 controls and their remaining qualification limits are documented in the [Quant QA supplement](docs/certification/QUANT_SUPPLEMENT_REPORT.md). Issued certificates remain unchanged.
+
 The existing Lot 2 certificate already covers the declared retrospective R&D use. Later lots reuse its retained evidence. See [certification status and evidence](docs/certification/README.md) and the [Lot 5 research-data dossier](docs/certification/LOT5_RESEARCH_DATA.md) for scope, reproducibility and remaining boundaries.
 
 ## Architecture

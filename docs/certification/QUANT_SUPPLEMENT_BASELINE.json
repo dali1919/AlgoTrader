@@ -1,0 +1,9 @@
+{
+  "BaselineCommit": "59a74112aab79138cc9355bd95c4c815f65b6f38",
+  "PreservedCertificatesSha256": {
+    "docs/certification/LOT2_REFERENCE_CERTIFICATION.json": "e4e2f49ffc7416c6d513d7457bba1dfbeac363f90f48937cd15f2ad2acd94887",
+    "docs/certification/LOT4_REFERENCE_CERTIFICATION.json": "eef25dabd4386601cd1b21cd355ecb0e2a94d26aa16ecac422bcfd3c6fd40044",
+    "docs/certification/evidence/lot2/scoped-reference-deployment/linux-certificate.json": "8d2a8e718a7a63a706fb8ea2975bff7bc6c27645e01624fb7734c8dc1edbbd51",
+    "docs/certification/evidence/lot4/inherited/certificate.json": "7d6bdd9fa18903a8415444ac6a7ece41475535935420acac1ca14620e5e93b55"
+  }
+}

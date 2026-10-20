@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 from coverage_report import merge_production_coverage, file_coverage
 
 EXPECTED = {
+    "Technical.ML.Tests": Path("TestResults/Technical.ML.Tests/Technical.ML.Tests.trx"),
     "Industrial.SmokeTests": Path("TestResults/Industrial.SmokeTests/Industrial.SmokeTests.trx"),
     "Discovery.SmokeTests": Path("TestResults/Discovery.SmokeTests/Discovery.SmokeTests.trx"),
     "DiscoveryLearning.SmokeTests": Path("TestResults/DiscoveryLearning.SmokeTests/DiscoveryLearning.SmokeTests.trx"),
@@ -171,4 +172,5 @@ if errors:
     raise SystemExit(1)
 
 print(f"Verified {total_tests} NUnit tests across {len(EXPECTED)} test projects.")
+
 

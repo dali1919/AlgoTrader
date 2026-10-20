@@ -31,3 +31,5 @@ Lot 1 assessment exports and the global Lot 2 assessment are evidence-bound hist
 Dated audits, root audit reports, earlier Lot 2 acquisition/remediation campaigns and feature guides with version suffixes record their original scope. They are retained for provenance, not a second current roadmap. Their historical failures or unimplemented features may have later dispositions; consult current guides and the certification status page. Generated reports, original captures, manifests and hashes remain unchanged.
 
 The older feature guides cover [scenario inputs](DATA_PREDICTION_V6.md), [AI models](AI_PREDICTION_V7.md), [historical training](HISTORICAL_TRAINING_V8.md), [discovery](UNSUPERVISED_DISCOVERY_V9.md), [chronological learning](DISCOVERY_LEARNING_V10.md), [free archives](FREE_HISTORICAL_ARCHIVES_V11.md) and [discovery orchestration](DISCOVERY_V12.md). Their filenames are retained to preserve existing links.
+
+- [Technical ML target architecture and research lifecycle](ML_TARGET_ARCHITECTURE.md): feature store, benchmark-relative targets, native learning, validation, optional worker and shared meta-input boundaries.

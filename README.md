@@ -70,3 +70,5 @@ Both 80% C# coverage gates remain mandatory. No trading alpha, profitability, li
 ## Documentation
 
 Use the [documentation index](docs/README.md) for setup, architecture, providers, research and qualification. The README describes current capabilities; dated audits, campaign reports and earlier increment guides retain historical context in their own documents and Git history.
+
+The [technical ML architecture](docs/ML_TARGET_ARCHITECTURE.md) separates fifty unweighted features, a calibrated LightGBM challenger, descriptive context and an injectable feature/model store. Its optional monthly research lifecycle retains candidate/current models with paired chronological validation and rollback; predictive advantage remains unestablished.

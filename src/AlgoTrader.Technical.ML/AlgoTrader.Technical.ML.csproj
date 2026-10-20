@@ -5,6 +5,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../AlgoTrader.Technical.Features/AlgoTrader.Technical.Features.csproj" />
+    <ProjectReference Include="../AlgoTrader.MachineLearning.Contracts/AlgoTrader.MachineLearning.Contracts.csproj" />
     <PackageReference Include="Microsoft.ML" Version="4.0.2" />
     <PackageReference Include="Microsoft.ML.LightGbm" Version="4.0.2" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />

@@ -4,8 +4,15 @@ namespace AlgoTrader.Technical.ML;
 
 public static class TechnicalMlCampaign
 {
-    public static async Task RunAsync(TechnicalMlCampaignRequest request, string outputDirectory,
-        CancellationToken cancellationToken = default)
+    public static Task RunAsync(TechnicalMlCampaignRequest request, string outputDirectory,
+        CancellationToken cancellationToken = default) => RunCoreAsync(request, outputDirectory, null, cancellationToken);
+
+    internal static Task RunWithStoredFeaturesAsync(TechnicalMlCampaignRequest request, string outputDirectory,
+        IReadOnlyDictionary<string, TechnicalFeatureFrame[]> storedFeatures, CancellationToken cancellationToken) =>
+        RunCoreAsync(request, outputDirectory, storedFeatures, cancellationToken);
+
+    private static async Task RunCoreAsync(TechnicalMlCampaignRequest request, string outputDirectory,
+        IReadOnlyDictionary<string, TechnicalFeatureFrame[]>? storedFeatures, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
         if (Directory.Exists(outputDirectory) || request.Series.Length == 0 || request.Folds.Length == 0
@@ -21,7 +28,9 @@ public static class TechnicalMlCampaign
         Directory.CreateDirectory(outputDirectory);
         var json = new JsonSerializerOptions { WriteIndented = true };
         await File.WriteAllTextAsync(Path.Combine(outputDirectory, "request.json"), JsonSerializer.Serialize(request, json), cancellationToken);
-        var rows = request.Series.SelectMany(series => TechnicalMlDataset.Build(series, request.Protocol)).ToArray();
+        var rows = request.Series.SelectMany(series => storedFeatures is null
+            ? TechnicalMlDataset.Build(series, request.Protocol, request.Benchmark)
+            : TechnicalMlDataset.BuildWithFeatures(series, request.Protocol, storedFeatures[series.Symbol], request.Benchmark)).ToArray();
         var results = new List<TechnicalMlEvaluation>();
         foreach (var fold in request.Folds.OrderBy(fold => fold.TestStart))
         {
@@ -40,12 +49,13 @@ public static class TechnicalMlCampaign
         }
         await File.WriteAllTextAsync(Path.Combine(outputDirectory, "report.json"), JsonSerializer.Serialize(new
         {
-            Target = TechnicalMlProtocol.TargetDefinition,
+            Target = request.Protocol.TargetId,
             request.Protocol,
             PredictiveValidation = "NotEstablished",
             TemporalMode = "RetrospectiveReconstructionNotProspectivelyRegistered",
             PriceConvention = "SplitAdjustedOHLCNoDividends",
-            VolumeIncluded = false,
+            FeatureSchema = TechnicalFeatureBuilder.SchemaId,
+            VolumePolicy = "QualifiedOnlyWithExplicitAvailabilityMask",
             Results = results
         }, json), cancellationToken);
     }

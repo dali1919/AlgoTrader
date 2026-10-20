@@ -12,5 +12,6 @@
     <PackageReference Include="NUnit3TestAdapter" Version="4.5.0" />
     <PackageReference Include="coverlet.collector" Version="6.0.0" />
     <ProjectReference Include="../../../src/AlgoTrader.Technical.ML/AlgoTrader.Technical.ML.csproj" />
+    <ProjectReference Include="../../../src/AlgoTrader.Persistence.MachineLearning.Sqlite/AlgoTrader.Persistence.MachineLearning.Sqlite.csproj" />
   </ItemGroup>
 </Project>

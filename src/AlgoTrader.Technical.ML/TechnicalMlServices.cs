@@ -8,6 +8,20 @@ public static class TechnicalMlServices
     {
         services.AddSingleton<TechnicalMlTrainer>();
         services.AddSingleton<ITechnicalMlPredictor, TechnicalMlPredictor>();
+        services.AddSingleton<TechnicalMlAnalysisService>();
+        services.AddTransient<TechnicalMlPipeline>();
+        services.AddTransient<ITechnicalMlPipeline, TechnicalMlPipeline>();
+        return services;
+    }
+
+    public static IServiceCollection AddTechnicalMlWorker<TSource>(this IServiceCollection services, TechnicalMlWorkerOptions? options = null)
+        where TSource : class, ITechnicalMlJobSource
+    {
+        var settings = options ?? new();
+        settings.Validate();
+        services.AddSingleton(settings);
+        services.AddSingleton<ITechnicalMlJobSource, TSource>();
+        services.AddHostedService<TechnicalMlWorker>();
         return services;
     }
 }

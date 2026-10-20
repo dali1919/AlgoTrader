@@ -59,7 +59,10 @@ public sealed class TechnicalMlTrainer
             "SplitAdjustedOHLCNoDividends", bytes, slope, intercept,
             split.Train.Max(row => row.LabelEndAt!.Value), split.Calibration.Max(row => row.LabelEndAt!.Value),
             split.Train.Average(row => row.Label == true ? 1.0 : 0.0), split.Train.Length, split.Calibration.Length, diagnostics);
-        return model with { Id = TechnicalMlIntegrity.Compute(model) };
+        return model with
+        {
+            Id = TechnicalMlIntegrity.Compute(model)
+        };
     }
 
     private static TechnicalMlInput ToInput(TechnicalMlRow row) => new() { Features = row.Features, Label = row.Label == true };

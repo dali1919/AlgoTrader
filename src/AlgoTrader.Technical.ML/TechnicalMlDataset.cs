@@ -3,7 +3,10 @@ namespace AlgoTrader.Technical.ML;
 public static class TechnicalMlDataset
 {
     public const int FeatureCount = 14;
-    public static IReadOnlyList<string> FeatureNames { get; } = Array.AsReadOnly<string>(["gapSma20", "gapSma50", "gapSma200", "slopeSma50",
+    public static IReadOnlyList<string> FeatureNames
+    {
+        get;
+    } = Array.AsReadOnly<string>(["gapSma20", "gapSma50", "gapSma200", "slopeSma50",
         "rsi14", "macdRelative", "macdHistogramRelative", "atr14Relative", "adx14", "return5", "return20",
         "return60", "volatility20", "bollingerWidth20"]);
 

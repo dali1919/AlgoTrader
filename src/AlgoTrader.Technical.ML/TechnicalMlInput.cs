@@ -7,5 +7,8 @@ public sealed class TechnicalMlInput
     [VectorType(TechnicalMlDataset.FeatureCount)]
     public float[] Features { get; set; } = [];
 
-    public bool Label { get; set; }
+    public bool Label
+    {
+        get; set;
+    }
 }

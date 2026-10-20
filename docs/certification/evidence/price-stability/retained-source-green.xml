@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/AlgoTrader.Tests.DataCertification.dll" testcasecount="313" result="Passed" start-time="2026-10-20T09:08:16.4730427Z" end-time="2026-10-20T09:08:20.5430799Z" duration="4.069993" total="3" passed="3" failed="0" inconclusive="0" skipped="0" warnings="0" asserts="13" random-seed="26775771">
+  <command-line><![CDATA[/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/DynamicRunner.dll artifacts/local-current/AlgoTrader.Tests.DataCertification.dll --where "class =~ ResearchBaselineSource" --result=docs/certification/evidence/price-stability/retained-source-green.xml]]></command-line>
+  <filter>
+    <class re="1">ResearchBaselineSource</class>
+  </filter>
+  <test-suite type="Assembly" id="1412" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/AlgoTrader.Tests.DataCertification.dll" runstate="Runnable" testcasecount="313" result="Passed" start-time="2026-10-20T09:08:16.4730427Z" end-time="2026-10-20T09:08:20.5430799Z" duration="4.069993" total="3" passed="3" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="13">
+    <environment framework-version="3.14.0.0" clr-version="8.0.28" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/53909dd3731a/AlgoTrader" machine-name="3652d5e6e6ab" user="root" user-domain="3652d5e6e6ab" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="WorkDirectory" value="/workspace/scratch/53909dd3731a/AlgoTrader" />
+      <setting name="NumberOfTestWorkers" value="8" />
+    </settings>
+    <properties>
+      <property name="_PID" value="5" />
+      <property name="_APPDOMAIN" value="DynamicRunner" />
+    </properties>
+    <test-suite type="TestSuite" id="1413" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="313" result="Passed" start-time="2026-10-20T09:08:16.4768709Z" end-time="2026-10-20T09:08:20.5430766Z" duration="4.066205" total="3" passed="3" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="13">
+      <test-suite type="TestSuite" id="1414" name="Tests" fullname="AlgoTrader.Tests" runstate="Runnable" testcasecount="313" result="Passed" start-time="2026-10-20T09:08:16.4799310Z" end-time="2026-10-20T09:08:20.5430736Z" duration="4.063142" total="3" passed="3" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="13">
+        <test-suite type="TestSuite" id="1415" name="DataCertification" fullname="AlgoTrader.Tests.DataCertification" runstate="Runnable" testcasecount="313" result="Passed" start-time="2026-10-20T09:08:16.4799471Z" end-time="2026-10-20T09:08:20.5430695Z" duration="4.063122" total="3" passed="3" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="13">
+          <test-suite type="TestSuite" id="1416" name="Tests" fullname="AlgoTrader.Tests.DataCertification.Tests" runstate="Runnable" testcasecount="313" result="Passed" start-time="2026-10-20T09:08:16.4799525Z" end-time="2026-10-20T09:08:20.5430526Z" duration="4.063100" total="3" passed="3" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="13">
+            <test-suite type="TestFixture" id="1407" name="ResearchBaselineSourceTests" fullname="AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests" classname="AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-20T09:08:16.4807669Z" end-time="2026-10-20T09:08:20.5430255Z" duration="4.062259" total="3" passed="3" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="13">
+              <properties>
+                <property name="Category" value="ResearchBaseline" />
+              </properties>
+              <test-case id="1411" name="Read_ActualFrozenCorpus_QualifiesTenGrossWealthSeriesAndRejectsTampering" fullname="AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests.Read_ActualFrozenCorpus_QualifiesTenGrossWealthSeriesAndRejectsTampering" methodname="Read_ActualFrozenCorpus_QualifiesTenGrossWealthSeriesAndRejectsTampering" classname="AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests" runstate="Runnable" seed="1430456262" result="Passed" start-time="2026-10-20T09:08:16.4916664Z" end-time="2026-10-20T09:08:19.9266765Z" duration="3.435094" asserts="9" />
+              <test-suite type="ParameterizedMethod" id="1410" name="Read_ResealedCorpus_RejectsReplacementTrustAnchors" fullname="AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests.Read_ResealedCorpus_RejectsReplacementTrustAnchors" classname="AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-20T09:08:19.9283765Z" end-time="2026-10-20T09:08:20.5422545Z" duration="0.613878" total="2" passed="2" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="4">
+                <test-case id="1408" name="Read_ResealedCorpus_RejectsReplacementTrustAnchors(False)" fullname="AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests.Read_ResealedCorpus_RejectsReplacementTrustAnchors(False)" methodname="Read_ResealedCorpus_RejectsReplacementTrustAnchors" classname="AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests" runstate="Runnable" seed="813607484" result="Passed" start-time="2026-10-20T09:08:19.9286814Z" end-time="2026-10-20T09:08:20.2370038Z" duration="0.308323" asserts="2" />
+                <test-case id="1409" name="Read_ResealedCorpus_RejectsReplacementTrustAnchors(True)" fullname="AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests.Read_ResealedCorpus_RejectsReplacementTrustAnchors(True)" methodname="Read_ResealedCorpus_RejectsReplacementTrustAnchors" classname="AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests" runstate="Runnable" seed="346158971" result="Passed" start-time="2026-10-20T09:08:20.2370983Z" end-time="2026-10-20T09:08:20.5412593Z" duration="0.304162" asserts="2" />
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

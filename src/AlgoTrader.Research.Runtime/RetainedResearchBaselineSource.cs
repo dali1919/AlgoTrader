@@ -11,9 +11,18 @@ namespace AlgoTrader.HostV6;
 
 public static class RetainedResearchBaselineSource
 {
+    // A new corpus requires an explicitly reviewed version, not a replacement caller-supplied manifest.
+    private const string ApprovedCompressedSha256 = "5d2b60f5c9bf1df38532240ee6d3b72cd1adb69ac3652f34cdf5d623fce27e39";
+    private const string ApprovedDecodedSha256 = "b409340c6cc26c8532b4149912b3497e485e20eef9444c6f1c250f56f27ee34a";
+
     public static ResearchBaselineSeries[] Read(byte[] compressed, string compressedSha256, string decodedSha256,
         DateTimeOffset knownBy)
     {
+        if (!string.Equals(compressedSha256, ApprovedCompressedSha256, StringComparison.OrdinalIgnoreCase)
+            || !string.Equals(decodedSha256, ApprovedDecodedSha256, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidDataException("The research price reference requires the approved fixed-scope trust anchors.");
+        }
         if (compressed.Length > 20_000_000 || Hash(compressed) != compressedSha256.ToLowerInvariant())
         {
             throw new InvalidDataException("Frozen corpus differs from its externally retained compressed checksum.");

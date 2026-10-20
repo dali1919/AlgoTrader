@@ -2,6 +2,8 @@
 
 The first implementation joins the accepted market data scope to explicit five-session labels, purged chronological folds, a logistic baseline and independent numerical replay. See [ADR 0019](adr/0019-reproducible-market-baseline.md) for design and boundaries.
 
+The equity/ETF price reference is now maintained under the [frozen price scope policy](PRICE_RESEARCH_STABILITY.md). CI rejects replacement corpus anchors, issued-certificate drift and changes to the market-only comparison protocol. This guard preserves the existing qualification and does not widen it.
+
 ## Run
 
 Use the .NET 8 SDK from the repository root. Select an output directory that does not already exist:
@@ -12,6 +14,7 @@ dotnet test tests/Unit/AlgoTrader.UnitTests -c Release --no-build
 dotnet test tests/Integration/AlgoTrader.IntegrationTests -c Release --no-build
 dotnet run --project tools/AlgoTrader.ResearchBaselineRunner -c Release --no-build -- . TestResults/ResearchBaseline
 python3 scripts/verify-research-baseline.py --output TestResults/ResearchBaseline
+python3 scripts/verify-price-research-stability.py --output TestResults/ResearchBaseline
 ```
 
 The retained corpus and its externally stored manifest are tracked under docs/certification/evidence/lot2/scoped-reference-deployment/corpus. No credentials or external network calls are required. The manifest is a repository trust anchor, not proof that any arbitrary package is financially authoritative.

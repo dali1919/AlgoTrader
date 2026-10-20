@@ -4033,7 +4033,7 @@
     }
   ],
   "FileHashes": {
-    ".github/workflows/ci.yml": "a1d3a4b67a278ffb1d4842c51addc0018b71ea878653b1d411508b46874c0fb7",
+    ".github/workflows/ci.yml": "0164c0cb2604f901d8fdbc23f57fd2033242bc0cf884e14c7403a83751d17574",
     "docs/certification/LOT1_GAPS.json": "bff929274b5e1d56831a450c5b80b8a38715b046b21b736d7dcdbf4893370e72",
     "docs/certification/LOT2_QUALIFICATION.md": "d6c8eb3a4d49ae1c21ae6bc51013209379a62fb545e6f6bdb63ee119d0e22abc",
     "docs/certification/LOT2_QUALIFICATION_PROFILE.template.json": "fd2211b1e8bc3ae68323d45b19a1fe51b899f6f0373ba5f0d6dd0c1eca33877f",
@@ -4132,7 +4132,7 @@
     "src/AlgoTrader.Hosting.Contracts/DataHubAssetOptions.cs": "9f97eae0240e097d8bac8cf1207bbc1c20e7f5759d434bf3d51744ed9c114ff7",
     "src/AlgoTrader.Hosting.Contracts/StoredDiscoveryTrainRequest.cs": "dd41cb9f1f545afcd67fee23c5fd5c21fdfc90b2b57c59dbd2934f6bf6ff7a3e",
     "src/AlgoTrader.Hosting.Contracts/StoredMarketInputSnapshot.cs": "54863364a12b81398c152a74fc15bf04793d37c5edb2b53cc09effd79511ce63",
-    "src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs": "ffd54aff378c09097e956291fbf09b6e930ef19ae077782ef6401965728409ef",
+    "src/AlgoTrader.MarketData/AlpacaMarketHistoryProvider.cs": "8fedeca937d3412ff55b1134d2a973e42d6d2eb0bd825c0439a9ecc81cd9920e",
     "src/AlgoTrader.MarketData/CatalogMarketHistoryRequests.cs": "95f915b2e22a5c8b790d6699fba1f9024d6939f7d48bffda66c8299d450b1bb9",
     "src/AlgoTrader.MarketData/HistoricalMarketAssetResolver.cs": "8fc92b04ec8bb13ef238871283abb596d80aa19548115d699564e6b03e98bcb6",
     "src/AlgoTrader.MarketData/MarketCoverageEvaluator.cs": "cbdb8826316ac9ac53400319b72e1c7ab7814fed252bc28298b1c80fac566787",

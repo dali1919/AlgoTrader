@@ -14,6 +14,7 @@ Start with the [project README](../README.md) for current capabilities and [cert
 - [Architecture and data model](PROJECT_ARCHITECTURE_AND_DATA_MODEL.md), [dependency boundaries](CLEAN_ARCHITECTURE.md), [engineering limits](INDUSTRIAL_ARCHITECTURE.md).
 - [Architecture decisions](adr/): retained decisions, including selected persistence owners, revision-aware research, aggregation and market recovery.
 - [Data model evolution](DATA_MODEL_EVOLUTION.md), [optional adjusted close](OPTIONAL_ADJUSTED_CLOSE.md), [research validation](RESEARCH_VALIDATION.md), [strategy engine](STRATEGY_ENGINE.md).
+- [Lot 6 market baseline: protocol, execution and observed limits](RESEARCH_BASELINE.md), [architecture decision](adr/0019-reproducible-market-baseline.md).
 
 ## Qualification
 

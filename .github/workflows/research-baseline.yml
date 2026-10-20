@@ -1,0 +1,28 @@
+name: Research baseline acceptance
+on:
+  push:
+    branches: [master, codex/lot6-research-baseline]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  execute-frozen-market-baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build baseline with production analyzers
+        run: dotnet build AlgoTrader.sln -c Release --warnaserror
+      - name: Run the frozen retrospective experiment
+        run: dotnet run --project tools/AlgoTrader.ResearchBaselineRunner -c Release --no-build -- . TestResults/ResearchBaseline
+      - name: Independently replay financial features labels normalizers and probabilities
+        run: python3 scripts/verify-research-baseline.py --output TestResults/ResearchBaseline
+      - name: Retain protocol datasets models predictions and independent replay
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-baseline-evidence
+          path: TestResults/ResearchBaseline/**
+          if-no-files-found: error
+          retention-days: 90

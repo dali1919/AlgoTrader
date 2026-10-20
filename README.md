@@ -14,6 +14,8 @@ AlgoTrader is a modular .NET 8 financial research platform for collecting and pr
 
 Additional Lots 3–4 P0/P1 controls and their remaining qualification limits are documented in the [Quant QA supplement](docs/certification/QUANT_SUPPLEMENT_REPORT.md). Issued certificates remain unchanged.
 
+The [Lot 6 market baseline](docs/RESEARCH_BASELINE.md) adds an explicit offline learning experiment on that accepted basket: five-session downside labels, purged quarterly retraining, retained models and independent replay. Its first market-only result does not beat the prevalence references; predictive validation remains unestablished.
+
 The existing Lot 2 certificate already covers the declared retrospective R&D use. Later lots reuse its retained evidence. See [certification status and evidence](docs/certification/README.md) and the [Lot 5 research-data dossier](docs/certification/LOT5_RESEARCH_DATA.md) for scope, reproducibility and remaining boundaries.
 
 ## Architecture

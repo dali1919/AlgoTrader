@@ -31,7 +31,7 @@ public static class DatasetEventModelTrainer
             canonical.OutcomeDefinition.Id, canonical.CatalogVersionId, canonical.InstrumentId,
             canonical.OutcomeDefinition.HorizonDays,
             canonical.EvidenceLinks?.Select(link => link.Validation.Id).Distinct(StringComparer.Ordinal)
-                .OrderBy(id => id, StringComparer.Ordinal).ToArray());
+                .OrderBy(id => id, StringComparer.Ordinal).ToArray(), canonical.OutcomeDefinition.HorizonUnit);
         return model with
         {
             DatasetManifest = manifest,

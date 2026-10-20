@@ -49,13 +49,27 @@ public sealed class ResearchBaselineDatasetTests
         var series = Series();
         switch (fault)
         {
-            case "duplicate": series.Points[1] = series.Points[0]; break;
-            case "unordered": Array.Reverse(series.Points); break;
-            case "nonfinite": series.Points[0] = series.Points[0] with { GrossWealth = double.NaN }; break;
-            case "negative": series.Points[0] = series.Points[0] with { GrossWealth = 0 }; break;
-            case "identity": series = series with { InstrumentId = "" }; break;
-            case "hash": series = series with { SourceSha256 = "fake" }; break;
-            case "timestamp": series.Points[0] = series.Points[0] with { DecisionAtUtc = series.Points[1].DecisionAtUtc }; break;
+            case "duplicate":
+                series.Points[1] = series.Points[0];
+                break;
+            case "unordered":
+                Array.Reverse(series.Points);
+                break;
+            case "nonfinite":
+                series.Points[0] = series.Points[0] with { GrossWealth = double.NaN };
+                break;
+            case "negative":
+                series.Points[0] = series.Points[0] with { GrossWealth = 0 };
+                break;
+            case "identity":
+                series = series with { InstrumentId = "" };
+                break;
+            case "hash":
+                series = series with { SourceSha256 = "fake" };
+                break;
+            case "timestamp":
+                series.Points[0] = series.Points[0] with { DecisionAtUtc = series.Points[1].DecisionAtUtc };
+                break;
         }
 
         Assert.Throws<ArgumentException>(() => ResearchBaselineDatasetBuilder.Build(series, new(LookbackSessions: 10)));
@@ -83,7 +97,10 @@ public sealed class ResearchBaselineDatasetTests
                 continue;
             }
             var value = 100 * Math.Exp(points.Count * 0.001 + Math.Sin(points.Count) * 0.002);
-            if (points.Count >= 25) value *= 0.85;
+            if (points.Count >= 25)
+            {
+                value *= 0.85;
+            }
             points.Add(new(current, new(current.ToDateTime(new TimeOnly(23, 59)), TimeSpan.Zero), value));
         }
         return new("SPY", "spy", "catalog", "US_EQUITY", new string('a', 64), points.ToArray());

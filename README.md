@@ -20,6 +20,8 @@ The [price-only directional increment](docs/DIRECTIONAL_RESEARCH.md) adds separa
 
 The existing Lot 2 certificate already covers the declared retrospective R&D use. Later lots reuse its retained evidence. See [certification status and evidence](docs/certification/README.md) and the [Lot 5 research-data dossier](docs/certification/LOT5_RESEARCH_DATA.md) for scope, reproducibility and remaining boundaries.
 
+The [configurable static technical score](docs/STATIC_TECHNICAL_SCORING.md) describes the current market state. A separate [five-session historical projection](docs/STATIC_FORWARD_PROJECTION.md) estimates conditional probabilities and amplitude, with explicit past-validation reliability, chronological candidate selection and frequency fallback. The [executed comparison](docs/STATIC_FORWARD_VALIDATION.md) corrects the state/horizon mismatch but does not establish directional trading advantage.
+
 ## Architecture
 
 Four business APIs expose separate routes and workers, with shared composition and provider-independent persistence contracts. SQLite adapters implement the selected local storage backend. The compatibility Host exposes the combined surface.

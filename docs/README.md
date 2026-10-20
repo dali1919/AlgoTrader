@@ -17,6 +17,8 @@ Start with the [project README](../README.md) for current capabilities and [cert
 - [Lot 6 market baseline: protocol, execution and observed limits](RESEARCH_BASELINE.md), [architecture decision](adr/0019-reproducible-market-baseline.md).
 - [Price-only directional probabilities and adaptive stability](DIRECTIONAL_RESEARCH.md), [architecture decision](adr/0020-price-only-directional-probabilities.md).
 
+- [Configurable static technical state](STATIC_TECHNICAL_SCORING.md), [separate historical forward projection](STATIC_FORWARD_PROJECTION.md), and [executed chronological comparison](STATIC_FORWARD_VALIDATION.md).
+
 ## Qualification
 
 - [Current Lots 1–5 status, scope and evidence](certification/README.md).

@@ -1,0 +1,11 @@
+{
+  "ProductionRunnerParity": "Passed",
+  "Counts": {
+    "predictions.jsonl": 17020,
+    "latest.jsonl": 10
+  },
+  "AllCandidateProbabilitiesAndAmplitudesIdentical": true,
+  "InnerTrialsAndSelectionsIdentical": true,
+  "ChangedModelIds": 0,
+  "RequestSha256": "c10a5215d3be5a2fda3b441dc47582ffa2f009d59c6b21c035cfe18ed0964e9e"
+}

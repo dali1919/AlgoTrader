@@ -4,6 +4,18 @@ using AlgoTrader.Domain;
 using AlgoTrader.HostV6;
 using AlgoTrader.Prediction;
 
+if (args.Length == 3 && args[0] == "--static-forward-campaign")
+{
+    return await StaticForwardCampaign.RunAsync(args[1], args[2]);
+}
+if (args.Length == 3 && args[0] == "--static-forward-fit")
+{
+    return await StaticForwardProjectionCampaign.FitAsync(args[1], args[2]);
+}
+if (args.Length == 4 && args[0] == "--static-forward-project")
+{
+    return await StaticForwardProjectionCampaign.ProjectAsync(args[1], args[2], args[3]);
+}
 if (args.Length == 2 && args[0] == "--static-config")
 {
     return await StaticTechnicalScoringCampaign.WriteDefaultConfigurationAsync(args[1]);
@@ -18,7 +30,7 @@ if (args.Length == 3 && args[2] == "--directional")
 }
 if (args.Length != 2)
 {
-    Console.Error.WriteLine("Usage: ResearchBaselineRunner <repository-root> <new-output-directory> [--directional] | --static-config <new-config.json> | --static <request.json> <config.json> <new-output.json>");
+    Console.Error.WriteLine("Usage: ResearchBaselineRunner <repository-root> <new-output-directory> [--directional] | --static-forward-campaign <campaign.json> <new-output-directory> | --static-forward-fit <fit-request.json> <new-model.json> | --static-forward-project <request.json> <model.json> <new-output.json> | --static-config <new-config.json> | --static <request.json> <config.json> <new-output.json>");
     return 2;
 }
 var root = Path.GetFullPath(args[0]);

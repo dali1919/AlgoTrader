@@ -16,6 +16,8 @@ Additional Lots 3–4 P0/P1 controls and their remaining qualification limits ar
 
 The [Lot 6 market baseline](docs/RESEARCH_BASELINE.md) adds an explicit offline learning experiment on that accepted basket: five-session downside labels, purged quarterly retraining, retained models and independent replay. Its first market-only result does not beat the prevalence references; predictive validation remains unestablished.
 
+The [price-only directional increment](docs/DIRECTIONAL_RESEARCH.md) adds separate Down / Stable / Up probabilities with stability bounds based on the current level, trailing volatility and recent trend. It preserves the original downside reference and issued certificates. Its exploratory model does not beat the per-asset frequency comparator; predictive validation remains unestablished.
+
 The existing Lot 2 certificate already covers the declared retrospective R&D use. Later lots reuse its retained evidence. See [certification status and evidence](docs/certification/README.md) and the [Lot 5 research-data dossier](docs/certification/LOT5_RESEARCH_DATA.md) for scope, reproducibility and remaining boundaries.
 
 ## Architecture

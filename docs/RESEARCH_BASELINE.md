@@ -46,7 +46,7 @@ New NUnit tests cover exact session horizons over weekends, incomplete tail labe
 
 Recorded TDD receipts: 13 dataset cases red before implementation, four experiment cases red, one retained-source case red and one bootstrap case red. The passing local full unit run has 327 cases; targeted SQLite/API integration has three passing cases. The retained-source acceptance passes on the actual corpus. Local standard MSBuild aborts on this host's process metadata; direct SDK Roslyn compiles with warnings as errors and NUnitLite supplies local receipts. Normal solution builds, analyzers, adapter discovery and coverage are assessed by GitHub Actions. See the PR and research-baseline-evidence artifact for current source-bound results.
 
-The current Python policy suite has 214 passing tests. Historical Lot 1 requirement dispositions, Lot 2 integrity decisions and all issued certificate files are retained. No coverage threshold or original assertion is relaxed.
+The initial baseline campaign had 214 passing Python policy tests. Later price-stability and [directional research](DIRECTIONAL_RESEARCH.md) increments add policy regressions; consult their execution evidence and the current PR for consolidated counts. Historical Lot 1 requirement dispositions, Lot 2 integrity decisions and all issued certificate files are retained. No coverage threshold or original assertion is relaxed.
 
 ## Next increments
 

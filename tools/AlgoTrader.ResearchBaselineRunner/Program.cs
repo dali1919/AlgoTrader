@@ -4,9 +4,13 @@ using AlgoTrader.Domain;
 using AlgoTrader.HostV6;
 using AlgoTrader.Prediction;
 
+if (args.Length == 3 && args[2] == "--directional")
+{
+    return await DirectionalResearchCampaign.RunAsync(args[0], args[1]);
+}
 if (args.Length != 2)
 {
-    Console.Error.WriteLine("Usage: ResearchBaselineRunner <repository-root> <new-output-directory>");
+    Console.Error.WriteLine("Usage: ResearchBaselineRunner <repository-root> <new-output-directory> [--directional]");
     return 2;
 }
 var root = Path.GetFullPath(args[0]);
@@ -41,13 +45,20 @@ var sourceFiles = new[] { "src", "tools", "scripts", ".github/workflows" }
         path => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))));
 await File.WriteAllTextAsync(Path.Combine(output, "source.json"), JsonSerializer.Serialize(new
 {
-    Commit = Environment.GetEnvironmentVariable("GITHUB_SHA"), Files = sourceFiles
+    Commit = Environment.GetEnvironmentVariable("GITHUB_SHA"),
+    Files = sourceFiles
 }, json));
 await File.WriteAllTextAsync(Path.Combine(output, "protocol.json"), JsonSerializer.Serialize(new
 {
-    protocol, Folds = folds, EvaluationCutoff = cutoff, compressedHash, decodedHash,
-    TemporalMode = "HistoricalReconstruction", EvaluationType = "RetrospectiveDevelopment",
-    ProspectiveValidation = false, PriceConvention = GrossReinvestmentSeries.Convention
+    protocol,
+    Folds = folds,
+    EvaluationCutoff = cutoff,
+    compressedHash,
+    decodedHash,
+    TemporalMode = "HistoricalReconstruction",
+    EvaluationType = "RetrospectiveDevelopment",
+    ProspectiveValidation = false,
+    PriceConvention = GrossReinvestmentSeries.Convention
 }, json));
 foreach (var item in series)
 {

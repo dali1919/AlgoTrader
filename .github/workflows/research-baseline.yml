@@ -22,11 +22,17 @@ jobs:
         run: python3 scripts/verify-research-baseline.py --output TestResults/ResearchBaseline
       - name: Verify unchanged market-only comparison protocol
         run: python3 scripts/verify-price-research-stability.py --output TestResults/ResearchBaseline
+      - name: Execute price-only three-class directional research
+        run: dotnet run --project tools/AlgoTrader.ResearchBaselineRunner -c Release --no-build -- . TestResults/DirectionalResearch --directional
+      - name: Independently replay adaptive stability labels and three-class probabilities
+        run: python3 scripts/verify-directional-research.py --output TestResults/DirectionalResearch
       - name: Retain protocol datasets models predictions and independent replay
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: research-baseline-evidence
-          path: TestResults/ResearchBaseline/**
+          path: |
+            TestResults/ResearchBaseline/**
+            TestResults/DirectionalResearch/**
           if-no-files-found: error
           retention-days: 90

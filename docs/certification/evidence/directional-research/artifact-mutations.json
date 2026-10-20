@@ -1,0 +1,12 @@
+[
+  {
+    "Mutation": "probability",
+    "Rejected": true,
+    "Reason": "Directional inference differs"
+  },
+  {
+    "Mutation": "outcome",
+    "Rejected": true,
+    "Reason": "Prediction label differs"
+  }
+]

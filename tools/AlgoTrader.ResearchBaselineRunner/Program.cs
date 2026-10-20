@@ -4,13 +4,21 @@ using AlgoTrader.Domain;
 using AlgoTrader.HostV6;
 using AlgoTrader.Prediction;
 
+if (args.Length == 2 && args[0] == "--static-config")
+{
+    return await StaticTechnicalScoringCampaign.WriteDefaultConfigurationAsync(args[1]);
+}
+if (args.Length == 4 && args[0] == "--static")
+{
+    return await StaticTechnicalScoringCampaign.RunAsync(args[1], args[2], args[3]);
+}
 if (args.Length == 3 && args[2] == "--directional")
 {
     return await DirectionalResearchCampaign.RunAsync(args[0], args[1]);
 }
 if (args.Length != 2)
 {
-    Console.Error.WriteLine("Usage: ResearchBaselineRunner <repository-root> <new-output-directory> [--directional]");
+    Console.Error.WriteLine("Usage: ResearchBaselineRunner <repository-root> <new-output-directory> [--directional] | --static-config <new-config.json> | --static <request.json> <config.json> <new-output.json>");
     return 2;
 }
 var root = Path.GetFullPath(args[0]);

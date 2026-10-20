@@ -92,3 +92,7 @@ The global [44-requirement assessment](LOT2_INTEGRITY.md) and [ten operational e
 Earlier acquisition, supplier, discrepancy and readiness reports describe intermediate stages. Their `NotCertified` decisions remain valid for their global or historical context. The Yahoo reference increment supersedes the earlier absence of an accepted raw-price reference; the successful Windows campaign supersedes the earlier absence of reference-deployment recovery evidence. Neither change grants the global certificate.
 
 Generated Lot 1/Lot 2 reports, canonical JSON, original raw bytes, historical execution logs and hash-bound manifests are preserved. New status documentation links those records rather than rewriting their verdicts or evidence.
+
+## Additional Quant QA controls
+
+See the [Lots 3–4 P0/P1 supplement](QUANT_SUPPLEMENT_REPORT.md) for requirement-level scenarios, execution evidence and explicit remaining gaps. These controls do not promote historical certificates or global certification.

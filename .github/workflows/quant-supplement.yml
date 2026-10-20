@@ -1,0 +1,32 @@
+name: Quant QA supplement Lots 3 and 4
+on:
+  push:
+    branches: [master, codex/quant-qa-lots3-4-supplement]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  qualify-additional-controls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Bind current source and preserve historical certificates
+        run: python3 scripts/qualify-quant-supplement.py --capture-source TestResults/QuantSupplement/pre-execution-source.json
+      - name: Build with production dependencies and analyzers
+        run: dotnet build AlgoTrader.sln -c Release --warnaserror
+      - name: Execute all additional P0 and P1 controls
+        run: dotnet test tests/Certification/AlgoTrader.Tests.DataCertification/AlgoTrader.Tests.DataCertification.csproj -c Release --no-build --filter TestCategory=QuantSupplement --results-directory TestResults/QuantSupplement --logger "trx;LogFileName=supplement.trx"
+      - name: Verify adverse evidence-policy cases
+        run: python3 -m unittest discover -s scripts/tests -p test_quant_supplement.py -v
+      - name: Issue additional-control report without certificate promotion
+        run: python3 scripts/qualify-quant-supplement.py --source-receipt TestResults/QuantSupplement/pre-execution-source.json --results TestResults/QuantSupplement/supplement.trx --output TestResults/QuantSupplement/report.json
+      - name: Retain source-bound execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quant-supplement-evidence
+          path: TestResults/QuantSupplement/**
+          if-no-files-found: error
+          retention-days: 90

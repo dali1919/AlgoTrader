@@ -211,7 +211,7 @@ public sealed class ExternalDataHubWorkflowTests
 
         Assert.That(report.NewsCandidates, Is.Zero);
         Assert.That(report.FedDocuments, Is.Zero);
-        Assert.That(report.Errors, Has.Some.Contains("size cap"));
+        Assert.That(report.Errors, Does.Contain("GDELT policy rates: InvalidDataException"));
         Assert.That(report.Errors, Has.Some.EqualTo("Fed RSS: HttpRequestException"));
         Assert.That(string.Join(" ", report.Errors), Does.Not.Contain("secret-api-key"));
     }

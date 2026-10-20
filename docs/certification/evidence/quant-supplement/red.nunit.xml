@@ -1,0 +1,303 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/AlgoTrader.Tests.DataCertification.dll" testcasecount="304" result="Failed" start-time="2026-10-19T20:28:19.1575628Z" end-time="2026-10-19T20:28:20.3519268Z" duration="1.194324" total="33" passed="30" failed="3" inconclusive="0" skipped="0" warnings="0" asserts="152" random-seed="81745191">
+  <command-line><![CDATA[/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/Runner.dll artifacts/local-current/AlgoTrader.Tests.DataCertification.dll --where "cat == QuantSupplement" --result=/workspace/scratch/53909dd3731a/supplement-red.xml]]></command-line>
+  <filter>
+    <cat>QuantSupplement</cat>
+  </filter>
+  <test-suite type="Assembly" id="1396" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/AlgoTrader.Tests.DataCertification.dll" runstate="Runnable" testcasecount="304" result="Failed" site="Child" start-time="2026-10-19T20:28:19.1575628Z" end-time="2026-10-19T20:28:20.3519268Z" duration="1.194324" total="33" passed="30" failed="3" warnings="0" inconclusive="0" skipped="0" asserts="152">
+    <environment framework-version="3.14.0.0" clr-version="8.0.28" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/53909dd3731a/AlgoTrader" machine-name="583f7d061587" user="root" user-domain="583f7d061587" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="WorkDirectory" value="/workspace/scratch/53909dd3731a/AlgoTrader" />
+      <setting name="NumberOfTestWorkers" value="8" />
+    </settings>
+    <properties>
+      <property name="_PID" value="6" />
+      <property name="_APPDOMAIN" value="Runner" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="TestSuite" id="1397" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="304" result="Failed" site="Child" start-time="2026-10-19T20:28:19.1620408Z" end-time="2026-10-19T20:28:20.3519230Z" duration="1.189882" total="33" passed="30" failed="3" warnings="0" inconclusive="0" skipped="0" asserts="152">
+      <properties />
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1398" name="Tests" fullname="AlgoTrader.Tests" runstate="Runnable" testcasecount="304" result="Failed" site="Child" start-time="2026-10-19T20:28:19.1625910Z" end-time="2026-10-19T20:28:20.3519199Z" duration="1.189329" total="33" passed="30" failed="3" warnings="0" inconclusive="0" skipped="0" asserts="152">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1399" name="DataCertification" fullname="AlgoTrader.Tests.DataCertification" runstate="Runnable" testcasecount="304" result="Failed" site="Child" start-time="2026-10-19T20:28:19.1626043Z" end-time="2026-10-19T20:28:20.3519163Z" duration="1.189312" total="33" passed="30" failed="3" warnings="0" inconclusive="0" skipped="0" asserts="152">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1400" name="Tests" fullname="AlgoTrader.Tests.DataCertification.Tests" runstate="Runnable" testcasecount="304" result="Failed" site="Child" start-time="2026-10-19T20:28:19.1626087Z" end-time="2026-10-19T20:28:20.3519101Z" duration="1.189301" total="33" passed="30" failed="3" warnings="0" inconclusive="0" skipped="0" asserts="152">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1042" name="FinancialConventionSupplementTests" fullname="AlgoTrader.Tests.DataCertification.Tests.FinancialConventionSupplementTests" classname="AlgoTrader.Tests.DataCertification.Tests.FinancialConventionSupplementTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-19T20:28:19.1634361Z" end-time="2026-10-19T20:28:19.1917032Z" duration="0.028267" total="7" passed="7" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="14">
+              <properties>
+                <property name="Category" value="DataCertification" />
+                <property name="Category" value="QuantSupplement" />
+                <property name="Category" value="Offline" />
+              </properties>
+              <test-suite type="ParameterizedMethod" id="1050" name="Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders" fullname="AlgoTrader.Tests.DataCertification.Tests.FinancialConventionSupplementTests.Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders" classname="AlgoTrader.Tests.DataCertification.Tests.FinancialConventionSupplementTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-19T20:28:19.1655912Z" end-time="2026-10-19T20:28:19.1912487Z" duration="0.025658" total="7" passed="7" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="14">
+                <properties>
+                  <property name="Requirement" value="DBR-063" />
+                </properties>
+                <test-case id="1043" name="Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders(&quot;instrument&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.FinancialConventionSupplementTests.Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders(&quot;instrument&quot;)" methodname="Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders" classname="AlgoTrader.Tests.DataCertification.Tests.FinancialConventionSupplementTests" runstate="Runnable" seed="1241852141" result="Passed" start-time="2026-10-19T20:28:19.1659353Z" end-time="2026-10-19T20:28:19.1868910Z" duration="0.021004" asserts="2">
+                  <properties />
+                </test-case>
+                <test-case id="1044" name="Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders(&quot;catalog&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.FinancialConventionSupplementTests.Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders(&quot;catalog&quot;)" methodname="Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders" classname="AlgoTrader.Tests.DataCertification.Tests.FinancialConventionSupplementTests" runstate="Runnable" seed="1038891053" result="Passed" start-time="2026-10-19T20:28:19.1883597Z" end-time="2026-10-19T20:28:19.1893641Z" duration="0.001005" asserts="2">
+                  <properties />
+                </test-case>
+                <test-case id="1045" name="Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders(&quot;currency&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.FinancialConventionSupplementTests.Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders(&quot;currency&quot;)" methodname="Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders" classname="AlgoTrader.Tests.DataCertification.Tests.FinancialConventionSupplementTests" runstate="Runnable" seed="7565925" result="Passed" start-time="2026-10-19T20:28:19.1894127Z" end-time="2026-10-19T20:28:19.1897575Z" duration="0.000345" asserts="2">
+                  <properties />
+                </test-case>
+                <test-case id="1046" name="Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders(&quot;bar-size&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.FinancialConventionSupplementTests.Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders(&quot;bar-size&quot;)" methodname="Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders" classname="AlgoTrader.Tests.DataCertification.Tests.FinancialConventionSupplementTests" runstate="Runnable" seed="1955590863" result="Passed" start-time="2026-10-19T20:28:19.1897766Z" end-time="2026-10-19T20:28:19.1899473Z" duration="0.000171" asserts="2">
+                  <properties />
+                </test-case>
+                <test-case id="1047" name="Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders(&quot;split&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.FinancialConventionSupplementTests.Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders(&quot;split&quot;)" methodname="Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders" classname="AlgoTrader.Tests.DataCertification.Tests.FinancialConventionSupplementTests" runstate="Runnable" seed="91146045" result="Passed" start-time="2026-10-19T20:28:19.1899794Z" end-time="2026-10-19T20:28:19.1901432Z" duration="0.000164" asserts="2">
+                  <properties />
+                </test-case>
+                <test-case id="1048" name="Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders(&quot;dividend&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.FinancialConventionSupplementTests.Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders(&quot;dividend&quot;)" methodname="Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders" classname="AlgoTrader.Tests.DataCertification.Tests.FinancialConventionSupplementTests" runstate="Runnable" seed="284439958" result="Passed" start-time="2026-10-19T20:28:19.1901753Z" end-time="2026-10-19T20:28:19.1902947Z" duration="0.000119" asserts="2">
+                  <properties />
+                </test-case>
+                <test-case id="1049" name="Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders(&quot;close&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.FinancialConventionSupplementTests.Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders(&quot;close&quot;)" methodname="Select_IdenticalQuotesWithIncompatibleFinancialMetadata_RejectsBothInputOrders" classname="AlgoTrader.Tests.DataCertification.Tests.FinancialConventionSupplementTests" runstate="Runnable" seed="1437772894" result="Passed" start-time="2026-10-19T20:28:19.1903249Z" end-time="2026-10-19T20:28:19.1904986Z" duration="0.000174" asserts="2">
+                  <properties />
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1145" name="MacroReferenceSupplementTests" fullname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests" classname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-10-19T20:28:19.1923001Z" end-time="2026-10-19T20:28:19.4584123Z" duration="0.266112" total="9" passed="9" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="35">
+              <properties>
+                <property name="Category" value="DataCertification" />
+                <property name="Category" value="QuantSupplement" />
+                <property name="Category" value="Offline" />
+              </properties>
+              <test-suite type="ParameterizedMethod" id="1151" name="Compute_CpiIndexReferenceAndMissingMonth_UsesThirteenMonthlyLevels" fullname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests.Compute_CpiIndexReferenceAndMissingMonth_UsesThirteenMonthlyLevels" classname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-19T20:28:19.1924860Z" end-time="2026-10-19T20:28:19.2234700Z" duration="0.030984" total="2" passed="2" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="8">
+                <properties>
+                  <property name="Requirement" value="DBR-033" />
+                </properties>
+                <test-case id="1149" name="Compute_CpiIndexReferenceAndMissingMonth_UsesThirteenMonthlyLevels(False)" fullname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests.Compute_CpiIndexReferenceAndMissingMonth_UsesThirteenMonthlyLevels(False)" methodname="Compute_CpiIndexReferenceAndMissingMonth_UsesThirteenMonthlyLevels" classname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests" runstate="Runnable" seed="1746659017" result="Passed" start-time="2026-10-19T20:28:19.1925243Z" end-time="2026-10-19T20:28:19.2220188Z" duration="0.029496" asserts="4">
+                  <properties />
+                </test-case>
+                <test-case id="1150" name="Compute_CpiIndexReferenceAndMissingMonth_UsesThirteenMonthlyLevels(True)" fullname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests.Compute_CpiIndexReferenceAndMissingMonth_UsesThirteenMonthlyLevels(True)" methodname="Compute_CpiIndexReferenceAndMissingMonth_UsesThirteenMonthlyLevels" classname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests" runstate="Runnable" seed="1992849878" result="Passed" start-time="2026-10-19T20:28:19.2220859Z" end-time="2026-10-19T20:28:19.2234225Z" duration="0.001337" asserts="4">
+                  <properties />
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1148" name="Compute_PersistedMonthlyRateRevision_PreservesPercentUnitsAndVintageEvidenceAsync" fullname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests.Compute_PersistedMonthlyRateRevision_PreservesPercentUnitsAndVintageEvidenceAsync" classname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-19T20:28:19.2234869Z" end-time="2026-10-19T20:28:19.4153712Z" duration="0.191884" total="2" passed="2" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="10">
+                <properties>
+                  <property name="Requirement" value="DBR-033" />
+                </properties>
+                <test-case id="1146" name="Compute_PersistedMonthlyRateRevision_PreservesPercentUnitsAndVintageEvidenceAsync(&quot;FEDFUNDS&quot;,5.25d,5.5d,0.25d)" fullname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests.Compute_PersistedMonthlyRateRevision_PreservesPercentUnitsAndVintageEvidenceAsync(&quot;FEDFUNDS&quot;,5.25d,5.5d,0.25d)" methodname="Compute_PersistedMonthlyRateRevision_PreservesPercentUnitsAndVintageEvidenceAsync" classname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests" runstate="Runnable" seed="1672084419" result="Passed" start-time="2026-10-19T20:28:19.2235226Z" end-time="2026-10-19T20:28:19.4051510Z" duration="0.181630" asserts="5">
+                  <properties />
+                </test-case>
+                <test-case id="1147" name="Compute_PersistedMonthlyRateRevision_PreservesPercentUnitsAndVintageEvidenceAsync(&quot;UNRATE&quot;,4.0d,4.2d,0.2d)" fullname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests.Compute_PersistedMonthlyRateRevision_PreservesPercentUnitsAndVintageEvidenceAsync(&quot;UNRATE&quot;,4.0d,4.2d,0.2d)" methodname="Compute_PersistedMonthlyRateRevision_PreservesPercentUnitsAndVintageEvidenceAsync" classname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests" runstate="Runnable" seed="1077692677" result="Passed" start-time="2026-10-19T20:28:19.4052922Z" end-time="2026-10-19T20:28:19.4153112Z" duration="0.010019" asserts="5">
+                  <properties />
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1154" name="Compute_UnsupportedQuarterlySeriesOrNonMonthlyDate_DoesNotInferMonthlyMetric" fullname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests.Compute_UnsupportedQuarterlySeriesOrNonMonthlyDate_DoesNotInferMonthlyMetric" classname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-19T20:28:19.4153884Z" end-time="2026-10-19T20:28:19.4169834Z" duration="0.001595" total="2" passed="2" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="4">
+                <properties>
+                  <property name="Requirement" value="DBR-033" />
+                </properties>
+                <test-case id="1152" name="Compute_UnsupportedQuarterlySeriesOrNonMonthlyDate_DoesNotInferMonthlyMetric(&quot;GDPC1&quot;,1)" fullname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests.Compute_UnsupportedQuarterlySeriesOrNonMonthlyDate_DoesNotInferMonthlyMetric(&quot;GDPC1&quot;,1)" methodname="Compute_UnsupportedQuarterlySeriesOrNonMonthlyDate_DoesNotInferMonthlyMetric" classname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests" runstate="Runnable" seed="963801830" result="Passed" start-time="2026-10-19T20:28:19.4154341Z" end-time="2026-10-19T20:28:19.4165222Z" duration="0.001088" asserts="2">
+                  <properties />
+                </test-case>
+                <test-case id="1153" name="Compute_UnsupportedQuarterlySeriesOrNonMonthlyDate_DoesNotInferMonthlyMetric(&quot;FEDFUNDS&quot;,15)" fullname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests.Compute_UnsupportedQuarterlySeriesOrNonMonthlyDate_DoesNotInferMonthlyMetric(&quot;FEDFUNDS&quot;,15)" methodname="Compute_UnsupportedQuarterlySeriesOrNonMonthlyDate_DoesNotInferMonthlyMetric" classname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests" runstate="Runnable" seed="951293450" result="Passed" start-time="2026-10-19T20:28:19.4165620Z" end-time="2026-10-19T20:28:19.4169457Z" duration="0.000384" asserts="2">
+                  <properties />
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1158" name="ReadVintagesAsync_DateOnlyAlfredEligibilityThenCapture_AppliesIndependentBoundariesAsync" fullname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests.ReadVintagesAsync_DateOnlyAlfredEligibilityThenCapture_AppliesIndependentBoundariesAsync" classname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-19T20:28:19.4170041Z" end-time="2026-10-19T20:28:19.4583874Z" duration="0.041383" total="3" passed="3" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="13">
+                <properties>
+                  <property name="Requirement" value="DBR-034" />
+                </properties>
+                <test-case id="1155" name="ReadVintagesAsync_DateOnlyAlfredEligibilityThenCapture_AppliesIndependentBoundariesAsync(&quot;StrictObservedAsOf&quot;,-1,0)" fullname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests.ReadVintagesAsync_DateOnlyAlfredEligibilityThenCapture_AppliesIndependentBoundariesAsync(&quot;StrictObservedAsOf&quot;,-1,0)" methodname="ReadVintagesAsync_DateOnlyAlfredEligibilityThenCapture_AppliesIndependentBoundariesAsync" classname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests" runstate="Runnable" seed="349376934" result="Passed" start-time="2026-10-19T20:28:19.4170320Z" end-time="2026-10-19T20:28:19.4394513Z" duration="0.022420" asserts="3">
+                  <properties />
+                </test-case>
+                <test-case id="1156" name="ReadVintagesAsync_DateOnlyAlfredEligibilityThenCapture_AppliesIndependentBoundariesAsync(&quot;StrictObservedAsOf&quot;,0,1)" fullname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests.ReadVintagesAsync_DateOnlyAlfredEligibilityThenCapture_AppliesIndependentBoundariesAsync(&quot;StrictObservedAsOf&quot;,0,1)" methodname="ReadVintagesAsync_DateOnlyAlfredEligibilityThenCapture_AppliesIndependentBoundariesAsync" classname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests" runstate="Runnable" seed="1886172646" result="Passed" start-time="2026-10-19T20:28:19.4395112Z" end-time="2026-10-19T20:28:19.4450590Z" duration="0.005548" asserts="5">
+                  <properties />
+                </test-case>
+                <test-case id="1157" name="ReadVintagesAsync_DateOnlyAlfredEligibilityThenCapture_AppliesIndependentBoundariesAsync(&quot;HistoricalReconstruction&quot;,-1,1)" fullname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests.ReadVintagesAsync_DateOnlyAlfredEligibilityThenCapture_AppliesIndependentBoundariesAsync(&quot;HistoricalReconstruction&quot;,-1,1)" methodname="ReadVintagesAsync_DateOnlyAlfredEligibilityThenCapture_AppliesIndependentBoundariesAsync" classname="AlgoTrader.Tests.DataCertification.Tests.MacroReferenceSupplementTests" runstate="Runnable" seed="647676346" result="Passed" start-time="2026-10-19T20:28:19.4451151Z" end-time="2026-10-19T20:28:19.4582995Z" duration="0.013185" asserts="5">
+                  <properties />
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1295" name="MultilingualExtractionSupplementTests" fullname="AlgoTrader.Tests.DataCertification.Tests.MultilingualExtractionSupplementTests" classname="AlgoTrader.Tests.DataCertification.Tests.MultilingualExtractionSupplementTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-19T20:28:19.4584505Z" end-time="2026-10-19T20:28:19.5039929Z" duration="0.045542" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="26">
+              <properties>
+                <property name="Category" value="DataCertification" />
+                <property name="Category" value="QuantSupplement" />
+                <property name="Category" value="Offline" />
+              </properties>
+              <test-case id="1296" name="FetchDocumentAsync_AnnotatedMultilingualHtml_PreservesTextNumbersAndRawBytesAsync" fullname="AlgoTrader.Tests.DataCertification.Tests.MultilingualExtractionSupplementTests.FetchDocumentAsync_AnnotatedMultilingualHtml_PreservesTextNumbersAndRawBytesAsync" methodname="FetchDocumentAsync_AnnotatedMultilingualHtml_PreservesTextNumbersAndRawBytesAsync" classname="AlgoTrader.Tests.DataCertification.Tests.MultilingualExtractionSupplementTests" runstate="Runnable" seed="264508244" result="Passed" start-time="2026-10-19T20:28:19.4586960Z" end-time="2026-10-19T20:28:19.5039343Z" duration="0.045239" asserts="26">
+                <properties>
+                  <property name="Requirement" value="DBR-044" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1297" name="NetworkBoundarySupplementTests" fullname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests" classname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-10-19T20:28:19.5040344Z" end-time="2026-10-19T20:28:19.5132757Z" duration="0.009241" total="13" passed="13" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="71">
+              <properties>
+                <property name="Category" value="DataCertification" />
+                <property name="Category" value="QuantSupplement" />
+                <property name="Category" value="Offline" />
+              </properties>
+              <test-case id="1311" name="FetchDocumentAsync_AllowedRedirectLoop_StopsAfterSixRequestsAsync" fullname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests.FetchDocumentAsync_AllowedRedirectLoop_StopsAfterSixRequestsAsync" methodname="FetchDocumentAsync_AllowedRedirectLoop_StopsAfterSixRequestsAsync" classname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests" runstate="Runnable" seed="1084850039" result="Passed" start-time="2026-10-19T20:28:19.5041672Z" end-time="2026-10-19T20:28:19.5060403Z" duration="0.001874" asserts="3">
+                <properties>
+                  <property name="Requirement" value="DBR-111" />
+                </properties>
+              </test-case>
+              <test-case id="1310" name="FetchDocumentAsync_AllowedRelativeRedirectThenPrivateHop_ValidatesEveryHopAsync" fullname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests.FetchDocumentAsync_AllowedRelativeRedirectThenPrivateHop_ValidatesEveryHopAsync" methodname="FetchDocumentAsync_AllowedRelativeRedirectThenPrivateHop_ValidatesEveryHopAsync" classname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests" runstate="Runnable" seed="723024292" result="Passed" start-time="2026-10-19T20:28:19.5060846Z" end-time="2026-10-19T20:28:19.5098965Z" duration="0.003812" asserts="2">
+                <properties>
+                  <property name="Requirement" value="DBR-111" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1309" name="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync" fullname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests.FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync" classname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-10-19T20:28:19.5099264Z" end-time="2026-10-19T20:28:19.5132602Z" duration="0.003334" total="11" passed="11" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="66">
+                <properties>
+                  <property name="Requirement" value="DBR-111" />
+                </properties>
+                <test-case id="1298" name="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://2130706433/fixture&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests.FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://2130706433/fixture&quot;)" methodname="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync" classname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests" runstate="Runnable" seed="71645907" result="Passed" start-time="2026-10-19T20:28:19.5099620Z" end-time="2026-10-19T20:28:19.5109223Z" duration="0.000960" asserts="6">
+                  <properties />
+                </test-case>
+                <test-case id="1299" name="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://0x7f000001/fixture&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests.FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://0x7f000001/fixture&quot;)" methodname="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync" classname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests" runstate="Runnable" seed="575392565" result="Passed" start-time="2026-10-19T20:28:19.5109560Z" end-time="2026-10-19T20:28:19.5112459Z" duration="0.000290" asserts="6">
+                  <properties />
+                </test-case>
+                <test-case id="1300" name="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://[::ffff:127.0.0.1]/fixture&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests.FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://[::ffff:127.0.0.1]/fixture&quot;)" methodname="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync" classname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests" runstate="Runnable" seed="262132916" result="Passed" start-time="2026-10-19T20:28:19.5112756Z" end-time="2026-10-19T20:28:19.5126780Z" duration="0.001403" asserts="6">
+                  <properties />
+                </test-case>
+                <test-case id="1301" name="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://[fe80::1]/fixture&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests.FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://[fe80::1]/fixture&quot;)" methodname="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync" classname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests" runstate="Runnable" seed="2103309002" result="Passed" start-time="2026-10-19T20:28:19.5127074Z" end-time="2026-10-19T20:28:19.5127817Z" duration="0.000074" asserts="6">
+                  <properties />
+                </test-case>
+                <test-case id="1302" name="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://[fd00::1]/fixture&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests.FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://[fd00::1]/fixture&quot;)" methodname="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync" classname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests" runstate="Runnable" seed="1647767731" result="Passed" start-time="2026-10-19T20:28:19.5127882Z" end-time="2026-10-19T20:28:19.5128072Z" duration="0.000019" asserts="6">
+                  <properties />
+                </test-case>
+                <test-case id="1303" name="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://100.64.0.1/fixture&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests.FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://100.64.0.1/fixture&quot;)" methodname="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync" classname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests" runstate="Runnable" seed="457230877" result="Passed" start-time="2026-10-19T20:28:19.5128104Z" end-time="2026-10-19T20:28:19.5128272Z" duration="0.000017" asserts="6">
+                  <properties />
+                </test-case>
+                <test-case id="1304" name="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://0.0.0.0/fixture&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests.FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://0.0.0.0/fixture&quot;)" methodname="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync" classname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests" runstate="Runnable" seed="1407026528" result="Passed" start-time="2026-10-19T20:28:19.5128305Z" end-time="2026-10-19T20:28:19.5128454Z" duration="0.000015" asserts="6">
+                  <properties />
+                </test-case>
+                <test-case id="1305" name="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://www.federalreserve.gov.attacker.invalid/fixture&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests.FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://www.federalreserve.gov.attacker.invalid/fixture&quot;)" methodname="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync" classname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests" runstate="Runnable" seed="1585231058" result="Passed" start-time="2026-10-19T20:28:19.5128483Z" end-time="2026-10-19T20:28:19.5128628Z" duration="0.000015" asserts="6">
+                  <properties />
+                </test-case>
+                <test-case id="1306" name="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://www.federalreserve.gov@127.0.0.1/fixture&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests.FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://www.federalreserve.gov@127.0.0.1/fixture&quot;)" methodname="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync" classname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests" runstate="Runnable" seed="505823300" result="Passed" start-time="2026-10-19T20:28:19.5128793Z" end-time="2026-10-19T20:28:19.5129056Z" duration="0.000026" asserts="6">
+                  <properties />
+                </test-case>
+                <test-case id="1307" name="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://www.federalreserve.gov:444/fixture&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests.FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;https://www.federalreserve.gov:444/fixture&quot;)" methodname="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync" classname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests" runstate="Runnable" seed="844211942" result="Passed" start-time="2026-10-19T20:28:19.5129159Z" end-time="2026-10-19T20:28:19.5131436Z" duration="0.000228" asserts="6">
+                  <properties />
+                </test-case>
+                <test-case id="1308" name="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;ftp://www.federalreserve.gov/fixture&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests.FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync(&quot;ftp://www.federalreserve.gov/fixture&quot;)" methodname="FetchDocumentAsync_AlternatePrivateAndConfusedAuthorityForms_BlockInitialAndRedirectRequestsAsync" classname="AlgoTrader.Tests.DataCertification.Tests.NetworkBoundarySupplementTests" runstate="Runnable" seed="1265762549" result="Passed" start-time="2026-10-19T20:28:19.5131743Z" end-time="2026-10-19T20:28:19.5132356Z" duration="0.000061" asserts="6">
+                  <properties />
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1353" name="SecretLeakageSupplementTests" fullname="AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests" classname="AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-10-19T20:28:19.5133125Z" end-time="2026-10-19T20:28:20.3519040Z" duration="0.838591" total="3" passed="0" failed="3" warnings="0" inconclusive="0" skipped="0" asserts="6">
+              <properties>
+                <property name="Category" value="DataCertification" />
+                <property name="Category" value="QuantSupplement" />
+                <property name="Category" value="Offline" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-suite type="ParameterizedMethod" id="1357" name="SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync" fullname="AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests.SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync" classname="AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-10-19T20:28:19.5133965Z" end-time="2026-10-19T20:28:20.3518862Z" duration="0.838490" total="3" passed="0" failed="3" warnings="0" inconclusive="0" skipped="0" asserts="6">
+                <properties>
+                  <property name="Requirement" value="DBR-110" />
+                </properties>
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1354" name="SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(&quot;query-key&quot;,&quot;?api_key=&quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests.SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(&quot;query-key&quot;,&quot;?api_key=&quot;)" methodname="SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync" classname="AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests" runstate="Runnable" seed="626801322" result="Failed" start-time="2026-10-19T20:28:19.5134127Z" end-time="2026-10-19T20:28:20.2410592Z" duration="0.727647" asserts="2">
+                  <properties />
+                  <failure>
+                    <message><![CDATA[  Expected: not String containing "synthetic-quant-supplement-query-key"
+  But was:  "{"StartedAt":"2026-10-19T20:28:20.1571949+00:00","FinishedAt":"2026-10-19T20:28:20.2234891+00:00","Bars":0,"MacroObservations":0,"NewsCandidates":0,"Errors":["GDELT policy rates: ?api_key=synthetic-quant-supplement-query-key","Fed RSS: HttpRequestException"],"FedDocuments":0}"
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests.SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(String scenario, String prefix) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SecretLeakageSupplementTests.cs:line 50
+   at AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests.SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(String scenario, String prefix) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SecretLeakageSupplementTests.cs:line 54
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: not String containing "synthetic-quant-supplement-query-key"
+  But was:  "{"StartedAt":"2026-10-19T20:28:20.1571949+00:00","FinishedAt":"2026-10-19T20:28:20.2234891+00:00","Bars":0,"MacroObservations":0,"NewsCandidates":0,"Errors":["GDELT policy rates: ?api_key=synthetic-quant-supplement-query-key","Fed RSS: HttpRequestException"],"FedDocuments":0}"
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests.SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(String scenario, String prefix) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SecretLeakageSupplementTests.cs:line 50
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests.SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(String scenario, String prefix)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1355" name="SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(&quot;bearer&quot;,&quot;Authorization: Bearer &quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests.SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(&quot;bearer&quot;,&quot;Authorization: Bearer &quot;)" methodname="SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync" classname="AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests" runstate="Runnable" seed="1075042686" result="Failed" start-time="2026-10-19T20:28:20.2415163Z" end-time="2026-10-19T20:28:20.2924587Z" duration="0.050943" asserts="2">
+                  <properties />
+                  <failure>
+                    <message><![CDATA[  Expected: not String containing "synthetic-quant-supplement-bearer"
+  But was:  "{"StartedAt":"2026-10-19T20:28:20.2891105+00:00","FinishedAt":"2026-10-19T20:28:20.291379+00:00","Bars":0,"MacroObservations":0,"NewsCandidates":0,"Errors":["GDELT policy rates: Authorization: Bearer synthetic-quant-supplement-bearer","Fed RSS: HttpRequestException"],"FedDocuments":0}"
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests.SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(String scenario, String prefix) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SecretLeakageSupplementTests.cs:line 50
+   at AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests.SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(String scenario, String prefix) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SecretLeakageSupplementTests.cs:line 54
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: not String containing "synthetic-quant-supplement-bearer"
+  But was:  "{"StartedAt":"2026-10-19T20:28:20.2891105+00:00","FinishedAt":"2026-10-19T20:28:20.291379+00:00","Bars":0,"MacroObservations":0,"NewsCandidates":0,"Errors":["GDELT policy rates: Authorization: Bearer synthetic-quant-supplement-bearer","Fed RSS: HttpRequestException"],"FedDocuments":0}"
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests.SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(String scenario, String prefix) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SecretLeakageSupplementTests.cs:line 50
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests.SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(String scenario, String prefix)
+   at InvokeStub_SecretLeakageSupplementTests.SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+                <test-case id="1356" name="SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(&quot;inner-exception&quot;,&quot;X-Api-Key: &quot;)" fullname="AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests.SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(&quot;inner-exception&quot;,&quot;X-Api-Key: &quot;)" methodname="SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync" classname="AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests" runstate="Runnable" seed="1428064214" result="Failed" start-time="2026-10-19T20:28:20.2925079Z" end-time="2026-10-19T20:28:20.3518330Z" duration="0.059325" asserts="2">
+                  <properties />
+                  <failure>
+                    <message><![CDATA[  Expected: not String containing "synthetic-quant-supplement-inner-exception"
+  But was:  "{"StartedAt":"2026-10-19T20:28:20.3491919+00:00","FinishedAt":"2026-10-19T20:28:20.3510047+00:00","Bars":0,"MacroObservations":0,"NewsCandidates":0,"Errors":["GDELT policy rates: X-Api-Key: synthetic-quant-supplement-inner-exception","Fed RSS: HttpRequestException"],"FedDocuments":0}"
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests.SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(String scenario, String prefix) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SecretLeakageSupplementTests.cs:line 50
+   at AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests.SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(String scenario, String prefix) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SecretLeakageSupplementTests.cs:line 54
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass4_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+]]></stack-trace>
+                  </failure>
+                  <assertions>
+                    <assertion result="Failed">
+                      <message><![CDATA[  Expected: not String containing "synthetic-quant-supplement-inner-exception"
+  But was:  "{"StartedAt":"2026-10-19T20:28:20.3491919+00:00","FinishedAt":"2026-10-19T20:28:20.3510047+00:00","Bars":0,"MacroObservations":0,"NewsCandidates":0,"Errors":["GDELT policy rates: X-Api-Key: synthetic-quant-supplement-inner-exception","Fed RSS: HttpRequestException"],"FedDocuments":0}"
+]]></message>
+                      <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests.SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(String scenario, String prefix) in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/SecretLeakageSupplementTests.cs:line 50
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at AlgoTrader.Tests.DataCertification.Tests.SecretLeakageSupplementTests.SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(String scenario, String prefix)
+   at InvokeStub_SecretLeakageSupplementTests.SynchronizeAsync_GdeltAndFedFailures_ExcludeSyntheticSecretsFromReportsAndLogsAsync(Object, Span`1)
+]]></stack-trace>
+                    </assertion>
+                  </assertions>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

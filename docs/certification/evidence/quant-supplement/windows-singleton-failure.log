@@ -1,0 +1,17 @@
+Source: 655586e9e1362bc1e9db3b05cbb4f48865d156e9
+Run: https://github.com/dali1919/AlgoTrader/actions/runs/39323632118
+Disposition: steady-state read latency failed; WAL initialization defect subsequently demonstrated red/green. No passing latency qualification inferred from this failed run.
+
+2026-10-19T21:01:20.1286190Z {"Profile":"production-singleton-steady-state","ReadP95BudgetApplied":true,"Operation":"read","Samples":400,"P50Milliseconds":0.9105,"P95Milliseconds":746.2069,"P99Milliseconds":2472.6123,"MaximumMilliseconds":2672.3847,"PercentileMethod":"nearest-rank","LockFailures":0}
+2026-10-19T21:01:20.1288606Z   Failed ReadAsync_SteadyStateAndColdOwnerStorm_RecordsSeparateLatencyDistributionsAsync(False) [5 s]
+2026-10-19T21:01:20.1289346Z   Error Message:
+2026-10-19T21:01:20.1289679Z      Expected: less than 500
+2026-10-19T21:01:20.1291994Z   But was:  746.20690000000002d
+2026-10-19T21:01:20.1294084Z      at AlgoTrader.Tests.DataCertification.Tests.ResourceMeasurementSupplementTests.ReadAsync_SteadyStateAndColdOwnerStorm_RecordsSeparateLatencyDistributionsAsync(Boolean coldOwnerStorm) in D:\a\AlgoTrader\AlgoTrader\tests\Certification\AlgoTrader.Tests.DataCertification\Tests\ResourceMeasurementSupplementTests.cs:line 168
+2026-10-19T21:01:20.1296830Z    at AlgoTrader.Tests.DataCertification.Tests.ResourceMeasurementSupplementTests.ReadAsync_SteadyStateAndColdOwnerStorm_RecordsSeparateLatencyDistributionsAsync(Boolean coldOwnerStorm) in D:\a\AlgoTrader\AlgoTrader\tests\Certification\AlgoTrader.Tests.DataCertification\Tests\ResourceMeasurementSupplementTests.cs:line 152
+2026-10-19T21:01:20.1303317Z 1)    at AlgoTrader.Tests.DataCertification.Tests.ResourceMeasurementSupplementTests.ReadAsync_SteadyStateAndColdOwnerStorm_RecordsSeparateLatencyDistributionsAsync(Boolean coldOwnerStorm) in D:\a\AlgoTrader\AlgoTrader\tests\Certification\AlgoTrader.Tests.DataCertification\Tests\ResourceMeasurementSupplementTests.cs:line 168
+2026-10-19T21:01:20.1306319Z  {"Profile":"production-singleton-steady-state","ReadP95BudgetApplied":true,"Operation":"read","Samples":400,"P50Milliseconds":0.9105,"P95Milliseconds":746.2069,"P99Milliseconds":2472.6123,"MaximumMilliseconds":2672.3847,"PercentileMethod":"nearest-rank","LockFailures":0}
+2026-10-19T21:01:27.6121120Z {"Profile":"cold-owner-storm-observation-only","ReadP95BudgetApplied":false,"Operation":"read","Samples":400,"P50Milliseconds":0.9295,"P95Milliseconds":498.4701,"P99Milliseconds":2168.4863,"MaximumMilliseconds":4973.552,"PercentileMethod":"nearest-rank","LockFailures":0}
+2026-10-19T21:01:27.6124788Z {"Profile":"cold-owner-storm-observation-only","ReadP95BudgetApplied":false,"Operation":"write","Samples":100,"P50Milliseconds":32.6715,"P95Milliseconds":543.9436,"P99Milliseconds":2164.6106,"MaximumMilliseconds":2204.2453,"PercentileMethod":"nearest-rank","LockFailures":0}
+2026-10-19T21:01:49.3734644Z Failed!  - Failed:     1, Passed:   307, Skipped:     0, Total:   308, Duration: 1 m 50 s - AlgoTrader.Tests.DataCertification.dll (net8.0)
+

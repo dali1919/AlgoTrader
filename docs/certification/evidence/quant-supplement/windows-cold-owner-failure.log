@@ -1,0 +1,16 @@
+Source commit: 4669cdf4480619193ed9925aa6bd697315a0c21d
+Workflow: https://github.com/dali1919/AlgoTrader/actions/runs/39322196411
+Job: 118298785878
+Disposition: cold-owner profile exceeded the registered steady-state read bound; retained as adverse evidence, no latency qualification.
+
+2026-10-19T20:51:48.5680377Z {"Operation":"read","Samples":400,"P50Milliseconds":0.8975,"P95Milliseconds":843.864,"P99Milliseconds":3455.9793,"MaximumMilliseconds":4471.1544,"PercentileMethod":"nearest-rank","LockFailures":0}
+2026-10-19T20:51:48.5683039Z   Failed ReadAsync_SynchronizedReadersAndWriters_RecordsBothLatencyDistributionsAsync [12 s]
+2026-10-19T20:51:48.5684510Z   Error Message:
+2026-10-19T20:51:48.5684905Z      Expected: less than 500
+2026-10-19T20:51:48.5685398Z   But was:  843.86400000000003d
+2026-10-19T20:51:48.5690282Z      at AlgoTrader.Tests.DataCertification.Tests.ResourceMeasurementSupplementTests.ReadAsync_SynchronizedReadersAndWriters_RecordsBothLatencyDistributionsAsync() in D:\a\AlgoTrader\AlgoTrader\tests\Certification\AlgoTrader.Tests.DataCertification\Tests\ResourceMeasurementSupplementTests.cs:line 161
+2026-10-19T20:51:48.5693757Z    at AlgoTrader.Tests.DataCertification.Tests.ResourceMeasurementSupplementTests.ReadAsync_SynchronizedReadersAndWriters_RecordsBothLatencyDistributionsAsync() in D:\a\AlgoTrader\AlgoTrader\tests\Certification\AlgoTrader.Tests.DataCertification\Tests\ResourceMeasurementSupplementTests.cs:line 148
+2026-10-19T20:51:48.5705725Z 1)    at AlgoTrader.Tests.DataCertification.Tests.ResourceMeasurementSupplementTests.ReadAsync_SynchronizedReadersAndWriters_RecordsBothLatencyDistributionsAsync() in D:\a\AlgoTrader\AlgoTrader\tests\Certification\AlgoTrader.Tests.DataCertification\Tests\ResourceMeasurementSupplementTests.cs:line 161
+2026-10-19T20:51:48.5709469Z  {"Operation":"read","Samples":400,"P50Milliseconds":0.8975,"P95Milliseconds":843.864,"P99Milliseconds":3455.9793,"MaximumMilliseconds":4471.1544,"PercentileMethod":"nearest-rank","LockFailures":0}
+2026-10-19T20:52:16.8105458Z Failed!  - Failed:     1, Passed:   306, Skipped:     0, Total:   307, Duration: 2 m 5 s - AlgoTrader.Tests.DataCertification.dll (net8.0)
+

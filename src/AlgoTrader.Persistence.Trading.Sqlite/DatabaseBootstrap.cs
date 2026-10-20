@@ -20,6 +20,10 @@ public static class DatabaseBootstrap
         }
 
         await EnsureMarketBarProviderColumnAsync(db, cancellationToken);
+
+        // Specialist Risk initialization also uses this bootstrap, without the legacy trading initializer.
+        // WAL keeps committed snapshots readable during writes; retain SQLite's FULL durability setting.
+        await db.Database.ExecuteSqlRawAsync("PRAGMA journal_mode=WAL;", cancellationToken);
     }
 
     private static async Task EnsureMarketBarProviderColumnAsync(

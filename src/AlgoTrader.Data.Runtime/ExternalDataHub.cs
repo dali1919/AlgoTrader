@@ -55,8 +55,8 @@ public sealed class ExternalDataHub(
                 }
                 catch (Exception e) when (e is not OperationCanceledException)
                 {
-                    log.LogWarning(e, "News discovery failed for {Query}", query);
-                    errors.Add($"GDELT {query}: {e.Message}");
+                    log.LogWarning("News discovery failed for {Query}: {ErrorType}", query, e.GetType().Name);
+                    errors.Add($"GDELT {query}: {e.GetType().Name}");
                 }
             }
 
@@ -68,7 +68,7 @@ public sealed class ExternalDataHub(
             }
             catch (Exception exception) when (exception is not OperationCanceledException)
             {
-                log.LogWarning(exception, "Fed RSS synchronization failed");
+                log.LogWarning("Fed RSS synchronization failed: {ErrorType}", exception.GetType().Name);
                 errors.Add($"Fed RSS: {exception.GetType().Name}");
             }
 

@@ -1,0 +1,7 @@
+[
+  {"id":"en-rates","language":"en","html":"<html><nav>MENU ONLY</nav><main><h1>Policy decision</h1><p>Inflation is 2.5% &amp; the rate is 4.25%.</p><table><tr><td>2024</td><td>USD 1,234.56</td></tr></table></main><script>HIDDEN SCRIPT</script></html>","expected":"Policy decision Inflation is 2.5% & the rate is 4.25%. 2024 USD 1,234.56"},
+  {"id":"fr-rates","language":"fr","html":"<html><nav>MENU ONLY</nav><main><h1>Décision monétaire</h1><p>L’inflation atteint 2,5 % ; taux : −0,25 %.</p><p>Montant : 1 234,56 € &amp; échéance 2024.</p></main><footer>FOOTER ONLY</footer></html>","expected":"Décision monétaire L’inflation atteint 2,5 % ; taux : −0,25 %. Montant : 1 234,56 € & échéance 2024."},
+  {"id":"de-rates","language":"de","html":"<html><main><h1>Geldpolitik</h1><p>Die Teuerung beträgt 2,5 %.</p><p>Erhöhung um 25 Basispunkte; EUR 1.234,56.</p></main><style>HIDDEN STYLE</style></html>","expected":"Geldpolitik Die Teuerung beträgt 2,5 %. Erhöhung um 25 Basispunkte; EUR 1.234,56."},
+  {"id":"ar-rates","language":"ar","html":"<html><nav>MENU ONLY</nav><main dir='rtl'><h1>السياسة النقدية</h1><p>التضخم ٢٫٥٪ وسعر الفائدة ٤٪.</p><p>المبلغ ١٢٣٤٫٥٦ دولار.</p></main><footer>FOOTER ONLY</footer></html>","expected":"السياسة النقدية التضخم ٢٫٥٪ وسعر الفائدة ٤٪. المبلغ ١٢٣٤٫٥٦ دولار."},
+  {"id":"ja-rates","language":"ja","html":"<html><main><h1>金融政策</h1><p>物価上昇率は2.5％です。</p><p>金利は0.25％、金額は1,234円。</p></main><script>HIDDEN SCRIPT</script></html>","expected":"金融政策 物価上昇率は2.5％です。 金利は0.25％、金額は1,234円。"}
+]

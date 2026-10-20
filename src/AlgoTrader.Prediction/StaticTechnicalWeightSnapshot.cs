@@ -7,12 +7,30 @@ namespace AlgoTrader.Prediction;
 
 public sealed class StaticTechnicalWeightSnapshot
 {
-    public string Id { get; }
-    public string SourceVersion { get; }
-    public DateTimeOffset AvailableAt { get; }
-    public StaticTechnicalParameters Parameters { get; }
-    public IReadOnlyDictionary<string, double> FactorWeights { get; }
-    public IReadOnlyDictionary<string, IReadOnlyDictionary<string, double>> VariableWeights { get; }
+    public string Id
+    {
+        get;
+    }
+    public string SourceVersion
+    {
+        get;
+    }
+    public DateTimeOffset AvailableAt
+    {
+        get;
+    }
+    public StaticTechnicalParameters Parameters
+    {
+        get;
+    }
+    public IReadOnlyDictionary<string, double> FactorWeights
+    {
+        get;
+    }
+    public IReadOnlyDictionary<string, IReadOnlyDictionary<string, double>> VariableWeights
+    {
+        get;
+    }
 
     public StaticTechnicalWeightSnapshot(string sourceVersion, DateTimeOffset availableAt,
         StaticTechnicalConfiguration configuration, string regime)
@@ -24,14 +42,21 @@ public sealed class StaticTechnicalWeightSnapshot
         }
         SourceVersion = sourceVersion;
         AvailableAt = availableAt;
-        Parameters = configuration.Parameters with { };
+        Parameters = configuration.Parameters with
+        {
+        };
         FactorWeights = Freeze(weights);
         VariableWeights = new ReadOnlyDictionary<string, IReadOnlyDictionary<string, double>>(
             configuration.VariableWeights.OrderBy(pair => pair.Key, StringComparer.Ordinal)
                 .ToDictionary(pair => pair.Key, pair => Freeze(pair.Value), StringComparer.Ordinal));
         Id = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new
         {
-            SourceVersion, AvailableAt, Regime = regime, Parameters, FactorWeights, VariableWeights
+            SourceVersion,
+            AvailableAt,
+            Regime = regime,
+            Parameters,
+            FactorWeights,
+            VariableWeights
         }))));
     }
 

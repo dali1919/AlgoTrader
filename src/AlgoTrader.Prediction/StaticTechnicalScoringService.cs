@@ -246,7 +246,10 @@ public sealed class StaticTechnicalScoringService
             }
             ranks[k] = count / p.RiskHistorySessions;
             var name = k == 0 ? "Atr14" : k == 1 ? "HistoricalVolatility20" : "BollingerWidth20";
-            variables[name] = variables[name] with { ContextScore = 2 * ranks[k] - 1 };
+            variables[name] = variables[name] with
+            {
+                ContextScore = 2 * ranks[k] - 1
+            };
         }
         return weights["Atr14"] * ranks[0] + weights["HistoricalVolatility20"] * ranks[1] + weights["BollingerWidth20"] * ranks[2];
     }

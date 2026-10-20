@@ -22,7 +22,9 @@ public static class StaticTechnicalScoringCampaign
     {
         var json = new JsonSerializerOptions
         {
-            PropertyNameCaseInsensitive = true, WriteIndented = true, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow
+            PropertyNameCaseInsensitive = true,
+            WriteIndented = true,
+            UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow
         };
         var requestBytes = await File.ReadAllBytesAsync(requestPath, cancellationToken);
         var configurationBytes = await File.ReadAllBytesAsync(configurationPath, cancellationToken);

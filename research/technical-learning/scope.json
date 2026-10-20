@@ -1,0 +1,76 @@
+{
+  "SchemaVersion": 1,
+  "Status": "PreparedNotActivated",
+  "PreparedOn": "2026-10-20",
+  "EngineSourceCommit": "381397a52f972035785dd562cbd3b66c4ddef2ff",
+  "ResearchScope": "RetrospectiveDevelopmentUntilProspectiveActivation",
+  "PredictiveValidation": "NotEstablished",
+  "TrainingSymbols": [
+    "SPY",
+    "QQQ",
+    "VGK"
+  ],
+  "ExternalAssetHoldouts": [
+    "EWJ",
+    "EWH"
+  ],
+  "DeferredStockSymbols": [
+    "AAPL",
+    "XOM"
+  ],
+  "ExcludedInitialPilotSymbols": [
+    "SHY",
+    "TLT",
+    "GLD"
+  ],
+  "TargetKind": "AbsoluteNetReturn",
+  "Currency": "USD",
+  "PriceConvention": "SplitAdjustedOHLCNoDividends",
+  "FeatureSchema": "technical-unweighted-50-v2",
+  "FeatureWarmupBars": 220,
+  "HistoricalReference": {
+    "Path": "docs/certification/PRICE_RESEARCH_STABILITY.json",
+    "From": "2016-01-01",
+    "To": "2026-10-16",
+    "Convention": "ReinvestGrossAtEventClose-v1",
+    "UniverseType": "FixedExPostResearchBasket",
+    "CompatibleWithTechnicalOhlcContract": false
+  },
+  "PrimaryWindows": [
+    {
+      "Name": "Short",
+      "Sessions": 5,
+      "MinimumPurgedTrainingYears": 5,
+      "CalibrationYears": 1,
+      "TestMonths": 6
+    },
+    {
+      "Name": "Medium",
+      "Sessions": 63,
+      "MinimumPurgedTrainingYears": 8,
+      "CalibrationYears": 2,
+      "TestMonths": 12
+    },
+    {
+      "Name": "Long",
+      "Sessions": 252,
+      "MinimumPurgedTrainingYears": 10,
+      "CalibrationYears": 3,
+      "TestMonths": 24
+    }
+  ],
+  "ExploratoryDeviation": {
+    "Name": "MediumExploratory",
+    "MinimumPurgedTrainingYears": 6,
+    "CalibrationYears": 1,
+    "TestMonths": 12,
+    "Reason": "Known reference scope is too short for the primary medium specification",
+    "CanEstablishPrimaryValidation": false
+  },
+  "KnownBlockers": [
+    "No input-bound adjusted OHLC qualification receipt has been established for this pilot",
+    "Current retained baseline reader returns reinvestment closes rather than compatible OHLC bars",
+    "Primary medium and long history requirements are not established by the documented 2016-2026 reference",
+    "All previously inspected history is development data, not an untouched confirmation set"
+  ]
+}

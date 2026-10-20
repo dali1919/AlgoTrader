@@ -38,3 +38,5 @@ The older feature guides cover [scenario inputs](DATA_PREDICTION_V6.md), [AI mod
 
 - [Technical ML target architecture and research lifecycle](ML_TARGET_ARCHITECTURE.md): feature store, benchmark-relative targets, native learning, validation, optional worker and shared meta-input boundaries.
 - [Configurable multiclass and simultaneous horizon forecasts](TECHNICAL_MULTICLASS_FORECASTS.md): editable targets/classes, feature selection, native multiclass models, independent calibration and grouped inference.
+
+- [Technical ML learning plan and preparation kit](TECHNICAL_LEARNING_PLAN.md): evidence-bound input audit, development templates, trial budget, acceptance criteria and prospective registration.

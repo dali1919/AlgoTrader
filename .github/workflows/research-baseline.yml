@@ -1,0 +1,38 @@
+name: Research baseline acceptance
+on:
+  push:
+    branches: [master, codex/lot6-research-baseline]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  execute-frozen-market-baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Verify frozen price scope and preserve issued certificates
+        run: python3 scripts/verify-price-research-stability.py
+      - name: Build baseline with production analyzers
+        run: dotnet build AlgoTrader.sln -c Release --warnaserror
+      - name: Run the frozen retrospective experiment
+        run: dotnet run --project tools/AlgoTrader.ResearchBaselineRunner -c Release --no-build -- . TestResults/ResearchBaseline
+      - name: Independently replay financial features labels normalizers and probabilities
+        run: python3 scripts/verify-research-baseline.py --output TestResults/ResearchBaseline
+      - name: Verify unchanged market-only comparison protocol
+        run: python3 scripts/verify-price-research-stability.py --output TestResults/ResearchBaseline
+      - name: Execute price-only three-class directional research
+        run: dotnet run --project tools/AlgoTrader.ResearchBaselineRunner -c Release --no-build -- . TestResults/DirectionalResearch --directional
+      - name: Independently replay adaptive stability labels and three-class probabilities
+        run: python3 scripts/verify-directional-research.py --output TestResults/DirectionalResearch
+      - name: Retain protocol datasets models predictions and independent replay
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-baseline-evidence
+          path: |
+            TestResults/ResearchBaseline/**
+            TestResults/DirectionalResearch/**
+          if-no-files-found: error
+          retention-days: 90

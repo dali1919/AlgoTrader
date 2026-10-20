@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/e3db0d798905/static-work/artifacts/local-current/AlgoTrader.Tests.DataCertification.dll" testcasecount="325" result="Failed" start-time="2026-10-20T13:40:49.9088349Z" end-time="2026-10-20T13:40:50.2189009Z" duration="0.310010" total="1" passed="0" failed="1" inconclusive="0" skipped="0" warnings="0" asserts="1" random-seed="1787621233">
+  <command-line><![CDATA[/workspace/scratch/e3db0d798905/static-work/artifacts/local-current/DynamicRunner.dll artifacts/local-current/AlgoTrader.Tests.DataCertification.dll --where "method == RunAsync_ObservationOutsideDeclaredSessions_RejectsCalendarMismatch" --result=evidence/static-scoring/forward-calendar-red.nunit.xml]]></command-line>
+  <filter>
+    <method>RunAsync_ObservationOutsideDeclaredSessions_RejectsCalendarMismatch</method>
+  </filter>
+  <test-suite type="Assembly" id="1431" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/e3db0d798905/static-work/artifacts/local-current/AlgoTrader.Tests.DataCertification.dll" runstate="Runnable" testcasecount="325" result="Failed" site="Child" start-time="2026-10-20T13:40:49.9088349Z" end-time="2026-10-20T13:40:50.2189009Z" duration="0.310010" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+    <environment framework-version="3.14.0.0" clr-version="8.0.28" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/e3db0d798905/static-work" machine-name="3652d5e6e6ab" user="root" user-domain="3652d5e6e6ab" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="WorkDirectory" value="/workspace/scratch/e3db0d798905/static-work" />
+      <setting name="NumberOfTestWorkers" value="8" />
+    </settings>
+    <properties>
+      <property name="_PID" value="104" />
+      <property name="_APPDOMAIN" value="DynamicRunner" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="TestSuite" id="1432" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="325" result="Failed" site="Child" start-time="2026-10-20T13:40:49.9130236Z" end-time="2026-10-20T13:40:50.2188969Z" duration="0.305873" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1433" name="Tests" fullname="AlgoTrader.Tests" runstate="Runnable" testcasecount="325" result="Failed" site="Child" start-time="2026-10-20T13:40:49.9134153Z" end-time="2026-10-20T13:40:50.2188939Z" duration="0.305478" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1434" name="DataCertification" fullname="AlgoTrader.Tests.DataCertification" runstate="Runnable" testcasecount="325" result="Failed" site="Child" start-time="2026-10-20T13:40:49.9134322Z" end-time="2026-10-20T13:40:50.2188897Z" duration="0.305458" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1435" name="Tests" fullname="AlgoTrader.Tests.DataCertification.Tests" runstate="Runnable" testcasecount="325" result="Failed" site="Child" start-time="2026-10-20T13:40:49.9134363Z" end-time="2026-10-20T13:40:50.2188588Z" duration="0.305423" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1415" name="StaticForwardCampaignTests" fullname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests" classname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-10-20T13:40:49.9142321Z" end-time="2026-10-20T13:40:50.2185913Z" duration="0.304359" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1418" name="RunAsync_ObservationOutsideDeclaredSessions_RejectsCalendarMismatch" fullname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests.RunAsync_ObservationOutsideDeclaredSessions_RejectsCalendarMismatch" methodname="RunAsync_ObservationOutsideDeclaredSessions_RejectsCalendarMismatch" classname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests" runstate="Runnable" seed="412110300" result="Failed" start-time="2026-10-20T13:40:49.9158430Z" end-time="2026-10-20T13:40:50.2162496Z" duration="0.300460" asserts="1">
+                <failure>
+                  <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests.RunAsync_ObservationOutsideDeclaredSessions_RejectsCalendarMismatch() in /workspace/scratch/e3db0d798905/static-work/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StaticForwardCampaignTests.cs:line 90
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[StaticForwardCampaign: test; train=105; validation=21; selected=StateScore; rows=1
+]]></output>
+                <assertions>
+                  <assertion result="Failed">
+                    <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests.RunAsync_ObservationOutsideDeclaredSessions_RejectsCalendarMismatch() in /workspace/scratch/e3db0d798905/static-work/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StaticForwardCampaignTests.cs:line 90
+]]></stack-trace>
+                  </assertion>
+                </assertions>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

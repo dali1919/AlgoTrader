@@ -1,0 +1,43 @@
+{
+  "Id": "static-forward-projection-development-v1",
+  "Scope": "RetrospectiveDevelopment; previously inspected 2020-2026 benchmark; no prospective or independent test claim",
+  "TargetId": "directional-adaptive-stability-v1",
+  "HorizonSessions": 5,
+  "TargetParameters": {
+    "LookbackSessions": 90,
+    "TrendSessions": 20,
+    "MinimumMove": 0.005,
+    "VolatilityMultiplier": 0.5,
+    "TrendMultiplier": 0.5,
+    "EmbargoSessions": 5
+  },
+  "Preserve": "Exact keys, bounds, outcomes and knowledge limits of technical-v2-final/ohlc.report.json",
+  "StateConfigurationSha256": "0764F5853F16AABA2CD3DE80D9CB7B1594D7E7FFCAB6C0941E5D5AED149751F0",
+  "PriceFeatureConvention": "SplitAdjustedOHLCWithoutDividends; split events through decision only; reconstructed availability",
+  "Candidates": [
+    "AssetFrequency",
+    "StateScore",
+    "StateScoreAndRegime",
+    "Momentum",
+    "MomentumChange"
+  ],
+  "Bins": [
+    -0.6,
+    -0.2,
+    0.2,
+    0.6
+  ],
+  "MomentumChangeDefinition": "(MomentumScore[t]-MomentumScore[t-5])/2; already normalized [-1,1]",
+  "BinPriorStrength": 50,
+  "AssetPriorStrength": 100,
+  "MinimumCellSupport": 25,
+  "MinimumAssetSupport": 50,
+  "InnerValidation": "Last 20% distinct eligible training dates; fit before five-session embargo boundary; only labels mature before boundary",
+  "SelectionMetric": "Mean multiclass Brier on exact common inner-validation rows; strictly beat frequency else frequency; candidate ordering breaks ties",
+  "OuterFit": "Refit selected table on all eligible rows using original per-asset KnowledgeLimits",
+  "PrimaryClass": "MostLikelyClass from probabilities; operational nullable ProjectedClass respects support/core abstention",
+  "AmplitudeDecision": "ExpectedClass from conditional mean forward log return versus frozen current neutral band, always report separately",
+  "Confidence": "TechnicalCoherence retained separately; HistoricalReliability describes prior validation metrics/support/dispersion; never a heuristic success probability",
+  "NoRetuningAfterOuterResults": true,
+  "Validation": "Paired outcomes, causal perturbations, reload parity, model hash and knowledge limits, full/eligible comparisons, probability calibration bins, baseline references and block uncertainty"
+}

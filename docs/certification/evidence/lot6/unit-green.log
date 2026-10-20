@@ -1,0 +1,28 @@
+NUnitLite 3.14.0 (.NET Standard 2.0)
+Copyright (c) 2023 Charlie Poole, Rob Prouse
+
+Runtime Environment
+   OS Version: Ubuntu 24.04.3 LTS
+  CLR Version: 8.0.28
+
+Test Files
+    /workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/AlgoTrader.UnitTests.dll
+
+Test Discovery
+  Start time: 2026-10-20 08:11:44Z
+    End time: 2026-10-20 08:11:44Z
+    Duration: 0.061 seconds
+
+Run Settings
+    Number of Test Workers: 8
+    Work Directory: /workspace/scratch/53909dd3731a/AlgoTrader
+    Internal Trace: Off
+
+Test Run Summary
+  Overall result: Passed
+  Test Count: 327, Passed: 327, Failed: 0, Warnings: 0, Inconclusive: 0, Skipped: 0
+  Start time: 2026-10-20 08:11:44Z
+    End time: 2026-10-20 08:11:46Z
+    Duration: 1.797 seconds
+
+Results (nunit3) saved as /workspace/scratch/53909dd3731a/lot6-unit-final.xml

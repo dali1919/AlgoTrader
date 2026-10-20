@@ -1,0 +1,9 @@
+{
+  "Decision": "IndependentDirectionalReplayPassed",
+  "LabelsVerified": 26180,
+  "ModelsVerified": 29,
+  "PredictionsVerified": 17020,
+  "LatestForecastsVerified": 10,
+  "ReportSha256": "f674493d0b84e7505291bf1c4a9be3a6e26bda4bcfda67b2db84af31d0c28857",
+  "PredictiveValidation": "NotEstablished"
+}

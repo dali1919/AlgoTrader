@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/e3db0d798905/static-work/artifacts/local-current/AlgoTrader.Tests.DataCertification.dll" testcasecount="326" result="Failed" start-time="2026-10-20T13:42:22.9056267Z" end-time="2026-10-20T13:42:23.2191090Z" duration="0.313444" total="1" passed="0" failed="1" inconclusive="0" skipped="0" warnings="0" asserts="1" random-seed="304706453">
+  <command-line><![CDATA[/workspace/scratch/e3db0d798905/static-work/artifacts/local-current/DynamicRunner.dll artifacts/local-current/AlgoTrader.Tests.DataCertification.dll --where "method == RunAsync_ChangedHorizonWithUnchangedFiveSessionLabels_RejectsFinancialMismatch" --result=evidence/static-scoring/forward-horizon-red.nunit.xml]]></command-line>
+  <filter>
+    <method>RunAsync_ChangedHorizonWithUnchangedFiveSessionLabels_RejectsFinancialMismatch</method>
+  </filter>
+  <test-suite type="Assembly" id="1432" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/e3db0d798905/static-work/artifacts/local-current/AlgoTrader.Tests.DataCertification.dll" runstate="Runnable" testcasecount="326" result="Failed" site="Child" start-time="2026-10-20T13:42:22.9056267Z" end-time="2026-10-20T13:42:23.2191090Z" duration="0.313444" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+    <environment framework-version="3.14.0.0" clr-version="8.0.28" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/e3db0d798905/static-work" machine-name="3652d5e6e6ab" user="root" user-domain="3652d5e6e6ab" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="WorkDirectory" value="/workspace/scratch/e3db0d798905/static-work" />
+      <setting name="NumberOfTestWorkers" value="8" />
+    </settings>
+    <properties>
+      <property name="_PID" value="104" />
+      <property name="_APPDOMAIN" value="DynamicRunner" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="TestSuite" id="1433" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="326" result="Failed" site="Child" start-time="2026-10-20T13:42:22.9096660Z" end-time="2026-10-20T13:42:23.2191050Z" duration="0.309439" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1434" name="Tests" fullname="AlgoTrader.Tests" runstate="Runnable" testcasecount="326" result="Failed" site="Child" start-time="2026-10-20T13:42:22.9101737Z" end-time="2026-10-20T13:42:23.2191014Z" duration="0.308927" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1435" name="DataCertification" fullname="AlgoTrader.Tests.DataCertification" runstate="Runnable" testcasecount="326" result="Failed" site="Child" start-time="2026-10-20T13:42:22.9102112Z" end-time="2026-10-20T13:42:23.2190971Z" duration="0.308886" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1436" name="Tests" fullname="AlgoTrader.Tests.DataCertification.Tests" runstate="Runnable" testcasecount="326" result="Failed" site="Child" start-time="2026-10-20T13:42:22.9102159Z" end-time="2026-10-20T13:42:23.2190672Z" duration="0.308851" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1415" name="StaticForwardCampaignTests" fullname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests" classname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-10-20T13:42:22.9110098Z" end-time="2026-10-20T13:42:23.2188326Z" duration="0.307823" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1419" name="RunAsync_ChangedHorizonWithUnchangedFiveSessionLabels_RejectsFinancialMismatch" fullname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests.RunAsync_ChangedHorizonWithUnchangedFiveSessionLabels_RejectsFinancialMismatch" methodname="RunAsync_ChangedHorizonWithUnchangedFiveSessionLabels_RejectsFinancialMismatch" classname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests" runstate="Runnable" seed="1937543442" result="Failed" start-time="2026-10-20T13:42:22.9139290Z" end-time="2026-10-20T13:42:23.2167827Z" duration="0.302907" asserts="1">
+                <failure>
+                  <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests.RunAsync_ChangedHorizonWithUnchangedFiveSessionLabels_RejectsFinancialMismatch() in /workspace/scratch/e3db0d798905/static-work/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StaticForwardCampaignTests.cs:line 110
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[StaticForwardCampaign: test; train=105; validation=21; selected=StateScore; rows=1
+]]></output>
+                <assertions>
+                  <assertion result="Failed">
+                    <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[   at AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests.RunAsync_ChangedHorizonWithUnchangedFiveSessionLabels_RejectsFinancialMismatch() in /workspace/scratch/e3db0d798905/static-work/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/StaticForwardCampaignTests.cs:line 110
+]]></stack-trace>
+                  </assertion>
+                </assertions>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

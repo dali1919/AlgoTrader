@@ -1,0 +1,42 @@
+{
+  "PolicyId": "frozen-price-research-reference-v1",
+  "PolicySha256": "a4f6d772e17d46c22edb82e0570914d9b0607b7613decf31834eb83af545c9a0",
+  "Decision": "FrozenPriceReferenceUnchanged",
+  "Scope": {
+    "From": "2016-01-01",
+    "To": "2026-10-16",
+    "TemporalMode": "HistoricalReconstruction",
+    "UniverseType": "FixedExPostResearchBasket",
+    "Symbols": [
+      "AAPL",
+      "XOM",
+      "SPY",
+      "QQQ",
+      "VGK",
+      "EWJ",
+      "EWH",
+      "SHY",
+      "TLT",
+      "GLD"
+    ],
+    "Currency": "USD",
+    "BarSize": "1d",
+    "PriceRule": "twelvedata-yahoo-vendor-eod-raw-reconstruction-v1",
+    "AdjustmentConvention": "ReinvestGrossAtEventClose-v1",
+    "FactorKnowledge": "CaptureTimeOnly",
+    "Reinvestment": "Gross cash per pre-event share reinvested at ex-session close",
+    "Fees": 0,
+    "Taxes": 0,
+    "ForeignCurrencyCashAllowed": false
+  },
+  "VerifiedFilesSha256": {
+    "docs/certification/LOT2_REFERENCE_CERTIFICATION.json": "e4e2f49ffc7416c6d513d7457bba1dfbeac363f90f48937cd15f2ad2acd94887",
+    "docs/certification/LOT4_REFERENCE_CERTIFICATION.json": "eef25dabd4386601cd1b21cd355ecb0e2a94d26aa16ecac422bcfd3c6fd40044",
+    "docs/certification/evidence/lot2/scoped-reference-deployment/linux-certificate.json": "8d2a8e718a7a63a706fb8ea2975bff7bc6c27645e01624fb7734c8dc1edbbd51",
+    "docs/certification/evidence/lot4/inherited/certificate.json": "7d6bdd9fa18903a8415444ac6a7ece41475535935420acac1ca14620e5e93b55",
+    "docs/certification/evidence/lot2/scoped-reference-deployment/corpus/manifest.json": "2409b21d74c69959058e68ee3e5635403dd86252856b0e542af519df20743e66",
+    "docs/certification/evidence/lot2/scoped-reference-deployment/corpus/retained-corpus.json.gz": "5d2b60f5c9bf1df38532240ee6d3b72cd1adb69ac3652f34cdf5d623fce27e39"
+  },
+  "ComparisonProtocolVerified": true,
+  "ProtocolSha256": "ba4bea3efd897a6028fd7d3af2282f35bc2ed4dd163218895c4486032aa26932"
+}

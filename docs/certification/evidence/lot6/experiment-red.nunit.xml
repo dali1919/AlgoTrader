@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.UnitTests.dll" fullname="/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/AlgoTrader.UnitTests.dll" testcasecount="322" result="Failed" start-time="2026-10-20T07:54:20.7347126Z" end-time="2026-10-20T07:54:20.7723964Z" duration="0.037643" total="4" passed="0" failed="4" inconclusive="0" skipped="0" warnings="0" asserts="2" random-seed="29409306">
+  <command-line><![CDATA[/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/DynamicRunner.dll artifacts/local-current/AlgoTrader.UnitTests.dll --where "class == AlgoTrader.UnitTests.ResearchBaselineExperimentTests" --result=/workspace/scratch/53909dd3731a/lot6-experiment-red.xml]]></command-line>
+  <filter>
+    <class>AlgoTrader.UnitTests.ResearchBaselineExperimentTests</class>
+  </filter>
+  <test-suite type="Assembly" id="1388" name="AlgoTrader.UnitTests.dll" fullname="/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/AlgoTrader.UnitTests.dll" runstate="Runnable" testcasecount="322" result="Failed" site="Child" start-time="2026-10-20T07:54:20.7347126Z" end-time="2026-10-20T07:54:20.7723964Z" duration="0.037643" total="4" passed="0" failed="4" warnings="0" inconclusive="0" skipped="0" asserts="2">
+    <environment framework-version="3.14.0.0" clr-version="8.0.28" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/53909dd3731a/AlgoTrader" machine-name="3652d5e6e6ab" user="root" user-domain="3652d5e6e6ab" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="WorkDirectory" value="/workspace/scratch/53909dd3731a/AlgoTrader" />
+      <setting name="NumberOfTestWorkers" value="8" />
+    </settings>
+    <properties>
+      <property name="_PID" value="53" />
+      <property name="_APPDOMAIN" value="DynamicRunner" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="TestSuite" id="1389" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="322" result="Failed" site="Child" start-time="2026-10-20T07:54:20.7381625Z" end-time="2026-10-20T07:54:20.7723710Z" duration="0.034208" total="4" passed="0" failed="4" warnings="0" inconclusive="0" skipped="0" asserts="2">
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1390" name="UnitTests" fullname="AlgoTrader.UnitTests" runstate="Runnable" testcasecount="322" result="Failed" site="Child" start-time="2026-10-20T07:54:20.7384633Z" end-time="2026-10-20T07:54:20.7723473Z" duration="0.033884" total="4" passed="0" failed="4" warnings="0" inconclusive="0" skipped="0" asserts="2">
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestFixture" id="1383" name="ResearchBaselineExperimentTests" fullname="AlgoTrader.UnitTests.ResearchBaselineExperimentTests" classname="AlgoTrader.UnitTests.ResearchBaselineExperimentTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-10-20T07:54:20.7392270Z" end-time="2026-10-20T07:54:20.7721375Z" duration="0.032911" total="4" passed="0" failed="4" warnings="0" inconclusive="0" skipped="0" asserts="2">
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-case id="1385" name="Run_FuturePricesChanged_PreservesModelAndPredictionBeforeChange" fullname="AlgoTrader.UnitTests.ResearchBaselineExperimentTests.Run_FuturePricesChanged_PreservesModelAndPredictionBeforeChange" methodname="Run_FuturePricesChanged_PreservesModelAndPredictionBeforeChange" classname="AlgoTrader.UnitTests.ResearchBaselineExperimentTests" runstate="Runnable" seed="1144220849" result="Failed" label="Error" start-time="2026-10-20T07:54:20.7407302Z" end-time="2026-10-20T07:54:20.7546685Z" duration="0.014033" asserts="0">
+            <failure>
+              <message><![CDATA[System.NotImplementedException : The method or operation is not implemented.]]></message>
+              <stack-trace><![CDATA[   at AlgoTrader.Prediction.ResearchBaselineExperiment.Run(ResearchBaselineSeries[] series, ResearchBaselineFold[] folds, ResearchBaselineProtocol protocol, DateTimeOffset evaluationCutoff) in /workspace/scratch/53909dd3731a/AlgoTrader/src/AlgoTrader.Prediction/ResearchBaselineExperiment.cs:line 10
+   at AlgoTrader.UnitTests.ResearchBaselineExperimentTests.Run_FuturePricesChanged_PreservesModelAndPredictionBeforeChange() in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Unit/AlgoTrader.UnitTests/ResearchBaselineExperimentTests.cs:line 36
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)]]></stack-trace>
+            </failure>
+          </test-case>
+          <test-case id="1384" name="Run_MultipleAssets_PreservesChronologyArtifactsAndDeterministicReplay" fullname="AlgoTrader.UnitTests.ResearchBaselineExperimentTests.Run_MultipleAssets_PreservesChronologyArtifactsAndDeterministicReplay" methodname="Run_MultipleAssets_PreservesChronologyArtifactsAndDeterministicReplay" classname="AlgoTrader.UnitTests.ResearchBaselineExperimentTests" runstate="Runnable" seed="712546115" result="Failed" label="Error" start-time="2026-10-20T07:54:20.7559559Z" end-time="2026-10-20T07:54:20.7567312Z" duration="0.000775" asserts="0">
+            <failure>
+              <message><![CDATA[System.NotImplementedException : The method or operation is not implemented.]]></message>
+              <stack-trace><![CDATA[   at AlgoTrader.Prediction.ResearchBaselineExperiment.Run(ResearchBaselineSeries[] series, ResearchBaselineFold[] folds, ResearchBaselineProtocol protocol, DateTimeOffset evaluationCutoff) in /workspace/scratch/53909dd3731a/AlgoTrader/src/AlgoTrader.Prediction/ResearchBaselineExperiment.cs:line 10
+   at AlgoTrader.UnitTests.ResearchBaselineExperimentTests.Run_MultipleAssets_PreservesChronologyArtifactsAndDeterministicReplay() in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Unit/AlgoTrader.UnitTests/ResearchBaselineExperimentTests.cs:line 15
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)]]></stack-trace>
+            </failure>
+          </test-case>
+          <test-case id="1386" name="Run_NoMaturePositiveTrainingLabels_FailsRatherThanReportingSuccess" fullname="AlgoTrader.UnitTests.ResearchBaselineExperimentTests.Run_NoMaturePositiveTrainingLabels_FailsRatherThanReportingSuccess" methodname="Run_NoMaturePositiveTrainingLabels_FailsRatherThanReportingSuccess" classname="AlgoTrader.UnitTests.ResearchBaselineExperimentTests" runstate="Runnable" seed="1933351151" result="Failed" start-time="2026-10-20T07:54:20.7567662Z" end-time="2026-10-20T07:54:20.7707204Z" duration="0.013955" asserts="1">
+            <failure>
+              <message><![CDATA[  Expected: <System.InvalidOperationException>
+  But was:  <System.NotImplementedException: The method or operation is not implemented.
+   at AlgoTrader.Prediction.ResearchBaselineExperiment.Run(ResearchBaselineSeries[] series, ResearchBaselineFold[] folds, ResearchBaselineProtocol protocol, DateTimeOffset evaluationCutoff) in /workspace/scratch/53909dd3731a/AlgoTrader/src/AlgoTrader.Prediction/ResearchBaselineExperiment.cs:line 10
+   at AlgoTrader.UnitTests.ResearchBaselineExperimentTests.<>c__DisplayClass2_0.<Run_NoMaturePositiveTrainingLabels_FailsRatherThanReportingSuccess>b__0() in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Unit/AlgoTrader.UnitTests/ResearchBaselineExperimentTests.cs:line 49
+   at NUnit.Framework.Assert.Throws(IResolveConstraint expression, TestDelegate code, String message, Object[] args)>
+]]></message>
+              <stack-trace><![CDATA[   at AlgoTrader.UnitTests.ResearchBaselineExperimentTests.Run_NoMaturePositiveTrainingLabels_FailsRatherThanReportingSuccess() in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Unit/AlgoTrader.UnitTests/ResearchBaselineExperimentTests.cs:line 49
+]]></stack-trace>
+            </failure>
+            <assertions>
+              <assertion result="Failed">
+                <message><![CDATA[  Expected: <System.InvalidOperationException>
+  But was:  <System.NotImplementedException: The method or operation is not implemented.
+   at AlgoTrader.Prediction.ResearchBaselineExperiment.Run(ResearchBaselineSeries[] series, ResearchBaselineFold[] folds, ResearchBaselineProtocol protocol, DateTimeOffset evaluationCutoff) in /workspace/scratch/53909dd3731a/AlgoTrader/src/AlgoTrader.Prediction/ResearchBaselineExperiment.cs:line 10
+   at AlgoTrader.UnitTests.ResearchBaselineExperimentTests.<>c__DisplayClass2_0.<Run_NoMaturePositiveTrainingLabels_FailsRatherThanReportingSuccess>b__0() in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Unit/AlgoTrader.UnitTests/ResearchBaselineExperimentTests.cs:line 49
+   at NUnit.Framework.Assert.Throws(IResolveConstraint expression, TestDelegate code, String message, Object[] args)>
+]]></message>
+                <stack-trace><![CDATA[   at AlgoTrader.UnitTests.ResearchBaselineExperimentTests.Run_NoMaturePositiveTrainingLabels_FailsRatherThanReportingSuccess() in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Unit/AlgoTrader.UnitTests/ResearchBaselineExperimentTests.cs:line 49
+]]></stack-trace>
+              </assertion>
+            </assertions>
+          </test-case>
+          <test-case id="1387" name="Run_OverlappingFoldsOrDuplicateAssets_RejectsDoubleCounting" fullname="AlgoTrader.UnitTests.ResearchBaselineExperimentTests.Run_OverlappingFoldsOrDuplicateAssets_RejectsDoubleCounting" methodname="Run_OverlappingFoldsOrDuplicateAssets_RejectsDoubleCounting" classname="AlgoTrader.UnitTests.ResearchBaselineExperimentTests" runstate="Runnable" seed="1690234714" result="Failed" start-time="2026-10-20T07:54:20.7707629Z" end-time="2026-10-20T07:54:20.7713792Z" duration="0.000617" asserts="1">
+            <failure>
+              <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  <System.NotImplementedException: The method or operation is not implemented.
+   at AlgoTrader.Prediction.ResearchBaselineExperiment.Run(ResearchBaselineSeries[] series, ResearchBaselineFold[] folds, ResearchBaselineProtocol protocol, DateTimeOffset evaluationCutoff) in /workspace/scratch/53909dd3731a/AlgoTrader/src/AlgoTrader.Prediction/ResearchBaselineExperiment.cs:line 10
+   at AlgoTrader.UnitTests.ResearchBaselineExperimentTests.<>c__DisplayClass3_0.<Run_OverlappingFoldsOrDuplicateAssets_RejectsDoubleCounting>b__0() in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Unit/AlgoTrader.UnitTests/ResearchBaselineExperimentTests.cs:line 58
+   at NUnit.Framework.Assert.Throws(IResolveConstraint expression, TestDelegate code, String message, Object[] args)>
+]]></message>
+              <stack-trace><![CDATA[   at AlgoTrader.UnitTests.ResearchBaselineExperimentTests.Run_OverlappingFoldsOrDuplicateAssets_RejectsDoubleCounting() in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Unit/AlgoTrader.UnitTests/ResearchBaselineExperimentTests.cs:line 58
+]]></stack-trace>
+            </failure>
+            <assertions>
+              <assertion result="Failed">
+                <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  <System.NotImplementedException: The method or operation is not implemented.
+   at AlgoTrader.Prediction.ResearchBaselineExperiment.Run(ResearchBaselineSeries[] series, ResearchBaselineFold[] folds, ResearchBaselineProtocol protocol, DateTimeOffset evaluationCutoff) in /workspace/scratch/53909dd3731a/AlgoTrader/src/AlgoTrader.Prediction/ResearchBaselineExperiment.cs:line 10
+   at AlgoTrader.UnitTests.ResearchBaselineExperimentTests.<>c__DisplayClass3_0.<Run_OverlappingFoldsOrDuplicateAssets_RejectsDoubleCounting>b__0() in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Unit/AlgoTrader.UnitTests/ResearchBaselineExperimentTests.cs:line 58
+   at NUnit.Framework.Assert.Throws(IResolveConstraint expression, TestDelegate code, String message, Object[] args)>
+]]></message>
+                <stack-trace><![CDATA[   at AlgoTrader.UnitTests.ResearchBaselineExperimentTests.Run_OverlappingFoldsOrDuplicateAssets_RejectsDoubleCounting() in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Unit/AlgoTrader.UnitTests/ResearchBaselineExperimentTests.cs:line 58
+]]></stack-trace>
+              </assertion>
+            </assertions>
+          </test-case>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

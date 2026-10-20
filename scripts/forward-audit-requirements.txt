@@ -1,0 +1,2 @@
+# Independent validation only; no .NET production dependency.
+numpy==2.3.5

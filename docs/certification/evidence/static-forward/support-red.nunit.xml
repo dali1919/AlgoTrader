@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.UnitTests.dll" fullname="/workspace/scratch/e3db0d798905/static-work/artifacts/local-current/AlgoTrader.UnitTests.dll" testcasecount="401" result="Failed" start-time="2026-10-20T13:39:28.5654336Z" end-time="2026-10-20T13:39:28.7420335Z" duration="0.176564" total="1" passed="0" failed="1" inconclusive="0" skipped="0" warnings="0" asserts="2" random-seed="420546005">
+  <command-line><![CDATA[/workspace/scratch/e3db0d798905/static-work/artifacts/local-current/DynamicRunner.dll artifacts/local-current/AlgoTrader.UnitTests.dll --where "method == Project_GlobalSupportBelowConfiguredMinimum_IncludesGlobalSupportRisk" --result=evidence/static-scoring/forward-support-red.nunit.xml]]></command-line>
+  <filter>
+    <method>Project_GlobalSupportBelowConfiguredMinimum_IncludesGlobalSupportRisk</method>
+  </filter>
+  <test-suite type="Assembly" id="1479" name="AlgoTrader.UnitTests.dll" fullname="/workspace/scratch/e3db0d798905/static-work/artifacts/local-current/AlgoTrader.UnitTests.dll" runstate="Runnable" testcasecount="401" result="Failed" site="Child" start-time="2026-10-20T13:39:28.5654336Z" end-time="2026-10-20T13:39:28.7420335Z" duration="0.176564" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="2">
+    <environment framework-version="3.14.0.0" clr-version="8.0.28" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/e3db0d798905/static-work" machine-name="3652d5e6e6ab" user="root" user-domain="3652d5e6e6ab" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="WorkDirectory" value="/workspace/scratch/e3db0d798905/static-work" />
+      <setting name="NumberOfTestWorkers" value="8" />
+    </settings>
+    <properties>
+      <property name="_PID" value="104" />
+      <property name="_APPDOMAIN" value="DynamicRunner" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="TestSuite" id="1480" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="401" result="Failed" site="Child" start-time="2026-10-20T13:39:28.5693583Z" end-time="2026-10-20T13:39:28.7420288Z" duration="0.172670" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="2">
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1481" name="UnitTests" fullname="AlgoTrader.UnitTests" runstate="Runnable" testcasecount="401" result="Failed" site="Child" start-time="2026-10-20T13:39:28.5697778Z" end-time="2026-10-20T13:39:28.7420027Z" duration="0.172225" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="2">
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestFixture" id="1458" name="StaticForwardProjectionTests" fullname="AlgoTrader.UnitTests.StaticForwardProjectionTests" classname="AlgoTrader.UnitTests.StaticForwardProjectionTests" runstate="Runnable" testcasecount="19" result="Failed" site="Child" start-time="2026-10-20T13:39:28.5708632Z" end-time="2026-10-20T13:39:28.7417925Z" duration="0.170929" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="2">
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-case id="1478" name="Project_GlobalSupportBelowConfiguredMinimum_IncludesGlobalSupportRisk" fullname="AlgoTrader.UnitTests.StaticForwardProjectionTests.Project_GlobalSupportBelowConfiguredMinimum_IncludesGlobalSupportRisk" methodname="Project_GlobalSupportBelowConfiguredMinimum_IncludesGlobalSupportRisk" classname="AlgoTrader.UnitTests.StaticForwardProjectionTests" runstate="Runnable" seed="1908843078" result="Failed" start-time="2026-10-20T13:39:28.5729348Z" end-time="2026-10-20T13:39:28.7397874Z" duration="0.166906" asserts="2">
+            <failure>
+              <message><![CDATA[  Expected: 0.91000000000000003d +/- 9.9999999999999998E-13d
+  But was:  0.0d
+  Off by:   0.91000000000000003d
+]]></message>
+              <stack-trace><![CDATA[   at AlgoTrader.UnitTests.StaticForwardProjectionTests.Project_GlobalSupportBelowConfiguredMinimum_IncludesGlobalSupportRisk() in /workspace/scratch/e3db0d798905/static-work/tests/Unit/AlgoTrader.UnitTests/StaticForwardProjectionTests.cs:line 233
+]]></stack-trace>
+            </failure>
+            <assertions>
+              <assertion result="Failed">
+                <message><![CDATA[  Expected: 0.91000000000000003d +/- 9.9999999999999998E-13d
+  But was:  0.0d
+  Off by:   0.91000000000000003d
+]]></message>
+                <stack-trace><![CDATA[   at AlgoTrader.UnitTests.StaticForwardProjectionTests.Project_GlobalSupportBelowConfiguredMinimum_IncludesGlobalSupportRisk() in /workspace/scratch/e3db0d798905/static-work/tests/Unit/AlgoTrader.UnitTests/StaticForwardProjectionTests.cs:line 233
+]]></stack-trace>
+              </assertion>
+            </assertions>
+          </test-case>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

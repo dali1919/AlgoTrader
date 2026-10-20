@@ -1,0 +1,25 @@
+{
+  "Id": "static-forward-confirmation-v1",
+  "State": "PreparedNotStarted",
+  "ModelPolicy": "Freeze the model code, weights, feature selection policy and data conventions before the first forecast; archive their SHA-256 hashes",
+  "PrimaryTarget": "Strictly positive terminal five-session gross return; exact zeros excluded and reported",
+  "PrimaryDecision": "Sign of the existing ExpectedLogReturn, with strictly positive values classified Up and zero classified Down",
+  "SecondaryTarget": "Existing directional-adaptive-stability-v1; unchanged three-class neutral band",
+  "Comparators": ["AlwaysUp", "MaturePastPerAssetBinaryFrequency", "FrozenMomentumSign"],
+  "PrimaryMetric": "Accuracy improvement versus MaturePastPerAssetBinaryFrequency",
+  "StatisticalTest": "Paired circular 20-session block bootstrap; all assets grouped by decision session; 2000 replicates; seed 1919; lower 95% bound strictly above zero",
+  "SensitivityBlocks": [10, 60],
+  "Registration": "Record each timestamped forecast, model ID and input hashes before any of its target outcomes are known; old October 16 forecasts are not prospective registrations",
+  "StartRule": "First unobserved eligible decision session after the frozen protocol and source revision are published",
+  "EvaluationRule": "One primary assessment after 252 distinct decision sessions and five-session maturity of the last forecast; intermediate monitoring is operational only",
+  "RobustnessCriteria": {
+    "PositiveAccuracyImprovementAssetsAtLeast": 6,
+    "DeclaredAssets": 10,
+    "PositiveAccuracyImprovementChronologicalQuartersAtLeast": 3,
+    "Quarters": 4
+  },
+  "ProbabilityPolicy": "Ternary Brier and classwise calibration reported separately; a new binary fitted model is a challenger requiring its own frozen protocol, not a replacement chosen from these development results",
+  "SelectionPolicy": "No threshold or model replacement based on confirmation outcomes; a change starts a new experiment",
+  "EconomicGate": "Only after predictive evidence: separately frozen next-open execution test, five-session holding convention, explicit overlap/position sizing, fees, spread, slippage and funding assumptions",
+  "CurrentDecision": "NotEstablished; the inspected 2020-2026 sample is development evidence only"
+}

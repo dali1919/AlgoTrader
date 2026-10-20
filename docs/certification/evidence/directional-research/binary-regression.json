@@ -1,0 +1,9 @@
+{
+  "Decision": "IndependentBaselineReplayPassed",
+  "LabelsVerified": 26180,
+  "ModelsVerified": 28,
+  "PredictionsVerified": 17020,
+  "ReportSha256": "669d950f770269ca99a07daaf7461416018b7c0463b248b9216b123f7c49c513",
+  "SourceReceiptSha256": "7ec4ac535be78d64690d9fea9d9a4d64c5b926c25b6494f619c9b56c90129bd0",
+  "PredictiveValidation": "NotEstablished"
+}

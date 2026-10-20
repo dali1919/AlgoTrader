@@ -1,0 +1,12 @@
+{
+  "SelectedModelsReconstructed": 29,
+  "ForecastsVerified": 17030,
+  "Checks": [
+    "Past-only global/asset/cell counts and moments",
+    "Hierarchical probability shrinkage",
+    "Amplitude and dispersion",
+    "Inference after training"
+  ],
+  "Status": "Passed",
+  "PredictiveValidation": "NotEstablished"
+}

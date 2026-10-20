@@ -35,7 +35,7 @@ class ChangedSourceGateTests(unittest.TestCase):
 
             projects = ["Industrial.SmokeTests", "Discovery.SmokeTests", "DiscoveryLearning.SmokeTests",
                         "HistoricalValidation.Tests", "DocumentProcessing.Tests", "Ingestion.Tests",
-                        "UnitTests", "IntegrationTests", "DataCertification"]
+                        "UnitTests", "IntegrationTests", "DataCertification", "Technical.ML.Tests"]
             for project in projects:
                 folder = repository / "TestResults" / project
                 folder.mkdir(parents=True)

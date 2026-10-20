@@ -21,7 +21,9 @@ jobs:
       - run: dotnet restore AlgoTrader.sln
       - name: Generate scoped provider configuration offline
         run: python3 scripts/configure-lot2-providers.py --output TestResults/Lot2Providers
-      - name: Verify coverage aggregation
+      - name: Install independent forecast audit dependency
+        run: python3 -m pip install -r scripts/forward-audit-requirements.txt
+      - name: Verify Python controls and independent forecast diagnostics
         run: python3 -m unittest discover -s scripts/tests -v
       - name: Verify certification requirement traceability
         run: python3 scripts/verify-data-certification.py

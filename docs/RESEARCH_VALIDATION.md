@@ -1,5 +1,7 @@
 # Recherche reproductible et limites de validation
 
+The explicit offline [Lot 6 market baseline](RESEARCH_BASELINE.md) now composes the retained price qualification, session labels, Lot 5 fold controls and shared logistic fitting. It has its own runner and source-bound report; it does not replace the HTTP discovery paths described below. The first market-only experiment does not establish predictive improvement.
+
 The [Lot 5 dossier](certification/LOT5_RESEARCH_DATA.md) adds portable source-bound training snapshots and `ResearchWalkForward.Select` for explicit chronological folds with label-interval purge, label-release eligibility and pre-test embargo. The independent campaign covers forty frozen market asset/window datasets within the accepted 2016–2026 reconstruction basket. These additive controls do not automatically replace existing discovery/model paths or grant predictive/execution readiness.
 
 `CertifiedForDeclaredResearchDataScope` was issued on source `d4e4d192de7d6fb2b79bf4a048d8a5b5040dfafd`: all 13 workflow executions passed, with 1,236 NUnit tests, 202 Python tests, 91.8% global and 100% changed-source C# coverage. The downloaded artifact's forty market dataset identities and portable archive/feature proof were independently recomputed. [Current evidence and exact boundaries](certification/README.md#current-combined-qualification-evidence) distinguish this research-data qualification from a validated predictive model.

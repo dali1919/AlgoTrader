@@ -14,7 +14,13 @@ AlgoTrader is a modular .NET 8 financial research platform for collecting and pr
 
 Additional Lots 3–4 P0/P1 controls and their remaining qualification limits are documented in the [Quant QA supplement](docs/certification/QUANT_SUPPLEMENT_REPORT.md). Issued certificates remain unchanged.
 
+The [Lot 6 market baseline](docs/RESEARCH_BASELINE.md) adds an explicit offline learning experiment on that accepted basket: five-session downside labels, purged quarterly retraining, retained models and independent replay. Its first market-only result does not beat the prevalence references; predictive validation remains unestablished.
+
+The [price-only directional increment](docs/DIRECTIONAL_RESEARCH.md) adds separate Down / Stable / Up probabilities with stability bounds based on the current level, trailing volatility and recent trend. It preserves the original downside reference and issued certificates. Its exploratory model does not beat the per-asset frequency comparator; predictive validation remains unestablished.
+
 The existing Lot 2 certificate already covers the declared retrospective R&D use. Later lots reuse its retained evidence. See [certification status and evidence](docs/certification/README.md) and the [Lot 5 research-data dossier](docs/certification/LOT5_RESEARCH_DATA.md) for scope, reproducibility and remaining boundaries.
+
+The [configurable static technical score](docs/STATIC_TECHNICAL_SCORING.md) describes the current market state. A separate [five-session historical projection](docs/STATIC_FORWARD_PROJECTION.md) estimates conditional probabilities and amplitude, with explicit past-validation reliability, chronological candidate selection and frequency fallback. The [executed comparison](docs/STATIC_FORWARD_VALIDATION.md) corrects the state/horizon mismatch but does not establish directional trading advantage.
 
 ## Architecture
 

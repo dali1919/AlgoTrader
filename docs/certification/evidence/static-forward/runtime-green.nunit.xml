@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/e3db0d798905/static-work/artifacts/local-current/AlgoTrader.Tests.DataCertification.dll" testcasecount="326" result="Passed" start-time="2026-10-20T13:44:04.8117482Z" end-time="2026-10-20T13:44:05.1939501Z" duration="0.382161" total="5" passed="5" failed="0" inconclusive="0" skipped="0" warnings="0" asserts="19" random-seed="722645538">
+  <command-line><![CDATA[/workspace/scratch/e3db0d798905/static-work/artifacts/local-current/DynamicRunner.dll artifacts/local-current/AlgoTrader.Tests.DataCertification.dll --where "class =~ StaticForwardProjectionCampaignTests or class =~ StaticForwardCampaignTests" --result=evidence/static-scoring/forward-runtime-green.nunit.xml]]></command-line>
+  <filter>
+    <or>
+      <class re="1">StaticForwardProjectionCampaignTests</class>
+      <class re="1">StaticForwardCampaignTests</class>
+    </or>
+  </filter>
+  <test-suite type="Assembly" id="1432" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/e3db0d798905/static-work/artifacts/local-current/AlgoTrader.Tests.DataCertification.dll" runstate="Runnable" testcasecount="326" result="Passed" start-time="2026-10-20T13:44:04.8117482Z" end-time="2026-10-20T13:44:05.1939501Z" duration="0.382161" total="5" passed="5" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="19">
+    <environment framework-version="3.14.0.0" clr-version="8.0.28" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/e3db0d798905/static-work" machine-name="3652d5e6e6ab" user="root" user-domain="3652d5e6e6ab" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="WorkDirectory" value="/workspace/scratch/e3db0d798905/static-work" />
+      <setting name="NumberOfTestWorkers" value="8" />
+    </settings>
+    <properties>
+      <property name="_PID" value="21" />
+      <property name="_APPDOMAIN" value="DynamicRunner" />
+    </properties>
+    <test-suite type="TestSuite" id="1433" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="326" result="Passed" start-time="2026-10-20T13:44:04.8160588Z" end-time="2026-10-20T13:44:05.1939457Z" duration="0.377887" total="5" passed="5" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="19">
+      <test-suite type="TestSuite" id="1434" name="Tests" fullname="AlgoTrader.Tests" runstate="Runnable" testcasecount="326" result="Passed" start-time="2026-10-20T13:44:04.8164718Z" end-time="2026-10-20T13:44:05.1939365Z" duration="0.377465" total="5" passed="5" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="19">
+        <test-suite type="TestSuite" id="1435" name="DataCertification" fullname="AlgoTrader.Tests.DataCertification" runstate="Runnable" testcasecount="326" result="Passed" start-time="2026-10-20T13:44:04.8164860Z" end-time="2026-10-20T13:44:05.1939327Z" duration="0.377447" total="5" passed="5" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="19">
+          <test-suite type="TestSuite" id="1436" name="Tests" fullname="AlgoTrader.Tests.DataCertification.Tests" runstate="Runnable" testcasecount="326" result="Passed" start-time="2026-10-20T13:44:04.8164913Z" end-time="2026-10-20T13:44:05.1939289Z" duration="0.377438" total="5" passed="5" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="19">
+            <test-suite type="TestFixture" id="1415" name="StaticForwardCampaignTests" fullname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests" classname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-20T13:44:04.8172947Z" end-time="2026-10-20T13:44:05.1541210Z" duration="0.336826" total="4" passed="4" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="14">
+              <test-case id="1419" name="RunAsync_ChangedHorizonWithUnchangedFiveSessionLabels_RejectsFinancialMismatch" fullname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests.RunAsync_ChangedHorizonWithUnchangedFiveSessionLabels_RejectsFinancialMismatch" methodname="RunAsync_ChangedHorizonWithUnchangedFiveSessionLabels_RejectsFinancialMismatch" classname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests" runstate="Runnable" seed="292651012" result="Passed" start-time="2026-10-20T13:44:04.8189940Z" end-time="2026-10-20T13:44:04.9858112Z" duration="0.166870" asserts="1" />
+              <test-case id="1416" name="RunAsync_ExplicitChronologicalRequest_ArchivesSelectedAndAblationTablesWithoutOverwrite" fullname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests.RunAsync_ExplicitChronologicalRequest_ArchivesSelectedAndAblationTablesWithoutOverwrite" methodname="RunAsync_ExplicitChronologicalRequest_ArchivesSelectedAndAblationTablesWithoutOverwrite" classname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests" runstate="Runnable" seed="1245018848" result="Passed" start-time="2026-10-20T13:44:04.9873492Z" end-time="2026-10-20T13:44:05.1159759Z" duration="0.128627" asserts="6">
+                <output><![CDATA[StaticForwardCampaign: test; train=105; validation=21; selected=StateScore; rows=1
+]]></output>
+              </test-case>
+              <test-case id="1417" name="RunAsync_FuturePerturbation_PreservesPastSelectionTablesAndFirstForecast" fullname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests.RunAsync_FuturePerturbation_PreservesPastSelectionTablesAndFirstForecast" methodname="RunAsync_FuturePerturbation_PreservesPastSelectionTablesAndFirstForecast" classname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests" runstate="Runnable" seed="672963424" result="Passed" start-time="2026-10-20T13:44:05.1160490Z" end-time="2026-10-20T13:44:05.1498747Z" duration="0.033826" asserts="6">
+                <output><![CDATA[StaticForwardCampaign: test; train=105; validation=21; selected=StateScore; rows=1
+StaticForwardCampaign: test; train=105; validation=21; selected=StateScore; rows=1
+]]></output>
+              </test-case>
+              <test-case id="1418" name="RunAsync_ObservationOutsideDeclaredSessions_RejectsCalendarMismatch" fullname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests.RunAsync_ObservationOutsideDeclaredSessions_RejectsCalendarMismatch" methodname="RunAsync_ObservationOutsideDeclaredSessions_RejectsCalendarMismatch" classname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardCampaignTests" runstate="Runnable" seed="28437675" result="Passed" start-time="2026-10-20T13:44:05.1499236Z" end-time="2026-10-20T13:44:05.1531129Z" duration="0.003189" asserts="1" />
+            </test-suite>
+            <test-suite type="TestFixture" id="1407" name="StaticForwardProjectionCampaignTests" fullname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardProjectionCampaignTests" classname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardProjectionCampaignTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-20T13:44:05.1551941Z" end-time="2026-10-20T13:44:05.1939188Z" duration="0.038725" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="5">
+              <test-case id="1408" name="FitAndProjectAsync_JsonArtifacts_ReplaysPastTablesAndPreservesExistingFiles" fullname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardProjectionCampaignTests.FitAndProjectAsync_JsonArtifacts_ReplaysPastTablesAndPreservesExistingFiles" methodname="FitAndProjectAsync_JsonArtifacts_ReplaysPastTablesAndPreservesExistingFiles" classname="AlgoTrader.Tests.DataCertification.Tests.StaticForwardProjectionCampaignTests" runstate="Runnable" seed="958976581" result="Passed" start-time="2026-10-20T13:44:05.1553254Z" end-time="2026-10-20T13:44:05.1938069Z" duration="0.038482" asserts="5">
+                <output><![CDATA[StaticForwardTableFitted: BAB856B8343999ABA93F96DD50EF27EBE2D7CF801EC64F7F868BD95FC07F1342; observations=60; feature=StateScore
+StaticForwardProjectionExecuted: EligibleForEvaluation; model=BAB856B8343999ABA93F96DD50EF27EBE2D7CF801EC64F7F868BD95FC07F1342
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.UnitTests.dll" fullname="/workspace/scratch/e3db0d798905/static-work/artifacts/local-current/AlgoTrader.UnitTests.dll" testcasecount="400" result="Failed" start-time="2026-10-20T13:38:24.7902485Z" end-time="2026-10-20T13:38:24.9932666Z" duration="0.202982" total="1" passed="0" failed="1" inconclusive="0" skipped="0" warnings="0" asserts="1" random-seed="183290912">
+  <command-line><![CDATA[/workspace/scratch/e3db0d798905/static-work/artifacts/local-current/DynamicRunner.dll artifacts/local-current/AlgoTrader.UnitTests.dll --where "method == Construct_InconsistentAssetClassHierarchy_RejectsEvenWithRecomputedIdentity" --result=evidence/static-scoring/forward-hierarchy-red.nunit.xml]]></command-line>
+  <filter>
+    <method>Construct_InconsistentAssetClassHierarchy_RejectsEvenWithRecomputedIdentity</method>
+  </filter>
+  <test-suite type="Assembly" id="1478" name="AlgoTrader.UnitTests.dll" fullname="/workspace/scratch/e3db0d798905/static-work/artifacts/local-current/AlgoTrader.UnitTests.dll" runstate="Runnable" testcasecount="400" result="Failed" site="Child" start-time="2026-10-20T13:38:24.7902485Z" end-time="2026-10-20T13:38:24.9932666Z" duration="0.202982" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+    <environment framework-version="3.14.0.0" clr-version="8.0.28" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/e3db0d798905/static-work" machine-name="3652d5e6e6ab" user="root" user-domain="3652d5e6e6ab" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="WorkDirectory" value="/workspace/scratch/e3db0d798905/static-work" />
+      <setting name="NumberOfTestWorkers" value="8" />
+    </settings>
+    <properties>
+      <property name="_PID" value="104" />
+      <property name="_APPDOMAIN" value="DynamicRunner" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="TestSuite" id="1479" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="400" result="Failed" site="Child" start-time="2026-10-20T13:38:24.7941500Z" end-time="2026-10-20T13:38:24.9932623Z" duration="0.199112" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1480" name="UnitTests" fullname="AlgoTrader.UnitTests" runstate="Runnable" testcasecount="400" result="Failed" site="Child" start-time="2026-10-20T13:38:24.7944627Z" end-time="2026-10-20T13:38:24.9932307Z" duration="0.198768" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestFixture" id="1458" name="StaticForwardProjectionTests" fullname="AlgoTrader.UnitTests.StaticForwardProjectionTests" classname="AlgoTrader.UnitTests.StaticForwardProjectionTests" runstate="Runnable" testcasecount="18" result="Failed" site="Child" start-time="2026-10-20T13:38:24.7954339Z" end-time="2026-10-20T13:38:24.9929851Z" duration="0.197552" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="1">
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-case id="1477" name="Construct_InconsistentAssetClassHierarchy_RejectsEvenWithRecomputedIdentity" fullname="AlgoTrader.UnitTests.StaticForwardProjectionTests.Construct_InconsistentAssetClassHierarchy_RejectsEvenWithRecomputedIdentity" methodname="Construct_InconsistentAssetClassHierarchy_RejectsEvenWithRecomputedIdentity" classname="AlgoTrader.UnitTests.StaticForwardProjectionTests" runstate="Runnable" seed="784439658" result="Failed" start-time="2026-10-20T13:38:24.7972534Z" end-time="2026-10-20T13:38:24.9906471Z" duration="0.193681" asserts="1">
+            <failure>
+              <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+              <stack-trace><![CDATA[   at AlgoTrader.UnitTests.StaticForwardProjectionTests.Construct_InconsistentAssetClassHierarchy_RejectsEvenWithRecomputedIdentity() in /workspace/scratch/e3db0d798905/static-work/tests/Unit/AlgoTrader.UnitTests/StaticForwardProjectionTests.cs:line 222
+]]></stack-trace>
+            </failure>
+            <assertions>
+              <assertion result="Failed">
+                <message><![CDATA[  Expected: <System.ArgumentException>
+  But was:  null
+]]></message>
+                <stack-trace><![CDATA[   at AlgoTrader.UnitTests.StaticForwardProjectionTests.Construct_InconsistentAssetClassHierarchy_RejectsEvenWithRecomputedIdentity() in /workspace/scratch/e3db0d798905/static-work/tests/Unit/AlgoTrader.UnitTests/StaticForwardProjectionTests.cs:line 222
+]]></stack-trace>
+              </assertion>
+            </assertions>
+          </test-case>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

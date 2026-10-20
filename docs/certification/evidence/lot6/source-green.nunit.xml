@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/AlgoTrader.Tests.DataCertification.dll" testcasecount="311" result="Passed" start-time="2026-10-20T07:57:41.8105132Z" end-time="2026-10-20T07:57:45.2195811Z" duration="3.409017" total="1" passed="1" failed="0" inconclusive="0" skipped="0" warnings="0" asserts="6" random-seed="991461044">
+  <command-line><![CDATA[/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/DynamicRunner.dll artifacts/local-current/AlgoTrader.Tests.DataCertification.dll --where "class =~ ResearchBaselineSource" --result=/workspace/scratch/53909dd3731a/lot6-source-green.xml]]></command-line>
+  <filter>
+    <class re="1">ResearchBaselineSource</class>
+  </filter>
+  <test-suite type="Assembly" id="1409" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/AlgoTrader.Tests.DataCertification.dll" runstate="Runnable" testcasecount="311" result="Passed" start-time="2026-10-20T07:57:41.8105132Z" end-time="2026-10-20T07:57:45.2195811Z" duration="3.409017" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="6">
+    <environment framework-version="3.14.0.0" clr-version="8.0.28" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/53909dd3731a/AlgoTrader" machine-name="3652d5e6e6ab" user="root" user-domain="3652d5e6e6ab" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="WorkDirectory" value="/workspace/scratch/53909dd3731a/AlgoTrader" />
+      <setting name="NumberOfTestWorkers" value="8" />
+    </settings>
+    <properties>
+      <property name="_PID" value="29" />
+      <property name="_APPDOMAIN" value="DynamicRunner" />
+    </properties>
+    <test-suite type="TestSuite" id="1410" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="311" result="Passed" start-time="2026-10-20T07:57:41.8143524Z" end-time="2026-10-20T07:57:45.2195747Z" duration="3.405222" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="6">
+      <test-suite type="TestSuite" id="1411" name="Tests" fullname="AlgoTrader.Tests" runstate="Runnable" testcasecount="311" result="Passed" start-time="2026-10-20T07:57:41.8147659Z" end-time="2026-10-20T07:57:45.2195652Z" duration="3.404799" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="6">
+        <test-suite type="TestSuite" id="1412" name="DataCertification" fullname="AlgoTrader.Tests.DataCertification" runstate="Runnable" testcasecount="311" result="Passed" start-time="2026-10-20T07:57:41.8147774Z" end-time="2026-10-20T07:57:45.2195609Z" duration="3.404784" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="6">
+          <test-suite type="TestSuite" id="1413" name="Tests" fullname="AlgoTrader.Tests.DataCertification.Tests" runstate="Runnable" testcasecount="311" result="Passed" start-time="2026-10-20T07:57:41.8147830Z" end-time="2026-10-20T07:57:45.2195316Z" duration="3.404749" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="6">
+            <test-suite type="TestFixture" id="1407" name="ResearchBaselineSourceTests" fullname="AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests" classname="AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-20T07:57:41.8155043Z" end-time="2026-10-20T07:57:45.2191176Z" duration="3.403614" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="6">
+              <properties>
+                <property name="Category" value="ResearchBaseline" />
+              </properties>
+              <test-case id="1408" name="Read_ActualFrozenCorpus_QualifiesTenGrossWealthSeriesAndRejectsTampering" fullname="AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests.Read_ActualFrozenCorpus_QualifiesTenGrossWealthSeriesAndRejectsTampering" methodname="Read_ActualFrozenCorpus_QualifiesTenGrossWealthSeriesAndRejectsTampering" classname="AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests" runstate="Runnable" seed="1270035323" result="Passed" start-time="2026-10-20T07:57:41.8172042Z" end-time="2026-10-20T07:57:45.2132148Z" duration="3.396074" asserts="6" />
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

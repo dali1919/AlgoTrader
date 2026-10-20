@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.IntegrationTests.dll" fullname="/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/AlgoTrader.IntegrationTests.dll" testcasecount="600" result="Passed" start-time="2026-10-20T08:10:02.6899582Z" end-time="2026-10-20T08:10:03.2686837Z" duration="0.578685" total="3" passed="3" failed="0" inconclusive="0" skipped="0" warnings="0" asserts="19" random-seed="1717905539">
+  <command-line><![CDATA[/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/DynamicRunner.dll artifacts/local-current/AlgoTrader.IntegrationTests.dll --where "class =~ ResearchBaselinePersistence or class =~ TrainingDatasetApiWorkflow" --result=/workspace/scratch/53909dd3731a/lot6-integration-final.xml]]></command-line>
+  <filter>
+    <or>
+      <class re="1">ResearchBaselinePersistence</class>
+      <class re="1">TrainingDatasetApiWorkflow</class>
+    </or>
+  </filter>
+  <test-suite type="Assembly" id="1804" name="AlgoTrader.IntegrationTests.dll" fullname="/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/AlgoTrader.IntegrationTests.dll" runstate="Runnable" testcasecount="600" result="Passed" start-time="2026-10-20T08:10:02.6899582Z" end-time="2026-10-20T08:10:03.2686837Z" duration="0.578685" total="3" passed="3" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="19">
+    <environment framework-version="3.14.0.0" clr-version="8.0.28" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/53909dd3731a/AlgoTrader" machine-name="3652d5e6e6ab" user="root" user-domain="3652d5e6e6ab" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="WorkDirectory" value="/workspace/scratch/53909dd3731a/AlgoTrader" />
+      <setting name="NumberOfTestWorkers" value="8" />
+    </settings>
+    <properties>
+      <property name="_PID" value="5" />
+      <property name="_APPDOMAIN" value="DynamicRunner" />
+    </properties>
+    <test-suite type="TestSuite" id="1805" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="600" result="Passed" start-time="2026-10-20T08:10:02.6949483Z" end-time="2026-10-20T08:10:03.2686799Z" duration="0.573731" total="3" passed="3" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="19">
+      <test-suite type="TestSuite" id="1807" name="IntegrationTests" fullname="AlgoTrader.IntegrationTests" runstate="Runnable" testcasecount="596" result="Passed" start-time="2026-10-20T08:10:02.6953163Z" end-time="2026-10-20T08:10:03.2686764Z" duration="0.573360" total="3" passed="3" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="19">
+        <test-suite type="TestFixture" id="1802" name="ResearchBaselinePersistenceTests" fullname="AlgoTrader.IntegrationTests.ResearchBaselinePersistenceTests" classname="AlgoTrader.IntegrationTests.ResearchBaselinePersistenceTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-20T08:10:02.6965406Z" end-time="2026-10-20T08:10:03.1090485Z" duration="0.412508" total="1" passed="1" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="4">
+          <test-case id="1803" name="Run_DatasetAndModelReport_RestartPreservesExperimentAndRejectsDatasetMutation" fullname="AlgoTrader.IntegrationTests.ResearchBaselinePersistenceTests.Run_DatasetAndModelReport_RestartPreservesExperimentAndRejectsDatasetMutation" methodname="Run_DatasetAndModelReport_RestartPreservesExperimentAndRejectsDatasetMutation" classname="AlgoTrader.IntegrationTests.ResearchBaselinePersistenceTests" runstate="Runnable" seed="2087498653" result="Passed" start-time="2026-10-20T08:10:02.6988179Z" end-time="2026-10-20T08:10:03.1065086Z" duration="0.407759" asserts="4" />
+        </test-suite>
+        <test-suite type="TestFixture" id="1768" name="TrainingDatasetApiWorkflowTests" fullname="AlgoTrader.IntegrationTests.TrainingDatasetApiWorkflowTests" classname="AlgoTrader.IntegrationTests.TrainingDatasetApiWorkflowTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-20T08:10:03.1102299Z" end-time="2026-10-20T08:10:03.2686563Z" duration="0.158426" total="2" passed="2" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="15">
+          <test-case id="1770" name="Controllers_InvalidDatasetAndSelection_ReturnErrorsWithoutFallback" fullname="AlgoTrader.IntegrationTests.TrainingDatasetApiWorkflowTests.Controllers_InvalidDatasetAndSelection_ReturnErrorsWithoutFallback" methodname="Controllers_InvalidDatasetAndSelection_ReturnErrorsWithoutFallback" classname="AlgoTrader.IntegrationTests.TrainingDatasetApiWorkflowTests" runstate="Runnable" seed="1309010736" result="Passed" start-time="2026-10-20T08:10:03.1103578Z" end-time="2026-10-20T08:10:03.1775983Z" duration="0.067241" asserts="6" />
+          <test-case id="1769" name="Controllers_TrainReloadPredictDataset_KeepSchemaAndDatasetManifest" fullname="AlgoTrader.IntegrationTests.TrainingDatasetApiWorkflowTests.Controllers_TrainReloadPredictDataset_KeepSchemaAndDatasetManifest" methodname="Controllers_TrainReloadPredictDataset_KeepSchemaAndDatasetManifest" classname="AlgoTrader.IntegrationTests.TrainingDatasetApiWorkflowTests" runstate="Runnable" seed="2035820764" result="Passed" start-time="2026-10-20T08:10:03.1776721Z" end-time="2026-10-20T08:10:03.2685327Z" duration="0.090861" asserts="9" />
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

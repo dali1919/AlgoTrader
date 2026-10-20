@@ -42,41 +42,12 @@ public static class EventProbabilityTrainer
             throw new InvalidOperationException("Insufficient train/validation rows after embargo");
         }
 
-        var means = new double[n];
-        var scales = new double[n];
-        for (int j = 0; j < n; j++)
-        {
-            means[j] = train.Average(x => x.Features[j]);
-            scales[j] = Math.Sqrt(train.Average(x => Math.Pow(x.Features[j] - means[j], 2)));
-            if (scales[j] < 1e-10)
-            {
-                scales[j] = 1;
-            }
-        }
-
-        var weights = new double[n + 1];
+        var fitted = LogisticModelFitter.Fit(train.Select(row => row.Features).ToArray(),
+            train.Select(row => row.EventOccurred).ToArray(), opt.Epochs, opt.LearningRate, opt.L2);
+        var means = fitted.Means;
+        var scales = fitted.Scales;
+        var weights = fitted.Weights;
         var prevalence = Math.Clamp(train.Average(x => x.EventOccurred ? 1.0 : 0.0), 1e-5, 1 - 1e-5);
-        weights[0] = Math.Log(prevalence / (1 - prevalence));
-        for (int epoch = 0; epoch < opt.Epochs; epoch++)
-        {
-            var gradient = new double[n + 1];
-            foreach (var row in train)
-            {
-                var p = Predict(weights, means, scales, row.Features);
-                var delta = p - (row.EventOccurred ? 1 : 0);
-                gradient[0] += delta;
-                for (int j = 0; j < n; j++)
-                {
-                    gradient[j + 1] += delta * ((row.Features[j] - means[j]) / scales[j]);
-                }
-            }
-
-            weights[0] -= opt.LearningRate * gradient[0] / train.Length;
-            for (int j = 1; j <= n; j++)
-            {
-                weights[j] -= opt.LearningRate * (gradient[j] / train.Length + opt.L2 * weights[j]);
-            }
-        }
 
         var probabilities = validation.Select(x => Predict(weights, means, scales, x.Features)).ToArray();
         var stats = Evaluate(validation.Select(x => x.EventOccurred).ToArray(), probabilities, prevalence);

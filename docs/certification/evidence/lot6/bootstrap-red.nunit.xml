@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.UnitTests.dll" fullname="/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/AlgoTrader.UnitTests.dll" testcasecount="325" result="Failed" start-time="2026-10-20T07:58:44.0986439Z" end-time="2026-10-20T07:58:44.1257907Z" duration="0.027108" total="1" passed="0" failed="1" inconclusive="0" skipped="0" warnings="0" asserts="0" random-seed="746383745">
+  <command-line><![CDATA[/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/DynamicRunner.dll artifacts/local-current/AlgoTrader.UnitTests.dll --where "method =~ Estimate_CrossAsset" --result=/workspace/scratch/53909dd3731a/lot6-bootstrap-red.xml]]></command-line>
+  <filter>
+    <method re="1">Estimate_CrossAsset</method>
+  </filter>
+  <test-suite type="Assembly" id="1392" name="AlgoTrader.UnitTests.dll" fullname="/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/AlgoTrader.UnitTests.dll" runstate="Runnable" testcasecount="325" result="Failed" site="Child" start-time="2026-10-20T07:58:44.0986439Z" end-time="2026-10-20T07:58:44.1257907Z" duration="0.027108" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="0">
+    <environment framework-version="3.14.0.0" clr-version="8.0.28" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/53909dd3731a/AlgoTrader" machine-name="3652d5e6e6ab" user="root" user-domain="3652d5e6e6ab" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="WorkDirectory" value="/workspace/scratch/53909dd3731a/AlgoTrader" />
+      <setting name="NumberOfTestWorkers" value="8" />
+    </settings>
+    <properties>
+      <property name="_PID" value="53" />
+      <property name="_APPDOMAIN" value="DynamicRunner" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="TestSuite" id="1393" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="325" result="Failed" site="Child" start-time="2026-10-20T07:58:44.1028101Z" end-time="2026-10-20T07:58:44.1257858Z" duration="0.022975" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="0">
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1394" name="UnitTests" fullname="AlgoTrader.UnitTests" runstate="Runnable" testcasecount="325" result="Failed" site="Child" start-time="2026-10-20T07:58:44.1035610Z" end-time="2026-10-20T07:58:44.1257585Z" duration="0.022197" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="0">
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestFixture" id="1383" name="ResearchBaselineEvaluationTests" fullname="AlgoTrader.UnitTests.ResearchBaselineEvaluationTests" classname="AlgoTrader.UnitTests.ResearchBaselineEvaluationTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-10-20T07:58:44.1045612Z" end-time="2026-10-20T07:58:44.1254974Z" duration="0.020936" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="0">
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-case id="1386" name="Estimate_CrossAssetTiesAndConstantDifference_PreservesBlocksAndDeterministicInterval" fullname="AlgoTrader.UnitTests.ResearchBaselineEvaluationTests.Estimate_CrossAssetTiesAndConstantDifference_PreservesBlocksAndDeterministicInterval" methodname="Estimate_CrossAssetTiesAndConstantDifference_PreservesBlocksAndDeterministicInterval" classname="AlgoTrader.UnitTests.ResearchBaselineEvaluationTests" runstate="Runnable" seed="15182873" result="Failed" label="Error" start-time="2026-10-20T07:58:44.1066421Z" end-time="2026-10-20T07:58:44.1236183Z" duration="0.017106" asserts="0">
+            <failure>
+              <message><![CDATA[System.NotImplementedException : The method or operation is not implemented.]]></message>
+              <stack-trace><![CDATA[   at AlgoTrader.Prediction.ResearchBaselineBootstrap.Estimate(ResearchBaselinePrediction[] rows, Int32 blockSessions, Int32 replicates, Int32 seed) in /workspace/scratch/53909dd3731a/AlgoTrader/src/AlgoTrader.Prediction/ResearchBaselineBootstrap.cs:line 8
+   at AlgoTrader.UnitTests.ResearchBaselineEvaluationTests.Estimate_CrossAssetTiesAndConstantDifference_PreservesBlocksAndDeterministicInterval() in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Unit/AlgoTrader.UnitTests/ResearchBaselineEvaluationTests.cs:line 40
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)]]></stack-trace>
+            </failure>
+          </test-case>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

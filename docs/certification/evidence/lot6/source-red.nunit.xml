@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/AlgoTrader.Tests.DataCertification.dll" testcasecount="311" result="Failed" start-time="2026-10-20T07:56:22.0923585Z" end-time="2026-10-20T07:56:22.1306414Z" duration="0.038256" total="1" passed="0" failed="1" inconclusive="0" skipped="0" warnings="0" asserts="0" random-seed="1321827141">
+  <command-line><![CDATA[/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/DynamicRunner.dll artifacts/local-current/AlgoTrader.Tests.DataCertification.dll --where "class =~ ResearchBaselineSource" --result=/workspace/scratch/53909dd3731a/lot6-source-red.xml]]></command-line>
+  <filter>
+    <class re="1">ResearchBaselineSource</class>
+  </filter>
+  <test-suite type="Assembly" id="1409" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/53909dd3731a/AlgoTrader/artifacts/local-current/AlgoTrader.Tests.DataCertification.dll" runstate="Runnable" testcasecount="311" result="Failed" site="Child" start-time="2026-10-20T07:56:22.0923585Z" end-time="2026-10-20T07:56:22.1306414Z" duration="0.038256" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="0">
+    <environment framework-version="3.14.0.0" clr-version="8.0.28" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/53909dd3731a/AlgoTrader" machine-name="3652d5e6e6ab" user="root" user-domain="3652d5e6e6ab" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="WorkDirectory" value="/workspace/scratch/53909dd3731a/AlgoTrader" />
+      <setting name="NumberOfTestWorkers" value="8" />
+    </settings>
+    <properties>
+      <property name="_PID" value="53" />
+      <property name="_APPDOMAIN" value="DynamicRunner" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="TestSuite" id="1410" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="311" result="Failed" site="Child" start-time="2026-10-20T07:56:22.0965086Z" end-time="2026-10-20T07:56:22.1306380Z" duration="0.034129" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="0">
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1411" name="Tests" fullname="AlgoTrader.Tests" runstate="Runnable" testcasecount="311" result="Failed" site="Child" start-time="2026-10-20T07:56:22.0969395Z" end-time="2026-10-20T07:56:22.1306353Z" duration="0.033696" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="0">
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1412" name="DataCertification" fullname="AlgoTrader.Tests.DataCertification" runstate="Runnable" testcasecount="311" result="Failed" site="Child" start-time="2026-10-20T07:56:22.0969521Z" end-time="2026-10-20T07:56:22.1306315Z" duration="0.033679" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="0">
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1413" name="Tests" fullname="AlgoTrader.Tests.DataCertification.Tests" runstate="Runnable" testcasecount="311" result="Failed" site="Child" start-time="2026-10-20T07:56:22.0969568Z" end-time="2026-10-20T07:56:22.1306047Z" duration="0.033648" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="0">
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1407" name="ResearchBaselineSourceTests" fullname="AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests" classname="AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-10-20T07:56:22.0980479Z" end-time="2026-10-20T07:56:22.1303891Z" duration="0.032341" total="1" passed="0" failed="1" warnings="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="ResearchBaseline" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1408" name="Read_ActualFrozenCorpus_QualifiesTenGrossWealthSeriesAndRejectsTampering" fullname="AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests.Read_ActualFrozenCorpus_QualifiesTenGrossWealthSeriesAndRejectsTampering" methodname="Read_ActualFrozenCorpus_QualifiesTenGrossWealthSeriesAndRejectsTampering" classname="AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests" runstate="Runnable" seed="162398060" result="Failed" label="Error" start-time="2026-10-20T07:56:22.0999408Z" end-time="2026-10-20T07:56:22.1281692Z" duration="0.028345" asserts="0">
+                <failure>
+                  <message><![CDATA[System.NotImplementedException : The method or operation is not implemented.]]></message>
+                  <stack-trace><![CDATA[   at AlgoTrader.HostV6.RetainedResearchBaselineSource.Read(Byte[] compressed, String compressedSha256, String decodedSha256, DateTimeOffset knownBy) in /workspace/scratch/53909dd3731a/AlgoTrader/src/AlgoTrader.Research.Runtime/RetainedResearchBaselineSource.cs:line 10
+   at AlgoTrader.Tests.DataCertification.Tests.ResearchBaselineSourceTests.Read_ActualFrozenCorpus_QualifiesTenGrossWealthSeriesAndRejectsTampering() in /workspace/scratch/53909dd3731a/AlgoTrader/tests/Certification/AlgoTrader.Tests.DataCertification/Tests/ResearchBaselineSourceTests.cs:line 23
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

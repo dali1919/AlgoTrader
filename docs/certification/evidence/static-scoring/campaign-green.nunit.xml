@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/e3db0d798905/static-work/artifacts/local-current/AlgoTrader.Tests.DataCertification.dll" testcasecount="321" result="Passed" start-time="2026-10-20T12:56:05.1633486Z" end-time="2026-10-20T12:56:05.7102342Z" duration="0.546858" total="2" passed="2" failed="0" inconclusive="0" skipped="0" warnings="0" asserts="8" random-seed="1097069296">
+  <command-line><![CDATA[/workspace/scratch/e3db0d798905/static-work/artifacts/local-current/DynamicRunner.dll artifacts/local-current/AlgoTrader.Tests.DataCertification.dll --where "class =~ StaticTechnicalScoringCampaignTests" --result=evidence/static-scoring/campaign-green.nunit.xml]]></command-line>
+  <filter>
+    <class re="1">StaticTechnicalScoringCampaignTests</class>
+  </filter>
+  <test-suite type="Assembly" id="1425" name="AlgoTrader.Tests.DataCertification.dll" fullname="/workspace/scratch/e3db0d798905/static-work/artifacts/local-current/AlgoTrader.Tests.DataCertification.dll" runstate="Runnable" testcasecount="321" result="Passed" start-time="2026-10-20T12:56:05.1633486Z" end-time="2026-10-20T12:56:05.7102342Z" duration="0.546858" total="2" passed="2" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="8">
+    <environment framework-version="3.14.0.0" clr-version="8.0.28" os-version="Ubuntu 24.04.3 LTS" platform="Unix" cwd="/workspace/scratch/e3db0d798905/static-work" machine-name="3652d5e6e6ab" user="root" user-domain="3652d5e6e6ab" culture="" uiculture="" os-architecture="x64" />
+    <settings>
+      <setting name="WorkDirectory" value="/workspace/scratch/e3db0d798905/static-work" />
+      <setting name="NumberOfTestWorkers" value="8" />
+    </settings>
+    <properties>
+      <property name="_PID" value="113" />
+      <property name="_APPDOMAIN" value="DynamicRunner" />
+    </properties>
+    <test-suite type="TestSuite" id="1426" name="AlgoTrader" fullname="AlgoTrader" runstate="Runnable" testcasecount="321" result="Passed" start-time="2026-10-20T12:56:05.1669839Z" end-time="2026-10-20T12:56:05.7102284Z" duration="0.543244" total="2" passed="2" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="8">
+      <test-suite type="TestSuite" id="1427" name="Tests" fullname="AlgoTrader.Tests" runstate="Runnable" testcasecount="321" result="Passed" start-time="2026-10-20T12:56:05.1673963Z" end-time="2026-10-20T12:56:05.7102226Z" duration="0.542826" total="2" passed="2" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="8">
+        <test-suite type="TestSuite" id="1428" name="DataCertification" fullname="AlgoTrader.Tests.DataCertification" runstate="Runnable" testcasecount="321" result="Passed" start-time="2026-10-20T12:56:05.1674091Z" end-time="2026-10-20T12:56:05.7102165Z" duration="0.542807" total="2" passed="2" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="8">
+          <test-suite type="TestSuite" id="1429" name="Tests" fullname="AlgoTrader.Tests.DataCertification.Tests" runstate="Runnable" testcasecount="321" result="Passed" start-time="2026-10-20T12:56:05.1674131Z" end-time="2026-10-20T12:56:05.7101843Z" duration="0.542771" total="2" passed="2" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="8">
+            <test-suite type="TestFixture" id="1422" name="StaticTechnicalScoringCampaignTests" fullname="AlgoTrader.Tests.DataCertification.Tests.StaticTechnicalScoringCampaignTests" classname="AlgoTrader.Tests.DataCertification.Tests.StaticTechnicalScoringCampaignTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-20T12:56:05.1682207Z" end-time="2026-10-20T12:56:05.7099382Z" duration="0.541718" total="2" passed="2" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="8">
+              <test-case id="1424" name="AddStaticTechnicalScoring_RegisteredProvider_PreservesDynamicOverride" fullname="AlgoTrader.Tests.DataCertification.Tests.StaticTechnicalScoringCampaignTests.AddStaticTechnicalScoring_RegisteredProvider_PreservesDynamicOverride" methodname="AddStaticTechnicalScoring_RegisteredProvider_PreservesDynamicOverride" classname="AlgoTrader.Tests.DataCertification.Tests.StaticTechnicalScoringCampaignTests" runstate="Runnable" seed="1466772643" result="Passed" start-time="2026-10-20T12:56:05.1702791Z" end-time="2026-10-20T12:56:05.3320737Z" duration="0.161877" asserts="1" />
+              <test-case id="1423" name="RunAsync_JsonConfiguration_RecordsReplayableSnapshotAndRefusesOverwrite" fullname="AlgoTrader.Tests.DataCertification.Tests.StaticTechnicalScoringCampaignTests.RunAsync_JsonConfiguration_RecordsReplayableSnapshotAndRefusesOverwrite" methodname="RunAsync_JsonConfiguration_RecordsReplayableSnapshotAndRefusesOverwrite" classname="AlgoTrader.Tests.DataCertification.Tests.StaticTechnicalScoringCampaignTests" runstate="Runnable" seed="98980230" result="Passed" start-time="2026-10-20T12:56:05.3341612Z" end-time="2026-10-20T12:56:05.7084988Z" duration="0.374337" asserts="7">
+                <output><![CDATA[StaticTechnicalScoringExecuted: EligibleForEvaluation; snapshot=BB00486DBEBBD25AE6544F37093D6A59027EF49D86D94952E2584E6502D02ECF
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

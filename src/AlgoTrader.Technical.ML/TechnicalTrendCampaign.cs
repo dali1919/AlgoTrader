@@ -1,0 +1,97 @@
+using System.Text.Json;
+using AlgoTrader.MachineLearning;
+
+namespace AlgoTrader.Technical.ML;
+
+public static class TechnicalTrendCampaign
+{
+    public static async Task RunAsync(TechnicalTrendCampaignRequest request, string outputDirectory,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        request = JsonSerializer.Deserialize<TechnicalTrendCampaignRequest>(JsonSerializer.Serialize(request))
+            ?? throw new ArgumentException("A complete campaign configuration is required.");
+        var protocols = TechnicalTrendProtocol.ValidateHorizons(request.Horizons);
+        var algorithms = request.Algorithms ?? Enum.GetValues<TechnicalMlAlgorithm>();
+        if (Directory.Exists(outputDirectory) || File.Exists(outputDirectory) || request.Series is null || request.Series.Length == 0
+            || request.Series.Any(series => series is null) || request.Folds is null || request.Folds.Length == 0
+            || algorithms.Length == 0 || algorithms.Any(algorithm => !Enum.IsDefined(algorithm))
+            || algorithms.Distinct().Count() != algorithms.Length || !algorithms.Contains(request.ForecastAlgorithm)
+            || request.EvaluationCutoff > DateTimeOffset.UtcNow || string.IsNullOrWhiteSpace(request.DatasetVersion)
+            || request.Series.Select(series => series.Symbol).Distinct(StringComparer.Ordinal).Count() != request.Series.Length
+            || request.Folds.Any(fold => fold is null || string.IsNullOrWhiteSpace(fold.Id)
+                || fold.Id.Any(character => !char.IsAsciiLetterOrDigit(character) && character != '-'))
+            || request.Folds.Select(fold => fold.Id).Distinct(StringComparer.Ordinal).Count() != request.Folds.Length
+            || request.Folds.OrderBy(fold => fold.TestStart).Zip(request.Folds.OrderBy(fold => fold.TestStart).Skip(1))
+                .Any(pair => pair.First.TestEnd > pair.Second.TestStart))
+        {
+            throw new ArgumentException("A new output path, complete horizons, unique instruments and safe nonoverlapping folds are required.");
+        }
+        var forecastFoldId = request.ForecastFoldId ?? request.Folds.MaxBy(fold => fold.TestStart)!.Id;
+        if (!request.Folds.Any(fold => fold.Id == forecastFoldId))
+        {
+            throw new ArgumentException("The predeclared forecast fold must exist.");
+        }
+        cancellationToken.ThrowIfCancellationRequested();
+        var json = new JsonSerializerOptions { WriteIndented = true };
+        // Exclusive plan creation prevents concurrent runs from sharing or overwriting an experiment.
+        await using (var plan = new FileStream(outputDirectory + ".plan.json", FileMode.CreateNew, FileAccess.Write, FileShare.None))
+        {
+            await JsonSerializer.SerializeAsync(plan, new
+            {
+                Request = request,
+                RequestSha256 = MlContentIdentity.Compute(request),
+                FeatureSchema = TechnicalFeatureBuilder.SchemaId,
+                SelectedAlgorithm = request.ForecastAlgorithm.ToString(),
+                ForecastFoldId = forecastFoldId,
+                EffectiveHorizons = protocols.Select(protocol => protocol.Freeze()).ToArray(),
+                Calibration = "IndependentBoundedInverseTemperature-v1"
+            }, json, cancellationToken);
+        }
+        Directory.CreateDirectory(outputDirectory);
+        TechnicalMlSeries Prefix(TechnicalMlSeries series) => series with
+        {
+            Bars = series.Bars.Where(bar => bar.AvailableAt <= request.EvaluationCutoff).ToArray()
+        };
+        var series = request.Series.Select(Prefix).ToArray();
+        var benchmark = request.Benchmark is null ? null : Prefix(request.Benchmark);
+        var frames = series.ToDictionary(item => item.Symbol, TechnicalFeatureBuilder.Build);
+        var evaluations = new List<TechnicalTrendEvaluation>();
+        var selected = new List<TechnicalTrendModel>();
+        foreach (var protocol in protocols)
+        {
+            var rows = series.SelectMany(item => TechnicalMlDataset.BuildWithFeatures(item, protocol.ReturnProtocol, frames[item.Symbol], benchmark)).ToArray();
+            foreach (var fold in request.Folds.OrderBy(fold => fold.TestStart))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                var split = TechnicalMlSplit.Create(rows, fold.CalibrationStart, fold.TestStart, fold.TestEnd, request.EvaluationCutoff);
+                foreach (var algorithm in algorithms)
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                    var model = new TechnicalTrendTrainer().Train(split, protocol, algorithm, request.DatasetVersion);
+                    var path = Path.Combine(outputDirectory, protocol.Name + "-" + fold.Id + "-" + algorithm + ".model.json");
+                    await File.WriteAllTextAsync(path, JsonSerializer.Serialize(model, json), cancellationToken);
+                    var restored = JsonSerializer.Deserialize<TechnicalTrendModel>(await File.ReadAllTextAsync(path, cancellationToken))
+                        ?? throw new InvalidDataException("The issued multiclass artifact could not be reopened.");
+                    evaluations.Add(TechnicalTrendEvaluation.Evaluate(restored, split.Test, new TechnicalTrendPredictor(), fold.Id, request.EvaluationCutoff));
+                    if (algorithm == request.ForecastAlgorithm && fold.Id == forecastFoldId)
+                    {
+                        selected.Add(restored);
+                    }
+                }
+            }
+        }
+        await File.WriteAllTextAsync(Path.Combine(outputDirectory, "report.json"), JsonSerializer.Serialize(new
+        {
+            PredictiveValidation = "NotEstablished",
+            Status = "ResearchCandidatesOnly",
+            TemporalMode = "RetrospectiveReconstructionNotProspectivelyRegistered",
+            Baseline = "PastPerAssetClassFrequenciesWithGlobalFallbackForUnseenAssets",
+            Horizons = protocols,
+            Results = evaluations
+        }, json), cancellationToken);
+        // The forecast algorithm/fold are fixed before scoring; test metrics never select them.
+        await File.WriteAllTextAsync(Path.Combine(outputDirectory, "modelset.json"),
+            JsonSerializer.Serialize(new TechnicalTrendModelSet(protocols, selected.ToArray()), json), cancellationToken);
+    }
+}

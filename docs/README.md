@@ -37,3 +37,4 @@ Dated audits, root audit reports, earlier Lot 2 acquisition/remediation campaign
 The older feature guides cover [scenario inputs](DATA_PREDICTION_V6.md), [AI models](AI_PREDICTION_V7.md), [historical training](HISTORICAL_TRAINING_V8.md), [discovery](UNSUPERVISED_DISCOVERY_V9.md), [chronological learning](DISCOVERY_LEARNING_V10.md), [free archives](FREE_HISTORICAL_ARCHIVES_V11.md) and [discovery orchestration](DISCOVERY_V12.md). Their filenames are retained to preserve existing links.
 
 - [Technical ML target architecture and research lifecycle](ML_TARGET_ARCHITECTURE.md): feature store, benchmark-relative targets, native learning, validation, optional worker and shared meta-input boundaries.
+- [Configurable multiclass and simultaneous horizon forecasts](TECHNICAL_MULTICLASS_FORECASTS.md): editable targets/classes, feature selection, native multiclass models, independent calibration and grouped inference.

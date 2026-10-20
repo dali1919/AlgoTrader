@@ -9,6 +9,9 @@ public static class TechnicalMlServices
         services.AddSingleton<TechnicalMlTrainer>();
         services.AddSingleton<ITechnicalMlPredictor, TechnicalMlPredictor>();
         services.AddSingleton<TechnicalMlAnalysisService>();
+        services.AddSingleton<TechnicalTrendTrainer>();
+        services.AddSingleton<ITechnicalTrendPredictor, TechnicalTrendPredictor>();
+        services.AddSingleton<TechnicalTrendAnalysisService>();
         services.AddTransient<TechnicalMlPipeline>();
         services.AddTransient<ITechnicalMlPipeline, TechnicalMlPipeline>();
         return services;

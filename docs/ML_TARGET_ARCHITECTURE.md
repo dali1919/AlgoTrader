@@ -1,5 +1,7 @@
 # ML target architecture and implemented research lifecycle
 
+The [multiclass extension](TECHNICAL_MULTICLASS_FORECASTS.md) adds independent ordered-return distributions and simultaneous inference for configurable horizons. Defaults are five classes at5/63/252 sessions; class names/counts, thresholds, feature selection, fitting/calibration settings and fold/algorithm selection are configurable. Its candidate manifests remain separate from the binary registry and promotion rule described below.
+
 The technical engine now consumes fifty unweighted, causally computed inputs. A real ML.NET LightGBM classifier learns their relationships to an explicit future target; regularized logistic regression remains the declared comparator. Descriptive market context is computed separately and never fed back as a hand-weighted intermediate score.
 
 ## Boundaries

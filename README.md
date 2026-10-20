@@ -78,3 +78,5 @@ Both 80% C# coverage gates remain mandatory. No trading alpha, profitability, li
 Use the [documentation index](docs/README.md) for setup, architecture, providers, research and qualification. The README describes current capabilities; dated audits, campaign reports and earlier increment guides retain historical context in their own documents and Git history.
 
 The [technical ML architecture](docs/ML_TARGET_ARCHITECTURE.md) separates fifty unweighted features, a calibrated LightGBM challenger, descriptive context and an injectable feature/model store. Its optional monthly research lifecycle retains candidate/current models with paired chronological validation and rollback; predictive advantage remains unestablished.
+
+[Configurable multiclass forecasts](docs/TECHNICAL_MULTICLASS_FORECASTS.md) add separate class probabilities for simultaneous short, medium and long horizons. JSON controls horizons, classes/boundaries, feature selection, training/calibration settings and predeclared algorithm/fold selection; defaults are five classes at5/63/252 sessions.

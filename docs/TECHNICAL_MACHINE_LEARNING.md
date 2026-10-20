@@ -22,3 +22,6 @@ Inputs require qualified split-adjusted daily OHLC in the declared currency, exa
 Generic target/signal/meta-input contracts prepare Fundamental, Macro and Sentiment integration. Their trainers and the learned investment meta-model require separate point-in-time datasets and genuinely out-of-sample base outputs; they are not fabricated here.
 
 `PredictiveValidation=NotEstablished` remains explicit. Native-training and synthetic pipeline tests validate implementation, not real-market advantage. Full solution CI and both unchanged80% coverage gates remain blocking. See the PR for exact executed local and source-bound checks.
+## Multiclass and simultaneous horizons
+
+See [configurable multiclass forecasts](TECHNICAL_MULTICLASS_FORECASTS.md) for separate class distributions at short, medium and long horizons, editable JSON settings, native trainers and simultaneous inference. The existing binary objective and lifecycle remain separate contracts.

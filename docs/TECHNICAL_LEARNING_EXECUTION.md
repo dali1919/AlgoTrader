@@ -12,6 +12,8 @@ This establishes a bounded **current-vintage vendor OHLC reconstruction** where 
 
 ## Run the fixed pilot
 
+The [medium/long research profiles](TECHNICAL_HORIZON_UNBLOCKING.md) add explicit three-class exploratory recipes alongside the preserved primary specifications. The default execution policy can now assemble a native-validated mixed five/three/three-class bundle when those selected recipes complete.
+
 ```bash
 dotnet build tools/AlgoTrader.Technical.ML.Runner/AlgoTrader.Technical.ML.Runner.csproj --configuration Release --warnaserror
 python3 scripts/run-technical-learning.py \
@@ -61,7 +63,7 @@ The standard-library evaluator rejects duplicate decisions, mixed targets/algori
 
 Paired moving date blocks retain every asset in a sampled date and resample model/reference losses together. Default lengths are 20/63/252 observed dates with 1x/2x sensitivity, 2,000 replicates and seed 1919. Percentile intervals target `1 - ModelBrier / ReferenceBrier`. At least eight nonoverlapping block lengths are required; this is an evidence guard, not a claim that blocks are independent. Zero reference loss or insufficient date history yields no interval. The centered bootstrap one-sided p-value is approximate and descriptive.
 
-These intervals are retrospective diagnostics, including after development selection. They do not correct model-selection bias, certify calibration-bin uncertainty, or establish prospective superiority. No joint horizon success claim is issued; a future confirmatory family requires its registered Holm procedure. The 252-session nonoverlapping-decision diagnostic and confirmatory hypothesis procedure remain separate future scientific work. `ScientificGatePassed=false` and `PredictiveValidation=NotEstablished` are explicit.
+These intervals are retrospective diagnostics, including after development selection. They do not correct model-selection bias, certify calibration-bin uncertainty, or establish prospective superiority. No joint horizon success claim is issued; a future confirmatory family requires its registered Holm procedure. Nonoverlapping-decision diagnostics and missing observed-class warnings are retained separately; confirmatory hypothesis testing remains future scientific work. `ScientificGatePassed=false` and `PredictiveValidation=NotEstablished` are explicit.
 
 ## Prospective registration and append-only evidence
 

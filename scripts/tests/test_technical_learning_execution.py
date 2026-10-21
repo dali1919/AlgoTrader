@@ -101,6 +101,17 @@ class LearningExecutionTests(unittest.TestCase):
         self.assertIsNone(result["BrierSkill"])
         self.assertIsNone(result["SkillInterval"])
 
+    def test_long_diagnostic_keeps_all_assets_at_nonoverlapping_decisions_and_flags_missing_classes(self):
+        rows = observations(510)
+        thinned = MODULE.nonoverlapping_decisions(rows, 252)
+        self.assertEqual(len(thinned), 6)
+        self.assertEqual(len({row["AsOf"] for row in thinned}), 3)
+        for row in rows:
+            row["Class"] = 0
+        result = MODULE.evaluate_observations(rows, block_sessions=252, replicates=100)
+        self.assertEqual(result["UnsupportedObservedClasses"], [1])
+        self.assertIsNone(result["SkillInterval"])
+
     def test_ranking_requires_complete_folds_and_uses_logloss_then_simple_model(self):
         records = [dict(Id="tree", Algorithm="LightGbm", FeatureSet="All50", Settings={"NumberOfLeaves": 7},
                         Status="Succeeded", Rows=100, RelativeLogLoss=-.1, CompletedFolds=["a", "b"]),

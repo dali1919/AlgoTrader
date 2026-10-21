@@ -223,12 +223,22 @@ def percentile(values, probability):
     return ordered[low] + (ordered[high] - ordered[low]) * (index - low)
 
 
+def nonoverlapping_decisions(rows, sessions):
+    if not isinstance(sessions, int) or isinstance(sessions, bool) or sessions < 1:
+        raise ValueError("A positive observed-session spacing is required")
+    rows = validate_observations(rows)
+    dates = sorted({utc(row["AsOf"]).date() for row in rows})
+    selected = set(dates[::sessions])
+    return [row for row in rows if utc(row["AsOf"]).date() in selected]
+
+
 def evaluate_observations(rows, block_sessions, replicates=2000, seed=1919, confidence=.95, minimum_blocks=8, bins=10):
     if any(not isinstance(value, int) or isinstance(value, bool) for value in (block_sessions, replicates, seed, minimum_blocks, bins)) \
             or block_sessions < 1 or replicates < 100 or minimum_blocks < 2 or bins < 2 or not finite(confidence) or not 0 < confidence < 1:
         raise ValueError("Valid block length, replicate count, seed, confidence and evidence settings are required")
     rows = validate_observations(rows)
     result = metrics(rows, bins)
+    result["UnsupportedObservedClasses"] = [index for index, count in enumerate(result["ClassSupport"]) if count == 0]
     groups = defaultdict(list)
     for row in rows:
         groups[utc(row["AsOf"]).date().isoformat()].append(row)
@@ -280,7 +290,11 @@ def evaluate_file(path, policy, output):
                            policy["ProposedPrimaryGate"]["ConfidenceLevel"], uncertainty.get("MinimumNonoverlappingBlocks", 8)))
     if not results:
         raise ValueError("No scored observation groups")
-    save(output, {"InputSha256": file_hash(path), "PolicySha256": identity(policy), "Results": results,
+    nonoverlap = [{"TargetId": groups[key][0]["TargetId"], "Algorithm": groups[key][0]["Algorithm"], "Cohort": groups[key][0]["Cohort"],
+                   "ObservedSessionSpacing": groups[key][0]["HorizonSessions"],
+                   "Metrics": metrics(nonoverlapping_decisions(groups[key], groups[key][0]["HorizonSessions"])),
+                   "ScientificGatePassed": False} for key in sorted(groups)]
+    save(output, {"InputSha256": file_hash(path), "PolicySha256": identity(policy), "Results": results, "NonoverlappingDecisionDiagnostics": nonoverlap,
                   "PredictiveValidation": "NotEstablished", "ScientificGatePassed": False,
                   "Scope": "DescriptiveRetrospectiveDiagnosticsNotConfirmation",
                   "MultipleComparisons": "No joint success claim; prospective family testing requires its registered cohort"})

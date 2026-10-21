@@ -1,0 +1,118 @@
+{
+  "DatasetVersion": "qualified-ohlc-snapshot-id-required",
+  "Series": [],
+  "Horizons": [
+    {
+      "Name": "Long",
+      "HorizonSessions": 252,
+      "Boundaries": [
+        -0.1,
+        0.1
+      ],
+      "TargetKind": "AbsoluteNetReturn",
+      "BenchmarkSymbol": null,
+      "RoundTripCostBps": 20,
+      "BenchmarkCostBps": 0,
+      "Currency": "USD",
+      "Seed": 1919,
+      "MinimumClassSupport": 25,
+      "Classes": [
+        "Bearish",
+        "Neutral",
+        "Bullish"
+      ],
+      "Features": [
+        "gapSma20",
+        "gapSma50",
+        "gapSma200",
+        "slopeSma50",
+        "rsi14",
+        "macdRelative",
+        "macdHistogramRelative",
+        "atr14Relative",
+        "adx14",
+        "return5",
+        "return20",
+        "return60",
+        "volatility20",
+        "bollingerWidth20",
+        "return1",
+        "return10",
+        "return40",
+        "return120",
+        "gapSma5",
+        "gapSma10",
+        "gapSma100",
+        "slopeSma20",
+        "slopeSma200",
+        "rsi7",
+        "rsi28",
+        "atr7Relative",
+        "atr28Relative",
+        "volatility5",
+        "volatility60",
+        "downsideVolatility20",
+        "bollingerPosition20",
+        "stochasticK14",
+        "gapDonchianHigh20",
+        "gapDonchianLow20",
+        "rangeRelative",
+        "bodyRelative",
+        "upperWickRelative",
+        "lowerWickRelative",
+        "overnightGap",
+        "drawdown60",
+        "gapLow60",
+        "gapHigh120",
+        "gapLow120",
+        "efficiency20",
+        "volumeRatio20",
+        "volumeRatio60",
+        "signedVolume20",
+        "volumeReturnCorrelation20",
+        "qualifiedVolumeAvailable",
+        "closeLocation"
+      ],
+      "Training": {
+        "LightGbmIterations": 80,
+        "NumberOfLeaves": 7,
+        "MinimumExampleCountPerLeaf": 10,
+        "LearningRate": 0.05,
+        "NumberOfThreads": 1,
+        "LogisticIterations": 100,
+        "LogisticL1Regularization": 0,
+        "LogisticL2Regularization": 0.01
+      },
+      "Calibration": {
+        "Enabled": true,
+        "MinimumInverseTemperature": 0,
+        "MaximumInverseTemperature": 10,
+        "SearchIterations": 80,
+        "ProbabilityFloor": 1e-15
+      },
+      "BoundaryRule": "UpperInclusive"
+    }
+  ],
+  "Folds": [
+    {
+      "Id": "long3-2024",
+      "CalibrationStart": "2022-01-01T00:00:00+00:00",
+      "TestStart": "2024-01-01T00:00:00+00:00",
+      "TestEnd": "2025-01-01T00:00:00+00:00"
+    },
+    {
+      "Id": "long3-2025",
+      "CalibrationStart": "2022-01-01T00:00:00+00:00",
+      "TestStart": "2025-01-01T00:00:00+00:00",
+      "TestEnd": "2025-10-01T00:00:00+00:00"
+    }
+  ],
+  "EvaluationCutoff": "2026-10-16T23:59:59+00:00",
+  "Benchmark": null,
+  "Algorithms": [
+    "LogisticRegression",
+    "LightGbm"
+  ],
+  "ForecastAlgorithm": "LightGbm",
+  "ForecastFoldId": "long3-2025"
+}

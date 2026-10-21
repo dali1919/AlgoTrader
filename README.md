@@ -85,3 +85,5 @@ The [technical learning workflow](docs/TECHNICAL_LEARNING_EXECUTION.md) audits r
 
 [Executed market results, 21 October 2026](docs/TECHNICAL_LEARNING_RESULTS_2026-10-21.md): ten OHLC reconstructions qualified; short-horizon search completed. Relative Brier improvement is 2.49% on development and 1.11% on external assets, whose uncertainty interval includes zero. Medium/long recipes remain blocked; predictive validation is not established.
 
+[Medium/long research profiles](docs/TECHNICAL_HORIZON_UNBLOCKING.md) preserve those primary blockers and add explicit three-class exploratory recipes with reduced history requirements, bounded inherited grids, nonoverlapping-decision diagnostics and complete native-validated grouped forecasts. Operational execution and scientific confirmation are reported separately.
+

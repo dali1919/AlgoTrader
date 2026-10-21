@@ -196,6 +196,40 @@ public sealed class TechnicalTrendTests
         }
     }
 
+    [Test]
+    public async Task Campaign_MixedFiveAndThreeClassHorizons_ReturnsCompleteNativeForecastAndRejectsAlteredManifest()
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "trend-mixed-" + Guid.NewGuid().ToString("N"));
+        var protocols = TechnicalTrendProtocol.Defaults();
+        protocols[1] = protocols[1] with { Classes = ["Bearish", "Neutral", "Bullish"], Boundaries = [-.05, .05] };
+        protocols[2] = protocols[2] with { Classes = ["Bearish", "Neutral", "Bullish"], Boundaries = [-.1, .1] };
+        var request = new TechnicalTrendCampaignRequest("synthetic-mixed-horizon-control", [Series()], protocols,
+            [new("mixed", At(1200), At(2200), At(2250))], At(2800), Algorithms: [TechnicalMlAlgorithm.LightGbm]);
+        try
+        {
+            await TechnicalTrendCampaign.RunAsync(request, folder);
+            var manifest = JsonSerializer.Deserialize<TechnicalTrendModelSet>(await File.ReadAllTextAsync(Path.Combine(folder, "modelset.json")))!;
+            var service = new TechnicalTrendAnalysisService(new TechnicalTrendPredictor());
+
+            var forecast = service.Analyze(manifest, Series(), At(2300));
+
+            Assert.That(forecast.Horizons.Select(item => item.Probabilities.Count), Is.EqualTo(new[] { 5, 3, 3 }));
+            Assert.That(forecast.Horizons.All(item => Math.Abs(item.Probabilities.Values.Sum() - 1) < 1e-12), Is.True);
+            Assert.That(forecast.PredictiveValidation, Is.EqualTo("NotEstablished"));
+            var altered = manifest.Horizons.ToArray();
+            altered[1] = altered[1] with { Classes = ["Bullish", "Neutral", "Bearish"] };
+            Assert.Throws<ArgumentException>(() => service.Analyze(new TechnicalTrendModelSet(altered, manifest.Models), Series(), At(2300)));
+        }
+        finally
+        {
+            if (Directory.Exists(folder))
+            {
+                Directory.Delete(folder, true);
+            }
+            File.Delete(folder + ".plan.json");
+        }
+    }
+
     private static TechnicalMlSplit Split(TechnicalTrendProtocol protocol)
     {
         double[] returns = [-.3, -.1, 0, .1, .3];

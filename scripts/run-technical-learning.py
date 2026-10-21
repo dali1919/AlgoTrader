@@ -31,6 +31,14 @@ def validate_execution_policy(policy):
                 or not isinstance(years, (int, float)) or isinstance(years, bool) or not math.isfinite(years) or years < 0:
             raise ValueError("Safe unique recipes, local template filenames and explicit history requirements are required")
         names.add(name)
+        selection_policy = recipe.get("SelectionPolicy", "selection-policy.json")
+        if Path(selection_policy).name != selection_policy or not selection_policy.endswith(".json"):
+            raise ValueError("A local selection-policy filename is required")
+        if recipe.get("EvidenceScope") == "DataConstrainedExploratory" and not recipe.get("ProtocolDeviationReason"):
+            raise ValueError("Exploratory deviations require an explicit reason")
+    serving = policy.get("ServingRecipeNames", [])
+    if len(set(serving)) != len(serving) or any(name not in names for name in serving):
+        raise ValueError("Serving scope must name distinct configured recipes")
     return recipes
 
 
@@ -64,7 +72,9 @@ def main():
         directory = args.output / recipe
         directory.mkdir()
         template = policy_root / specification["Template"]
-        detail = {"Recipe": recipe, "Status": "BlockedInputs", "Blockers": []}
+        detail = {"Recipe": recipe, "Status": "BlockedInputs", "Blockers": [],
+                  "EvidenceScope": specification.get("EvidenceScope", "OriginalDeclaredProtocol"),
+                  "ProtocolDeviationReason": specification.get("ProtocolDeviationReason")}
         summary["Campaigns"].append(detail)
         try:
             audit = prepare.prepare(data_path, template, qualification_path, directory / "preparation",
@@ -77,10 +87,11 @@ def main():
                 with (output.parent / (output.name + ".native.log")).open("x", encoding="utf-8") as log:
                     subprocess.run(args.runner + ["--trend-campaign", str(request_file.resolve()), str(output.resolve())],
                                    check=True, stdout=log, stderr=subprocess.STDOUT, timeout=execution_policy["NativeTrialTimeoutSeconds"])
-            result = execution.run_search(directory / "preparation/request.json", policy_root / "selection-policy.json",
+            result = execution.run_search(directory / "preparation/request.json", policy_root / specification.get("SelectionPolicy", "selection-policy.json"),
                                           directory / "search", execute)
             detail["Status"] = result["Status"]
             if result["Selected"]:
+                detail["SelectedConfiguration"] = result["Selected"]["Id"]
                 selected = directory / "search" / result["Selected"]["Id"]
                 execution.evaluate_file(selected / "observations.jsonl", execution.load(policy_root / "acceptance-policy.json"), directory / "development-uncertainty.json")
                 request = execution.load(directory / "search/selected.request.json")
@@ -99,6 +110,31 @@ def main():
         except (ValueError, OSError, subprocess.SubprocessError) as error:
             detail["Status"] = "BlockedInputsOrExecution"
             detail["Blockers"].append(type(error).__name__ + ": " + str(error))
+    serving = execution_policy.get("ServingRecipeNames", [])
+    if serving:
+        by_recipe = {item["Recipe"]: item for item in summary["Campaigns"]}
+        missing = [name for name in serving if not by_recipe[name].get("SelectedConfiguration")]
+        summary["Bundle"] = {"Status": "BlockedMissingRecipes", "MissingRecipes": missing}
+        if not missing:
+            manifests = [args.output / name / "search" / by_recipe[name]["SelectedConfiguration"] / "modelset.json" for name in serving]
+            symbols = scope["TrainingSymbols"] + scope["ExternalAssetHoldouts"]
+            available = execution.load(data_path)
+            selected_series = [next(item for item in available if item["Symbol"] == symbol) for symbol in symbols if any(item["Symbol"] == symbol for item in available)]
+            if len(selected_series) != len(symbols):
+                summary["Bundle"] = {"Status": "BlockedInferenceAssets"}
+            else:
+                def predict(candidate, input_path, decision, output):
+                    with output.with_suffix(".native.log").open("x", encoding="utf-8") as log:
+                        subprocess.run(args.runner + ["--trend-predict", str(candidate.resolve()), str(input_path.resolve()), decision, str(output.resolve())],
+                                       check=True, stdout=log, stderr=subprocess.STDOUT, timeout=execution_policy["NativeTrialTimeoutSeconds"])
+                try:
+                    profiles = [{"Recipe": item["Name"], "MinimumPurgedTrainingYears": item["MinimumPurgedTrainingYears"],
+                                 "EvidenceScope": item.get("EvidenceScope", "OriginalDeclaredProtocol"),
+                                 "ProtocolDeviationReason": item.get("ProtocolDeviationReason")}
+                                for item in recipes if item["Name"] in serving]
+                    summary["Bundle"] = module("learning_bundle", "technical-learning-bundle.py").publish_bundle(manifests, selected_series, args.output / "bundle", predict, profiles)
+                except (ValueError, OSError, subprocess.SubprocessError) as error:
+                    summary["Bundle"] = {"Status": "BlockedNativeInference", "Error": str(error)}
     summary["CompletedAtUtc"] = datetime.now(timezone.utc).isoformat()
     execution.save(args.output / "summary.json", summary)
     print(json.dumps(summary, allow_nan=False))

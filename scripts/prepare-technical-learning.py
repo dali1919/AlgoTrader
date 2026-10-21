@@ -184,12 +184,12 @@ def prepare(data_path, template_path, qualification_path, output, symbols, minim
             json.dump(value, stream, indent=2, allow_nan=False)
             stream.write("\n")
     save("audit.json", report)
-    save("input-receipt.json", {"DataSha256": checksum, "TemplateSha256": file_hash(template_path),
+    receipt = {"DataSha256": checksum, "TemplateSha256": file_hash(template_path),
                                "QualificationSha256": file_hash(qualification_path), "Qualification": qualification,
                                "MinimumPurgedTrainingYears": minimum_training_years, "TrainingSymbols": symbols,
                                "PreparedAtUtc": datetime.now(timezone.utc).isoformat(),
                                "Status": "ReadyForDeclaredRetrospectiveResearch" if report["Ready"] else "Blocked",
-                               "PredictiveValidation": "NotEstablished"})
+                               "PredictiveValidation": "NotEstablished", "RequestSha256": None}
     with (output / "class-support.csv").open("x", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream)
         writer.writerow(["Horizon", "Fold", "Partition", "ClassIndex", "Rows"])
@@ -198,8 +198,12 @@ def prepare(data_path, template_path, qualification_path, output, symbols, minim
                 for index, count in enumerate(fold[partition + "Classes"]):
                     writer.writerow([fold["Horizon"], fold["Fold"], partition, index, count])
     if report["Ready"]:
+        template["DatasetVersion"] = "qualified-ohlc-sha256-" + checksum.lower()
         template["Series"] = [item for symbol in symbols for item in series if item["Symbol"] == symbol]
+        template["EvaluationSeries"] = []
         save("request.json", template)
+        receipt["RequestSha256"] = file_hash(output / "request.json")
+    save("input-receipt.json", receipt)
     return report
 
 
@@ -219,3 +223,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

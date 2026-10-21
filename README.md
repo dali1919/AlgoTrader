@@ -87,3 +87,5 @@ The [technical learning workflow](docs/TECHNICAL_LEARNING_EXECUTION.md) audits r
 
 [Medium/long research profiles](docs/TECHNICAL_HORIZON_UNBLOCKING.md) preserve those primary blockers and add explicit three-class exploratory recipes with reduced history requirements, bounded inherited grids, nonoverlapping-decision diagnostics and complete native-validated grouped forecasts. Operational execution and scientific confirmation are reported separately.
 
+[Executed three-horizon results](docs/TECHNICAL_HORIZON_RESULTS_2026-10-21.md): medium/long exploratory fitting and complete native forecasts now run. Their external Brier skills are -2.96% and -9.85%, respectively, below the frequency reference; these candidates remain scientifically unvalidated.
+

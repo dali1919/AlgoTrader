@@ -1,5 +1,7 @@
 # Medium/long horizon research profiles
 
+The [executed results](TECHNICAL_HORIZON_RESULTS_2026-10-21.md) show completed medium/long fitting and native grouped inference, along with learned candidates below their frequency references. Operational unblocking does not establish predictive superiority.
+
 ## Resolution and scientific scope
 
 The original primary specifications remain unchanged: five classes with eight purged training years for medium, and ten purged years plus long calibration/testing requirements for long. The retained 2016-2026 corpus does not satisfy them. An attempted free extended Yahoo capture returned HTTP 429; no older observations were fabricated or certified.

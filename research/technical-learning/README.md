@@ -73,13 +73,13 @@ For the medium exploratory template use `--minimum-training-years 6`. For primar
 
 Materialize each of the18 configurations in `selection-policy.json` as its own request before fitting it, with selected feature names and supported Training fields. Keep the target/cost/seed fixed. Repeat the same fold dates for each candidate; there are18 unique settings, not18 attempts per fold hidden from the ledger.
 
-There is no automatic optimizer in this kit. Selection uses development-only results, is recorded with all trials, then freezes a candidate for future confirmation. A label/class change is another target and experiment, not a post-test repair of the same study. Feature periods/formulas remain the versioned catalog; this kit configures their selection.
+The [execution guide](../../docs/TECHNICAL_LEARNING_EXECUTION.md) provides `scripts/technical-learning.py search`, which materializes and executes the bounded grid with exact request receipts and a complete trial ledger. Selection uses development-only results, then freezes a candidate for future confirmation. A label/class change is another target and experiment. Feature periods/formulas remain the versioned catalog; this kit configures their selection.
 
 ## 5. Evaluate held-out assets without retraining
 
 EWJ/EWH may be scored only using artifacts trained/calibrated on SPY/QQQ/VGK. Never add them to a campaign's fitting `Series` to obtain a supposedly external test.
 
-The existing `--trend-predict` command accepts one qualified series file and an exact available decision. Use frozen artifacts appropriate for that decision and append the probabilities before computing mature outcomes. Historical batch external-asset scoring and the independent multiclass block-confidence evaluator remain explicit work items; `results.template.json` stays null/unexecuted until their evidence exists.
+The native campaign accepts disjoint `EvaluationSeries` for historical batch scoring and writes per-row probabilities plus separate external results. `scripts/technical-learning.py evaluate` computes independent paired date-block diagnostics. The fixed pilot adds EWJ/EWH only after configuration selection. The existing `--trend-predict` command serves one exact available future decision; prospective issuance and outcomes can be journaled with `scripts/technical-prospective.py`. `results.template.json` stays an empty template; actual executions write their own dated artifacts.
 
 ## 6. Activate prospective confirmation
 
@@ -92,3 +92,4 @@ Maintain the prospective ledger append-only. Outcome availability follows the ac
 Separate campaigns may produce one-horizon model sets. Assemble the selected intact horizon/model pairs into a `TechnicalTrendModelSet` with every intended declared horizon, preserving each artifact unchanged. The analysis service validates exact configuration compatibility and ordered horizons at one common observed decision.
 
 A missing long-term artifact means the full short/medium/long manifest is unavailable; do not fabricate a long distribution or silently present a partial bundle as complete. An explicitly registered short/medium-only manifest is a different declared scope. This kit does not automatically promote, deploy or trade candidates.
+

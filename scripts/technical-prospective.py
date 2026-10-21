@@ -40,6 +40,7 @@ def save(path, value):
 def register(search, preparation, policy_path, output, source_commit):
     search, preparation, output = map(Path, (search, preparation, output))
     selection = load(search / "selection.json")
+    search_plan = load(search / "plan.json")
     receipt = load(preparation / "input-receipt.json")
     selected = selection.get("Selected") or {}
     selected_id = selected.get("Id", "")
@@ -50,6 +51,7 @@ def register(search, preparation, policy_path, output, source_commit):
             or selection.get("SelectedRequestSha256") != file_hash(search / "selected.request.json") \
             or selected.get("ReportSha256") != file_hash(candidate / "report.json") \
             or receipt.get("Status") != "ReadyForDeclaredRetrospectiveResearch" \
+            or search_plan.get("RequestSha256", "").lower() != receipt.get("RequestSha256", "").lower() \
             or receipt.get("RequestSha256", "").lower() != file_hash(preparation / "request.json"):
         raise ValueError("Intact selected development artifacts and ready qualified inputs are required")
     modelset = load(candidate / "modelset.json")
@@ -141,14 +143,17 @@ def qualified_series(path, qualification_path):
             or series.get("Symbol") not in receipt.get("QualifiedSymbols", []) or not receipt.get("QualificationEvidence"):
         raise ValueError("A matching qualified single-instrument OHLC snapshot is required")
     previous = None
+    previous_session = None
     for bar in series["Bars"]:
         available = utc(bar["AvailableAt"])
         prices = [bar[field] for field in ("Open", "High", "Low", "Close")]
         if any(not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value) or value <= 0 for value in prices) \
                 or bar["Low"] > min(bar["Open"], bar["Close"]) or bar["High"] < max(bar["Open"], bar["Close"]) \
-                or available.date().isoformat() != bar["Session"] or previous is not None and available <= previous:
+                or available.date().isoformat() != bar["Session"] or previous is not None and available <= previous \
+                or previous_session is not None and bar["Session"] <= previous_session:
             raise ValueError("Invalid, duplicate or unordered qualified OHLC bars")
         previous = available
+        previous_session = bar["Session"]
     return series
 
 

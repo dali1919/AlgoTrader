@@ -40,5 +40,14 @@
   "OptionalResearchRetrainingMonths": 1,
   "RecalibrationOrRefitRule": "Issue new candidate/model ID with its own purged validation; do not silently replace the confirmation model",
   "LongTermRule": "The earliest 252-session outcome matures only after its actual future exit session; several overlapping forecasts do not establish independence",
-  "AutomaticTrading": false
+  "AutomaticTrading": false,
+  "MaximumForecastRecordingDelaySeconds": 86400,
+  "JournalImplementation": "scripts/technical-prospective.py; actual recording time, exclusive writer lock, hash chain and mature append-only outcomes",
+  "Uncertainty": {
+    "BlockSessions": {"Short": 20, "Medium": 63, "Long": 252},
+    "MinimumNonoverlappingBlocks": 8,
+    "ConfidenceLevel": 0.95,
+    "ScientificReviewRule": "Fix mature cohorts and confirmatory family testing before actual activation; monthly operation reviews do not establish scientific success"
+  }
 }
+

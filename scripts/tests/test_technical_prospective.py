@@ -28,6 +28,7 @@ class ProspectiveTests(unittest.TestCase):
             "SelectedRequestSha256": MODULE.file_hash(root / "search/selected.request.json")}))
         (root / "preparation/input-receipt.json").write_text(json.dumps({"Status": "ReadyForDeclaredRetrospectiveResearch",
             "RequestSha256": MODULE.file_hash(root / "preparation/request.json"), "DataSha256": "data"}))
+        (root / "search/plan.json").write_text(json.dumps({"RequestSha256": MODULE.file_hash(root / "preparation/request.json")}))
         (root / "search/trial/observations.jsonl").write_text(json.dumps({"ModelId": "native-model", "TargetId": "target"}) + "\n")
         return modelset
 
@@ -88,6 +89,17 @@ class ProspectiveTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 MODULE.register(root / "search", root / "preparation", root / "policy.json", root / "registered", "a" * 40)
             self.assertFalse((root / "registered").exists())
+
+    def test_registration_rejects_a_different_ready_preparation(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.setup_run(root)
+            (root / "preparation/request.json").write_text('{"DatasetVersion":"other"}')
+            receipt = json.loads((root / "preparation/input-receipt.json").read_text())
+            receipt["RequestSha256"] = MODULE.file_hash(root / "preparation/request.json")
+            (root / "preparation/input-receipt.json").write_text(json.dumps(receipt))
+            with self.assertRaises(ValueError):
+                MODULE.register(root / "search", root / "preparation", root / "policy.json", root / "registered", "a" * 40)
 
 
 if __name__ == "__main__":

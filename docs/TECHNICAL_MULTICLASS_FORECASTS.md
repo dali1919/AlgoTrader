@@ -94,6 +94,11 @@ Every model is serialized and reopened before evaluation. The report retains mul
 
 The existing binary SQLite lifecycle and promotion rule are not reused to promote multiclass candidates: binary Brier comparisons and binary current models are different contracts. This increment provides offline multiclass research campaigns and simultaneous inference, not automatic multiclass promotion or a scheduled source integration. The final bundle is written only after all declared models and evaluations succeed. `PredictiveValidation` remains `NotEstablished`.
 
+## Development search and evidence exports
+
+The [learning execution guide](TECHNICAL_LEARNING_EXECUTION.md) documents the bounded development search, exact request receipts and independent multiclass diagnostics. Optional `EvaluationSeries` must be disjoint from fitting instruments. The campaign writes per-row `observations.jsonl` and separate `ExternalResults`; the frozen training/calibration partitions alone fit models and references. An outer search can choose configurations from development fold scores, which consequently cannot be presented as untouched confirmation.
+
 ## Verification
 
 NUnit exercises exact class boundaries, invalid/custom configurations, both real native trainers, serialized reload, explicit class order despite reversed training rows, three-class feature masking, independently calibrated probabilities, absent-class and temporal rejection, absolute and benchmark-relative three-horizon OHLC campaigns, identical results after future-bar mutation, complete-bundle enforcement and configuration immutability. Existing binary lifecycle tests and CI coverage thresholds remain unchanged.
+

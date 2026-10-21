@@ -21,6 +21,7 @@
   "Uncertainty": {
     "Method": "Paired resampling of date blocks preserving all assets within each date",
     "Replicates": 2000,
+    "MinimumNonoverlappingBlocks": 8,
     "Seed": 1919,
     "CandidateBlockSessions": {
       "Short": 20,
@@ -33,7 +34,7 @@
     ],
     "Rule": "Lengths are proposed starting values; fix using development-only dependence diagnostics before confirmation. Never treat overlapping labels or correlated ETFs as independent.",
     "LongSensitivity": "Evaluate decisions spaced at least 252 observed sessions as an additional diagnostic",
-    "ImplementationStatus": "Independent multiclass block-uncertainty evaluator remains to be implemented and audited; binary promotion gates are not reused"
+    "ImplementationStatus": "Independent paired moving-date-block diagnostics implemented in scripts/technical-learning.py; retrospective diagnostics never pass the prospective gate; confirmatory family testing remains separate"
   },
   "MultipleComparisons": {
     "PrimaryClaim": "One selected model versus one frozen reference per horizon",
@@ -50,3 +51,4 @@
   "TradingAuthorityGranted": false,
   "AutomaticMulticlassPromotionAllowed": false
 }
+

@@ -80,3 +80,6 @@ Use the [documentation index](docs/README.md) for setup, architecture, providers
 The [technical ML architecture](docs/ML_TARGET_ARCHITECTURE.md) separates fifty unweighted features, a calibrated LightGBM challenger, descriptive context and an injectable feature/model store. Its optional monthly research lifecycle retains candidate/current models with paired chronological validation and rollback; predictive advantage remains unestablished.
 
 [Configurable multiclass forecasts](docs/TECHNICAL_MULTICLASS_FORECASTS.md) add separate class probabilities for simultaneous short, medium and long horizons. JSON controls horizons, classes/boundaries, feature selection, training/calibration settings and predeclared algorithm/fold selection; defaults are five classes at5/63/252 sessions.
+
+The [technical learning workflow](docs/TECHNICAL_LEARNING_EXECUTION.md) audits retained OHLC, executes eligible development recipes with a bounded search, exports external-asset probabilities and paired date-block diagnostics, and provides prospective registration/journaling commands. Actual market readiness and financial blockers are recorded separately from software CI success.
+

@@ -1,6 +1,6 @@
 # Technical ML learning and validation plan
 
-Status: **prepared, not executed**. The engine and its software tests are implemented; this package does not claim qualified new market inputs, fitted market models, predictive superiority or prospective activation.
+Status: **execution tooling implemented; consult the dated execution receipt for actual market results**. Prospective predictive superiority remains unestablished.
 
 ## Objective and scope
 
@@ -12,7 +12,7 @@ The editable operational package is [research/technical-learning](../research/te
 
 The retained [price research scope](certification/PRICE_RESEARCH_STABILITY.json) documents a fixed ex-post basket from2016-01-01 to2026-10-16: AAPL, XOM, SPY, QQQ, VGK, EWJ, EWH, SHY, TLT and GLD. Its approved research-price convention is `ReinvestGrossAtEventClose-v1`. The retained baseline reader returns close-based gross-reinvestment session points. Those do not directly satisfy the new engine's `SplitAdjustedOHLCNoDividends` contract.
 
-Original retained market payloads contain native OHLC fields, but existence of fields is not split-only adjustment, endpoint or calendar qualification. The corpus-wide count54,260 is not a count of qualified ML rows. Actual compatible per-asset OHLC dates, hashes, volume and calendars remain unestablished in [the qualification matrix](../research/technical-learning/data-qualification.csv).
+Original retained market payloads contain native OHLC fields, but existence of fields is not split-only adjustment, endpoint or calendar qualification. The corpus-wide count54,260 is not a count of qualified ML rows. The [execution workflow](TECHNICAL_LEARNING_EXECUTION.md) now audits all four prices and the retained calendar before exporting compatible OHLC. The dated execution receipt and its exact artifacts supersede preparation-only entries in [the qualification matrix](../research/technical-learning/data-qualification.csv).
 
 The first pilot narrows the earlier10–20-asset ambition to the existing equity-ETF candidates: train on SPY/QQQ/VGK; reserve EWJ/EWH for external-asset scoring. This is a small fixed ex-post research universe, not a point-in-time equity-market sample. Underlying geography and correlated exposures limit generalization. AAPL/XOM belong to a subsequent stock study; SHY/TLT/GLD are excluded from this equity pilot. Extension to10–20 assets requires qualified inputs and a new frozen scope.
 
@@ -31,7 +31,7 @@ The first pilot narrows the earlier10–20-asset ambition to the existing equity
 | P09 | Data engineer | Longer history where needed | Primary medium/long windows become demonstrably feasible |
 | P10 | Quant QA | Independent per-horizon verdict | All predeclared scientific gates evaluated on mature confirmation outcomes |
 
-The [backlog](../research/technical-learning/backlog.csv) gives machine-readable status. Prepared policies do not mean their search, bootstrap, logging or promotion automation has been implemented.
+The [backlog](../research/technical-learning/backlog.csv) distinguishes implemented tooling from actual execution and prospective evidence. Automatic multiclass promotion remains outside this research workflow.
 
 ## Chronological experiment design
 
@@ -39,7 +39,7 @@ Use shared date boundaries across all assets; never randomly split rows. Trainin
 
 | Study | Minimum actual purged training span per selected asset | Calibration window | Test window | Preparation status |
 |---|---:|---:|---:|---|
-| Short primary,5 sessions | 5 years | 1 year | 6 months | Six retrospective development folds prepared; OHLC still unqualified |
+| Short primary,5 sessions | 5 years | 1 year | 6 months | Six development folds; execution conditional on actual OHLC/class/history audit |
 | Medium primary,63 sessions | 8 years | 2 years | 12 months | Expected blocked under the documented reference depth |
 | Medium exploratory,63 sessions | 6 years | 1 year | 12 months | Two development folds prepared under an explicit reduced-history deviation |
 | Long primary,252 sessions | 10 years | 3 years | At least24 months | Blocked; empty folds deliberately prevent execution |
@@ -65,7 +65,7 @@ The primary reference is past per-asset class frequencies with pooled past frequ
 
 Require positive point improvement and a positive lower95% confidence bound on untouched confirmation. Retain log loss, per-class calibration/support, confusion matrices, time/asset slices and external-asset results. Lower Brier alone does not establish better calibration.
 
-Resample paired date blocks while preserving all assets within a date. The proposed starting block lengths20/63/252 and their sensitivity analyses must be reviewed using development-only dependence diagnostics before registration. Long overlapping outcomes are especially dependent; also inspect nonoverlapping252-session decisions. The independent multiclass uncertainty evaluator is a planned work item. Do not apply the binary promotion bootstrap to multiclass artifacts.
+Resample paired date blocks while preserving all assets within a date. The proposed starting block lengths20/63/252 and their sensitivity analyses must be reviewed using development-only dependence diagnostics before registration. Long overlapping outcomes are especially dependent; also inspect nonoverlapping252-session decisions. The independent multiclass moving-date-block evaluator is implemented for retrospective diagnostics. It does not establish confirmation or reuse the binary promotion gate.
 
 One preselected model/reference comparison per horizon is primary. A joint three-horizon claim requires a declared multiplicity adjustment, such as Holm at family alpha0.05. Other asset/regime/configuration comparisons remain exploratory.
 
@@ -81,10 +81,11 @@ Refits/recalibrations create new candidate IDs and their own validation evidence
 
 Implemented in this preparation increment: offline input-bound audit/materialization helper and financial-boundary tests. Prepared: four engine-compatible request templates, scope/selection/acceptance/prospective policies, documented data matrix, class-support exports and empty experiment/result/prospective ledgers.
 
-Not executed: real OHLC qualification, market training, configuration search, independent multiclass block inference, held-out-asset scoring and prospective confirmation. Software tests and a green CI are necessary implementation evidence; they are not predictive validation.
+The subsequent [execution workflow](TECHNICAL_LEARNING_EXECUTION.md) implements bounded search, native observation/external-asset exports, independent moving-date-block diagnostics and a hash-chained prospective journal. It audits actual retained OHLC and attempts each recipe only when its preparation passes. Consult the dated workflow receipt for executed qualification, class/history blockers and any trained candidates. Prospective confirmation requires actual future forecasts and mature outcomes. Software tests and a green CI are implementation evidence; they are not predictive validation.
 
 ## Methodological references
 
 - [Chronological cross-validation](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html).
 - [Probability calibration, independent calibration data and proper-score limits](https://scikit-learn.org/stable/modules/calibration.html).
 - [Bailey et al., The Probability of Backtest Overfitting](https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf).
+

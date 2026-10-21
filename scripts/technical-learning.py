@@ -120,6 +120,7 @@ def run_search(request_path, policy_path, output, executor):
             save(request_file, trial["Request"])
             record = {key: value for key, value in trial.items() if key != "Request"}
             record.update(RequestSha256=file_hash(request_file), Status="Failed", StartedAtUtc=datetime.now(timezone.utc).isoformat())
+            print(json.dumps({"Trial": trial["Id"], "State": "Started", "Algorithm": trial["Algorithm"], "FeatureSet": trial["FeatureSet"]}), flush=True)
             try:
                 executor(trial["Request"], directory)
                 report = load(directory / "report.json")
@@ -139,6 +140,8 @@ def run_search(request_path, policy_path, output, executor):
             ledger.write(json.dumps(record, allow_nan=False) + "\n")
             ledger.flush()
             records.append(record)
+            print(json.dumps({"Trial": trial["Id"], "State": record["Status"], "RelativeLogLoss": record.get("RelativeLogLoss"),
+                              "Error": record.get("Error")}), flush=True)
     try:
         selected = select_candidate(records, folds)
         selected_request = next(trial["Request"] for trial in trials if trial["Id"] == selected["Id"])

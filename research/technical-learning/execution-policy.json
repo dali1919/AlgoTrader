@@ -1,0 +1,12 @@
+{
+  "NativeTrialTimeoutSeconds": 3600,
+  "Recipes": [
+    {"Name": "short.development", "Template": "campaign.short.development.template.json", "MinimumPurgedTrainingYears": 5},
+    {"Name": "medium.primary", "Template": "campaign.medium.primary.template.json", "MinimumPurgedTrainingYears": 8},
+    {"Name": "medium.exploratory", "Template": "campaign.medium.exploratory.template.json", "MinimumPurgedTrainingYears": 6},
+    {"Name": "long.development", "Template": "campaign.long.development.template.json", "MinimumPurgedTrainingYears": 10}
+  ],
+  "QualificationRule": "RetainedNativeYahooFullOhlcSplitOnly-v1",
+  "ProspectiveActivation": "Separate actual registration after frozen scientific review",
+  "AutomaticPromotion": false
+}

@@ -20,7 +20,7 @@ python3 scripts/run-technical-learning.py \
   --runner dotnet tools/AlgoTrader.Technical.ML.Runner/bin/Release/net8.0/AlgoTrader.Technical.ML.Runner.dll
 ```
 
-The runner audits all ten inventoried assets and attempts the four frozen recipes independently. Only SPY/QQQ/VGK enter fitting; EWJ/EWH are scored after configuration selection if qualified. AAPL/XOM/SHY/TLT/GLD remain inventory only. Missing qualification, history, classes or folds blocks that recipe. A blocked primary specification never silently becomes its exploratory alternative. All files use new output directories.
+The runner audits the asset roles declared in `scope.json`. `execution-policy.json` configures recipe names, template filenames, per-recipe minimum purged history and native trial timeout; `--execution-policy` selects another explicit policy. The default attempts four recipes independently. Only SPY/QQQ/VGK enter fitting; EWJ/EWH are scored after configuration selection if qualified. AAPL/XOM/SHY/TLT/GLD remain inventory only. Missing qualification, history, classes or folds blocks that recipe. A blocked primary specification never silently becomes its exploratory alternative. All files use new output directories.
 
 The dedicated GitHub workflow executes this command offline against the repository corpus and retains `technical-learning-pilot` for 90 days. It does not fetch provider secrets or schedule forecasts. The final `summary.json` lists actual qualification, training/search eligibility and blockers. Training is conditional on actual preparation success, not workflow success.
 
@@ -93,6 +93,10 @@ python3 scripts/technical-prospective.py record-outcomes \
 The receipt must bind the exact single-series file and declare its calendar/OHLC evidence. Recording rejects pre-registration decisions, duplicate decisions, future decisions, stale recording beyond the configured delay, partial horizon bundles and mismatched model/target probabilities. Outcomes append only when the endpoint is available and are issued once. Changed already-known input prefixes require separate revision review. A lock prevents concurrent writers; a hash chain detects accidental editing, but is not independently timestamped or tamper-proof against a writer who can replace every file.
 
 The CLI exposes no clock override. Unit fixtures use an injectable library clock only. No real registration, scheduled collection or predictive confirmation is implied by installing these commands. A missing selected market model keeps actual prospective activation blocked.
+
+## Executed market evidence
+
+The [21 October market results](TECHNICAL_LEARNING_RESULTS_2026-10-21.md) document an actual qualified ten-instrument reconstruction, the completed 18-configuration short-horizon search, external-asset diagnostics and the medium/long blockers. Predictive confirmation remains unestablished.
 
 ## Verification and remaining boundaries
 

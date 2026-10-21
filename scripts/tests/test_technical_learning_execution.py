@@ -28,6 +28,18 @@ def observations(days=60, probability=.8):
 
 
 class LearningExecutionTests(unittest.TestCase):
+    def test_execution_policy_controls_recipes_history_and_native_timeout(self):
+        specification = importlib.util.spec_from_file_location("execution_runner", ROOT / "scripts/run-technical-learning.py")
+        runner = importlib.util.module_from_spec(specification)
+        specification.loader.exec_module(runner)
+        policy = {"NativeTrialTimeoutSeconds": 120, "Recipes": [
+            {"Name": "custom", "Template": "campaign.short.development.template.json", "MinimumPurgedTrainingYears": 7}]}
+        self.assertEqual(runner.validate_execution_policy(policy)[0]["MinimumPurgedTrainingYears"], 7)
+        for bad in ({**policy, "NativeTrialTimeoutSeconds": 0}, {**policy, "Recipes": policy["Recipes"] * 2},
+                    {**policy, "Recipes": [{**policy["Recipes"][0], "Template": "../outside.json"}]}):
+            with self.assertRaises(ValueError):
+                runner.validate_execution_policy(bad)
+
     def test_grid_counts_unique_configs_and_preserves_target_and_holdout_isolation(self):
         request = json.loads((ROOT / "research/technical-learning/campaign.short.development.template.json").read_text())
         policy = json.loads((ROOT / "research/technical-learning/selection-policy.json").read_text())

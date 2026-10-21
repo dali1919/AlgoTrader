@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "Status": "PreparedNotActivated",
+  "Status": "RetrospectiveShortExecutedProspectiveNotActivated",
   "PreparedOn": "2026-10-20",
   "EngineSourceCommit": "381397a52f972035785dd562cbd3b66c4ddef2ff",
   "ResearchScope": "RetrospectiveDevelopmentUntilProspectiveActivation",
@@ -68,9 +68,17 @@
     "CanEstablishPrimaryValidation": false
   },
   "KnownBlockers": [
-    "No input-bound adjusted OHLC qualification receipt has been established for this pilot",
-    "Current retained baseline reader returns reinvestment closes rather than compatible OHLC bars",
-    "Primary medium and long history requirements are not established by the documented 2016-2026 reference",
+    "Original retained baseline reader is close-based; the separate full-OHLC qualification/export path is required",
+    "Primary medium history and five-class calibration support are insufficient; long reviewed folds and history are unavailable",
     "All previously inspected history is development data, not an untouched confirmation set"
-  ]
+  ],
+  "ExecutionEvidence": {
+    "Document": "docs/TECHNICAL_LEARNING_RESULTS_2026-10-21.md",
+    "SourceCommit": "18f4f370375eb3521f9f9a16d14eb5aa7a67d3d5",
+    "WorkflowRun": 39640711840,
+    "OhlcQualifiedAssets": 10,
+    "ShortSearchConfigurations": 18,
+    "ProspectiveValidation": "NotEstablished"
+  }
 }
+

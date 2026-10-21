@@ -83,3 +83,5 @@ The [technical ML architecture](docs/ML_TARGET_ARCHITECTURE.md) separates fifty 
 
 The [technical learning workflow](docs/TECHNICAL_LEARNING_EXECUTION.md) audits retained OHLC, executes eligible development recipes with a bounded search, exports external-asset probabilities and paired date-block diagnostics, and provides prospective registration/journaling commands. Actual market readiness and financial blockers are recorded separately from software CI success.
 
+[Executed market results, 21 October 2026](docs/TECHNICAL_LEARNING_RESULTS_2026-10-21.md): ten OHLC reconstructions qualified; short-horizon search completed. Relative Brier improvement is 2.49% on development and 1.11% on external assets, whose uncertainty interval includes zero. Medium/long recipes remain blocked; predictive validation is not established.
+

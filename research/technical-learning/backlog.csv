@@ -1,11 +1,11 @@
 Id,Priority,OwnerRole,Task,Acceptance,Status
-P01,P0,DataEngineer,Qualify split-only OHLC from original captures,Bound full-OHLC comparison plus actual calendar and split evidence,ImplementedAuditSeeExecutionReceipt
+P01,P0,DataEngineer,Qualify split-only OHLC from original captures,Bound full-OHLC comparison plus actual calendar and split evidence,ExecutedTenAssetsRetrospectiveScope
 P02,P0,QuantBA,Approve homogeneous pilot and external assets,Freeze scope and record selection limitations,Prepared
-P03,P0,QuantQA,Execute preparation audit,Only qualified finite mature supported campaigns receive request.json,ReadyForInput
-P04,P1,QuantMLEngineer,Run fixed development baselines,Retain every result and failure in experiment ledger,ImplementedConditionalExecution
-P05,P1,QuantMLEngineer,Execute predeclared 18-configuration development search,No prospective information or unrecorded trials,ImplementedConditionalExecution
-P06,P1,QuantQA,Implement independent multiclass paired block diagnostics,Audit scores and uncertainty with dependence sensitivity,ImplementedRetrospectiveOnly
-P07,P1,QuantMLEngineer,Score held-out assets after configuration selection,Training-only refit plus exact reopened artifact probabilities,ImplementedConditionalExecution
+P03,P0,QuantQA,Execute preparation audit,Only qualified finite mature supported campaigns receive request.json,ExecutedShortReadyMediumLongBlocked
+P04,P1,QuantMLEngineer,Run fixed development baselines,Retain every result and failure in experiment ledger,ExecutedShortOnly
+P05,P1,QuantMLEngineer,Execute predeclared 18-configuration development search,No prospective information or unrecorded trials,ExecutedShortEighteenCompleted
+P06,P1,QuantQA,Implement independent multiclass paired block diagnostics,Audit scores and uncertainty with dependence sensitivity,ExecutedRetrospectiveOnly
+P07,P1,QuantMLEngineer,Score held-out assets after configuration selection,Training-only refit plus exact reopened artifact probabilities,ExecutedExternalUncertaintyIncludesZero
 P08,P1,QuantBA,Freeze prospective confirmation protocol,Actual registration precedes first eligible prediction,NotActivated
 P09,P2,DataEngineer,Extend primary medium and long history,Meet purged-history and class-support gates,BlockedHistory
 P10,P2,QuantQA,Review mature prospective cohorts,Per-horizon documented verdict with no trading authority implied,NotExecuted

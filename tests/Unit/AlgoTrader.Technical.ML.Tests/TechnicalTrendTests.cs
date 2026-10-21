@@ -140,7 +140,8 @@ public sealed class TechnicalTrendTests
         var benchmark = series with { Symbol = "B", Bars = series.Bars.Select(bar =>
             bar with { Open = 100, Close = 100, High = 101, Low = 99 }).ToArray() };
         var request = new TechnicalTrendCampaignRequest("synthetic-three-horizons", [series], protocols,
-            [new("fold", At(1200), At(2200), At(2250))], At(2800), relative ? benchmark : null);
+            [new("fold", At(1200), At(2200), At(2250))], At(2800), relative ? benchmark : null,
+            EvaluationSeries: [series with { Symbol = "External" }]);
         try
         {
             await TechnicalTrendCampaign.RunAsync(request, folder);
@@ -160,6 +161,20 @@ public sealed class TechnicalTrendTests
             Assert.That(JsonSerializer.Serialize(replay), Is.EqualTo(JsonSerializer.Serialize(result)));
             Assert.That(result.PredictiveValidation, Is.EqualTo("NotEstablished"));
             Assert.That(File.Exists(Path.Combine(folder, "report.json")), Is.True);
+            var observations = (await File.ReadAllLinesAsync(Path.Combine(folder, "observations.jsonl")))
+                .Select(line => JsonSerializer.Deserialize<TechnicalTrendObservation>(line)!).ToArray();
+            Assert.That(observations, Has.Length.EqualTo(600));
+            Assert.That(observations.Count(row => row.Cohort == "ExternalAsset"), Is.EqualTo(300));
+            Assert.That(observations.Where(row => row.Cohort == "ExternalAsset").All(row => row.Symbol == "External"), Is.True);
+            Assert.That(observations.All(row => row.AsOf > row.ModelKnowledgeThrough && row.LabelEndAt > row.AsOf), Is.True);
+            Assert.That(observations.All(row => Math.Abs(row.Probabilities.Sum() - 1) < 1e-9), Is.True);
+            Assert.That(observations.Where(row => row.Cohort == "ExternalAsset").All(row =>
+                row.Algorithm == "LogisticRegression"
+                || row.ReferenceProbabilities.SequenceEqual(models.Single(model => model.Id == row.ModelId).TrainingFrequencies)), Is.True);
+            Assert.That(models.All(model => !model.AssetTrainingFrequencies.ContainsKey("External")), Is.True);
+            using var report = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(folder, "report.json")));
+            Assert.That(report.RootElement.GetProperty("ExternalResults").GetArrayLength(), Is.EqualTo(6));
+            Assert.ThrowsAsync<ArgumentException>(() => TechnicalTrendCampaign.RunAsync(request with { EvaluationSeries = [series] }, folder + "-overlap"));
             Assert.That(result.Horizons.All(row => row.TargetKind == protocols[0].TargetKind), Is.True);
             if (!relative)
             {
@@ -235,3 +250,4 @@ public sealed class TechnicalTrendTests
 
     private static DateTimeOffset At(int day) => DateTimeOffset.UnixEpoch.AddDays(day).AddHours(22);
 }
+

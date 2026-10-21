@@ -97,8 +97,14 @@ public static class TechnicalTrendCampaign
                 {
                     cancellationToken.ThrowIfCancellationRequested();
                     var model = new TechnicalTrendTrainer().Train(split, protocol, algorithm, request.DatasetVersion);
-                    selectionDecisions.Add(new { Horizon = protocol.Name, Fold = fold.Id, Algorithm = algorithm.ToString(),
-                        ModelId = model.Id, Decision = model.Selection });
+                    selectionDecisions.Add(new
+                    {
+                        Horizon = protocol.Name,
+                        Fold = fold.Id,
+                        Algorithm = algorithm.ToString(),
+                        ModelId = model.Id,
+                        Decision = model.Selection
+                    });
                     var path = Path.Combine(outputDirectory, protocol.Name + "-" + fold.Id + "-" + algorithm + ".model.json");
                     await File.WriteAllTextAsync(path, JsonSerializer.Serialize(model, json), cancellationToken);
                     var restored = JsonSerializer.Deserialize<TechnicalTrendModel>(await File.ReadAllTextAsync(path, cancellationToken))

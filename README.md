@@ -89,3 +89,5 @@ The [technical learning workflow](docs/TECHNICAL_LEARNING_EXECUTION.md) audits r
 
 [Executed three-horizon results](docs/TECHNICAL_HORIZON_RESULTS_2026-10-21.md): medium/long exploratory fitting and complete native forecasts now run. Their external Brier skills are -2.96% and -9.85%, respectively, below the frequency reference; these candidates remain scientifically unvalidated.
 
+[Probability selection and fallback](docs/TECHNICAL_SELECTION_GUARD.md) adds a configurable purged inner validation stage for medium/long exploratory profiles. It chooses raw or calibrated probabilities only when both proper scores improve over the reference; insufficient support or an unsuccessful comparison explicitly serves the reference. Native ablations, serving modes and selection evidence remain visible. This changes the development protocol, not the historical evidence or scientific acceptance requirements.
+

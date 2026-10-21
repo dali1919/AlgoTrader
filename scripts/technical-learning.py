@@ -75,6 +75,8 @@ def enumerate_trials(request, policy):
                 trial_request["ForecastAlgorithm"] = algorithm
                 trial_request["EvaluationSeries"] = []
                 config = {"Algorithm": algorithm, "Features": features, "Training": protocol["Training"]}
+                if protocol.get("Selection") is not None:
+                    config.update(Selection=protocol["Selection"], Calibration=protocol.get("Calibration"))
                 checksum = identity(config)
                 if checksum in seen:
                     raise ValueError("Duplicate effective configurations are forbidden")
@@ -185,6 +187,17 @@ def validate_observations(rows):
             values = row[field]
             if len(values) != classes or any(not finite(value) or not 0 <= value <= 1 for value in values) or abs(sum(values) - 1) > 1e-8:
                 raise ValueError("Finite normalized matching multiclass probabilities are required")
+        variants = ("RawProbabilities", "CalibratedProbabilities", "PredictionMode")
+        if any(row.get(field) is not None for field in variants):
+            if any(row.get(field) is None for field in variants) or row["PredictionMode"] not in ("Raw", "Calibrated", "Reference"):
+                raise ValueError("Complete native ablations and an explicit prediction mode are required")
+            for field in variants[:2]:
+                values = row[field]
+                if len(values) != classes or any(not finite(value) or not 0 <= value <= 1 for value in values) or abs(sum(values) - 1) > 1e-8:
+                    raise ValueError("Finite normalized native ablations are required")
+            selected = row[{"Raw": "RawProbabilities", "Calibrated": "CalibratedProbabilities", "Reference": "ReferenceProbabilities"}[row["PredictionMode"]]]
+            if any(abs(left - right) > 1e-12 for left, right in zip(row["Probabilities"], selected)):
+                raise ValueError("Served probabilities must match their declared prediction mode")
     return sorted(rows, key=lambda row: (utc(row["AsOf"]), row["Symbol"]))
 
 
@@ -209,7 +222,13 @@ def metrics(rows, bins=10):
             calibration.append({"Class": label, "Bin": bucket, "Support": len(selected),
                                 "MeanProbability": sum(row["Probabilities"][label] for row in selected) / len(selected) if selected else None,
                                 "ObservedFrequency": sum(row["Class"] == label for row in selected) / len(selected) if selected else None})
-    return {"Rows": count, "ModelBrier": brier, "ReferenceBrier": reference,
+    modes = defaultdict(int)
+    calibration_states = defaultdict(int)
+    for row in rows:
+        modes[row.get("PredictionMode") or "LegacyCalibrated"] += 1
+        calibration_states[row.get("CalibrationStatus", "Legacy")] += 1
+    return {"Rows": count, "ModelBrier": brier, "ReferenceBrier": reference, "PredictionModeCounts": dict(sorted(modes.items())),
+            "CalibrationStatusCounts": dict(sorted(calibration_states.items())),
             "BrierSkill": 1 - brier / reference if reference > 0 else None,
             "LogLoss": logloss, "ReferenceLogLoss": reference_logloss, "ConfusionMatrix": confusion,
             "ClassSupport": [sum(row["Class"] == label for row in rows) for label in range(classes)],
@@ -294,7 +313,17 @@ def evaluate_file(path, policy, output):
                    "ObservedSessionSpacing": groups[key][0]["HorizonSessions"],
                    "Metrics": metrics(nonoverlapping_decisions(groups[key], groups[key][0]["HorizonSessions"])),
                    "ScientificGatePassed": False} for key in sorted(groups)]
+    variants = []
+    for key in sorted(groups):
+        group = validate_observations(groups[key])
+        if any(row.get("RawProbabilities") is not None for row in group):
+            if any(row.get("RawProbabilities") is None for row in group):
+                raise ValueError("Ablations must cover every observation in their cohort")
+            variants.append({"TargetId": key[0], "Algorithm": key[1], "Cohort": key[2],
+                             **{name: metrics([dict(row, Probabilities=row[field], PredictionMode=name) for row in group])
+                                for name, field in (("Raw", "RawProbabilities"), ("Calibrated", "CalibratedProbabilities"))}})
     save(output, {"InputSha256": file_hash(path), "PolicySha256": identity(policy), "Results": results, "NonoverlappingDecisionDiagnostics": nonoverlap,
+                  "VariantDiagnostics": variants,
                   "PredictiveValidation": "NotEstablished", "ScientificGatePassed": False,
                   "Scope": "DescriptiveRetrospectiveDiagnosticsNotConfirmation",
                   "MultipleComparisons": "No joint success claim; prospective family testing requires its registered cohort"})

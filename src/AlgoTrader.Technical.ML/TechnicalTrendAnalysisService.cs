@@ -47,8 +47,11 @@ public sealed class TechnicalTrendAnalysisService(ITechnicalTrendPredictor predi
                 protocol.TargetKind, protocol.BenchmarkSymbol, protocol.RoundTripCostBps, protocol.BenchmarkCostBps,
                 model.Id, protocol.Boundaries.ToArray(), protocol.BoundaryRule,
                 model.CalibrationKnowledgeThrough,
-                Enumerable.Range(0, protocol.ClassNames.Count).ToDictionary(label => protocol.ClassNames[label], label => values[label]));
+                Enumerable.Range(0, protocol.ClassNames.Count).ToDictionary(label => protocol.ClassNames[label], label => values[label]),
+                model.Selection?.Mode ?? (protocol.CalibrationOptions.Enabled ? "Calibrated" : "Raw"),
+                model.Selection?.Reason ?? "LegacyIndependentCalibration");
         }).ToArray();
         return new(series.Symbol, asOf, series.Currency, series.PriceConvention, "NotEstablished", TechnicalMarketContext.Describe(frame), forecasts);
     }
 }
+

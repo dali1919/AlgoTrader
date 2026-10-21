@@ -90,7 +90,14 @@
         "SearchIterations": 80,
         "ProbabilityFloor": 1e-15
       },
-      "BoundaryRule": "UpperInclusive"
+      "BoundaryRule": "UpperInclusive",
+      "Selection": {
+        "Enabled": true,
+        "ValidationFraction": 0.5,
+        "MinimumValidationDates": 63,
+        "MinimumLogLossImprovement": 0.0,
+        "MinimumBrierImprovement": 0.0
+      }
     }
   ],
   "Folds": [

@@ -109,6 +109,7 @@ public sealed class TechnicalTrendSelectionTests
         var probabilities = predictor.PredictMany(restored, [test[0], test[0] with { Symbol = "Unseen" }]);
 
         Assert.That(restored.Selection!.Mode, Is.EqualTo("Reference"));
+        Assert.That(restored.DescribeCalibration(), Is.EqualTo("InsufficientSupportIdentityOnly"));
         Assert.That(probabilities[0], Is.EqualTo(restored.AssetTrainingFrequencies["A"]));
         Assert.That(probabilities[1], Is.EqualTo(restored.TrainingFrequencies));
         Assert.That(diagnostics.All(item => item.Raw.Length == 3 && item.Calibrated.Length == 3), Is.True);
@@ -120,6 +121,26 @@ public sealed class TechnicalTrendSelectionTests
         }, test));
     }
 
+    [TestCase(true)]
+    [TestCase(false)]
+    public void Train_SupportedSelection_ReloadsChosenNativeVariantAndRetainsInnerTemporalEvidence(bool calibration)
+    {
+        var protocol = Protocol() with { Calibration = new(Enabled: calibration) };
+        var test = Rows(600, 6);
+        var split = new TechnicalMlSplit(Rows(0, 120), Rows(300, 120), test, At(300), At(600));
+
+        var model = new TechnicalTrendTrainer().Train(split, protocol, TechnicalMlAlgorithm.LogisticRegression, "supported-selection-test");
+        var variants = new TechnicalTrendPredictor().PredictVariants(model, test);
+
+        Assert.That(model.Selection!.Mode, Is.AnyOf("Raw", "Calibrated"));
+        Assert.That(model.Selection.FittingKnowledgeThrough, Is.LessThan(model.Selection.ValidationStart));
+        Assert.That(model.Selection.ValidationKnowledgeThrough, Is.LessThan(split.TestStart));
+        Assert.That(model.Selection.FittingClassSupport.All(count => count >= protocol.MinimumClassSupport), Is.True);
+        Assert.That(variants.All(item => item.Mode == model.Selection.Mode), Is.True);
+        Assert.That(variants.All(item => item.Selected.SequenceEqual(item.Mode == "Raw" ? item.Raw : item.Calibrated)), Is.True);
+        Assert.That(model.DescribeCalibration(), Is.EqualTo(calibration ? "FittedOnPurgedInnerPartition" : "DisabledIdentity"));
+    }
+
     private static TechnicalTrendProtocol Protocol() => new("Short", 5, [-.05, .05], MinimumClassSupport: 3,
         Classes: ["Bearish", "Neutral", "Bullish"], Selection: new(MinimumValidationDates: 20));
 
@@ -129,7 +150,7 @@ public sealed class TechnicalTrendSelectionTests
     {
         var features = new float[TechnicalMlDataset.FeatureCount];
         features[0] = index % 3;
-        return new TechnicalMlRow("A", At(start + index), features, new[] { -.2, 0, .2 }[index % 3], At(start + index + 1), null);
+        return new TechnicalMlRow("A", At(start + index), features, At(start + index + 1), new[] { -.2, 0, .2 }[index % 3], null);
     }).ToArray();
 
     private static float[] Scores(int label, float confidence) => Enumerable.Range(0, 3)

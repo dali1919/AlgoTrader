@@ -65,20 +65,22 @@ public static class TechnicalTrendCampaign
         var evaluations = new List<TechnicalTrendEvaluation>();
         var externalEvaluations = new List<TechnicalTrendEvaluation>();
         var selected = new List<TechnicalTrendModel>();
+        var selectionDecisions = new List<object>();
         await using var observations = new StreamWriter(new FileStream(Path.Combine(outputDirectory, "observations.jsonl"),
             FileMode.CreateNew, FileAccess.Write, FileShare.None));
         async Task RecordAsync(TechnicalTrendModel model, TechnicalMlRow[] rows, string fold, string cohort)
         {
-            var probabilities = new TechnicalTrendPredictor().PredictMany(model, rows);
+            var variants = new TechnicalTrendPredictor().PredictVariants(model, rows);
             for (var index = 0; index < rows.Length; index++)
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var row = rows[index];
                 var observation = new TechnicalTrendObservation(row.Symbol, row.AsOf, row.LabelEndAt!.Value,
-                    model.Protocol.Classify(row.ForwardReturn!.Value), probabilities[index],
+                    model.Protocol.Classify(row.ForwardReturn!.Value), variants[index].Selected,
                     model.AssetTrainingFrequencies.GetValueOrDefault(row.Symbol) ?? model.TrainingFrequencies,
                     model.Protocol.Name, model.Protocol.HorizonSessions, model.Protocol.TargetId, model.Id, fold,
-                    model.Algorithm.ToString(), cohort, model.CalibrationKnowledgeThrough);
+                    model.Algorithm.ToString(), cohort, model.CalibrationKnowledgeThrough,
+                    variants[index].Raw, variants[index].Calibrated, variants[index].Mode, model.DescribeCalibration());
                 await observations.WriteLineAsync(JsonSerializer.Serialize(observation).AsMemory(), cancellationToken);
             }
         }
@@ -95,6 +97,8 @@ public static class TechnicalTrendCampaign
                 {
                     cancellationToken.ThrowIfCancellationRequested();
                     var model = new TechnicalTrendTrainer().Train(split, protocol, algorithm, request.DatasetVersion);
+                    selectionDecisions.Add(new { Horizon = protocol.Name, Fold = fold.Id, Algorithm = algorithm.ToString(),
+                        ModelId = model.Id, Decision = model.Selection });
                     var path = Path.Combine(outputDirectory, protocol.Name + "-" + fold.Id + "-" + algorithm + ".model.json");
                     await File.WriteAllTextAsync(path, JsonSerializer.Serialize(model, json), cancellationToken);
                     var restored = JsonSerializer.Deserialize<TechnicalTrendModel>(await File.ReadAllTextAsync(path, cancellationToken))
@@ -127,7 +131,8 @@ public static class TechnicalTrendCampaign
             Results = evaluations,
             ExternalResults = externalEvaluations,
             ExternalAssetsUsedForTraining = false,
-            ObservationSchema = "TechnicalTrendObservation-v1"
+            ObservationSchema = "TechnicalTrendObservation-v2",
+            SelectionDecisions = selectionDecisions
         }, json), cancellationToken);
         // The forecast algorithm/fold are fixed before scoring; test metrics never select them.
         await File.WriteAllTextAsync(Path.Combine(outputDirectory, "modelset.json"),

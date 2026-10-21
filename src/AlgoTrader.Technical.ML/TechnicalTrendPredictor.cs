@@ -5,6 +5,9 @@ namespace AlgoTrader.Technical.ML;
 public sealed class TechnicalTrendPredictor : ITechnicalTrendPredictor
 {
     public double[][] PredictMany(TechnicalTrendModel model, TechnicalMlRow[] rows)
+        => PredictVariants(model, rows).Select(result => result.Selected).ToArray();
+
+    public TechnicalTrendPredictionVariants[] PredictVariants(TechnicalTrendModel model, TechnicalMlRow[] rows)
     {
         ArgumentNullException.ThrowIfNull(model);
         ArgumentNullException.ThrowIfNull(rows);
@@ -21,6 +24,10 @@ public sealed class TechnicalTrendPredictor : ITechnicalTrendPredictor
             || !model.FeatureNames.SequenceEqual(TechnicalMlDataset.FeatureNames)
             || model.TrainingKnowledgeThrough >= model.CalibrationKnowledgeThrough
             || !double.IsFinite(model.CalibrationInverseTemperature)
+            || (model.Protocol.Selection?.Enabled == true) != (model.Selection is not null)
+            || model.Selection is not null && (model.Selection.Mode is not ("Raw" or "Calibrated" or "Reference")
+                || model.Selection.InverseTemperature != model.CalibrationInverseTemperature
+                || model.Selection.Mode != "Calibrated" && model.CalibrationInverseTemperature != 1)
             || model.Protocol.CalibrationOptions.Enabled && (model.CalibrationInverseTemperature < model.Protocol.CalibrationOptions.MinimumInverseTemperature
                 || model.CalibrationInverseTemperature > model.Protocol.CalibrationOptions.MaximumInverseTemperature)
             || !model.Protocol.CalibrationOptions.Enabled && model.CalibrationInverseTemperature != 1
@@ -40,7 +47,20 @@ public sealed class TechnicalTrendPredictor : ITechnicalTrendPredictor
             {
                 throw new InvalidDataException("Native class count does not match the target contract.");
             }
-            return TechnicalTrendCalibration.Apply(scores, model.CalibrationInverseTemperature, model.Protocol.CalibrationOptions.ProbabilityFloor);
+            var raw = TechnicalTrendCalibration.Apply(scores, 1, model.Protocol.CalibrationOptions.ProbabilityFloor);
+            // Preserve the fitted candidate for ablation even when raw/reference won the validation gate.
+            var calibratedTemperature = model.Selection?.Candidates.FirstOrDefault(candidate => candidate.Mode == "Calibrated")?.InverseTemperature
+                ?? model.CalibrationInverseTemperature;
+            var calibrated = TechnicalTrendCalibration.Apply(scores, calibratedTemperature, model.Protocol.CalibrationOptions.ProbabilityFloor);
+            var mode = model.Selection?.Mode ?? (model.Protocol.CalibrationOptions.Enabled ? "Calibrated" : "Raw");
+            var selected = mode switch
+            {
+                "Reference" => (model.AssetTrainingFrequencies.GetValueOrDefault(row.Symbol) ?? model.TrainingFrequencies).ToArray(),
+                "Raw" => raw,
+                _ => calibrated
+            };
+            return new TechnicalTrendPredictionVariants(raw, calibrated, selected, mode);
         }).ToArray();
     }
 }
+

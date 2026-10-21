@@ -7,7 +7,8 @@ public sealed record TechnicalTrendProtocol(string Name, int HorizonSessions, do
     string TargetKind = "AbsoluteNetReturn", string? BenchmarkSymbol = null, double RoundTripCostBps = 20,
     double BenchmarkCostBps = 0, string Currency = "USD", int Seed = 1919, int MinimumClassSupport = 10,
     string[]? Classes = null, string[]? Features = null, TechnicalTrendTrainingOptions? Training = null,
-    TechnicalTrendCalibrationOptions? Calibration = null, string BoundaryRule = "UpperInclusive")
+    TechnicalTrendCalibrationOptions? Calibration = null, string BoundaryRule = "UpperInclusive",
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] TechnicalTrendSelectionOptions? Selection = null)
 {
     public static IReadOnlyList<string> DefaultClassNames
     {
@@ -52,6 +53,12 @@ public sealed record TechnicalTrendProtocol(string Name, int HorizonSessions, do
         ReturnProtocol.Validate();
         TrainingOptions.Validate();
         CalibrationOptions.Validate();
+        Selection?.Validate();
+        if (Selection?.Enabled == true && CalibrationOptions.Enabled
+            && (CalibrationOptions.MinimumInverseTemperature > 1 || CalibrationOptions.MaximumInverseTemperature < 1))
+        {
+            throw new ArgumentException("Probability selection requires calibration bounds containing the raw identity transform.");
+        }
         if (string.IsNullOrWhiteSpace(Name) || Name.Any(character => !char.IsAsciiLetterOrDigit(character) && character != '-')
             || BoundaryRule is not ("UpperInclusive" or "LowerInclusive")
             || MinimumClassSupport < 1 || ClassNames.Count < 2 || ClassNames.Any(string.IsNullOrWhiteSpace)
@@ -116,3 +123,4 @@ public sealed record TechnicalTrendProtocol(string Name, int HorizonSessions, do
         Calibration = CalibrationOptions
     };
 }
+

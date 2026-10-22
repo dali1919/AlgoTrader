@@ -24,6 +24,50 @@ public sealed class TechnicalTrendTrainer
         {
             throw new ArgumentException("Training and independent calibration must be strictly purged before test.");
         }
+        var settings = protocol.TrainingOptions;
+        byte[] bytes;
+        float[][] scores;
+        if (settings.Stability is not null)
+        {
+            if (algorithm != TechnicalMlAlgorithm.LogisticRegression)
+            {
+                throw new ArgumentException("Controlled training requires the softmax logistic algorithm.");
+            }
+            var controlled = ControlledSoftmaxTrainer.Train(split.Train.Select(row => protocol.SelectFeatures(row.Features)).ToArray(),
+                split.Train.Select(row => protocol.Classify(row.ForwardReturn!.Value)).ToArray(), protocol.ClassNames.Count, protocol.Seed, settings.Stability);
+            bytes = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(controlled);
+            scores = split.Calibration.Select(row => controlled.Predict(protocol.SelectFeatures(row.Features)).Select(value => (float)value).ToArray()).ToArray();
+        }
+        else
+        {
+            (bytes, scores) = FitLegacy(split, protocol, algorithm);
+        }
+        var frequencies = Frequencies(split.Train, protocol);
+        var assetFrequencies = split.Train.GroupBy(row => row.Symbol).OrderBy(group => group.Key, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => Frequencies(group.ToArray(), protocol));
+        var selection = protocol.Selection?.Enabled == true
+            ? TechnicalTrendSelection.Select(split.Calibration, scores, protocol, frequencies, assetFrequencies) : null;
+        var inverseTemperature = selection?.InverseTemperature ?? (protocol.CalibrationOptions.Enabled
+            ? TechnicalTrendCalibration.Fit(scores, split.Calibration.Select(row => protocol.Classify(row.ForwardReturn!.Value)).ToArray(), protocol.CalibrationOptions) : 1);
+        var model = new TechnicalTrendModel(string.Empty, protocol, algorithm,
+            MlContentIdentity.Compute(new
+            {
+                datasetVersion,
+                protocol,
+                split.Train,
+                split.Calibration
+            }),
+            TechnicalMlDataset.FeatureNames.ToArray(), bytes, inverseTemperature,
+            split.Train.Max(row => row.LabelEndAt!.Value), split.Calibration.Max(row => row.LabelEndAt!.Value),
+            frequencies, assetFrequencies, split.Train.Length, split.Calibration.Length, selection);
+        return model with
+        {
+            Id = TechnicalTrendModel.ComputeId(model)
+        };
+    }
+
+    private static (byte[] Pipeline, float[][] Scores) FitLegacy(TechnicalMlSplit split, TechnicalTrendProtocol protocol, TechnicalMlAlgorithm algorithm)
+    {
         var context = new MLContext(seed: protocol.Seed);
         TechnicalTrendInput Input(TechnicalMlRow row) => new()
         {
@@ -62,38 +106,9 @@ public sealed class TechnicalTrendTrainer
         var calibration = context.Data.LoadFromEnumerable(split.Calibration.Select(Input));
         var scores = context.Data.CreateEnumerable<TechnicalTrendOutput>(pipeline.Transform(calibration), false)
             .Select(row => row.Score).ToArray();
-        var frequencies = Frequencies(split.Train, protocol);
-        var assetFrequencies = split.Train.GroupBy(row => row.Symbol).OrderBy(group => group.Key, StringComparer.Ordinal)
-            .ToDictionary(group => group.Key, group => Frequencies(group.ToArray(), protocol));
-        var selection = protocol.Selection?.Enabled == true
-            ? TechnicalTrendSelection.Select(split.Calibration, scores, protocol, frequencies, assetFrequencies) : null;
-        var inverseTemperature = selection?.InverseTemperature ?? (protocol.CalibrationOptions.Enabled
-            ? TechnicalTrendCalibration.Fit(scores, split.Calibration.Select(row => protocol.Classify(row.ForwardReturn!.Value)).ToArray(), protocol.CalibrationOptions) : 1);
         using var memory = new MemoryStream();
         context.Model.Save(pipeline, training.Schema, memory);
-        var frozenProtocol = protocol with
-        {
-            Boundaries = protocol.Boundaries.ToArray(),
-            Classes = protocol.ClassNames.ToArray(),
-            Features = protocol.SelectedFeatures.ToArray(),
-            Training = settings,
-            Calibration = protocol.CalibrationOptions
-        };
-        var model = new TechnicalTrendModel(string.Empty, frozenProtocol, algorithm,
-            MlContentIdentity.Compute(new
-            {
-                datasetVersion,
-                protocol,
-                split.Train,
-                split.Calibration
-            }),
-            TechnicalMlDataset.FeatureNames.ToArray(), memory.ToArray(), inverseTemperature,
-            split.Train.Max(row => row.LabelEndAt!.Value), split.Calibration.Max(row => row.LabelEndAt!.Value),
-            frequencies, assetFrequencies, split.Train.Length, split.Calibration.Length, selection);
-        return model with
-        {
-            Id = TechnicalTrendModel.ComputeId(model)
-        };
+        return (memory.ToArray(), scores);
     }
 
     private static double[] Frequencies(TechnicalMlRow[] rows, TechnicalTrendProtocol protocol) =>
@@ -113,4 +128,5 @@ public sealed class TechnicalTrendTrainer
         }
     }
 }
+
 

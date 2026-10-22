@@ -36,31 +36,53 @@ public sealed class TechnicalTrendPredictor : ITechnicalTrendPredictor
         {
             throw new ArgumentException("Intact multiclass artifacts and strictly out-of-sample finite inference rows are required.");
         }
+        float[][] predictions;
+        if (model.Protocol.TrainingOptions.Stability is not null)
+        {
+            if (model.Algorithm != TechnicalMlAlgorithm.LogisticRegression)
+            {
+                throw new InvalidDataException("Controlled artifacts require logistic softmax.");
+            }
+            var controlled = System.Text.Json.JsonSerializer.Deserialize<ControlledSoftmaxModel>(model.Pipeline)
+                ?? throw new InvalidDataException("Missing controlled model.");
+            predictions = rows.Select(row => controlled.Predict(model.Protocol.SelectFeatures(row.Features)).Select(value => (float)value).ToArray()).ToArray();
+        }
+        else
+        {
+            predictions = PredictLegacy(model, rows);
+        }
+        return rows.Select((row, index) => Variants(model, row, predictions[index])).ToArray();
+    }
+
+    private static float[][] PredictLegacy(TechnicalTrendModel model, TechnicalMlRow[] rows)
+    {
         var context = new MLContext(seed: model.Protocol.Seed);
         using var stream = new MemoryStream(model.Pipeline, false);
         var pipeline = context.Model.Load(stream, out _);
         using var engine = context.Model.CreatePredictionEngine<TechnicalTrendInput, TechnicalTrendOutput>(pipeline);
-        return rows.Select(row =>
+        return rows.Select(row => engine.Predict(new TechnicalTrendInput { Features = model.Protocol.SelectFeatures(row.Features) }).Score).ToArray();
+    }
+
+    private static TechnicalTrendPredictionVariants Variants(TechnicalTrendModel model, TechnicalMlRow row, float[] scores)
+    {
+        if (scores.Length != model.Protocol.ClassNames.Count)
         {
-            var scores = engine.Predict(new TechnicalTrendInput { Features = model.Protocol.SelectFeatures(row.Features) }).Score;
-            if (scores.Length != model.Protocol.ClassNames.Count)
-            {
-                throw new InvalidDataException("Native class count does not match the target contract.");
-            }
-            var raw = TechnicalTrendCalibration.Apply(scores, 1, model.Protocol.CalibrationOptions.ProbabilityFloor);
-            // Preserve the fitted candidate for ablation even when raw/reference won the validation gate.
-            var calibratedTemperature = model.Selection?.Candidates.FirstOrDefault(candidate => candidate.Mode == "Calibrated")?.InverseTemperature
-                ?? model.CalibrationInverseTemperature;
-            var calibrated = TechnicalTrendCalibration.Apply(scores, calibratedTemperature, model.Protocol.CalibrationOptions.ProbabilityFloor);
-            var mode = model.Selection?.Mode ?? (model.Protocol.CalibrationOptions.Enabled ? "Calibrated" : "Raw");
-            var selected = mode switch
-            {
-                "Reference" => (model.AssetTrainingFrequencies.GetValueOrDefault(row.Symbol) ?? model.TrainingFrequencies).ToArray(),
-                "Raw" => raw,
-                _ => calibrated
-            };
-            return new TechnicalTrendPredictionVariants(raw, calibrated, selected, mode);
-        }).ToArray();
+            throw new InvalidDataException("Native class count does not match the target contract.");
+        }
+        var raw = TechnicalTrendCalibration.Apply(scores, 1, model.Protocol.CalibrationOptions.ProbabilityFloor);
+        // Preserve the fitted candidate for ablation even when raw/reference won the validation gate.
+        var calibratedTemperature = model.Selection?.Candidates.FirstOrDefault(candidate => candidate.Mode == "Calibrated")?.InverseTemperature
+            ?? model.CalibrationInverseTemperature;
+        var calibrated = TechnicalTrendCalibration.Apply(scores, calibratedTemperature, model.Protocol.CalibrationOptions.ProbabilityFloor);
+        var mode = model.Selection?.Mode ?? (model.Protocol.CalibrationOptions.Enabled ? "Calibrated" : "Raw");
+        var selected = mode switch
+        {
+            "Reference" => (model.AssetTrainingFrequencies.GetValueOrDefault(row.Symbol) ?? model.TrainingFrequencies).ToArray(),
+            "Raw" => raw,
+            _ => calibrated
+        };
+        return new TechnicalTrendPredictionVariants(raw, calibrated, selected, mode);
     }
 }
+
 

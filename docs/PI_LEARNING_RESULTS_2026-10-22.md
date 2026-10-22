@@ -1,7 +1,7 @@
 # Optional PI learning research: retrospective outcome
 
-This PR is based on the technical ML module in PR #39 and is independent of the
-simple-logistic strengthening PR. Legacy ML.NET training remains the default;
+This optional research increment is stacked on the simple-learning integration
+in PR #42, which carries #40 into master after #39. Native ML.NET training remains the default;
 the controlled optimizer is selected only by explicit `Training.Stability`.
 
 The research implementation compares otherwise identical full-batch softmax
@@ -32,8 +32,11 @@ Do not automatically promote a controlled model or infer portfolio profitability
 The original gate chooses Reference for 117 models because of
 `InsufficientPurgedSelectionSupport`, not because 117 completed comparisons lost.
 All medium/long served predictions are reference frequencies. Reference fallback
-must not be attributed to PI or calibration skill. This branch deliberately
-preserves those original support rules; their revision belongs to the simple PR.
+must not be attributed to PI or calibration skill. These historical results used
+the original support rules. The integrated source now inherits the opt-in Support
+policy from #40; omitting Support retains those legacy rules. The market campaign
+has not been rerun on this integration commit, so the table is not evidence for
+the revised support policy. Simple-learning studies explicitly disable Stability.
 
 The retained full research ZIP SHA256 is
 `3233dff58ae9f0030bc15ebea5daee5175cb04e03be502d8074d394acfb0e211`.

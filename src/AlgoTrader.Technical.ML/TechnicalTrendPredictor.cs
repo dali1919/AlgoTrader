@@ -19,7 +19,7 @@ public sealed class TechnicalTrendPredictor : ITechnicalTrendPredictor
             || !ValidDistribution(model.TrainingFrequencies) || model.AssetTrainingFrequencies is null
             || model.AssetTrainingFrequencies.Any(pair => string.IsNullOrWhiteSpace(pair.Key) || !ValidDistribution(pair.Value))
             || model.TrainingRows < model.Protocol.MinimumClassSupport * model.Protocol.ClassNames.Count
-            || model.CalibrationRows < model.Protocol.MinimumClassSupport * model.Protocol.ClassNames.Count
+            || model.CalibrationRows < (model.Protocol.Support?.MinimumCalibrationRows ?? model.Protocol.MinimumClassSupport * model.Protocol.ClassNames.Count)
             || model.Id != TechnicalTrendModel.ComputeId(model)
             || !model.FeatureNames.SequenceEqual(TechnicalMlDataset.FeatureNames)
             || model.TrainingKnowledgeThrough >= model.CalibrationKnowledgeThrough

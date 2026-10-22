@@ -91,7 +91,7 @@ else:
                 errors.append("Coverage: a coverage base reference is required in GitHub Actions")
             if base_ref:
                 subprocess.run(
-                    ["git", "fetch", "--no-tags", "--depth=1", "origin", base_ref],
+                    ["git", "fetch", "--no-tags", "origin", base_ref],
                     check=True,
                     stdout=subprocess.DEVNULL)
                 base = "FETCH_HEAD"

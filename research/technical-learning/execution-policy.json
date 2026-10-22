@@ -1,0 +1,19 @@
+{
+  "NativeTrialTimeoutSeconds": 3600,
+  "Recipes": [
+    {"Name": "short.development", "Template": "campaign.short.development.template.json", "MinimumPurgedTrainingYears": 5},
+    {"Name": "medium.primary", "Template": "campaign.medium.primary.template.json", "MinimumPurgedTrainingYears": 8},
+    {"Name": "medium.exploratory", "Template": "campaign.medium.exploratory.template.json", "MinimumPurgedTrainingYears": 6},
+    {"Name": "long.development", "Template": "campaign.long.development.template.json", "MinimumPurgedTrainingYears": 10},
+    {"Name": "medium.three-class.exploratory", "Template": "campaign.medium.three-class.exploratory.template.json", "MinimumPurgedTrainingYears": 5,
+     "SelectionPolicy": "selection-policy.inherited.json", "EvidenceScope": "DataConstrainedExploratory",
+     "ProtocolDeviationReason": "Collapse strong/ordinary directional classes while preserving the original neutral band; five purged years rather than the eight-year primary specification; retain primary failures and all already-inspected history as development"},
+    {"Name": "long.three-class.exploratory", "Template": "campaign.long.three-class.exploratory.template.json", "MinimumPurgedTrainingYears": 4,
+     "SelectionPolicy": "selection-policy.inherited.json", "EvidenceScope": "DataConstrainedExploratory",
+     "ProtocolDeviationReason": "Collapse strong/ordinary directions at the original neutral band; four purged years with an expanding independent calibration window; 21 mature test months; no claim to the ten-year primary specification or independent annual evidence"}
+  ],
+  "ServingRecipeNames": ["short.development", "medium.three-class.exploratory", "long.three-class.exploratory"],
+  "QualificationRule": "RetainedNativeYahooFullOhlcSplitOnly-v1",
+  "ProspectiveActivation": "Separate actual registration after frozen scientific review",
+  "AutomaticPromotion": false
+}

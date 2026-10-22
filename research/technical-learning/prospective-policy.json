@@ -1,0 +1,53 @@
+{
+  "Status": "PreparedNotActivated",
+  "ActivationRecordedAtUtc": null,
+  "InputSnapshotSha256": null,
+  "SelectedModelIds": null,
+  "EarliestProposedDecisionDate": "2026-10-21",
+  "DecisionRule": "Use the first eligible session strictly after actual experiment/model registration; never backdate activation",
+  "FreezeBeforePrediction": [
+    "Source revision",
+    "Qualified input and capture identities",
+    "Training and external-asset universe",
+    "Target horizons, class definitions and costs",
+    "Feature selection and hyperparameters",
+    "Calibration method",
+    "Selected candidate artifacts",
+    "Primary reference and decision gates",
+    "Dependence/block rules and evaluation schedule"
+  ],
+  "ForecastFields": [
+    "RecordedAtUtc",
+    "AsOfUtc",
+    "Symbol",
+    "HorizonSessions",
+    "TargetId",
+    "ModelId",
+    "InputSnapshotSha256",
+    "ProbabilityVector",
+    "ClassNames"
+  ],
+  "OutcomeFields": [
+    "EntrySession",
+    "ExitSession",
+    "LabelAvailableAtUtc",
+    "ActualTargetReturn",
+    "ActualClass",
+    "RecordedAtUtc"
+  ],
+  "OutcomeRule": "Append only after actual endpoint availability; do not alter a previously issued forecast",
+  "ReviewCadence": "Monthly operational review; scientific reviews only on predeclared mature cohorts",
+  "OptionalResearchRetrainingMonths": 1,
+  "RecalibrationOrRefitRule": "Issue new candidate/model ID with its own purged validation; do not silently replace the confirmation model",
+  "LongTermRule": "The earliest 252-session outcome matures only after its actual future exit session; several overlapping forecasts do not establish independence",
+  "AutomaticTrading": false,
+  "MaximumForecastRecordingDelaySeconds": 86400,
+  "JournalImplementation": "scripts/technical-prospective.py; actual recording time, exclusive writer lock, hash chain and mature append-only outcomes",
+  "Uncertainty": {
+    "BlockSessions": {"Short": 20, "Medium": 63, "Long": 252},
+    "MinimumNonoverlappingBlocks": 8,
+    "ConfidenceLevel": 0.95,
+    "ScientificReviewRule": "Fix mature cohorts and confirmatory family testing before actual activation; monthly operation reviews do not establish scientific success"
+  }
+}
+

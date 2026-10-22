@@ -1,0 +1,120 @@
+{
+  "Status": "PredeclaredInheritedFourConfigurationDevelopmentGrid",
+  "MaximumUniqueConfigurationsPerHorizon": 4,
+  "DeclaredGridConfigurationsPerHorizon": 4,
+  "ClassThresholdSearchAllowed": false,
+  "SeedSearchAllowed": false,
+  "Seed": 1919,
+  "TargetSearchAllowed": false,
+  "FeatureSets": {
+    "Core14": [
+      "gapSma20",
+      "gapSma50",
+      "gapSma200",
+      "slopeSma50",
+      "rsi14",
+      "macdRelative",
+      "macdHistogramRelative",
+      "atr14Relative",
+      "adx14",
+      "return5",
+      "return20",
+      "return60",
+      "volatility20",
+      "bollingerWidth20"
+    ],
+    "All50": [
+      "gapSma20",
+      "gapSma50",
+      "gapSma200",
+      "slopeSma50",
+      "rsi14",
+      "macdRelative",
+      "macdHistogramRelative",
+      "atr14Relative",
+      "adx14",
+      "return5",
+      "return20",
+      "return60",
+      "volatility20",
+      "bollingerWidth20",
+      "return1",
+      "return10",
+      "return40",
+      "return120",
+      "gapSma5",
+      "gapSma10",
+      "gapSma100",
+      "slopeSma20",
+      "slopeSma200",
+      "rsi7",
+      "rsi28",
+      "atr7Relative",
+      "atr28Relative",
+      "volatility5",
+      "volatility60",
+      "downsideVolatility20",
+      "bollingerPosition20",
+      "stochasticK14",
+      "gapDonchianHigh20",
+      "gapDonchianLow20",
+      "rangeRelative",
+      "bodyRelative",
+      "upperWickRelative",
+      "lowerWickRelative",
+      "overnightGap",
+      "drawdown60",
+      "gapLow60",
+      "gapHigh120",
+      "gapLow120",
+      "efficiency20",
+      "volumeRatio20",
+      "volumeRatio60",
+      "signedVolume20",
+      "volumeReturnCorrelation20",
+      "qualifiedVolumeAvailable",
+      "closeLocation"
+    ]
+  },
+  "Algorithms": {
+    "LogisticRegression": {
+      "LogisticIterations": [
+        100
+      ],
+      "LogisticL1Regularization": [
+        0
+      ],
+      "LogisticL2Regularization": [
+        0.01
+      ]
+    },
+    "LightGbm": {
+      "LightGbmIterations": [
+        80
+      ],
+      "NumberOfLeaves": [
+        7
+      ],
+      "LearningRate": [
+        0.03
+      ],
+      "MinimumExampleCountPerLeaf": [
+        10
+      ],
+      "NumberOfThreads": [
+        1
+      ]
+    }
+  },
+  "ConfigurationCountRule": "Two fixed feature selections times one logistic and one inherited LightGBM setting = four configurations per new horizon",
+  "PrimarySelectionMetric": "Row-weighted mean development log-loss difference versus the predeclared past per-asset frequency reference",
+  "TieRule": "Prefer logistic, then Core14, then fewer leaves/iterations; never select using prospective confirmation",
+  "Calibration": {
+    "Method": "IndependentBoundedInverseTemperature",
+    "FitsOn": "PurgedCalibrationOnly",
+    "Enabled": true
+  },
+  "ThresholdChangeRule": "Create a separately registered target/experiment; retain its failed trials and count it in the research ledger",
+  "AutomationStatus": "Bounded search implemented in scripts/technical-learning.py; execution requires a ready exact-hash-bound preparation; no automatic promotion",
+  "InheritanceSource": "Short development selection at a4db2a844e4e0d55f970a0f9182995a5e7e73cef; no extra hyperparameter search for new horizons"
+}

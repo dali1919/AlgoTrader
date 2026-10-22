@@ -1,0 +1,27 @@
+{
+  "Status": "NotExecuted",
+  "DatasetSnapshotSha256": null,
+  "SourceCommit": "381397a52f972035785dd562cbd3b66c4ddef2ff",
+  "ExperimentId": null,
+  "HorizonSessions": null,
+  "Rows": null,
+  "DistinctDecisionSessions": null,
+  "ModelBrier": null,
+  "ReferenceBrier": null,
+  "BrierSkill": null,
+  "SkillLower95": null,
+  "SkillUpper95": null,
+  "ModelLogLoss": null,
+  "ReferenceLogLoss": null,
+  "ClassSupport": null,
+  "CalibrationDiagnostics": null,
+  "ExternalAssetMetrics": null,
+  "ConfirmationRegisteredAtUtc": null,
+  "LatestMatureOutcomeUtc": null,
+  "ScientificGatePassed": false,
+  "PredictiveValidation": "NotEstablished",
+  "Blockers": [
+    "Qualified OHLC inputs and calendar receipt not supplied",
+    "No learning campaign executed by this preparation package"
+  ]
+}

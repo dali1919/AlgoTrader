@@ -1,0 +1,84 @@
+{
+  "SchemaVersion": 1,
+  "Status": "RetrospectiveShortExecutedProspectiveNotActivated",
+  "PreparedOn": "2026-10-20",
+  "EngineSourceCommit": "381397a52f972035785dd562cbd3b66c4ddef2ff",
+  "ResearchScope": "RetrospectiveDevelopmentUntilProspectiveActivation",
+  "PredictiveValidation": "NotEstablished",
+  "TrainingSymbols": [
+    "SPY",
+    "QQQ",
+    "VGK"
+  ],
+  "ExternalAssetHoldouts": [
+    "EWJ",
+    "EWH"
+  ],
+  "DeferredStockSymbols": [
+    "AAPL",
+    "XOM"
+  ],
+  "ExcludedInitialPilotSymbols": [
+    "SHY",
+    "TLT",
+    "GLD"
+  ],
+  "TargetKind": "AbsoluteNetReturn",
+  "Currency": "USD",
+  "PriceConvention": "SplitAdjustedOHLCNoDividends",
+  "FeatureSchema": "technical-unweighted-50-v2",
+  "FeatureWarmupBars": 220,
+  "HistoricalReference": {
+    "Path": "docs/certification/PRICE_RESEARCH_STABILITY.json",
+    "From": "2016-01-01",
+    "To": "2026-10-16",
+    "Convention": "ReinvestGrossAtEventClose-v1",
+    "UniverseType": "FixedExPostResearchBasket",
+    "CompatibleWithTechnicalOhlcContract": false
+  },
+  "PrimaryWindows": [
+    {
+      "Name": "Short",
+      "Sessions": 5,
+      "MinimumPurgedTrainingYears": 5,
+      "CalibrationYears": 1,
+      "TestMonths": 6
+    },
+    {
+      "Name": "Medium",
+      "Sessions": 63,
+      "MinimumPurgedTrainingYears": 8,
+      "CalibrationYears": 2,
+      "TestMonths": 12
+    },
+    {
+      "Name": "Long",
+      "Sessions": 252,
+      "MinimumPurgedTrainingYears": 10,
+      "CalibrationYears": 3,
+      "TestMonths": 24
+    }
+  ],
+  "ExploratoryDeviation": {
+    "Name": "MediumExploratory",
+    "MinimumPurgedTrainingYears": 6,
+    "CalibrationYears": 1,
+    "TestMonths": 12,
+    "Reason": "Known reference scope is too short for the primary medium specification",
+    "CanEstablishPrimaryValidation": false
+  },
+  "KnownBlockers": [
+    "Original retained baseline reader is close-based; the separate full-OHLC qualification/export path is required",
+    "Primary medium history and five-class calibration support are insufficient; long reviewed folds and history are unavailable",
+    "All previously inspected history is development data, not an untouched confirmation set"
+  ],
+  "ExecutionEvidence": {
+    "Document": "docs/TECHNICAL_LEARNING_RESULTS_2026-10-21.md",
+    "SourceCommit": "18f4f370375eb3521f9f9a16d14eb5aa7a67d3d5",
+    "WorkflowRun": 39640711840,
+    "OhlcQualifiedAssets": 10,
+    "ShortSearchConfigurations": 18,
+    "ProspectiveValidation": "NotEstablished"
+  }
+}
+

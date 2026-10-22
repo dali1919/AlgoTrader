@@ -1,0 +1,54 @@
+{
+  "Status": "ProposedBeforeConfirmation",
+  "PredictiveValidation": "NotEstablished",
+  "PrimaryMetric": "MulticlassBrierSkill",
+  "SkillDefinition": "1 - ModelBrier / ReferenceBrier; require ReferenceBrier > 0",
+  "PrimaryReference": "PastPerAssetClassFrequenciesWithGlobalFallbackForUnseenAssets",
+  "ProposedPrimaryGate": {
+    "SkillPointEstimateGreaterThan": 0,
+    "SkillLowerConfidenceBoundGreaterThan": 0,
+    "ConfidenceLevel": 0.95,
+    "RequiresUntouchedConfirmation": true
+  },
+  "SecondaryChecks": [
+    "Log loss against the same frozen reference",
+    "Per-class calibration curves and their support/uncertainty",
+    "Confusion matrices and per-class support",
+    "Sensitivity by asset and time period",
+    "External-asset transfer without retraining",
+    "Comparison with the predeclared logistic comparator"
+  ],
+  "Uncertainty": {
+    "Method": "Paired resampling of date blocks preserving all assets within each date",
+    "Replicates": 2000,
+    "MinimumNonoverlappingBlocks": 8,
+    "Seed": 1919,
+    "CandidateBlockSessions": {
+      "Short": 20,
+      "Medium": 63,
+      "Long": 252
+    },
+    "SensitivityMultipliers": [
+      1,
+      2
+    ],
+    "Rule": "Lengths are proposed starting values; fix using development-only dependence diagnostics before confirmation. Never treat overlapping labels or correlated ETFs as independent.",
+    "LongSensitivity": "Evaluate decisions spaced at least 252 observed sessions as an additional diagnostic",
+    "ImplementationStatus": "Independent paired moving-date-block diagnostics implemented in scripts/technical-learning.py; retrospective diagnostics never pass the prospective gate; confirmatory family testing remains separate"
+  },
+  "MultipleComparisons": {
+    "PrimaryClaim": "One selected model versus one frozen reference per horizon",
+    "AcrossHorizons": "Use Holm adjustment at family alpha 0.05 if making a joint success claim",
+    "ExploratorySlices": "Descriptive; no unadjusted success claims from asset/regime/configuration searches"
+  },
+  "DecisionStates": [
+    "BlockedInputs",
+    "InsufficientEvidence",
+    "Rejected",
+    "RetrospectiveResearchCandidate",
+    "ProspectiveEvidenceAcceptedForDeclaredScope"
+  ],
+  "TradingAuthorityGranted": false,
+  "AutomaticMulticlassPromotionAllowed": false
+}
+

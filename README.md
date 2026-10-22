@@ -76,3 +76,18 @@ Both 80% C# coverage gates remain mandatory. No trading alpha, profitability, li
 ## Documentation
 
 Use the [documentation index](docs/README.md) for setup, architecture, providers, research and qualification. The README describes current capabilities; dated audits, campaign reports and earlier increment guides retain historical context in their own documents and Git history.
+
+The [technical ML architecture](docs/ML_TARGET_ARCHITECTURE.md) separates fifty unweighted features, a calibrated LightGBM challenger, descriptive context and an injectable feature/model store. Its optional monthly research lifecycle retains candidate/current models with paired chronological validation and rollback; predictive advantage remains unestablished.
+
+[Configurable multiclass forecasts](docs/TECHNICAL_MULTICLASS_FORECASTS.md) add separate class probabilities for simultaneous short, medium and long horizons. JSON controls horizons, classes/boundaries, feature selection, training/calibration settings and predeclared algorithm/fold selection; defaults are five classes at5/63/252 sessions.
+
+The [technical learning workflow](docs/TECHNICAL_LEARNING_EXECUTION.md) audits retained OHLC, executes eligible development recipes with a bounded search, exports external-asset probabilities and paired date-block diagnostics, and provides prospective registration/journaling commands. Actual market readiness and financial blockers are recorded separately from software CI success.
+
+[Executed market results, 21 October 2026](docs/TECHNICAL_LEARNING_RESULTS_2026-10-21.md): ten OHLC reconstructions qualified; short-horizon search completed. Relative Brier improvement is 2.49% on development and 1.11% on external assets, whose uncertainty interval includes zero. Medium/long recipes remain blocked; predictive validation is not established.
+
+[Medium/long research profiles](docs/TECHNICAL_HORIZON_UNBLOCKING.md) preserve those primary blockers and add explicit three-class exploratory recipes with reduced history requirements, bounded inherited grids, nonoverlapping-decision diagnostics and complete native-validated grouped forecasts. Operational execution and scientific confirmation are reported separately.
+
+[Executed three-horizon results](docs/TECHNICAL_HORIZON_RESULTS_2026-10-21.md): medium/long exploratory fitting and complete native forecasts now run. Their external Brier skills are -2.96% and -9.85%, respectively, below the frequency reference; these candidates remain scientifically unvalidated.
+
+[Probability selection and fallback](docs/TECHNICAL_SELECTION_GUARD.md) adds a configurable purged inner validation stage for medium/long exploratory profiles. It chooses raw or calibrated probabilities only when both proper scores improve over the reference; insufficient support or an unsuccessful comparison explicitly serves the reference. Native ablations, serving modes and selection evidence remain visible. This changes the development protocol, not the historical evidence or scientific acceptance requirements.
+

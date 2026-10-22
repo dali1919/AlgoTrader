@@ -1,0 +1,39 @@
+name: Technical learning qualification and pilot
+on:
+  push:
+    branches: [codex/technical-ml-challenger]
+    paths:
+      - 'src/AlgoTrader.Technical.*/**'
+      - 'scripts/*technical*'
+      - 'research/technical-learning/**'
+      - '.github/workflows/technical-learning.yml'
+  pull_request:
+    paths:
+      - 'src/AlgoTrader.Technical.*/**'
+      - 'scripts/*technical*'
+      - 'research/technical-learning/**'
+      - '.github/workflows/technical-learning.yml'
+jobs:
+  retained-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet build tools/AlgoTrader.Technical.ML.Runner/AlgoTrader.Technical.ML.Runner.csproj --configuration Release --warnaserror
+      - name: Qualify retained OHLC and execute eligible development recipes
+        run: >-
+          python3 scripts/run-technical-learning.py
+          --corpus docs/certification/evidence/lot2/scoped-reference-deployment/corpus/retained-corpus.json.gz
+          --output TestResults/TechnicalLearning
+          --runner dotnet tools/AlgoTrader.Technical.ML.Runner/bin/Release/net8.0/AlgoTrader.Technical.ML.Runner.dll
+      - name: Retain exact qualification, blockers and candidate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: technical-learning-pilot
+          path: TestResults/TechnicalLearning/**
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,10 @@
+{
+  "DataSha256": "REPLACE_WITH_SHA256_OF_THE_EXACT_LOCAL_SERIES_ARRAY_FILE",
+  "QualifiedSymbols": [],
+  "PriceConvention": "SplitAdjustedOHLCNoDividends",
+  "CalendarVerified": false,
+  "QualificationEvidence": "REQUIRED: reviewed split-only OHLC normalization, complete session calendar and original capture identities",
+  "ReviewedBy": null,
+  "ReviewedAtUtc": null,
+  "Warning": "This is an unapproved template. A receipt records operator declarations and evidence binding, not independent financial certification."
+}

@@ -4,6 +4,29 @@ using AlgoTrader.Persistence.MachineLearning.Sqlite;
 
 var trendJson = new JsonSerializerOptions { WriteIndented = true };
 trendJson.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+if (args.Length == 4 && args[0] == "--simple-window-audit")
+{
+    var auditRequest = JsonSerializer.Deserialize<TechnicalTrendCampaignRequest>(await File.ReadAllTextAsync(args[1]), trendJson)!;
+    var auditOptions = JsonSerializer.Deserialize<TechnicalTrendSimpleLearningOptions>(await File.ReadAllTextAsync(args[2]), trendJson)!;
+    await TechnicalTrendFeatureAblationStudy.AuditWindowsAsync(auditRequest, auditOptions, Path.GetFullPath(args[3]));
+    return 0;
+}
+if (args.Length == 4 && args[0] == "--simple-ablation")
+{
+    var ablationRequest = JsonSerializer.Deserialize<TechnicalTrendCampaignRequest>(await File.ReadAllTextAsync(args[1]), trendJson)!;
+    var ablationOptions = JsonSerializer.Deserialize<TechnicalTrendSimpleLearningOptions>(await File.ReadAllTextAsync(args[2]), trendJson)!;
+    await TechnicalTrendFeatureAblationStudy.RunAsync(ablationRequest, ablationOptions, Path.GetFullPath(args[3]));
+    return 0;
+}
+if (args.Length == 4 && args[0] == "--simple-study")
+{
+    var studyRequest = JsonSerializer.Deserialize<TechnicalTrendCampaignRequest>(await File.ReadAllTextAsync(args[1]), trendJson)
+        ?? throw new InvalidDataException("A qualified campaign request is required.");
+    var studyOptions = JsonSerializer.Deserialize<TechnicalTrendSimpleLearningOptions>(await File.ReadAllTextAsync(args[2]), trendJson)
+        ?? throw new InvalidDataException("Frozen simple-learning options are required.");
+    await TechnicalTrendSimpleLearningStudy.RunAsync(studyRequest, studyOptions, Path.GetFullPath(args[3]));
+    return 0;
+}
 if (args.Length == 2 && args[0] == "--trend-defaults")
 {
     var template = new TechnicalTrendCampaignRequest("replace-with-qualified-dataset-id", [], TechnicalTrendProtocol.Defaults().Select(protocol => protocol.Freeze()).ToArray(), [], DateTimeOffset.UtcNow,
@@ -52,3 +75,4 @@ var request = JsonSerializer.Deserialize<TechnicalMlCampaignRequest>(await File.
 await TechnicalMlCampaign.RunAsync(request, Path.GetFullPath(args[1]));
 Console.WriteLine("Completed retrospective ML campaign; predictive advantage remains NotEstablished.");
 return 0;
+

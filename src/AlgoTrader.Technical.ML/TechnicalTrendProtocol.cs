@@ -8,7 +8,8 @@ public sealed record TechnicalTrendProtocol(string Name, int HorizonSessions, do
     double BenchmarkCostBps = 0, string Currency = "USD", int Seed = 1919, int MinimumClassSupport = 10,
     string[]? Classes = null, string[]? Features = null, TechnicalTrendTrainingOptions? Training = null,
     TechnicalTrendCalibrationOptions? Calibration = null, string BoundaryRule = "UpperInclusive",
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] TechnicalTrendSelectionOptions? Selection = null)
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] TechnicalTrendSelectionOptions? Selection = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] TechnicalTrendSupportOptions? Support = null)
 {
     public static IReadOnlyList<string> DefaultClassNames
     {
@@ -54,6 +55,7 @@ public sealed record TechnicalTrendProtocol(string Name, int HorizonSessions, do
         TrainingOptions.Validate();
         CalibrationOptions.Validate();
         Selection?.Validate();
+        Support?.Validate();
         if (Selection?.Enabled == true && CalibrationOptions.Enabled
             && (CalibrationOptions.MinimumInverseTemperature > 1 || CalibrationOptions.MaximumInverseTemperature < 1))
         {
@@ -61,7 +63,7 @@ public sealed record TechnicalTrendProtocol(string Name, int HorizonSessions, do
         }
         if (string.IsNullOrWhiteSpace(Name) || Name.Any(character => !char.IsAsciiLetterOrDigit(character) && character != '-')
             || BoundaryRule is not ("UpperInclusive" or "LowerInclusive")
-            || MinimumClassSupport < 1 || ClassNames.Count < 2 || ClassNames.Any(string.IsNullOrWhiteSpace)
+            || MinimumClassSupport < 1 || ClassNames.Count < 2 || Support?.MinimumObservedClasses > ClassNames.Count || ClassNames.Any(string.IsNullOrWhiteSpace)
             || ClassNames.Distinct(StringComparer.Ordinal).Count() != ClassNames.Count
             || SelectedFeatures.Count == 0 || SelectedFeatures.Distinct(StringComparer.Ordinal).Count() != SelectedFeatures.Count
             || SelectedFeatures.Any(feature => !TechnicalMlDataset.FeatureNames.Contains(feature, StringComparer.Ordinal))
@@ -76,6 +78,12 @@ public sealed record TechnicalTrendProtocol(string Name, int HorizonSessions, do
     public int Classify(double targetReturn)
     {
         Validate();
+        return ClassifyValidated(targetReturn);
+    }
+
+    // Fitting loops validate the immutable protocol once before processing rows.
+    internal int ClassifyValidated(double targetReturn)
+    {
         if (!double.IsFinite(targetReturn))
         {
             throw new ArgumentException("A finite target return is required.");
@@ -123,4 +131,5 @@ public sealed record TechnicalTrendProtocol(string Name, int HorizonSessions, do
         Calibration = CalibrationOptions
     };
 }
+
 

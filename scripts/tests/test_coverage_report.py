@@ -10,6 +10,47 @@ from coverage_report import merge_production_coverage
 
 
 class CoverageReportTests(unittest.TestCase):
+    def test_changed_coverage_fetch_preserves_merge_base_on_diverged_push(self):
+        with tempfile.TemporaryDirectory() as directory:
+            remote = Path(directory) / "origin"
+            remote.mkdir()
+            checkout = Path(directory) / "checkout"
+
+            def git(repository, *args):
+                return subprocess.run(["git", *args], cwd=repository, check=True,
+                                      capture_output=True, text=True).stdout
+
+            git(remote, "init", "--initial-branch=master")
+            source = remote / "src" / "Store.cs"
+            source.parent.mkdir()
+            source.write_text("class Store {}\n")
+            git(remote, "add", ".")
+            git(remote, "-c", "user.name=Test", "-c", "user.email=test@example.com",
+                "commit", "-m", "Common baseline")
+            git(remote, "branch", "feature")
+            (remote / "readme.txt").write_text("Master advances independently\n")
+            git(remote, "add", ".")
+            git(remote, "-c", "user.name=Test", "-c", "user.email=test@example.com",
+                "commit", "-m", "Advance master")
+            git(remote, "switch", "feature")
+            source.write_text("class Store { public int Read() => 42; }\n")
+            git(remote, "add", ".")
+            git(remote, "-c", "user.name=Test", "-c", "user.email=test@example.com",
+                "commit", "-m", "Feature change")
+            git(Path(directory), "clone", "--branch", "feature", remote.as_uri(), str(checkout))
+            script = Path(__file__).resolve().parents[1] / "verify-test-results.py"
+            tree = ast.parse(script.read_text())
+            fetch = next(node for node in ast.walk(tree) if isinstance(node, ast.List)
+                         and len(node.elts) > 1 and isinstance(node.elts[1], ast.Constant)
+                         and node.elts[1].value == "fetch")
+            fetch_arguments = [item.value for item in fetch.elts if isinstance(item, ast.Constant)]
+
+            git(checkout, *fetch_arguments[1:], "master")
+            diff = git(checkout, "diff", "FETCH_HEAD...HEAD", "--", "src")
+
+            self.assertEqual(git(checkout, "rev-parse", "--is-shallow-repository").strip(), "false")
+            self.assertIn("+class Store { public int Read() => 42; }", diff)
+
     def test_changed_coverage_includes_identically_moved_production_source(self):
         with tempfile.TemporaryDirectory() as directory:
             repository = Path(directory)

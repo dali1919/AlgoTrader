@@ -22,9 +22,11 @@ internal static class TechnicalTrendSelection
             fitting.Length, validation.Length, validationDates, fittingSupport, validationSupport,
             fitting.Select(index => rows[index].LabelEndAt).Max(), validationStart,
             validation.Select(index => rows[index].LabelEndAt).Max(), []);
-        if (validationDates < options.MinimumValidationDates
-            || fittingSupport.Any(count => count < protocol.MinimumClassSupport)
-            || validationSupport.Any(count => count < protocol.MinimumClassSupport))
+        var supported = protocol.Support is null
+            ? fittingSupport.All(count => count >= protocol.MinimumClassSupport) && validationSupport.All(count => count >= protocol.MinimumClassSupport)
+            : protocol.Support.Accepts(fitting.Select(index => rows[index]).ToArray(), protocol, "Fitting")
+                && protocol.Support.Accepts(validation.Select(index => rows[index]).ToArray(), protocol, "Selection");
+        if (validationDates < options.MinimumValidationDates || !supported)
         {
             return decision;
         }
@@ -65,3 +67,4 @@ internal static class TechnicalTrendSelection
         };
     }
 }
+

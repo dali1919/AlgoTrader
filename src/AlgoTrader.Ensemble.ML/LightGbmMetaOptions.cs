@@ -1,10 +1,13 @@
+using System.Text.Json.Serialization;
+
 namespace AlgoTrader.Ensemble.ML;
 
 public sealed record LightGbmMetaOptions(MetaContextDefinition[]? Context = null, int NumberOfIterations = 80,
     int NumberOfLeaves = 7, int MinimumExampleCountPerLeaf = 10, double LearningRate = .03,
     LearnedEnsembleOptions? Partition = null, MetaTargetDefinition? TechnicalTarget = null,
     MetaTargetDefinition? FundamentalTarget = null, MetaTargetDefinition? OutputTarget = null,
-    MetaCategoryDefinition[]? Categories = null, string ContextKnowledgeMode = "StrictObservedAsOf")
+    MetaCategoryDefinition[]? Categories = null, string ContextKnowledgeMode = "StrictObservedAsOf", [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] MetaTargetDefinition? MacroTarget = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? MacroKnowledgeMode = null)
 {
     public MetaContextDefinition[] ContextFeatures => Context ?? [];
     public MetaCategoryDefinition[] CategoryFeatures => Categories ?? [];
@@ -17,6 +20,11 @@ public sealed record LightGbmMetaOptions(MetaContextDefinition[]? Context = null
         {
             throw new ArgumentException("An explicit supported context knowledge policy is required.");
         }
+        if (MacroKnowledgeMode is not (null or "StrictObservedAsOf" or "HistoricalReconstruction") || MacroTarget is null && MacroKnowledgeMode is not null)
+        {
+            throw new ArgumentException("Macro knowledge policy requires a declared third expert.");
+        }
+        MacroTarget?.Validate();
         TechnicalTarget?.Validate();
         FundamentalTarget?.Validate();
         OutputTarget?.Validate();

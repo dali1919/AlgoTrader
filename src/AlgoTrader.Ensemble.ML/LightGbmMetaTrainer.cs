@@ -1,7 +1,7 @@
 using AlgoTrader.MachineLearning;
-using Microsoft.ML;
 using Microsoft.ML.Trainers.LightGbm;
 using Microsoft.ML.Transforms;
+using Microsoft.ML;
 
 namespace AlgoTrader.Ensemble.ML;
 
@@ -19,6 +19,10 @@ public sealed class LightGbmMetaTrainer
             || rows.GroupBy(row => (row.Input.Technical.Symbol, row.Input.Technical.DecisionAt)).Any(group => group.Count() > 1))
         {
             throw new ArgumentException("Unique mature OOF development observations strictly before the test are required.");
+        }
+        if (options.MacroTarget is not null && rows.Any(row => row.Input.Macro is null))
+        {
+            throw new ArgumentException("A configured third expert requires genuine OOF macro observations for every training row.");
         }
         var first = rows[0].Input.Technical;
         var outputTarget = options.OutputTarget ?? MetaTargetDefinition.From(first);

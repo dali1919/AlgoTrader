@@ -14,7 +14,10 @@ public sealed class FundamentalTrainer : IFundamentalTrainer
     {
         ArgumentNullException.ThrowIfNull(options);
         options.Validate();
-        options = options with { ClassOrder = options.ClassOrder.ToArray() };
+        options = options with
+        {
+            ClassOrder = options.ClassOrder.ToArray()
+        };
         ValidateRows(training, options);
         ValidateRows(calibration, options);
         var schema = training[0].Features;
@@ -34,14 +37,21 @@ public sealed class FundamentalTrainer : IFundamentalTrainer
         var context = new MLContext(options.Seed);
         var definition = SchemaDefinition.Create(typeof(FundamentalMlInput));
         definition[nameof(FundamentalMlInput.Features)].ColumnType = new VectorDataViewType(NumberDataViewType.Single, schema.Values.Length * 3);
-        FundamentalMlInput Input(FundamentalTrainingRow row) => new() { Features = preprocessor.Transform(row.Features), Label = (uint)row.Class };
+        FundamentalMlInput Input(FundamentalTrainingRow row) => new()
+        {
+            Features = preprocessor.Transform(row.Features),
+            Label = (uint)row.Class
+        };
         var data = context.Data.LoadFromEnumerable(training.Select(Input), definition);
         var estimator = context.Transforms.Conversion.MapValueToKey(nameof(FundamentalMlInput.Label),
                 keyOrdinality: ValueToKeyMappingEstimator.KeyOrdinality.ByValue)
             .Append(context.MulticlassClassification.Trainers.SdcaMaximumEntropy(new SdcaMaximumEntropyMulticlassTrainer.Options
             {
-                LabelColumnName = nameof(FundamentalMlInput.Label), FeatureColumnName = nameof(FundamentalMlInput.Features),
-                MaximumNumberOfIterations = options.MaximumIterations, NumberOfThreads = 1, L1Regularization = 0,
+                LabelColumnName = nameof(FundamentalMlInput.Label),
+                FeatureColumnName = nameof(FundamentalMlInput.Features),
+                MaximumNumberOfIterations = options.MaximumIterations,
+                NumberOfThreads = 1,
+                L1Regularization = 0,
                 L2Regularization = (float)options.L2
             }));
         var pipeline = estimator.Fit(data);
@@ -58,9 +68,16 @@ public sealed class FundamentalTrainer : IFundamentalTrainer
             .Select(label => training.Count(row => row.Class == label) / (double)training.Length).ToArray();
         var model = new FundamentalModelArtifact(string.Empty, options, schema.Profile, schema.FeatureNames.ToArray(),
             schema.KnowledgeMode, preprocessor, memory.ToArray(), temperature, training.Max(row => row.LabelAvailableAt),
-            calibration.Max(row => row.LabelAvailableAt), MlContentIdentity.Compute(new { training, calibration }),
+            calibration.Max(row => row.LabelAvailableAt), MlContentIdentity.Compute(new
+            {
+                training,
+                calibration
+            }),
             frequencies, training.Length, calibration.Length);
-        return model with { Id = FundamentalModelArtifact.ComputeId(model) };
+        return model with
+        {
+            Id = FundamentalModelArtifact.ComputeId(model)
+        };
     }
 
     private static void ValidateRows(FundamentalTrainingRow[] rows, FundamentalTrainingOptions options)

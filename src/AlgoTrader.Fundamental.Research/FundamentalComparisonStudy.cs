@@ -29,10 +29,12 @@ public static class FundamentalComparisonStudy
         Directory.CreateDirectory(output);
         await SaveAsync(Path.Combine(output, "plan.json"), new
         {
-            Version = "fundamental-comparison-v2", Request = request,
+            Version = "fundamental-comparison-v2",
+            Request = request,
             MarketHash = Convert.ToHexString(SHA256.HashData(marketBytes)),
             SourceManifestHash = Convert.ToHexString(SHA256.HashData(manifestBytes)),
-            RegisteredAt = DateTimeOffset.UtcNow, PredictiveValidation = "NotEstablished",
+            RegisteredAt = DateTimeOffset.UtcNow,
+            PredictiveValidation = "NotEstablished",
             ProbabilityComparison = "MatchedPurgedProtocolNotDirectlyComparableToOlderCampaignScores",
             TechnicalTrainingHistory = "AllAvailableRegardlessOfFundamentalWindowWinner",
             MacroAvailability = "MonthlyVintageSnapshotsConservativeNextSourceDay;NotExactReleaseTimestamp",
@@ -92,7 +94,10 @@ public static class FundamentalComparisonStudy
                                 var innerTraining = development.Where(row => row.LabelEndAt < innerStart
                                     && (history == 0 || row.AsOf >= innerStart.AddYears(-history))).ToArray();
                                 var candidate = new FundamentalTrainer().Train(innerTraining.Select(FundamentalRow).ToArray(),
-                                    innerValidation.Select(FundamentalRow).ToArray(), policy with { L2 = l2 }, innerStart, fold.CalibrationStart);
+                                    innerValidation.Select(FundamentalRow).ToArray(), policy with
+                                    {
+                                        L2 = l2
+                                    }, innerStart, fold.CalibrationStart);
                                 // Coefficients never see this validation. Evaluate RAW outputs: its fitted temperature cannot select itself.
                                 var scored = ScoreRawValidation(candidate, innerValidation.Select(FundamentalRow).ToArray());
                                 grid.Add(new(l2, history, "Completed", ProbabilityMetrics.Compute(scored,
@@ -118,13 +123,20 @@ public static class FundamentalComparisonStudy
                     var test = covered.Where(row => row.AsOf >= fold.TestStart && row.AsOf < fold.TestEnd).ToArray();
                     await SaveAsync(Path.Combine(directory, "support.json"), new
                     {
-                        Training = Support(training, horizon), Calibration = Support(calibration, horizon),
-                        WeightSelection = Support(selection, horizon), Test = Support(test, horizon),
+                        Training = Support(training, horizon),
+                        Calibration = Support(calibration, horizon),
+                        WeightSelection = Support(selection, horizon),
+                        Test = Support(test, horizon),
                         EligibleTestRows = all.Count(row => row.AsOf >= fold.TestStart && row.AsOf < fold.TestEnd),
-                        CoveredTestRows = test.Length, ChosenL2 = winner.L2, winner.HistoryYears
+                        CoveredTestRows = test.Length,
+                        ChosenL2 = winner.L2,
+                        winner.HistoryYears
                     }, cancellationToken);
                     var fundamental = new FundamentalTrainer().Train(training.Select(FundamentalRow).ToArray(),
-                        calibration.Select(FundamentalRow).ToArray(), policy with { L2 = winner.L2 }, fold.CalibrationStart, fold.WeightSelectionStart);
+                        calibration.Select(FundamentalRow).ToArray(), policy with
+                        {
+                            L2 = winner.L2
+                        }, fold.CalibrationStart, fold.WeightSelectionStart);
                     // Freeze the technical control independently of the fundamental history search.
                     var technicalTraining = development.Where(row => row.LabelEndAt < fold.CalibrationStart).ToArray();
                     var technical = new TechnicalTrendTrainer().Train(new(technicalTraining, calibration, [], fold.CalibrationStart, fold.WeightSelectionStart),
@@ -141,7 +153,12 @@ public static class FundamentalComparisonStudy
                         var artifactId = await repository.StageAsync(fundamental, DateTimeOffset.UtcNow, cancellationToken);
                         fundamental = await repository.ReadAsync(artifactId, cancellationToken)
                             ?? throw new InvalidDataException("The staged fundamental model could not be reopened.");
-                        await SaveAsync(Path.Combine(directory, "stored-model.json"), new { ArtifactId = artifactId, ModelId = fundamental.Id, Promotion = "NotRequested" }, cancellationToken);
+                        await SaveAsync(Path.Combine(directory, "stored-model.json"), new
+                        {
+                            ArtifactId = artifactId,
+                            ModelId = fundamental.Id,
+                            Promotion = "NotRequested"
+                        }, cancellationToken);
                     }
                     MulticlassEngineSignal TechnicalSignal(TechnicalMlRow row, double[] probabilities) => new("Technical", technical.Id,
                         row.Symbol, horizon.TargetId, horizon.HorizonSessions, horizon.Currency, horizon.ClassNames.ToArray(), row.AsOf,
@@ -172,13 +189,30 @@ public static class FundamentalComparisonStudy
                     var fallbackProbabilities = new TechnicalTrendPredictor().PredictMany(technical, fallback);
                     await SaveAsync(Path.Combine(directory, "technical-fallbacks.json"), fallback.Select((row, index) => new
                     {
-                        row.Symbol, row.AsOf, Mode = "TechnicalOnlyFallback", Probabilities = fallbackProbabilities[index], Reason = "FundamentalCoverage"
+                        row.Symbol,
+                        row.AsOf,
+                        Mode = "TechnicalOnlyFallback",
+                        Probabilities = fallbackProbabilities[index],
+                        Reason = "FundamentalCoverage"
                     }).ToArray(), cancellationToken);
-                    statuses.Add(new { Horizon = horizon.Name, Fold = fold.Id, Status = "Completed", TestRows = test.Length, FallbackRows = fallback.Length });
+                    statuses.Add(new
+                    {
+                        Horizon = horizon.Name,
+                        Fold = fold.Id,
+                        Status = "Completed",
+                        TestRows = test.Length,
+                        FallbackRows = fallback.Length
+                    });
                 }
                 catch (ArgumentException exception)
                 {
-                    statuses.Add(new { Horizon = horizon.Name, Fold = fold.Id, Status = "BlockedBySupportOrQualification", Reason = exception.Message });
+                    statuses.Add(new
+                    {
+                        Horizon = horizon.Name,
+                        Fold = fold.Id,
+                        Status = "BlockedBySupportOrQualification",
+                        Reason = exception.Message
+                    });
                 }
                 await SaveAsync(Path.Combine(output, "status.json"), statuses, cancellationToken);
                 Console.WriteLine($"{horizon.Name}/{fold.Id}: {observations.Count} cumulative paired forecasts");
@@ -197,13 +231,22 @@ public static class FundamentalComparisonStudy
             var reference = Metrics(row => row.Reference);
             return new
             {
-                group.Key.Horizon, group.Key.Cohort, Rows = group.Count(), Dates = group.Select(row => row.DecisionAt).Distinct().Count(),
-                Reference = reference, TechnicalRaw = Metrics(row => row.TechnicalRaw), Technical = technical,
-                FundamentalRaw = Metrics(row => row.FundamentalRaw), Fundamental = Metrics(row => row.Fundamental), Combined = combined,
-                RelativeLogLossGain = 1 - combined.LogLoss / technical.LogLoss, RelativeBrierGain = 1 - combined.Brier / technical.Brier,
+                group.Key.Horizon,
+                group.Key.Cohort,
+                Rows = group.Count(),
+                Dates = group.Select(row => row.DecisionAt).Distinct().Count(),
+                Reference = reference,
+                TechnicalRaw = Metrics(row => row.TechnicalRaw),
+                Technical = technical,
+                FundamentalRaw = Metrics(row => row.FundamentalRaw),
+                Fundamental = Metrics(row => row.Fundamental),
+                Combined = combined,
+                RelativeLogLossGain = 1 - combined.LogLoss / technical.LogLoss,
+                RelativeBrierGain = 1 - combined.Brier / technical.Brier,
                 DescriptiveVerdict = combined.LogLoss < technical.LogLoss && combined.Brier < technical.Brier ? "ImprovesBothScores" : "NoConsistentImprovement",
                 BeatsReferenceBothScores = combined.LogLoss < reference.LogLoss && combined.Brier < reference.Brier,
-                PredictiveValidation = "NotEstablished", Confirmation = "RetrospectiveReusedPriceCorpus"
+                PredictiveValidation = "NotEstablished",
+                Confirmation = "RetrospectiveReusedPriceCorpus"
             };
         }).ToArray();
         await SaveAsync(Path.Combine(output, "summary.json"), summaries, cancellationToken);
@@ -215,7 +258,8 @@ public static class FundamentalComparisonStudy
 
     private static object Support(TechnicalMlRow[] rows, TechnicalTrendProtocol protocol) => new
     {
-        Rows = rows.Length, Dates = rows.Select(row => row.AsOf).Distinct().Count(),
+        Rows = rows.Length,
+        Dates = rows.Select(row => row.AsOf).Distinct().Count(),
         ClassCounts = Enumerable.Range(0, protocol.ClassNames.Count).Select(label => rows.Count(row => protocol.Classify(row.ForwardReturn!.Value) == label)).ToArray(),
         KnowledgeThrough = rows.Length == 0 ? (DateTimeOffset?)null : rows.Max(row => row.LabelEndAt)
     };
@@ -283,7 +327,10 @@ public static class FundamentalComparisonStudy
                         cached = new MacroFeatureBuilder().Build("US-MACRO", frame.AsOf, sourceIndex.Read("US-MACRO", frame.AsOf), request.KnowledgeMode, request.MaximumFeatureAgeDays);
                         macroCache.Add(frame.AsOf, cached);
                     }
-                    snapshot = cached with { Symbol = item.Symbol };
+                    snapshot = cached with
+                    {
+                        Symbol = item.Symbol
+                    };
                 }
                 else
                 {
@@ -297,10 +344,17 @@ public static class FundamentalComparisonStudy
                     {
                         throw new ArgumentException("Selected fundamental features must form a declared nonempty schema subset.");
                     }
-                    snapshot = snapshot with { FeatureNames = request.FundamentalFeatures.ToArray(), Values = indices.Select(index => snapshot.Values[index]).ToArray(),
-                        AgesDays = indices.Select(index => snapshot.AgesDays[index]).ToArray() };
+                    snapshot = snapshot with
+                    {
+                        FeatureNames = request.FundamentalFeatures.ToArray(),
+                        Values = indices.Select(index => snapshot.Values[index]).ToArray(),
+                        AgesDays = indices.Select(index => snapshot.AgesDays[index]).ToArray()
+                    };
                 }
-                snapshot = snapshot with { Id = FundamentalFeatureSnapshot.ComputeId(snapshot) };
+                snapshot = snapshot with
+                {
+                    Id = FundamentalFeatureSnapshot.ComputeId(snapshot)
+                };
                 snapshot.Validate();
                 snapshots.Add((item.Symbol, frame.AsOf), snapshot);
             }

@@ -117,8 +117,12 @@ public static class FundamentalSourceParser
                 if (group.Select(fact => fact.Concept).Distinct().Count() == debtComponents.Length)
                 {
                     var first = group.First();
-                    facts.Add(first with { Concept = "Debt", Value = group.Sum(fact => fact.Value),
-                        AvailableFrom = group.Max(fact => fact.AvailableFrom) });
+                    facts.Add(first with
+                    {
+                        Concept = "Debt",
+                        Value = group.Sum(fact => fact.Value),
+                        AvailableFrom = group.Max(fact => fact.AvailableFrom)
+                    });
                 }
             }
         }

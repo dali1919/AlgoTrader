@@ -7,5 +7,8 @@ internal sealed class FundamentalMlInput
     [VectorType]
     public float[] Features { get; set; } = [];
 
-    public uint Label { get; set; }
+    public uint Label
+    {
+        get; set;
+    }
 }

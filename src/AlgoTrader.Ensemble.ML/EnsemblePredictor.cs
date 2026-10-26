@@ -9,7 +9,10 @@ public sealed class EnsemblePredictor
     {
         ArgumentNullException.ThrowIfNull(model);
         ArgumentNullException.ThrowIfNull(technical);
-        if (model.Id != MlContentIdentity.Compute(model with { Id = string.Empty })
+        if (model.Id != MlContentIdentity.Compute(model with
+        {
+            Id = string.Empty
+        })
             || model.SelectionKnowledgeThrough >= technical.DecisionAt || model.TargetId != technical.TargetId
             || !model.ClassOrder.SequenceEqual(technical.ClassOrder))
         {

@@ -10,5 +10,8 @@ public sealed record FundamentalModelArtifact(string Id, FundamentalTrainingOpti
     string DatasetHash, double[] ReferenceProbabilities, int TrainingRows, int CalibrationRows)
 {
     public static string ComputeId(FundamentalModelArtifact model)
-        => MlContentIdentity.Compute(model with { Id = string.Empty });
+        => MlContentIdentity.Compute(model with
+        {
+            Id = string.Empty
+        });
 }

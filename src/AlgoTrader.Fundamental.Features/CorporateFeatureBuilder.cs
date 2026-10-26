@@ -84,6 +84,9 @@ public sealed class CorporateFeatureBuilder
             ["RevenueYoY", "OperatingMargin", "CfoToAssets", "DebtToAssets", "Accruals", "MarginChangeYoY", "NetMargin", "NetIncomeYoY", "AssetsGrowthYoY"],
             values, Enumerable.Repeat(age, values.Length).ToArray(), mode,
             used.Distinct().OrderBy(fact => fact.Concept).ThenBy(fact => fact.PeriodEnd).ThenBy(fact => fact.PeriodStart).ToArray());
-        return snapshot with { Id = FundamentalFeatureSnapshot.ComputeId(snapshot) };
+        return snapshot with
+        {
+            Id = FundamentalFeatureSnapshot.ComputeId(snapshot)
+        };
     }
 }

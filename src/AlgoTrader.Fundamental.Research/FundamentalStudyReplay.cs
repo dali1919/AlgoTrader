@@ -79,7 +79,9 @@ public static class FundamentalStudyReplay
         }
         await File.WriteAllTextAsync(Path.Combine(directory, "replay-verification.json"), JsonSerializer.Serialize(new
         {
-            CheckedRows = checkedRows, MaximumProbabilityError = maximumError, Status = "VerifiedNativeReplay",
+            CheckedRows = checkedRows,
+            MaximumProbabilityError = maximumError,
+            Status = "VerifiedNativeReplay",
             PredictiveValidation = "NotEstablished"
         }, new JsonSerializerOptions { WriteIndented = true }), cancellationToken);
         return checkedRows;

@@ -1,0 +1,119 @@
+{
+  "version": "corporate-medium-external-v1",
+  "frozenBeforeScoring": true,
+  "horizonSessions": 63,
+  "developmentSymbols": [
+    "AAPL",
+    "XOM"
+  ],
+  "issuers": [
+    {
+      "symbol": "AAPL",
+      "cik": "0000320193",
+      "sector": "Technology",
+      "cohort": "Development"
+    },
+    {
+      "symbol": "XOM",
+      "cik": "0000034088",
+      "sector": "Energy",
+      "cohort": "Development"
+    },
+    {
+      "symbol": "MSFT",
+      "cik": "0000789019",
+      "sector": "Technology",
+      "cohort": "External"
+    },
+    {
+      "symbol": "CVX",
+      "cik": "0000093410",
+      "sector": "Energy",
+      "cohort": "External"
+    },
+    {
+      "symbol": "JNJ",
+      "cik": "0000200406",
+      "sector": "HealthCare",
+      "cohort": "External"
+    },
+    {
+      "symbol": "ABBV",
+      "cik": "0001551152",
+      "sector": "HealthCare",
+      "cohort": "External"
+    },
+    {
+      "symbol": "PG",
+      "cik": "0000080424",
+      "sector": "ConsumerStaples",
+      "cohort": "External"
+    },
+    {
+      "symbol": "KO",
+      "cik": "0000021344",
+      "sector": "ConsumerStaples",
+      "cohort": "External"
+    },
+    {
+      "symbol": "CAT",
+      "cik": "0000018230",
+      "sector": "Industrials",
+      "cohort": "External"
+    },
+    {
+      "symbol": "UNP",
+      "cik": "0000100885",
+      "sector": "Industrials",
+      "cohort": "External"
+    },
+    {
+      "symbol": "HD",
+      "cik": "0000354950",
+      "sector": "ConsumerDiscretionary",
+      "cohort": "External"
+    },
+    {
+      "symbol": "LOW",
+      "cik": "0000060667",
+      "sector": "ConsumerDiscretionary",
+      "cohort": "External"
+    },
+    {
+      "symbol": "NEE",
+      "cik": "0000753308",
+      "sector": "Utilities",
+      "cohort": "External"
+    },
+    {
+      "symbol": "DUK",
+      "cik": "0001326160",
+      "sector": "Utilities",
+      "cohort": "External"
+    }
+  ],
+  "priceStart": "2016-01-01",
+  "priceEndExclusive": "2026-10-17",
+  "evaluationCutoff": "2026-10-16T23:59:59+00:00",
+  "selection": "Fixed current large-cap convenience sample; survivorship bias; not a historical investable-universe claim",
+  "excludedSectors": "Financials and real estate require feature semantics review; materials and communications are not represented",
+  "fundamentalFeatures": [
+    "RevenueYoY",
+    "NetMargin",
+    "CfoToAssets",
+    "Accruals",
+    "NetIncomeYoY",
+    "AssetsGrowthYoY"
+  ],
+  "learnedFusion": {
+    "L2": 0.1,
+    "MaximumIterations": 200,
+    "MinimumClassSupport": 10,
+    "MinimumTrainingDates": 60,
+    "MinimumCalibrationRows": 60,
+    "MinimumCalibrationDates": 40,
+    "CalibrationFraction": 0.25,
+    "ProbabilityFloor": 1e-12,
+    "Seed": 1919
+  }
+}

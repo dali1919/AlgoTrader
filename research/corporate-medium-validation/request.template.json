@@ -1,0 +1,233 @@
+{
+  "DatasetVersion": "corporate-medium-external-v1",
+  "PriceSeriesPath": "./research/corporate-medium-validation/data/series.json",
+  "SourceDirectory": "./research/corporate-medium-validation/data/sources",
+  "DevelopmentSymbols": [
+    "AAPL",
+    "XOM"
+  ],
+  "ExternalSymbols": [
+    "MSFT",
+    "CVX",
+    "JNJ",
+    "ABBV",
+    "PG",
+    "KO",
+    "CAT",
+    "UNP",
+    "HD",
+    "LOW",
+    "NEE",
+    "DUK"
+  ],
+  "Horizons": [
+    {
+      "Name": "Medium",
+      "HorizonSessions": 63,
+      "Boundaries": [
+        -0.05,
+        0.05
+      ],
+      "TargetKind": "AbsoluteNetReturn",
+      "BenchmarkSymbol": null,
+      "RoundTripCostBps": 20,
+      "BenchmarkCostBps": 0,
+      "Currency": "USD",
+      "Seed": 1919,
+      "MinimumClassSupport": 25,
+      "Classes": [
+        "Bearish",
+        "Neutral",
+        "Bullish"
+      ],
+      "Features": [
+        "gapSma20",
+        "gapSma50",
+        "gapSma200",
+        "slopeSma50",
+        "rsi14",
+        "macdRelative",
+        "macdHistogramRelative",
+        "atr14Relative",
+        "adx14",
+        "return5",
+        "return20",
+        "return60",
+        "volatility20",
+        "bollingerWidth20",
+        "return1",
+        "return10",
+        "return40",
+        "return120",
+        "gapSma5",
+        "gapSma10",
+        "gapSma100",
+        "slopeSma20",
+        "slopeSma200",
+        "rsi7",
+        "rsi28",
+        "atr7Relative",
+        "atr28Relative",
+        "volatility5",
+        "volatility60",
+        "downsideVolatility20",
+        "bollingerPosition20",
+        "stochasticK14",
+        "gapDonchianHigh20",
+        "gapDonchianLow20",
+        "rangeRelative",
+        "bodyRelative",
+        "upperWickRelative",
+        "lowerWickRelative",
+        "overnightGap",
+        "drawdown60",
+        "gapLow60",
+        "gapHigh120",
+        "gapLow120",
+        "efficiency20",
+        "volumeRatio20",
+        "volumeRatio60",
+        "signedVolume20",
+        "volumeReturnCorrelation20",
+        "qualifiedVolumeAvailable",
+        "closeLocation"
+      ],
+      "Training": {
+        "LightGbmIterations": 80,
+        "NumberOfLeaves": 7,
+        "MinimumExampleCountPerLeaf": 10,
+        "LearningRate": 0.03,
+        "NumberOfThreads": 1,
+        "LogisticIterations": 100,
+        "LogisticL1Regularization": 0,
+        "LogisticL2Regularization": 0.01
+      },
+      "Calibration": {
+        "Enabled": true,
+        "MinimumInverseTemperature": 0,
+        "MaximumInverseTemperature": 10,
+        "SearchIterations": 80,
+        "ProbabilityFloor": 1e-15
+      },
+      "BoundaryRule": "UpperInclusive",
+      "Support": {
+        "MinimumCalibrationRows": 120,
+        "MinimumCalibrationDates": 60,
+        "MinimumFittingRows": 60,
+        "MinimumFittingDates": 40,
+        "MinimumSelectionRows": 60,
+        "MinimumSelectionDates": 40,
+        "MinimumObservedClasses": 2
+      },
+      "Selection": {
+        "Enabled": true,
+        "ValidationFraction": 0.5,
+        "MinimumValidationDates": 40,
+        "MinimumLogLossImprovement": 0,
+        "MinimumBrierImprovement": 0
+      }
+    }
+  ],
+  "Folds": [
+    {
+      "Id": "2023H2",
+      "CalibrationStart": "2020-07-01T00:00:00+00:00",
+      "WeightSelectionStart": "2022-07-01T00:00:00+00:00",
+      "TestStart": "2023-07-01T00:00:00+00:00",
+      "TestEnd": "2024-01-01T00:00:00+00:00"
+    },
+    {
+      "Id": "2024H1",
+      "CalibrationStart": "2021-01-01T00:00:00+00:00",
+      "WeightSelectionStart": "2023-01-01T00:00:00+00:00",
+      "TestStart": "2024-01-01T00:00:00+00:00",
+      "TestEnd": "2024-07-01T00:00:00+00:00"
+    },
+    {
+      "Id": "2024H2",
+      "CalibrationStart": "2021-07-01T00:00:00+00:00",
+      "WeightSelectionStart": "2023-07-01T00:00:00+00:00",
+      "TestStart": "2024-07-01T00:00:00+00:00",
+      "TestEnd": "2025-01-01T00:00:00+00:00"
+    },
+    {
+      "Id": "2025H1",
+      "CalibrationStart": "2022-01-01T00:00:00+00:00",
+      "WeightSelectionStart": "2024-01-01T00:00:00+00:00",
+      "TestStart": "2025-01-01T00:00:00+00:00",
+      "TestEnd": "2025-07-01T00:00:00+00:00"
+    },
+    {
+      "Id": "2025H2",
+      "CalibrationStart": "2022-07-01T00:00:00+00:00",
+      "WeightSelectionStart": "2024-07-01T00:00:00+00:00",
+      "TestStart": "2025-07-01T00:00:00+00:00",
+      "TestEnd": "2026-01-01T00:00:00+00:00"
+    },
+    {
+      "Id": "2026H1",
+      "CalibrationStart": "2023-01-01T00:00:00+00:00",
+      "WeightSelectionStart": "2025-01-01T00:00:00+00:00",
+      "TestStart": "2026-01-01T00:00:00+00:00",
+      "TestEnd": "2026-07-01T00:00:00+00:00"
+    }
+  ],
+  "EvaluationCutoff": "2026-10-16T23:59:59+00:00",
+  "KnowledgeMode": "HistoricalReconstruction",
+  "L2Grid": [
+    0.01,
+    0.1,
+    1
+  ],
+  "HistoryYears": [
+    5,
+    0
+  ],
+  "TechnicalWeights": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "InnerValidationYears": 2,
+  "MinimumClassSupport": 25,
+  "MaximumFeatureAgeDays": 180,
+  "Profile": "Corporate",
+  "FundamentalFeatures": [
+    "RevenueYoY",
+    "NetMargin",
+    "CfoToAssets",
+    "Accruals",
+    "NetIncomeYoY",
+    "AssetsGrowthYoY"
+  ],
+  "MinimumFeatureCoverage": 1,
+  "CorporateCiks": {
+    "AAPL": "0000320193",
+    "XOM": "0000034088",
+    "MSFT": "0000789019",
+    "CVX": "0000093410",
+    "JNJ": "0000200406",
+    "ABBV": "0001551152",
+    "PG": "0000080424",
+    "KO": "0000021344",
+    "CAT": "0000018230",
+    "UNP": "0000100885",
+    "HD": "0000354950",
+    "LOW": "0000060667",
+    "NEE": "0000753308",
+    "DUK": "0001326160"
+  },
+  "LearnedFusion": {
+    "L2": 0.1,
+    "MaximumIterations": 200,
+    "MinimumClassSupport": 10,
+    "MinimumTrainingDates": 60,
+    "MinimumCalibrationRows": 60,
+    "MinimumCalibrationDates": 40,
+    "CalibrationFraction": 0.25,
+    "ProbabilityFloor": 1e-12,
+    "Seed": 1919
+  }
+}

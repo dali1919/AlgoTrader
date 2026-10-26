@@ -249,7 +249,11 @@ public static class FundamentalComparisonStudy
             else
             {
                 var symbol = Path.GetFileName(capture.Path).Split('.')[0];
-                var cik = symbol switch { "AAPL" => "0000320193", "XOM" => "0000034088", _ => throw new ArgumentException("An explicit issuer mapping is required.") };
+                if (!request.DevelopmentSymbols.Concat(request.ExternalSymbols).Contains(symbol, StringComparer.Ordinal))
+                {
+                    continue;
+                }
+                var cik = CorporateIssuerRegistry.Resolve(symbol, request.CorporateCiks);
                 facts.AddRange(FundamentalSourceParser.ParseSec(text, cik, observed, capture.Sha256,
                     symbol == "AAPL" ? ["DebtCurrent", "DebtNoncurrent", "CommercialPaper"] : ["DebtCurrent", "DebtNoncurrent", "ShortTermBorrowings"]));
             }
@@ -283,7 +287,7 @@ public static class FundamentalComparisonStudy
                 }
                 else
                 {
-                    var cik = item.Symbol switch { "AAPL" => "0000320193", "XOM" => "0000034088", _ => throw new ArgumentException("Corporate issuer mapping is required.") };
+                    var cik = CorporateIssuerRegistry.Resolve(item.Symbol, request.CorporateCiks);
                     snapshot = new CorporateFeatureBuilder().Build(item.Symbol, cik, frame.AsOf, sourceIndex.Read(cik, frame.AsOf), request.KnowledgeMode, request.MaximumFeatureAgeDays);
                 }
                 if (request.FundamentalFeatures is not null)

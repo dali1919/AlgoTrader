@@ -1,0 +1,138 @@
+using System.Globalization;
+using System.Text.Json;
+using AlgoTrader.Fundamental.Features;
+
+namespace AlgoTrader.Fundamental.Sources;
+
+public static class FundamentalSourceParser
+{
+    private static readonly IReadOnlyDictionary<string, string[]> Tags = new Dictionary<string, string[]>
+    {
+        ["Revenue"] = ["RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet", "Revenues", "SalesRevenueGoodsNet"],
+        ["OperatingIncome"] = ["OperatingIncomeLoss"],
+        ["NetIncome"] = ["NetIncomeLoss", "ProfitLoss"],
+        ["OperatingCashFlow"] = ["NetCashProvidedByUsedInOperatingActivities"],
+        ["Assets"] = ["Assets"],
+        ["DebtCurrent"] = ["LongTermDebtCurrent"],
+        ["DebtNoncurrent"] = ["LongTermDebtNoncurrent"],
+        ["CommercialPaper"] = ["CommercialPaper"],
+        ["ShortTermBorrowings"] = ["ShortTermBorrowings"]
+    };
+
+    public static FundamentalFactVersion[] ParseAlfred(string csv, string series, DateOnly vintage,
+        DateTimeOffset observedAt, string sourceHash)
+    {
+        var lines = csv.TrimStart('\uFEFF').Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+        if (lines.Length < 2 || lines[0] != $"observation_date,{series}_{vintage:yyyyMMdd}")
+        {
+            throw new ArgumentException("The retained ALFRED response must explicitly match the requested vintage.");
+        }
+        var available = AfterSourceDate(vintage, "America/Chicago");
+        var facts = new List<FundamentalFactVersion>();
+        foreach (var line in lines.Skip(1))
+        {
+            var cells = line.Split(',');
+            if (cells.Length != 2)
+            {
+                throw new ArgumentException("A two-column vintage CSV is required.");
+            }
+            var date = DateOnly.ParseExact(cells[0], "yyyy-MM-dd", CultureInfo.InvariantCulture);
+            if (cells[1] is "." or "")
+            {
+                continue;
+            }
+            var value = double.Parse(cells[1], CultureInfo.InvariantCulture);
+            if (!double.IsFinite(value) || date > vintage)
+            {
+                throw new ArgumentException("Finite observations no later than the requested vintage are required.");
+            }
+            facts.Add(new("US-MACRO", series, "native-level", null, date, value, available, observedAt,
+                $"{series}:{vintage:yyyy-MM-dd}:{date:yyyy-MM-dd}", sourceHash));
+        }
+        return facts.ToArray();
+    }
+
+    public static FundamentalFactVersion[] ParseSec(string json, string cik, DateTimeOffset observedAt,
+        string sourceHash, string[]? debtComponents = null)
+    {
+        using var document = JsonDocument.Parse(json);
+        var root = document.RootElement;
+        if (cik.Length != 10 || cik.Any(character => !char.IsAsciiDigit(character))
+            || root.GetProperty("cik").GetInt64().ToString("D10", CultureInfo.InvariantCulture) != cik)
+        {
+            throw new ArgumentException("SEC facts must match the stable issuer CIK.");
+        }
+        var taxonomy = root.GetProperty("facts").GetProperty("us-gaap");
+        var facts = new List<FundamentalFactVersion>();
+        foreach (var mapping in Tags)
+        {
+            var candidates = new List<(int Rank, FundamentalFactVersion Fact)>();
+            for (var rank = 0; rank < mapping.Value.Length; rank++)
+            {
+                if (!taxonomy.TryGetProperty(mapping.Value[rank], out var concept)
+                    || !concept.GetProperty("units").TryGetProperty("USD", out var units))
+                {
+                    continue;
+                }
+                foreach (var row in units.EnumerateArray())
+                {
+                    if (row.GetProperty("form").GetString() is not ("10-K" or "10-Q" or "10-K/A" or "10-Q/A"))
+                    {
+                        continue;
+                    }
+                    var start = row.TryGetProperty("start", out var from) ? DateOnly.Parse(from.GetString()!, CultureInfo.InvariantCulture) : (DateOnly?)null;
+                    var end = DateOnly.Parse(row.GetProperty("end").GetString()!, CultureInfo.InvariantCulture);
+                    var filed = DateOnly.Parse(row.GetProperty("filed").GetString()!, CultureInfo.InvariantCulture);
+                    var accession = row.GetProperty("accn").GetString() ?? throw new ArgumentException("Missing accession.");
+                    var value = row.GetProperty("val").GetDouble();
+                    if (!double.IsFinite(value) || start > end || end > filed)
+                    {
+                        throw new ArgumentException("Invalid SEC fact period or value.");
+                    }
+                    candidates.Add((rank, new(cik, mapping.Key, "USD", start, end, value,
+                        AfterSourceDate(filed, "America/New_York"), observedAt, accession, sourceHash)));
+                }
+            }
+            foreach (var group in candidates.GroupBy(item => (item.Fact.PeriodStart, item.Fact.PeriodEnd, item.Fact.Version)))
+            {
+                var priority = group.Min(item => item.Rank);
+                var selected = group.Where(item => item.Rank == priority).Select(item => item.Fact).Distinct().ToArray();
+                if (selected.Length != 1)
+                {
+                    throw new ArgumentException("Ambiguous same-accession SEC fact; mapping review is required.");
+                }
+                facts.Add(selected[0]);
+            }
+        }
+        if (debtComponents is not null)
+        {
+            if (debtComponents.Length == 0 || debtComponents.Distinct().Count() != debtComponents.Length
+                || debtComponents.Any(component => !Tags.ContainsKey(component)))
+            {
+                throw new ArgumentException("Distinct explicitly mapped debt components are required.");
+            }
+            foreach (var group in facts.Where(fact => fact.PeriodStart is null && debtComponents.Contains(fact.Concept))
+                .GroupBy(fact => (fact.PeriodEnd, fact.Version)).ToArray())
+            {
+                if (group.Select(fact => fact.Concept).Distinct().Count() == debtComponents.Length)
+                {
+                    var first = group.First();
+                    facts.Add(first with
+                    {
+                        Concept = "Debt",
+                        Value = group.Sum(fact => fact.Value),
+                        AvailableFrom = group.Max(fact => fact.AvailableFrom)
+                    });
+                }
+            }
+        }
+        return facts.OrderBy(fact => fact.Concept).ThenBy(fact => fact.PeriodEnd)
+            .ThenBy(fact => fact.PeriodStart).ThenBy(fact => fact.AvailableFrom).ToArray();
+    }
+
+    private static DateTimeOffset AfterSourceDate(DateOnly date, string timeZone)
+    {
+        var midnight = DateTime.SpecifyKind(date.AddDays(1).ToDateTime(TimeOnly.MinValue), DateTimeKind.Unspecified);
+        return new DateTimeOffset(TimeZoneInfo.ConvertTimeToUtc(midnight, TimeZoneInfo.FindSystemTimeZoneById(timeZone)));
+    }
+}

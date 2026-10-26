@@ -1,0 +1,107 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using AlgoTrader.Ensemble.ML;
+using AlgoTrader.Fundamental.Features;
+using AlgoTrader.Fundamental.Research;
+using AlgoTrader.Technical.ML;
+using NUnit.Framework;
+
+namespace AlgoTrader.Fundamental.ML.Tests;
+
+[TestFixture]
+public sealed class FundamentalCampaignTests
+{
+    [Test]
+    public async Task RunAsync_RetainedCorporateInputs_TrainsArchivesReplaysAndRejectsTampering()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "fundamental-campaign-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(Path.Combine(root, "sources", "sec"));
+        try
+        {
+            var sourceDirectory = Path.Combine(root, "sources");
+            var captures = new List<object>();
+            foreach (var (symbol, cik) in new[] { ("AAPL", 320193), ("XOM", 34088) })
+            {
+                var concepts = new Dictionary<string, object>();
+                foreach (var concept in new[] { "Revenues", "NetIncomeLoss", "OperatingIncomeLoss", "NetCashProvidedByUsedInOperatingActivities", "Assets" })
+                {
+                    var facts = Enumerable.Range(2010, 13).Select(year =>
+                    {
+                        var assets = concept == "Assets";
+                        var scale = concept switch
+                        {
+                            "Assets" => 5.0,
+                            "NetIncomeLoss" => 0.14,
+                            "OperatingIncomeLoss" => 0.2,
+                            "NetCashProvidedByUsedInOperatingActivities" => 0.18,
+                            _ => 1.0
+                        };
+                        var fact = new Dictionary<string, object>
+                        {
+                            ["end"] = $"{year}-12-31", ["val"] = (1000 + (year - 2010) * 90) * scale,
+                            ["filed"] = $"{year + 1}-02-15", ["form"] = "10-K", ["accn"] = $"{cik}-{year}"
+                        };
+                        if (!assets)
+                        {
+                            fact["start"] = $"{year}-01-01";
+                        }
+                        return fact;
+                    }).ToArray();
+                    concepts[concept] = new { units = new Dictionary<string, object> { ["USD"] = facts } };
+                }
+                var bytes = JsonSerializer.SerializeToUtf8Bytes(new { cik, facts = new Dictionary<string, object> { ["us-gaap"] = concepts } });
+                var relative = $"sec/{symbol}.companyfacts.json";
+                await File.WriteAllBytesAsync(Path.Combine(sourceDirectory, relative), bytes);
+                captures.Add(new { Path = relative, Sha256 = Convert.ToHexString(SHA256.HashData(bytes)), ObservedAt = "2026-10-26T00:00:00Z", Status = "Captured" });
+            }
+            await File.WriteAllTextAsync(Path.Combine(sourceDirectory, "manifest.json"), JsonSerializer.Serialize(captures));
+            var bars = new List<TechnicalMlBar>();
+            for (var date = new DateOnly(2012, 1, 1); date < new DateOnly(2023, 7, 1); date = date.AddDays(1))
+            {
+                if (date.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday)
+                {
+                    continue;
+                }
+                var price = 100 + 8 * Math.Sin(bars.Count * 0.2) + bars.Count * 0.01;
+                bars.Add(new(date, new DateTimeOffset(date.ToDateTime(new TimeOnly(21)), TimeSpan.Zero), price, price + 1, price - 1, price));
+            }
+            var marketPath = Path.Combine(root, "series.json");
+            await File.WriteAllTextAsync(marketPath, JsonSerializer.Serialize(new[]
+            {
+                new TechnicalMlSeries("AAPL", "SplitAdjustedOHLCNoDividends", bars.ToArray()),
+                new TechnicalMlSeries("XOM", "SplitAdjustedOHLCNoDividends", bars.ToArray())
+            }));
+            var protocol = new TechnicalTrendProtocol("Short", 5, [-0.015, 0.015], MinimumClassSupport: 3,
+                Classes: ["Down", "Stable", "Up"], Features: ["return5", "rsi14"],
+                Training: new TechnicalTrendTrainingOptions(LogisticIterations: 30),
+                Support: new TechnicalTrendSupportOptions(20, 10, 20, 10, 20, 10));
+            var request = new FundamentalStudyRequest("synthetic-campaign-fixture", marketPath, sourceDirectory, "Corporate",
+                ["AAPL"], ["XOM"], [protocol],
+                [new("fixture", At(2018), At(2021), At(2023).AddDays(46), At(2023).AddMonths(3))], At(2023).AddMonths(6),
+                FundamentalFeatures: ["RevenueYoY", "NetMargin", "CfoToAssets", "Accruals", "NetIncomeYoY", "AssetsGrowthYoY"],
+                L2Grid: [0.1], HistoryYears: [0], MinimumClassSupport: 3, MinimumCalibrationRows: 20,
+                MinimumCalibrationDates: 10, MinimumWeightRows: 20, MinimumWeightDates: 10, MaximumFeatureAgeDays: 180,
+                MinimumFeatureCoverage: 1, LearnedFusion: new LearnedEnsembleOptions(MinimumClassSupport: 3,
+                    MinimumTrainingDates: 20, MinimumCalibrationRows: 20, MinimumCalibrationDates: 10));
+            var output = Path.Combine(root, "study");
+
+            await FundamentalComparisonStudy.RunAsync(request, output);
+            var checkedRows = await FundamentalStudyReplay.VerifyAsync(output, marketPath);
+            using var predictions = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(output, "learned-fusion", "observations.json")));
+
+            Assert.That(checkedRows, Is.GreaterThan(0));
+            Assert.That(predictions.RootElement.GetArrayLength(), Is.EqualTo(checkedRows));
+            Assert.That(predictions.RootElement.EnumerateArray().All(row => row.GetProperty("Mode").GetString() == "LearnedFusion"), Is.True);
+            Assert.That(File.Exists(Path.Combine(output, "learned-fusion", "Short-fixture", "coefficients.json")), Is.True);
+            Assert.ThrowsAsync<IOException>(() => FundamentalComparisonStudy.RunAsync(request, output));
+            await File.AppendAllTextAsync(Path.Combine(sourceDirectory, "sec", "AAPL.companyfacts.json"), " ");
+            Assert.ThrowsAsync<InvalidDataException>(() => FundamentalComparisonStudy.RunAsync(request, Path.Combine(root, "tampered")));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    private static DateTimeOffset At(int year) => new(year, 1, 1, 0, 0, 0, TimeSpan.Zero);
+}

@@ -1,0 +1,383 @@
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using AlgoTrader.Ensemble.ML;
+using AlgoTrader.Fundamental.Features;
+using AlgoTrader.Fundamental.ML;
+using AlgoTrader.Fundamental.Sources;
+using AlgoTrader.MachineLearning;
+using AlgoTrader.Technical.ML;
+
+namespace AlgoTrader.Fundamental.Research;
+
+public static class FundamentalComparisonStudy
+{
+    private static readonly JsonSerializerOptions Json = CreateJson();
+
+    public static async Task RunAsync(FundamentalStudyRequest request, string output, CancellationToken cancellationToken = default,
+        Func<string, IMlResearchStore>? storeFactory = null)
+    {
+        request.Validate();
+        if (Directory.Exists(output))
+        {
+            throw new IOException("A new output directory is required; existing evidence cannot be overwritten.");
+        }
+        var marketBytes = await File.ReadAllBytesAsync(request.PriceSeriesPath, cancellationToken);
+        var manifestPath = Path.Combine(request.SourceDirectory, "manifest.json");
+        var manifestBytes = await File.ReadAllBytesAsync(manifestPath, cancellationToken);
+        Directory.CreateDirectory(output);
+        await SaveAsync(Path.Combine(output, "plan.json"), new
+        {
+            Version = "fundamental-comparison-v2",
+            Request = request,
+            MarketHash = Convert.ToHexString(SHA256.HashData(marketBytes)),
+            SourceManifestHash = Convert.ToHexString(SHA256.HashData(manifestBytes)),
+            RegisteredAt = DateTimeOffset.UtcNow,
+            PredictiveValidation = "NotEstablished",
+            ProbabilityComparison = "MatchedPurgedProtocolNotDirectlyComparableToOlderCampaignScores",
+            TechnicalTrainingHistory = "AllAvailableRegardlessOfFundamentalWindowWinner",
+            MacroAvailability = "MonthlyVintageSnapshotsConservativeNextSourceDay;NotExactReleaseTimestamp",
+            EconomicSimulation = "NotImplementedInThisCampaign"
+        }, cancellationToken);
+        var symbols = request.DevelopmentSymbols.Concat(request.ExternalSymbols).ToHashSet(StringComparer.Ordinal);
+        var series = JsonSerializer.Deserialize<TechnicalMlSeries[]>(marketBytes, Json)
+            ?? throw new InvalidDataException("Qualified market series are required.");
+        series = series.Where(item => symbols.Contains(item.Symbol)).Select(item => item with
+        {
+            Bars = item.Bars.Where(bar => bar.AvailableAt <= request.EvaluationCutoff).ToArray()
+        }).ToArray();
+        if (series.Length != symbols.Count || series.Select(item => item.Symbol).Distinct().Count() != symbols.Count)
+        {
+            throw new ArgumentException("Every declared instrument requires exactly one qualified price series.");
+        }
+        var facts = await LoadFactsAsync(request, manifestBytes, cancellationToken);
+        await SaveAsync(Path.Combine(output, "source-facts.json"), facts, cancellationToken);
+        var snapshots = BuildSnapshots(request, series, facts);
+        await SaveAsync(Path.Combine(output, "feature-snapshots.json"), snapshots.Values.ToArray(), cancellationToken);
+        var observations = new List<FundamentalStudyObservation>();
+        var statuses = new List<object>();
+        foreach (var horizon in request.Horizons)
+        {
+            if (horizon.TargetKind != "AbsoluteNetReturn")
+            {
+                throw new ArgumentException("This study requires the declared absolute-return baseline; relative targets need an explicit benchmark dataset.");
+            }
+            var all = series.SelectMany(item => TechnicalMlDataset.Build(item, horizon.ReturnProtocol))
+                .Where(row => row.LabelEndAt <= request.EvaluationCutoff && row.ForwardReturn.HasValue)
+                .OrderBy(row => row.AsOf).ThenBy(row => row.Symbol, StringComparer.Ordinal).ToArray();
+            var covered = all.Where(row => snapshots.TryGetValue((row.Symbol, row.AsOf), out var snapshot)
+                && snapshot.Values.Count(value => value.HasValue) >= snapshot.Values.Length * (request.Profile == "Macro" ? 1 : request.MinimumFeatureCoverage)).ToArray();
+            var development = covered.Where(row => request.DevelopmentSymbols.Contains(row.Symbol)).ToArray();
+            foreach (var fold in request.Folds.OrderBy(item => item.TestStart))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                var directory = Path.Combine(output, horizon.Name + "-" + fold.Id);
+                Directory.CreateDirectory(directory);
+                try
+                {
+                    var policy = new FundamentalTrainingOptions(horizon.TargetId, horizon.HorizonSessions, horizon.Currency,
+                        horizon.ClassNames.ToArray(), MinimumClassSupport: request.MinimumClassSupport,
+                        MinimumCalibrationRows: request.MinimumCalibrationRows, MinimumCalibrationDates: request.MinimumCalibrationDates,
+                        Seed: horizon.Seed, MinimumCoverage: request.Profile == "Macro" ? 1 : request.MinimumFeatureCoverage);
+                    FundamentalTrainingRow FundamentalRow(TechnicalMlRow row) => new(snapshots[(row.Symbol, row.AsOf)],
+                        row.LabelEndAt!.Value, horizon.Classify(row.ForwardReturn!.Value));
+                    var innerStart = fold.CalibrationStart.AddYears(-request.InnerValidationYears);
+                    var innerValidation = development.Where(row => row.AsOf >= innerStart && row.LabelEndAt < fold.CalibrationStart).ToArray();
+                    var grid = new List<FundamentalGridCandidate>();
+                    foreach (var history in request.HistoryYears ?? [5, 0])
+                    {
+                        foreach (var l2 in request.L2Grid ?? [0.01, 0.1, 1])
+                        {
+                            try
+                            {
+                                var innerTraining = development.Where(row => row.LabelEndAt < innerStart
+                                    && (history == 0 || row.AsOf >= innerStart.AddYears(-history))).ToArray();
+                                var candidate = new FundamentalTrainer().Train(innerTraining.Select(FundamentalRow).ToArray(),
+                                    innerValidation.Select(FundamentalRow).ToArray(), policy with
+                                    {
+                                        L2 = l2
+                                    }, innerStart, fold.CalibrationStart);
+                                // Coefficients never see this validation. Evaluate RAW outputs: its fitted temperature cannot select itself.
+                                var scored = ScoreRawValidation(candidate, innerValidation.Select(FundamentalRow).ToArray());
+                                grid.Add(new(l2, history, "Completed", ProbabilityMetrics.Compute(scored,
+                                    innerValidation.Select(row => horizon.Classify(row.ForwardReturn!.Value)).ToArray()), null));
+                            }
+                            catch (ArgumentException exception)
+                            {
+                                grid.Add(new(l2, history, "InsufficientSupport", null, exception.Message));
+                            }
+                        }
+                    }
+                    await SaveAsync(Path.Combine(directory, "grid.json"), grid, cancellationToken);
+                    var winner = grid.Where(item => item.Metrics is not null).OrderBy(item => item.Metrics!.LogLoss)
+                        .ThenBy(item => item.Metrics!.Brier).ThenBy(item => item.HistoryYears).ThenBy(item => item.L2).FirstOrDefault();
+                    if (winner is null)
+                    {
+                        throw new ArgumentException("No frozen fundamental candidate has sufficient purged inner support.");
+                    }
+                    var training = development.Where(row => row.LabelEndAt < fold.CalibrationStart
+                        && (winner.HistoryYears == 0 || row.AsOf >= fold.CalibrationStart.AddYears(-winner.HistoryYears))).ToArray();
+                    var calibration = development.Where(row => row.AsOf >= fold.CalibrationStart && row.LabelEndAt < fold.WeightSelectionStart).ToArray();
+                    var selection = development.Where(row => row.AsOf >= fold.WeightSelectionStart && row.LabelEndAt < fold.TestStart).ToArray();
+                    var test = covered.Where(row => row.AsOf >= fold.TestStart && row.AsOf < fold.TestEnd).ToArray();
+                    await SaveAsync(Path.Combine(directory, "support.json"), new
+                    {
+                        Training = Support(training, horizon),
+                        Calibration = Support(calibration, horizon),
+                        WeightSelection = Support(selection, horizon),
+                        Test = Support(test, horizon),
+                        EligibleTestRows = all.Count(row => row.AsOf >= fold.TestStart && row.AsOf < fold.TestEnd),
+                        CoveredTestRows = test.Length,
+                        ChosenL2 = winner.L2,
+                        winner.HistoryYears
+                    }, cancellationToken);
+                    var fundamental = new FundamentalTrainer().Train(training.Select(FundamentalRow).ToArray(),
+                        calibration.Select(FundamentalRow).ToArray(), policy with
+                        {
+                            L2 = winner.L2
+                        }, fold.CalibrationStart, fold.WeightSelectionStart);
+                    // Freeze the technical control independently of the fundamental history search.
+                    var technicalTraining = development.Where(row => row.LabelEndAt < fold.CalibrationStart).ToArray();
+                    var technical = new TechnicalTrendTrainer().Train(new(technicalTraining, calibration, [], fold.CalibrationStart, fold.WeightSelectionStart),
+                        horizon, TechnicalMlAlgorithm.LogisticRegression, request.DatasetVersion);
+                    await SaveAsync(Path.Combine(directory, "fundamental.model.json"), fundamental, cancellationToken);
+                    await SaveAsync(Path.Combine(directory, "technical.model.json"), technical, cancellationToken);
+                    fundamental = JsonSerializer.Deserialize<FundamentalModelArtifact>(await File.ReadAllTextAsync(Path.Combine(directory, "fundamental.model.json"), cancellationToken), Json)!;
+                    technical = JsonSerializer.Deserialize<TechnicalTrendModel>(await File.ReadAllTextAsync(Path.Combine(directory, "technical.model.json"), cancellationToken), Json)!;
+                    if (storeFactory is not null)
+                    {
+                        var store = storeFactory(horizon.TargetId);
+                        await store.InitializeAsync(cancellationToken);
+                        var repository = new FundamentalModelRepository(store);
+                        var artifactId = await repository.StageAsync(fundamental, DateTimeOffset.UtcNow, cancellationToken);
+                        fundamental = await repository.ReadAsync(artifactId, cancellationToken)
+                            ?? throw new InvalidDataException("The staged fundamental model could not be reopened.");
+                        await SaveAsync(Path.Combine(directory, "stored-model.json"), new
+                        {
+                            ArtifactId = artifactId,
+                            ModelId = fundamental.Id,
+                            Promotion = "NotRequested"
+                        }, cancellationToken);
+                    }
+                    MulticlassEngineSignal TechnicalSignal(TechnicalMlRow row, double[] probabilities) => new("Technical", technical.Id,
+                        row.Symbol, horizon.TargetId, horizon.HorizonSessions, horizon.Currency, horizon.ClassNames.ToArray(), row.AsOf,
+                        technical.CalibrationKnowledgeThrough, probabilities);
+                    var technicalSelection = new TechnicalTrendPredictor().PredictVariants(technical, selection);
+                    var fundamentalSelection = new FundamentalPredictor().PredictMany(fundamental, selection.Select(row => snapshots[(row.Symbol, row.AsOf)]).ToArray());
+                    var selectionRows = selection.Select((row, index) => new EnsembleValidationRow(TechnicalSignal(row, technicalSelection[index].Selected),
+                        fundamentalSelection[index].Signal, row.LabelEndAt!.Value, horizon.Classify(row.ForwardReturn!.Value))).ToArray();
+                    var weights = EnsembleWeightSelection.Select(selectionRows, request.TechnicalWeights ?? [0, 0.25, 0.5, 0.75, 1],
+                        fold.TestStart, request.MinimumWeightRows, request.MinimumWeightDates);
+                    await SaveAsync(Path.Combine(directory, "ensemble.model.json"), weights, cancellationToken);
+                    await SaveAsync(Path.Combine(directory, "weight-selection.json"), selectionRows, cancellationToken);
+                    var technicalTest = new TechnicalTrendPredictor().PredictVariants(technical, test);
+                    var fundamentalTest = new FundamentalPredictor().PredictMany(fundamental, test.Select(row => snapshots[(row.Symbol, row.AsOf)]).ToArray());
+                    for (var index = 0; index < test.Length; index++)
+                    {
+                        var row = test[index];
+                        var combined = new EnsemblePredictor().Predict(weights, TechnicalSignal(row, technicalTest[index].Selected), fundamentalTest[index].Signal);
+                        observations.Add(new(row.Symbol, row.AsOf, row.LabelEndAt!.Value, fold.Id,
+                            request.DevelopmentSymbols.Contains(row.Symbol) ? "Development" : "ExternalAsset", horizon.Name, horizon.TargetId,
+                            horizon.Classify(row.ForwardReturn!.Value), technical.AssetTrainingFrequencies.GetValueOrDefault(row.Symbol) ?? technical.TrainingFrequencies,
+                            technicalTest[index].Raw, technicalTest[index].Selected, fundamentalTest[index].RawProbabilities, fundamentalTest[index].Signal.Probabilities,
+                            combined.Probabilities, weights.TechnicalWeight, technical.Id, fundamental.Id, snapshots[(row.Symbol, row.AsOf)].Id, combined.Mode));
+                    }
+                    // Operational coverage: excluded fundamental rows retain explicit technical-only service.
+                    var coveredKeys = test.Select(row => (row.Symbol, row.AsOf)).ToHashSet();
+                    var fallback = all.Where(row => row.AsOf >= fold.TestStart && row.AsOf < fold.TestEnd && !coveredKeys.Contains((row.Symbol, row.AsOf))).ToArray();
+                    var fallbackProbabilities = new TechnicalTrendPredictor().PredictMany(technical, fallback);
+                    await SaveAsync(Path.Combine(directory, "technical-fallbacks.json"), fallback.Select((row, index) => new
+                    {
+                        row.Symbol,
+                        row.AsOf,
+                        Mode = "TechnicalOnlyFallback",
+                        Probabilities = fallbackProbabilities[index],
+                        Reason = "FundamentalCoverage"
+                    }).ToArray(), cancellationToken);
+                    statuses.Add(new
+                    {
+                        Horizon = horizon.Name,
+                        Fold = fold.Id,
+                        Status = "Completed",
+                        TestRows = test.Length,
+                        FallbackRows = fallback.Length
+                    });
+                }
+                catch (ArgumentException exception)
+                {
+                    statuses.Add(new
+                    {
+                        Horizon = horizon.Name,
+                        Fold = fold.Id,
+                        Status = "BlockedBySupportOrQualification",
+                        Reason = exception.Message
+                    });
+                }
+                await SaveAsync(Path.Combine(output, "status.json"), statuses, cancellationToken);
+                Console.WriteLine($"{horizon.Name}/{fold.Id}: {observations.Count} cumulative paired forecasts");
+            }
+        }
+        await SaveAsync(Path.Combine(output, "observations.json"), observations, cancellationToken);
+        var summaries = observations.GroupBy(row => (row.Horizon, row.Cohort)).Select(group =>
+        {
+            ProbabilityMetrics Metrics(Func<FundamentalStudyObservation, double[]> probabilities)
+            {
+                var dates = group.GroupBy(row => row.DecisionAt).Select(date => ProbabilityMetrics.Compute(date.Select(probabilities).ToArray(), date.Select(row => row.Class).ToArray())).ToArray();
+                return new(group.Count(), dates.Average(date => date.LogLoss), dates.Average(date => date.Brier), dates.Average(date => date.Accuracy));
+            }
+            var technical = Metrics(row => row.Technical);
+            var combined = Metrics(row => row.Combined);
+            var reference = Metrics(row => row.Reference);
+            return new
+            {
+                group.Key.Horizon,
+                group.Key.Cohort,
+                Rows = group.Count(),
+                Dates = group.Select(row => row.DecisionAt).Distinct().Count(),
+                Reference = reference,
+                TechnicalRaw = Metrics(row => row.TechnicalRaw),
+                Technical = technical,
+                FundamentalRaw = Metrics(row => row.FundamentalRaw),
+                Fundamental = Metrics(row => row.Fundamental),
+                Combined = combined,
+                RelativeLogLossGain = 1 - combined.LogLoss / technical.LogLoss,
+                RelativeBrierGain = 1 - combined.Brier / technical.Brier,
+                DescriptiveVerdict = combined.LogLoss < technical.LogLoss && combined.Brier < technical.Brier ? "ImprovesBothScores" : "NoConsistentImprovement",
+                BeatsReferenceBothScores = combined.LogLoss < reference.LogLoss && combined.Brier < reference.Brier,
+                PredictiveValidation = "NotEstablished",
+                Confirmation = "RetrospectiveReusedPriceCorpus"
+            };
+        }).ToArray();
+        await SaveAsync(Path.Combine(output, "summary.json"), summaries, cancellationToken);
+        if (request.LearnedFusion is not null)
+        {
+            await LearnedFusionStudy.RunAsync(output, request.LearnedFusion, Path.Combine(output, "learned-fusion"), cancellationToken);
+        }
+    }
+
+    private static object Support(TechnicalMlRow[] rows, TechnicalTrendProtocol protocol) => new
+    {
+        Rows = rows.Length,
+        Dates = rows.Select(row => row.AsOf).Distinct().Count(),
+        ClassCounts = Enumerable.Range(0, protocol.ClassNames.Count).Select(label => rows.Count(row => protocol.Classify(row.ForwardReturn!.Value) == label)).ToArray(),
+        KnowledgeThrough = rows.Length == 0 ? (DateTimeOffset?)null : rows.Max(row => row.LabelEndAt)
+    };
+
+    private static double[][] ScoreRawValidation(FundamentalModelArtifact model, FundamentalTrainingRow[] validation)
+        => FundamentalValidationScoring.ScoreRaw(model, validation);
+
+    private static async Task<FundamentalFactVersion[]> LoadFactsAsync(FundamentalStudyRequest request, byte[] manifestBytes, CancellationToken cancellationToken)
+    {
+        var manifest = JsonSerializer.Deserialize<FundamentalSourceCapture[]>(manifestBytes, Json)
+            ?? throw new InvalidDataException("A retained source manifest is required.");
+        var facts = new List<FundamentalFactVersion>();
+        foreach (var capture in manifest.Where(item => request.Profile == "Macro" ? item.Path.StartsWith("macro/", StringComparison.Ordinal) : item.Path.StartsWith("sec/", StringComparison.Ordinal)))
+        {
+            if (capture.Status != "Captured")
+            {
+                throw new ArgumentException("The selected source corpus contains failed captures.");
+            }
+            var bytes = await File.ReadAllBytesAsync(Path.Combine(request.SourceDirectory, capture.Path), cancellationToken);
+            if (!Convert.ToHexString(SHA256.HashData(bytes)).Equals(capture.Sha256, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new InvalidDataException("Retained source checksum mismatch.");
+            }
+            var text = System.Text.Encoding.UTF8.GetString(bytes);
+            var observed = DateTimeOffset.Parse(capture.ObservedAt, CultureInfo.InvariantCulture);
+            if (request.Profile == "Macro")
+            {
+                var segments = capture.Path.Split('/');
+                facts.AddRange(FundamentalSourceParser.ParseAlfred(text, segments[1], DateOnly.ParseExact(Path.GetFileNameWithoutExtension(segments[2]), "yyyy-MM-dd", CultureInfo.InvariantCulture), observed, capture.Sha256));
+            }
+            else
+            {
+                var symbol = Path.GetFileName(capture.Path).Split('.')[0];
+                var cik = symbol switch
+                {
+                    "AAPL" => "0000320193",
+                    "XOM" => "0000034088",
+                    _ => throw new ArgumentException("An explicit issuer mapping is required.")
+                };
+                facts.AddRange(FundamentalSourceParser.ParseSec(text, cik, observed, capture.Sha256,
+                    symbol == "AAPL" ? ["DebtCurrent", "DebtNoncurrent", "CommercialPaper"] : ["DebtCurrent", "DebtNoncurrent", "ShortTermBorrowings"]));
+            }
+        }
+        if (facts.Count == 0)
+        {
+            throw new ArgumentException("The selected profile has no qualified source facts.");
+        }
+        return facts.ToArray();
+    }
+
+    private static Dictionary<(string Symbol, DateTimeOffset Decision), FundamentalFeatureSnapshot> BuildSnapshots(
+        FundamentalStudyRequest request, TechnicalMlSeries[] series, FundamentalFactVersion[] facts)
+    {
+        var snapshots = new Dictionary<(string Symbol, DateTimeOffset Decision), FundamentalFeatureSnapshot>();
+        var macroCache = new Dictionary<DateTimeOffset, FundamentalFeatureSnapshot>();
+        var sourceIndex = new FundamentalAsOfIndex(facts, request.KnowledgeMode);
+        foreach (var item in series)
+        {
+            foreach (var frame in TechnicalFeatureBuilder.Build(item))
+            {
+                FundamentalFeatureSnapshot snapshot;
+                if (request.Profile == "Macro")
+                {
+                    if (!macroCache.TryGetValue(frame.AsOf, out var cached))
+                    {
+                        cached = new MacroFeatureBuilder().Build("US-MACRO", frame.AsOf, sourceIndex.Read("US-MACRO", frame.AsOf), request.KnowledgeMode, request.MaximumFeatureAgeDays);
+                        macroCache.Add(frame.AsOf, cached);
+                    }
+                    snapshot = cached with
+                    {
+                        Symbol = item.Symbol
+                    };
+                }
+                else
+                {
+                    var cik = item.Symbol switch
+                    {
+                        "AAPL" => "0000320193",
+                        "XOM" => "0000034088",
+                        _ => throw new ArgumentException("Corporate issuer mapping is required.")
+                    };
+                    snapshot = new CorporateFeatureBuilder().Build(item.Symbol, cik, frame.AsOf, sourceIndex.Read(cik, frame.AsOf), request.KnowledgeMode, request.MaximumFeatureAgeDays);
+                }
+                if (request.FundamentalFeatures is not null)
+                {
+                    var indices = request.FundamentalFeatures.Select(name => Array.IndexOf(snapshot.FeatureNames, name)).ToArray();
+                    if (indices.Length == 0 || indices.Distinct().Count() != indices.Length || indices.Any(index => index < 0))
+                    {
+                        throw new ArgumentException("Selected fundamental features must form a declared nonempty schema subset.");
+                    }
+                    snapshot = snapshot with
+                    {
+                        FeatureNames = request.FundamentalFeatures.ToArray(),
+                        Values = indices.Select(index => snapshot.Values[index]).ToArray(),
+                        AgesDays = indices.Select(index => snapshot.AgesDays[index]).ToArray()
+                    };
+                }
+                snapshot = snapshot with
+                {
+                    Id = FundamentalFeatureSnapshot.ComputeId(snapshot)
+                };
+                snapshot.Validate();
+                snapshots.Add((item.Symbol, frame.AsOf), snapshot);
+            }
+        }
+        return snapshots;
+    }
+
+    private static async Task SaveAsync<T>(string path, T value, CancellationToken cancellationToken)
+    {
+        // The campaign owns a new directory; checkpoints replace only this run's status file.
+        await File.WriteAllTextAsync(path, JsonSerializer.Serialize(value, Json), cancellationToken);
+    }
+
+    private static JsonSerializerOptions CreateJson()
+    {
+        var options = new JsonSerializerOptions { WriteIndented = true, PropertyNameCaseInsensitive = true };
+        options.Converters.Add(new JsonStringEnumConverter());
+        return options;
+    }
+}

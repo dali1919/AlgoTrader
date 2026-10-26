@@ -98,6 +98,7 @@ public sealed class FundamentalCampaignTests
                 MinimumClassSupport: 3, MinimumTrainingDates: 20, MinimumCalibrationRows: 20, MinimumCalibrationDates: 10)),
                 new Dictionary<string, string> { ["AAPL"] = "Equity", ["XOM"] = "Equity" }, [], treeOutput);
             using var treePredictions = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(treeOutput, "observations.json")));
+            Assert.That(File.Exists(Path.Combine(treeOutput, "context-snapshots.json")), Is.True);
             Assert.That(treePredictions.RootElement.GetArrayLength(), Is.EqualTo(checkedRows));
             Assert.That(treePredictions.RootElement.EnumerateArray().All(row => row.GetProperty("Mode").GetString() == "LightGbmMeta"), Is.True);
             Assert.ThrowsAsync<IOException>(() => FundamentalComparisonStudy.RunAsync(request, output));

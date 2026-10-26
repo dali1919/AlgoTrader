@@ -66,6 +66,7 @@ public static class LightGbmMetaComparisonStudy
             PortfolioProfitability = "NotEvaluated",
             Population = "PairedCoveredBaseRows;TechnicalCoverageFallbacksRemainInBaseCampaign"
         });
+        await Save("context-snapshots.json", contextSnapshots);
         var results = new List<LearnedFusionObservation>();
         var statuses = new List<object>();
         foreach (var horizon in request.Horizons)

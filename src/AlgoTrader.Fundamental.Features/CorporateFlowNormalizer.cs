@@ -13,7 +13,7 @@ public static class CorporateFlowNormalizer
             var cumulative = group.OrderBy(fact => fact.PeriodEnd).ToArray();
             foreach (var current in cumulative)
             {
-                var previous = cumulative.LastOrDefault(fact => current.PeriodEnd.DayNumber - fact.PeriodEnd.DayNumber is >= 75 and <= 105);
+                var previous = cumulative.LastOrDefault(fact => current.PeriodEnd.DayNumber - fact.PeriodEnd.DayNumber is >= 75 and <= 125);
                 if (previous is null)
                 {
                     continue;

@@ -1,0 +1,36 @@
+{
+  "Version": "coverage-complementarity-v1",
+  "ParentExperiment": "expanded-learning-2006-v1",
+  "Status": "RetrospectiveDiagnosticNotIndependentConfirmation",
+  "Changes": [
+    "Total utility operating revenue alias",
+    "Same-filing total operating cash flow reconstruction from explicit signed continuing and discontinued components",
+    "Continuous four-quarter fiscal cover allowing 12 to 18 week reporting intervals with unchanged annual span guard"
+  ],
+  "Unchanged": [
+    "Source bytes and capture timestamps",
+    "Cohorts",
+    "Targets and costs",
+    "Outer folds",
+    "Freshness and minimum coverage thresholds",
+    "Model capacities and seeds"
+  ],
+  "SimpleReferences": [
+    "Uniform",
+    "DateWeightedFittingPrior",
+    "EqualTF",
+    "EqualTM",
+    "EqualFM",
+    "EqualTFM",
+    "CalibrationSelectedTF",
+    "CalibrationSelectedTM",
+    "CalibrationSelectedFM",
+    "CalibrationSelectedTFM",
+    "NativeLogisticTF"
+  ],
+  "Selection": "Fixed simplex grid step 0.25; development OOF chronological calibration only; no selection by external results",
+  "PrimaryComparison": "Identical complete T/F/M rows; additionally common before/after rows and registered coverage",
+  "Bootstrap": "Paired date average; circular within fold blocks of 63 sessions; 2000 draws; seed 1919; descriptive",
+  "NewsIncluded": false,
+  "PromotionRequested": false
+}

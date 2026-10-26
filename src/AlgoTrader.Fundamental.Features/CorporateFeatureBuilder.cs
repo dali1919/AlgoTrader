@@ -41,7 +41,7 @@ public sealed class CorporateFeatureBuilder
             for (var quarter = 0; quarter < 4; quarter++)
             {
                 var matching = candidates.Where(fact => fact.PeriodEnd == cursor
-                    && cursor.DayNumber - fact.PeriodStart!.Value.DayNumber is >= 75 and <= 105).ToArray();
+                    && cursor.DayNumber - fact.PeriodStart!.Value.DayNumber is >= 75 and <= 125).ToArray();
                 if (matching.Length != 1)
                 {
                     return null;

@@ -6,6 +6,22 @@ namespace AlgoTrader.Fundamental.ML.Tests;
 [TestFixture]
 public sealed class FundamentalFeatureTests
 {
+    [Test]
+    public void Build_TwelveAndSixteenWeekFiscalQuarters_UsesContinuousAnnualCover()
+    {
+        var ends = new[] { new DateOnly(2021, 9, 4), new DateOnly(2021, 12, 25), new DateOnly(2022, 3, 19), new DateOnly(2022, 6, 11) };
+        var starts = new[] { new DateOnly(2021, 6, 13), new DateOnly(2021, 9, 5), new DateOnly(2021, 12, 26), new DateOnly(2022, 3, 20) };
+        var facts = ends.Select((end, index) => Fact("Revenue", starts[index], end, 25) with { AvailableFrom = Decision.AddMonths(4), FirstObservedAt = Decision.AddMonths(4) }).ToArray();
+
+        var result = new CorporateFeatureBuilder().Build("asset", "issuer", Decision.AddMonths(5), facts,
+            FundamentalKnowledgeMode.HistoricalReconstruction);
+        var cumulative = new[] { Fact("OperatingCashFlow", new(2021, 1, 1), new(2021, 9, 4), 30),
+            Fact("OperatingCashFlow", new(2021, 1, 1), new(2021, 12, 25), 50) };
+
+        Assert.That(CorporateFlowNormalizer.Normalize(cumulative).Any(row => row.PeriodStart == new DateOnly(2021, 9, 5) && row.Value == 20), Is.True);
+        Assert.That(result.Dependencies.Where(fact => fact.Concept == "Revenue").Count(), Is.EqualTo(4));
+    }
+
     private static readonly DateTimeOffset Decision = DateTimeOffset.Parse("2022-03-01T21:00:00Z");
 
     private static FundamentalFactVersion Fact(string concept, DateOnly? start, DateOnly end, double value)

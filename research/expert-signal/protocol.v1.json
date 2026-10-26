@@ -1,0 +1,73 @@
+{
+  "Version": "standalone-expert-falsification-v1",
+  "ProducerCommit": "efa3d1cf0ac9ec64ffbd04e0b3c4c8121b97f088",
+  "TargetHorizonSessions": 63,
+  "ExpectedCompleteRows": 11256,
+  "ExpectedExternalRows": 4584,
+  "Experts": [
+    "TechnicalRaw",
+    "FundamentalRaw",
+    "MacroRaw"
+  ],
+  "Baselines": [
+    "Uniform",
+    "HistoricalPrior",
+    "Momentum",
+    "Linear"
+  ],
+  "LinearFeatures": [
+    "return20",
+    "return60",
+    "volatility20"
+  ],
+  "LinearL2": 0.01,
+  "LinearOptimizer": "Damped Newton, maximum 100 iterations, gradient 1e-7, up to 21 Armijo steps; no calibration",
+  "Momentum": "60-session close return buckets <=-5%, (-5%,5%], >5%; date-weighted three-class frequency and one pseudocount per class per bucket",
+  "Prior": "Global development training class frequencies with one date-unit pseudocount per class; identical policy for known/new issuers",
+  "Split": "All development history from 2006 with label maturity strictly before test minus 12 calendar months; validation decisions in final 12 months and labels mature strictly before test; no refit after selection",
+  "Selection": "Choose only the simple reference by date-averaged pre-test validation log loss, Brier tie-break and frozen baseline order; experts are fixed raw variants",
+  "BootstrapResamples": 5000,
+  "Seed": 1919,
+  "BlockSessions": 63,
+  "Uncertainty": "Paired shared-date circular blocks within each outer fold plus issuer-cluster resampling across all folds; 98.333% two-sided Bonferroni intervals for three fixed expert claims",
+  "FrozenGate": "NLL better than validation-selected reference and global prior; Brier no worse than either; positive NLL gain vs selected reference in >=4/5 folds and >=6/8 external issuers; simultaneous interval lower bound >0",
+  "Decision": "No expert passes => stop aggregating this target/features hypothesis. Passing => exploratory candidate only, requiring genuinely fresh confirmation. No tuning, aggregation or activation.",
+  "Interpretation": "Retrospective experiment registered before NEW baseline fitting; existing expert test scores and evaluation periods were already inspected",
+  "Inputs": {
+    "Base": {
+      "plan.json": "fcb41d5e5d6015cebcd2a6e1a9542c79999cdae64441b581d4e107c671208621",
+      "observations.json": "f3145de09d4f30917e698fe1bcf62cdbb32540b905dcb7713993c455c76143a2",
+      "data-certificate.json": "83c54aef29ca5e1ee7b12101d22f0a7354d664fd4715aa26f7ca988129176949",
+      "replay-verification.json": "82539cae56e1dc2f3d377a48c35308980ca1d0b91c47eb9e18a2e1df1dca42ee",
+      "feature-snapshots.json": "997f42759926f073fbcee1e842a0b4bb7fe0296047608a8050427ccca01d66ce",
+      "Medium-2024H1/technical.model.json": "29f108e26f546a2d05e2b2d3979c283e7d9f412c7c0afd838686b0a8b906f633",
+      "Medium-2024H1/fundamental.model.json": "cfbb74858c91eb8ac3498c3ec80be9ceb43f44459fff0bfa7ad79857e774516a",
+      "Medium-2024H1/support.json": "e3ab0a9a2c0c40c6b3cc921e2cb86f0d33d04f81aa2fb8a9665baeb8985c6c16",
+      "Medium-2024H2/technical.model.json": "8a998ede74ba80c416fbb1c5a65a3bbb152358f5c5736fa99e928db933610d6a",
+      "Medium-2024H2/fundamental.model.json": "7a8bb417099ca85f5c59c5953c178c46975e359c1f1540223611f9eb16db4f2e",
+      "Medium-2024H2/support.json": "fcfdcfd6db462728a0992fdea80742f9978de7e1ab5ba25d96c658b53f49f7b3",
+      "Medium-2025H1/technical.model.json": "595f8ec408367e4c4a56c143651af78829f2ecdf8cd5a1634ef9c509a419891c",
+      "Medium-2025H1/fundamental.model.json": "e46aafa404ddc87f5cb086f7ddf871d434c84b9c51cbb793fcde2b1cda2401d3",
+      "Medium-2025H1/support.json": "6ba6327dd9ad159ad508694ff153020b03b0cc025a70629cc87a9cf2375f57f7",
+      "Medium-2025H2/technical.model.json": "60f39b3fbbe90d437a2a63ed8f30f2b833db1062c7dd8b43366fcaa9ad706ec1",
+      "Medium-2025H2/fundamental.model.json": "fe2968b3d2fd363003bd0001c735335f4a8f2251f7dd2efb5c1c6ecaf64dc6b8",
+      "Medium-2025H2/support.json": "137b399f586fa96473027077cc5c4e03d828366a4bbe8fa6973470365ba62026",
+      "Medium-2026H1/technical.model.json": "b19c86af4e3c8fabb3ad370c952b12bbd8038dac6b0eaf2628d743a2f37a8df5",
+      "Medium-2026H1/fundamental.model.json": "48be4d05f20d88ef797fe8c9aa488563577b00d6ae631bba176a1baf345ec1f5",
+      "Medium-2026H1/support.json": "a55f5ede4122469e1ac004485bb800ea11f34509b7ddeba4d5849028751a54f7"
+    },
+    "Meta": {
+      "plan.json": "4d841cb47aa0f822279e095776c677634ba7654f96de0557590808cda69a4094",
+      "observations.json": "fe9a38a9b28c717f2dc69990264c08b70010e79e8cf7c59ea76b59f2a4b21656",
+      "macro-feature-snapshots.json": "802d0afdc210c9eb6e83a8365f4d288b7df60f621cbc12e367373677a6116a2b",
+      "macro-2024-01-01.model.json": "cf0c82cce93c3457cf5fda786ac314888214ef857d3a5a49c566030511e26fb2",
+      "macro-2024-07-01.model.json": "37773043faa2415d630637f1e43e60b8ee9e7c34da5c07de9e9af2ee80e29384",
+      "macro-2025-01-01.model.json": "d7128ed089e1bb41b50cb0ffcf16f38c2fdf3830c7d86f175fb3364319c98bb1",
+      "macro-2025-07-01.model.json": "ce110206105d9e600a5972c1064bae5b630db6a9e3c1abf6977362f55d4ecd2f",
+      "macro-2026-01-01.model.json": "8530632de17992fa72f8649bf8428b15c297a087a992e8eebb4af6c778fe46b0"
+    },
+    "Prices": {
+      "series.json": "52a9e7ca86d575b0513cdb1954aa3342b24944a91eb3f407588d58d620b00e02"
+    }
+  }
+}

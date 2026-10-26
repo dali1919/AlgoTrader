@@ -184,7 +184,7 @@ def analyze(base, meta, logistic, universe):
         if support['FittingRows'] != sum(model['TrainingClassCounts']): raise ValueError('Fitting population mismatch')
         supports[fold]=support
         source_model=json.loads((base/('Medium-'+fold)/'technical.model.json').read_text())
-        technical_selection[fold]=source_model['Selection']
+        technical_selection[fold]=dict(source_model['Selection'], FundamentalInverseTemperature=json.loads((base/('Medium-'+fold)/'fundamental.model.json').read_text())['InverseTemperature'], MetaInverseTemperature=model['InverseTemperature'])
         for r in tests:
             if r['TechnicalFundamentalMacro'] is None: continue
             row=dict(r, TwoExperts=r['TechnicalFundamental'],ThreeExperts=r['TechnicalFundamentalMacro'], Uniform=[1/3]*3,FittingPrior=support['Prior'])

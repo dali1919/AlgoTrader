@@ -32,7 +32,8 @@ public sealed class MacroMlTrainer
         {
             throw new ArgumentException("Independent chronological macro partitions are required.");
         }
-        var calibrationStart = dates[split];
+        var calibrationStart = options.CalibrationMonths.HasValue
+            ? testStart.AddMonths(-options.CalibrationMonths.Value) : dates[split];
         var train = rows.Where(row => row.Features.DecisionAt < calibrationStart && row.LabelAvailableAt < calibrationStart)
             .OrderBy(row => row.Features.DecisionAt).ThenBy(row => row.Features.Symbol, StringComparer.Ordinal).ToArray();
         var calibration = rows.Where(row => row.Features.DecisionAt >= calibrationStart)

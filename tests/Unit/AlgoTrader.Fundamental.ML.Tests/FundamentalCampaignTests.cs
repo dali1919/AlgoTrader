@@ -100,7 +100,7 @@ public sealed class FundamentalCampaignTests
                 FundamentalFeatures: ["RevenueYoY", "NetMargin", "CfoToAssets", "Accruals", "NetIncomeYoY", "AssetsGrowthYoY"],
                 L2Grid: [0.1], HistoryYears: [0], MinimumClassSupport: 3, MinimumCalibrationRows: 20,
                 MinimumCalibrationDates: 10, MinimumWeightRows: 20, MinimumWeightDates: 10, MaximumFeatureAgeDays: 180,
-                MinimumFeatureCoverage: 1, LearnedFusion: new LearnedEnsembleOptions(MinimumClassSupport: 3,
+                MinimumFeatureCoverage: 1, ProducerCalibrationMonths: 12, LearnedFusion: new LearnedEnsembleOptions(MinimumClassSupport: 3,
                     MinimumTrainingDates: 20, MinimumCalibrationRows: 20, MinimumCalibrationDates: 10));
             var requestJson = System.Text.Json.Nodes.JsonNode.Parse(JsonSerializer.Serialize(request))!;
             requestJson["ObservationStart"] = "2013-01-01T00:00:00Z";
@@ -132,6 +132,11 @@ public sealed class FundamentalCampaignTests
             Assert.That(File.Exists(Path.Combine(treeOutput, "context-snapshots.json")), Is.True);
             Assert.That(treePredictions.RootElement.GetArrayLength(), Is.EqualTo(finalRows));
             Assert.That(treePredictions.RootElement.EnumerateArray().All(row => row.GetProperty("Mode").GetString() == "LightGbmMeta"), Is.True);
+            Assert.That(File.Exists(Path.Combine(output, "Short-fixture", "oof-technical.model.json")), Is.True);
+            using var finalSource = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(output, "Short-fixture", "technical.model.json")));
+            using var oofSource = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(output, "Short-fixture", "oof-technical.model.json")));
+            Assert.That(finalSource.RootElement.GetProperty("TrainingKnowledgeThrough").GetDateTimeOffset(), Is.GreaterThan(oofSource.RootElement.GetProperty("TrainingKnowledgeThrough").GetDateTimeOffset()));
+            Assert.That(File.Exists(Path.Combine(output, "data-certificate.json")), Is.True);
             var macroOutput = Path.Combine(root, "macro-three-experts");
             var vintages = Enumerable.Range(0, 180).SelectMany(index =>
             {

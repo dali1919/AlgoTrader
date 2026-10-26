@@ -39,7 +39,8 @@ public sealed class LightGbmMetaTrainer
         {
             throw new ArgumentException("Independent chronological meta partitions are required.");
         }
-        var calibrationStart = dates[split];
+        var calibrationStart = policy.CalibrationMonths.HasValue
+            ? outerTestStart.AddMonths(-policy.CalibrationMonths.Value) : dates[split];
         var train = Enumerable.Range(0, rows.Length).Where(i => rows[i].Input.Technical.DecisionAt < calibrationStart
             && rows[i].LabelAvailableAt < calibrationStart).OrderBy(i => rows[i].Input.Technical.DecisionAt).ThenBy(i => rows[i].Input.Technical.Symbol).ToArray();
         var calibration = Enumerable.Range(0, rows.Length).Where(i => rows[i].Input.Technical.DecisionAt >= calibrationStart)

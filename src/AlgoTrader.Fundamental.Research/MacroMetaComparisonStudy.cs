@@ -140,7 +140,7 @@ public static class MacroMetaComparisonStudy
             var technical = JsonSerializer.Deserialize<TechnicalTrendModel>(await File.ReadAllTextAsync(Path.Combine(source, "technical.model.json"), cancellationToken), json)!;
             var fundamental = JsonSerializer.Deserialize<FundamentalModelArtifact>(await File.ReadAllTextAsync(Path.Combine(source, "fundamental.model.json"), cancellationToken), json)!;
             var oof = JsonSerializer.Deserialize<EnsembleValidationRow[]>(await File.ReadAllTextAsync(Path.Combine(source, "weight-selection.json"), cancellationToken), json)!;
-            LearnedFusionStudy.VerifyOof(oof, technical, fundamental, market, corporateFeatures, request.DevelopmentSymbols, fold.TestStart);
+            await LearnedFusionStudy.VerifyRetainedOofAsync(source, oof, market, corporateFeatures, request.DevelopmentSymbols, fold.TestStart, cancellationToken);
             history = LearnedOofHistory.Merge(history, oof, fold.TestStart, request.DevelopmentSymbols);
             if (fold.IsOofHistoryOnly)
             {

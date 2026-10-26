@@ -978,8 +978,8 @@
       "RecoveryTimeUtc": "2026-10-18T20:41:53.476157+00:00",
       "DataLossSeconds": 0.041303,
       "RestoreDurationSeconds": 0.018908109000221884,
-      "MaximumDataLossSeconds": 900,
-      "MaximumRestoreDurationSeconds": 60,
+      "MaximumDataLossSeconds": 900.0,
+      "MaximumRestoreDurationSeconds": 60.0,
       "BackupManifestSha256": "399f3e8cd9ab46201e2b4f6197e96c0f53bb0a519124a56b5ecfb9d8954bd9ae",
       "Scope": "Declared database and external content files only"
     },

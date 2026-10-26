@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AlgoTrader.Fundamental.ML/AlgoTrader.Fundamental.ML.csproj" />
+    <ProjectReference Include="../AlgoTrader.Fundamental.Sources/AlgoTrader.Fundamental.Sources.csproj" />
+    <ProjectReference Include="../AlgoTrader.Technical.ML/AlgoTrader.Technical.ML.csproj" />
+    <ProjectReference Include="../AlgoTrader.Ensemble.ML/AlgoTrader.Ensemble.ML.csproj" />
+  </ItemGroup>
+</Project>

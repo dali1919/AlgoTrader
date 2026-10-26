@@ -1,6 +1,7 @@
 """Audit expanded fitting coverage and separate fresh from previously examined external assets."""
 import argparse
 import collections
+import datetime as dt
 import importlib.util
 import json
 from pathlib import Path
@@ -30,12 +31,31 @@ def json_array(path):
             if position >= 262144: buffer = buffer[position:]; position = 0
 
 
+def registered_test_counts(plan):
+    cutoff = dt.datetime.fromisoformat(plan['EvaluationCutoff'])
+    first = dt.datetime.fromisoformat(plan['ObservationStart'])
+    horizon = plan['Horizons'][0]['HorizonSessions']
+    folds = [(dt.datetime.fromisoformat(fold['TestStart']), dt.datetime.fromisoformat(fold['TestEnd']))
+             for fold in plan['Folds'] if not fold.get('IsOofHistoryOnly', False)]
+    counts = {}
+    for series in json.loads(Path(plan['PriceSeriesPath']).read_text()):
+        bars = series['Bars']; count = 0
+        for index in range(219, len(bars) - horizon):
+            decision = dt.datetime.fromisoformat(bars[index]['AvailableAt'])
+            known = dt.datetime.fromisoformat(bars[index + horizon]['AvailableAt'])
+            if decision >= first and known <= cutoff and any(start <= decision < end for start, end in folds):
+                count += 1
+        counts[series['Symbol']] = count
+    return counts
+
+
 def analyze(base, meta, universe):
     plan = json.loads((base / 'plan.json').read_text())['Request']
     development = set(plan['DevelopmentSymbols']); external = set(plan['ExternalSymbols'])
     fresh = set(universe['freshExternalSymbols'])
     assert development == set(universe['developmentSymbols']) and not development & external and fresh <= external
     rows = json.loads((meta / 'observations.json').read_text())
+    registered = registered_test_counts(plan)
     evaluation = {fold['Id'] for fold in plan['Folds'] if not fold.get('IsOofHistoryOnly', False)}
     assert {row['Fold'] for row in rows} == evaluation
     reference = macro_analysis.analyze(meta)
@@ -45,7 +65,11 @@ def analyze(base, meta, universe):
     for name, symbols in groups.items():
         eligible = [row for row in rows if row['Symbol'] in symbols]
         covered = [row for row in eligible if row['TechnicalFundamentalMacro'] is not None]
-        results[name] = dict(Symbols=sorted(symbols), EligibleRows=len(eligible), CoveredRows=len(covered),
+        registered_rows = sum(registered.get(symbol, 0) for symbol in symbols)
+        results[name] = dict(Symbols=sorted(symbols), SymbolsWithPairedRows=sorted({row['Symbol'] for row in eligible}),
+                             RegisteredPriceTestRows=registered_rows, BasePairedRows=len(eligible), CoveredRows=len(covered),
+                             FundamentalCoverage=len(eligible) / registered_rows if registered_rows else 0,
+                             EndToEndCoverage=len(covered) / registered_rows if registered_rows else 0,
                              Coverage=len(covered) / len(eligible) if eligible else 0,
                              Metrics={model: macro_analysis.metrics(covered, field) for model, field in fields.items()} if covered else None)
     support = []

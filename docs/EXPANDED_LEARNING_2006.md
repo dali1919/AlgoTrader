@@ -55,3 +55,25 @@ Keep all parameters and cohorts frozen. Use new output directories; retain unava
 TDD covers the declared observation start and excluding OOF preparation folds from final metrics; both tests failed before the changes. Additional Python checks cover disjoint cohorts, warm-up, late listings, rejection of shortened histories, macro URL windows, provenance conversion and source tampering. The full local Fundamental/Ensemble/Macro suite and unchanged Technical suite are run, alongside native source compilation. Repository CI retains both blocking 80% coverage gates and full solution verification.
 
 Expanded forecast results, module-specific date/issuer coverage, effective fitting dates and fresh versus previously examined external metrics are retained in the new evidence archive. Predictive improvement is not assumed from the larger dataset.
+
+## Executed results
+
+All thirteen source folds completed: 25,379 paired historical preparation forecasts and 9,951 paired final evaluation forecasts. The first final fold has 44,556 Technical fitting observations and 17,505 covered Fundamental fitting observations. Meta fitting grows from 9,383 rows/1,209 unique dates on 2024H1 to 13,630 rows/1,586 dates on 2026H1, starting in January 2015; all twelve development issuers occur in the meta fitting history. The previous experiment had 154–906 meta fitting rows.
+
+On the common Macro-covered external population (2,865 rows):
+
+| Model | Log loss | Brier | Accuracy |
+| --- | ---: | ---: | ---: |
+| Technical | 1.101555 | 0.666655 | 40.66% |
+| Fundamental | 1.093168 | 0.662682 | 40.73% |
+| Macro | 1.089622 | 0.661157 | 29.60% |
+| Two experts | 1.092497 | 0.662516 | 38.22% |
+| Three experts | 1.096110 | 0.664727 | 37.80% |
+
+Three experts improve log loss 0.4943% versus Technical but deteriorate 0.3307% versus two experts. The date-block bootstrap interval for mean NLL improvement versus two is approximately [-0.01136,+0.00407], including zero. Development three-expert log loss is 1.085008 versus 1.089057 for two experts. More training evidence has not established incremental external superiority.
+
+Coverage must be interpreted against the entire registered price population. Of 5,000 external price-test rows, 3,125 have Fundamental coverage and 2,865 have all three experts: end-to-end coverage is 57.3%. The 91.68% Macro figure is conditional on already having paired Technical/Fundamental coverage. APD, NEE and DUK have no fully covered final Fundamental rows under the unchanged six-feature profile. Their missing financial data are not imputed; the source campaign retains their Technical-only fallback evidence.
+
+The newly introduced external pair IBM/APD therefore yields only IBM in the paired experiment: 573 fully covered rows out of 1,250 registered price rows. Its log losses are Technical 1.115468, two experts 1.100795 and three experts 1.109423. This is one issuer and cannot establish broad external generalization. Previously examined external paired issuers are ABBV, KO, UNP and LOW.
+
+The independent analyzer checks native metrics, reports registered versus paired versus three-expert coverage, audits actual fitting rows/dates/symbols, and streams the large Fundamental snapshot file to report first/last genuine coverage by issuer. It also separates newly introduced externals from previously examined assets. All model and feature parameters remain unchanged after viewing these results. Decision: retain an inactive research candidate; do not promote based on dataset expansion alone.

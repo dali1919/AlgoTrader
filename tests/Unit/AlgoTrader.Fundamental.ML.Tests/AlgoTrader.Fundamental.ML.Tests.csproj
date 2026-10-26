@@ -17,5 +17,6 @@
     <ProjectReference Include="../../../src/AlgoTrader.Persistence.MachineLearning.Sqlite/AlgoTrader.Persistence.MachineLearning.Sqlite.csproj" />
     <ProjectReference Include="../../../src/AlgoTrader.Fundamental.Research/AlgoTrader.Fundamental.Research.csproj" />
     <ProjectReference Include="../../../src/AlgoTrader.Technical.ML/AlgoTrader.Technical.ML.csproj" />
+      <ProjectReference Include="../../../src/AlgoTrader.Aggregation/AlgoTrader.Aggregation.csproj" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,8 @@
+{
+  "TechnicalTarget": { "TargetId": "qualified-technical-1m-target", "HorizonSessions": 21, "Currency": "USD", "ClassOrder": ["StrongBearish", "Bearish", "Neutral", "Bullish", "StrongBullish"] },
+  "FundamentalTarget": { "TargetId": "qualified-fundamental-12m-target", "HorizonSessions": 252, "Currency": "USD", "ClassOrder": ["Bearish", "Neutral", "Bullish"] },
+  "OutputTarget": { "TargetId": "qualified-aggregate-3m-target", "HorizonSessions": 63, "Currency": "USD", "ClassOrder": ["Bearish", "Neutral", "Bullish"] },
+  "Context": [],
+  "Categories": [],
+  "ContextKnowledgeMode": "StrictObservedAsOf"
+}

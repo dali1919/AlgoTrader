@@ -27,6 +27,7 @@
         <ProjectReference Include="../AlgoTrader.Hosting.Contracts/AlgoTrader.Hosting.Contracts.csproj" />
         <ProjectReference Include="../AlgoTrader.Data.Runtime/AlgoTrader.Data.Runtime.csproj" />
         <ProjectReference Include="../AlgoTrader.Research.Runtime/AlgoTrader.Research.Runtime.csproj" />
+        <ProjectReference Include="../AlgoTrader.Persistence.MachineLearning.Sqlite/AlgoTrader.Persistence.MachineLearning.Sqlite.csproj" />
         <FrameworkReference Include="Microsoft.AspNetCore.App" />
         <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
         <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
@@ -34,3 +35,4 @@
         <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
     </ItemGroup>
 </Project>
+

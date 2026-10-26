@@ -29,6 +29,51 @@ public sealed class LightGbmMetaPredictor
 
     public LearnedEnsemblePrediction Predict(MlFeatureSnapshot snapshot)
     {
+        var fallback = ValidateSnapshot(snapshot);
+        if (fallback is not null)
+        {
+            return fallback;
+        }
+        var scores = _context.Data.CreateEnumerable<LearnedEnsembleOutput>(_pipeline.Transform(LightGbmMetaNative.Data(_context,
+            [new LightGbmMetaNativeInput { Features = LightGbmMetaFeatures.ApplyExpertMask(snapshot.Values, _model.FeatureNames, _model.Options) }], snapshot.Values.Length)), false).Single().Score;
+        if (scores.Length != _model.ClassOrder.Length)
+        {
+            throw new InvalidDataException("LightGBM output does not match the frozen ordered classes.");
+        }
+        return new(LearnedEnsembleCalibration.Apply(scores, _model.InverseTemperature, _model.Options.PartitionOptions.ProbabilityFloor),
+            "LightGbmMeta", _model.Id, LearnedEnsembleCalibration.Apply(scores, 1, _model.Options.PartitionOptions.ProbabilityFloor));
+    }
+
+    public LearnedEnsemblePrediction[] PredictMany(MlFeatureSnapshot[] snapshots)
+    {
+        ArgumentNullException.ThrowIfNull(snapshots);
+        var fallbacks = snapshots.Select(ValidateSnapshot).ToArray();
+        var indices = Enumerable.Range(0, snapshots.Length).Where(index => fallbacks[index] is null).ToArray();
+        var results = fallbacks.Select(value => value!).ToArray();
+        if (indices.Length == 0)
+        {
+            return results;
+        }
+        var inputs = indices.Select(index => new LightGbmMetaNativeInput
+        {
+            Features = LightGbmMetaFeatures.ApplyExpertMask(snapshots[index].Values, _model.FeatureNames, _model.Options)
+        }).ToArray();
+        var scores = _context.Data.CreateEnumerable<LearnedEnsembleOutput>(_pipeline.Transform(
+            LightGbmMetaNative.Data(_context, inputs, _model.FeatureNames.Length)), false).Select(row => row.Score).ToArray();
+        for (var index = 0; index < indices.Length; index++)
+        {
+            if (scores[index].Length != _model.ClassOrder.Length)
+            {
+                throw new InvalidDataException("LightGBM output does not match the frozen ordered classes.");
+            }
+            results[indices[index]] = new(LearnedEnsembleCalibration.Apply(scores[index], _model.InverseTemperature, _model.Options.PartitionOptions.ProbabilityFloor),
+                "LightGbmMeta", _model.Id, LearnedEnsembleCalibration.Apply(scores[index], 1, _model.Options.PartitionOptions.ProbabilityFloor));
+        }
+        return results;
+    }
+
+    private LearnedEnsemblePrediction? ValidateSnapshot(MlFeatureSnapshot snapshot)
+    {
         snapshot.Validate();
         var classes = LightGbmMetaFeatures.TechnicalClasses(_model.ClassOrder, _model.Options).Length;
         var fundamentalClasses = LightGbmMetaFeatures.FundamentalClasses(_model.ClassOrder, _model.Options).Length;
@@ -102,13 +147,7 @@ public sealed class LightGbmMetaPredictor
             }
             return new(technical, snapshot.Values[presence] == 0 ? "TechnicalOnlyMissingFundamental" : "TechnicalOnlyUnseenAssetClass", _model.Id, technical);
         }
-        var scores = _context.Data.CreateEnumerable<LearnedEnsembleOutput>(_pipeline.Transform(LightGbmMetaNative.Data(_context,
-            [new LightGbmMetaNativeInput { Features = snapshot.Values }], snapshot.Values.Length)), false).Single().Score;
-        if (scores.Length != _model.ClassOrder.Length)
-        {
-            throw new InvalidDataException("LightGBM output does not match the frozen ordered classes.");
-        }
-        return new(LearnedEnsembleCalibration.Apply(scores, _model.InverseTemperature, _model.Options.PartitionOptions.ProbabilityFloor),
-            "LightGbmMeta", _model.Id, LearnedEnsembleCalibration.Apply(scores, 1, _model.Options.PartitionOptions.ProbabilityFloor));
+        return null;
     }
+
 }

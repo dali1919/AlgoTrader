@@ -152,6 +152,30 @@ public sealed class FundamentalCampaignTests
             Assert.That(macroPredictions.Any(row => row.UnavailableReason == "MissingOrStaleMacroFeatures" && row.TechnicalFundamentalMacro is null), Is.True);
             Assert.That(macroPredictions.Any(row => !string.IsNullOrWhiteSpace(row.MacroModelId)), Is.True);
             Assert.That(File.Exists(Path.Combine(macroOutput, "summary.json")), Is.True);
+            var legacyMeta = JsonSerializer.Deserialize<LightGbmMetaModel>(await File.ReadAllTextAsync(Path.Combine(macroOutput, "fixture", "three-expert.model.json")))!;
+            var ablationOptions = legacyMeta.Options;
+            var ablationProtocol = new MetaAblationProtocol([new("tree-TFM", ablationOptions with { ExpertSubset = ["Technical", "Fundamental", "Macro"] }),
+                new("tree-T", ablationOptions with { ExpertSubset = ["Technical"] })], ReferenceBlendAlphas: [.5, 1]);
+            var ablationOutput = Path.Combine(root, "ablation");
+            await MetaAblationStudy.RunAsync(output, macroOutput, ablationProtocol, ablationOutput);
+            var ablationRows = JsonSerializer.Deserialize<MetaAblationObservation[]>(await File.ReadAllTextAsync(Path.Combine(ablationOutput, "observations.json")))!;
+            Assert.That(ablationRows.Length, Is.EqualTo(macroPredictions.Count(row => row.Macro is not null)));
+            Assert.That(ablationRows.All(row => row.Forecasts["Selected"].SequenceEqual(row.Forecasts[row.Selected])), Is.True);
+            Assert.That(ablationRows.All(row => row.Forecasts.ContainsKey("NativeTrainingPrior")), Is.True);
+            Assert.That(File.Exists(Path.Combine(ablationOutput, "summary.json")), Is.True);
+            using var selectionProof = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(ablationOutput, "fixture", "selection.json")));
+            Assert.That(selectionProof.RootElement.GetProperty("InnerKnowledgeThrough").GetDateTimeOffset(), Is.LessThan(selectionProof.RootElement.GetProperty("SelectionStart").GetDateTimeOffset()));
+            Assert.That(selectionProof.RootElement.GetProperty("SelectionKnowledgeThrough").GetDateTimeOffset(), Is.LessThan(selectionProof.RootElement.GetProperty("OuterStart").GetDateTimeOffset()));
+            Assert.Throws<ArgumentException>(() => (ablationProtocol with { Candidates = [new("Uniform", ablationOptions)] }).Validate());
+
+            Assert.ThrowsAsync<IOException>(() => MetaAblationStudy.RunAsync(output, macroOutput, ablationProtocol, ablationOutput));
+            Assert.Throws<ArgumentException>(() => (ablationProtocol with { SelectionFraction = .9 }).Validate());
+            Assert.Throws<ArgumentException>(() => (ablationProtocol with { ReferenceBlendAlphas = [-1] }).Validate());
+            var testFoldPath = Path.Combine(macroOutput, "fixture", "meta-inputs.json");
+            var sourceInputs = await File.ReadAllTextAsync(testFoldPath);
+            await File.WriteAllTextAsync(testFoldPath, sourceInputs.Replace("OutOfSample", "InSample"));
+            Assert.ThrowsAsync<InvalidDataException>(() => MetaAblationStudy.RunAsync(output, macroOutput, ablationProtocol, Path.Combine(root, "altered-oof")));
+
             Assert.ThrowsAsync<ArgumentException>(() => MacroMetaComparisonStudy.RunAsync(output, vintages, macroOptions, metaOptions, assets, macroOutput));
             Assert.ThrowsAsync<ArgumentException>(() => MacroMetaComparisonStudy.RunAsync(output, vintages, macroOptions with { TargetId = "wrong" }, metaOptions, assets, Path.Combine(root, "wrong-target")));
             Assert.ThrowsAsync<IOException>(() => FundamentalComparisonStudy.RunAsync(request, output));

@@ -67,7 +67,7 @@ public sealed class LightGbmMetaTrainer
         var dateCounts = rows.GroupBy(row => row.Input.Technical.DecisionAt).ToDictionary(group => group.Key, group => group.Count());
         LightGbmMetaNativeInput Input(int index) => new()
         {
-            Features = snapshots[index].Values,
+            Features = LightGbmMetaFeatures.ApplyExpertMask(snapshots[index].Values, LightGbmMetaFeatures.Names(outputTarget.ClassOrder, options), options),
             Label = (uint)rows[index].Class,
             Weight = 1f / dateCounts[rows[index].Input.Technical.DecisionAt]
         };

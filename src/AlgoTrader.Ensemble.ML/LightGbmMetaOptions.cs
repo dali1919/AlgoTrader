@@ -7,7 +7,8 @@ public sealed record LightGbmMetaOptions(MetaContextDefinition[]? Context = null
     LearnedEnsembleOptions? Partition = null, MetaTargetDefinition? TechnicalTarget = null,
     MetaTargetDefinition? FundamentalTarget = null, MetaTargetDefinition? OutputTarget = null,
     MetaCategoryDefinition[]? Categories = null, string ContextKnowledgeMode = "StrictObservedAsOf", [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] MetaTargetDefinition? MacroTarget = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? MacroKnowledgeMode = null)
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? MacroKnowledgeMode = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string[]? ExpertSubset = null)
 {
     public MetaContextDefinition[] ContextFeatures => Context ?? [];
     public MetaCategoryDefinition[] CategoryFeatures => Categories ?? [];
@@ -16,6 +17,12 @@ public sealed record LightGbmMetaOptions(MetaContextDefinition[]? Context = null
     public void Validate()
     {
         PartitionOptions.Validate();
+        if (ExpertSubset is not null && (ExpertSubset.Length == 0 || ExpertSubset.Distinct().Count() != ExpertSubset.Length
+            || ExpertSubset.Any(expert => expert is not ("Technical" or "Fundamental" or "Macro"))
+            || ExpertSubset.Contains("Macro") && MacroTarget is null))
+        {
+            throw new ArgumentException("A distinct nonempty subset of configured experts is required.");
+        }
         if (ContextKnowledgeMode is not ("StrictObservedAsOf" or "HistoricalReconstruction"))
         {
             throw new ArgumentException("An explicit supported context knowledge policy is required.");

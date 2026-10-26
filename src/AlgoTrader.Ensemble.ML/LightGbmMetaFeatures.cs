@@ -18,7 +18,16 @@ public static class LightGbmMetaFeatures
             .Concat(options.CategoryFeatures.SelectMany(item => item.AllowedValues.Select(value => item.Name + "." + value).Append(item.Name + ".Present")))
             .Concat(AssetClasses.Select(name => "AssetClass." + name)).ToArray();
 
-    public static string SchemaId(string[] classes, LightGbmMetaOptions options, string targetId, int horizonSessions, string currency) => options.MacroTarget is not null
+    public static string SchemaId(string[] classes, LightGbmMetaOptions options, string targetId, int horizonSessions, string currency) => options.ExpertSubset is not null
+        ? MlContentIdentity.Compute(new
+        {
+            BaseSchema = SchemaId(classes, options with
+            {
+                ExpertSubset = null
+            }, targetId, horizonSessions, currency),
+            options.ExpertSubset
+        })
+        : options.MacroTarget is not null
         ? MlContentIdentity.Compute(new
         {
             BaseSchema = SchemaId(classes, options with
@@ -128,6 +137,32 @@ public static class LightGbmMetaFeatures
         values.AddRange(AssetClasses.Select(name => input.AssetClass == name ? 1f : 0f));
         return MlFeatureSnapshot.Create(LightGbmMetaModel.Engine, technical.Symbol, technical.DecisionAt, recordedAt,
             SchemaId(outputTarget.ClassOrder, options, outputTarget.TargetId, outputTarget.HorizonSessions, outputTarget.Currency), MlContentIdentity.Compute(input), values.ToArray());
+    }
+
+    public static float[] ApplyExpertMask(float[] values, string[] names, LightGbmMetaOptions options)
+    {
+        options.Validate();
+        if (values.Length != names.Length)
+        {
+            throw new ArgumentException("Aligned native features and names are required.");
+        }
+        var output = values.ToArray();
+        if (options.ExpertSubset is not null)
+        {
+            var last = Array.IndexOf(names, options.MacroTarget is null ? "Fundamental.Present" : "Macro.Present");
+            if (last < 0)
+            {
+                throw new ArgumentException("The complete source expert schema is required before ablation.");
+            }
+            for (var index = 0; index <= last; index++)
+            {
+                if (!options.ExpertSubset.Contains(names[index].Split('.')[0]))
+                {
+                    output[index] = 0;
+                }
+            }
+        }
+        return output;
     }
 
     private static void ValidateDates(DateTimeOffset available, DateTimeOffset observed, string sourceId, DateTimeOffset decision, int maximumAgeDays, DateTimeOffset recordedAt, string knowledgeMode)

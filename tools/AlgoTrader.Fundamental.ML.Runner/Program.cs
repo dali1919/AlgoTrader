@@ -8,6 +8,12 @@ using AlgoTrader.Macro.ML;
 using AlgoTrader.Persistence.MachineLearning.Sqlite;
 
 var metaJson = new JsonSerializerOptions { PropertyNameCaseInsensitive = true, WriteIndented = true };
+if (args.Length == 5 && args[0] == "meta-ablation-study")
+{
+    var protocol = JsonSerializer.Deserialize<MetaAblationProtocol>(await File.ReadAllTextAsync(args[3]), metaJson)!;
+    await MetaAblationStudy.RunAsync(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), protocol, Path.GetFullPath(args[4]));
+    return 0;
+}
 if (args.Length == 6 && args[0] == "macro-features")
 {
     var vintages = JsonSerializer.Deserialize<NativeMacroVintage[]>(await File.ReadAllTextAsync(args[1]), metaJson)!;
@@ -116,7 +122,7 @@ if (args.Length == 3 && args[0] == "replay")
 }
 if (args.Length is not (3 or 4) || args[0] != "study")
 {
-    Console.Error.WriteLine("Usage: macro-features vintages options symbol cutoff features | macro-train rows options cutoff development model | macro-predict model features signal | macro-stage model db | macro-meta-study base vintages macro-options meta-options assets output | study request.json output [db] | meta-study base options assets contexts output | meta-train rows options cutoff development model | meta-stage model db | meta-input input options db | meta-promote decision db");
+    Console.Error.WriteLine("Usage: meta-ablation-study base meta protocol output | macro-features vintages options symbol cutoff features | macro-train rows options cutoff development model | macro-predict model features signal | macro-stage model db | macro-meta-study base vintages macro-options meta-options assets output | study request.json output [db] | meta-study base options assets contexts output | meta-train rows options cutoff development model | meta-stage model db | meta-input input options db | meta-promote decision db");
     return 2;
 }
 var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };

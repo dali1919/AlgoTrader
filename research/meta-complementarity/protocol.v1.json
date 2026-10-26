@@ -1,0 +1,1144 @@
+{
+  "Version": "meta-complementarity-v1",
+  "FrozenBeforeScoring": true,
+  "Interpretation": "RetrospectiveExploratory;ParentOutcomesAlreadyExamined;NotIndependentConfirmation",
+  "SelectionFraction": 0.2,
+  "ReferenceBlendAlphas": [
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "Candidates": [
+    {
+      "Name": "legacy-T",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 80,
+        "NumberOfLeaves": 7,
+        "MinimumExampleCountPerLeaf": 10,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Technical"
+        ]
+      }
+    },
+    {
+      "Name": "legacy-F",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 80,
+        "NumberOfLeaves": 7,
+        "MinimumExampleCountPerLeaf": 10,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Fundamental"
+        ]
+      }
+    },
+    {
+      "Name": "legacy-M",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 80,
+        "NumberOfLeaves": 7,
+        "MinimumExampleCountPerLeaf": 10,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Macro"
+        ]
+      }
+    },
+    {
+      "Name": "legacy-TF",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 80,
+        "NumberOfLeaves": 7,
+        "MinimumExampleCountPerLeaf": 10,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Technical",
+          "Fundamental"
+        ]
+      }
+    },
+    {
+      "Name": "legacy-TM",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 80,
+        "NumberOfLeaves": 7,
+        "MinimumExampleCountPerLeaf": 10,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Technical",
+          "Macro"
+        ]
+      }
+    },
+    {
+      "Name": "legacy-FM",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 80,
+        "NumberOfLeaves": 7,
+        "MinimumExampleCountPerLeaf": 10,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Fundamental",
+          "Macro"
+        ]
+      }
+    },
+    {
+      "Name": "legacy-TFM",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 80,
+        "NumberOfLeaves": 7,
+        "MinimumExampleCountPerLeaf": 10,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Technical",
+          "Fundamental",
+          "Macro"
+        ]
+      }
+    },
+    {
+      "Name": "small-T",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 40,
+        "NumberOfLeaves": 3,
+        "MinimumExampleCountPerLeaf": 100,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Technical"
+        ]
+      }
+    },
+    {
+      "Name": "small-F",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 40,
+        "NumberOfLeaves": 3,
+        "MinimumExampleCountPerLeaf": 100,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Fundamental"
+        ]
+      }
+    },
+    {
+      "Name": "small-M",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 40,
+        "NumberOfLeaves": 3,
+        "MinimumExampleCountPerLeaf": 100,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Macro"
+        ]
+      }
+    },
+    {
+      "Name": "small-TF",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 40,
+        "NumberOfLeaves": 3,
+        "MinimumExampleCountPerLeaf": 100,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Technical",
+          "Fundamental"
+        ]
+      }
+    },
+    {
+      "Name": "small-TM",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 40,
+        "NumberOfLeaves": 3,
+        "MinimumExampleCountPerLeaf": 100,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Technical",
+          "Macro"
+        ]
+      }
+    },
+    {
+      "Name": "small-FM",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 40,
+        "NumberOfLeaves": 3,
+        "MinimumExampleCountPerLeaf": 100,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Fundamental",
+          "Macro"
+        ]
+      }
+    },
+    {
+      "Name": "small-TFM",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 40,
+        "NumberOfLeaves": 3,
+        "MinimumExampleCountPerLeaf": 100,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Technical",
+          "Fundamental",
+          "Macro"
+        ]
+      }
+    },
+    {
+      "Name": "stump-T",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 40,
+        "NumberOfLeaves": 2,
+        "MinimumExampleCountPerLeaf": 250,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Technical"
+        ]
+      }
+    },
+    {
+      "Name": "stump-F",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 40,
+        "NumberOfLeaves": 2,
+        "MinimumExampleCountPerLeaf": 250,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Fundamental"
+        ]
+      }
+    },
+    {
+      "Name": "stump-M",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 40,
+        "NumberOfLeaves": 2,
+        "MinimumExampleCountPerLeaf": 250,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Macro"
+        ]
+      }
+    },
+    {
+      "Name": "stump-TF",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 40,
+        "NumberOfLeaves": 2,
+        "MinimumExampleCountPerLeaf": 250,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Technical",
+          "Fundamental"
+        ]
+      }
+    },
+    {
+      "Name": "stump-TM",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 40,
+        "NumberOfLeaves": 2,
+        "MinimumExampleCountPerLeaf": 250,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Technical",
+          "Macro"
+        ]
+      }
+    },
+    {
+      "Name": "stump-FM",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 40,
+        "NumberOfLeaves": 2,
+        "MinimumExampleCountPerLeaf": 250,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Fundamental",
+          "Macro"
+        ]
+      }
+    },
+    {
+      "Name": "stump-TFM",
+      "Options": {
+        "Context": [],
+        "NumberOfIterations": 40,
+        "NumberOfLeaves": 2,
+        "MinimumExampleCountPerLeaf": 250,
+        "LearningRate": 0.03,
+        "Partition": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "TechnicalTarget": null,
+        "FundamentalTarget": null,
+        "OutputTarget": null,
+        "Categories": null,
+        "ContextKnowledgeMode": "StrictObservedAsOf",
+        "MacroTarget": {
+          "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+          "HorizonSessions": 63,
+          "Currency": "USD",
+          "ClassOrder": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ]
+        },
+        "MacroKnowledgeMode": "HistoricalReconstruction",
+        "ContextFeatures": [],
+        "CategoryFeatures": [],
+        "PartitionOptions": {
+          "L2": 0.1,
+          "MaximumIterations": 200,
+          "MinimumClassSupport": 10,
+          "MinimumTrainingDates": 60,
+          "MinimumCalibrationRows": 60,
+          "MinimumCalibrationDates": 40,
+          "CalibrationFraction": 0.25,
+          "ProbabilityFloor": 1e-12,
+          "Seed": 1919
+        },
+        "ExpertSubset": [
+          "Technical",
+          "Fundamental",
+          "Macro"
+        ]
+      }
+    }
+  ],
+  "NewsIncluded": false,
+  "PromotionRequested": false
+}

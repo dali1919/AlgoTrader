@@ -71,6 +71,19 @@ class ExpertSignalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.uncertainty(rows, 'Expert', 'HistoricalPrior', 50, 3, 19, 3)
 
+    def test_market_rows_preserve_json_serializable_labels_and_next_open_costs(self):
+        import datetime as dt
+        import json
+        start = dt.datetime(2010,1,1,21,tzinfo=dt.timezone.utc)
+        bars = [dict(AvailableAt=(start+dt.timedelta(days=i)).isoformat(), Open=100, Close=102+i*.01) for i in range(300)]
+        request = dict(ObservationStart=start.isoformat(), EvaluationCutoff=(start+dt.timedelta(days=400)).isoformat(),
+                       Horizons=[dict(HorizonSessions=63,RoundTripCostBps=20,BoundaryRule='UpperInclusive',Boundaries=[-.05,.05])])
+        rows = m.market_rows([dict(Symbol='DEV',Currency='USD',PriceConvention='SplitAdjustedOHLCNoDividends',Bars=bars)],request)
+        self.assertEqual(len(rows),18)
+        self.assertEqual(rows[0]['LabelAvailableAt'],bars[282]['AvailableAt'])
+        self.assertEqual(rows[0]['Class'],1)
+        self.assertTrue(json.dumps(rows))
+
     def test_integrity_rejects_changed_input_and_gate_requires_stability(self):
         with tempfile.TemporaryDirectory() as root:
             path = Path(root) / 'input'

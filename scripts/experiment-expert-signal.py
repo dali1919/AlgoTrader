@@ -250,7 +250,7 @@ def market_rows(series, request):
             if dates[index] < time(request['ObservationStart']) or dates[end] > time(request['EvaluationCutoff']):
                 continue
             value = close[end]/opening[index+1]*(1-horizon['RoundTripCostBps']/10000)-1
-            label = sum(value > b if horizon['BoundaryRule']=='UpperInclusive' else value >= b for b in horizon['Boundaries'])
+            label = int(sum(value > b if horizon['BoundaryRule']=='UpperInclusive' else value >= b for b in horizon['Boundaries']))
             features = np.asarray([close[index]/close[index-20]-1,close[index]/close[index-60]-1,vol[index]],dtype=np.float32).astype(float).tolist()
             rows.append(dict(Symbol=item['Symbol'],DecisionAt=dates[index].isoformat(),LabelAvailableAt=dates[end].isoformat(),Class=label,Features=features))
     return rows

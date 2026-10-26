@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AlgoTrader.Domain/AlgoTrader.Domain.csproj" />
+    <ProjectReference Include="../AlgoTrader.MachineLearning.Contracts/AlgoTrader.MachineLearning.Contracts.csproj" />
+    <PackageReference Include="Microsoft.ML" Version="4.0.2" />
+    <PackageReference Include="Microsoft.ML.LightGbm" Version="4.0.2" />
+  </ItemGroup>
+</Project>

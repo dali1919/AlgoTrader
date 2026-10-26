@@ -1,11 +1,58 @@
-using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json;
+using AlgoTrader.Domain;
+using AlgoTrader.Ensemble.ML;
 using AlgoTrader.Fundamental.Research;
 using AlgoTrader.MachineLearning;
+using AlgoTrader.Macro.ML;
 using AlgoTrader.Persistence.MachineLearning.Sqlite;
-using AlgoTrader.Ensemble.ML;
 
 var metaJson = new JsonSerializerOptions { PropertyNameCaseInsensitive = true, WriteIndented = true };
+if (args.Length == 6 && args[0] == "macro-features")
+{
+    var vintages = JsonSerializer.Deserialize<NativeMacroVintage[]>(await File.ReadAllTextAsync(args[1]), metaJson)!;
+    var settings = JsonSerializer.Deserialize<MacroMlOptions>(await File.ReadAllTextAsync(args[2]), metaJson)!;
+    var features = new MacroMlFeatureBuilder(vintages).Build(args[3], DateTimeOffset.Parse(args[4], System.Globalization.CultureInfo.InvariantCulture), settings);
+    await using var destination = new FileStream(Path.GetFullPath(args[5]), FileMode.CreateNew, FileAccess.Write);
+    await JsonSerializer.SerializeAsync(destination, features, metaJson);
+    return 0;
+}
+if (args.Length == 6 && args[0] == "macro-train")
+{
+    var rows = JsonSerializer.Deserialize<MacroMlTrainingRow[]>(await File.ReadAllTextAsync(args[1]), metaJson)!;
+    var settings = JsonSerializer.Deserialize<MacroMlOptions>(await File.ReadAllTextAsync(args[2]), metaJson)!;
+    var development = JsonSerializer.Deserialize<string[]>(await File.ReadAllTextAsync(args[4]), metaJson)!;
+    var model = new MacroMlTrainer().Train(rows, settings, DateTimeOffset.Parse(args[3], System.Globalization.CultureInfo.InvariantCulture), development);
+    await using var destination = new FileStream(Path.GetFullPath(args[5]), FileMode.CreateNew, FileAccess.Write);
+    await JsonSerializer.SerializeAsync(destination, model, metaJson);
+    return 0;
+}
+if (args.Length == 4 && args[0] == "macro-predict")
+{
+    var model = JsonSerializer.Deserialize<MacroMlModel>(await File.ReadAllTextAsync(args[1]), metaJson)!;
+    var features = JsonSerializer.Deserialize<MacroMlFeatures>(await File.ReadAllTextAsync(args[2]), metaJson)!;
+    var signal = new MacroMlPredictor(model).Predict(features);
+    await using var destination = new FileStream(Path.GetFullPath(args[3]), FileMode.CreateNew, FileAccess.Write);
+    await JsonSerializer.SerializeAsync(destination, signal, metaJson);
+    return 0;
+}
+if (args.Length == 3 && args[0] == "macro-stage")
+{
+    var model = JsonSerializer.Deserialize<MacroMlModel>(await File.ReadAllTextAsync(args[1]), metaJson)!;
+    var store = new SqliteMlResearchStore("Data Source=" + Path.GetFullPath(args[2]), MacroMlModel.Engine, model.Options.TargetId);
+    await store.InitializeAsync();
+    Console.WriteLine(await new MacroMlRepository(store).StageAsync(model, DateTimeOffset.UtcNow));
+    return 0;
+}
+if (args.Length == 7 && args[0] == "macro-meta-study")
+{
+    var vintages = JsonSerializer.Deserialize<NativeMacroVintage[]>(await File.ReadAllTextAsync(args[2]), metaJson)!;
+    var macroOptions = JsonSerializer.Deserialize<MacroMlOptions>(await File.ReadAllTextAsync(args[3]), metaJson)!;
+    var settings = JsonSerializer.Deserialize<LightGbmMetaOptions>(await File.ReadAllTextAsync(args[4]), metaJson)!;
+    var assets = JsonSerializer.Deserialize<Dictionary<string, string>>(await File.ReadAllTextAsync(args[5]), metaJson)!;
+    await MacroMetaComparisonStudy.RunAsync(Path.GetFullPath(args[1]), vintages, macroOptions, settings, assets, Path.GetFullPath(args[6]));
+    return 0;
+}
 if (args.Length == 6 && args[0] == "meta-study")
 {
     var metaOptions = JsonSerializer.Deserialize<LightGbmMetaOptions>(await File.ReadAllTextAsync(args[2]), metaJson)!;
@@ -69,7 +116,7 @@ if (args.Length == 3 && args[0] == "replay")
 }
 if (args.Length is not (3 or 4) || args[0] != "study")
 {
-    Console.Error.WriteLine("Usage: study request.json output [db] | meta-study base options assets contexts output | meta-train rows options cutoff development model | meta-stage model db | meta-input input options db | meta-promote decision db");
+    Console.Error.WriteLine("Usage: macro-features vintages options symbol cutoff features | macro-train rows options cutoff development model | macro-predict model features signal | macro-stage model db | macro-meta-study base vintages macro-options meta-options assets output | study request.json output [db] | meta-study base options assets contexts output | meta-train rows options cutoff development model | meta-stage model db | meta-input input options db | meta-promote decision db");
     return 2;
 }
 var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };

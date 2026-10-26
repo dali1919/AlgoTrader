@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
-using AlgoTrader.Ensemble.ML;
 using AlgoTrader.Aggregation;
+using AlgoTrader.Ensemble.ML;
 
 namespace AlgoTrader.Aggregation.ML;
 
@@ -42,7 +42,7 @@ public sealed class LightGbmAggregationService(MetaAggregationOptions options, M
         }
         var model = await new LightGbmMetaRepository(store).ReadAsync(registry.CurrentId, cancellationToken)
             ?? throw new InvalidDataException("The promoted meta-model is absent.");
-        if (!options.AllowHistoricalContextModels && model.Options.ContextKnowledgeMode != "StrictObservedAsOf")
+        if (!options.AllowHistoricalContextModels && (model.Options.ContextKnowledgeMode != "StrictObservedAsOf" || model.Options.MacroKnowledgeMode == "HistoricalReconstruction"))
         {
             throw new InvalidOperationException("Historical context reconstruction models require explicit research opt-in.");
         }
@@ -69,7 +69,8 @@ public sealed class LightGbmAggregationService(MetaAggregationOptions options, M
         var technicalProfile = model.Options.TechnicalTarget ?? new MetaTargetDefinition(model.TargetId, model.HorizonSessions, model.Currency, model.ClassOrder);
         var fundamentalProfile = model.Options.FundamentalTarget ?? technicalProfile;
         var missingContext = new List<string>();
-        var offset = technicalProfile.ClassOrder.Length + fundamentalProfile.ClassOrder.Length + 1;
+        var offset = technicalProfile.ClassOrder.Length + fundamentalProfile.ClassOrder.Length + 1
+            + (model.Options.MacroTarget?.ClassOrder.Length + 1 ?? 0);
         foreach (var definition in model.Options.ContextFeatures)
         {
             if (snapshot.Values[offset + 1] == 0)
@@ -91,6 +92,9 @@ public sealed class LightGbmAggregationService(MetaAggregationOptions options, M
         {
             TechnicalTarget = new(technicalProfile.TargetId, technicalProfile.HorizonSessions, technicalProfile.Currency, technicalProfile.ClassOrder),
             FundamentalTarget = new(fundamentalProfile.TargetId, fundamentalProfile.HorizonSessions, fundamentalProfile.Currency, fundamentalProfile.ClassOrder),
+            MacroKnowledgeMode = model.Options.MacroTarget is null ? null : model.Options.MacroKnowledgeMode ?? "StrictObservedAsOf",
+            MacroTarget = model.Options.MacroTarget is { } macroProfile
+                ? new(macroProfile.TargetId, macroProfile.HorizonSessions, macroProfile.Currency, macroProfile.ClassOrder) : null,
             ContextFeatures = model.Options.ContextFeatures.Select(item => item.Name).Concat(model.Options.CategoryFeatures.Select(item => item.Name)).ToArray(),
             MissingContext = missingContext.ToArray(),
             ContextKnowledgeMode = model.Options.ContextKnowledgeMode

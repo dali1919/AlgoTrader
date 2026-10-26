@@ -48,14 +48,31 @@ public sealed class LightGbmMetaPredictor
         {
             throw new ArgumentException("Fundamental probabilities must match their explicit availability mask.");
         }
-        for (var index = presence + 1; index < presence + 1 + 2 * _model.Options.ContextFeatures.Length; index += 2)
+        var contextStart = presence + 1;
+        if (_model.Options.MacroTarget is not null)
+        {
+            var macroCount = _model.Options.MacroTarget.ClassOrder.Length;
+            var macro = snapshot.Values.Skip(contextStart).Take(macroCount).ToArray();
+            var present = snapshot.Values[contextStart + macroCount];
+            if (present is not (0 or 1) || macro.Any(value => value is < 0 or > 1)
+                || present == 1 && Math.Abs(macro.Sum() - 1) > 1e-6 || present == 0 && macro.Any(value => value != 0))
+            {
+                throw new ArgumentException("Macro probabilities must preserve their explicit availability mask.");
+            }
+            if (present == 0)
+            {
+                throw new InvalidOperationException("The configured macro expert is unavailable; three-expert forecast withheld.");
+            }
+            contextStart += macroCount + 1;
+        }
+        for (var index = contextStart; index < contextStart + 2 * _model.Options.ContextFeatures.Length; index += 2)
         {
             if (snapshot.Values[index + 1] is not (0 or 1) || snapshot.Values[index + 1] == 0 && snapshot.Values[index] != 0)
             {
                 throw new ArgumentException("Context values must preserve their explicit missingness masks.");
             }
         }
-        var categoryIndex = presence + 1 + 2 * _model.Options.ContextFeatures.Length;
+        var categoryIndex = contextStart + 2 * _model.Options.ContextFeatures.Length;
         foreach (var definition in _model.Options.CategoryFeatures)
         {
             var flags = snapshot.Values.Skip(categoryIndex).Take(definition.AllowedValues.Length).ToArray();

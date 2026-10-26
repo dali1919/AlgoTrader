@@ -25,6 +25,10 @@ public sealed class AggregationMetaDependencyTests
         Assert.That(references, Has.Some.Contains("AlgoTrader.Ensemble.ML/"));
         Assert.That(references, Has.None.Contains(".Sqlite"));
         Assert.That(references, Has.None.Contains("AlgoTrader.Hosting/"));
+        var macro = XDocument.Load(Path.Combine(root, "src/AlgoTrader.Macro.ML/AlgoTrader.Macro.ML.csproj"));
+        Assert.That(macro.Descendants("ProjectReference").Select(node => (string)node.Attribute("Include")!),
+            Has.All.Matches<string>(value => value.Contains("AlgoTrader.Domain/") || value.Contains("AlgoTrader.MachineLearning.Contracts/")));
+        Assert.That(File.ReadAllText(Path.Combine(root, "AlgoTrader.sln")), Does.Contain("AlgoTrader.Macro.ML.csproj"));
         Assert.That(File.ReadAllText(Path.Combine(root, "AlgoTrader.sln")), Does.Contain("AlgoTrader.Aggregation.ML.csproj"));
     }
 }

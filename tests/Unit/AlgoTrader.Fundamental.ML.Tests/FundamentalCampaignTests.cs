@@ -1,8 +1,10 @@
 using System.Security.Cryptography;
 using System.Text.Json;
+using AlgoTrader.Domain;
 using AlgoTrader.Ensemble.ML;
 using AlgoTrader.Fundamental.Features;
 using AlgoTrader.Fundamental.Research;
+using AlgoTrader.Macro.ML;
 using AlgoTrader.Technical.ML;
 using NUnit.Framework;
 
@@ -38,8 +40,11 @@ public sealed class FundamentalCampaignTests
                         };
                         var fact = new Dictionary<string, object>
                         {
-                            ["end"] = $"{year}-12-31", ["val"] = (1000 + (year - 2010) * 90) * scale,
-                            ["filed"] = $"{year + 1}-02-15", ["form"] = "10-K", ["accn"] = $"{cik}-{year}"
+                            ["end"] = $"{year}-12-31",
+                            ["val"] = (1000 + (year - 2010) * 90) * scale,
+                            ["filed"] = $"{year + 1}-02-15",
+                            ["form"] = "10-K",
+                            ["accn"] = $"{cik}-{year}"
                         };
                         if (!assets)
                         {
@@ -47,12 +52,25 @@ public sealed class FundamentalCampaignTests
                         }
                         return fact;
                     }).ToArray();
-                    concepts[concept] = new { units = new Dictionary<string, object> { ["USD"] = facts } };
+                    concepts[concept] = new
+                    {
+                        units = new Dictionary<string, object> { ["USD"] = facts }
+                    };
                 }
-                var bytes = JsonSerializer.SerializeToUtf8Bytes(new { cik, facts = new Dictionary<string, object> { ["us-gaap"] = concepts } });
+                var bytes = JsonSerializer.SerializeToUtf8Bytes(new
+                {
+                    cik,
+                    facts = new Dictionary<string, object> { ["us-gaap"] = concepts }
+                });
                 var relative = $"sec/{symbol}.companyfacts.json";
                 await File.WriteAllBytesAsync(Path.Combine(sourceDirectory, relative), bytes);
-                captures.Add(new { Path = relative, Sha256 = Convert.ToHexString(SHA256.HashData(bytes)), ObservedAt = "2026-10-26T00:00:00Z", Status = "Captured" });
+                captures.Add(new
+                {
+                    Path = relative,
+                    Sha256 = Convert.ToHexString(SHA256.HashData(bytes)),
+                    ObservedAt = "2026-10-26T00:00:00Z",
+                    Status = "Captured"
+                });
             }
             await File.WriteAllTextAsync(Path.Combine(sourceDirectory, "manifest.json"), JsonSerializer.Serialize(captures));
             var bars = new List<TechnicalMlBar>();
@@ -101,6 +119,28 @@ public sealed class FundamentalCampaignTests
             Assert.That(File.Exists(Path.Combine(treeOutput, "context-snapshots.json")), Is.True);
             Assert.That(treePredictions.RootElement.GetArrayLength(), Is.EqualTo(checkedRows));
             Assert.That(treePredictions.RootElement.EnumerateArray().All(row => row.GetProperty("Mode").GetString() == "LightGbmMeta"), Is.True);
+            var macroOutput = Path.Combine(root, "macro-three-experts");
+            var vintages = Enumerable.Range(0, 180).SelectMany(index =>
+            {
+                var month = new DateOnly(2010, 1, 1).AddMonths(index);
+                var available = new DateTimeOffset(month.AddMonths(1).ToDateTime(TimeOnly.MinValue), TimeSpan.Zero);
+                return new[] { ("FEDFUNDS", 1 + index % 12 * .1), ("CPIAUCSL", 200 + index), ("UNRATE", 4 + index % 6 * .1) }
+                    .Select(pair => new NativeMacroVintage(pair.Item1 + index, pair.Item1, month, pair.Item2, available, "synthetic-capture", available));
+            }).Where(row => row.AvailableAtUtc <= At(2023)).ToArray();
+            var macroOptions = new MacroMlOptions(protocol.TargetId, 5, "USD", protocol.ClassNames.ToArray(),
+                NumberOfIterations: 10, MinimumClassSupport: 3, MinimumTrainingDates: 40, MinimumCalibrationDates: 20);
+            var metaOptions = new LightGbmMetaOptions(NumberOfIterations: 10, Partition: new LearnedEnsembleOptions(
+                MinimumClassSupport: 3, MinimumTrainingDates: 20, MinimumCalibrationRows: 20, MinimumCalibrationDates: 10));
+            var assets = new Dictionary<string, string> { ["AAPL"] = "Equity", ["XOM"] = "Equity" };
+            await MacroMetaComparisonStudy.RunAsync(output, vintages, macroOptions, metaOptions, assets, macroOutput);
+            var macroPredictions = JsonSerializer.Deserialize<MacroMetaObservation[]>(await File.ReadAllTextAsync(Path.Combine(macroOutput, "observations.json")))!;
+            Assert.That(macroPredictions.Length, Is.EqualTo(checkedRows));
+            Assert.That(macroPredictions.Where(row => row.UnavailableReason is null).All(row => row.TechnicalFundamentalMacro is { Length: 3 } && Math.Abs(row.TechnicalFundamentalMacro.Sum() - 1) < 1e-9), Is.True);
+            Assert.That(macroPredictions.Any(row => row.UnavailableReason == "MissingOrStaleMacroFeatures" && row.TechnicalFundamentalMacro is null), Is.True);
+            Assert.That(macroPredictions.Any(row => !string.IsNullOrWhiteSpace(row.MacroModelId)), Is.True);
+            Assert.That(File.Exists(Path.Combine(macroOutput, "summary.json")), Is.True);
+            Assert.ThrowsAsync<ArgumentException>(() => MacroMetaComparisonStudy.RunAsync(output, vintages, macroOptions, metaOptions, assets, macroOutput));
+            Assert.ThrowsAsync<ArgumentException>(() => MacroMetaComparisonStudy.RunAsync(output, vintages, macroOptions with { TargetId = "wrong" }, metaOptions, assets, Path.Combine(root, "wrong-target")));
             Assert.ThrowsAsync<IOException>(() => FundamentalComparisonStudy.RunAsync(request, output));
             await File.AppendAllTextAsync(Path.Combine(sourceDirectory, "sec", "AAPL.companyfacts.json"), " ");
             Assert.ThrowsAsync<InvalidDataException>(() => FundamentalComparisonStudy.RunAsync(request, Path.Combine(root, "tampered")));

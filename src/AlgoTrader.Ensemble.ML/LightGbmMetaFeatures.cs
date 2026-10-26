@@ -12,24 +12,38 @@ public static class LightGbmMetaFeatures
     public static string[] Names(string[] classes, LightGbmMetaOptions options) =>
         TechnicalClasses(classes, options).Select(name => "Technical." + name)
             .Concat(FundamentalClasses(classes, options).Select(name => "Fundamental." + name))
-            .Concat(["Fundamental.Present"]).Concat(options.ContextFeatures.SelectMany(item => new[] { item.Name + ".Value", item.Name + ".Present" }))
+            .Concat(["Fundamental.Present"])
+            .Concat(options.MacroTarget is null ? [] : options.MacroTarget.ClassOrder.Select(name => "Macro." + name).Append("Macro.Present"))
+            .Concat(options.ContextFeatures.SelectMany(item => new[] { item.Name + ".Value", item.Name + ".Present" }))
             .Concat(options.CategoryFeatures.SelectMany(item => item.AllowedValues.Select(value => item.Name + "." + value).Append(item.Name + ".Present")))
             .Concat(AssetClasses.Select(name => "AssetClass." + name)).ToArray();
 
-    public static string SchemaId(string[] classes, LightGbmMetaOptions options, string targetId, int horizonSessions, string currency) => MlContentIdentity.Compute(new
-    {
-        Version = "LightGbmMetaFeatures-v1",
-        TargetId = targetId,
-        HorizonSessions = horizonSessions,
-        Currency = currency,
-        options.TechnicalTarget,
-        options.FundamentalTarget,
-        Classes = classes,
-        Context = options.ContextFeatures,
-        Categories = options.CategoryFeatures,
-        options.ContextKnowledgeMode,
-        Features = Names(classes, options)
-    });
+    public static string SchemaId(string[] classes, LightGbmMetaOptions options, string targetId, int horizonSessions, string currency) => options.MacroTarget is not null
+        ? MlContentIdentity.Compute(new
+        {
+            BaseSchema = SchemaId(classes, options with
+            {
+                MacroTarget = null,
+                MacroKnowledgeMode = null
+            }, targetId, horizonSessions, currency),
+            options.MacroTarget,
+            KnowledgeMode = options.MacroKnowledgeMode ?? "StrictObservedAsOf",
+            Features = Names(classes, options)
+        })
+        : MlContentIdentity.Compute(new
+        {
+            Version = "LightGbmMetaFeatures-v1",
+            TargetId = targetId,
+            HorizonSessions = horizonSessions,
+            Currency = currency,
+            options.TechnicalTarget,
+            options.FundamentalTarget,
+            Classes = classes,
+            Context = options.ContextFeatures,
+            Categories = options.CategoryFeatures,
+            options.ContextKnowledgeMode,
+            Features = Names(classes, options)
+        });
 
     public static MlFeatureSnapshot CreateSnapshot(LightGbmMetaInput input, LightGbmMetaOptions options, DateTimeOffset recordedAt)
     {
@@ -58,6 +72,16 @@ public static class LightGbmMetaFeatures
                 throw new ArgumentException("Fundamental signals must preserve their own declared target and the shared decision cutoff.");
             }
         }
+        if (input.Macro is not null)
+        {
+            input.Macro.Validate();
+            if ((input.MacroKnowledgeMode ?? "StrictObservedAsOf") != (options.MacroKnowledgeMode ?? "StrictObservedAsOf")
+                || options.MacroTarget is null || input.Macro.Engine != "Macro" || !options.MacroTarget.Matches(input.Macro)
+                || input.Macro.Symbol != technical.Symbol || input.Macro.DecisionAt != technical.DecisionAt || input.Macro.Currency != outputTarget.Currency)
+            {
+                throw new ArgumentException("Macro signals must preserve their declared target and shared instrument/decision cutoff.");
+            }
+        }
         var names = Names(outputTarget.ClassOrder, options);
         if (names.Distinct().Count() != names.Length)
         {
@@ -66,6 +90,11 @@ public static class LightGbmMetaFeatures
         var values = technical.Probabilities.Select(value => (float)value).ToList();
         values.AddRange(input.Fundamental?.Probabilities.Select(value => (float)value) ?? Enumerable.Repeat(0f, fundamentalTarget.ClassOrder.Length));
         values.Add(input.Fundamental is null ? 0 : 1);
+        if (options.MacroTarget is not null)
+        {
+            values.AddRange(input.Macro?.Probabilities.Select(value => (float)value) ?? Enumerable.Repeat(0f, options.MacroTarget.ClassOrder.Length));
+            values.Add(input.Macro is null ? 0 : 1);
+        }
         foreach (var definition in options.ContextFeatures)
         {
             var observation = input.Context.SingleOrDefault(item => item.Name == definition.Name);

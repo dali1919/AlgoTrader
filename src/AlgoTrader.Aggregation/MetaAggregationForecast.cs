@@ -12,6 +12,14 @@ public sealed record MetaAggregationForecast(string Symbol, string TargetId, int
     {
         get; init;
     }
+    public MetaAggregationTarget? MacroTarget
+    {
+        get; init;
+    }
+    public string? MacroKnowledgeMode
+    {
+        get; init;
+    }
     public string[] ContextFeatures { get; init; } = [];
     public string[] MissingContext { get; init; } = [];
     public string ContextKnowledgeMode { get; init; } = "StrictObservedAsOf";

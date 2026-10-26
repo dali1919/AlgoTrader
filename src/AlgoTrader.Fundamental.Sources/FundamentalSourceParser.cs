@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 using AlgoTrader.Fundamental.Features;
+using AlgoTrader.MachineLearning;
 
 namespace AlgoTrader.Fundamental.Sources;
 
@@ -8,10 +9,12 @@ public static class FundamentalSourceParser
 {
     private static readonly IReadOnlyDictionary<string, string[]> Tags = new Dictionary<string, string[]>
     {
-        ["Revenue"] = ["RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet", "Revenues", "SalesRevenueGoodsNet"],
+        ["Revenue"] = ["RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet", "Revenues", "SalesRevenueGoodsNet", "RegulatedAndUnregulatedOperatingRevenue"],
         ["OperatingIncome"] = ["OperatingIncomeLoss"],
         ["NetIncome"] = ["NetIncomeLoss", "ProfitLoss"],
         ["OperatingCashFlow"] = ["NetCashProvidedByUsedInOperatingActivities"],
+        ["OperatingCashFlowContinuing"] = ["NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"],
+        ["OperatingCashFlowDiscontinued"] = ["CashProvidedByUsedInOperatingActivitiesDiscontinuedOperations"],
         ["Assets"] = ["Assets"],
         ["DebtCurrent"] = ["LongTermDebtCurrent"],
         ["DebtNoncurrent"] = ["LongTermDebtNoncurrent"],
@@ -102,6 +105,26 @@ public static class FundamentalSourceParser
                     throw new ArgumentException("Ambiguous same-accession SEC fact; mapping review is required.");
                 }
                 facts.Add(selected[0]);
+            }
+        }
+        // Continuing cash flow is not an alias for total cash flow. Reconstruct only
+        // when both signed components exist for the exact period in the same filing.
+        foreach (var group in facts.Where(fact => fact.PeriodStart.HasValue
+            && fact.Concept is "OperatingCashFlowContinuing" or "OperatingCashFlowDiscontinued")
+            .GroupBy(fact => (fact.PeriodStart, fact.PeriodEnd, fact.Version)).ToArray())
+        {
+            if (group.Select(fact => fact.Concept).Distinct().Count() == 2
+                && !facts.Any(fact => fact.Concept == "OperatingCashFlow" && fact.PeriodStart == group.Key.PeriodStart
+                    && fact.PeriodEnd == group.Key.PeriodEnd && fact.Version == group.Key.Version))
+            {
+                facts.Add(group.First() with
+                {
+                    Concept = "OperatingCashFlow",
+                    Value = group.Sum(fact => fact.Value),
+                    AvailableFrom = group.Max(fact => fact.AvailableFrom),
+                    FirstObservedAt = group.Max(fact => fact.FirstObservedAt),
+                    SourceHash = MlContentIdentity.Compute(group.OrderBy(fact => fact.Concept).ToArray())
+                });
             }
         }
         if (debtComponents is not null)

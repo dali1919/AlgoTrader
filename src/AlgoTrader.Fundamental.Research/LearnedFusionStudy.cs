@@ -59,6 +59,7 @@ public static class LearnedFusionStudy
         var results = new List<LearnedFusionObservation>();
         var statuses = new List<object>();
         var maximumReplayError = 0.0;
+        var singleReplayRows = 0;
         foreach (var horizon in request.Horizons)
         {
             var histories = Array.Empty<EnsembleValidationRow>();
@@ -117,24 +118,36 @@ public static class LearnedFusionStudy
                     }, cancellationToken);
                 }
                 var predictor = new LearnedEnsemblePredictor();
-                foreach (var row in outerRows)
+                var technicalSignals = outerRows.Select(row => new MulticlassEngineSignal("Technical", row.TechnicalModelId,
+                    row.Symbol, row.TargetId, horizon.HorizonSessions, horizon.Currency, horizon.ClassNames.ToArray(),
+                    row.DecisionAt, technical.CalibrationKnowledgeThrough, row.Technical)).ToArray();
+                var fundamentalSignals = outerRows.Select((row, index) => technicalSignals[index] with
                 {
-                    var technicalSignal = new MulticlassEngineSignal("Technical", row.TechnicalModelId, row.Symbol, row.TargetId,
-                        horizon.HorizonSessions, horizon.Currency, horizon.ClassNames.ToArray(), row.DecisionAt,
-                        technical.CalibrationKnowledgeThrough, row.Technical);
-                    var fundamentalSignal = technicalSignal with
-                    {
-                        Engine = "Fundamental",
-                        ModelId = row.FundamentalModelId,
-                        KnowledgeThrough = fundamental.CalibrationKnowledgeThrough,
-                        Probabilities = row.Fundamental
-                    };
-                    var prediction = model is null ? null : predictor.Predict(model, technicalSignal, fundamentalSignal);
+                    Engine = "Fundamental",
+                    ModelId = row.FundamentalModelId,
+                    KnowledgeThrough = fundamental.CalibrationKnowledgeThrough,
+                    Probabilities = row.Fundamental
+                }).ToArray();
+                var predictions = model is null ? null : predictor.PredictMany(model, technicalSignals, fundamentalSignals);
+                var replayPredictions = model is null ? null : predictor.PredictMany(
+                    JsonSerializer.Deserialize<LearnedEnsembleModel>(await File.ReadAllTextAsync(Path.Combine(directory, "learned-ensemble.model.json"), cancellationToken), Json)!,
+                    technicalSignals, fundamentalSignals);
+                for (var index = 0; index < outerRows.Length; index++)
+                {
+                    var row = outerRows[index];
+                    var prediction = predictions?[index];
                     if (prediction is not null)
                     {
-                        var replay = predictor.Predict(model!, technicalSignal, fundamentalSignal);
                         maximumReplayError = Math.Max(maximumReplayError,
-                            replay.Probabilities.Zip(prediction.Probabilities, (left, right) => Math.Abs(left - right)).Max());
+                            replayPredictions![index].Probabilities.Zip(prediction.Probabilities, (left, right) => Math.Abs(left - right)).Max());
+                        // Also compare against the original single-row native path.
+                        if (index % 125 == 0 || index == outerRows.Length - 1)
+                        {
+                            var single = predictor.Predict(model!, technicalSignals[index], fundamentalSignals[index]);
+                            maximumReplayError = Math.Max(maximumReplayError,
+                                single.Probabilities.Zip(prediction.Probabilities, (left, right) => Math.Abs(left - right)).Max());
+                            singleReplayRows++;
+                        }
                     }
                     results.Add(new(row.Symbol, row.DecisionAt, row.Horizon, horizon.HorizonSessions, row.Fold, row.Cohort,
                         row.TargetId, row.Class, row.Technical, row.Fundamental, row.Combined,
@@ -190,6 +203,7 @@ public static class LearnedFusionStudy
         {
             CheckedRows = results.Count(row => row.Mode == "LearnedFusion"),
             MaximumProbabilityError = maximumReplayError,
+            LegacySingleCheckedRows = singleReplayRows,
             Status = "VerifiedNativeMetaReplay",
             PredictiveValidation = "NotEstablished"
         }, cancellationToken);

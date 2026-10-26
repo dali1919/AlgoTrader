@@ -1,0 +1,11 @@
+{
+  "L2": 0.1,
+  "MaximumIterations": 200,
+  "MinimumClassSupport": 10,
+  "MinimumTrainingDates": 60,
+  "MinimumCalibrationRows": 60,
+  "MinimumCalibrationDates": 40,
+  "CalibrationFraction": 0.25,
+  "ProbabilityFloor": 1e-12,
+  "Seed": 1919
+}

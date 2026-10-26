@@ -8,6 +8,28 @@ namespace AlgoTrader.Fundamental.ML.Tests;
 [TestFixture]
 public sealed class LearnedEnsembleTests
 {
+    [Test]
+    public void PredictMany_MixedNativeAndFallbackRows_MatchesSinglePredictionExactly()
+    {
+        var model = new LearnedEnsembleTrainer().Train(Enumerable.Range(0, 300).Select(Row).ToArray(), Options(), Start.AddDays(310), ["asset"]);
+        var rows = Enumerable.Range(320, 6).Select(Row).ToArray();
+        var technical = rows.Select(row => row.Technical).ToArray();
+        var fundamental = rows.Select((row, index) => index == 2 ? null : row.Fundamental).ToArray();
+        var predictor = new LearnedEnsemblePredictor();
+        var expected = rows.Select((row, index) => predictor.Predict(model, row.Technical, fundamental[index])).ToArray();
+
+        var actual = predictor.PredictMany(model, technical, fundamental);
+
+        Assert.That(actual.Select(row => row.Mode), Is.EqualTo(expected.Select(row => row.Mode)));
+        Assert.That(actual.SelectMany(row => row.Probabilities), Is.EqualTo(expected.SelectMany(row => row.Probabilities)));
+        Assert.That(actual.SelectMany(row => row.RawProbabilities), Is.EqualTo(expected.SelectMany(row => row.RawProbabilities)));
+        Assert.That(predictor.PredictMany(model, technical, new MulticlassEngineSignal?[rows.Length]).All(row => row.Mode == "TechnicalOnlyFallback"), Is.True);
+        Assert.That(predictor.PredictMany(model, [], []), Is.Empty);
+        Assert.Throws<ArgumentException>(() => predictor.PredictMany(model, technical, []));
+        technical[^1] = technical[^1] with { TargetId = "wrong" };
+        Assert.Throws<ArgumentException>(() => predictor.PredictMany(model, technical, fundamental));
+    }
+
     private static readonly DateTimeOffset Start = DateTimeOffset.Parse("2020-01-01T21:00:00Z");
 
     private static EnsembleValidationRow Row(int index)

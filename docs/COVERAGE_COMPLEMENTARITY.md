@@ -18,7 +18,7 @@ The repaired source campaign uses exactly the same retained price/SEC bytes, obs
 
 References include uniform probabilities, a fitting-only date-weighted class prior (one pseudo-date per class), the native Technical fitting reference, raw Technical forecasts, equal TF/TM/FM/TFM arithmetic pools, and simplex weights on a frozen 0.25 grid. The selected pools use only the development OOF chronological calibration tail, never test outcomes or external issuer labels. The fitting prior excludes labels reaching the calibration boundary. This is a diagnostic selection policy, not an automatically promoted live allocation rule.
 
-The existing native logistic TF fusion is rerun with unchanged options. A batch inference path loads each native pipeline once; it matches the retained single-row method exactly in tests. Every study prediction is replayed in a second batch from the reopened saved artifact, and every 125th row plus each fold's last row is additionally checked through the original single-row method. Replay reports distinguish the full batch replay count from the additional single-row count. It uses all qualified TF OOF rows, whereas the other references use the retained complete Macro-covered meta input history. All are scored on the same test rows; their fitting populations differ explicitly, so this is an operational benchmark rather than a pure model-capacity ablation.
+The existing native logistic TF fusion is rerun with unchanged options. A batch inference path loads each native pipeline once; it matches the retained single-row method exactly in tests. Every study prediction is replayed in a second batch from the reopened saved artifact, and every 125th row plus each fold's last row is additionally checked through the original single-row method. Replay reports distinguish the full batch replay count from the additional single-row count. It uses all qualified TF OOF rows, whereas the other references use the retained complete Macro-covered meta input history. All are scored on the same test rows. The diagnostic compares exact fitting/calibration identities, including symbols, decision dates, label availability, classes and TF probabilities, for each fold. On the original experiment both partitions match exactly in all five folds; repaired-experiment matches are reported independently.
 
 Reports include expert top-class disagreement, both-wrong and one-wrong/other-correct frequencies, correlation of date-mean negative log losses, classwise reliability bins, mean probabilities versus observed class frequencies, and one-versus-rest calibration error. These are descriptive diagnostics, not causal feature importance or evidence of profitability.
 
@@ -49,3 +49,45 @@ python -m unittest discover -s scripts/tests
 ```
 
 Retain the native replay, source hashes, model artifacts, fitting/calibration support, per-observation predictions and test logs. HistoricalReconstruction remains explicit. Enlarging data coverage is not itself evidence of improved predictions or net portfolio returns.
+
+## Executed coverage and original-population diagnosis
+
+All thirteen repaired source folds completed, with 32,936 preparation and 12,296 final paired forecasts. Native replay verifies all 45,232 source forecasts with zero maximum probability difference. Source bytes, actual captures, targets, cohorts and training options remain frozen.
+
+| Population | Registered rows | Original fundamental coverage | Repaired fundamental coverage |
+| --- | ---: | ---: | ---: |
+| Development | 7,500 | 6,826 (91.01%) | 7,296 (97.28%) |
+| External | 5,000 | 3,125 (62.50%) | 5,000 (100%) |
+
+NEE, DUK and APD each recover all 625 final fundamental rows. PEP increases from 155 to 625. NEM retains 204 unavailable rows from 2024-04-30 through 2025-02-21: the retained quarterly cash-flow data do not supply a qualified total or both explicit components. Continuing operations alone is not substituted. This source coverage table does not imply that Macro is present on every row.
+
+The original experiment's 2,865 common-covered external rows give these diagnostic log losses:
+
+| Reference/model | Log loss |
+| --- | ---: |
+| Uniform | 1.098612 |
+| Native Technical training-frequency reference | 1.093691 |
+| Selected Technical output | 1.101555 |
+| Raw Technical ML | 1.127871 |
+| Native logistic TF | 1.094169 |
+| LightGBM TF | 1.092497 |
+| LightGBM TFM | 1.096110 |
+| Equal TF | 1.091767 |
+| Equal TM | 1.086930 |
+| Equal FM | 1.088714 |
+| Equal TFM | 1.087349 |
+| Calibration-selected TFM pool | 1.093040 |
+
+Simple averages are controls declared before this diagnostic, not automatically selected replacement models. The best observed average is not independent confirmation. The native logistic reference replays all 9,951 original final predictions with zero error and checks 87 additional single-row forecasts against batch inference.
+
+Technical uses Reference mode in four of the five final folds. Technical and Fundamental disagree on their top class on 18.05% of the original common external population; their date-mean NLL correlation is 0.631. Technical/Macro disagreement is 87.54%, with NLL correlation 0.249. Diversity therefore exists, but the tested meta-model does not establish incremental external value over these simple controls. These are descriptive associations rather than causal attribution.
+
+The universe has seven development sectors; Utilities is represented only externally. Newly covered utilities test transfer to a sector absent from development, not prior in-sector learning. Price-return targets still exclude dividends; no total-return or portfolio-performance claim is made.
+
+Repaired aggregate metrics, calibration tables, sector results, paired before/after comparisons and uncertainty intervals are retained in the PR's final research report/evidence archive. They must be read on their declared populations rather than compared directly to the smaller original sample.
+
+## Verification
+
+TDD first demonstrated absent revenue/cash-flow coverage and the rejected long fiscal quarter. Batch inference first failed to compile because the API was absent; after implementation a mixed native/fallback batch exactly matches the original single-row path, including raw probabilities, ordering and validation failures. The complete local suite passes 77 Fundamental/Ensemble/Macro tests, 62 unchanged Technical tests and 31 Python checks. Native source compilation covers twenty assemblies; production whitespace formatting passes.
+
+The full repository CI validates Release/Debug builds, 602 integration tests, 31 architecture checks and 322 data-certification tests. On the native batch implementation commit the global coverage is 18,148/19,652 (92.3%) and changed C# coverage is 84/85 (98.8%). Both blocking 80% thresholds remain unchanged. The local standard CLI build was attempted but fails in sandbox Process.StartTime; full solution builds are validated in CI. Heavy real-data campaigns use isolated runtime binaries and run sequentially after a failed concurrent local attempt; failed attempts are not predictive evidence.

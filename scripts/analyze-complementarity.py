@@ -139,7 +139,10 @@ def group_results(rows, symbols):
     if not rows: return None
     models=EXPERTS+('TwoExperts','ThreeExperts','Uniform','FittingPrior','EqualTF','EqualTM','EqualFM','EqualTFM','SelectedTF','SelectedTM','SelectedFM','SelectedTFM','NativeLogisticTF','TechnicalRaw','NativeTrainingPrior')
     metrics={field:macro.metrics(rows,field) for field in models}
+    macro_vectors=collections.defaultdict(set)
+    for row in rows:macro_vectors[row['DecisionAt']].add(tuple(round(v,12) for v in row['Macro']))
     return dict(Rows=len(rows), Symbols=sorted({row['Symbol'] for row in rows}), Metrics=metrics,
+                MacroDistinctVectorsPerDateRange=[min(map(len,macro_vectors.values())),max(map(len,macro_vectors.values()))],
                 Pairs={a+'_'+b:pair_diagnostic(rows,a,b) for a,b in itertools.combinations(EXPERTS,2)},
                 Calibration={field:calibration(rows,field) for field in EXPERTS+('TwoExperts','ThreeExperts','FittingPrior')},
                 ThreeExpertMeanNllImprovement95Interval={reference:block_interval(rows,'ThreeExperts',reference) for reference in ('Uniform','FittingPrior','SelectedTFM','NativeLogisticTF','TwoExperts')},
@@ -182,6 +185,24 @@ def analyze(base, meta, logistic, universe):
         cutoff=min(r['DecisionAt'] for r in tests)
         support=fit_references(inputs,model['CalibrationStart'],cutoff,development)
         if support['FittingRows'] != sum(model['TrainingClassCounts']): raise ValueError('Fitting population mismatch')
+        log_model=json.loads((logistic/('Medium-'+fold)/'learned-ensemble.model.json').read_text())
+        log_inputs=json.loads((logistic/('Medium-'+fold)/'meta-inputs.json').read_text())
+        def identity(t, f, label_at, label):
+            return (t['Symbol'],time(t['DecisionAt']),time(label_at),label,tuple(t['Probabilities']),tuple(f['Probabilities']))
+        def partition_identity(items, start, logistic_format):
+            def parts(row):
+                return (row['Technical'],row['Fundamental']) if logistic_format else (row['Input']['Technical'],row['Input']['Fundamental'])
+            fitting=set();calibrating=set()
+            for row in items:
+                t,f=parts(row);value=identity(t,f,row['LabelAvailableAt'],row['Class'])
+                if time(t['DecisionAt'])<time(start) and time(row['LabelAvailableAt'])<time(start):fitting.add(value)
+                elif time(t['DecisionAt'])>=time(start):calibrating.add(value)
+            return fitting,calibrating
+        native_partition=partition_identity(log_inputs,log_model['CalibrationStart'],True)
+        meta_partition=partition_identity(inputs,model['CalibrationStart'],False)
+        support.update(LogisticTrainingRows=log_model['TrainingRows'],LogisticCalibrationRows=log_model['CalibrationRows'],
+                       ExactLogisticFittingPopulationMatch=native_partition[0]==meta_partition[0],
+                       ExactLogisticCalibrationPopulationMatch=native_partition[1]==meta_partition[1])
         supports[fold]=support
         source_model=json.loads((base/('Medium-'+fold)/'technical.model.json').read_text())
         technical_selection[fold]=dict(source_model['Selection'], FundamentalInverseTemperature=json.loads((base/('Medium-'+fold)/'fundamental.model.json').read_text())['InverseTemperature'], MetaInverseTemperature=model['InverseTemperature'])
@@ -200,7 +221,7 @@ def analyze(base, meta, logistic, universe):
     for issuer in universe['issuers']:sectors[issuer['sector']].add(issuer['symbol'])
     covered,evidence=coverage(base)
     result=dict(Protocol='coverage-complementarity-v1',Retrospective=True,Promoted=False,ReferenceSupport=supports, TechnicalSelection=technical_selection,
-                LogisticReferenceTraining='Existing native learned-fusion; all qualified TF OOF rows, not restricted to macro coverage; same scored test rows',
+                LogisticReferenceTraining='Existing native learned-fusion; all qualified TF OOF; exact fitting/calibration identity comparison reported per fold; same scored test rows',
                 Groups={name:group_results(rows,symbols) for name,symbols in groups.items()},
                 ExternalSectors={name:group_results(rows,symbols & external) for name,symbols in sectors.items() if symbols & {row['Symbol'] for row in rows if row['Symbol'] in external}},
                 FundamentalCoverage=covered,Population='Identical complete T/F/M rows for every model within each group',

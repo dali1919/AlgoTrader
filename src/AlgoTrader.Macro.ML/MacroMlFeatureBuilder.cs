@@ -34,11 +34,17 @@ public sealed class MacroMlFeatureBuilder
         var admissible = _vintages.Where(row => row.AvailableAtUtc < decision
             && (options.KnowledgeMode == "HistoricalReconstruction" || row.RecordedAtUtc < decision)).ToArray();
         var groups = admissible.GroupBy(row => (row.Series, row.ObservationDate)).ToArray();
-        if (groups.Any(group => group.Where(row => row.AvailableAtUtc == group.Max(value => value.AvailableAtUtc)).Select(row => row.Value).Distinct().Count() > 1))
+        var selected = groups.Select(group =>
         {
-            throw new ArgumentException("Conflicting macro values at the same latest vintage cannot be resolved by input order.");
-        }
-        var selected = groups.Select(group => group.OrderByDescending(row => row.AvailableAtUtc).ThenBy(row => row.VersionId, StringComparer.Ordinal).First()).ToArray();
+            // Compute the maximum once per observation, not once per historical revision.
+            var latestAt = group.Max(row => row.AvailableAtUtc);
+            var latest = group.Where(row => row.AvailableAtUtc == latestAt).ToArray();
+            if (latest.Select(row => row.Value).Distinct().Count() > 1)
+            {
+                throw new ArgumentException("Conflicting macro values at the same latest vintage cannot be resolved by input order.");
+            }
+            return latest.OrderBy(row => row.VersionId, StringComparer.Ordinal).First();
+        }).ToArray();
         var values = new List<float>();
         var dependencies = new HashSet<string>();
         foreach (var series in new[] { "FEDFUNDS", "CPIAUCSL", "UNRATE" })

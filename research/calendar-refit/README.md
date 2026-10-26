@@ -26,4 +26,6 @@ python scripts/analyze-macro-meta.py NEW_META_OUTPUT independent-metrics.json
 
 The macro study natively replays source test predictions and OOF producer forecasts before accepting them. Compare old/new forecasts only on identical symbol/date/fold keys, classes and macro coverage. Report date-weighted log loss/Brier for priors, raw/calibrated experts and TF/TFM; use horizon-length blocks for descriptive uncertainty. Do not select a calendar or new model from these already-inspected test outcomes.
 
+Macro vintage resolution computes the latest availability once per observation. This removes repeated historical scans while preserving conflict rejection, deterministic tie resolution and feature identities; the campaign must verify unchanged macro feature snapshots against the parent.
+
 Qualification is scoped research evidence, not independent vendor certification: current prices have one vendor, dividends are absent, the universe is survivorship-selected, historical availability is reconstructed from captures ingested in 2026, and the outer periods have already been inspected. Missing fundamental/macro features remain explicit exclusions or fallbacks. Full point-in-time ingestion and independent cross-vendor reconciliation remain future work.

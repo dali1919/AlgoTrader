@@ -86,6 +86,10 @@ public static class LearnedFusionStudy
                 var oof = JsonSerializer.Deserialize<EnsembleValidationRow[]>(await File.ReadAllTextAsync(Path.Combine(source, "weight-selection.json"), cancellationToken), Json)!;
                 VerifyOof(oof, technical, fundamental, market, features, request.DevelopmentSymbols, fold.TestStart);
                 histories = LearnedOofHistory.Merge(histories, oof, fold.TestStart, request.DevelopmentSymbols);
+                if (fold.IsOofHistoryOnly)
+                {
+                    continue;
+                }
                 await SaveAsync(Path.Combine(directory, "meta-inputs.json"), histories, cancellationToken);
                 LearnedEnsembleModel? model = null;
                 string? reason = null;

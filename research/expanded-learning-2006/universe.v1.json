@@ -1,0 +1,180 @@
+{
+  "version": "expanded-learning-2006-v1",
+  "frozenBeforeScoring": true,
+  "horizonSessions": 63,
+  "developmentSymbols": [
+    "AAPL",
+    "XOM",
+    "MSFT",
+    "CVX",
+    "JNJ",
+    "PG",
+    "CAT",
+    "HD",
+    "ABT",
+    "PEP",
+    "HON",
+    "NEM"
+  ],
+  "issuers": [
+    {
+      "symbol": "AAPL",
+      "cik": "0000320193",
+      "sector": "Technology",
+      "cohort": "Development"
+    },
+    {
+      "symbol": "XOM",
+      "cik": "0000034088",
+      "sector": "Energy",
+      "cohort": "Development"
+    },
+    {
+      "symbol": "MSFT",
+      "cik": "0000789019",
+      "sector": "Technology",
+      "cohort": "Development"
+    },
+    {
+      "symbol": "CVX",
+      "cik": "0000093410",
+      "sector": "Energy",
+      "cohort": "Development"
+    },
+    {
+      "symbol": "JNJ",
+      "cik": "0000200406",
+      "sector": "HealthCare",
+      "cohort": "Development"
+    },
+    {
+      "symbol": "ABBV",
+      "cik": "0001551152",
+      "sector": "HealthCare",
+      "cohort": "External"
+    },
+    {
+      "symbol": "PG",
+      "cik": "0000080424",
+      "sector": "ConsumerStaples",
+      "cohort": "Development"
+    },
+    {
+      "symbol": "KO",
+      "cik": "0000021344",
+      "sector": "ConsumerStaples",
+      "cohort": "External"
+    },
+    {
+      "symbol": "CAT",
+      "cik": "0000018230",
+      "sector": "Industrials",
+      "cohort": "Development"
+    },
+    {
+      "symbol": "UNP",
+      "cik": "0000100885",
+      "sector": "Industrials",
+      "cohort": "External"
+    },
+    {
+      "symbol": "HD",
+      "cik": "0000354950",
+      "sector": "ConsumerDiscretionary",
+      "cohort": "Development"
+    },
+    {
+      "symbol": "LOW",
+      "cik": "0000060667",
+      "sector": "ConsumerDiscretionary",
+      "cohort": "External"
+    },
+    {
+      "symbol": "NEE",
+      "cik": "0000753308",
+      "sector": "Utilities",
+      "cohort": "External"
+    },
+    {
+      "symbol": "DUK",
+      "cik": "0001326160",
+      "sector": "Utilities",
+      "cohort": "External"
+    },
+    {
+      "symbol": "ABT",
+      "cik": "0000001800",
+      "sector": "HealthCare",
+      "cohort": "Development"
+    },
+    {
+      "symbol": "PEP",
+      "cik": "0000077476",
+      "sector": "ConsumerStaples",
+      "cohort": "Development"
+    },
+    {
+      "symbol": "HON",
+      "cik": "0000773840",
+      "sector": "Industrials",
+      "cohort": "Development"
+    },
+    {
+      "symbol": "NEM",
+      "cik": "0001164727",
+      "sector": "Materials",
+      "cohort": "Development"
+    },
+    {
+      "symbol": "IBM",
+      "cik": "0000051143",
+      "sector": "Technology",
+      "cohort": "External"
+    },
+    {
+      "symbol": "APD",
+      "cik": "0000002969",
+      "sector": "Materials",
+      "cohort": "External"
+    }
+  ],
+  "priceStart": "2004-10-01",
+  "priceEndExclusive": "2026-10-17",
+  "evaluationCutoff": "2026-10-16T23:59:59+00:00",
+  "selection": "Fixed current large-cap convenience sample; survivorship bias; previously examined external issuers promoted to development explicitly",
+  "excludedSectors": "Financials and RealEstate excluded pending semantics; CommunicationServices not represented",
+  "fundamentalFeatures": [
+    "RevenueYoY",
+    "NetMargin",
+    "CfoToAssets",
+    "Accruals",
+    "NetIncomeYoY",
+    "AssetsGrowthYoY"
+  ],
+  "learnedFusion": {
+    "L2": 0.1,
+    "MaximumIterations": 200,
+    "MinimumClassSupport": 10,
+    "MinimumTrainingDates": 60,
+    "MinimumCalibrationRows": 60,
+    "MinimumCalibrationDates": 40,
+    "CalibrationFraction": 0.25,
+    "ProbabilityFloor": 1e-12,
+    "Seed": 1919
+  },
+  "observationStart": "2006-01-01",
+  "freshExternalSymbols": [
+    "IBM",
+    "APD"
+  ],
+  "externalSymbols": [
+    "ABBV",
+    "KO",
+    "UNP",
+    "LOW",
+    "NEE",
+    "DUK",
+    "IBM",
+    "APD"
+  ]
+}

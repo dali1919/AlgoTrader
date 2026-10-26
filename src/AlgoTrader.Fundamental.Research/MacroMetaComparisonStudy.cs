@@ -48,6 +48,7 @@ public static class MacroMetaComparisonStudy
         var observationBytes = await File.ReadAllBytesAsync(Path.Combine(baseStudy, "observations.json"), cancellationToken);
         var observations = JsonSerializer.Deserialize<FundamentalStudyObservation[]>(observationBytes, json)!;
         var market = series.Where(row => request.DevelopmentSymbols.Contains(row.Symbol)).SelectMany(row => TechnicalMlDataset.Build(row, horizon.ReturnProtocol))
+            .Where(row => !request.ObservationStart.HasValue || row.AsOf >= request.ObservationStart.Value)
             .ToDictionary(row => (row.Symbol, row.AsOf));
         Console.WriteLine("Building vintage-aware macro feature snapshots...");
         var builder = new MacroMlFeatureBuilder(vintages);
@@ -141,6 +142,10 @@ public static class MacroMetaComparisonStudy
             var oof = JsonSerializer.Deserialize<EnsembleValidationRow[]>(await File.ReadAllTextAsync(Path.Combine(source, "weight-selection.json"), cancellationToken), json)!;
             LearnedFusionStudy.VerifyOof(oof, technical, fundamental, market, corporateFeatures, request.DevelopmentSymbols, fold.TestStart);
             history = LearnedOofHistory.Merge(history, oof, fold.TestStart, request.DevelopmentSymbols);
+            if (fold.IsOofHistoryOnly)
+            {
+                continue;
+            }
             var rows = new List<LightGbmMetaRow>();
             foreach (var row in history)
             {

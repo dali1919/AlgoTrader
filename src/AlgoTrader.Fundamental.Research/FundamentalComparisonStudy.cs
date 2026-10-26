@@ -64,11 +64,13 @@ public static class FundamentalComparisonStudy
                 throw new ArgumentException("This study requires the declared absolute-return baseline; relative targets need an explicit benchmark dataset.");
             }
             var all = series.SelectMany(item => TechnicalMlDataset.Build(item, horizon.ReturnProtocol))
-                .Where(row => row.LabelEndAt <= request.EvaluationCutoff && row.ForwardReturn.HasValue)
+                .Where(row => (!request.ObservationStart.HasValue || row.AsOf >= request.ObservationStart.Value)
+                    && row.LabelEndAt <= request.EvaluationCutoff && row.ForwardReturn.HasValue)
                 .OrderBy(row => row.AsOf).ThenBy(row => row.Symbol, StringComparer.Ordinal).ToArray();
             var covered = all.Where(row => snapshots.TryGetValue((row.Symbol, row.AsOf), out var snapshot)
                 && snapshot.Values.Count(value => value.HasValue) >= snapshot.Values.Length * (request.Profile == "Macro" ? 1 : request.MinimumFeatureCoverage)).ToArray();
             var development = covered.Where(row => request.DevelopmentSymbols.Contains(row.Symbol)).ToArray();
+            var technicalDevelopment = all.Where(row => request.DevelopmentSymbols.Contains(row.Symbol)).ToArray();
             foreach (var fold in request.Folds.OrderBy(item => item.TestStart))
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -121,8 +123,12 @@ public static class FundamentalComparisonStudy
                     var calibration = development.Where(row => row.AsOf >= fold.CalibrationStart && row.LabelEndAt < fold.WeightSelectionStart).ToArray();
                     var selection = development.Where(row => row.AsOf >= fold.WeightSelectionStart && row.LabelEndAt < fold.TestStart).ToArray();
                     var test = covered.Where(row => row.AsOf >= fold.TestStart && row.AsOf < fold.TestEnd).ToArray();
+                    var technicalTraining = technicalDevelopment.Where(row => row.LabelEndAt < fold.CalibrationStart).ToArray();
+                    var technicalCalibration = technicalDevelopment.Where(row => row.AsOf >= fold.CalibrationStart && row.LabelEndAt < fold.WeightSelectionStart).ToArray();
                     await SaveAsync(Path.Combine(directory, "support.json"), new
                     {
+                        TechnicalTraining = Support(technicalTraining, horizon),
+                        TechnicalCalibration = Support(technicalCalibration, horizon),
                         Training = Support(training, horizon),
                         Calibration = Support(calibration, horizon),
                         WeightSelection = Support(selection, horizon),
@@ -138,8 +144,7 @@ public static class FundamentalComparisonStudy
                             L2 = winner.L2
                         }, fold.CalibrationStart, fold.WeightSelectionStart);
                     // Freeze the technical control independently of the fundamental history search.
-                    var technicalTraining = development.Where(row => row.LabelEndAt < fold.CalibrationStart).ToArray();
-                    var technical = new TechnicalTrendTrainer().Train(new(technicalTraining, calibration, [], fold.CalibrationStart, fold.WeightSelectionStart),
+                    var technical = new TechnicalTrendTrainer().Train(new(technicalTraining, technicalCalibration, [], fold.CalibrationStart, fold.WeightSelectionStart),
                         horizon, TechnicalMlAlgorithm.LogisticRegression, request.DatasetVersion);
                     await SaveAsync(Path.Combine(directory, "fundamental.model.json"), fundamental, cancellationToken);
                     await SaveAsync(Path.Combine(directory, "technical.model.json"), technical, cancellationToken);
@@ -219,7 +224,8 @@ public static class FundamentalComparisonStudy
             }
         }
         await SaveAsync(Path.Combine(output, "observations.json"), observations, cancellationToken);
-        var summaries = observations.GroupBy(row => (row.Horizon, row.Cohort)).Select(group =>
+        var evaluationFoldIds = request.Folds.Where(fold => !fold.IsOofHistoryOnly).Select(fold => fold.Id).ToHashSet(StringComparer.Ordinal);
+        var summaries = observations.Where(row => evaluationFoldIds.Contains(row.Fold)).GroupBy(row => (row.Horizon, row.Cohort)).Select(group =>
         {
             ProbabilityMetrics Metrics(Func<FundamentalStudyObservation, double[]> probabilities)
             {
@@ -317,7 +323,7 @@ public static class FundamentalComparisonStudy
         var sourceIndex = new FundamentalAsOfIndex(facts, request.KnowledgeMode);
         foreach (var item in series)
         {
-            foreach (var frame in TechnicalFeatureBuilder.Build(item))
+            foreach (var frame in TechnicalFeatureBuilder.Build(item).Where(frame => !request.ObservationStart.HasValue || frame.AsOf >= request.ObservationStart.Value))
             {
                 FundamentalFeatureSnapshot snapshot;
                 if (request.Profile == "Macro")

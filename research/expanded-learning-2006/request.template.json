@@ -1,0 +1,296 @@
+{
+  "DatasetVersion": "expanded-learning-2006-v1",
+  "PriceSeriesPath": "./research/expanded-learning-2006/data/series.json",
+  "SourceDirectory": "./research/expanded-learning-2006/data/sources",
+  "Profile": "Corporate",
+  "DevelopmentSymbols": [
+    "AAPL",
+    "XOM",
+    "MSFT",
+    "CVX",
+    "JNJ",
+    "PG",
+    "CAT",
+    "HD",
+    "ABT",
+    "PEP",
+    "HON",
+    "NEM"
+  ],
+  "ExternalSymbols": [
+    "ABBV",
+    "KO",
+    "UNP",
+    "LOW",
+    "NEE",
+    "DUK",
+    "IBM",
+    "APD"
+  ],
+  "Horizons": [
+    {
+      "Name": "Medium",
+      "HorizonSessions": 63,
+      "Boundaries": [
+        -0.05,
+        0.05
+      ],
+      "TargetKind": "AbsoluteNetReturn",
+      "BenchmarkSymbol": null,
+      "RoundTripCostBps": 20,
+      "BenchmarkCostBps": 0,
+      "Currency": "USD",
+      "Seed": 1919,
+      "MinimumClassSupport": 25,
+      "Classes": [
+        "Bearish",
+        "Neutral",
+        "Bullish"
+      ],
+      "Features": [
+        "gapSma20",
+        "gapSma50",
+        "gapSma200",
+        "slopeSma50",
+        "rsi14",
+        "macdRelative",
+        "macdHistogramRelative",
+        "atr14Relative",
+        "adx14",
+        "return5",
+        "return20",
+        "return60",
+        "volatility20",
+        "bollingerWidth20",
+        "return1",
+        "return10",
+        "return40",
+        "return120",
+        "gapSma5",
+        "gapSma10",
+        "gapSma100",
+        "slopeSma20",
+        "slopeSma200",
+        "rsi7",
+        "rsi28",
+        "atr7Relative",
+        "atr28Relative",
+        "volatility5",
+        "volatility60",
+        "downsideVolatility20",
+        "bollingerPosition20",
+        "stochasticK14",
+        "gapDonchianHigh20",
+        "gapDonchianLow20",
+        "rangeRelative",
+        "bodyRelative",
+        "upperWickRelative",
+        "lowerWickRelative",
+        "overnightGap",
+        "drawdown60",
+        "gapLow60",
+        "gapHigh120",
+        "gapLow120",
+        "efficiency20",
+        "volumeRatio20",
+        "volumeRatio60",
+        "signedVolume20",
+        "volumeReturnCorrelation20",
+        "qualifiedVolumeAvailable",
+        "closeLocation"
+      ],
+      "Training": {
+        "LightGbmIterations": 80,
+        "NumberOfLeaves": 7,
+        "MinimumExampleCountPerLeaf": 10,
+        "LearningRate": 0.03,
+        "NumberOfThreads": 1,
+        "LogisticIterations": 100,
+        "LogisticL1Regularization": 0,
+        "LogisticL2Regularization": 0.01
+      },
+      "Calibration": {
+        "Enabled": true,
+        "MinimumInverseTemperature": 0,
+        "MaximumInverseTemperature": 10,
+        "SearchIterations": 80,
+        "ProbabilityFloor": 1e-15
+      },
+      "BoundaryRule": "UpperInclusive",
+      "Selection": {
+        "Enabled": true,
+        "ValidationFraction": 0.5,
+        "MinimumValidationDates": 40,
+        "MinimumLogLossImprovement": 0,
+        "MinimumBrierImprovement": 0
+      },
+      "Support": {
+        "MinimumCalibrationRows": 120,
+        "MinimumCalibrationDates": 60,
+        "MinimumFittingRows": 60,
+        "MinimumFittingDates": 40,
+        "MinimumSelectionRows": 60,
+        "MinimumSelectionDates": 40,
+        "MinimumObservedClasses": 2
+      }
+    }
+  ],
+  "Folds": [
+    {
+      "Id": "OOF2016",
+      "CalibrationStart": "2013-01-01T00:00:00+00:00",
+      "WeightSelectionStart": "2015-01-01T00:00:00+00:00",
+      "TestStart": "2016-01-01T00:00:00+00:00",
+      "TestEnd": "2017-01-01T00:00:00+00:00",
+      "IsOofHistoryOnly": true
+    },
+    {
+      "Id": "OOF2017",
+      "CalibrationStart": "2014-01-01T00:00:00+00:00",
+      "WeightSelectionStart": "2016-01-01T00:00:00+00:00",
+      "TestStart": "2017-01-01T00:00:00+00:00",
+      "TestEnd": "2018-01-01T00:00:00+00:00",
+      "IsOofHistoryOnly": true
+    },
+    {
+      "Id": "OOF2018",
+      "CalibrationStart": "2015-01-01T00:00:00+00:00",
+      "WeightSelectionStart": "2017-01-01T00:00:00+00:00",
+      "TestStart": "2018-01-01T00:00:00+00:00",
+      "TestEnd": "2019-01-01T00:00:00+00:00",
+      "IsOofHistoryOnly": true
+    },
+    {
+      "Id": "OOF2019",
+      "CalibrationStart": "2016-01-01T00:00:00+00:00",
+      "WeightSelectionStart": "2018-01-01T00:00:00+00:00",
+      "TestStart": "2019-01-01T00:00:00+00:00",
+      "TestEnd": "2020-01-01T00:00:00+00:00",
+      "IsOofHistoryOnly": true
+    },
+    {
+      "Id": "OOF2020",
+      "CalibrationStart": "2017-01-01T00:00:00+00:00",
+      "WeightSelectionStart": "2019-01-01T00:00:00+00:00",
+      "TestStart": "2020-01-01T00:00:00+00:00",
+      "TestEnd": "2021-01-01T00:00:00+00:00",
+      "IsOofHistoryOnly": true
+    },
+    {
+      "Id": "OOF2021",
+      "CalibrationStart": "2018-01-01T00:00:00+00:00",
+      "WeightSelectionStart": "2020-01-01T00:00:00+00:00",
+      "TestStart": "2021-01-01T00:00:00+00:00",
+      "TestEnd": "2022-01-01T00:00:00+00:00",
+      "IsOofHistoryOnly": true
+    },
+    {
+      "Id": "OOF2022",
+      "CalibrationStart": "2019-01-01T00:00:00+00:00",
+      "WeightSelectionStart": "2021-01-01T00:00:00+00:00",
+      "TestStart": "2022-01-01T00:00:00+00:00",
+      "TestEnd": "2023-01-01T00:00:00+00:00",
+      "IsOofHistoryOnly": true
+    },
+    {
+      "Id": "OOF2023",
+      "CalibrationStart": "2020-01-01T00:00:00+00:00",
+      "WeightSelectionStart": "2022-01-01T00:00:00+00:00",
+      "TestStart": "2023-01-01T00:00:00+00:00",
+      "TestEnd": "2024-01-01T00:00:00+00:00",
+      "IsOofHistoryOnly": true
+    },
+    {
+      "Id": "2024H1",
+      "CalibrationStart": "2021-01-01T00:00:00+00:00",
+      "WeightSelectionStart": "2023-01-01T00:00:00+00:00",
+      "TestStart": "2024-01-01T00:00:00+00:00",
+      "TestEnd": "2024-07-01T00:00:00+00:00"
+    },
+    {
+      "Id": "2024H2",
+      "CalibrationStart": "2021-07-01T00:00:00+00:00",
+      "WeightSelectionStart": "2023-07-01T00:00:00+00:00",
+      "TestStart": "2024-07-01T00:00:00+00:00",
+      "TestEnd": "2025-01-01T00:00:00+00:00"
+    },
+    {
+      "Id": "2025H1",
+      "CalibrationStart": "2022-01-01T00:00:00+00:00",
+      "WeightSelectionStart": "2024-01-01T00:00:00+00:00",
+      "TestStart": "2025-01-01T00:00:00+00:00",
+      "TestEnd": "2025-07-01T00:00:00+00:00"
+    },
+    {
+      "Id": "2025H2",
+      "CalibrationStart": "2022-07-01T00:00:00+00:00",
+      "WeightSelectionStart": "2024-07-01T00:00:00+00:00",
+      "TestStart": "2025-07-01T00:00:00+00:00",
+      "TestEnd": "2026-01-01T00:00:00+00:00"
+    },
+    {
+      "Id": "2026H1",
+      "CalibrationStart": "2023-01-01T00:00:00+00:00",
+      "WeightSelectionStart": "2025-01-01T00:00:00+00:00",
+      "TestStart": "2026-01-01T00:00:00+00:00",
+      "TestEnd": "2026-07-01T00:00:00+00:00"
+    }
+  ],
+  "EvaluationCutoff": "2026-10-16T23:59:59+00:00",
+  "KnowledgeMode": "HistoricalReconstruction",
+  "FundamentalFeatures": [
+    "RevenueYoY",
+    "NetMargin",
+    "CfoToAssets",
+    "Accruals",
+    "NetIncomeYoY",
+    "AssetsGrowthYoY"
+  ],
+  "L2Grid": [
+    0.01,
+    0.1,
+    1
+  ],
+  "HistoryYears": [
+    0
+  ],
+  "TechnicalWeights": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "InnerValidationYears": 2,
+  "MinimumClassSupport": 25,
+  "MinimumCalibrationRows": 120,
+  "MinimumCalibrationDates": 60,
+  "MinimumWeightRows": 60,
+  "MinimumWeightDates": 40,
+  "MaximumFeatureAgeDays": 180,
+  "MinimumFeatureCoverage": 1,
+  "LearnedFusion": null,
+  "CorporateCiks": {
+    "AAPL": "0000320193",
+    "XOM": "0000034088",
+    "MSFT": "0000789019",
+    "CVX": "0000093410",
+    "JNJ": "0000200406",
+    "ABBV": "0001551152",
+    "PG": "0000080424",
+    "KO": "0000021344",
+    "CAT": "0000018230",
+    "UNP": "0000100885",
+    "HD": "0000354950",
+    "LOW": "0000060667",
+    "NEE": "0000753308",
+    "DUK": "0001326160",
+    "ABT": "0000001800",
+    "PEP": "0000077476",
+    "HON": "0000773840",
+    "NEM": "0001164727",
+    "IBM": "0000051143",
+    "APD": "0000002969"
+  },
+  "ObservationStart": "2006-01-01T00:00:00+00:00"
+}

@@ -49,6 +49,9 @@ jobs:
       - name: Run technical ML tests with coverage
         run: dotnet test tests/Unit/AlgoTrader.Technical.ML.Tests/AlgoTrader.Technical.ML.Tests.csproj --configuration Release --no-build --results-directory TestResults/Technical.ML.Tests --logger "trx;LogFileName=Technical.ML.Tests.trx" --collect:"XPlat Code Coverage"
 
+      - name: Run fundamental ML and ensemble tests with coverage
+        run: dotnet test tests/Unit/AlgoTrader.Fundamental.ML.Tests/AlgoTrader.Fundamental.ML.Tests.csproj --configuration Release --no-build --results-directory TestResults/Fundamental.ML.Tests --logger "trx;LogFileName=Fundamental.ML.Tests.trx" --collect:"XPlat Code Coverage"
+
       - name: Run data certification acceptance
         run: dotnet test tests/Certification/AlgoTrader.Tests.DataCertification/AlgoTrader.Tests.DataCertification.csproj --configuration Release --no-build --results-directory TestResults/DataCertification --logger "trx;LogFileName=DataCertification.trx" --collect:"XPlat Code Coverage"
       - name: Verify independent financial return oracle

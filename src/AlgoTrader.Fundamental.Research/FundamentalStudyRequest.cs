@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using AlgoTrader.Fundamental.Features;
 using AlgoTrader.Ensemble.ML;
 using AlgoTrader.Technical.ML;
@@ -13,7 +14,8 @@ public sealed record FundamentalStudyRequest(string DatasetVersion, string Price
     int MinimumClassSupport = 10, int MinimumCalibrationRows = 120, int MinimumCalibrationDates = 60,
     int MinimumWeightRows = 60, int MinimumWeightDates = 40, int MaximumFeatureAgeDays = 100,
     double MinimumFeatureCoverage = 0.66, LearnedEnsembleOptions? LearnedFusion = null,
-    Dictionary<string, string>? CorporateCiks = null)
+    Dictionary<string, string>? CorporateCiks = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTimeOffset? ObservationStart = null)
 {
     public void Validate()
     {
@@ -37,6 +39,10 @@ public sealed record FundamentalStudyRequest(string DatasetVersion, string Price
             || (TechnicalWeights ?? [0, 0.25, 0.5, 0.75, 1]).Any(value => !double.IsFinite(value) || value is < 0 or > 1))
         {
             throw new ArgumentException("Explicit compatible universes, bounded grids and ordered purged research phases are required.");
+        }
+        if (ObservationStart.HasValue && ObservationStart.Value >= Folds.Min(fold => fold.CalibrationStart))
+        {
+            throw new ArgumentException("The declared observation start must allow fitting before every calibration partition.");
         }
         foreach (var horizon in Horizons)
         {

@@ -70,3 +70,7 @@ The real retained Macro corpus was adapted from the existing ALFRED source facts
 TDD first failed to compile because the Macro engine and third-expert input were absent. Tests then passed for native fit/reopen, future revision exclusion, knowledge-policy isolation, conflicts, stale data, external/immature/duplicate labels, class support, invalid artifacts, actual SQLite staging without activation, third-expert target/mask checks, and a full synthetic native T/F/M campaign including missing Macro dates. Real loopback HTTP/SQLite tests exercise both two- and three-expert inference. Existing Technical regression tests remain unchanged.
 
 The local native source compiler compiled the 20-project dependency closure with nullable checking and warnings as errors. The standard dotnet solution build is also attempted; the sandbox CLI can fail at Process.StartTime and the local checkout contains only a materialized repository subset. Full solution Release/Debug builds and blocking global/changed-source coverage must therefore be verified by repository CI. The 80% gates are unchanged.
+
+## Expanded historical learning
+
+The follow-up experiment expands development to twelve issuers and the declared observation start to 2006, with a separate indicator warm-up, historical OOF preparation and new external issuers. Its coverage rules and frozen protocol are documented in [Expanded learning beginning in 2006](EXPANDED_LEARNING_2006.md).

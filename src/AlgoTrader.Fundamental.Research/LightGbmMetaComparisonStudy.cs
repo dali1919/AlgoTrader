@@ -99,6 +99,10 @@ public static class LightGbmMetaComparisonStudy
                 var oof = JsonSerializer.Deserialize<EnsembleValidationRow[]>(await File.ReadAllTextAsync(Path.Combine(source, "weight-selection.json"), cancellationToken), json)!;
                 LearnedFusionStudy.VerifyOof(oof, technical, fundamental, market, features, request.DevelopmentSymbols, fold.TestStart);
                 history = LearnedOofHistory.Merge(history, oof, fold.TestStart, request.DevelopmentSymbols);
+                if (fold.IsOofHistoryOnly)
+                {
+                    continue;
+                }
                 var rows = history.Select(row => new LightGbmMetaRow(Input(row.Technical, row.Fundamental), row.LabelAvailableAt, row.Class)).ToArray();
                 var directory = horizon.Name + "-" + fold.Id;
                 Directory.CreateDirectory(Path.Combine(output, directory));

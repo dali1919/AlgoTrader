@@ -1,0 +1,21 @@
+{
+  "TargetId": "75EC3E2738083CDCE919EC00EB177002F27AB787C876E1661EDECE4EC8C732F5",
+  "HorizonSessions": 63,
+  "Currency": "USD",
+  "ClassOrder": [
+    "Bearish",
+    "Neutral",
+    "Bullish"
+  ],
+  "KnowledgeMode": "HistoricalReconstruction",
+  "MaximumAgeDays": 100,
+  "NumberOfIterations": 80,
+  "NumberOfLeaves": 7,
+  "MinimumExampleCountPerLeaf": 10,
+  "LearningRate": 0.03,
+  "Seed": 1919,
+  "CalibrationFraction": 0.25,
+  "MinimumTrainingDates": 120,
+  "MinimumCalibrationDates": 40,
+  "MinimumClassSupport": 10
+}

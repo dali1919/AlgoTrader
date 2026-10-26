@@ -95,20 +95,33 @@ public sealed class FundamentalCampaignTests
                 Support: new TechnicalTrendSupportOptions(20, 10, 20, 10, 20, 10));
             var request = new FundamentalStudyRequest("synthetic-campaign-fixture", marketPath, sourceDirectory, "Corporate",
                 ["AAPL"], ["XOM"], [protocol],
-                [new("fixture", At(2018), At(2021), At(2023).AddDays(46), At(2023).AddMonths(3))], At(2023).AddMonths(6),
+                [new("history", At(2016), At(2019), At(2021).AddDays(46), At(2021).AddMonths(3)),
+                    new("fixture", At(2018), At(2021), At(2023).AddDays(46), At(2023).AddMonths(3))], At(2023).AddMonths(6),
                 FundamentalFeatures: ["RevenueYoY", "NetMargin", "CfoToAssets", "Accruals", "NetIncomeYoY", "AssetsGrowthYoY"],
                 L2Grid: [0.1], HistoryYears: [0], MinimumClassSupport: 3, MinimumCalibrationRows: 20,
                 MinimumCalibrationDates: 10, MinimumWeightRows: 20, MinimumWeightDates: 10, MaximumFeatureAgeDays: 180,
                 MinimumFeatureCoverage: 1, LearnedFusion: new LearnedEnsembleOptions(MinimumClassSupport: 3,
                     MinimumTrainingDates: 20, MinimumCalibrationRows: 20, MinimumCalibrationDates: 10));
+            var requestJson = System.Text.Json.Nodes.JsonNode.Parse(JsonSerializer.Serialize(request))!;
+            requestJson["ObservationStart"] = "2013-01-01T00:00:00Z";
+            requestJson["Folds"]![0]!["IsOofHistoryOnly"] = true;
+            request = JsonSerializer.Deserialize<FundamentalStudyRequest>(requestJson.ToJsonString())!;
             var output = Path.Combine(root, "study");
 
             await FundamentalComparisonStudy.RunAsync(request, output);
+            var testJson = new JsonSerializerOptions { Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() } };
+            var savedFeatures = JsonSerializer.Deserialize<FundamentalFeatureSnapshot[]>(await File.ReadAllTextAsync(Path.Combine(output, "feature-snapshots.json")), testJson)!;
+            Assert.That(savedFeatures.All(row => row.DecisionAt >= At(2013)), Is.True, "Warm-up prices must never become learning observations before the declared start.");
+            var technicalArtifact = JsonSerializer.Deserialize<TechnicalTrendModel>(await File.ReadAllTextAsync(Path.Combine(output, "Short-fixture", "technical.model.json")), testJson)!;
+            using var support = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(output, "Short-fixture", "support.json")));
+            Assert.That(technicalArtifact.TrainingRows, Is.GreaterThan(support.RootElement.GetProperty("Training").GetProperty("Rows").GetInt32()),
+                "Technical fitting must retain dates lacking fundamental coverage.");
             var checkedRows = await FundamentalStudyReplay.VerifyAsync(output, marketPath);
+            var finalRows = JsonSerializer.Deserialize<FundamentalStudyObservation[]>(await File.ReadAllTextAsync(Path.Combine(output, "observations.json")))!.Count(row => row.Fold == "fixture");
             using var predictions = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(output, "learned-fusion", "observations.json")));
 
             Assert.That(checkedRows, Is.GreaterThan(0));
-            Assert.That(predictions.RootElement.GetArrayLength(), Is.EqualTo(checkedRows));
+            Assert.That(predictions.RootElement.GetArrayLength(), Is.EqualTo(finalRows));
             Assert.That(predictions.RootElement.EnumerateArray().All(row => row.GetProperty("Mode").GetString() == "LearnedFusion"), Is.True);
             Assert.That(File.Exists(Path.Combine(output, "learned-fusion", "Short-fixture", "coefficients.json")), Is.True);
             var treeOutput = Path.Combine(root, "lightgbm");
@@ -117,7 +130,7 @@ public sealed class FundamentalCampaignTests
                 new Dictionary<string, string> { ["AAPL"] = "Equity", ["XOM"] = "Equity" }, [], treeOutput);
             using var treePredictions = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(treeOutput, "observations.json")));
             Assert.That(File.Exists(Path.Combine(treeOutput, "context-snapshots.json")), Is.True);
-            Assert.That(treePredictions.RootElement.GetArrayLength(), Is.EqualTo(checkedRows));
+            Assert.That(treePredictions.RootElement.GetArrayLength(), Is.EqualTo(finalRows));
             Assert.That(treePredictions.RootElement.EnumerateArray().All(row => row.GetProperty("Mode").GetString() == "LightGbmMeta"), Is.True);
             var macroOutput = Path.Combine(root, "macro-three-experts");
             var vintages = Enumerable.Range(0, 180).SelectMany(index =>
@@ -134,7 +147,7 @@ public sealed class FundamentalCampaignTests
             var assets = new Dictionary<string, string> { ["AAPL"] = "Equity", ["XOM"] = "Equity" };
             await MacroMetaComparisonStudy.RunAsync(output, vintages, macroOptions, metaOptions, assets, macroOutput);
             var macroPredictions = JsonSerializer.Deserialize<MacroMetaObservation[]>(await File.ReadAllTextAsync(Path.Combine(macroOutput, "observations.json")))!;
-            Assert.That(macroPredictions.Length, Is.EqualTo(checkedRows));
+            Assert.That(macroPredictions.Length, Is.EqualTo(finalRows), "OOF preparation folds must not enter final evaluation metrics.");
             Assert.That(macroPredictions.Where(row => row.UnavailableReason is null).All(row => row.TechnicalFundamentalMacro is { Length: 3 } && Math.Abs(row.TechnicalFundamentalMacro.Sum() - 1) < 1e-9), Is.True);
             Assert.That(macroPredictions.Any(row => row.UnavailableReason == "MissingOrStaleMacroFeatures" && row.TechnicalFundamentalMacro is null), Is.True);
             Assert.That(macroPredictions.Any(row => !string.IsNullOrWhiteSpace(row.MacroModelId)), Is.True);

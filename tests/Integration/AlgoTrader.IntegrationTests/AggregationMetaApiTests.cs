@@ -3,6 +3,7 @@ using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text.Json;
 using AlgoTrader.Aggregation;
+using AlgoTrader.Aggregation.ML;
 using AlgoTrader.Ensemble.ML;
 using AlgoTrader.Host.Controllers;
 using AlgoTrader.MachineLearning;

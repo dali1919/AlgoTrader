@@ -1,8 +1,9 @@
 using AlgoTrader.MachineLearning;
+using AlgoTrader.Aggregation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
-namespace AlgoTrader.Aggregation;
+namespace AlgoTrader.Aggregation.ML;
 
 public static class MetaAggregationServiceCollectionExtensions
 {
@@ -13,6 +14,7 @@ public static class MetaAggregationServiceCollectionExtensions
         services.AddSingleton(options);
         services.AddSingleton(new MetaAggregationStoreFactory(stores));
         services.TryAddSingleton(TimeProvider.System);
+        services.AddSingleton<IMetaAggregationService, LightGbmAggregationService>();
         services.AddSingleton<MetaAggregationRunner>();
         return services;
     }

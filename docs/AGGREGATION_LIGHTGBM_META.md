@@ -4,7 +4,7 @@
 
 The Aggregation module now owns a separate, opt-in forecasting path. `MetaAggregationRunner` loads a promoted meta-model and immutable producer feature snapshot through `IMlResearchStore`, invokes native ML.NET LightGBM inference, and returns ordered future-return probabilities with model/input provenance. `HostServiceRegistration` wires it into the actual Analysis API composition and the aggregation perimeter database. The existing deterministic intensity/risk aggregation remains available through its original API and contract.
 
-`AlgoTrader.Ensemble.ML` implements feature contracts, native training, independent temperature calibration, model serialization, validation and inference. `AlgoTrader.Fundamental.Research` owns chronological replay/comparison. The agent does not fit models during an HTTP request, activate candidates automatically, or treat a stress score as a return probability.
+`Aggregation` retains provider/ML-independent contracts and orchestration. `AlgoTrader.Aggregation.ML` implements its injected forecasting service, keeping the original specialization isolation rule intact. `AlgoTrader.Ensemble.ML` implements feature contracts, native training, independent temperature calibration, model serialization, validation and inference. `AlgoTrader.Fundamental.Research` owns chronological replay/comparison. The agent does not fit models during an HTTP request, activate candidates automatically, or treat a stress score as a return probability.
 
 LightGBM learns decision trees and nonlinear interactions, rather than manually assigned coefficients or a hand-written rule saying that VIX always makes one expert dominant. A fitted tree structure stays fixed until retraining; its response depends on the input context.
 
@@ -41,6 +41,8 @@ Configure only qualified context features. Each numeric definition binds a name,
 Every feature has an availability flag. Missing numeric values use a zero storage placeholder **plus a separate zero presence mask**; that is not an observed neutral value. The model artifact records training observation counts for configured context. A configured feature without sufficient fitting support blocks that model; it is not silently removed. Returned `ContextFeatures` and `MissingContext` expose the profile actually used.
 
 `ContextKnowledgeMode` defaults to `StrictObservedAsOf`: publication and observation must be known by the decision cutoff. `HistoricalReconstruction` explicitly allows a later actual capture of historically published context, never future publication, and requires a recording time no earlier than actual observation. The mode is bound into the schema/model identity. The live Aggregation runner rejects historical-context models unless `AllowHistoricalContextModels` is explicitly enabled for research. Retrospective reconstruction does not become strict historical observation evidence.
+
+The context knowledge policy applies to the additional context feed; it does not reclassify the base experts' own historical data qualification. The executed base corporate campaign retains its explicit HistoricalReconstruction status.
 
 OOF meta-training uses declared development issuers only, unique instrument/decision rows and mature labels strictly before outer testing. A chronological tail calibrates temperature independently. Fitting labels reaching that tail are purged. Date weights prevent an issuer-rich date from dominating the objective. Class, date and calibration support remain explicit. Permuting calibration labels leaves native tree predictions unchanged.
 

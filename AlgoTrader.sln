@@ -173,6 +173,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Fundamental.ML.R
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Fundamental.ML.Tests", "tests\Unit\AlgoTrader.Fundamental.ML.Tests\AlgoTrader.Fundamental.ML.Tests.csproj", "{2353F142-8851-51C4-9D95-63F5ED0E3F44}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlgoTrader.Aggregation.ML", "src\AlgoTrader.Aggregation.ML\AlgoTrader.Aggregation.ML.csproj", "{59112565-477B-54B6-AE1B-B688A5A2D7EF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -183,6 +185,18 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{59112565-477B-54B6-AE1B-B688A5A2D7EF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{59112565-477B-54B6-AE1B-B688A5A2D7EF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{59112565-477B-54B6-AE1B-B688A5A2D7EF}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{59112565-477B-54B6-AE1B-B688A5A2D7EF}.Debug|x64.Build.0 = Debug|Any CPU
+		{59112565-477B-54B6-AE1B-B688A5A2D7EF}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{59112565-477B-54B6-AE1B-B688A5A2D7EF}.Debug|x86.Build.0 = Debug|Any CPU
+		{59112565-477B-54B6-AE1B-B688A5A2D7EF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{59112565-477B-54B6-AE1B-B688A5A2D7EF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{59112565-477B-54B6-AE1B-B688A5A2D7EF}.Release|x64.ActiveCfg = Release|Any CPU
+		{59112565-477B-54B6-AE1B-B688A5A2D7EF}.Release|x64.Build.0 = Release|Any CPU
+		{59112565-477B-54B6-AE1B-B688A5A2D7EF}.Release|x86.ActiveCfg = Release|Any CPU
+		{59112565-477B-54B6-AE1B-B688A5A2D7EF}.Release|x86.Build.0 = Release|Any CPU
 		{CBE734CB-A484-51B5-AEE7-F3E1C80AA614}.Debug|x64.ActiveCfg = Debug|Any CPU
 		{CBE734CB-A484-51B5-AEE7-F3E1C80AA614}.Debug|x64.Build.0 = Debug|Any CPU
 		{CBE734CB-A484-51B5-AEE7-F3E1C80AA614}.Debug|x86.ActiveCfg = Debug|Any CPU
@@ -924,6 +938,7 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{59112565-477B-54B6-AE1B-B688A5A2D7EF} = {1D72F607-8C2B-40C7-A310-B9C27FA2CBD8}
 		{CBE734CB-A484-51B5-AEE7-F3E1C80AA614} = {2F781537-8108-4B33-BDD6-5A375DDC7984}
 		{7046471F-A351-5565-8C31-31459EFC1F44} = {1D72F607-8C2B-40C7-A310-B9C27FA2CBD8}
 		{BD2F72D1-65F6-58A7-B7A8-01BE30B03164} = {1D72F607-8C2B-40C7-A310-B9C27FA2CBD8}

@@ -1,6 +1,7 @@
 using AlgoTrader.MachineLearning;
+using AlgoTrader.Aggregation;
 
-namespace AlgoTrader.Aggregation;
+namespace AlgoTrader.Aggregation.ML;
 
 public sealed class MetaAggregationStoreFactory(Func<string, IMlResearchStore> factory)
 {

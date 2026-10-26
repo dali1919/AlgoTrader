@@ -1,4 +1,5 @@
 using AlgoTrader.Aggregation;
+using AlgoTrader.Aggregation.ML;
 using AlgoTrader.Ensemble.ML;
 using AlgoTrader.MachineLearning;
 using AlgoTrader.Persistence.MachineLearning.Sqlite;
@@ -60,8 +61,8 @@ public sealed class MetaAggregationRunnerTests
             await store.SaveFeaturesAsync(futureInput);
             Assert.That((await store.ReadFeaturesAsync(snapshot.Id, now))!.RecordedAt, Is.EqualTo(now));
             Assert.ThrowsAsync<KeyNotFoundException>(() => runner.RunAsync(request with { SnapshotId = "absent" }, CancellationToken.None));
-            Assert.ThrowsAsync<InvalidOperationException>(() => new MetaAggregationRunner(new MetaAggregationOptions(),
-                provider.GetRequiredService<MetaAggregationStoreFactory>(), new FixedClock(now)).RunAsync(request, CancellationToken.None));
+            Assert.ThrowsAsync<InvalidOperationException>(() => new MetaAggregationRunner(new LightGbmAggregationService(new MetaAggregationOptions(),
+                provider.GetRequiredService<MetaAggregationStoreFactory>(), new FixedClock(now)), new FixedClock(now)).RunAsync(request, CancellationToken.None));
         }
         finally
         {

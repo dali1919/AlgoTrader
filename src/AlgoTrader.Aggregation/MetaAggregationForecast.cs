@@ -1,16 +1,14 @@
-using AlgoTrader.Ensemble.ML;
-
 namespace AlgoTrader.Aggregation;
 
 public sealed record MetaAggregationForecast(string Symbol, string TargetId, int HorizonSessions, string Currency,
     string[] ClassOrder, double[] Probabilities, string Mode, string ModelId, string ArtifactId,
     string SnapshotId, string SourceSha256, DateTimeOffset FeatureAsOf, DateTimeOffset IssuedAt)
 {
-    public MetaTargetDefinition? TechnicalTarget
+    public MetaAggregationTarget? TechnicalTarget
     {
         get; init;
     }
-    public MetaTargetDefinition? FundamentalTarget
+    public MetaAggregationTarget? FundamentalTarget
     {
         get; init;
     }

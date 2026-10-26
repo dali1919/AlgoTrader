@@ -122,7 +122,7 @@ internal static class HostServiceRegistration
         {
             Enabled = metaOptions.Enabled && builder.Configuration.GetValue<bool>("Agents:Aggregation:Enabled")
         };
-        AlgoTrader.Aggregation.MetaAggregationServiceCollectionExtensions.AddLightGbmMetaAggregation(builder.Services, metaOptions,
+        AlgoTrader.Aggregation.ML.MetaAggregationServiceCollectionExtensions.AddLightGbmMetaAggregation(builder.Services, metaOptions,
             target => new AlgoTrader.Persistence.MachineLearning.Sqlite.SqliteMlResearchStore(
                 new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder { DataSource = canonical, ForeignKeys = true, Pooling = false }.ToString(),
                 AlgoTrader.Ensemble.ML.LightGbmMetaModel.Engine, target));

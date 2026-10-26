@@ -7,7 +7,10 @@ public sealed record FundamentalFeatureSnapshot(string Id, string Symbol, DateTi
     FundamentalKnowledgeMode KnowledgeMode, FundamentalFactVersion[] Dependencies)
 {
     public static string ComputeId(FundamentalFeatureSnapshot snapshot)
-        => MlContentIdentity.Compute(snapshot with { Id = string.Empty });
+        => MlContentIdentity.Compute(snapshot with
+        {
+            Id = string.Empty
+        });
 
     public void Validate()
     {

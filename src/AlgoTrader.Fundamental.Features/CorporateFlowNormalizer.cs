@@ -26,7 +26,8 @@ public static class CorporateFlowNormalizer
                 }
                 output.Add(current with
                 {
-                    PeriodStart = start, Value = current.Value - previous.Value,
+                    PeriodStart = start,
+                    Value = current.Value - previous.Value,
                     AvailableFrom = current.AvailableFrom > previous.AvailableFrom ? current.AvailableFrom : previous.AvailableFrom,
                     FirstObservedAt = current.FirstObservedAt > previous.FirstObservedAt ? current.FirstObservedAt : previous.FirstObservedAt,
                     Version = "difference:" + current.Version + ":" + previous.Version,

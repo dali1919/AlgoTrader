@@ -14,7 +14,12 @@ public sealed class FundamentalModelRepository(IMlResearchStore store)
             throw new ArgumentException("An intact model must precede its actual staging timestamp.");
         }
         var artifact = MlModelArtifact.Create("fundamental", model.Options.TargetId,
-            MlContentIdentity.Compute(new { model.Profile, model.FeatureNames, model.KnowledgeMode }),
+            MlContentIdentity.Compute(new
+            {
+                model.Profile,
+                model.FeatureNames,
+                model.KnowledgeMode
+            }),
             model.CalibrationKnowledgeThrough, JsonSerializer.SerializeToUtf8Bytes(model));
         await store.StageCandidateAsync(artifact, recordedAt, cancellationToken);
         return artifact.Id;
@@ -32,7 +37,12 @@ public sealed class FundamentalModelRepository(IMlResearchStore store)
             ?? throw new InvalidDataException("Fundamental artifact payload is missing.");
         if (artifact.EngineId != "fundamental" || artifact.TargetId != model.Options.TargetId
             || artifact.KnowledgeThrough != model.CalibrationKnowledgeThrough
-            || artifact.SchemaId != MlContentIdentity.Compute(new { model.Profile, model.FeatureNames, model.KnowledgeMode })
+            || artifact.SchemaId != MlContentIdentity.Compute(new
+            {
+                model.Profile,
+                model.FeatureNames,
+                model.KnowledgeMode
+            })
             || model.Id != FundamentalModelArtifact.ComputeId(model))
         {
             throw new InvalidDataException("Stored fundamental target, schema or model identity does not match.");

@@ -45,6 +45,9 @@ public sealed record EnsembleWeightSelection(string Id, double TechnicalWeight, 
             .OrderByDescending(candidate => candidate.TechnicalWeight).First();
         var result = new EnsembleWeightSelection(string.Empty, winner.TechnicalWeight, first.TargetId, first.ClassOrder.ToArray(),
             rows.Max(row => row.LabelAvailableAt), MlContentIdentity.Compute(rows), candidates);
-        return result with { Id = MlContentIdentity.Compute(result) };
+        return result with
+        {
+            Id = MlContentIdentity.Compute(result)
+        };
     }
 }

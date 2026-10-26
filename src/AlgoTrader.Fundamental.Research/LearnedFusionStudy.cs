@@ -32,14 +32,17 @@ public static class LearnedFusionStudy
         Directory.CreateDirectory(output);
         await SaveAsync(Path.Combine(output, "plan.json"), new
         {
-            Version = "learned-fusion-v1", Options = options,
+            Version = "learned-fusion-v1",
+            Options = options,
             BasePlanHash = Convert.ToHexString(SHA256.HashData(planBytes)),
             BaseObservationsHash = Convert.ToHexString(SHA256.HashData(observationBytes)),
-            request.DevelopmentSymbols, request.ExternalSymbols,
+            request.DevelopmentSymbols,
+            request.ExternalSymbols,
             History = "ExpandingDevelopmentOofSelectionRows;LatestEligibleProducerPerAssetDate",
             Calibration = "ChronologicalTailWithLabelMaturityPurge",
             Features = "TechnicalAndFundamentalLogProbabilityRatios;TrainingOnlyNormalization",
-            Fallback = "TechnicalOnlyWhenMetaSupportInsufficient", PredictiveValidation = "NotEstablished",
+            Fallback = "TechnicalOnlyWhenMetaSupportInsufficient",
+            PredictiveValidation = "NotEstablished",
             RegisteredAt = DateTimeOffset.UtcNow
         }, cancellationToken);
         // Verify actual native test forecasts first; an arbitrary edited JSON forecast cannot become training evidence.
@@ -67,7 +70,12 @@ public static class LearnedFusionStudy
                 var outerRows = observations.Where(row => row.Horizon == horizon.Name && row.Fold == fold.Id).ToArray();
                 if (outerRows.Length == 0)
                 {
-                    statuses.Add(new { Horizon = horizon.Name, Fold = fold.Id, Status = "BaseStudyUnsupported" });
+                    statuses.Add(new
+                    {
+                        Horizon = horizon.Name,
+                        Fold = fold.Id,
+                        Status = "BaseStudyUnsupported"
+                    });
                     continue;
                 }
                 var source = Path.Combine(baseStudy, horizon.Name + "-" + fold.Id);
@@ -96,7 +104,11 @@ public static class LearnedFusionStudy
                     model = JsonSerializer.Deserialize<LearnedEnsembleModel>(await File.ReadAllTextAsync(Path.Combine(directory, "learned-ensemble.model.json"), cancellationToken), Json)!;
                     await SaveAsync(Path.Combine(directory, "coefficients.json"), new
                     {
-                        model.ClassOrder, model.FeatureNames, model.Coefficients, model.Biases, model.InverseTemperature,
+                        model.ClassOrder,
+                        model.FeatureNames,
+                        model.Coefficients,
+                        model.Biases,
+                        model.InverseTemperature,
                         Scale = "CoefficientsOnTrainingStandardizedLogRatiosNotCausalImportance"
                     }, cancellationToken);
                 }
@@ -108,8 +120,10 @@ public static class LearnedFusionStudy
                         technical.CalibrationKnowledgeThrough, row.Technical);
                     var fundamentalSignal = technicalSignal with
                     {
-                        Engine = "Fundamental", ModelId = row.FundamentalModelId,
-                        KnowledgeThrough = fundamental.CalibrationKnowledgeThrough, Probabilities = row.Fundamental
+                        Engine = "Fundamental",
+                        ModelId = row.FundamentalModelId,
+                        KnowledgeThrough = fundamental.CalibrationKnowledgeThrough,
+                        Probabilities = row.Fundamental
                     };
                     var prediction = model is null ? null : predictor.Predict(model, technicalSignal, fundamentalSignal);
                     if (prediction is not null)
@@ -125,9 +139,14 @@ public static class LearnedFusionStudy
                 }
                 statuses.Add(new
                 {
-                    Horizon = horizon.Name, Fold = fold.Id, Status = model is null ? "TechnicalFallback" : "LearnedFusion",
-                    OofRows = histories.Length, TrainingRows = model?.TrainingRows, CalibrationRows = model?.CalibrationRows,
-                    PurgedRows = model?.PurgedRows, Reason = reason
+                    Horizon = horizon.Name,
+                    Fold = fold.Id,
+                    Status = model is null ? "TechnicalFallback" : "LearnedFusion",
+                    OofRows = histories.Length,
+                    TrainingRows = model?.TrainingRows,
+                    CalibrationRows = model?.CalibrationRows,
+                    PurgedRows = model?.PurgedRows,
+                    Reason = reason
                 });
                 Console.WriteLine($"{horizon.Name}/{fold.Id}: {(model is null ? "TechnicalFallback" : "LearnedFusion")}, {histories.Length} OOF rows");
             }
@@ -147,9 +166,14 @@ public static class LearnedFusionStudy
             var learned = Metrics(row => row.Learned);
             return new
             {
-                group.Key.Horizon, group.Key.Cohort, Rows = group.Count(),
-                LearnedRows = group.Count(row => row.Mode == "LearnedFusion"), Technical = technical,
-                Fundamental = Metrics(row => row.Fundamental), Grid = grid, Learned = learned,
+                group.Key.Horizon,
+                group.Key.Cohort,
+                Rows = group.Count(),
+                LearnedRows = group.Count(row => row.Mode == "LearnedFusion"),
+                Technical = technical,
+                Fundamental = Metrics(row => row.Fundamental),
+                Grid = grid,
+                Learned = learned,
                 RelativeLogLossGainVsTechnical = 1 - learned.LogLoss / technical.LogLoss,
                 RelativeBrierGainVsTechnical = 1 - learned.Brier / technical.Brier,
                 RelativeLogLossGainVsGrid = 1 - learned.LogLoss / grid.LogLoss,
@@ -160,8 +184,10 @@ public static class LearnedFusionStudy
         await SaveAsync(Path.Combine(output, "summary.json"), summaries, cancellationToken);
         await SaveAsync(Path.Combine(output, "replay-verification.json"), new
         {
-            CheckedRows = results.Count(row => row.Mode == "LearnedFusion"), MaximumProbabilityError = maximumReplayError,
-            Status = "VerifiedNativeMetaReplay", PredictiveValidation = "NotEstablished"
+            CheckedRows = results.Count(row => row.Mode == "LearnedFusion"),
+            MaximumProbabilityError = maximumReplayError,
+            Status = "VerifiedNativeMetaReplay",
+            PredictiveValidation = "NotEstablished"
         }, cancellationToken);
     }
 

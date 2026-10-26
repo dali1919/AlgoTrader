@@ -62,7 +62,8 @@ public sealed class LearnedEnsembleTrainer
         LearnedEnsembleInput Input(EnsembleValidationRow row) => new()
         {
             Features = LearnedEnsembleFeatures.Build(row.Technical, row.Fundamental, options.ProbabilityFloor),
-            Label = (uint)row.Class, Weight = 1f / dateCounts[row.Technical.DecisionAt]
+            Label = (uint)row.Class,
+            Weight = 1f / dateCounts[row.Technical.DecisionAt]
         };
         var data = context.Data.LoadFromEnumerable(training.Select(Input), schema);
         var estimator = context.Transforms.Conversion.MapValueToKey(nameof(LearnedEnsembleInput.Label),
@@ -70,9 +71,13 @@ public sealed class LearnedEnsembleTrainer
             .Append(context.Transforms.NormalizeMeanVariance(nameof(LearnedEnsembleInput.Features)))
             .Append(context.MulticlassClassification.Trainers.SdcaMaximumEntropy(new SdcaMaximumEntropyMulticlassTrainer.Options
             {
-                LabelColumnName = nameof(LearnedEnsembleInput.Label), FeatureColumnName = nameof(LearnedEnsembleInput.Features),
-                ExampleWeightColumnName = nameof(LearnedEnsembleInput.Weight), NumberOfThreads = 1,
-                MaximumNumberOfIterations = options.MaximumIterations, L1Regularization = 0, L2Regularization = (float)options.L2
+                LabelColumnName = nameof(LearnedEnsembleInput.Label),
+                FeatureColumnName = nameof(LearnedEnsembleInput.Features),
+                ExampleWeightColumnName = nameof(LearnedEnsembleInput.Weight),
+                NumberOfThreads = 1,
+                MaximumNumberOfIterations = options.MaximumIterations,
+                L1Regularization = 0,
+                L2Regularization = (float)options.L2
             }));
         var pipeline = estimator.Fit(data);
         var calibratedData = context.Data.LoadFromEnumerable(calibration.Select(Input), schema);
@@ -94,6 +99,9 @@ public sealed class LearnedEnsembleTrainer
             inverseTemperature, training.Max(row => row.LabelAvailableAt), calibrationStart, calibration.Max(row => row.LabelAvailableAt),
             training.Length, calibration.Length, rows.Length - training.Length - calibration.Length, trainingCounts, calibrationCounts,
             developmentSymbols.OrderBy(symbol => symbol, StringComparer.Ordinal).ToArray(), MlContentIdentity.Compute(rows));
-        return result with { Id = LearnedEnsembleModel.ComputeId(result) };
+        return result with
+        {
+            Id = LearnedEnsembleModel.ComputeId(result)
+        };
     }
 }

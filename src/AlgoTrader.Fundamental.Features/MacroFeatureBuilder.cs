@@ -62,6 +62,9 @@ public sealed class MacroFeatureBuilder
             ["FedFunds", "FedFundsChange3m", "InflationYoY", "InflationChange3m", "Unemployment", "UnemploymentChange3m"],
             values.ToArray(), ages.ToArray(), mode, dependencies.Distinct().OrderBy(fact => fact.Concept)
                 .ThenBy(fact => fact.PeriodEnd).ToArray());
-        return snapshot with { Id = FundamentalFeatureSnapshot.ComputeId(snapshot) };
+        return snapshot with
+        {
+            Id = FundamentalFeatureSnapshot.ComputeId(snapshot)
+        };
     }
 }

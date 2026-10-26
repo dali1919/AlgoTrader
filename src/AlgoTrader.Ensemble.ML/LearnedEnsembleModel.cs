@@ -10,5 +10,8 @@ public sealed record LearnedEnsembleModel(string Id, LearnedEnsembleOptions Opti
     string[] DevelopmentSymbols, string OofDatasetHash)
 {
     public static string ComputeId(LearnedEnsembleModel model)
-        => MlContentIdentity.Compute(model with { Id = string.Empty });
+        => MlContentIdentity.Compute(model with
+        {
+            Id = string.Empty
+        });
 }

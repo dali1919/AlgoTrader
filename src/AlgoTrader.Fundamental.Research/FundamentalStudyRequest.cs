@@ -12,7 +12,8 @@ public sealed record FundamentalStudyRequest(string DatasetVersion, string Price
     double[]? TechnicalWeights = null, int InnerValidationYears = 2,
     int MinimumClassSupport = 10, int MinimumCalibrationRows = 120, int MinimumCalibrationDates = 60,
     int MinimumWeightRows = 60, int MinimumWeightDates = 40, int MaximumFeatureAgeDays = 100,
-    double MinimumFeatureCoverage = 0.66, LearnedEnsembleOptions? LearnedFusion = null)
+    double MinimumFeatureCoverage = 0.66, LearnedEnsembleOptions? LearnedFusion = null,
+    Dictionary<string, string>? CorporateCiks = null)
 {
     public void Validate()
     {
@@ -40,6 +41,10 @@ public sealed record FundamentalStudyRequest(string DatasetVersion, string Price
         foreach (var horizon in Horizons)
         {
             horizon.Validate();
+        }
+        if (Profile == "Corporate")
+        {
+            CorporateIssuerRegistry.Validate(DevelopmentSymbols.Concat(ExternalSymbols), CorporateCiks);
         }
         var ordered = Folds.OrderBy(fold => fold.TestStart).ToArray();
         if (ordered.Zip(ordered.Skip(1)).Any(pair => pair.First.TestEnd > pair.Second.TestStart))

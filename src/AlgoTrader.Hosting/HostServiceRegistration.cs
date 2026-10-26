@@ -117,6 +117,15 @@ internal static class HostServiceRegistration
         }.ToString()));
         builder.Services.AddSingleton<AlgoTrader.Aggregation.IAggregationService, AlgoTrader.Aggregation.DeterministicAggregationService>();
         builder.Services.AddSingleton<AlgoTrader.Aggregation.VerifiedAggregationRunner>();
+        var metaOptions = builder.Configuration.GetSection("Agents:Aggregation:ML").Get<AlgoTrader.Aggregation.MetaAggregationOptions>() ?? new();
+        metaOptions = metaOptions with
+        {
+            Enabled = metaOptions.Enabled && builder.Configuration.GetValue<bool>("Agents:Aggregation:Enabled")
+        };
+        AlgoTrader.Aggregation.ML.MetaAggregationServiceCollectionExtensions.AddLightGbmMetaAggregation(builder.Services, metaOptions,
+            target => new AlgoTrader.Persistence.MachineLearning.Sqlite.SqliteMlResearchStore(
+                new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder { DataSource = canonical, ForeignKeys = true, Pooling = false }.ToString(),
+                AlgoTrader.Ensemble.ML.LightGbmMetaModel.Engine, target));
     }
 
     private static void RegisterSpecialistStores(WebApplicationBuilder builder)
@@ -632,3 +641,4 @@ internal static class HostServiceRegistration
         builder.Services.AddSingleton(new EventDrivenStateMachine());
     }
 }
+

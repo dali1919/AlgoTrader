@@ -191,7 +191,7 @@ public static class LearnedFusionStudy
         }, cancellationToken);
     }
 
-    private static void VerifyOof(EnsembleValidationRow[] rows, TechnicalTrendModel technical, FundamentalModelArtifact fundamental,
+    internal static void VerifyOof(EnsembleValidationRow[] rows, TechnicalTrendModel technical, FundamentalModelArtifact fundamental,
         Dictionary<(string Symbol, DateTimeOffset AsOf), TechnicalMlRow> market,
         Dictionary<(string Symbol, DateTimeOffset AsOf), FundamentalFeatureSnapshot> features,
         string[] developmentSymbols, DateTimeOffset testStart)

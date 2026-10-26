@@ -93,6 +93,14 @@ public sealed class FundamentalCampaignTests
             Assert.That(predictions.RootElement.GetArrayLength(), Is.EqualTo(checkedRows));
             Assert.That(predictions.RootElement.EnumerateArray().All(row => row.GetProperty("Mode").GetString() == "LearnedFusion"), Is.True);
             Assert.That(File.Exists(Path.Combine(output, "learned-fusion", "Short-fixture", "coefficients.json")), Is.True);
+            var treeOutput = Path.Combine(root, "lightgbm");
+            await LightGbmMetaComparisonStudy.RunAsync(output, new LightGbmMetaOptions(Partition: new LearnedEnsembleOptions(
+                MinimumClassSupport: 3, MinimumTrainingDates: 20, MinimumCalibrationRows: 20, MinimumCalibrationDates: 10)),
+                new Dictionary<string, string> { ["AAPL"] = "Equity", ["XOM"] = "Equity" }, [], treeOutput);
+            using var treePredictions = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(treeOutput, "observations.json")));
+            Assert.That(File.Exists(Path.Combine(treeOutput, "context-snapshots.json")), Is.True);
+            Assert.That(treePredictions.RootElement.GetArrayLength(), Is.EqualTo(checkedRows));
+            Assert.That(treePredictions.RootElement.EnumerateArray().All(row => row.GetProperty("Mode").GetString() == "LightGbmMeta"), Is.True);
             Assert.ThrowsAsync<IOException>(() => FundamentalComparisonStudy.RunAsync(request, output));
             await File.AppendAllTextAsync(Path.Combine(sourceDirectory, "sec", "AAPL.companyfacts.json"), " ");
             Assert.ThrowsAsync<InvalidDataException>(() => FundamentalComparisonStudy.RunAsync(request, Path.Combine(root, "tampered")));

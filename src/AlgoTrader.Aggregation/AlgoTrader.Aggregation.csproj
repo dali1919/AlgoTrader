@@ -7,5 +7,6 @@
   <ItemGroup>
     <ProjectReference Include="../AlgoTrader.Domain/AlgoTrader.Domain.csproj" />
     <ProjectReference Include="../AlgoTrader.Application/AlgoTrader.Application.csproj" />
-  </ItemGroup>
+    </ItemGroup>
 </Project>
+

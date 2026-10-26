@@ -1,0 +1,18 @@
+{
+  "Context": [
+    { "Name": "MacroScore", "Unit": "pressure[-100,100]", "MaximumAgeDays": 40 },
+    { "Name": "SentimentScore", "Unit": "score[-1,1]", "MaximumAgeDays": 3 },
+    { "Name": "VIX", "Unit": "index-points", "MaximumAgeDays": 3 },
+    { "Name": "Inflation", "Unit": "percent-yoy", "MaximumAgeDays": 70 },
+    { "Name": "InterestRate", "Unit": "percent", "MaximumAgeDays": 70 },
+    { "Name": "CreditSpread", "Unit": "basis-points", "MaximumAgeDays": 3 }
+  ],
+  "Categories": [
+    { "Name": "MarketRegime", "AllowedValues": ["Bull", "Bear", "Crisis", "HighInflation", "RateHike", "RateCut"], "MaximumAgeDays": 3 }
+  ],
+  "NumberOfIterations": 80,
+  "NumberOfLeaves": 7,
+  "MinimumExampleCountPerLeaf": 10,
+  "LearningRate": 0.03,
+  "ContextKnowledgeMode": "StrictObservedAsOf"
+}

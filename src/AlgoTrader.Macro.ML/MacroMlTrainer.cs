@@ -58,10 +58,15 @@ public sealed class MacroMlTrainer
         var pipeline = context.Transforms.Conversion.MapValueToKey(nameof(MacroMlNativeInput.Label), keyOrdinality: ValueToKeyMappingEstimator.KeyOrdinality.ByValue)
             .Append(context.MulticlassClassification.Trainers.LightGbm(new LightGbmMulticlassTrainer.Options
             {
-                NumberOfIterations = options.NumberOfIterations, NumberOfLeaves = options.NumberOfLeaves,
-                MinimumExampleCountPerLeaf = options.MinimumExampleCountPerLeaf, LearningRate = options.LearningRate,
-                NumberOfThreads = 1, Seed = options.Seed, UseSoftmax = true,
-                LabelColumnName = nameof(MacroMlNativeInput.Label), FeatureColumnName = nameof(MacroMlNativeInput.Features),
+                NumberOfIterations = options.NumberOfIterations,
+                NumberOfLeaves = options.NumberOfLeaves,
+                MinimumExampleCountPerLeaf = options.MinimumExampleCountPerLeaf,
+                LearningRate = options.LearningRate,
+                NumberOfThreads = 1,
+                Seed = options.Seed,
+                UseSoftmax = true,
+                LabelColumnName = nameof(MacroMlNativeInput.Label),
+                FeatureColumnName = nameof(MacroMlNativeInput.Features),
                 ExampleWeightColumnName = nameof(MacroMlNativeInput.Weight)
             })).Fit(data);
         var scores = context.Data.CreateEnumerable<MacroMlNativeOutput>(pipeline.Transform(MacroMlNative.Data(context, calibration.Select(Input), 12)), false)
@@ -72,6 +77,9 @@ public sealed class MacroMlTrainer
         context.Model.Save(pipeline, data.Schema, stream);
         var model = new MacroMlModel(string.Empty, options, stream.ToArray(), temperature, train.Max(row => row.LabelAvailableAt), calibrationStart,
             calibration.Max(row => row.LabelAvailableAt), counts, calibrationCounts, developmentSymbols.OrderBy(value => value, StringComparer.Ordinal).ToArray(), MlContentIdentity.Compute(rows));
-        return model with { Id = MacroMlModel.ComputeId(model) };
+        return model with
+        {
+            Id = MacroMlModel.ComputeId(model)
+        };
     }
 }

@@ -4,7 +4,10 @@ namespace AlgoTrader.Macro.ML;
 
 public sealed class MacroMlFeatureBuilder
 {
-    public static IReadOnlyList<string> FeatureNames { get; } = Array.AsReadOnly(new[]
+    public static IReadOnlyList<string> FeatureNames
+    {
+        get;
+    } = Array.AsReadOnly(new[]
     {
         "FedFunds.Value", "FedFunds.Present", "FedFundsChange3m.Value", "FedFundsChange3m.Present",
         "InflationYoY.Value", "InflationYoY.Present", "InflationChange3m.Value", "InflationChange3m.Present",
@@ -75,7 +78,10 @@ public sealed class MacroMlFeatureBuilder
             }
         }
         var result = new MacroMlFeatures(string.Empty, symbol, decision, options.SchemaId, values.ToArray(), dependencies.OrderBy(value => value, StringComparer.Ordinal).ToArray());
-        result = result with { Id = MacroMlFeatures.ComputeId(result) };
+        result = result with
+        {
+            Id = MacroMlFeatures.ComputeId(result)
+        };
         result.Validate();
         return result;
     }

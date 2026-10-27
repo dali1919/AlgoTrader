@@ -29,3 +29,7 @@ The preceding registered screen yielded 106 supported dates. Native follow-up re
 5. Only a successful predictive gate justifies production integration and an economic experiment with an explicit positions/cash/execution ledger, costs, turnover and benchmark exposures. Design readiness can proceed earlier, but overlapping gross forward spreads are never a strategy equity curve.
 
 If the combined model does not beat the technical comparator, retain the simpler candidate for research rather than impose fundamental weights. If neither learned model beats the registered controls, revise the economic question or predeclare a new feature hypothesis instead of growing the architecture. No model has been activated by this campaign.
+
+## Operational follow-up
+
+The [63-session ranking journal](prospective-ranking/README.md) now records fixed Ridge technical and momentum scores with original-member settlement, visible unresolved corporate-action/data incidents and retained capture bytes. The executed February-May 2026 drill uses simulated clocks and later captures; it is operational evidence only. No actual prospective registration, live acquisition, confirmation protocol or model promotion has occurred. Reviewed raw/cash snapshots and an exchange calendar remain prerequisites for actual observation.

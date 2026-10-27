@@ -49,6 +49,9 @@ python3 scripts/qualify-new-panel-sources.py \
 
 The output directory must not exist. `freeze-receipt.json` binds the qualification protocol, original input/native evidence, script, all 4,674 observation rows, 82,452 dependency traces, monthly membership, frozen 1,669-row history and summary. The compact receipt, monthly ledger, history and independent proof are committed under `results/`; full source traces remain in the evidence dossier. A modified capture, native file or inherited membership fails before outputs are created.
 
-## Next gate
+## Follow-on experiment
+
+The [registered three-model comparison](../../new-panel-ranking/README.md) has now executed on this exact frozen subset. Neither primary claim passes its fixed gate, so no model is promoted. The registration requirements below describe the frozen procedure used by that follow-up; they do not authorize another tuning pass.
+
 
 Register one bounded Momentum / technical Ridge / combined Ridge comparison on this exact frozen subset. Before fitting, fix chronological partitions and maturity purge, date weights, all parameters, selected baseline, uncertainty and precision rule, and stopping policy. Previous 2024–2026 periods and this present-day issuer screen are development evidence, not untouched confirmation. No new fitting, parameter selection, promotion or serving activation is performed by this qualification.

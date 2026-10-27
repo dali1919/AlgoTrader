@@ -1,5 +1,7 @@
 # New-issuer feasibility pilot
 
+Follow-up: [retained-source qualification and frozen historical subset](source-qualification/README.md) applies the registered independent accounting replay and all-action policy. It yields 97 supported dates and 1,669 frozen historical rows. The original 106-date feasibility screen and 104-date native-complete subset below remain distinct evidence; none is predictive validation.
+
 This registered, retrospective data screen follows the negative incremental result in PR #54. It does not train models, claim fresh predictive confirmation or promote production artifacts.
 
 ## Frozen design

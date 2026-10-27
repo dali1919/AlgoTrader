@@ -1,0 +1,24 @@
+name: Relative selection research controls
+on:
+  push:
+  pull_request:
+jobs:
+  research-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned research dependencies
+        run: python3 -m pip install -r scripts/relative-selection-requirements.txt
+      - name: Verify common-panel and temporal controls
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python3 -m unittest discover -s scripts/tests -p test_relative_selection.py -v
+      - name: Verify real native LightGBM training and model replay
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python3 -m unittest discover -s research/relative-selection/tests -p test_native_fit.py -v

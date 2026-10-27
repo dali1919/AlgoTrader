@@ -1,0 +1,142 @@
+{
+  "scope": "Exploratory fixed-model comparison on previously inspected economic periods and survivor-selected reconstructed history; no fresh holdout, strategy PnL or promotion",
+  "rows": 540,
+  "dates": 30,
+  "registeredIssuerCount": 19,
+  "evaluationIssuerCount": 18,
+  "fits": [
+    {
+      "cutoff": "2024-01-01",
+      "rows": 1075,
+      "dates": 64,
+      "firstDecision": "2010-08-31",
+      "lastDecision": "2023-09-29",
+      "lastLabelMaturity": "2023-12-29",
+      "trainPartitionSha256": "f1d9476bcfd043deacf3d16d625a4df7300624b7bf86a212fe45b6ceed254d8f",
+      "testDates": 12,
+      "testRows": 216
+    },
+    {
+      "cutoff": "2025-01-01",
+      "rows": 1291,
+      "dates": 76,
+      "firstDecision": "2010-08-31",
+      "lastDecision": "2024-09-30",
+      "lastLabelMaturity": "2024-12-30",
+      "trainPartitionSha256": "e5980be4f61a03128918a727d26aacada144842395d556eb64f7388db5a663e4",
+      "testDates": 12,
+      "testRows": 216
+    },
+    {
+      "cutoff": "2026-01-01",
+      "rows": 1507,
+      "dates": 88,
+      "firstDecision": "2010-08-31",
+      "lastDecision": "2025-09-30",
+      "lastLabelMaturity": "2025-12-30",
+      "trainPartitionSha256": "a1af205626491331222118418905a15a387a7210656cbf924348934b6b558ede",
+      "testDates": 6,
+      "testRows": 108
+    }
+  ],
+  "metrics": {
+    "Momentum": {
+      "ic": -0.016649466804265566,
+      "zeroForecastMse": 0.01717591547683889,
+      "grossForwardTopBottomSpread": -0.010377968594107698
+    },
+    "RidgeTechnical": {
+      "ic": 0.09872721018231854,
+      "zeroForecastMse": 0.01717591547683889,
+      "grossForwardTopBottomSpread": 0.04253786196282108,
+      "mse": 0.017145795980137744
+    },
+    "RidgeCombined": {
+      "ic": 0.09315445476436189,
+      "zeroForecastMse": 0.01717591547683889,
+      "grossForwardTopBottomSpread": 0.030472024984146796,
+      "mse": 0.017333199110320895
+    }
+  },
+  "halfYearIc": {
+    "Momentum": {
+      "2024H1": -0.024767801857585134,
+      "2024H2": -0.07051943584451326,
+      "2025H1": 0.17371861025111798,
+      "2025H2": -0.3068455452356382,
+      "2026H1": 0.14516683866529068
+    },
+    "RidgeTechnical": {
+      "2024H1": 0.010663914688682496,
+      "2024H2": -0.13931888544891644,
+      "2025H1": 0.30546955624355004,
+      "2025H2": 0.006879944960440314,
+      "2026H1": 0.30994152046783624
+    },
+    "RidgeCombined": {
+      "2024H1": 0.10354317165462674,
+      "2024H2": -0.1647746818025456,
+      "2025H1": 0.31613347093223254,
+      "2025H2": -0.044375644994840036,
+      "2026H1": 0.25524595803233574
+    }
+  },
+  "claims": [
+    {
+      "model": "RidgeTechnical",
+      "reference": "Momentum",
+      "meanIcGain": 0.1153766769865841,
+      "intervals": {
+        "3": [
+          -0.12595912821650398,
+          0.3546152140684603
+        ],
+        "6": [
+          -0.16418827611066047,
+          0.3601844836833393
+        ]
+      },
+      "positiveHalfYears": 4,
+      "passesFixedGate": false
+    },
+    {
+      "model": "RidgeCombined",
+      "reference": "RidgeTechnical",
+      "meanIcGain": -0.005572755417956654,
+      "intervals": {
+        "3": [
+          -0.1221531181805222,
+          0.11312974154675164
+        ],
+        "6": [
+          -0.12224508105537185,
+          0.11282134576594137
+        ]
+      },
+      "positiveHalfYears": 2,
+      "passesFixedGate": false
+    }
+  ],
+  "bootstrap": {
+    "3": {
+      "accepted": 5000,
+      "rejected": 0,
+      "attempts": 5000,
+      "rejectionFraction": 0.0,
+      "blockMonths": 3
+    },
+    "6": {
+      "accepted": 5000,
+      "rejected": 0,
+      "attempts": 5000,
+      "rejectionFraction": 0.0,
+      "blockMonths": 6
+    }
+  },
+  "decision": "NoCandidatePassesFixedGate",
+  "freshConfirmation": false,
+  "noTuning": true,
+  "noPromotion": true,
+  "noStrategyPnl": true,
+  "noProductionExpertAudit": true
+}

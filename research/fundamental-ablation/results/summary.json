@@ -1,0 +1,107 @@
+{
+  "scope": "Exploratory attribution on previously inspected dates; no fresh confirmation, issuer holdout, portfolio claim or model activation",
+  "rows": 541,
+  "dates": 28,
+  "issuerCount": 20,
+  "fits": [
+    {
+      "year": "2024",
+      "cutoff": "2024-01-01",
+      "rows": 991,
+      "dates": 53,
+      "lastLabelMaturity": "2023-12-29",
+      "trainPartitionSha256": "2fed00f3a16ad9c44773a86d7cf996c1cf5894988b43d0754011ce49e773a8b6",
+      "testDates": 12
+    },
+    {
+      "year": "2025",
+      "cutoff": "2025-01-01",
+      "rows": 1225,
+      "dates": 65,
+      "lastLabelMaturity": "2024-12-30",
+      "trainPartitionSha256": "9a762479ab2b63972f686519eb512b544341537949f86654c375d04310e10b26",
+      "testDates": 10
+    },
+    {
+      "year": "2026",
+      "cutoff": "2026-01-01",
+      "rows": 1421,
+      "dates": 75,
+      "lastLabelMaturity": "2025-10-29",
+      "trainPartitionSha256": "b74e0de0262efd94e8b57c935fce707071af0d23d19c1f655fff8f07e5d57aa4",
+      "testDates": 6
+    }
+  ],
+  "metrics": {
+    "RidgeTechnical": {
+      "ic": 0.10484246330110991,
+      "mse": 0.012671425726929616,
+      "zeroForecastMse": 0.012712225674595384
+    },
+    "RidgeFundamental": {
+      "ic": 0.005665950590762621,
+      "mse": 0.01263886423056102,
+      "zeroForecastMse": 0.012712225674595384
+    },
+    "RidgeCombined": {
+      "ic": 0.11202112423916935,
+      "mse": 0.012574413909387206,
+      "zeroForecastMse": 0.012712225674595384
+    }
+  },
+  "foldIc": {
+    "RidgeTechnical": {
+      "2024H1": 0.1592314118629908,
+      "2024H2": 0.22046783625730992,
+      "2025H1": 0.10363408521303259,
+      "2025H2": -0.06347117794486214,
+      "2026H1": 0.048245614035087724
+    },
+    "RidgeFundamental": {
+      "2024H1": -0.021762740183792817,
+      "2024H2": 0.003216374269005858,
+      "2025H1": 0.15025062656641605,
+      "2025H2": -0.08464912280701752,
+      "2026H1": -0.04883040935672514
+    },
+    "RidgeCombined": {
+      "2024H1": 0.13116123642439428,
+      "2024H2": 0.14064327485380115,
+      "2025H1": 0.21140350877192982,
+      "2025H2": -0.09592731829573932,
+      "2026H1": 0.10350877192982455
+    }
+  },
+  "claims": [
+    {
+      "model": "RidgeCombined",
+      "reference": "RidgeTechnical",
+      "meanIcGain": 0.007178660938059439,
+      "interval": [
+        -0.19055439027624696,
+        0.2216187099589514
+      ],
+      "positiveFolds": 2
+    },
+    {
+      "model": "RidgeCombined",
+      "reference": "RidgeFundamental",
+      "meanIcGain": 0.10635517364840673,
+      "interval": [
+        -0.020695488876349206,
+        0.2267396629547263
+      ],
+      "positiveFolds": 4
+    }
+  ],
+  "bootstrap": {
+    "accepted": 5000,
+    "rejected": 0,
+    "attempts": 5000,
+    "rejectionFraction": 0.0
+  },
+  "passesExploratoryIncrementGate": false,
+  "noPromotion": true,
+  "noStrategyPnl": true,
+  "freshConfirmation": false
+}

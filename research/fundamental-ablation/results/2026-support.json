@@ -1,0 +1,9 @@
+{
+  "year": "2026",
+  "cutoff": "2026-01-01",
+  "rows": 1421,
+  "dates": 75,
+  "lastLabelMaturity": "2025-10-29",
+  "trainPartitionSha256": "b74e0de0262efd94e8b57c935fce707071af0d23d19c1f655fff8f07e5d57aa4",
+  "testDates": 6
+}

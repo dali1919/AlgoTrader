@@ -1,0 +1,11 @@
+{
+  "status": "Passed",
+  "annualPartitions": 3,
+  "independentLeastSquaresFits": 9,
+  "predictionChecks": 1623,
+  "monthlyIcChecks": 84,
+  "maximumPredictionError": 6.418476861114186e-17,
+  "bootstrapDraws": 5000,
+  "rejected": 0,
+  "maximumIntervalError": 0.0
+}

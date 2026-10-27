@@ -1,0 +1,50 @@
+{
+  "2024-models.json": {
+    "sha256": "0665851cef9e00aee23bfdf44c7c0cc037bf20f8f334efb83d266918121a1baa",
+    "bytes": 2382
+  },
+  "2024-support.json": {
+    "sha256": "2e963b946cd19c700f6ba1526130a6bd498e991a7878ef75f918b7921d24c4bd",
+    "bytes": 227
+  },
+  "2025-models.json": {
+    "sha256": "a876c8157e1e3ba9bcbf0d1c4507b741867fa3a1b6372300b0c10588bc594774",
+    "bytes": 2378
+  },
+  "2025-support.json": {
+    "sha256": "57ea8bca1479d36a56847fde588694cb8dfdf161ada171c2feee8f5e214a4c9f",
+    "bytes": 228
+  },
+  "2026-models.json": {
+    "sha256": "c869d73c539e7fee49d368a0810039d222baa9ef669ae5aef4a3e5debf19e91c",
+    "bytes": 2381
+  },
+  "2026-support.json": {
+    "sha256": "2ed4c5e3e17addd3c4cc479f71f78f69099477d6b81c045b894127aa087d5527",
+    "bytes": 227
+  },
+  "date-admission.csv": {
+    "sha256": "e3c019beb1317cafa22e6aa33fe4737433c0f3c2bc9bf3e7cd78fa6ab74d3646",
+    "bytes": 18785
+  },
+  "monthly-metrics.csv": {
+    "sha256": "7733805d0d73cb5d54b2ab71cfc43288326b16dc9b80ef345586b942dd8a49ea",
+    "bytes": 8387
+  },
+  "predictions.json": {
+    "sha256": "fd6f68545ce7ebab72d207e8f156f4b3e44324fa05e52408c633e3eaf786ee05",
+    "bytes": 837532
+  },
+  "prepared-rows.json": {
+    "sha256": "6af0735340be61de054ecdf956692c8d4c32033ce67fc0d3c0e5711fab41c43d",
+    "bytes": 2213497
+  },
+  "registration.json": {
+    "sha256": "7beebee880890651b13c2170ecc88010bfbe216bb7d312cb204de90f684c9a2e",
+    "bytes": 6880
+  },
+  "summary.json": {
+    "sha256": "b909b6dae9306fd61eab14a565085f76537c2bad100f294ff80fc32e2722ac62",
+    "bytes": 2858
+  }
+}

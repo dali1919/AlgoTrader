@@ -1,0 +1,8 @@
+{
+  "preparedRowsByteIdenticalToPr53": true,
+  "admissionsByteIdenticalToPr53": true,
+  "matchedForecasts": 541,
+  "maximumCombinedReplayError": 7.806255641895632e-17,
+  "floatingPointTolerance": 1e-12,
+  "independentAuditRejectsMutatedForecast": true
+}

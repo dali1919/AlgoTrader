@@ -22,6 +22,13 @@ The existing Lot 2 certificate already covers the declared retrospective R&D use
 
 The [configurable static technical score](docs/STATIC_TECHNICAL_SCORING.md) describes the current market state. A separate [five-session historical projection](docs/STATIC_FORWARD_PROJECTION.md) estimates conditional probabilities and amplitude, with explicit past-validation reliability, chronological candidate selection and frequency fallback. The [executed comparison](docs/STATIC_FORWARD_VALIDATION.md) corrects the state/horizon mismatch but does not establish directional trading advantage.
 
+
+## Current ML research decision
+
+The campaign through PR #54 does not establish predictive advantage. The matched 63-session ranking ablation does not demonstrate fundamental contribution over technical history. Its feature groups are research proxies, not an audit of every deployed expert. Keep the old certification scopes and target identities separate from these experiments.
+
+The next step is a registered new-issuer **data feasibility screen**, followed conditionally by independent source/formula qualification and native feature parity, before any new training. News and sentiment stay excluded. See the [campaign closure and decision gates](research/ML_CAMPAIGN_STATUS.md) and [new-panel pilot](research/new-panel-pilot/README.md). Existing historical CI/certification figures below refer to their cited executable sources, not the latest head or global predictive validation.
+
 ## Architecture
 
 Four business APIs expose separate routes and workers, with shared composition and provider-independent persistence contracts. SQLite adapters implement the selected local storage backend. The compatibility Host exposes the combined surface.

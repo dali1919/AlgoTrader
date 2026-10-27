@@ -1,0 +1,13 @@
+{
+  "status": "Passed",
+  "cashReturnsReplayed": 2898,
+  "maximumCashReturnError": 1.7486012637846216e-15,
+  "matchingIssuerCalendars": 19,
+  "monthlyPanelMembershipChecks": 246,
+  "supportedMonthlyDates": 106,
+  "firstSupportedMonth": "2010-08",
+  "lastSupportedMonth": "2026-06",
+  "sourceIntegrityHardeningDidNotChangeScreenOutputs": true,
+  "nativeFeatureParityVerified": false,
+  "noIndependentFundamentalFormulaQualification": true
+}

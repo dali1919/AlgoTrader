@@ -1,0 +1,23 @@
+{
+  "status": "FeasibilityScreenCompleted",
+  "screenPassesRegisteredSupportGate": true,
+  "decision": "ProceedToIndependentQualification",
+  "issuerCount": 19,
+  "monthlyDates": 246,
+  "issuerDateRows": 4674,
+  "supportedMonthlyDates": 106,
+  "statusCounts": {
+    "MissingRevenue": 816,
+    "IncompleteCoherentFlowsOrAssets": 818,
+    "FeasibilityScreenPassedPendingIndependentQualification": 2898,
+    "InvalidRatioDenominator": 2,
+    "ActionOrFactorReviewRequired": 39,
+    "FutureOutcomeReviewInvalidatesWholeDate": 9,
+    "StaleRevenuePeriod": 92
+  },
+  "noTraining": true,
+  "nativeFeatureParityVerified": false,
+  "noGlobalCertification": true,
+  "noFreshHoldout": true,
+  "noHistoricalMembershipReconstruction": true
+}

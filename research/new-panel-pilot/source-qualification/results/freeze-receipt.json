@@ -1,0 +1,26 @@
+{
+  "qualificationProtocolSha256": "2a7a23b07b39867b598b98ac8dced1926cccd330af3c6b3aa1c0d675652a5190",
+  "inheritedBindingSha256": "9179d66a03434a03f40c49cf16973f91c6c3e8db85c0d056f417eb8228d621a7",
+  "auditSha256": "08d4cb61878119ab7e2dad990be32f0b7a00acfce4aaa369512510f514fd67d4",
+  "inputManifestSha256": "bba766dfdd531b01aed3e3b19a61489258ac820cdf0d0781a894b1327a49aad5",
+  "nativeSnapshotsSha256": "8d5f8000f965853e15d947cb386f287d282e0ed6e7f11f9e25f95cc122f7b663",
+  "inheritedMonthlyMembershipSha256": "67ee793d55599a70909e8f6225862385771a692af9e3c9c1cdfbc6e2584096da",
+  "inheritedMonthlyCanonicalTextSha256": "4f5f0cae479aac029e5bc61dc7de68b34addde603b952d2554210150a7523a5c",
+  "outputHashes": {
+    "monthly-qualification.csv": "54d3e74ffcc03e5c8d817cf7ed8c5ce5a209d010b23f3e644b783b754237f534",
+    "summary.json": "0d826b6ad55f80189225f8b448aaaf6cb108764e07f2c8d9bd624bd1a2b23f49",
+    "all-observations.csv": "81e6ab0ea43783abc1596887b47158de7d2c0e78be64166f9c060532c6765cc9",
+    "qualified-history.csv": "faf328371508f5373ab515ce2f6acd6e5e0e462634ed2b89843434be98cadd09",
+    "accounting-dependency-replay.csv": "7e35425b0ef98d6a5e7f921f9cc5ea933034cfc87282f5db8b2ae480162d5faf"
+  },
+  "limitations": [
+    "Single retained vendor",
+    "Survivor-selected current identities",
+    "Historical reconstruction",
+    "Ex-post whole-date outcome quarantine",
+    "Reused economic periods",
+    "No direct filing-document reconciliation",
+    "No independent derived native hash replay"
+  ],
+  "noTraining": true
+}

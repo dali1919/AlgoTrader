@@ -1,0 +1,58 @@
+{
+  "status": "Passed",
+  "repositoryReference": "d7bef515982866553eddfc72f64a96e7731c11b5",
+  "nativeSources": [
+    {
+      "path": "src/AlgoTrader.Fundamental.Sources/FundamentalSourceParser.cs",
+      "gitBlob": "1b8a658a9053791af5fed2fc073ae4a0cc747e41",
+      "sha256": "dce48cd59999f048025ffa05846e0fb0fcf12e6097ed0ddd2daca16aa28a6cea",
+      "olderLocalDifference": "TerminalNewlinesOnly"
+    },
+    {
+      "path": "src/AlgoTrader.Fundamental.Features/CorporateFlowNormalizer.cs",
+      "gitBlob": "c224cb96c485bccb82a73ce9b59ee97a6ef58f6f",
+      "sha256": "90fc524e7ec8dfb3aa0799da19ab666909543be180d59c8aacdd9a109e732ace",
+      "olderLocalDifference": "TerminalNewlinesOnly"
+    },
+    {
+      "path": "src/AlgoTrader.Fundamental.Features/FundamentalAsOfReader.cs",
+      "gitBlob": "5c1f44c934fe4759d1de5e540403c8c47108f1d8",
+      "sha256": "f0e2ef85be6127268815bc6e254ecf37a51c32e2a2c19edc83fa5460f69e07f6",
+      "olderLocalDifference": "TerminalNewlinesOnly"
+    },
+    {
+      "path": "src/AlgoTrader.Fundamental.Features/CorporateFeatureBuilder.cs",
+      "gitBlob": "85f9f437472e429f5d7972147a06c2082fb200f6",
+      "sha256": "88d7ab134d1076cfc3d24091d8e21329fb4b18749f07cfdca25ce8f95436e8ad",
+      "olderLocalDifference": "TerminalNewlinesOnly"
+    },
+    {
+      "path": "src/AlgoTrader.Fundamental.Features/FundamentalFactVersion.cs",
+      "gitBlob": "50932f4d9aeca48bf1985989046a2db016d7ee38",
+      "sha256": "13177ce80a983230066667d205260e25d8d52064efe659869a309556ed514d1c",
+      "olderLocalDifference": "TerminalNewlinesOnly"
+    },
+    {
+      "path": "src/AlgoTrader.Fundamental.Features/FundamentalFeatureSnapshot.cs",
+      "gitBlob": "71a3e3201c1efd9c315dcedd90012dbe0e9e5b17",
+      "sha256": "1c8dd62f779a028a044253f38637f46f4e9cf384297e55f74516190bf34754b7",
+      "olderLocalDifference": "TerminalNewlinesOnly"
+    },
+    {
+      "path": "src/AlgoTrader.Fundamental.Features/FundamentalKnowledgeMode.cs",
+      "gitBlob": "ebc33154ea33f41f273e3dc8bf1f3671ccc57cee",
+      "sha256": "714bfdea960712c08b77afb518bf33f5e7287280c4e64a3636bc9b0e9218c37d",
+      "olderLocalDifference": "TerminalNewlinesOnly"
+    },
+    {
+      "path": "src/AlgoTrader.MachineLearning.Contracts/MlContentIdentity.cs",
+      "gitBlob": "f0f856c2a895fa074b05b0315b6f651034d2c16f",
+      "sha256": "a9276ddb45becad400048b5f0bc45188b878545989ef80d253c5998ceeb6d5c6",
+      "olderLocalDifference": "TerminalNewlinesOnly"
+    }
+  ],
+  "nativeSnapshotsByteIdenticalToOriginalReplay": true,
+  "nativeSnapshotsSha256": "8d5f8000f965853e15d947cb386f287d282e0ed6e7f11f9e25f95cc122f7b663",
+  "noScientificPolicyChange": true,
+  "noTraining": true
+}

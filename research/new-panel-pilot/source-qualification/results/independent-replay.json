@@ -1,0 +1,12 @@
+{
+  "status": "Passed",
+  "cashLabelsReplayed": 1669,
+  "maximumCashLabelError": 2.6367796834847468e-15,
+  "monthlyMembershipsIndependentlyRebuilt": 246,
+  "supportedMonthlyDates": 97,
+  "wholeDateQuarantinesRebuilt": 18,
+  "relativeLabelsCenteredOnExactMembership": true,
+  "frozenOutputHashesVerified": true,
+  "noIndependentVendorCertification": true,
+  "noTraining": true
+}

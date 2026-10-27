@@ -1,0 +1,29 @@
+{
+  "version": "new-panel-source-qualification-v1",
+  "registeredAt": "2026-10-27T12:18:02.907Z",
+  "parentCommit": "ed2c8fa29e67e3170516e2047eec0d846103f95b",
+  "nativeProducerCommit": "163d1c24f184ecbef213a3ac40125612a5a7c9d0",
+  "scope": "Independent retained-source and formula replay; conditional historical reconstruction, no independent vendor or filing-document certification",
+  "inputs": "Same retained SEC companyfacts and Yahoo captures and native snapshots from PR55; no refreshed sources or issuer substitutions",
+  "features": [
+    "RevenueYoY",
+    "NetMargin",
+    "CfoToAssets",
+    "Accruals"
+  ],
+  "maximumAgeDays": 180,
+  "priceLookbackSessions": 252,
+  "horizonSessions": 63,
+  "minimumNames": 15,
+  "minimumSectors": 6,
+  "minimumMonthlyDates": 60,
+  "accountingPolicy": "Rebuild alias-prioritized source versions and signed same-accession cash-flow components. Resolve as-of versions with strict next New York midnight publication. Trace direct and cumulative-difference native dependencies to raw facts, then independently recompute four ratios from continuous annual/four-quarter flows and mean assets. Fail on source/formula disagreement; do not silently exclude mismatch rows.",
+  "marketPolicy": "Validate the entire retained calendar/OHLC/adjusted-price/cash arrays and identity. Quarantine EVERY retained split and capital-gain event, including conventional split ratios, and unexplained adjusted-factor jumps. Reject issuer at decision for an event in [i-252,i]; invalidate entire date for an event in (i,i+63] on any admitted member. Preserve all nine inherited date quarantines. Never drop only a member using future outcomes.",
+  "target": "Next-session open through decision+63 session close; entry ex-date dividends excluded, later cash dividends reinvested at close on retained split-adjusted basis. Relative label subtracts exact admitted-panel equal-weight gross cash return. Gross labels are not strategy PnL.",
+  "freezePolicy": "Freeze only a source-replayed, native-complete, decision-eligible panel with at least15 names and6 sectors on60 dates and no whole-date future quarantine. Retain all4674 observations and exclusions, exact memberships, label maturity, source dependencies and output hashes. Use qualified-history designation only.",
+  "noTraining": true,
+  "noModelPromotion": true,
+  "noFreshHoldout": true,
+  "noHistoricalInvestabilityClaim": true,
+  "stoppingRule": "Stop qualification on any raw/source/formula/identity/manifest mismatch. Unreviewed actions remain excluded by fixed policy. If support fails do not add issuers or relax rules."
+}

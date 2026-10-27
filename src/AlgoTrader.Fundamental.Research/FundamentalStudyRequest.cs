@@ -15,12 +15,13 @@ public sealed record FundamentalStudyRequest(string DatasetVersion, string Price
     int MinimumWeightRows = 60, int MinimumWeightDates = 40, int MaximumFeatureAgeDays = 100,
     double MinimumFeatureCoverage = 0.66, LearnedEnsembleOptions? LearnedFusion = null,
     Dictionary<string, string>? CorporateCiks = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTimeOffset? ObservationStart = null)
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTimeOffset? ObservationStart = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? ProducerCalibrationMonths = null)
 {
     public void Validate()
     {
         LearnedFusion?.Validate();
-        if (string.IsNullOrWhiteSpace(DatasetVersion) || Profile is not ("Macro" or "Corporate")
+        if (ProducerCalibrationMonths is < 1 or > 36 || string.IsNullOrWhiteSpace(DatasetVersion) || Profile is not ("Macro" or "Corporate")
             || DevelopmentSymbols is null || DevelopmentSymbols.Length == 0 || ExternalSymbols is null
             || DevelopmentSymbols.Concat(ExternalSymbols).Any(string.IsNullOrWhiteSpace)
             || DevelopmentSymbols.Concat(ExternalSymbols).Distinct().Count() != DevelopmentSymbols.Length + ExternalSymbols.Length

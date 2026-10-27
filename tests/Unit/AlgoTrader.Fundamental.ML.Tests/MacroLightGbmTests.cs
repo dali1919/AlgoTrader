@@ -77,6 +77,31 @@ public sealed class MacroLightGbmTests
     }
 
     [Test]
+    public void Build_ManyOlderRevisions_PreservesLatestValuesAndDeterministicIdentity()
+    {
+        // Arrange
+        var original = Vintages();
+        var expected = new MacroMlFeatureBuilder(original).Build("AAPL", Start, Options());
+        var older = original.SelectMany(row => Enumerable.Range(1, 20).Select(index => row with
+        {
+            VersionId = row.VersionId + "-older-" + index,
+            AvailableAtUtc = row.AvailableAtUtc.AddHours(-index),
+            RecordedAtUtc = row.AvailableAtUtc.AddHours(-index),
+            Value = row.Value + 100 + index
+        }));
+        var equivalentLatest = original.Select(row => row with { VersionId = "zzz-" + row.VersionId });
+        var captures = original.Concat(older).Concat(equivalentLatest).Reverse().ToArray();
+
+        // Act
+        var actual = new MacroMlFeatureBuilder(captures).Build("AAPL", Start, Options());
+
+        // Assert
+        Assert.That(actual.Id, Is.EqualTo(expected.Id));
+        Assert.That(actual.Values, Is.EqualTo(expected.Values));
+        Assert.That(actual.SourceVersions, Is.EqualTo(expected.SourceVersions));
+    }
+
+    [Test]
     public void Build_StaleSources_UsesExplicitMissingFlags()
     {
         var result = new MacroMlFeatureBuilder(Vintages()).Build("AAPL", Start.AddYears(10), Options());

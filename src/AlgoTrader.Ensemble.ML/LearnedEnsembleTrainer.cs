@@ -39,7 +39,8 @@ public sealed class LearnedEnsembleTrainer
         {
             throw new ArgumentException("Independent chronological meta-training and calibration are required.");
         }
-        var calibrationStart = dates[split];
+        var calibrationStart = options.CalibrationMonths.HasValue
+            ? outerTestStart.AddMonths(-options.CalibrationMonths.Value) : dates[split];
         var training = rows.Where(row => row.Technical.DecisionAt < calibrationStart && row.LabelAvailableAt < calibrationStart)
             .OrderBy(row => row.Technical.DecisionAt).ThenBy(row => row.Technical.Symbol, StringComparer.Ordinal).ToArray();
         var calibration = rows.Where(row => row.Technical.DecisionAt >= calibrationStart)

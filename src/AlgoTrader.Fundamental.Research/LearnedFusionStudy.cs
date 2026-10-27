@@ -85,7 +85,7 @@ public static class LearnedFusionStudy
                 var technical = JsonSerializer.Deserialize<TechnicalTrendModel>(await File.ReadAllTextAsync(Path.Combine(source, "technical.model.json"), cancellationToken), Json)!;
                 var fundamental = JsonSerializer.Deserialize<FundamentalModelArtifact>(await File.ReadAllTextAsync(Path.Combine(source, "fundamental.model.json"), cancellationToken), Json)!;
                 var oof = JsonSerializer.Deserialize<EnsembleValidationRow[]>(await File.ReadAllTextAsync(Path.Combine(source, "weight-selection.json"), cancellationToken), Json)!;
-                VerifyOof(oof, technical, fundamental, market, features, request.DevelopmentSymbols, fold.TestStart);
+                await VerifyRetainedOofAsync(source, oof, market, features, request.DevelopmentSymbols, fold.TestStart, cancellationToken);
                 histories = LearnedOofHistory.Merge(histories, oof, fold.TestStart, request.DevelopmentSymbols);
                 if (fold.IsOofHistoryOnly)
                 {
@@ -207,6 +207,19 @@ public static class LearnedFusionStudy
             Status = "VerifiedNativeMetaReplay",
             PredictiveValidation = "NotEstablished"
         }, cancellationToken);
+    }
+
+    internal static async Task VerifyRetainedOofAsync(string source, EnsembleValidationRow[] rows,
+        Dictionary<(string Symbol, DateTimeOffset AsOf), TechnicalMlRow> market,
+        Dictionary<(string Symbol, DateTimeOffset AsOf), FundamentalFeatureSnapshot> features,
+        string[] developmentSymbols, DateTimeOffset testStart, CancellationToken cancellationToken)
+    {
+        var prefix = File.Exists(Path.Combine(source, "oof-technical.model.json")) ? "oof-" : string.Empty;
+        var technical = JsonSerializer.Deserialize<TechnicalTrendModel>(await File.ReadAllTextAsync(
+            Path.Combine(source, prefix + "technical.model.json"), cancellationToken), Json)!;
+        var fundamental = JsonSerializer.Deserialize<FundamentalModelArtifact>(await File.ReadAllTextAsync(
+            Path.Combine(source, prefix + "fundamental.model.json"), cancellationToken), Json)!;
+        VerifyOof(rows, technical, fundamental, market, features, developmentSymbols, testStart);
     }
 
     internal static void VerifyOof(EnsembleValidationRow[] rows, TechnicalTrendModel technical, FundamentalModelArtifact fundamental,

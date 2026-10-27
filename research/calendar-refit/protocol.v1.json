@@ -1,0 +1,29 @@
+{
+  "Version": "calendar-refit-v1",
+  "ProducerCalibrationMonths": 12,
+  "MacroCalibrationMonths": 12,
+  "MetaCalibrationMonths": 12,
+  "BaseMaster": "7355b25e442ac2f7932a2583ce3be5aa2915bbfc",
+  "FrozenComparison": "coverage-complementarity-base-v1;coverage-complementarity-meta-v2",
+  "Changes": [
+    "Separate genuine OOF source producers from final pre-test refits",
+    "Calendar calibration boundaries instead of fraction of expanding history"
+  ],
+  "Unchanged": [
+    "63-session absolute next-open to close target",
+    "20bps costs, +/-5% classes",
+    "2006 observation start",
+    "12 development and 8 external issuers",
+    "Features, model capacities, seeds and grids",
+    "Five half-year outer folds 2024H1 through 2026H1",
+    "Current per-asset/development and global/external training-prior policy"
+  ],
+  "InputHashes": {
+    "universe.json": "a048347b256a16423ba055909fb066002c3dbeef4e5a023ea6054691a9cd8a2e",
+    "series.json": "52a9e7ca86d575b0513cdb1954aa3342b24944a91eb3f407588d58d620b00e02",
+    "sources/manifest.json": "a7cf5e3e01762c371ea3ace22476ffcbd191145f66368d73830c53c2603087d4"
+  },
+  "MacroSha256": "676920dda3e66358258e4e679db761f62e67b4665b386ea4f0599d3dd2b0fe19",
+  "Evaluation": "Matched date-weighted log loss/Brier; raw/calibrated experts; native replay; descriptive 63-session block uncertainty",
+  "Decision": "No promotion, no hyperparameter search on reused outer tests, no claimed economic validity"
+}

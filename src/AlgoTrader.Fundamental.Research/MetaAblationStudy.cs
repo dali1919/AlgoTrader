@@ -41,8 +41,7 @@ public static class MetaAblationStudy
         var producers = new Dictionary<string, TechnicalTrendModel>();
         foreach (var directory in Directory.EnumerateDirectories(baseStudy))
         {
-            var path = Path.Combine(directory, "technical.model.json");
-            if (File.Exists(path))
+            foreach (var path in new[] { Path.Combine(directory, "technical.model.json"), Path.Combine(directory, "oof-technical.model.json") }.Where(File.Exists))
             {
                 var model = await ReadAsync<TechnicalTrendModel>(path);
                 if (model.Id != TechnicalTrendModel.ComputeId(model))

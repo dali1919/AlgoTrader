@@ -1,0 +1,99 @@
+{
+  "version": "relative-selection-exploratory-v1",
+  "recordedAt": "2026-10-27T08:31:32.454775+00:00",
+  "scope": "Retrospective exploratory comparison; no new issuer holdout and no economic performance confirmation",
+  "inputHashes": {
+    "qualifiedRows": "c173db083c9633abf30b9b64636d84a35497bddba4ad462eb09519fd7dfee6ee",
+    "qualificationPolicy": "2cbc33907f3fcc64ac2a8c8c174b312287912f18156852203026aceef6513ef4",
+    "prices": "52a9e7ca86d575b0513cdb1954aa3342b24944a91eb3f407588d58d620b00e02",
+    "eventsManifest": "e5d6f09d85fca237dea4acf80262276d574fedc59faa701cff0aa66b1aa0fcae"
+  },
+  "upstreamTargetId": "75c805e618086c53788f1cc3670a3f34f314280465ccee28acdeb29e79f031fa",
+  "features": [
+    "RevenueYoY",
+    "NetMargin",
+    "CfoToAssets",
+    "Accruals",
+    "cashReturn20",
+    "cashReturn60",
+    "cashVolatility20",
+    "cashMomentum252to21"
+  ],
+  "panel": {
+    "minimumNames": 15,
+    "decisionEligibility": "Four finite inputs, source/formula checks passed, no unreviewed nonstandard action in 252-session history; no future return flag used to choose members",
+    "missingFutureOutcome": "Mark entire date unqualified if any decision-eligible member has a quarantined/unknown outcome. Do not remove that member alone.",
+    "all20IssuersMayTrain": true,
+    "cohortLabels": "Old Development/External metadata retained for description only, not a new issuer holdout"
+  },
+  "fit": {
+    "firstDecision": "2012-01-01",
+    "minimumDateCount": 36,
+    "cutoffs": [
+      "2024-01-01",
+      "2025-01-01",
+      "2026-01-01"
+    ],
+    "labelMaturity": "ExitSession strictly before annual cutoff",
+    "weight": "One unit total per training date",
+    "standardization": "Fit-only weighted mean and population standard deviation",
+    "ridgeL2": 0.01,
+    "ridgeObjective": "Weighted mean square error + ridgeL2 * squared coefficients, intercept unpenalized"
+  },
+  "lightgbm": {
+    "objective": "regression",
+    "num_iterations": 100,
+    "learning_rate": 0.03,
+    "max_depth": 3,
+    "num_leaves": 7,
+    "min_data_in_leaf": 100,
+    "lambda_l2": 10.0,
+    "feature_fraction": 1.0,
+    "bagging_fraction": 1.0,
+    "bagging_freq": 0,
+    "seed": 1919,
+    "num_threads": 1,
+    "deterministic": true,
+    "force_col_wise": true,
+    "verbosity": -1
+  },
+  "references": {
+    "Momentum": "Cash-reinvestment close index at i-21 divided by index at i-252 minus one",
+    "Fundamental": "Mean same-panel percentile ranks of RevenueYoY, NetMargin, CfoToAssets and minus Accruals",
+    "EqualWeight": "Zero relative expected return; economic/MSE diagnostic only, no Spearman for a constant score"
+  },
+  "target": "Next-open to decision+63-session close gross cash-distribution return minus the equal-weight return of exactly the same decision-eligible panel; conditional cash convention inherited from PR52",
+  "evaluation": {
+    "start": "2024-01-01",
+    "endExclusive": "2026-07-01",
+    "primary": "Mean monthly same-date Spearman rank correlation",
+    "secondary": [
+      "MSE of learned expected-relative-return forecasts vs zero",
+      "Top-minus-bottom forward-return spread using ceil(N/4), ties broken by symbol",
+      "Top-quartile sector exposures and issuer inclusion counts"
+    ],
+    "constantScore": "Undefined original IC invalidates that model claim; do not drop that date or silently report zero",
+    "notPortfolio": "Overlapping 63-session forward returns are not a realized equity curve; no Sharpe/CAGR/net-strategy claim"
+  },
+  "uncertainty": {
+    "replicates": 5000,
+    "seed": 1919,
+    "calendarBlockMonths": 3,
+    "issuerClusters": "Resample twenty issuer identities jointly across all dates, rerank with multiplicities",
+    "fourClaims": "Ridge and LightGBM each vs Momentum and Fundamental",
+    "twoSidedIntervalLevel": 0.9875,
+    "invalidBootstrapDraws": "Reject undefined correlation draw; report rejected count; no passing claim if rejection fraction > 5%; abort if 10000 attempts insufficient"
+  },
+  "gate": {
+    "positiveFoldCount": 4,
+    "totalFolds": 5,
+    "simultaneousGainLowerBound": 0,
+    "interpretation": "A model must pass both reference claims. At most exploratory candidate requiring fresh confirmation; no promotion"
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "lightgbm": "4.6.0",
+    "scipy": "1.17.0"
+  },
+  "noTuning": true
+}

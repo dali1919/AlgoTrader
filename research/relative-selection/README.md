@@ -28,12 +28,13 @@ The zero relative-return forecast is an MSE reference. A constant score has unde
 ```bash
 python3 -m pip install -r scripts/relative-selection-requirements.txt
 python3 -m unittest discover -s scripts/tests -p test_relative_selection.py
+python3 -m unittest discover -s research/relative-selection/tests -p test_native_fit.py
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 scripts/compare-relative-selection.py \
   QUALIFIED_ROWS_CSV QUALIFICATION_POLICY_JSON PRICE_SERIES_JSON \
   EVENT_CAPTURE_DIRECTORY research/relative-selection/protocol.v1.json NEW_OUTPUT_DIRECTORY
 ```
 
-Dependencies are scoped to research: NumPy 2.3.5, SciPy 1.17.0 and LightGBM 4.6.0. CI installs these to run the real native LightGBM round-trip test. Production serving and C# dependency graphs do not change. Existing coverage gates are unchanged.
+Dependencies are scoped to research: NumPy 2.3.5, SciPy 1.17.0 and LightGBM 4.6.0. A dedicated research workflow installs these and executes all ten temporal/panel tests plus the real native LightGBM round-trip test. The existing CI workflow is byte-identical to master, preserving its certificate-bound fingerprint. Production serving and C# dependency graphs do not change. Existing coverage gates are unchanged.
 
 The output directory must not exist. Outputs bind the registered protocol and script hashes and include admitted/rejected dates, exact prepared rows, annual fitted model artifacts and support/partition hashes, individual predictions, monthly scores and inference. The evaluation calendar in this version is deliberately fixed to 2024–June 2026; use a new protocol for another campaign.
 

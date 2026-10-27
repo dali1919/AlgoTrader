@@ -1,0 +1,21 @@
+{
+  "scope": "Native four-feature completeness/value parity; no independent source certification",
+  "observations": 4674,
+  "statusCounts": {
+    "BothIncomplete": 1728,
+    "MatchedComplete": 2928,
+    "PythonOnlyComplete": 18
+  },
+  "comparableMaximumAbsoluteError": 0.0,
+  "nativeDependencyAvailabilityChecks": 82452,
+  "completeFeatureParityPassed": false,
+  "mismatchedObservations": 18,
+  "completenessDiscrepanciesHandledByNativeMissingPolicy": true,
+  "nativeCompleteSupportedMonthlyDates": 104,
+  "nativeCompleteSupportGatePassed": true,
+  "decision": "ProceedToIndependentSourceQualificationOnNativeCompleteSubset",
+  "independentSourceQualificationPassed": false,
+  "learningPanelFrozen": false,
+  "noTraining": true,
+  "noModelPromotion": true
+}

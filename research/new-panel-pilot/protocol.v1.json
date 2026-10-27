@@ -1,0 +1,126 @@
+{
+  "version": "new-panel-feasibility-v1",
+  "registeredAt": "2026-10-27T11:18:03.268838+00:00",
+  "scope": "Retrospective feasibility pilot; no training, fresh holdout, historical membership reconstruction or global certification",
+  "observationStart": "2006-01-01",
+  "priceStart": "2004-10-01",
+  "priceEndExclusive": "2026-10-17",
+  "lastEvaluationMonth": "2026-06",
+  "features": [
+    "RevenueYoY",
+    "NetMargin",
+    "CfoToAssets",
+    "Accruals"
+  ],
+  "maximumAgeDays": 180,
+  "priceLookbackSessions": 252,
+  "horizonSessions": 63,
+  "minimumNames": 15,
+  "minimumMonthlyDates": 60,
+  "minimumSectors": 6,
+  "excludedPriorSymbols": [
+    "AAPL",
+    "XOM",
+    "MSFT",
+    "CVX",
+    "JNJ",
+    "PG",
+    "CAT",
+    "HD",
+    "ABT",
+    "PEP",
+    "HON",
+    "NEM",
+    "ABBV",
+    "KO",
+    "UNP",
+    "LOW",
+    "NEE",
+    "DUK",
+    "IBM",
+    "APD"
+  ],
+  "issuers": [
+    {
+      "symbol": "ORCL",
+      "sector": "Technology"
+    },
+    {
+      "symbol": "CSCO",
+      "sector": "Technology"
+    },
+    {
+      "symbol": "QCOM",
+      "sector": "Technology"
+    },
+    {
+      "symbol": "COP",
+      "sector": "Energy"
+    },
+    {
+      "symbol": "SLB",
+      "sector": "Energy"
+    },
+    {
+      "symbol": "MRK",
+      "sector": "HealthCare"
+    },
+    {
+      "symbol": "AMGN",
+      "sector": "HealthCare"
+    },
+    {
+      "symbol": "CL",
+      "sector": "ConsumerStaples"
+    },
+    {
+      "symbol": "KMB",
+      "sector": "ConsumerStaples"
+    },
+    {
+      "symbol": "DE",
+      "sector": "Industrials"
+    },
+    {
+      "symbol": "EMR",
+      "sector": "Industrials"
+    },
+    {
+      "symbol": "MCD",
+      "sector": "ConsumerDiscretionary"
+    },
+    {
+      "symbol": "TJX",
+      "sector": "ConsumerDiscretionary"
+    },
+    {
+      "symbol": "SO",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "D",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "ECL",
+      "sector": "Materials"
+    },
+    {
+      "symbol": "SHW",
+      "sector": "Materials"
+    },
+    {
+      "symbol": "VZ",
+      "sector": "CommunicationServices"
+    },
+    {
+      "symbol": "T",
+      "sector": "CommunicationServices"
+    }
+  ],
+  "noncashActionPolicy": "Quarantine unreviewed noninteger or outside 1..10 vendor split ratios over feature and outcome window; heuristic does not certify other actions",
+  "availability": "Filing day plus one local midnight America/New_York strictly before decision, HistoricalReconstruction only",
+  "decision": "US session close time 16:00 America/New_York; monthly calendar anchored to first registered issuer",
+  "goMeaning": "Proceed to independent feature parity, broader panel and campaign registration only; no authorization to train or activate",
+  "noReplacementAfterCoverageInspection": true
+}

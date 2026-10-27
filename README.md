@@ -22,6 +22,13 @@ The existing Lot 2 certificate already covers the declared retrospective R&D use
 
 The [configurable static technical score](docs/STATIC_TECHNICAL_SCORING.md) describes the current market state. A separate [five-session historical projection](docs/STATIC_FORWARD_PROJECTION.md) estimates conditional probabilities and amplitude, with explicit past-validation reliability, chronological candidate selection and frequency fallback. The [executed comparison](docs/STATIC_FORWARD_VALIDATION.md) corrects the state/horizon mismatch but does not establish directional trading advantage.
 
+
+## Current ML research decision
+
+The campaign through PR #54 does not establish predictive advantage. The matched 63-session ranking ablation does not demonstrate fundamental contribution over technical history. Its feature groups are research proxies, not an audit of every deployed expert. Keep the old certification scopes and target identities separate from these experiments.
+
+The registered new-issuer feasibility screen passes on 106 monthly dates. Native replay finds 18 SHW completeness discrepancies; restricting the candidate panel to decision-time native-complete, numerically matching features leaves 104 supported dates. This remains conditional feasibility, not an admitted learning dataset. The next gate is independent source/formula and action qualification before panel freeze or any new training. News and sentiment stay excluded. See the [campaign closure and decision gates](research/ML_CAMPAIGN_STATUS.md) and [new-panel pilot](research/new-panel-pilot/README.md). Existing historical CI/certification figures below refer to their cited executable sources, not the latest head or global predictive validation.
+
 ## Architecture
 
 Four business APIs expose separate routes and workers, with shared composition and provider-independent persistence contracts. SQLite adapters implement the selected local storage backend. The compatibility Host exposes the combined surface.
@@ -90,4 +97,5 @@ The [technical learning workflow](docs/TECHNICAL_LEARNING_EXECUTION.md) audits r
 [Executed three-horizon results](docs/TECHNICAL_HORIZON_RESULTS_2026-10-21.md): medium/long exploratory fitting and complete native forecasts now run. Their external Brier skills are -2.96% and -9.85%, respectively, below the frequency reference; these candidates remain scientifically unvalidated.
 
 [Probability selection and fallback](docs/TECHNICAL_SELECTION_GUARD.md) adds a configurable purged inner validation stage for medium/long exploratory profiles. It chooses raw or calibrated probabilities only when both proper scores improve over the reference; insufficient support or an unsuccessful comparison explicitly serves the reference. Native ablations, serving modes and selection evidence remain visible. This changes the development protocol, not the historical evidence or scientific acceptance requirements.
+
 

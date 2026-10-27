@@ -1,6 +1,7 @@
 import datetime as dt
 import importlib.util
 import hashlib
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -132,6 +133,22 @@ class NewPanelSourceTests(unittest.TestCase):
             a.write_bytes(b'date,names\r\n2024-01-31,19\r\n')
             with self.assertRaises(ValueError):
                 audit.require_same_text(a, b)
+
+    def test_frozen_receipt_matches_committed_protocol_and_auditor(self):
+        root = Path(__file__).resolve().parents[2]
+        scope = root / 'research/new-panel-pilot/source-qualification'
+        receipt = json.loads((scope / 'results/freeze-receipt.json').read_text())
+        self.assertEqual(receipt['qualificationProtocolSha256'], hashlib.sha256((scope / 'protocol.v1.json').read_bytes()).hexdigest())
+        self.assertEqual(receipt['auditSha256'], hashlib.sha256((root / 'scripts/qualify-new-panel-sources.py').read_bytes()).hexdigest())
+        for name in ['monthly-qualification.csv', 'qualified-history.csv', 'summary.json']:
+            self.assertEqual(receipt['outputHashes'][name], hashlib.sha256((scope / 'results' / name).read_bytes()).hexdigest())
+
+    def test_native_producer_binding_matches_actual_repository_sources(self):
+        root = Path(__file__).resolve().parents[2]
+        scope = root / 'research/new-panel-pilot/source-qualification/results'
+        binding = json.loads((scope / 'native-producer-binding.json').read_text())
+        for name, expected in binding['nativeSources'].items():
+            self.assertEqual(expected, hashlib.sha256((root / name).read_bytes()).hexdigest(), name)
 
 
 if __name__ == '__main__':

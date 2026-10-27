@@ -83,3 +83,7 @@ python3 -m unittest discover -s scripts/tests -p '*prospective*.py' -v
 Seventeen new boundary/operational tests and four inherited journal tests pass locally. Initial TDD failed because the ranking module was absent; subsequent checks exposed calendar-byte rebinding before correction. Existing main CI discovers the new tests without modifying workflows, certificate fingerprints or the two blocking 80% production C# coverage gates. No production C# or dependencies change. This checkout is partial: no full local solution build/test is claimed.
 
 No live registration, provider collection, scheduler, broker connection or predictive activation was executed. To start actual observations, first provide reviewed raw/cash captures and an exchange calendar on the local installation, then run actual-clock registration before the next monthly cutoff. Scheduling and a confirmatory statistical protocol are separate follow-ups; a few overlapping cohorts do not establish an edge.
+
+## Provider integration
+
+The [provider capture adapter](LIVE_FEED.md) now supplies source-linked normalization, raw response replay and installation commands for the journal. Actual authenticated activation remains blocked in the development environment by missing credentials. This supersedes the earlier manual-input-only boundary for the integrated path; standalone journal receipts retain their original external-review contract.

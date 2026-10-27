@@ -1,0 +1,23 @@
+{
+  "scope": "Local operational integration checks, not authenticated provider acceptance",
+  "newFeedTestsPassed": 17,
+  "inheritedJournalTestsPassed": 21,
+  "totalLocalTestsPassed": 38,
+  "preflight": {
+    "status": "Blocked",
+    "reason": "MissingCredentials",
+    "missingVariables": [
+      "TWELVEDATA_API_KEY",
+      "ALPACA_API_KEY_ID",
+      "ALPACA_API_SECRET_KEY"
+    ],
+    "authenticatedRequests": 0
+  },
+  "endToEndTransport": "Injected provider-shaped fixtures",
+  "clockMode": "SimulatedClockRehearsal",
+  "liveRegistrationPerformed": false,
+  "forecastIssuedOnRealData": false,
+  "predictiveValidation": "NotEstablished",
+  "fullLocalSolutionBuild": "NotRun: partial checkout; dotnet unavailable",
+  "ci": "Check exact pull-request head separately"
+}

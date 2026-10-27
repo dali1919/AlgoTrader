@@ -1,0 +1,82 @@
+# Provider capture integration
+
+`scripts/ranking-feed.py` connects the frozen ranking journal to authenticated Twelve Data and Alpaca HTTP sources. This is a research CLI adapter using the project's existing provider credentials and raw-price conventions. It does not change business API routes, .NET storage ownership, model weights or production serving.
+
+## Source contract
+
+| Input | Source and request | Admission boundary |
+| --- | --- | --- |
+| Primary raw daily OHLC | Twelve Data `/time_series`, `adjust=none`, one series per declared issuer | Symbol, USD, daily interval, New York timezone, finite coherent OHLC and complete session coverage |
+| Price corroboration | Alpaca `/v2/stocks/bars`, `feed=sip`, `adjustment=raw`, `asof=-`, USD | All four prices must agree within `0.01 + 0.0001 * abs(primary)` on every requested session |
+| Calendar | Alpaca paper/live Trading API `/v2/calendar` | Explicit New York open/close, holidays, early closes and DST; frozen calendar revisions block refresh |
+| Actions and cash | Alpaca `/v1/corporate-actions`, all types, `data_quality=all`, full pagination | Cash uses ex-date; missing fields, unrecognized identities or ambiguous entitlements block qualification |
+
+The SIP feed covers a different market scope from IEX. A SIP access denial blocks corroboration; the collector never silently changes to IEX or buys a subscription. Exact access and completeness must be tested with the user's account. A failed Twelve Data issuer remains explicitly absent; no fallback provider changes its basis automatically. Other issuers can still reach the journal's declared support gate. An empty or forbidden global action/reference response cannot produce a receipt.
+
+The corporate-action endpoint filters process dates rather than ex dates. Requests therefore cover 1970 through the fixed calendar end, and normalization assigns dated records to their ex/effective session. Name changes and worthless removals use supplied process date if no effective date is present and remain unsupported actions. Incomplete records and unmapped action identities stop the capture, even when this is conservative. Vendor absence/delay is not proof that no action occurred. Cash due-bill cases, foreign currency and simultaneous actions require separate review. Split ratios are parsed but **never automatically certified**: `actionVerified=false` preserves the journal's conservative behavior. This integration has no manual split approval shortcut.
+
+This is conditional live-source checking, not independent exchange/vendor truth or a new global certificate. The retained-research price tolerance does not establish that arbitrary live account data will pass. Price discrepancies can leave fewer than fifteen usable names. Every failed issuer remains visible in the receipt, and every unresolved member after issuance remains in its cohort.
+
+## Captures, temporal integrity and replay
+
+Each capture directory retains original successful response bytes, safe request parameters, UTC receive times, request failures without secret-bearing messages, exact query/adjustment settings, policy, manifest, normalized snapshot, source-linked receipt and original calendar. SHA-256 checks and deterministic replay validate raw bytes, pagination completion, request settings and derived outputs before the journal receives them. A standalone hash or caller-edited Boolean is insufficient for this integrated path.
+
+New bars and changed economic fields receive the actual collection-completion timestamp, conservatively bounding availability. Unchanged normalized economic prefixes retain first-observation times through a hash-bound copy of the previous snapshot, avoiding invented new observation dates on every refresh. This is locally recorded availability, not proof of historical ingestion before the initial collection. Raw vendor revisions are retained; changed known economic prefixes trigger the journal's revision incident policy. Prior snapshot first-seen metadata is locally trusted; there is no external timestamp authority or malicious-writer resistance.
+
+The collector uses bounded requests (80 HTTP attempts), up to 32 pages per global source, three transient HTTP attempts and 30-second timeouts. Twelve Data requests share an eight-request/61-second in-process limiter. Use one installation writer per credential budget; other applications can consume the same provider allowance. Cross-process quota coordination across installations is not implemented. Errors are redacted; credential-bearing response bodies are rejected. Failed global qualification retains raw evidence and a failure record without a usable receipt. A process crash fails closed; inspect locks and partial outputs before recovery.
+
+`initialize` and `capture` are serialized with an installation lock, while the journal retains its own append lock. Changing the fixed calendar or implementation requires explicit migration/re-registration. Installation updates replace only a small latest-capture pointer; old captures and journal events remain retained. Do not manually discard a failed capture to conceal a data incident. A failed bootstrap directory remains an audit record; inspect it and use a new root when retrying initialization.
+
+## Local setup (PowerShell)
+
+Use Python 3.12 and the repository root. Set `TWELVEDATA_API_KEY`, `ALPACA_API_KEY_ID` and `ALPACA_API_SECRET_KEY` privately in the local process/user environment. Do not put secrets in command arguments, logs or Git. The `--environment` option selects which Alpaca calendar account host matches the supplied credentials; it places no orders.
+
+```powershell
+python scripts/ranking-feed.py preflight --environment paper
+$revision = git rev-parse HEAD
+python scripts/ranking-feed.py initialize --root research-results/ranking-live-001 `
+  --calendar-start 2025-01-01 --calendar-end 2028-12-31 `
+  --environment paper --source-commit $revision
+```
+
+Preflight checks credential presence only and makes no request; it does not verify account entitlements. Initialization requires at least 253 captured sessions for fifteen action-eligible names across six sectors, and only then registers the frozen journal at actual UTC time. It must run before the first intended monthly cutoff. Choose dates covering at least 253 past sessions and future maturity sessions. No registration was performed in the development environment because credentials were absent.
+
+At the last exchange session of each month, capture after that session's actual close but **before close +1 hour**. Leave time for rate limits, all pages and provider delays. Then issue after close +1 hour, within twelve hours and before the next open:
+
+```powershell
+python scripts/ranking-feed.py capture --root research-results/ranking-live-001
+# After the fixed decision cutoff:
+python scripts/ranking-feed.py forecast --root research-results/ranking-live-001 --session YYYY-MM-DD
+python scripts/ranking-feed.py status --root research-results/ranking-live-001
+```
+
+The forecast command selects the most recent replay-checked capture completed by the cutoff; it does not fetch after-cutoff inputs and mislabel them as decision-time data. Insufficient or stale history yields an explicit blocked decision. No eligible capture yields an error. Captures containing a later session are rejected by the existing journal.
+
+For outcomes, refresh after the relevant maturity close, then settle. Use the same fixed installation and preserve known prefixes:
+
+```powershell
+python scripts/ranking-feed.py capture --root research-results/ranking-live-001
+python scripts/ranking-feed.py settle --root research-results/ranking-live-001
+python scripts/ranking-feed.py status --root research-results/ranking-live-001
+python scripts/ranking-feed.py verify --capture research-results/ranking-live-001/captures/CAPTURE_ID
+```
+
+Mature outcomes append once; pending and unresolved cohorts stay visible. Status also lists monthly decisions missed since registration. No background task is installed: these are explicit commands that a local scheduler can invoke later using the captured calendar. The development environment has no persistent authenticated runtime on the user's computer. No future market outcome can be recorded now.
+
+## Executed verification
+
+- Seventeen feed tests plus seventeen ranking and four inherited journal tests pass locally (38 total).
+- TDD first failed for a missing module; subsequent failing tests exposed missing query/pagination replay checks, injected-transport actual-clock mixing and secret-bearing response retention before correction.
+- The complete bootstrap/capture/forecast/maturity/restart test uses injected provider-shaped responses and simulated clocks. It proves orchestration and evidence boundaries, not provider access, real prices or predictive value. All nineteen issuer identities flow through the test.
+- Real preflight exits 2 with `MissingCredentials` for all three expected variables. No authenticated HTTP request, actual-clock campaign, forecast or scheduler was executed. SIP and corporate-action entitlements remain unverified.
+- Production C#, dependencies, existing workflows, certificate fingerprints and both blocking 80% C# coverage gates are unchanged. Existing main CI discovers the new Python tests. The local checkout is partial; full solution checks belong to exact-head CI.
+
+## Primary provider references checked 2026-10-27
+
+- [Alpaca historical bars](https://docs.alpaca.markets/us/reference/stockbars): raw adjustment, SIP/IEX distinction, pagination and symbol mapping.
+- [Alpaca corporate actions](https://docs.alpaca.markets/us/reference/corporateactions-1): process-date filters, all-quality records, pagination and delayed availability limits.
+- [Alpaca calendar](https://docs.alpaca.markets/us/reference/legacycalendar): market sessions including early closures.
+- [Official Alpaca Go SDK models](https://pkg.go.dev/github.com/alpacahq/alpaca-trade-api-go/v3/marketdata): cash rate, ex date and split ratio fields.
+- [Twelve Data adjustment documentation](https://twelvedata.com/docs): explicitly request `adjust=none`; the default daily split-adjusted convention is incompatible with this raw journal.
+
+No candidate is promoted. The next acceptance event is an actual authenticated capture and a genuinely before-outcome forecast on the user's installation; later financial validation remains separate.

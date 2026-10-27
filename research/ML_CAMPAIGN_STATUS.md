@@ -33,3 +33,5 @@ If the combined model does not beat the technical comparator, retain the simpler
 ## Operational follow-up
 
 The [63-session ranking journal](prospective-ranking/README.md) now records fixed Ridge technical and momentum scores with original-member settlement, visible unresolved corporate-action/data incidents and retained capture bytes. The executed February-May 2026 drill uses simulated clocks and later captures; it is operational evidence only. No actual prospective registration, live acquisition, confirmation protocol or model promotion has occurred. Reviewed raw/cash snapshots and an exchange calendar remain prerequisites for actual observation.
+
+The [provider capture integration](prospective-ranking/LIVE_FEED.md) connects Twelve Data raw OHLC, Alpaca SIP corroboration, calendars and corporate actions to the fixed journal. Its simulated integration test is complete; real preflight is blocked by absent credentials. No authenticated capture or new predictive result is claimed.

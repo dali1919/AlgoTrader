@@ -1,0 +1,30 @@
+{
+  "status": "Passed",
+  "rawFeatureRowsReplayed": 1669,
+  "maximumFeatureError": 6.5503158452884236e-15,
+  "augmentedLeastSquaresFits": 6,
+  "maximumCoefficientError": 1.3010426069826053e-17,
+  "matchedForecastRows": 540,
+  "maximumForecastError": 8.326672684688674e-17,
+  "monthlyRankMetricsReplayed": 90,
+  "maximumMetricError": 1.1102230246251565e-16,
+  "bootstrapReplay": {
+    "3": {
+      "draws": 5000,
+      "attempts": 5000,
+      "rejected": 0
+    },
+    "6": {
+      "draws": 5000,
+      "attempts": 5000,
+      "rejected": 0
+    }
+  },
+  "maximumBootstrapDrawError": 2.220446049250313e-16,
+  "csvPublicationRoundTripExact": true,
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "noTuning": true,
+  "noPromotion": true,
+  "descriptiveMetadataCorrectionLeavesNumericalFilesByteIdentical": true
+}

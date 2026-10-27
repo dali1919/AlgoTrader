@@ -1,0 +1,11 @@
+{
+  "cutoff": "2024-01-01",
+  "rows": 1075,
+  "dates": 64,
+  "firstDecision": "2010-08-31",
+  "lastDecision": "2023-09-29",
+  "lastLabelMaturity": "2023-12-29",
+  "trainPartitionSha256": "f1d9476bcfd043deacf3d16d625a4df7300624b7bf86a212fe45b6ceed254d8f",
+  "testDates": 12,
+  "testRows": 216
+}

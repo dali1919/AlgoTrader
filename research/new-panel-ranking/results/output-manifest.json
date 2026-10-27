@@ -1,0 +1,17 @@
+{
+  "independent-proof.json": "26803ad908da3e295c4c495c03095e98029efff8fb75c9b8b322ecb611b47404",
+  "predictions.csv": "c7e9be35a53ea0030f7524d0c10084680a9b859131682aa76416973c47253aac",
+  "predictions.json": "5acba6cea1fe03e6ac45331ae2e533098173410afca0106cf660dbcf4590db0d",
+  "2025-support.json": "32f22e4bbf44adbdd46f979c1d0caf621f3c30de600726f3ec212a63480ca93f",
+  "2025-models.json": "aeb2618878ac04f2b3b41e44c59565c6b79310a365a623f3d68850c8efba2252",
+  "2024-support.json": "d36edf08bc6ed490423e5be71f2fb0350e3c2cae68f5dcdf49fedb021b6b9096",
+  "bootstrap-3m.csv": "716759decf6556cfce2230d0f43a4ec9dfa94cdc057cd4793e8c8c3436a4cb9d",
+  "registration.json": "d77ee0626d838e752fd9a5d186a46990dd97aa1bf07e6fef3f5d8c9a0bc23701",
+  "summary.json": "a1fcd420946203531887414a867bfab410d23301d420c0bc44b5b05fa0ddf012",
+  "bootstrap-6m.csv": "32c04248f4273e5dfaac877ebb355976678cd0150b267e915d3aa574f532b41b",
+  "2026-models.json": "d7c4dd977ac2ac762379e6ec23c19afe19fc2ed5770b819de612a3b8e5890d78",
+  "monthly-metrics.csv": "bc2186d95e91608d165f1f16c5edf6ef57b3b791aa34295eacbe68070e477dea",
+  "2026-support.json": "6477884b5dac48e4db44fd28f15ae1b0841139255d95e2f64282580ff2ffb3a1",
+  "prepared-rows.json": "1a79c3953e3122ef7e4b637217bd60c8c8fa7258a56ff2582ae4be29857fba55",
+  "2024-models.json": "3e2a232cc5b4d31dd0563a6d8999686e82ae0fcb35edd1135c72bba89ce7c603"
+}

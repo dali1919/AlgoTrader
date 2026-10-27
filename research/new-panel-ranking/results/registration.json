@@ -1,0 +1,139 @@
+{
+  "protocol": {
+    "version": "new-panel-frozen-ranking-v1",
+    "registeredAt": "2026-10-27T13:07:54.439Z",
+    "parentCommit": "56716538609c28f62a84c1149852c46aeaba0aa8",
+    "scope": "Exploratory fixed-model comparison on previously inspected economic periods and survivor-selected reconstructed history; no fresh holdout, strategy PnL or promotion",
+    "inputHashes": {
+      "qualifiedRows": "faf328371508f5373ab515ce2f6acd6e5e0e462634ed2b89843434be98cadd09",
+      "qualificationReceipt": "e0c36386bf6492fe422aaa27fd1707a363c89457de82036d40c76959c1ee1a97",
+      "rawManifest": "bba766dfdd531b01aed3e3b19a61489258ac820cdf0d0781a894b1327a49aad5"
+    },
+    "panel": {
+      "issuerCount": 19,
+      "monthlyDates": 97,
+      "rows": 1669,
+      "missingPolicy": "Exact frozen qualified-history memberships; no dropping dates or members based on forecasts/outcomes",
+      "actions": "Inherited all-action quarantine including retrospective whole-date future exclusions; not executable historical investability"
+    },
+    "fundamentalFeatures": [
+      "RevenueYoY",
+      "NetMargin",
+      "CfoToAssets",
+      "Accruals"
+    ],
+    "technicalFeatures": [
+      "cashReturn20",
+      "cashReturn60",
+      "cashLogVolatility20",
+      "cashMomentum252to21"
+    ],
+    "technicalDefinitions": {
+      "cashIndex": "Log close-to-close cash index using (close[t]+cash[t])/close[t-1] on retained split-adjusted basis; entry-ex-date convention applies to labels only",
+      "cashReturn20": "expm1(logIndex[i]-logIndex[i-20])",
+      "cashReturn60": "expm1(logIndex[i]-logIndex[i-60])",
+      "cashLogVolatility20": "Sample standard deviation (ddof=1) of the last twenty log cash returns; no annualization",
+      "cashMomentum252to21": "expm1(logIndex[i-21]-logIndex[i-252])",
+      "noFutureFeatures": true
+    },
+    "models": {
+      "Momentum": [
+        "cashMomentum252to21"
+      ],
+      "RidgeTechnical": [
+        "cashReturn20",
+        "cashReturn60",
+        "cashLogVolatility20",
+        "cashMomentum252to21"
+      ],
+      "RidgeCombined": [
+        "RevenueYoY",
+        "NetMargin",
+        "CfoToAssets",
+        "Accruals",
+        "cashReturn20",
+        "cashReturn60",
+        "cashLogVolatility20",
+        "cashMomentum252to21"
+      ]
+    },
+    "fit": {
+      "cutoffs": [
+        "2024-01-01",
+        "2025-01-01",
+        "2026-01-01"
+      ],
+      "minimumTrainingDates": 36,
+      "firstDecision": "2010-01-01",
+      "maturity": "Both decision date and label maturity date strictly before cutoff; expanding history, annual refits only",
+      "weights": "Each date has total weight one; normalize weights over fit dates",
+      "standardization": "Weighted fit-only mean and population standard deviation; zero scales replaced by one, no clipping or test transforms learned",
+      "ridgeL2": 0.01,
+      "objective": "Weighted mean squared error plus lambda times squared standardized coefficients; intercept unpenalized",
+      "noHyperparameterSelection": true,
+      "all19IssuersMayTrain": true
+    },
+    "target": "Exact frozen next-open through decision+63-session gross cash return minus equal-weight gross cash return of that exact monthly panel; maturity preserved",
+    "evaluation": {
+      "start": "2024-01-01",
+      "endExclusive": "2026-07-01",
+      "requiredMonthlyDates": 30,
+      "primary": "Equal-date mean monthly Spearman rank IC with average ties",
+      "secondary": [
+        "MSE of both Ridge forecasts vs zero relative-return forecast",
+        "Gross top-minus-bottom forward return spread with ceil(N/4) and symbol tie-break",
+        "Five half-year mean rank IC values"
+      ],
+      "constantScores": "Undefined original IC stops inference; no silent zero or date dropping",
+      "noProbabilityInterpretation": true,
+      "noFullDeployedExpertAudit": true
+    },
+    "primaryClaims": [
+      [
+        "RidgeTechnical",
+        "Momentum"
+      ],
+      [
+        "RidgeCombined",
+        "RidgeTechnical"
+      ]
+    ],
+    "uncertainty": {
+      "replicates": 5000,
+      "seed": 1919,
+      "calendarStart": "2024-01",
+      "calendarEndInclusive": "2026-06",
+      "calendarBlockMonths": [
+        3,
+        6
+      ],
+      "issuerClusters": "Resample all nineteen issuer identities jointly across all months and models; rerank with multiplicities",
+      "twoSidedIntervalLevel": 0.975,
+      "multiplicity": "Bonferroni for two primary claims; 3-month primary and mandatory 6-month robustness, no choosing a preferred result",
+      "maximumAttempts": 10000,
+      "maximumRejectionFraction": 0.05,
+      "quantile": "Linear interpolation"
+    },
+    "gate": {
+      "minimumLowerIcGainExclusive": 0.02,
+      "maximumIntervalWidth": 0.3,
+      "positiveHalfYears": 4,
+      "requiredHalfYears": 5,
+      "bothBlockLengthsRequired": true,
+      "combinedCandidateRequiresTechnicalClaim": true,
+      "interpretation": "At most an exploratory candidate requiring fresh prospective confirmation",
+      "promotionAllowed": false
+    },
+    "versions": {
+      "numpy": "2.3.5"
+    },
+    "noTuning": true,
+    "noNews": true,
+    "noMacro": true,
+    "stoppingRule": "Execute this one protocol once. On failed fixed gate, retain the negative finding; do not retune or grow the model on these outcomes.",
+    "productionUnchanged": true
+  },
+  "protocolSha256": "6a8050f45dca6df2deb317c36f5a9aecdfd9af37bfccc24a5974adff36d5dd11",
+  "scriptSha256": "8611104304111d81e90fd07344cb01c7e718812e3bf197e15e1a7f4655d250f6",
+  "numpy": "2.3.5"
+}

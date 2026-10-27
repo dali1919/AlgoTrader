@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <!-- Execute the repository implementation directly; do not copy its formulas. -->
+  <ItemGroup>
+    <Compile Include="../../../src/AlgoTrader.Fundamental.Features/CorporateFeatureBuilder.cs" Link="Native/CorporateFeatureBuilder.cs" />
+    <Compile Include="../../../src/AlgoTrader.Fundamental.Features/CorporateFlowNormalizer.cs" Link="Native/CorporateFlowNormalizer.cs" />
+    <Compile Include="../../../src/AlgoTrader.Fundamental.Features/FundamentalAsOfReader.cs" Link="Native/FundamentalAsOfReader.cs" />
+    <Compile Include="../../../src/AlgoTrader.Fundamental.Features/FundamentalFactVersion.cs" Link="Native/FundamentalFactVersion.cs" />
+    <Compile Include="../../../src/AlgoTrader.Fundamental.Features/FundamentalFeatureSnapshot.cs" Link="Native/FundamentalFeatureSnapshot.cs" />
+    <Compile Include="../../../src/AlgoTrader.Fundamental.Features/FundamentalKnowledgeMode.cs" Link="Native/FundamentalKnowledgeMode.cs" />
+    <Compile Include="../../../src/AlgoTrader.Fundamental.Sources/FundamentalSourceParser.cs" Link="Native/FundamentalSourceParser.cs" />
+    <Compile Include="../../../src/AlgoTrader.MachineLearning.Contracts/MlContentIdentity.cs" Link="Native/MlContentIdentity.cs" />
+  </ItemGroup>
+</Project>
+

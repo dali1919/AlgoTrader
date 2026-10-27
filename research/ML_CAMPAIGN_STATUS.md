@@ -18,6 +18,8 @@ Prioritize monthly ranking of a declared US equity panel by expected 63-session 
 
 ## Next gates
 
+The registered screen is executed (106 supported dates). Native follow-up replays all 4,674 observations and identifies 18 SHW completeness differences. A decision-time native-complete, matching subset retains 104 supported dates; the original full-panel parity claim remains false. Source/dependency and corporate-action qualification are still pending, so neither result admits a learning panel or authorizes training. See the pilot's native replay section and compact evidence.
+
 1. Run the [registered new-issuer feasibility screen](new-panel-pilot/README.md). Report actual publication-aware accounting coverage, price/event reviews, complete monthly support and surviving-universe limitations. Do not train merely because captures succeeded.
 2. If the support screen passes, independently qualify formulas/dependencies and replay the same snapshots through the current native .NET feature builder. Resolve mappings and action reviews or state exclusions before freezing any learning panel.
 3. Register one new experiment with Momentum, technical Ridge and combined Ridge. Freeze the target, panel/missing-data policy, temporal cuts, date weights, parameters, baseline, uncertainty, precision requirements and stopping rule before fitting. New issuers do not create new economic time periods, and an ex-post surviving-name panel is not unbiased investability.

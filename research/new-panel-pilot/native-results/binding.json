@@ -1,0 +1,20 @@
+{
+  "protocolSha256": "edf12df4ea005d92214026a437e0402c560bdf195517899e6d755fa562b88492",
+  "manifestSha256": "bba766dfdd531b01aed3e3b19a61489258ac820cdf0d0781a894b1327a49aad5",
+  "identitiesSha256": "c2b57471b8c512329f9e2a786fbb3377361b9730f1b66e4f838a2fde3d54f69a",
+  "auditSha256": "4a4f7faf0c1845df7d22715c6238e9e0b7b076053ee1362ad26aef7b75e8b972",
+  "pythonScreenSha256": "464df6b1ec6c7cb776cf9aee0f6d301b0b48f90d7f12558172b9ed149a68a589",
+  "nativeSources": {
+    "src/AlgoTrader.Fundamental.Sources/FundamentalSourceParser.cs": "c7423d992133743c8ab263435236adc0fd237a90c2d55684e7fcb3c2f05fd6b3",
+    "src/AlgoTrader.Fundamental.Features/CorporateFlowNormalizer.cs": "d15a6b1e84515d7a6e903cd01005d0fd5cb50902db4f6e5346d1d73c58d93d4e",
+    "src/AlgoTrader.Fundamental.Features/FundamentalAsOfReader.cs": "18e88ef71503d180b3022a65b3e8f114a5f376f158edb463032f46c3b69d0096",
+    "src/AlgoTrader.Fundamental.Features/CorporateFeatureBuilder.cs": "37dfd4cc65c7c4b19ff27ddfdc20a8f188ac50ba7fa6d531d1e38581896cfc00",
+    "src/AlgoTrader.Fundamental.Features/FundamentalFactVersion.cs": "a3471b315fd02d7310161a13bb1ac714a29498164d31c2048c3416df4c6ce671",
+    "src/AlgoTrader.Fundamental.Features/FundamentalFeatureSnapshot.cs": "a935ea11464041fb0d1248c0cd25f6f9cec129f05f2917de0cd152ad66bb26c7",
+    "src/AlgoTrader.Fundamental.Features/FundamentalKnowledgeMode.cs": "6125413bee65cfb1d1b32f4ea65890de43fa7afee81d4207641b82a54968670b",
+    "src/AlgoTrader.MachineLearning.Contracts/MlContentIdentity.cs": "8e44b5a433f6e9481fd55b0be27e440624b7cae3fe9b60c1de0881dea52a705b"
+  },
+  "requestsSha256": "a7a1ab541e66e9c2803c8654197cde631b27b8e2df0f91f880bdade82f16ce38",
+  "nativeSnapshotsSha256": "8d5f8000f965853e15d947cb386f287d282e0ed6e7f11f9e25f95cc122f7b663",
+  "parityLedgerSha256": "da3804b96d660cdc9b84283b73a65490fe20d2bbcd5b90705422ac041956e5e3"
+}

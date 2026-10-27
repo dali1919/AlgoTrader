@@ -1,0 +1,9 @@
+{
+  "scope": "Independent multiplicative feature and NumPy prediction replay of the nineteen historical rehearsal forecasts only",
+  "maximumFeatureError": 1.5404344466674047e-15,
+  "maximumForecastError": 2.2551405187698492e-17,
+  "forecasts": 19,
+  "futureConfirmation": false,
+  "scriptSha256": "e73a646392d79833fb990bb05deb5148e2d79412f81955d08d455be1e722148f",
+  "rehearsalSha256": "64073b18649c637fe8af53e995850cc8fcb618d0ad3d4034ea5583f9c9b78626"
+}

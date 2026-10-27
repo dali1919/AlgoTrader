@@ -1,0 +1,57 @@
+{
+  "clockMode": "SimulatedClockRehearsal",
+  "forecastCohorts": 1,
+  "blockedDecisions": 0,
+  "pendingCohorts": 0,
+  "completeCohorts": 1,
+  "unresolvedCohorts": 0,
+  "metrics": [
+    {
+      "session": "2026-02-27",
+      "members": 19,
+      "rankIc": {
+        "Momentum": 0.24035087719298245,
+        "RidgeTechnical": 0.5561403508771929
+      },
+      "ridgeMse": 0.073360453263574,
+      "zeroMse": 0.0766072912934376
+    }
+  ],
+  "predictiveGatePassed": false,
+  "promotionAllowed": false,
+  "strategyPnl": false,
+  "interpretation": "Descriptive operational monitoring; overlapping 63-session cohorts, unresolved cohorts retained; no confirmatory inference",
+  "historicalRehearsalOnly": true,
+  "freshConfirmation": false,
+  "decisionSession": "2026-02-27",
+  "maturitySession": "2026-05-29",
+  "sourceManifestSha256": "bba766dfdd531b01aed3e3b19a61489258ac820cdf0d0781a894b1327a49aad5",
+  "sourceHashes": {
+    "ORCL/chart.json": "d76942d20d28be805889cfbd03bd9a2921f24e13bba18ffd3a556b73709bafe8",
+    "CSCO/chart.json": "94006d499f9cd49e075bba229628747d9711bd6dc4d7af3066a039745664678a",
+    "QCOM/chart.json": "a87e90b78d9576957ae587b7592ef00204395b2798981a2b572f150d690f0bc7",
+    "COP/chart.json": "57300df0eb799567f0e5bc85c1be6ebd6de3f3260492e189934a5f89f33d8e8b",
+    "SLB/chart.json": "fdfc39c5243efe8f5e3cb023507dee805422e69fd6c3b9e99d9eef4c559f21a3",
+    "MRK/chart.json": "c7a74eb1b974c1ddac9332dc64f34a6f002add9ab879da6e7f324b4a07eff928",
+    "AMGN/chart.json": "19fe646f6a93432e0ef4a607365ab38dcf2bf37ca9ba39f8e0c80d5a82d55c1d",
+    "CL/chart.json": "7180d59e078e570c58bb3464a1343b594589d0d7c8441059ccec440be6d3ea32",
+    "KMB/chart.json": "8fedb21c27e00d8f493fd0c941afef13a3c88799b99489aeab439eb17d9216dc",
+    "DE/chart.json": "aaeb07da73ee2f4cfcc3f19342a4445e5e03cfb5f5bee003540438ee9e8f792b",
+    "EMR/chart.json": "c603f20cb36f396fe2bc0a664f4391812485a80839f6d08b53fe9e77a5496690",
+    "MCD/chart.json": "5ca726c260a8491e5203e5414cb074832f408cdf6d372c5f60675ce267dbc31d",
+    "TJX/chart.json": "b8f3216c0796a3e2851964e2368434766ad1bd070ff4e4a7d6815930b444129e",
+    "SO/chart.json": "50da158af6b321786bd9e4d4d968bf794f61276615448ebe31da6df861aec039",
+    "D/chart.json": "b2fd89d5a058c5cfd43bb936fca35b6cb9353a3c0b6e930520ab4149dea65f3a",
+    "ECL/chart.json": "28148a7ce4f3f1c0c7ccb852d4c794521df61b82d93a38ce84d61a525de0675f",
+    "SHW/chart.json": "7bc57b8d66e48344a3e322292369260abbaf05d9b7b04a386831e92b19633a86",
+    "VZ/chart.json": "ca4aa3ac6d30e1a959ba353207738c6997d018b870c8ad190f96d36e86168f13",
+    "T/chart.json": "f496a6d0d1f85a9bd7de89d2b8eb4d24ee2b46a5a88c1365868b4f70788ef729"
+  },
+  "maximumIndependentCashError": 2.220446049250313e-16,
+  "restartIdempotencyPassed": true,
+  "limitations": [
+    "Later retained captures; simulated clocks and availability",
+    "Action-free retained window only; split/unsupported cases tested with synthetic fixtures",
+    "No live acquisition, independently verified calendar or prospective activation"
+  ]
+}

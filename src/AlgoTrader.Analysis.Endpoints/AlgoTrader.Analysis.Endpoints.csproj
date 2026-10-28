@@ -7,6 +7,7 @@
     <ItemGroup>
         <ProjectReference Include="../AlgoTrader.Hosting.Contracts/AlgoTrader.Hosting.Contracts.csproj" />
         <ProjectReference Include="../AlgoTrader.Infrastructure/AlgoTrader.Infrastructure.csproj" />
+        <ProjectReference Include="../AlgoTrader.Research.Runtime/AlgoTrader.Research.Runtime.csproj" />
         <FrameworkReference Include="Microsoft.AspNetCore.App" />
     </ItemGroup>
 </Project>

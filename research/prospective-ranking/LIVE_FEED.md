@@ -79,7 +79,7 @@ Mature outcomes append once; pending and unresolved cohorts stay visible. Status
 - [Official Alpaca Go SDK models](https://pkg.go.dev/github.com/alpacahq/alpaca-trade-api-go/v3/marketdata): cash rate, ex date and split ratio fields.
 - [Twelve Data adjustment documentation](https://twelvedata.com/docs): explicitly request `adjust=none`; the default daily split-adjusted convention is incompatible with this raw journal.
 
-No candidate is promoted. The next acceptance event is an actual authenticated capture and a genuinely before-outcome forecast on the user's installation; later financial validation remains separate.
+No candidate is promoted. Initial credential-absent checks above describe the original development run; the later authenticated validation below supersedes that access status. A genuinely before-outcome forecast and later financial validation remain separate.
 
 ## Version 2 recovery policy (2026-10-28)
 
@@ -94,3 +94,13 @@ The default registered grace is ten calendar days after the maturity session clo
 True input revisions and unsupported corporate actions yield `PendingReview`. Such review incidents remain sticky across attempts: a later response omitting the evidence is not approval. This version implements no manual override or automatic action certification. Without a separately defined review mechanism they finalize as unresolved at the deadline. Reports distinguish pending data, pending review, complete and terminal unresolved cohorts, retain attempt counts/incidents and never promote a model.
 
 Validation after the recovery changes: 48 ranking/feed/v1/v2 tests and four inherited technical-journal tests pass locally (52 total). The initial A→B missing issuer→C identical regression reproduced false timestamp revision before correction. A complete installation test now recovers the original nineteen-member cohort, while a corroborated true price revision still produces `PendingReview`. Additional tests cover incomplete-maturity retry, duplicate attempts, grace expiry, late first observations, state tampering, backwards capture time and unchanged v1 reading. Full CI must be assessed on the corrected head, not the original green head.
+
+## Authenticated validation and feed version 3 (2026-10-28)
+
+The authenticated run at commit `44fe935a00774b221df257ec3516e4c82285452b` received all 19 primary histories, 8,664 Alpaca SIP bars and 852 corporate-action records. Initialization correctly blocked: a date-only Twelve Data upper bound excluded the last expected session for every issuer. An independent real ORCL request with `T23:59:59` recovered that session. See the provider's [historical boundary examples](https://support.twelvedata.com/en/articles/5214728-getting-historical-data).
+
+New captures use `ranking-live-feed-v3`: explicit exchange-local `start_date=YYYY-MM-DDT00:00:00` and `end_date=YYYY-MM-DDT23:59:59`. Replay validates these exact bounds. The journal remains policy v2. Earlier captures/installations remain bound to their original script hash and must be read with their pinned executable commit; this change does not migrate or rewrite them. Use a new installation root after a blocked bootstrap.
+
+An independent comparison of the original common 455 sessions found four field disagreements: QCOM low on 2026-08-20, EMR open on 2026-03-30 and 2026-09-02, and SO high on 2026-08-28. A mismatch excludes that issuer's entire current series, not only the discrepant row. Version 3 retains every disagreement's session, field, both provider prices, absolute difference and unchanged tolerance in its replay-checked receipt. It does not select a vendor as truth, average prices, interpolate, change the fixed universe or widen thresholds. Admission still requires 15 names and six sectors; a forecast keeps its original admitted membership through settlement.
+
+Three new regression tests first failed with the original collector: date-only upper-bound exclusion, acceptance of a rebound date-only query during replay, and missing field-level discrepancy evidence. They now pass. The disagreement test also proves that three quarantined issuers leave sixteen admissible names and can initialize under the original support gate. This fixture result is not an authenticated acceptance claim; the fresh real-data rerun must be assessed separately.

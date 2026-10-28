@@ -184,7 +184,9 @@ def normalize(directory, manifest, policy, previous=None):
             raise FeedError('ActionCoverageRequestChanged')
     for record in groups['prices']:
         query = record['query']
-        if query.get('adjust') != 'none' or query.get('interval') != '1day' or query.get('start_date') != expected[0] or query.get('end_date') != expected[-1]:
+        if (query.get('adjust') != 'none' or query.get('interval') != '1day'
+                or query.get('start_date') != expected[0]+'T00:00:00'
+                or query.get('end_date') != expected[-1]+'T23:59:59'):
             raise FeedError('PrimaryRequestChanged')
     action_map = {s: {} for s in symbols}
     seen = set()
@@ -248,6 +250,7 @@ def normalize(directory, manifest, policy, previous=None):
     if any(R.utc(b['availableAt']) > R.utc(manifest['capturedAt']) for bars in old_series.values() for b in bars):
         raise FeedError('CaptureClockMovedBackwards')
     for symbol in symbols:
+        disagreements = []
         try:
             if symbol not in primary:
                 raise FeedError('PrimaryCaptureUnavailable')
@@ -271,17 +274,28 @@ def normalize(directory, manifest, policy, previous=None):
                 prices = rows[session]
                 if prices['low'] > min(prices['open'], prices['close']) or prices['high'] < max(prices['open'], prices['close']):
                     raise FeedError('InvalidOhlc')
-                if any(abs(prices[k]-reference[symbol][session][k]) > .01+.0001*abs(prices[k]) for k in prices):
-                    raise FeedError('RawOhlcDisagreement')
+                for field, primary_price in prices.items():
+                    reference_price = reference[symbol][session][field]
+                    difference = abs(primary_price-reference_price)
+                    tolerance = .01+.0001*abs(primary_price)
+                    if difference > tolerance:
+                        disagreements.append({'session': session, 'field': field, 'primary': primary_price,
+                                              'reference': reference_price, 'absoluteDifference': difference,
+                                              'tolerance': tolerance})
                 economic = {'session': session, **prices, **action_map[symbol].get(session, {'cash': 0., 'split': 1., 'action': 'None'})}
                 old_bar = old.get(session)
                 first_seen = manifest['capturedAt']
                 if old_bar and {k:v for k,v in old_bar.items() if k != 'availableAt'} == economic:
                     first_seen = old_bar['availableAt']
                 normalized.append({**economic, 'availableAt': first_seen})
+            if disagreements:
+                raise FeedError('RawOhlcDisagreement')
             series[symbol] = normalized
         except FeedError as error:
-            issues.append({'symbol': symbol, 'reason': str(error)})
+            issue = {'symbol': symbol, 'reason': str(error)}
+            if disagreements:
+                issue['disagreements'] = disagreements
+            issues.append(issue)
     snapshot = {'currency': 'USD', 'priceConvention': 'RawUnadjusted', 'capturedAt': manifest['capturedAt'], 'series': series,
                 'clockMode': manifest['clockMode']}
     evidence = {'qualification': 'ConditionalTwoProviderRawOhlcAndSingleProviderActions',
@@ -298,7 +312,7 @@ def collect(policy_path, config, output, client=None, previous=None):
     (output/'raw').mkdir()
     policy = R.load(policy_path)
     R.write(output/'policy.json', policy)
-    manifest = {'version': 'ranking-live-feed-v2', 'records': [], 'errors': [],
+    manifest = {'version': 'ranking-live-feed-v3', 'records': [], 'errors': [],
                 'config': config, 'policySha256': R.file_hash(output/'policy.json'),
                 'clockMode': 'ActualUtc' if isinstance(client, ProviderClient) else 'InjectedTransportRehearsal',
                 'scriptSha256': R.file_hash(Path(__file__))}
@@ -340,8 +354,10 @@ def collect(policy_path, config, output, client=None, previous=None):
                             'asof': '-', 'currency': 'USD', 'sort': 'asc'}, 'bars')
         for symbol in symbols.split(','):
             try:
-                request('prices', {'symbol': symbol, 'interval': '1day', 'start_date': start,
-                                   'end_date': end, 'outputsize': 5000, 'adjust': 'none', 'format': 'JSON'})
+                # A date-only upper bound excludes that day's daily bar at Twelve Data.
+                # Daily bounds use the exchange's local time; retain exact queries for replay.
+                request('prices', {'symbol': symbol, 'interval': '1day', 'start_date': start+'T00:00:00',
+                                   'end_date': end+'T23:59:59', 'outputsize': 5000, 'adjust': 'none', 'format': 'JSON'})
             except FeedError as error:
                 manifest['errors'].append({'symbol': symbol, 'reason': str(error)})
         manifest['capturedAt'] = max(R.utc(r['receivedAt']) for r in manifest['records']).isoformat()
@@ -377,7 +393,7 @@ def verify(directory):
     directory = Path(directory)
     try:
         manifest, receipt = R.load(directory/'manifest.json'), R.load(directory/'receipt.json')
-        if (manifest.get('version') != 'ranking-live-feed-v2' or manifest['scriptSha256'] != R.file_hash(Path(__file__)) or R.file_hash(directory/'manifest.json') != receipt['sourceManifestSha256']
+        if (manifest.get('version') != 'ranking-live-feed-v3' or manifest['scriptSha256'] != R.file_hash(Path(__file__)) or R.file_hash(directory/'manifest.json') != receipt['sourceManifestSha256']
                 or R.file_hash(directory/'policy.json') != manifest['policySha256']):
             raise FeedError('CaptureBindingMismatch')
         previous = None

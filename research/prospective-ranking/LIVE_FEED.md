@@ -65,7 +65,7 @@ Mature outcomes append once; pending and unresolved cohorts stay visible. Status
 
 ## Executed verification
 
-- Seventeen feed tests plus seventeen ranking and four inherited journal tests pass locally (38 total).
+- Seventeen feed tests plus seventeen ranking and four inherited journal tests passed on the original implementation (38 total); see v2 recovery validation below.
 - TDD first failed for a missing module; subsequent failing tests exposed missing query/pagination replay checks, injected-transport actual-clock mixing and secret-bearing response retention before correction.
 - The complete bootstrap/capture/forecast/maturity/restart test uses injected provider-shaped responses and simulated clocks. It proves orchestration and evidence boundaries, not provider access, real prices or predictive value. All nineteen issuer identities flow through the test.
 - Real preflight exits 2 with `MissingCredentials` for all three expected variables. No authenticated HTTP request, actual-clock campaign, forecast or scheduler was executed. SIP and corporate-action entitlements remain unverified.
@@ -80,3 +80,17 @@ Mature outcomes append once; pending and unresolved cohorts stay visible. Status
 - [Twelve Data adjustment documentation](https://twelvedata.com/docs): explicitly request `adjust=none`; the default daily split-adjusted convention is incompatible with this raw journal.
 
 No candidate is promoted. The next acceptance event is an actual authenticated capture and a genuinely before-outcome forecast on the user's installation; later financial validation remains separate.
+
+## Version 2 recovery policy (2026-10-28)
+
+New installations use `policy.v2.json` and `ranking-prospective-v2.py`. The original v1 policy, reader and historical rehearsal remain unchanged. The feed manifest is now `ranking-live-feed-v2`. Do not upgrade a v1 installation in place or rewrite its registration/events: retain its original executable release for reading/replay and open a separately registered v2 campaign. This PR performs no automatic migration or real activation.
+
+A hash-bound `known-series.json` retains the last accepted observations per issuer even when that issuer is absent from the next capture. Each capture includes a bound copy of the prior known-series state. Replay regenerates and checks the state as well as the actual snapshot. The state supplies old timestamps only when freshly fetched and corroborated economic fields are identical. It never supplies cached prices to a missing issuer's current snapshot. A genuine economic change receives a new timestamp and still triggers the known-input revision check; reversed collection clocks fail closed. Backups must include these state files alongside raw captures and journals.
+
+Settlement v2 emits immutable `RankingSettlementAttempt` events for recoverable incidents. Missing members or missing outcome sessions yield `PendingData`, rather than a terminal result. A complete fresh capture can later emit one `RankingOutcome=Complete`, preserving every original member and all prior attempts. Repeating the same attempt does not append a duplicate. Model inputs, issued forecasts and old events are never rewritten.
+
+The default registered grace is ten calendar days after the maturity session close. After that deadline, remaining incidents produce one terminal `Unresolved` outcome. Data first observed after the deadline cannot turn an incomplete cohort into a successful one; data actually observed within the window may still be finalized later using its retained first-seen evidence. The deadline is an operational missingness rule, not a statistical acceptance gate. It is frozen in registration (validated range one to thirty days).
+
+True input revisions and unsupported corporate actions yield `PendingReview`. Such review incidents remain sticky across attempts: a later response omitting the evidence is not approval. This version implements no manual override or automatic action certification. Without a separately defined review mechanism they finalize as unresolved at the deadline. Reports distinguish pending data, pending review, complete and terminal unresolved cohorts, retain attempt counts/incidents and never promote a model.
+
+Validation after the recovery changes: 48 ranking/feed/v1/v2 tests and four inherited technical-journal tests pass locally (52 total). The initial A→B missing issuer→C identical regression reproduced false timestamp revision before correction. A complete installation test now recovers the original nineteen-member cohort, while a corroborated true price revision still produces `PendingReview`. Additional tests cover incomplete-maturity retry, duplicate attempts, grace expiry, late first observations, state tampering, backwards capture time and unchanged v1 reading. Full CI must be assessed on the corrected head, not the original green head.

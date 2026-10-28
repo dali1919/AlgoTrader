@@ -57,7 +57,7 @@ class RankingFeedTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.policy = ROOT/'research/prospective-ranking/policy.v1.json'
+        self.policy = ROOT/'research/prospective-ranking/policy.v2.json'
         self.now = datetime(2026, 2, 27, 21, 30, tzinfo=timezone.utc)
         self.client = FixtureClient(self.now)
         self.config = {'calendarStart': '2025-01-01', 'calendarEnd': '2026-12-31', 'environment': 'paper'}

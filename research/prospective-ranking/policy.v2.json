@@ -1,0 +1,116 @@
+{
+  "version": "prospective-ranking-63-v2",
+  "scope": "Operational research observation; no predictive acceptance or trading",
+  "horizonSessions": 63,
+  "minimumNames": 15,
+  "minimumSectors": 6,
+  "maximumRecordingDelaySeconds": 43200,
+  "issuers": [
+    {
+      "symbol": "ORCL",
+      "sector": "Technology"
+    },
+    {
+      "symbol": "CSCO",
+      "sector": "Technology"
+    },
+    {
+      "symbol": "QCOM",
+      "sector": "Technology"
+    },
+    {
+      "symbol": "COP",
+      "sector": "Energy"
+    },
+    {
+      "symbol": "SLB",
+      "sector": "Energy"
+    },
+    {
+      "symbol": "MRK",
+      "sector": "HealthCare"
+    },
+    {
+      "symbol": "AMGN",
+      "sector": "HealthCare"
+    },
+    {
+      "symbol": "CL",
+      "sector": "ConsumerStaples"
+    },
+    {
+      "symbol": "KMB",
+      "sector": "ConsumerStaples"
+    },
+    {
+      "symbol": "DE",
+      "sector": "Industrials"
+    },
+    {
+      "symbol": "EMR",
+      "sector": "Industrials"
+    },
+    {
+      "symbol": "MCD",
+      "sector": "ConsumerDiscretionary"
+    },
+    {
+      "symbol": "TJX",
+      "sector": "ConsumerDiscretionary"
+    },
+    {
+      "symbol": "SO",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "D",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "ECL",
+      "sector": "Materials"
+    },
+    {
+      "symbol": "SHW",
+      "sector": "Materials"
+    },
+    {
+      "symbol": "VZ",
+      "sector": "CommunicationServices"
+    },
+    {
+      "symbol": "T",
+      "sector": "CommunicationServices"
+    }
+  ],
+  "models": [
+    "Momentum",
+    "RidgeTechnical"
+  ],
+  "features": [
+    "cashReturn20",
+    "cashReturn60",
+    "cashLogVolatility20",
+    "cashMomentum252to21"
+  ],
+  "refit": "None; freeze the retained 2026 technical model for this registration",
+  "modelKnowledgeThrough": "2025-12-30T23:59:59Z",
+  "decision": "Last exchange session close of each calendar month plus 3600 seconds",
+  "entry": "Next exchange session open; record before that open",
+  "target": "Gross next-open to decision+63 close cash-reinvestment return minus exact admitted panel equal-weight return",
+  "actionPolicy": "Raw unadjusted USD OHLC; verified splits update held shares and trailing cash factors; dividends reinvest at close, entry ex-date excluded; simultaneous split/dividend or unsupported action is unresolved",
+  "evaluation": "Operational descriptive monitoring only; no confirmatory test, automatic promotion or repeated significance testing",
+  "automaticTrading": false,
+  "promotionAllowed": false,
+  "decisionDelaySeconds": 3600,
+  "modelSha256": "d7c4dd977ac2ac762379e6ec23c19afe19fc2ed5770b819de612a3b8e5890d78",
+  "settlement": {
+    "dataGraceCalendarDays": 10,
+    "transientStatuses": [
+      "PendingData",
+      "PendingReview"
+    ],
+    "deadlineRule": "Maturity session close plus ten calendar days; observations first received after that deadline cannot complete a cohort",
+    "finalization": "Append-only attempts, then one terminal Complete or Unresolved outcome; original members remain fixed"
+  }
+}

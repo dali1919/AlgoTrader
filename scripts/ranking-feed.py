@@ -14,7 +14,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from zoneinfo import ZoneInfo
 
-SPEC = importlib.util.spec_from_file_location('ranking_journal', Path(__file__).with_name('ranking-prospective.py'))
+SPEC = importlib.util.spec_from_file_location('ranking_journal', Path(__file__).with_name('ranking-prospective-v2.py'))
 R = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(R)
 ROOT = Path(__file__).resolve().parents[1]
@@ -245,6 +245,8 @@ def normalize(directory, manifest, policy, previous=None):
         raise FeedError('DuplicatePrimarySource')
     series, issues = {}, []
     old_series = (previous or {}).get('series', {})
+    if any(R.utc(b['availableAt']) > R.utc(manifest['capturedAt']) for bars in old_series.values() for b in bars):
+        raise FeedError('CaptureClockMovedBackwards')
     for symbol in symbols:
         try:
             if symbol not in primary:
@@ -296,7 +298,7 @@ def collect(policy_path, config, output, client=None, previous=None):
     (output/'raw').mkdir()
     policy = R.load(policy_path)
     R.write(output/'policy.json', policy)
-    manifest = {'version': 'ranking-live-feed-v1', 'records': [], 'errors': [],
+    manifest = {'version': 'ranking-live-feed-v2', 'records': [], 'errors': [],
                 'config': config, 'policySha256': R.file_hash(output/'policy.json'),
                 'clockMode': 'ActualUtc' if isinstance(client, ProviderClient) else 'InjectedTransportRehearsal',
                 'scriptSha256': R.file_hash(Path(__file__))}
@@ -345,10 +347,16 @@ def collect(policy_path, config, output, client=None, previous=None):
         manifest['capturedAt'] = max(R.utc(r['receivedAt']) for r in manifest['records']).isoformat()
         old = None
         if previous:
-            old, _ = verify(previous)
-            R.write(output/'previous-snapshot.json', old)
-            manifest['previousSnapshotSha256'] = R.file_hash(output/'previous-snapshot.json')
+            verify(previous)
+            old = {'series': R.load(Path(previous)/'known-series.json')}
+            R.write(output/'previous-known-series.json', old)
+            manifest['previousKnownSeriesSha256'] = R.file_hash(output/'previous-known-series.json')
         calendar, snapshot, evidence = normalize(output, manifest, policy, old)
+        # A missing issuer stays missing in this capture. Its last accepted bars
+        # survive separately and supply timestamps only if fresh economics match.
+        known = {**((old or {}).get('series', {})), **snapshot['series']}
+        R.write(output/'known-series.json', known)
+        manifest['knownSeriesSha256'] = R.file_hash(output/'known-series.json')
         R.write(output/'manifest.json', manifest)
         R.write(output/'calendar.json', calendar)
         R.write(output/'snapshot.json', snapshot)
@@ -369,16 +377,19 @@ def verify(directory):
     directory = Path(directory)
     try:
         manifest, receipt = R.load(directory/'manifest.json'), R.load(directory/'receipt.json')
-        if (manifest['scriptSha256'] != R.file_hash(Path(__file__)) or R.file_hash(directory/'manifest.json') != receipt['sourceManifestSha256']
+        if (manifest.get('version') != 'ranking-live-feed-v2' or manifest['scriptSha256'] != R.file_hash(Path(__file__)) or R.file_hash(directory/'manifest.json') != receipt['sourceManifestSha256']
                 or R.file_hash(directory/'policy.json') != manifest['policySha256']):
             raise FeedError('CaptureBindingMismatch')
         previous = None
-        if manifest.get('previousSnapshotSha256'):
-            if R.file_hash(directory/'previous-snapshot.json') != manifest['previousSnapshotSha256']:
-                raise FeedError('PreviousSnapshotChanged')
-            previous = R.load(directory/'previous-snapshot.json')
+        if manifest.get('previousKnownSeriesSha256'):
+            if R.file_hash(directory/'previous-known-series.json') != manifest['previousKnownSeriesSha256']:
+                raise FeedError('PreviousKnownSeriesChanged')
+            previous = R.load(directory/'previous-known-series.json')
         calendar, snapshot, evidence = normalize(directory, manifest, R.load(directory/'policy.json'), previous)
-        if (calendar != R.load(directory/'calendar.json') or snapshot != R.load(directory/'snapshot.json')
+        known = {**((previous or {}).get('series', {})), **snapshot['series']}
+        if (R.file_hash(directory/'known-series.json') != manifest['knownSeriesSha256']
+                or known != R.load(directory/'known-series.json')
+                or calendar != R.load(directory/'calendar.json') or snapshot != R.load(directory/'snapshot.json')
                 or R.file_hash(directory/'snapshot.json') != receipt['snapshotSha256']
                 or R.file_hash(directory/'calendar.json') != receipt['calendarSha256']
                 or receipt['status'] != 'ReviewedNormalizedCapture' or evidence != receipt['evidence']):
@@ -506,7 +517,7 @@ def main():
     preflight = commands.add_parser('preflight')
     preflight.add_argument('--environment', choices=('paper','live'), default='paper')
     init = commands.add_parser('initialize')
-    init.add_argument('--policy', type=Path, default=ROOT/'research/prospective-ranking/policy.v1.json')
+    init.add_argument('--policy', type=Path, default=ROOT/'research/prospective-ranking/policy.v2.json')
     init.add_argument('--calendar-start', required=True)
     init.add_argument('--calendar-end', required=True)
     init.add_argument('--environment', choices=('paper','live'), default='paper')

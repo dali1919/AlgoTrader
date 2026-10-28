@@ -2,7 +2,7 @@
   "scope": "Local operational integration checks, not authenticated provider acceptance",
   "newFeedTestsPassed": 17,
   "inheritedJournalTestsPassed": 21,
-  "totalLocalTestsPassed": 38,
+  "totalLocalTestsPassed": 52,
   "preflight": {
     "status": "Blocked",
     "reason": "MissingCredentials",
@@ -19,5 +19,9 @@
   "forecastIssuedOnRealData": false,
   "predictiveValidation": "NotEstablished",
   "fullLocalSolutionBuild": "NotRun: partial checkout; dotnet unavailable",
-  "ci": "Check exact pull-request head separately"
+  "ci": "Check corrected exact pull-request head separately",
+  "recoveryTestsPassed": 5,
+  "settlementV2TestsPassed": 9,
+  "policyVersion": "prospective-ranking-63-v2",
+  "legacyV1SourceAndEventsUnchanged": true
 }

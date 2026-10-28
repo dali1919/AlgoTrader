@@ -87,3 +87,7 @@ No live registration, provider collection, scheduler, broker connection or predi
 ## Provider integration
 
 The [provider capture adapter](LIVE_FEED.md) now supplies source-linked normalization, raw response replay and installation commands for the journal. Actual authenticated activation remains blocked in the development environment by missing credentials. This supersedes the earlier manual-input-only boundary for the integrated path; standalone journal receipts retain their original external-review contract.
+
+## Versioned recovery follow-up
+
+New integrated installations now use [policy.v2.json](policy.v2.json) and `scripts/ranking-prospective-v2.py`: last accepted issuer observations survive transient capture loss; append-only settlement attempts can remain PendingData/PendingReview through a registered grace period. The v1 procedures and results above are retained unchanged as historical scope. See [the live-feed recovery policy](LIVE_FEED.md#version-2-recovery-policy-2026-10-28) before creating a new campaign. Existing v1 registrations/events are never rewritten or automatically migrated.

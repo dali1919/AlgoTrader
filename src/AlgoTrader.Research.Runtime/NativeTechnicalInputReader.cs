@@ -10,7 +10,7 @@ public sealed class NativeTechnicalInputReader(IMarketObservationReader observat
     IReadOnlyList<MarketDataAsset> assets, InstrumentCatalogSnapshot catalog, TimeProvider clock)
 {
     public async Task<NativeTechnicalInput> ReadAsync(string symbol, DateTimeOffset from, DateTimeOffset decisionAt,
-        string temporalMode, CancellationToken cancellationToken)
+        string temporalMode, CancellationToken cancellationToken, DateTimeOffset? observedThrough = null)
     {
         var now = clock.GetUtcNow();
         if (string.IsNullOrWhiteSpace(symbol) || from.Offset != TimeSpan.Zero || decisionAt.Offset != TimeSpan.Zero
@@ -21,7 +21,11 @@ public sealed class NativeTechnicalInputReader(IMarketObservationReader observat
         }
         var asset = assets.SingleOrDefault(value => value.Id == symbol)
             ?? throw new ArgumentException("The symbol is absent from the configured native catalog.");
-        var knownThrough = temporalMode == "StrictObservedAsOf" ? decisionAt : now;
+        var knownThrough = temporalMode == "StrictObservedAsOf" ? decisionAt : observedThrough ?? now;
+        if (knownThrough > now || knownThrough < decisionAt)
+        {
+            throw new ArgumentException("Native source observation cutoff must lie between the market decision and the current clock.");
+        }
         var revisions = await observations.ReadObservationsAsync(symbol, from, decisionAt, temporalMode, cancellationToken);
         if (revisions.Any(row => !asset.ProviderSymbols.Keys.Contains(row.Provider, StringComparer.OrdinalIgnoreCase)))
         {
@@ -29,7 +33,8 @@ public sealed class NativeTechnicalInputReader(IMarketObservationReader observat
         }
         var selected = StoredMarketRevisionSelector.Select(revisions, asset, decisionAt, knownThrough, catalog);
         if (selected.Length is < 220 or > 5500 || selected.Any(row => row.Adjustment != "SplitAdjusted" || row.BarSize != "1d"
-            || row.CloseConvention is not ("ExchangeEndOfDay" or "ConsolidatedDaily" or "PrimaryExchangeAuction")))
+            || row.CloseConvention is not ("ExchangeEndOfDay" or "ConsolidatedDaily" or "PrimaryExchangeAuction"))
+            || selected.Select(row => row.CloseConvention).Distinct(StringComparer.Ordinal).Count() != 1)
         {
             throw new InvalidDataException("At least 220 native daily split-adjusted OHLC observations with explicit close convention are required.");
         }
@@ -77,7 +82,7 @@ public sealed class NativeTechnicalInputReader(IMarketObservationReader observat
             new TechnicalMlBar(DateOnly.FromDateTime(row.AvailableAtUtc.UtcDateTime), row.AvailableAtUtc,
                 row.Open, row.High, row.Low, row.Close, row.Volume, VolumeQualified: false)).ToArray(), asset.Currency);
         TechnicalFeatureBuilder.Build(series);
-        var input = new NativeTechnicalInput(series, selected, catalog.Id, MlContentIdentity.Compute(used),
+        var input = new NativeTechnicalInput(series, selected, selected[0].CloseConvention!, catalog.Id, MlContentIdentity.Compute(used),
             used.Select(snapshot => snapshot.Id).ToArray(), StoredMarketRevisionSelector.PolicyVersion,
             temporalMode, decisionAt, knownThrough, string.Empty);
         return input with

@@ -50,11 +50,11 @@ Prediction request:
 
 ## Financial and temporal contracts
 
-- Only native daily `SplitAdjusted` OHLC with a known close convention is admitted. Raw/unspecified adjustment is refused. Dividends remain excluded. Currency, targets, thresholds, costs and model IDs remain in the forecast contract.
+- Only native daily `SplitAdjusted` OHLC with one common known close convention is admitted. Raw/unspecified adjustment is refused. Mixed close conventions and inference against a different training close basis are refused. Dividends remain excluded. Currency, targets, thresholds, costs and model IDs remain in the forecast contract.
 - Provider preference, revision chronology, configured price reconciliation and dated catalog resolution reuse the production selector. A configured independent-provider quorum is enforced; this endpoint does not invent one for single-provider configurations.
 - Every expected completed reference-calendar session must be present. No interpolation, omitted issuer or silent stale-feature fallback is introduced. Features keep volume **unqualified**.
 - `StrictObservedAsOf` admits only source versions captured by `decisionAt`, and requires eligible published/captured calendar references. This can reject older unqualified calendar installations. Import eligible reference evidence before claiming strict availability.
-- `HistoricalReconstruction` uses currently observed versions while retaining their actual recording times. It cannot prove that those versions, adjusted factors or the selected universe were available historically. A prediction retains the training mode separately from its inference-input mode.
+- `HistoricalReconstruction` uses currently observed versions while retaining their actual recording times. A common observation cutoff is frozen before reading the training asset set. It cannot prove that those versions, adjusted factors or the selected universe were available historically. A prediction retains the training mode separately from its inference-input mode.
 - `forecast.asOf` is the latest admitted market-bar timestamp. `request.decisionAt`, source `availableAtUtc`, source `recordedAtUtc` and inference `recordedAt` are separate. A model stored after the requested decision is refused.
 - The immutable inference envelope retains the exact request, selected source versions and hashes, catalog/calendar identities, feature values/hash, artifact ID, per-horizon model IDs and probabilities. Reads verify storage integrity. The complete envelope is inserted atomically; repeated concurrent requests keep the first committed result.
 
@@ -69,3 +69,11 @@ Invalid request parameters return 400 through the existing sanitized problem han
 NUnit integration tests start from empty isolated SQLite databases, replace only the external history provider, call real native collection and training HTTP routes, exercise both algorithms and the three native default horizons, verify finite five-class distributions, reopen the application and compare exact persisted JSON after a source revision. Additional tests cover empty sources, temporal/financial boundary refusals, request-ID collisions and immutable storage/checksum protection.
 
 Synthetic provider fixtures prove application integration and guards, **not predictive performance on real securities**. Financial acceptance still requires frozen temporal evaluation against frequency/momentum references, calibration analysis and out-of-sample evidence. Macro, equity, event experts and aggregation remain separate workflows.
+
+## Implementation verification (2026-10-28)
+
+- TDD red: authenticated training against an empty native database returned 404 before the route existed, instead of the required 422 refusal.
+- Financial red: a retained series mixing exchange end-of-day and primary-auction close observations was initially admitted; the regression test failed before adding the uniform close-basis guard.
+- Local Release build of the integration project and its production dependencies passed. The 64-test affected workflow suite passed, including 21 new acceptance/boundary cases. Execution used NUnitLite against the built NUnit assembly because the local sandbox's PID namespace prevents the standard VSTest launcher from running reliably. No NUnitLite package or workaround is added to the repository.
+- The existing CI runs standard solution Release/Debug builds, NUnit/VSTest, global and changed-source coverage gates, formatting and startup/restart checks. The PR records exact-head outcomes; the coverage thresholds and workflow definitions are unchanged.
+- These checks use synthetic external provider fixtures and real SQLite IO. A new real-provider campaign or a financial performance evaluation has not been run by this PR.

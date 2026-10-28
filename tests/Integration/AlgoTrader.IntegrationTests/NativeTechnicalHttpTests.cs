@@ -71,6 +71,10 @@ public sealed class NativeTechnicalHttpTests
             var nativeInput = await app.Services.GetRequiredService<NativeTechnicalInputReader>().ReadAsync("QA", from, through,
                 "HistoricalReconstruction", CancellationToken.None);
             Assert.That(nativeInput.Sources.Length, Is.GreaterThan(1000));
+            var observedThrough = DateTimeOffset.UtcNow;
+            var frozen = await app.Services.GetRequiredService<NativeTechnicalInputReader>().ReadAsync("QA", from, through,
+                "HistoricalReconstruction", CancellationToken.None, observedThrough);
+            Assert.That(frozen.KnownThrough, Is.EqualTo(observedThrough));
             using var trained = await client.PostAsJsonAsync("/api/technical/models/train", training);
             Assert.That(trained.StatusCode, Is.EqualTo(HttpStatusCode.OK), await trained.Content.ReadAsStringAsync());
             var metadata = await trained.Content.ReadFromJsonAsync<JsonElement>();
@@ -109,6 +113,17 @@ public sealed class NativeTechnicalHttpTests
             Assert.That(missing.StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
             using var absent = await client.GetAsync("/api/technical/predictions/absent");
             Assert.That(absent.StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
+            var changedBasis = prediction.Input.Sources.Select(row => new MarketBarInput(row.Symbol, row.AvailableAtUtc,
+                row.Open, row.High, row.Low, row.Close, row.Volume, row.Provider, row.InstrumentId, row.SourceProviderSymbol,
+                row.CatalogVersionId, row.Adjustment, row.BarSize, CloseConvention: "ConsolidatedDaily")).ToArray();
+            await app.Services.GetRequiredService<IMarketBarRepository>().UpsertAsync(changedBasis, CancellationToken.None);
+            using var incompatible = await client.PostAsJsonAsync("/api/technical/predictions",
+                request with { RequestId = "changed-basis", DecisionAt = DateTimeOffset.UtcNow });
+            Assert.That(incompatible.StatusCode, Is.EqualTo(HttpStatusCode.UnprocessableEntity));
+            using var unavailableModel = await client.PostAsJsonAsync("/api/technical/predictions",
+                request with { RequestId = "before-model", DecisionAt = from.AddDays(1) });
+            Assert.That(unavailableModel.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+            Assert.That(prediction.ModelTrainingTemporalMode, Is.EqualTo("HistoricalReconstruction"));
             var registry = await app.Services.GetRequiredService<IMlResearchStore>().ReadRegistryAsync();
             Assert.That(registry.CurrentId, Is.Null);
             Assert.That(registry.CandidateId, Is.EqualTo(modelId));
@@ -132,6 +147,7 @@ public sealed class NativeTechnicalHttpTests
     [TestCase("adjustment")]
     [TestCase("bar-size")]
     [TestCase("close-convention")]
+    [TestCase("mixed-close-convention")]
     [TestCase("missing-calendar")]
     [TestCase("late-observation")]
     public async Task ReadAsync_UnqualifiedNativeWindow_RejectsPrediction(string defect)
@@ -146,7 +162,7 @@ public sealed class NativeTechnicalHttpTests
         await app.Services.GetRequiredService<MarketHistorySynchronizer>().SynchronizeAsync(CancellationToken.None);
         var reader = app.Services.GetRequiredService<NativeTechnicalInputReader>();
         var decision = DateTimeOffset.UtcNow;
-        if (defect is "adjustment" or "bar-size" or "close-convention")
+        if (defect is "adjustment" or "bar-size" or "close-convention" or "mixed-close-convention")
         {
             var rows = await app.Services.GetRequiredService<IMarketObservationReader>().ReadObservationsAsync("QA", from, decision,
                 "HistoricalReconstruction", CancellationToken.None);
@@ -154,7 +170,7 @@ public sealed class NativeTechnicalHttpTests
             var revised = new MarketBarInput(row.Symbol, row.AvailableAtUtc, row.Open, row.High, row.Low, row.Close, row.Volume,
                 row.Provider, row.InstrumentId, row.SourceProviderSymbol, row.CatalogVersionId,
                 defect == "adjustment" ? "Unspecified" : row.Adjustment, defect == "bar-size" ? "1h" : row.BarSize,
-                CloseConvention: defect == "close-convention" ? null : row.CloseConvention);
+                CloseConvention: defect == "close-convention" ? null : defect == "mixed-close-convention" ? "PrimaryExchangeAuction" : row.CloseConvention);
             if (defect == "bar-size")
             {
                 Assert.ThrowsAsync<ArgumentException>(async () => await app.Services.GetRequiredService<IMarketBarRepository>().UpsertAsync([revised], CancellationToken.None));

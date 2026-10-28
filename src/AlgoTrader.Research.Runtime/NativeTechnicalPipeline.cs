@@ -46,9 +46,14 @@ public sealed class NativeTechnicalPipeline(NativeTechnicalInputReader inputs, T
         try
         {
             var source = new List<NativeTechnicalInput>();
+            var observedThrough = clock.GetUtcNow();
             foreach (var symbol in request.Symbols)
             {
-                source.Add(await inputs.ReadAsync(symbol, request.From, request.DataThrough, request.TemporalMode, cancellationToken));
+                source.Add(await inputs.ReadAsync(symbol, request.From, request.DataThrough, request.TemporalMode, cancellationToken, observedThrough));
+            }
+            if (source.Select(input => input.CloseConvention).Distinct(StringComparer.Ordinal).Count() != 1)
+            {
+                throw new InvalidDataException("Training assets require a common financial closing-price convention.");
             }
             var fitted = new List<TechnicalTrendModel>();
             foreach (var protocol in protocols)
@@ -121,6 +126,10 @@ public sealed class NativeTechnicalPipeline(NativeTechnicalInputReader inputs, T
             throw new ArgumentException("The native model was not stored by the requested decision instant.");
         }
         var input = await inputs.ReadAsync(request.Symbol, request.From, request.DecisionAt, request.TemporalMode, cancellationToken);
+        if (bundle.TrainingInputs.Any(training => training.CloseConvention != input.CloseConvention))
+        {
+            throw new InvalidDataException("Inference closing-price convention differs from the retained training contract.");
+        }
         var features = TechnicalFeatureBuilder.Build(input.Series)[^1];
         var forecast = analysis.Analyze(bundle.ModelSet, input.Series, features.AsOf);
         var prediction = new NativeTechnicalPrediction(request.RequestId, requestHash, request.ModelArtifactId,

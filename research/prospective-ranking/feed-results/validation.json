@@ -1,0 +1,61 @@
+{
+  "scope": "Authenticated operational provider validation; not predictive acceptance",
+  "date": "2026-10-28",
+  "runtimeSourceCommit": "36061ecbfc2bd559413bc5213d41da9f641febe5",
+  "feedVersion": "ranking-live-feed-v3",
+  "policyVersion": "prospective-ranking-63-v2",
+  "localTestsPassed": 72,
+  "rankingFeedAndSettlementTestsPassed": 54,
+  "frozenPanelTestsPassed": 14,
+  "technicalJournalTestsPassed": 4,
+  "redThenGreenRegressions": 6,
+  "authenticatedValidation": {
+    "accountEnvironment": "paper",
+    "clockMode": "ActualUtc",
+    "realRegistrationPerformed": true,
+    "completedCaptures": 2,
+    "retainedResponses": 44,
+    "expectedSessionsPerIssuer": 456,
+    "primaryBarsPerCapture": 8664,
+    "referenceBarsPerCapture": 8664,
+    "comparedOhlcFieldsPerCapture": 34656,
+    "providerDisagreementsPerCapture": 4,
+    "eligibleNames": 16,
+    "eligibleSectors": 9,
+    "minimumNamesUnchanged": 15,
+    "minimumSectorsUnchanged": 6,
+    "quarantinedIssuers": [
+      "QCOM",
+      "EMR",
+      "SO"
+    ],
+    "identicalSeriesAndFirstObservedAcrossCaptures": 16,
+    "completeInstallationRestoreAndFreshProcessRestart": "Passed",
+    "rawTamperDetection": "Passed",
+    "earlyForecastRejectedWithoutJournalAppend": true,
+    "repeatedSettlementWithoutCohort": [
+      0,
+      0
+    ]
+  },
+  "intermediateRejectedRun": {
+    "sourceCommit": "56e8a09c83cd5a09c32c6faf3c1a2214229052d3",
+    "status": "BootstrapSupportBlocked",
+    "priceQualifiedNames": 16,
+    "actionEligibleNames": 14,
+    "falseAcquirerIncidents": [
+      "MRK",
+      "VZ"
+    ],
+    "originalEvidenceRetained": true
+  },
+  "forecastIssuedOnRealData": false,
+  "matureRealCohortSettled": false,
+  "predictiveValidation": "NotEstablished",
+  "promotionAllowed": false,
+  "automaticTrading": false,
+  "schedulerInstalled": false,
+  "fullLocalSolutionBuild": "NotRun: partial checkout; dotnet unavailable",
+  "ci": "Assess final exact PR head; production C# sources, dependencies, coverage gates and workflows unchanged",
+  "legacyV1SourceAndEventsUnchanged": true
+}

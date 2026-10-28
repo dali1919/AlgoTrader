@@ -82,4 +82,12 @@ python3 -m unittest discover -s scripts/tests -p '*prospective*.py' -v
 
 Seventeen new boundary/operational tests and four inherited journal tests pass locally. Initial TDD failed because the ranking module was absent; subsequent checks exposed calendar-byte rebinding before correction. Existing main CI discovers the new tests without modifying workflows, certificate fingerprints or the two blocking 80% production C# coverage gates. No production C# or dependencies change. This checkout is partial: no full local solution build/test is claimed.
 
-No live registration, provider collection, scheduler, broker connection or predictive activation was executed. To start actual observations, first provide reviewed raw/cash captures and an exchange calendar on the local installation, then run actual-clock registration before the next monthly cutoff. Scheduling and a confirmatory statistical protocol are separate follow-ups; a few overlapping cohorts do not establish an edge.
+The original rehearsal executed no live registration, provider collection, scheduler, broker connection or predictive activation. The subsequent authenticated feed-v3 validation on 2026-10-28 registered a separate actual-clock research installation with 16 eligible issuers across nine sectors; no forecast, scheduler, broker order or predictive activation followed. Scheduling and a confirmatory statistical protocol remain separate follow-ups; a few overlapping cohorts do not establish an edge.
+
+## Provider integration
+
+The [provider capture adapter](LIVE_FEED.md) supplies source-linked normalization, raw response replay and installation commands for the journal. Authenticated capture and actual-clock initialization succeeded after correcting Twelve Data date bounds and merger holder roles. QCOM, EMR and SO remain explicitly quarantined for provider disagreements; the original support gate is unchanged. This supersedes the earlier missing-credentials status and manual-input-only boundary for the integrated path; standalone journal receipts retain their original external-review contract.
+
+## Versioned recovery follow-up
+
+New integrated installations now use [policy.v2.json](policy.v2.json) and `scripts/ranking-prospective-v2.py`: last accepted issuer observations survive transient capture loss; append-only settlement attempts can remain PendingData/PendingReview through a registered grace period. The v1 procedures and results above are retained unchanged as historical scope. See [the live-feed recovery policy](LIVE_FEED.md#version-2-recovery-policy-2026-10-28) before creating a new campaign. Existing v1 registrations/events are never rewritten or automatically migrated.

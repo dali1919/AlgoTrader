@@ -82,6 +82,39 @@ class RankingBoundaryTests(unittest.TestCase):
                 self.assertIn(detail['field'], ('open', 'high', 'low', 'close'))
         self.assertFalse(F.status(self.root/'installation', now=self.client.now)['automaticTrading'])
 
+    def test_merger_entitlement_belongs_to_acquiree_not_existing_acquirer_holders(self):
+        self.client.actions = {'corporate_actions': {
+            'cash_mergers': [{'id':'cash', 'acquirer_symbol':'MRK', 'acquiree_symbol':'OUTSIDE',
+                              'effective_date':'2026-02-26', 'rate':53}],
+            'stock_mergers': [{'id':'stock', 'acquirer_symbol':'VZ', 'acquiree_symbol':'ORCL',
+                               'effective_date':'2026-02-25', 'acquirer_rate':.5, 'acquiree_rate':1}]}}
+        F.collect(self.policy, self.config, self.root/'capture', client=self.client)
+        snapshot, receipt = F.verify(self.root/'capture')
+        self.assertEqual(snapshot['series']['MRK'][-2]['action'], 'None')
+        self.assertEqual(snapshot['series']['MRK'][-2]['cash'], 0.)
+        self.assertEqual(snapshot['series']['VZ'][-3]['action'], 'None')
+        self.assertEqual(snapshot['series']['ORCL'][-3]['action'], 'stock_mergers')
+        context = receipt['evidence']['informationalActions']
+        self.assertEqual({r['id'] for r in context}, {'cash', 'stock'})
+        self.assertEqual({s for r in context for s in r['symbols']}, {'MRK', 'VZ'})
+
+    def test_acquirer_context_does_not_conflict_with_own_same_day_dividend(self):
+        self.client.actions = {'corporate_actions': {
+            'cash_mergers':[{'id':'merger', 'acquirer_symbol':'MRK', 'acquiree_symbol':'OUTSIDE',
+                             'effective_date':'2026-02-26', 'rate':53}],
+            'cash_dividends':[{'id':'dividend', 'symbol':'MRK', 'ex_date':'2026-02-26', 'rate':.85}]}}
+        F.collect(self.policy, self.config, self.root/'capture', client=self.client)
+        snapshot, _ = F.verify(self.root/'capture')
+        self.assertEqual(snapshot['series']['MRK'][-2]['cash'], .85)
+
+    def test_missing_or_ambiguous_merger_roles_cannot_be_ignored_as_context(self):
+        for index, roles in enumerate(({'acquirer_symbol':'MRK'},
+                                       {'acquirer_symbol':'MRK','acquiree_symbol':'MRK'})):
+            self.client.actions = {'corporate_actions': {'cash_mergers':[
+                {'id':'broken', 'effective_date':'2026-02-26', 'rate':53, **roles}]}}
+            with self.subTest(roles=roles), self.assertRaisesRegex(F.FeedError, 'IncompleteOrAmbiguousMergerRoles'):
+                F.collect(self.policy, self.config, self.root/str(index), client=self.client)
+
 
 if __name__ == '__main__':
     unittest.main()

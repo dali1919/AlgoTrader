@@ -189,6 +189,7 @@ def normalize(directory, manifest, policy, previous=None):
                 or query.get('end_date') != expected[-1]+'T23:59:59'):
             raise FeedError('PrimaryRequestChanged')
     action_map = {s: {} for s in symbols}
+    informational_actions = []
     seen = set()
     for record in groups['actions']:
         document = body(directory, record)
@@ -205,6 +206,18 @@ def normalize(directory, manifest, policy, previous=None):
                 affected = {v for k, v in event.items() if k in ('symbol', 'source_symbol', 'old_symbol', 'new_symbol', 'acquiree_symbol', 'acquirer_symbol') and v in symbols}
                 if not affected:
                     raise FeedError('UnmappedCorporateAction')
+                acquirer_context = set()
+                if kind in ('cash_mergers', 'stock_mergers', 'stock_and_cash_mergers'):
+                    acquiree, acquirer = event.get('acquiree_symbol'), event.get('acquirer_symbol')
+                    if (not isinstance(acquiree, str) or not acquiree.strip()
+                            or acquirer is not None and (not isinstance(acquirer, str) or not acquirer.strip())
+                            or acquiree == acquirer
+                            or kind != 'cash_mergers' and acquirer is None):
+                        raise FeedError('IncompleteOrAmbiguousMergerRoles')
+                    # Merger consideration belongs to acquired shares, not existing buyer shares.
+                    # Retain buyer context without inventing a conversion or cash entitlement.
+                    acquirer_context = {acquirer} & set(symbols)
+                    affected = {acquiree} & set(symbols)
                 ex_date = event.get('ex_date') or event.get('effective_date')
                 if kind in ('name_changes', 'worthless_removals'):
                     ex_date = ex_date or event.get('process_date')
@@ -216,6 +229,10 @@ def normalize(directory, manifest, policy, previous=None):
                     if expected[0] <= ex_date <= expected[-1]:
                         raise FeedError('ActionOnMissingExchangeSession')
                     continue
+                if acquirer_context:
+                    informational_actions.append({'id': event_id, 'type': kind, 'session': ex_date,
+                                                  'symbols': sorted(acquirer_context),
+                                                  'reason': 'AcquirerHasNoHolderConversion'})
                 for symbol in affected:
                     if ex_date in action_map[symbol]:
                         raise FeedError('MultipleSameSessionActionsRequireReview')
@@ -299,7 +316,8 @@ def normalize(directory, manifest, policy, previous=None):
     snapshot = {'currency': 'USD', 'priceConvention': 'RawUnadjusted', 'capturedAt': manifest['capturedAt'], 'series': series,
                 'clockMode': manifest['clockMode']}
     evidence = {'qualification': 'ConditionalTwoProviderRawOhlcAndSingleProviderActions',
-                'issuerIssues': issues, 'calendarProvider': 'Alpaca', 'primary': 'TwelveData adjust=none',
+                'issuerIssues': issues, 'informationalActions': informational_actions,
+                'calendarProvider': 'Alpaca', 'primary': 'TwelveData adjust=none',
                 'reference': 'Alpaca SIP adjustment=raw', 'actions': 'Alpaca all types, data_quality=all',
                 'limitations': 'No guarantee against vendor-omitted or delayed actions; unverified splits stay unsupported'}
     return calendar, snapshot, evidence

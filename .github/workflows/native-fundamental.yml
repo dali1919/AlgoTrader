@@ -1,0 +1,22 @@
+name: Native corporate increment research controls
+on:
+  push:
+  pull_request:
+jobs:
+  corporate-controls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Install independent metric dependency
+        run: python3 -m pip install -r scripts/forward-audit-requirements.txt
+      - name: Build matched native corporate adapter
+        run: dotnet build research/native-fundamental/Runner/NativeFundamental.Runner.csproj --configuration Release --warnaserror
+      - name: Test native parity and temporal preprocessing
+        run: dotnet test research/native-fundamental/Tests/NativeFundamental.Tests.csproj --configuration Release --results-directory TestResults/NativeFundamental --logger "trx;LogFileName=NativeFundamental.trx" -p:TreatWarningsAsErrors=true
+      - name: Test independent paired increment audit
+        run: python3 -m unittest discover -s scripts/tests -p test_native_fundamental.py -v
+      - name: Verify research formatting
+        run: dotnet format whitespace . --folder --include research/native-fundamental --verify-no-changes --verbosity quiet

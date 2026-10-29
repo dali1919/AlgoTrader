@@ -100,3 +100,15 @@ are enabled. See its protocol and operator README for fixed checkpoints, the
 conservative unchanged-adjustment-prefix restriction, local Windows scheduling
 and operational timestamp limitations. Registration is available now; prospective
 results require actual future issuance and label maturation.
+
+## Corporate information increment
+
+`research/native-fundamental` joins existing nine-factor native SEC corporate
+snapshots to the exact retained Short LightGbm walk-forward control. It compares
+technical-only, corporate-only, combined and an availability/age-only technical
+control with identical targets, partitions and full-panel support. A dynamic
+feature-vector adapter must reproduce the original native 50-feature model
+before challengers are accepted. Historical reconstruction, missing fields and
+source revisions remain explicit. The executed study does not establish
+consistent incremental corporate value; detailed derived evidence stays private.
+The registered prospective study remains unchanged, with no promotion or orders.

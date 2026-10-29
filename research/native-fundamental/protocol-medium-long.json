@@ -1,0 +1,133 @@
+{
+  "id": "native-medium-long-corporate-ablation-v1",
+  "purpose": "Matched corporate/technical research integration at63and252sessions; preserve the original Short study and PR63 prospective campaign",
+  "baseStudy": "PR62 registered native walk-forward source series and exact retained Medium/Long LightGbm controls",
+  "datasetId": "6773C72A08F887731D6FE4AA1B80549B471F4C173F2C90053B893B5F7FE46B8C",
+  "symbols": [
+    "ORCL",
+    "CSCO",
+    "COP",
+    "SLB",
+    "MRK",
+    "AMGN",
+    "CL",
+    "KMB",
+    "DE",
+    "MCD",
+    "TJX",
+    "D",
+    "ECL",
+    "SHW",
+    "VZ",
+    "T"
+  ],
+  "issuers": {
+    "CSCO": "0000858877",
+    "ORCL": "0001341439",
+    "MRK": "0000310158",
+    "AMGN": "0000318154",
+    "VZ": "0000732712",
+    "COP": "0001163165",
+    "MCD": "0000063908",
+    "DE": "0000315189",
+    "TJX": "0000109198",
+    "T": "0000732717",
+    "SHW": "0000089800",
+    "ECL": "0000031462",
+    "SLB": "0000087347",
+    "CL": "0000021665",
+    "D": "0000715957",
+    "KMB": "0000055785"
+  },
+  "sourceManifestSha256": "7a424605261a0ad1721fa72c6adfd7ed46aa9faed7f8019882510624cfbb1679",
+  "sourceAvailability": "SEC companyfacts10-K/10-Q and amendments; existing parser alias/debt rules unchanged; only filed-date next-New-York-midnight facts strictly before each decision. HistoricalReconstruction only: present-day captures and revised corpus are not historically observed data. No data from after decision allowed in feature values.",
+  "sourceQualification": "All16captured and parsed by existing native fundamental source/parser/builder before fitting. Missing or stale fields stay missing; no assets/dates are removed. Existing Revenue mapping excludes including-assessed-tax-only tags: TJX has missing current corporate features. No alias or feature selection is changed after model scoring.",
+  "fundamentalFeatures": [
+    "RevenueYoY",
+    "OperatingMargin",
+    "CfoToAssets",
+    "DebtToAssets",
+    "Accruals",
+    "MarginChangeYoY",
+    "NetMargin",
+    "NetIncomeYoY",
+    "AssetsGrowthYoY"
+  ],
+  "maximumFeatureAgeDays": 180,
+  "debtComponents": [
+    "DebtCurrent",
+    "DebtNoncurrent",
+    "ShortTermBorrowings"
+  ],
+  "variants": [
+    "Technical",
+    "TechnicalAvailability",
+    "Corporate",
+    "Combined"
+  ],
+  "featureContract": {
+    "Technical": "Exact50native technical factors; retained native default Medium/Long LightGbm control for the matching horizon",
+    "TechnicalAvailability": "50technical +9fundamental observed flags +9ages capped365days/365",
+    "Corporate": "9corporate values +9observed flags +9ages",
+    "Combined": "50technical +same27corporate channels"
+  },
+  "preprocessing": "Corporate-only numeric preprocessing fitted on each training partition, never calibration or test: median imputation and empirical1st/99th percentile winsorization; completely missing training columns use0andremain explicitly diagnosed. Technical factors unchanged. No feature drops, no eligibility filtering, exact all16paired support.",
+  "evaluationStart": "2025-01-01T00:00:00Z",
+  "evaluationCutoff": "2026-10-29T00:00:00Z",
+  "refitMonths": 3,
+  "calibrationYears": 2,
+  "target": "Unchanged native Medium63andLong252session absolute net returns, next-session open to horizon-session close net20bps; exact default horizon-specific five-class boundaries",
+  "modelRecipe": "Native LightGbm defaults:80iterations,7leaves,min10examples/leaf,learningRate.05,threads1,seed1919; independent native-equivalent temperature fit[0,10],80search iterations,floor1e-15. Fixed architecture/hyperparameters; no feature/horizon/model/weight tuning. A dynamic-vector research adapter must reproduce the native50feature control before any challenger is accepted. Each new model binds its explicit TargetId and HorizonSessions; cross-horizon replay/inference is refused.",
+  "chronology": "Same expanding quarterly partitions as PR62: fitting label ends strictly before calibration; calibration ends strictly before test; test labels mature by fixed cutoff. No refit on calibration. Full membership hashes and model/feature identities retained.",
+  "primaryComparisons": [
+    "Medium: Combined vs Technical",
+    "Medium: Combined vs TechnicalAvailability",
+    "Long: Combined vs Technical",
+    "Long: Combined vs TechnicalAvailability"
+  ],
+  "secondaryDiagnostics": "Corporate vs Technical and all variants vs original frequency/momentum references are descriptive only; no additional inferential claims",
+  "metrics": [
+    "date-equal multiclass logloss",
+    "sum-over5classes Brier",
+    "fixed10bin calibration",
+    "quarterly/per-asset stability",
+    "per-feature and per-issuer coverage"
+  ],
+  "uncertainty": {
+    "method": "Paired circular moving-block bootstrap on complete dates preserving16asset pairing",
+    "blockSessions": "63forMedium,252forLong",
+    "draws": 5000,
+    "seed": 1919,
+    "familyComparisons": 4,
+    "familyAlpha": 0.05,
+    "minimumBlockEquivalents": 4
+  },
+  "incrementalGate": "Per horizon: full matched mature support, positive adjusted lower logloss gain against BOTH controls, nonnegative Brier gain against BOTH, positive gain against BOTH in>=75%ofevaluable quarters. Use four-comparison Bonferroni alpha. No inferential interval or pass when dates<4*horizonSessions; explicitly InsufficientIndependentHistory, irrespective of point scores.",
+  "decisionLimit": "Reused history, fixed surviving panel, revised price/SEC corpora; PredictiveValidation remains NotEstablished irrespective of gate. No production/promotion/order changes, no alteration of PR63 prospective model/protocol/ledger. No repeated optimization after inspecting results.",
+  "horizons": [
+    {
+      "name": "Medium",
+      "horizonSessions": 63,
+      "boundaries": [
+        -0.15,
+        -0.05,
+        0.05,
+        0.15
+      ],
+      "blockSessions": 63
+    },
+    {
+      "name": "Long",
+      "horizonSessions": 252,
+      "boundaries": [
+        -0.3,
+        -0.1,
+        0.1,
+        0.3
+      ],
+      "blockSessions": 252
+    }
+  ],
+  "maturityPolicy": "Evaluate only target ends<=2026-10-29T00:00Z and actual retained bars; retain NoMatureLabels cells and do not fit or invent a model for them. Medium expected394dates/7evaluablequarters; Long205dates/4quarters. The Long sample is below1008dates required by the registered interval rule.",
+  "compatibility": "Legacy Short protocol, identifiers, metrics,20dateblock/two-comparison family and outputs remain unchanged; no new Short refit or prospective changes in this task."
+}

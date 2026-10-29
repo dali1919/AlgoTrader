@@ -1,0 +1,23 @@
+..EE......
+======================================================================
+ERROR: test_failure_detail_network_error_excludes_message (test_native_technical_qualification.NativeQualificationTests.test_failure_detail_network_error_excludes_message)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/6148613a8d16/AlgoTrader/scripts/tests/test_native_technical_qualification.py", line 85, in test_failure_detail_network_error_excludes_message
+    detail = Q.failure_detail(OSError('private-value'))
+             ^^^^^^^^^^^^^^^^
+AttributeError: module 'native_qualification' has no attribute 'failure_detail'
+
+======================================================================
+ERROR: test_failure_detail_provider_status_excludes_credential_url (test_native_technical_qualification.NativeQualificationTests.test_failure_detail_provider_status_excludes_credential_url)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/6148613a8d16/AlgoTrader/scripts/tests/test_native_technical_qualification.py", line 80, in test_failure_detail_provider_status_excludes_credential_url
+    detail = Q.failure_detail(error)
+             ^^^^^^^^^^^^^^^^
+AttributeError: module 'native_qualification' has no attribute 'failure_detail'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+FAILED (errors=2)

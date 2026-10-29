@@ -1,0 +1,420 @@
+[
+  {
+    "algorithm": 0,
+    "httpReadResponseSha256": "bc1994f43b6bd34298335781464cf2ea3aaca5bbd8d7c33e95bcd05f1e362bb3",
+    "artifact": {
+      "id": "2183BA507836B393060AE5076D934BDD5B569A03FB7DE2C57044DB552656DEFF",
+      "engineId": "technical-native-v1",
+      "targetId": "840E7662150847E8E2C70560ABCC49AA0CDB4ADD7617680422E7AD8C0398078B",
+      "schemaId": "technical-unweighted-50-v2",
+      "knowledgeThrough": "2025-12-31T23:59:59.9999999+00:00",
+      "predictiveValidation": "NotEstablished",
+      "usage": "ResearchOnly"
+    },
+    "trainingInputs": [
+      {
+        "symbol": "ORCL",
+        "count": 1714,
+        "sha256": "F4BA8B733FCCC1F8615E6A597212716C1A4CE23D10303AECF7FD8AFB87715CA0",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:44:47.969205+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "CSCO",
+        "count": 1714,
+        "sha256": "EF17D540601560C90491619324A0B4AF70754E8B4E588F9BD8015688D5986602",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:44:47.969205+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "COP",
+        "count": 1714,
+        "sha256": "FC4672CB5887E85F71CCFB80AA4DF8BFC9A85B561429BE720B07D51AEFBB6396",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:44:47.969205+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "SLB",
+        "count": 1714,
+        "sha256": "70E9BB24CCB35447C81ED139BCB0913D4F672DD505AD015619FBC1F494463BC0",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:44:47.969205+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "MRK",
+        "count": 1714,
+        "sha256": "3FDE4312449591A3442BCD5FD2940C3A226C0A37703A0B0775809415D0858FAC",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:44:47.969205+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "AMGN",
+        "count": 1714,
+        "sha256": "081D8D16113ABBA6D0C14C5738FBFAA53D2F4DFD2EA6C64ADAD633DE8FAEAF64",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:44:47.969205+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "CL",
+        "count": 1714,
+        "sha256": "59C51817C01B8E21F57168EE478E9EFBE67D44B9BB318108A9CA9BAA22E15CF8",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:44:47.969205+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "KMB",
+        "count": 1714,
+        "sha256": "CFE8D0694BE073D884A45EFBC8F3E00F2DE27A6886E0C026279AF048AFF5C739",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:44:47.969205+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "MCD",
+        "count": 1714,
+        "sha256": "B63A67AC8C23A55CB1AC2E23A7CC78BEAFC9A6AAE9B85581DE2B3E30361F1F09",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:44:47.969205+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "TJX",
+        "count": 1714,
+        "sha256": "649211D8F1A4C90B9C13E847AD24A55478FD0BFAEF7F33B9E22D9D6B159138BB",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:44:47.969205+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "D",
+        "count": 1714,
+        "sha256": "39D8A99FE686006D1CD2CFA1799507D730478EBEF5CF4A27DD418A9242981F61",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:44:47.969205+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "ECL",
+        "count": 1714,
+        "sha256": "F0D2BB1175924DACA6C4F6A67F257C94BF68D33AC3CFD143E56CB7B128E2C653",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:44:47.969205+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "SHW",
+        "count": 1714,
+        "sha256": "37C9D9ACA36F382A7D2768CC37ED54B953D792902E1917A90637B6C968A67C8A",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:44:47.969205+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "VZ",
+        "count": 1714,
+        "sha256": "29E5F02B0BB8BAA2CE6DA3EE32C9CF28E4685404B95857A8B9A84D108767348D",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:44:47.969205+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "T",
+        "count": 1714,
+        "sha256": "A42DF1D034589FC12E92A8FFFCF53B78358E9BD0AED46ABEE4090048061FAB85",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:44:47.969205+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      }
+    ],
+    "models": [
+      {
+        "id": "A5885302C2D99D663407C2C66A40D3A7A5884086B15FEEBBEB768235FEB73968",
+        "datasetSha256": "60F9505A4D0C796B87788B022A3517FD20B54223F1655A9B54910AC1F5A74AA6",
+        "trainingRows": 11730,
+        "calibrationRows": 7455,
+        "trainingKnowledgeThrough": "2023-12-29T23:59:59.9999999+00:00",
+        "calibrationKnowledgeThrough": "2025-12-31T23:59:59.9999999+00:00",
+        "horizonSessions": 5
+      },
+      {
+        "id": "71B8CB33E69181840F9BA233AA7C66F297B6BFD08BBC94F7897554CCCF2FE41E",
+        "datasetSha256": "73966EA96064CC9E563AA01C0BE6FD90C72129104E0492071224B79567CE774C",
+        "trainingRows": 10860,
+        "calibrationRows": 6585,
+        "trainingKnowledgeThrough": "2023-12-29T23:59:59.9999999+00:00",
+        "calibrationKnowledgeThrough": "2025-12-31T23:59:59.9999999+00:00",
+        "horizonSessions": 63
+      },
+      {
+        "id": "04C0303EE0D8814D6AE94553F2BA60E3A8DA766EC1EBE34EF6571291CCC1B9A8",
+        "datasetSha256": "6DC55DC2B3D8EEC1371E0AD84EC4BC2E38C2563C6110B33E10E5B446D7F90783",
+        "trainingRows": 8025,
+        "calibrationRows": 3750,
+        "trainingKnowledgeThrough": "2023-12-29T23:59:59.9999999+00:00",
+        "calibrationKnowledgeThrough": "2025-12-31T23:59:59.9999999+00:00",
+        "horizonSessions": 252
+      }
+    ]
+  },
+  {
+    "algorithm": 1,
+    "httpReadResponseSha256": "1532d0d253dcfb6486cca8fbca2100b7ad80a9e572a0749022526539b3003914",
+    "artifact": {
+      "id": "18A06FCDFE8D0397A28F3399FFD1C41718E4BA16635876F206611B4F93B2D5B7",
+      "engineId": "technical-native-v1",
+      "targetId": "840E7662150847E8E2C70560ABCC49AA0CDB4ADD7617680422E7AD8C0398078B",
+      "schemaId": "technical-unweighted-50-v2",
+      "knowledgeThrough": "2025-12-31T23:59:59.9999999+00:00",
+      "predictiveValidation": "NotEstablished",
+      "usage": "ResearchOnly"
+    },
+    "trainingInputs": [
+      {
+        "symbol": "ORCL",
+        "count": 1714,
+        "sha256": "C22329A160494B9BE3A7B6D4B65B73710DCA79B7487C8AAF6B5EC56DD9CFBE75",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:45:11.3475391+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "CSCO",
+        "count": 1714,
+        "sha256": "BEE1D69A54A3B01D104586E45F19E633EE2DC48F5098DFACE49CF5961562FF58",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:45:11.3475391+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "COP",
+        "count": 1714,
+        "sha256": "B194AE591A84E8C5519D7F5A3B67202CDFE165A3974FCD557D276FCF9536DFD2",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:45:11.3475391+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "SLB",
+        "count": 1714,
+        "sha256": "82E5B61819C7A4FB935287AFC4A22506CBC3DFCCF90E2202570D0C7010DFFAF2",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:45:11.3475391+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "MRK",
+        "count": 1714,
+        "sha256": "1CB976FD250E302F76A29AB0E8F4BFBA8B2111DC38B6FA89FB42DDDAD8C9A6A5",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:45:11.3475391+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "AMGN",
+        "count": 1714,
+        "sha256": "7C8925C613EE1F4B8D5ABB88490DF2F82AD1A612061ECDF9B2EE946D31DA3711",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:45:11.3475391+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "CL",
+        "count": 1714,
+        "sha256": "65F3788791AF239D772CCF501C57ED7DD4BE07B9A65FA69AC254BCF87A5C4609",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:45:11.3475391+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "KMB",
+        "count": 1714,
+        "sha256": "50F6E48ACAD0C02AFC91E9B2E6608336D33AB28961198468800D0C84490AF9F5",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:45:11.3475391+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "MCD",
+        "count": 1714,
+        "sha256": "038E9FC14FD70646ECF1E45F96EE66F464141D95E331344CE54EB63630CD50F9",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:45:11.3475391+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "TJX",
+        "count": 1714,
+        "sha256": "DC31D53CF45D3C15EC2D324CA131D9C854EE2634B0C783BC1DA95532BEB43D83",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:45:11.3475391+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "D",
+        "count": 1714,
+        "sha256": "D3A439AB0C83B614F77C3BEBE6B9DCA5284948FAF8229BD8E7B81724391DD5D4",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:45:11.3475391+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "ECL",
+        "count": 1714,
+        "sha256": "65BA57B2A30240CF90E4B58983E25420FF0D54FC10C5AD7EC6663A2B0D49E28C",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:45:11.3475391+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "SHW",
+        "count": 1714,
+        "sha256": "2B62E1A62666D63B2F807B6526B8FAE00CC1DAA0548AAE4B1E1C2BF310051DFC",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:45:11.3475391+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "VZ",
+        "count": 1714,
+        "sha256": "558A41628E77025867E9AC5303DDCD743D923C6D54E45AE058CF0228807D08CA",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:45:11.3475391+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      },
+      {
+        "symbol": "T",
+        "count": 1714,
+        "sha256": "C2F4E0F0FCAFBAECA087BE216FBF7796591DCFF5AF366D9D293B84E42AF56FE5",
+        "calendarVersionIds": [
+          "native-e2e-alpaca-calendar-20261028"
+        ],
+        "decisionAt": "2026-10-28T00:00:00+00:00",
+        "knownThrough": "2026-10-29T11:45:11.3475391+00:00",
+        "closeConvention": "ExchangeEndOfDay"
+      }
+    ],
+    "models": [
+      {
+        "id": "44C6AC82FA2220181A10776A32F54BA0DFB086DD6A3D18EE345BEE85FEA7C39F",
+        "datasetSha256": "24A7EBE02BB36615684D7B8E021A7B5A0969F7BA2253A00201A41B0250AE6103",
+        "trainingRows": 11730,
+        "calibrationRows": 7455,
+        "trainingKnowledgeThrough": "2023-12-29T23:59:59.9999999+00:00",
+        "calibrationKnowledgeThrough": "2025-12-31T23:59:59.9999999+00:00",
+        "horizonSessions": 5
+      },
+      {
+        "id": "6CE6ABD56AFE92D8A57F08A6F9889D35366F882083BA95B623FC7A7E87955241",
+        "datasetSha256": "2EF225D8AEAACAB2BCD225F1A52F215C9AA460C9AF16B4C1AA3232A70E629027",
+        "trainingRows": 10860,
+        "calibrationRows": 6585,
+        "trainingKnowledgeThrough": "2023-12-29T23:59:59.9999999+00:00",
+        "calibrationKnowledgeThrough": "2025-12-31T23:59:59.9999999+00:00",
+        "horizonSessions": 63
+      },
+      {
+        "id": "6FBFD710DF730B2D780FDE58B1580ED7EB371C87CF37D1E691247B3888469311",
+        "datasetSha256": "4FED91BC36ABCA2BBD1BEA26C3AE6937BE6B069534A59B6BD2C8C20AF26E1770",
+        "trainingRows": 8025,
+        "calibrationRows": 3750,
+        "trainingKnowledgeThrough": "2023-12-29T23:59:59.9999999+00:00",
+        "calibrationKnowledgeThrough": "2025-12-31T23:59:59.9999999+00:00",
+        "horizonSessions": 252
+      }
+    ]
+  }
+]

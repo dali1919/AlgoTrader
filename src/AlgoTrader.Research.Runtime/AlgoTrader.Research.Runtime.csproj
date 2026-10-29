@@ -21,5 +21,7 @@
         <ProjectReference Include="../AlgoTrader.Hosting.Contracts/AlgoTrader.Hosting.Contracts.csproj" />
         <FrameworkReference Include="Microsoft.AspNetCore.App" />
     </ItemGroup>
-    <ItemGroup />
+    <ItemGroup>
+        <ProjectReference Include="../AlgoTrader.Technical.ML/AlgoTrader.Technical.ML.csproj" />
+    </ItemGroup>
 </Project>

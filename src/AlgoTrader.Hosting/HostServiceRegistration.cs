@@ -89,7 +89,20 @@ internal static class HostServiceRegistration
         RegisterFeatureStores(builder, settings, legacyConnection);
         RegisterStrategyServices(builder);
         RegisterAggregation(builder, directory, legacyConnection, settings.DatabasePath, databases);
+        RegisterNativeTechnical(builder, industrialConnection);
         return Task.CompletedTask;
+    }
+
+    private static void RegisterNativeTechnical(WebApplicationBuilder builder, string connectionString)
+    {
+        AlgoTrader.Technical.ML.TechnicalMlServices.AddTechnicalMachineLearning(builder.Services);
+        builder.Services.TryAddSingleton<TimeProvider>(TimeProvider.System);
+        builder.Services.AddSingleton<NativeTechnicalInputReader>();
+        builder.Services.AddSingleton<NativeTechnicalPipeline>();
+        builder.Services.AddSingleton<AlgoTrader.MachineLearning.IMlResearchStore>(
+            new AlgoTrader.Persistence.MachineLearning.Sqlite.SqliteMlResearchStore(connectionString, NativeTechnicalPipeline.EngineId));
+        builder.Services.AddSingleton<AlgoTrader.MachineLearning.IMlInferenceStore>(
+            new AlgoTrader.Persistence.MachineLearning.Sqlite.SqliteMlInferenceStore(connectionString, NativeTechnicalPipeline.EngineId));
     }
 
     private static void RegisterAggregation(WebApplicationBuilder builder, string directory, string legacyConnection,

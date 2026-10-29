@@ -1,0 +1,47 @@
+{
+  "latestObservationBySymbol": {
+    "ORCL": "2026-10-27T23:59:59.9999999+00:00",
+    "CSCO": "2026-10-27T23:59:59.9999999+00:00",
+    "COP": "2026-10-27T23:59:59.9999999+00:00",
+    "SLB": "2026-10-27T23:59:59.9999999+00:00",
+    "MRK": "2026-10-27T23:59:59.9999999+00:00",
+    "AMGN": "2026-10-27T23:59:59.9999999+00:00",
+    "CL": "2026-10-27T23:59:59.9999999+00:00",
+    "KMB": "2026-10-27T23:59:59.9999999+00:00",
+    "DE": "2026-10-27T23:59:59.9999999+00:00",
+    "MCD": "2026-10-27T23:59:59.9999999+00:00",
+    "TJX": "2026-10-27T23:59:59.9999999+00:00",
+    "D": "2026-10-27T23:59:59.9999999+00:00",
+    "ECL": "2026-10-27T23:59:59.9999999+00:00",
+    "SHW": "2026-10-27T23:59:59.9999999+00:00",
+    "VZ": "2026-10-27T23:59:59.9999999+00:00",
+    "T": "2026-10-27T23:59:59.9999999+00:00"
+  },
+  "calendarSources": [
+    {
+      "VersionId": "alpaca-calendar-693d3092742ec5a300c3e28db66ab752ba28b815de5db1ade971bfd710d3e97c",
+      "Publisher": "Alpaca",
+      "Url": "https://paper-api.alpaca.markets/v2/calendar",
+      "PublishedAtUtc": "2026-10-28T17:09:35.315207+00:00",
+      "CapturedAtUtc": "2026-10-28T17:09:35.315207+00:00",
+      "ContentSha256": "693d3092742ec5a300c3e28db66ab752ba28b815de5db1ade971bfd710d3e97c",
+      "From": "2020-01-01",
+      "To": "2028-12-31"
+    }
+  ],
+  "DEProviderCloseConventions": [
+    {
+      "provider": "TwelveData",
+      "closeConvention": "ExchangeEndOfDay",
+      "observations": 1713
+    },
+    {
+      "provider": "Alpaca",
+      "closeConvention": "ConsolidatedDaily",
+      "observations": 853
+    }
+  ],
+  "missingCompletedSession": "2026-10-28",
+  "decisionClock": "Actual 2026-10-29 clock; no clock or source timestamp rewriting",
+  "inputArchiveSha256": "2c4d24e594db0789b48f326c82a4fbe4e1ef11cac8bf7ec9cd5cebb403759c58"
+}

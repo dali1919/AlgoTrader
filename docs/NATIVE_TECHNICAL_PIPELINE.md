@@ -87,3 +87,16 @@ The default mixed-provider profile remains subject to the uniform-close guard. E
 ## Predictive development evaluation
 
 The separately registered [native walk-forward study](../research/native-walk-forward/README.md) reuses frozen qualified native inputs, refits both classifiers quarterly and independently audits purged/mature partitions and probability scores. Its short-horizon LightGbm result passes an exploratory development criterion; medium-horizon incremental value is not established and long-horizon history is insufficient for the registered uncertainty procedure. Reused history, fixed-universe bias and reconstructed availability prevent a confirmatory claim. No model promotion follows.
+
+## Prospective Short LightGbm replication
+
+After the exploratory walk-forward study, `research/native-prospective` registers
+one fixed default Short LightGbm candidate and a future126-date campaign. It uses
+the existing native training, StrictObservedAsOf prediction and immutable SQL
+readback APIs. A separate append-only SQLite ledger checks timely complete16-asset
+panels, exact native model/features/probabilities, post-commit receipts and mature
+five-session outcomes. Missing/late dates remain explicit; no promotion or orders
+are enabled. See its protocol and operator README for fixed checkpoints, the
+conservative unchanged-adjustment-prefix restriction, local Windows scheduling
+and operational timestamp limitations. Registration is available now; prospective
+results require actual future issuance and label maturation.

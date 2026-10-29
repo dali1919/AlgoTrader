@@ -1,0 +1,30 @@
+name: Native prospective research controls
+on:
+  push:
+  pull_request:
+jobs:
+  prospective-controls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Install independent metric dependency
+        run: python3 -m pip install -r scripts/forward-audit-requirements.txt
+      - name: Build prospective adapter
+        run: dotnet build research/native-prospective/Runner/NativeProspective.Runner.csproj --configuration Release --warnaserror
+      - name: Test native prospective and SQLite boundaries
+        run: dotnet test research/native-prospective/Tests/NativeProspective.Tests.csproj --configuration Release --results-directory TestResults/NativeProspective --logger "trx;LogFileName=NativeProspective.trx" -p:TreatWarningsAsErrors=true
+      - name: Test fixed-checkpoint independent analysis
+        run: python3 -m unittest discover -s scripts/tests -p test_native_prospective.py -v
+      - name: Verify research formatting
+        run: dotnet format whitespace . --folder --include research/native-prospective --verify-no-changes --verbosity quiet
+      - name: Parse Windows operating scripts
+        shell: pwsh
+        run: |
+          Get-ChildItem research/native-prospective/*.ps1 | ForEach-Object {
+            $parseErrors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$parseErrors) | Out-Null
+            if ($parseErrors) { throw ($parseErrors | Out-String) }
+          }

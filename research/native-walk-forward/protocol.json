@@ -1,0 +1,38 @@
+{
+  "id": "native-quarterly-walk-forward-v1",
+  "purpose": "Retrospective development evaluation, never confirmatory or a promotion gate",
+  "source": "Frozen native inputs from the qualified 2026-10-29 Alpaca SIP installation; no new vendor download",
+  "sourceTemporalMode": "HistoricalReconstruction",
+  "universeLimitation": "Fixed present-day research panel; reused history and survivorship/availability bias remain",
+  "symbols": ["ORCL","CSCO","COP","SLB","MRK","AMGN","CL","KMB","DE","MCD","TJX","D","ECL","SHW","VZ","T"],
+  "priceConvention": "SplitAdjustedOHLCNoDividends",
+  "closeConvention": "ConsolidatedDaily",
+  "evaluationStart": "2025-01-01T00:00:00Z",
+  "evaluationCutoff": "2026-10-29T00:00:00Z",
+  "refitMonths": 3,
+  "calibrationYears": 2,
+  "algorithms": ["LogisticRegression","LightGbm"],
+  "horizons": [
+    {"name":"Short","horizonSessions":5,"boundaries":[-0.03,-0.01,0.01,0.03],"blockSessions":20},
+    {"name":"Medium","horizonSessions":63,"boundaries":[-0.15,-0.05,0.05,0.15],"blockSessions":63},
+    {"name":"Long","horizonSessions":252,"boundaries":[-0.30,-0.10,0.10,0.30],"blockSessions":252}
+  ],
+  "nativeSettings": "Unchanged TechnicalTrendProtocol defaults: 50 features, five classes, seed 1919, minimum class support 10, cost 20 bps, existing independent temperature calibration and default trainer options",
+  "purging": "Train labels strictly before calibration start; calibration labels strictly before test start; test decision before quarter end; evaluate labels only when mature by the fixed cutoff",
+  "frequencyReference": "Native per-asset fit class frequencies, global fit frequency fallback; probability floor 1e-15 for log-loss",
+  "momentumReference": "Global fit-only class frequencies conditioned on return60 feature buckets <=-0.02, (-0.02,0.02), >=0.02, with Laplace alpha=1 per class; no test labels or calibration labels used",
+  "momentumBoundaryRule": "Lower bucket includes -0.02; upper bucket includes +0.02",
+  "metrics": ["multiclass log-loss","sum-over-five-classes Brier score","fixed 10-bin one-vs-rest calibration","quarterly stability","per-asset diagnostics"],
+  "weighting": "Equal weight per decision date, equal weight per configured asset within each date; missing support invalidates a comparison rather than silently removing assets",
+  "uncertainty": {
+    "method": "Paired circular moving-block bootstrap of complete decision dates; retain cross-asset pairing",
+    "draws": 5000,
+    "seed": 1919,
+    "familyComparisons": 12,
+    "familyAlpha": 0.05,
+    "minimumBlockEquivalents": 4,
+    "insufficientHistory": "Do not issue an inferential interval when dates < 4*blockSessions"
+  },
+  "developmentGate": "Positive Bonferroni-adjusted lower bound for reference-minus-model log-loss against BOTH references, nonnegative Brier improvement against BOTH, positive log-loss improvement against BOTH in >=75% of evaluable quarters, complete mature support; otherwise fail or insufficient evidence",
+  "decisionLimit": "Even a development gate pass remains PredictiveValidation=NotEstablished. No algorithm, sign, threshold, horizon, asset, hyperparameter or calibration variant is selected after scoring. Unsupported cells and unmatured cells remain explicit."
+}

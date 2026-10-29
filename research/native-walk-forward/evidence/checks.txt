@@ -1,0 +1,14 @@
+Research code verification, 2026-10-29
+
+TDD red: the new NUnit boundary suite initially failed to compile because the reference/metric namespace did not exist.
+Green: the reference, scoring and native temporal split cases passed after implementation.
+Additional NUnit acceptance checks record unmatured/unsupported cells without manufacturing a model and verify that perturbing future bars preserves every earlier feature frame/hash.
+Final NUnit result: 11/11 passed through the local NUnitLite launcher against the built NUnit assembly.
+
+Python red: missing analysis module; later missing model-binding and native-metric-audit checks.
+Green: 13/13 cases pass, including probability normalization, Brier convention, blocked-history refusal, seeded reproducibility, complete cross-section pairing, model/metric mismatch refusal and exact registered seed propagation.
+
+Seed conformance red: preliminary interval metadata did not match the registered seed because the postprocessor applied an offset.
+Green: all final estimated intervals use seed 1919. Native fits, forecast rows and point scores were unchanged; no model was refitted in response to test results.
+
+Release adapter/test builds passed with TreatWarningsAsErrors=true. New research C# whitespace verification passed. Standard solution/coverage checks are CI responsibilities on the final exact head. Production code, dependencies and both blocking 80% coverage thresholds are unchanged.

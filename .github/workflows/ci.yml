@@ -23,6 +23,10 @@ jobs:
         run: python3 scripts/configure-lot2-providers.py --output TestResults/Lot2Providers
       - name: Install independent forecast audit dependency
         run: python3 -m pip install -r scripts/forward-audit-requirements.txt
+      - name: Build native walk-forward research adapter
+        run: dotnet build research/native-walk-forward/Runner/NativeWalkForward.Runner.csproj --configuration Release --warnaserror
+      - name: Test native walk-forward study boundaries
+        run: dotnet test research/native-walk-forward/Tests/NativeWalkForward.Tests.csproj --configuration Release --results-directory TestResults/NativeWalkForward --logger "trx;LogFileName=NativeWalkForward.trx" -p:TreatWarningsAsErrors=true
       - name: Verify Python controls and independent forecast diagnostics
         run: python3 -m unittest discover -s scripts/tests -v
       - name: Verify certification requirement traceability
@@ -111,4 +115,5 @@ jobs:
             TestResults/**/*.trx
           if-no-files-found: error
           retention-days: 14
+
 

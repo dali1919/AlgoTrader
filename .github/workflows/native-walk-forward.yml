@@ -1,0 +1,22 @@
+name: Native walk-forward research controls
+on:
+  push:
+  pull_request:
+jobs:
+  research-controls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Install independent audit dependency
+        run: python3 -m pip install -r scripts/forward-audit-requirements.txt
+      - name: Build native walk-forward adapter
+        run: dotnet build research/native-walk-forward/Runner/NativeWalkForward.Runner.csproj --configuration Release --warnaserror
+      - name: Run native study boundary tests
+        run: dotnet test research/native-walk-forward/Tests/NativeWalkForward.Tests.csproj --configuration Release --results-directory TestResults/NativeWalkForward --logger "trx;LogFileName=NativeWalkForward.trx" -p:TreatWarningsAsErrors=true
+      - name: Verify independent audit controls
+        run: python3 -m unittest discover -s scripts/tests -p test_native_walk_forward.py -v
+      - name: Verify research formatting
+        run: dotnet format whitespace . --folder --include research/native-walk-forward --verify-no-changes --verbosity quiet

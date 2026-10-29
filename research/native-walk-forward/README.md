@@ -45,7 +45,7 @@ The C# study reopens every issued model and checks its identity and knowledge bo
 
 ## Verification and scope
 
-The added research projects are outside the production solution. They reuse existing production projects without changing them. CI explicitly builds the adapter, runs its NUnit boundary suite and discovers the Python controls. The existing solution builds/tests and both blocking production coverage gates remain unchanged; no denominator or assertion is narrowed.
+The added research projects are outside the production solution. They reuse existing production projects without changing them. A dedicated CI workflow explicitly builds the adapter, runs its NUnit boundary suite and discovers the Python controls. The existing certification-bound main workflow is byte-identical to the parent; adding checks there initially invalidated its retained fingerprint, so the additional checks were moved without modifying that guard. The existing solution builds/tests and both blocking production coverage gates remain unchanged; no denominator or assertion is narrowed.
 
 Local checks passed: warning-as-error Release adapter/tests builds, eleven NUnit research cases, thirteen Python controls, formatting, the complete fixed study, native metric replay and independent audit. TDD evidence includes the missing helper compile failure, model/metric binding failures before their checks existed and a bootstrap-seed conformance failure. The preliminary postprocessor used an offset seed; it was corrected to the exact registered seed before the final report, without refitting or changing any forecasts or point scores. Only the registered-seed intervals and decisions are retained as final results.
 

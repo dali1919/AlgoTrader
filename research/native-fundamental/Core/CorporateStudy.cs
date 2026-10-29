@@ -10,7 +10,7 @@ namespace NativeFundamental;
 
 public static class CorporateStudy
 {
-    public static async Task RunAsync(string protocolPath, string baselineRoot, string sourceRoot, string output, string registrationCommit)
+    public static async Task RunAsync(string protocolPath, string baselineRoot, string sourceRoot, string output, string registrationCommit, string? horizonName = null)
     {
         if (Directory.Exists(output) || registrationCommit.Length != 40 || !registrationCommit.All(Uri.IsHexDigit))
         {
@@ -26,8 +26,8 @@ public static class CorporateStudy
         var datasetId = specification.GetProperty("datasetId").GetString()!;
         var start = specification.GetProperty("evaluationStart").GetDateTimeOffset();
         var cutoff = specification.GetProperty("evaluationCutoff").GetDateTimeOffset();
-        if (specification.GetProperty("id").GetString() != "native-short-corporate-ablation-v1"
-            || !Convert.ToHexString(SHA256.HashData(sourceManifest)).Equals(specification.GetProperty("sourceManifestSha256").GetString(), StringComparison.OrdinalIgnoreCase)
+        var protocol = CorporateHorizon.Resolve(specification, horizonName);
+        if (!Convert.ToHexString(SHA256.HashData(sourceManifest)).Equals(specification.GetProperty("sourceManifestSha256").GetString(), StringComparison.OrdinalIgnoreCase)
             || start != DateTimeOffset.Parse("2025-01-01T00:00:00Z") || cutoff != DateTimeOffset.Parse("2026-10-29T00:00:00Z")
             || series.Length != 16 || !series.Select(item => item.Symbol).Order().SequenceEqual(symbols.Order())
             || series.Any(item => item.Currency != "USD" || item.PriceConvention != "SplitAdjustedOHLCNoDividends" || item.Bars.Any(bar => bar.AvailableAt > cutoff)))
@@ -45,10 +45,10 @@ public static class CorporateStudy
             protocolCommit = registrationCommit, protocolSha256 = Convert.ToHexString(SHA256.HashData(protocolBytes)),
             sourceManifestSha256 = Convert.ToHexString(SHA256.HashData(sourceManifest)),
             sourceSeriesSha256 = Convert.ToHexString(SHA256.HashData(sourceSeriesBytes)), datasetId,
+            horizon = protocol.Name, horizonSessions = protocol.HorizonSessions, targetId = protocol.TargetId,
             startedAt = DateTimeOffset.UtcNow, temporalMode = "HistoricalReconstruction", predictiveValidation = "NotEstablished"
         });
         await File.WriteAllBytesAsync(Path.Combine(output, "protocol.json"), protocolBytes);
-        var protocol = new TechnicalTrendProtocol("Short", 5, [-.03, -.01, .01, .03]);
         var rows = series.SelectMany(item => TechnicalMlDataset.Build(item, protocol.ReturnProtocol)).ToArray();
         var snapshots = new Dictionary<(string Symbol, DateTimeOffset AsOf), FundamentalFeatureSnapshot>();
         var manifest = JsonDocument.Parse(sourceManifest).RootElement.EnumerateArray().ToArray();
@@ -96,7 +96,13 @@ public static class CorporateStudy
             var calibrationStart = testStart.AddYears(-2);
             var split = TechnicalMlSplit.Create(rows, calibrationStart, testStart, testEnd, cutoff);
             var fold = testStart.ToString("yyyyMMdd");
-            var native = ResearchJson.Decode<TechnicalTrendModel>(await File.ReadAllTextAsync(Path.Combine(baselineRoot, $"Short-{fold}-LightGbm.model.json")));
+            if (CorporateHorizon.Status(split) == "NoMatureLabels")
+            {
+                folds.Add(new { fold, status = "NoMatureLabels", testStart, testEnd, horizon = protocol.Name, testRows = 0 });
+                Console.WriteLine(protocol.Name + "/" + fold + " NoMatureLabels; no model fitted");
+                continue;
+            }
+            var native = ResearchJson.Decode<TechnicalTrendModel>(await File.ReadAllTextAsync(Path.Combine(baselineRoot, $"{protocol.Name}-{fold}-LightGbm.model.json")));
             var expectedDataset = MlContentIdentity.Compute(new { datasetVersion = datasetId, protocol = protocol.Freeze(), split.Train, split.Calibration });
             if (native.Id != TechnicalTrendModel.ComputeId(native) || native.Algorithm != TechnicalMlAlgorithm.LightGbm
                 || native.DatasetSha256 != expectedDataset || native.TrainingKnowledgeThrough >= calibrationStart || native.CalibrationKnowledgeThrough >= testStart)
@@ -137,10 +143,10 @@ public static class CorporateStudy
                 var training = Convert(split.Train, variant);
                 var calibration = Convert(split.Calibration, variant);
                 var test = Convert(split.Test, variant);
-                var model = LightGbmAdapter.Train(training, calibration, calibrationStart, testStart, variant, Names(variant));
+                var model = LightGbmAdapter.Train(training, calibration, calibrationStart, testStart, variant, Names(variant), horizonName is null ? null : protocol);
                 await SaveAsync(fold + "-" + variant + ".model.json", model);
                 model = ResearchJson.Decode<AugmentedModel>(await File.ReadAllTextAsync(Path.Combine(output, fold + "-" + variant + ".model.json")));
-                forecasts[variant] = LightGbmAdapter.Predict(model, test);
+                forecasts[variant] = LightGbmAdapter.Predict(model, test, model.TargetId is null ? null : protocol);
                 modelIds[variant] = model.Id;
                 if (variant == "Technical")
                 {
@@ -163,7 +169,8 @@ public static class CorporateStudy
             }
             folds.Add(new
             {
-                fold, calibrationStart, testStart, testEnd, nativeModelId = native.Id, modelIds,
+                fold, status = "Evaluated", horizon = protocol.Name, horizonSessions = protocol.HorizonSessions, targetId = protocol.TargetId,
+                calibrationStart, testStart, testEnd, nativeModelId = native.Id, modelIds,
                 trainRows = split.Train.Length, calibrationRows = split.Calibration.Length, testRows = split.Test.Length,
                 trainingMembershipSha256 = MlContentIdentity.Compute(split.Train), calibrationMembershipSha256 = MlContentIdentity.Compute(split.Calibration),
                 testMembershipSha256 = MlContentIdentity.Compute(split.Test), nativeProbabilityParity = "Passed1e-12"

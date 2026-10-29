@@ -20,7 +20,9 @@ public static class StudyReplay
         }
         var series = JsonSerializer.Deserialize<TechnicalMlSeries[]>(sourceBytes, ResearchJson.Options)
             ?? throw new InvalidDataException("Missing native price series.");
-        var protocol = new TechnicalTrendProtocol("Short", 5, [-.03, -.01, .01, .03]);
+        var specification = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(root, "protocol.json"))).RootElement;
+        var horizon = registration.TryGetProperty("horizon", out var declared) ? declared.GetString() : null;
+        var protocol = CorporateHorizon.Resolve(specification, horizon);
         var rows = series.SelectMany(item => TechnicalMlDataset.Build(item, protocol.ReturnProtocol)).ToArray();
         var snapshots = new Dictionary<(string Symbol, DateTimeOffset AsOf), (string OriginalId, FundamentalFeatureSnapshot Compact)>();
         await using (var source = File.OpenRead(Path.Combine(root, "feature-snapshots.json")))
@@ -50,13 +52,17 @@ public static class StudyReplay
             var end = testStart.AddMonths(3) > cutoff ? cutoff : testStart.AddMonths(3);
             var split = TechnicalMlSplit.Create(rows, testStart.AddYears(-2), testStart, end, cutoff);
             var fold = testStart.ToString("yyyyMMdd");
+            if (CorporateHorizon.Status(split) == "NoMatureLabels")
+            {
+                continue;
+            }
             var transform = ResearchJson.Decode<CorporateTransform>(await File.ReadAllTextAsync(Path.Combine(root, fold + "-preprocessor.json")));
             var refitted = CorporateTransform.Fit(split.Train.Select(row => snapshots[(row.Symbol, row.AsOf)].Compact).ToArray());
             if (MlContentIdentity.Compute(transform) != MlContentIdentity.Compute(refitted))
             {
                 throw new InvalidDataException("Preprocessing no longer matches training-only empirical statistics.");
             }
-            var native = ResearchJson.Decode<TechnicalTrendModel>(await File.ReadAllTextAsync(Path.Combine(baseline, $"Short-{fold}-LightGbm.model.json")));
+            var native = ResearchJson.Decode<TechnicalTrendModel>(await File.ReadAllTextAsync(Path.Combine(baseline, $"{protocol.Name}-{fold}-LightGbm.model.json")));
             foreach (var row in split.Test)
             {
                 var observation = lookup[(row.Symbol, row.AsOf)];
@@ -88,8 +94,12 @@ public static class StudyReplay
                 {
                     throw new InvalidDataException("Frozen model training/calibration memberships differ from replay.");
                 }
+                if (protocol.Name != "Short" && (model.TargetId != protocol.TargetId || model.HorizonSessions != protocol.HorizonSessions))
+                {
+                    throw new InvalidDataException("Replayed model belongs to another horizon or return target.");
+                }
                 var test = Convert(split.Test);
-                var actual = LightGbmAdapter.Predict(model, test);
+                var actual = LightGbmAdapter.Predict(model, test, model.TargetId is null ? null : protocol);
                 if (!replayed.ContainsKey(variant))
                 {
                     replayed.Add(variant, []);
@@ -120,7 +130,8 @@ public static class StudyReplay
         }
         var result = new
         {
-            status = "Verified", verifiedObservationsPerVariant = verified, predictions = verified * 4,
+            status = "Verified", horizon = protocol.Name, targetId = protocol.TargetId, horizonSessions = protocol.HorizonSessions,
+            verifiedObservationsPerVariant = verified, predictions = verified * 4,
             maximumProbabilityError = maximumError, preprocessing = "TrainingOnlyReplayPassed", provenance = "AllSnapshotIdentitiesValidated",
             metrics = replayed.ToDictionary(pair => pair.Key, pair => new
             {

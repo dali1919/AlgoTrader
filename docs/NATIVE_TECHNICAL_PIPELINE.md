@@ -112,3 +112,12 @@ before challengers are accepted. Historical reconstruction, missing fields and
 source revisions remain explicit. The executed study does not establish
 consistent incremental corporate value; detailed derived evidence stays private.
 The registered prospective study remains unchanged, with no promotion or orders.
+
+The same research combination now supports native Medium (63-session) and Long
+(252-session) targets through a separately preregistered protocol. Artifacts bind
+their return target and horizon; cross-horizon prediction/replay is refused.
+Mature-only comparisons preserve explicit NoMatureLabels quarters and use
+horizon-length paired date blocks. Medium's favorable point comparison does not
+establish the incremental gate; Long's mature history is insufficient for an
+inferential claim. These research candidates do not change production model
+selection or the registered prospective Short campaign.

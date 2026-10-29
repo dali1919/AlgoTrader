@@ -117,3 +117,59 @@ ratios or all 50 technical features.
 Original outputs cannot be overwritten. `--verify` creates a new
 `verification.json`; Python requires a new report path. No action writes to
 native production/prospective databases.
+
+## Medium and Long combination
+
+The extension uses the separate `protocol-medium-long.json`, preregistered in
+commit `e6fe3035148710865a22286065028b365e7eb77b`. The Short protocol and its
+results stay unchanged. Use the same frozen SEC and native price inputs, not
+new vendor captures or a post-hoc asset subset.
+
+| Target | Native sessions | Class boundaries | Date-block length | Mature dates |
+|---|---:|---|---:|---:|
+| Medium | 63 | -15%, -5%, +5%, +15% | 63 | 394 |
+| Long | 252 | -30%, -10%, +10%, +30% | 252 | 205 |
+
+Both use native absolute next-open-to-horizon-close returns with 20bps costs.
+All four variants are fitted independently per horizon, with exactly matching
+native model identities/partitions and native probability parity. New artifacts
+bind `TargetId` and `HorizonSessions`: prediction requires the explicit matching
+`TechnicalTrendProtocol` and rejects an accidental Short/Medium/Long interchange.
+Legacy Short fields are omitted from its original serialized identity so existing
+Short models remain readable without retraining.
+
+Run the two horizons and verify/analyze each separately:
+
+```text
+dotnet research/native-fundamental/Runner/bin/Release/net8.0/NativeFundamental.Runner.dll --medium-long protocol-medium-long.json native-baseline-results sec-inputs NEW-output e6fe3035148710865a22286065028b365e7eb77b
+dotnet research/native-fundamental/Runner/bin/Release/net8.0/NativeFundamental.Runner.dll --verify output/Medium native-baseline-results
+dotnet research/native-fundamental/Runner/bin/Release/net8.0/NativeFundamental.Runner.dll --verify output/Long native-baseline-results
+python scripts/analyze-native-fundamental.py output/Medium native-baseline-results NEW-medium-report.json
+python scripts/analyze-native-fundamental.py output/Long native-baseline-results NEW-long-report.json
+```
+
+For model-level research inference, load the selected horizon's `Combined` model
+and the preprocessing artifact from that same verified fold. Compose the same
+50 technical plus 27 corporate channels, then pass the explicit matching target
+to `LightGbmAdapter.Predict`. These are research candidates, with no production
+activation or economic validation. The production native API remains unchanged;
+using a challenger there requires a separately reviewed runtime/artifact change.
+
+Seven Medium quarters and four Long quarters have mature test labels. One Medium
+and four Long quarterly cells remain `NoMatureLabels`: no scores or models are
+invented for them. The extension produces 44 fitted adapters and 38,336 paired
+predictions across the four variants. The serialized artifacts are replayed with
+zero probability discrepancy and checked against the retained native controls.
+
+The new inferential family has four comparisons (two controls per horizon), with
+family alpha .05, 5,000 draws and exact seed1919. Short still uses its original
+two-comparison/20-date design. The Medium point scores improve over the technical
+control, but the registered incremental gate is not established. Long has only
+205 mature dates, below the required 4*252=1,008: no inferential interval or gate
+pass is emitted, irrespective of its favorable point comparison with technical.
+Long also must beat the availability-only control, not just technical-only.
+
+The original missing/stale corporate coverage and historical reconstruction
+limitations remain. Dividend exclusion matters particularly for the long target.
+The long frequency reference has zero-probability penalties and is not evidence
+of skill by itself. PR #63's future Short campaign is not modified.

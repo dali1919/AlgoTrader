@@ -10,8 +10,9 @@ namespace NativeFundamental;
 public static class LightGbmAdapter
 {
     public static AugmentedModel Train(AugmentedRow[] training, AugmentedRow[] calibration, DateTimeOffset calibrationStart,
-        DateTimeOffset testStart, string variant, string[] featureNames)
+        DateTimeOffset testStart, string variant, string[] featureNames, TechnicalTrendProtocol? target = null)
     {
+        target?.Validate();
         ValidateRows(training, featureNames.Length);
         ValidateRows(calibration, featureNames.Length);
         if (calibrationStart >= testStart || training.Any(row => row.AsOf >= calibrationStart || row.LabelEndAt >= calibrationStart)
@@ -38,12 +39,13 @@ public static class LightGbmAdapter
         using var stream = new MemoryStream();
         context.Model.Save(pipeline, data.Schema, stream);
         var model = new AugmentedModel(string.Empty, variant, featureNames, stream.ToArray(), temperature,
-            training.Max(row => row.LabelEndAt), calibration.Max(row => row.LabelEndAt), MlContentIdentity.Compute(training), MlContentIdentity.Compute(calibration));
+            training.Max(row => row.LabelEndAt), calibration.Max(row => row.LabelEndAt), MlContentIdentity.Compute(training), MlContentIdentity.Compute(calibration), target?.TargetId, target?.HorizonSessions ?? 0);
         return model with { Id = AugmentedModel.ComputeId(model) };
     }
 
-    public static double[][] Predict(AugmentedModel model, AugmentedRow[] rows)
+    public static double[][] Predict(AugmentedModel model, AugmentedRow[] rows, TechnicalTrendProtocol? expectedTarget = null)
     {
+        CorporateHorizon.RequireTarget(model, expectedTarget);
         if (model.Id != AugmentedModel.ComputeId(model) || rows.Any(row => row.AsOf <= model.CalibrationKnowledgeThrough
             || row.Features.Length != model.FeatureNames.Length || row.Features.Any(value => !float.IsFinite(value))))
         {

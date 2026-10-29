@@ -15,7 +15,12 @@ require = METRICS.require
 VARIANTS = ['technical', 'technicalAvailability', 'corporate', 'combined', 'frequency', 'momentum']
 
 
-def analyze(rows, baseline):
+def analyze(rows, baseline, horizon='Short'):
+    require(horizon in ['Short', 'Medium', 'Long'], 'ExplicitSupportedHorizon')
+    sessions = {'Short': 5, 'Medium': 63, 'Long': 252}[horizon]
+    block = {'Short': 20, 'Medium': 63, 'Long': 252}[horizon]
+    comparisons_count = 2 if horizon == 'Short' else 4
+    require(all(row.get('horizon', horizon) == horizon and row.get('horizonSessions', sessions) == sessions for row in baseline), 'CrossHorizonBaseline')
     key = lambda row: (row['symbol'], METRICS.timestamp(row['asOf']))
     original = {key(row): row for row in baseline}
     observed = {key(row): row for row in rows}
@@ -50,7 +55,7 @@ def analyze(rows, baseline):
     comparisons = {}
     for control in ['technical', 'technicalAvailability']:
         _, gains = METRICS.date_means(dates, symbols, losses[control] - losses['combined'], panel)
-        interval = METRICS.block_interval(gains, 20, 5000, 1919, .05 / 2)
+        interval = METRICS.block_interval(gains, block, 5000, 1919, .05 / comparisons_count)
         by_fold = {fold: float(np.mean([losses[control][index] - losses['combined'][index]
                                       for index, row in enumerate(rows) if row['fold'] == fold])) for fold in folds}
         comparisons[control] = dict(logLossGain=float(gains.mean()), relativeLogLossGain=float(gains.mean()/results[control]['logLoss']),
@@ -61,6 +66,7 @@ def analyze(rows, baseline):
     passed = not insufficient and joint_positive / len(folds) >= .75 and all(
         values['interval']['lower'] > 0 and values['brierGain'] >= 0 for values in comparisons.values())
     return dict(status='InsufficientIndependentHistory' if insufficient else 'ExploratoryIncrementalGatePass' if passed else 'NoEstablishedIncrementalEvidence',
+                horizon=horizon, horizonSessions=sessions, familyComparisons=comparisons_count,
                 predictiveValidation='NotEstablished', observationsPerVariant=len(rows), modelPredictions=len(rows)*4,
                 dates=len(unique_dates), assets=len(panel), folds=len(folds), nativeControlMaxError=parity,
                 metrics=results, primaryComparisons=comparisons, jointPositiveFolds=joint_positive,
@@ -71,6 +77,9 @@ def analyze(rows, baseline):
 
 
 def verify_replay(report, native):
+    if report.get('horizon', 'Short') != 'Short':
+        require(native.get('horizon') == report['horizon'] and native.get('horizonSessions') == report['horizonSessions']
+                and native.get('targetId'), 'CrossHorizonNativeReplay')
     require(native['status'] == 'Verified' and native['verifiedObservationsPerVariant'] == report['observationsPerVariant']
             and native['maximumProbabilityError'] <= 1e-12, 'IncompleteNativeReplay')
     for variant in ['technical', 'technicalAvailability', 'corporate', 'combined']:
@@ -85,10 +94,12 @@ def main():
     parser.add_argument('native_baseline', type=Path)
     parser.add_argument('new_report', type=Path)
     args = parser.parse_args()
+    registration = json.loads((args.study/'registration.json').read_text())
+    horizon = registration.get('horizon', 'Short')
     rows = json.loads((args.study/'observations.json').read_text())
     baseline = [row for row in map(json.loads, (args.native_baseline/'observations.jsonl').read_text().splitlines())
-                if row['horizon'] == 'Short' and row['algorithm'] == 'LightGbm']
-    result = analyze(rows, baseline)
+                if row['horizon'] == horizon and row['algorithm'] == 'LightGbm']
+    result = analyze(rows, baseline, horizon=horizon)
     native = json.loads((args.study/'verification.json').read_text())
     verify_replay(result, native)
     result['nativeReplay'] = native

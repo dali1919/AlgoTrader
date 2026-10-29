@@ -1,0 +1,425 @@
+{
+  "Urls": "http://127.0.0.1:5297",
+  "Research": {
+    "Enabled": false,
+    "DatabasePath": "data/research.db"
+  },
+  "DataHub": {
+    "Enabled": false,
+    "InitialHistoryStart": "2020-01-01",
+    "Assets": [
+      {
+        "Symbol": "ORCL",
+        "Name": "ORCL",
+        "Region": "United States",
+        "Currency": "USD",
+        "AssetClass": "Equity",
+        "TradingCalendarId": "US_EQUITY",
+        "HistoryAvailableFrom": "2020-01-01",
+        "ProviderSymbols": {
+          "TwelveData": "ORCL",
+          "Alpaca": "ORCL"
+        },
+        "Instrument": {
+          "Id": "US-EQUITY-ORCL",
+          "Symbol": "ORCL",
+          "Name": "ORCL",
+          "Currency": "USD",
+          "Exchange": "US_LISTED",
+          "TimeZoneId": "America/New_York",
+          "AssetClass": "Equity",
+          "TradingCalendarId": "US_EQUITY"
+        }
+      },
+      {
+        "Symbol": "CSCO",
+        "Name": "CSCO",
+        "Region": "United States",
+        "Currency": "USD",
+        "AssetClass": "Equity",
+        "TradingCalendarId": "US_EQUITY",
+        "HistoryAvailableFrom": "2020-01-01",
+        "ProviderSymbols": {
+          "TwelveData": "CSCO",
+          "Alpaca": "CSCO"
+        },
+        "Instrument": {
+          "Id": "US-EQUITY-CSCO",
+          "Symbol": "CSCO",
+          "Name": "CSCO",
+          "Currency": "USD",
+          "Exchange": "US_LISTED",
+          "TimeZoneId": "America/New_York",
+          "AssetClass": "Equity",
+          "TradingCalendarId": "US_EQUITY"
+        }
+      },
+      {
+        "Symbol": "COP",
+        "Name": "COP",
+        "Region": "United States",
+        "Currency": "USD",
+        "AssetClass": "Equity",
+        "TradingCalendarId": "US_EQUITY",
+        "HistoryAvailableFrom": "2020-01-01",
+        "ProviderSymbols": {
+          "TwelveData": "COP",
+          "Alpaca": "COP"
+        },
+        "Instrument": {
+          "Id": "US-EQUITY-COP",
+          "Symbol": "COP",
+          "Name": "COP",
+          "Currency": "USD",
+          "Exchange": "US_LISTED",
+          "TimeZoneId": "America/New_York",
+          "AssetClass": "Equity",
+          "TradingCalendarId": "US_EQUITY"
+        }
+      },
+      {
+        "Symbol": "SLB",
+        "Name": "SLB",
+        "Region": "United States",
+        "Currency": "USD",
+        "AssetClass": "Equity",
+        "TradingCalendarId": "US_EQUITY",
+        "HistoryAvailableFrom": "2020-01-01",
+        "ProviderSymbols": {
+          "TwelveData": "SLB",
+          "Alpaca": "SLB"
+        },
+        "Instrument": {
+          "Id": "US-EQUITY-SLB",
+          "Symbol": "SLB",
+          "Name": "SLB",
+          "Currency": "USD",
+          "Exchange": "US_LISTED",
+          "TimeZoneId": "America/New_York",
+          "AssetClass": "Equity",
+          "TradingCalendarId": "US_EQUITY"
+        }
+      },
+      {
+        "Symbol": "MRK",
+        "Name": "MRK",
+        "Region": "United States",
+        "Currency": "USD",
+        "AssetClass": "Equity",
+        "TradingCalendarId": "US_EQUITY",
+        "HistoryAvailableFrom": "2020-01-01",
+        "ProviderSymbols": {
+          "TwelveData": "MRK",
+          "Alpaca": "MRK"
+        },
+        "Instrument": {
+          "Id": "US-EQUITY-MRK",
+          "Symbol": "MRK",
+          "Name": "MRK",
+          "Currency": "USD",
+          "Exchange": "US_LISTED",
+          "TimeZoneId": "America/New_York",
+          "AssetClass": "Equity",
+          "TradingCalendarId": "US_EQUITY"
+        }
+      },
+      {
+        "Symbol": "AMGN",
+        "Name": "AMGN",
+        "Region": "United States",
+        "Currency": "USD",
+        "AssetClass": "Equity",
+        "TradingCalendarId": "US_EQUITY",
+        "HistoryAvailableFrom": "2020-01-01",
+        "ProviderSymbols": {
+          "TwelveData": "AMGN",
+          "Alpaca": "AMGN"
+        },
+        "Instrument": {
+          "Id": "US-EQUITY-AMGN",
+          "Symbol": "AMGN",
+          "Name": "AMGN",
+          "Currency": "USD",
+          "Exchange": "US_LISTED",
+          "TimeZoneId": "America/New_York",
+          "AssetClass": "Equity",
+          "TradingCalendarId": "US_EQUITY"
+        }
+      },
+      {
+        "Symbol": "CL",
+        "Name": "CL",
+        "Region": "United States",
+        "Currency": "USD",
+        "AssetClass": "Equity",
+        "TradingCalendarId": "US_EQUITY",
+        "HistoryAvailableFrom": "2020-01-01",
+        "ProviderSymbols": {
+          "TwelveData": "CL",
+          "Alpaca": "CL"
+        },
+        "Instrument": {
+          "Id": "US-EQUITY-CL",
+          "Symbol": "CL",
+          "Name": "CL",
+          "Currency": "USD",
+          "Exchange": "US_LISTED",
+          "TimeZoneId": "America/New_York",
+          "AssetClass": "Equity",
+          "TradingCalendarId": "US_EQUITY"
+        }
+      },
+      {
+        "Symbol": "KMB",
+        "Name": "KMB",
+        "Region": "United States",
+        "Currency": "USD",
+        "AssetClass": "Equity",
+        "TradingCalendarId": "US_EQUITY",
+        "HistoryAvailableFrom": "2020-01-01",
+        "ProviderSymbols": {
+          "TwelveData": "KMB",
+          "Alpaca": "KMB"
+        },
+        "Instrument": {
+          "Id": "US-EQUITY-KMB",
+          "Symbol": "KMB",
+          "Name": "KMB",
+          "Currency": "USD",
+          "Exchange": "US_LISTED",
+          "TimeZoneId": "America/New_York",
+          "AssetClass": "Equity",
+          "TradingCalendarId": "US_EQUITY"
+        }
+      },
+      {
+        "Symbol": "DE",
+        "Name": "DE",
+        "Region": "United States",
+        "Currency": "USD",
+        "AssetClass": "Equity",
+        "TradingCalendarId": "US_EQUITY",
+        "HistoryAvailableFrom": "2020-01-01",
+        "ProviderSymbols": {
+          "TwelveData": "DE",
+          "Alpaca": "DE"
+        },
+        "Instrument": {
+          "Id": "US-EQUITY-DE",
+          "Symbol": "DE",
+          "Name": "DE",
+          "Currency": "USD",
+          "Exchange": "US_LISTED",
+          "TimeZoneId": "America/New_York",
+          "AssetClass": "Equity",
+          "TradingCalendarId": "US_EQUITY"
+        }
+      },
+      {
+        "Symbol": "MCD",
+        "Name": "MCD",
+        "Region": "United States",
+        "Currency": "USD",
+        "AssetClass": "Equity",
+        "TradingCalendarId": "US_EQUITY",
+        "HistoryAvailableFrom": "2020-01-01",
+        "ProviderSymbols": {
+          "TwelveData": "MCD",
+          "Alpaca": "MCD"
+        },
+        "Instrument": {
+          "Id": "US-EQUITY-MCD",
+          "Symbol": "MCD",
+          "Name": "MCD",
+          "Currency": "USD",
+          "Exchange": "US_LISTED",
+          "TimeZoneId": "America/New_York",
+          "AssetClass": "Equity",
+          "TradingCalendarId": "US_EQUITY"
+        }
+      },
+      {
+        "Symbol": "TJX",
+        "Name": "TJX",
+        "Region": "United States",
+        "Currency": "USD",
+        "AssetClass": "Equity",
+        "TradingCalendarId": "US_EQUITY",
+        "HistoryAvailableFrom": "2020-01-01",
+        "ProviderSymbols": {
+          "TwelveData": "TJX",
+          "Alpaca": "TJX"
+        },
+        "Instrument": {
+          "Id": "US-EQUITY-TJX",
+          "Symbol": "TJX",
+          "Name": "TJX",
+          "Currency": "USD",
+          "Exchange": "US_LISTED",
+          "TimeZoneId": "America/New_York",
+          "AssetClass": "Equity",
+          "TradingCalendarId": "US_EQUITY"
+        }
+      },
+      {
+        "Symbol": "D",
+        "Name": "D",
+        "Region": "United States",
+        "Currency": "USD",
+        "AssetClass": "Equity",
+        "TradingCalendarId": "US_EQUITY",
+        "HistoryAvailableFrom": "2020-01-01",
+        "ProviderSymbols": {
+          "TwelveData": "D",
+          "Alpaca": "D"
+        },
+        "Instrument": {
+          "Id": "US-EQUITY-D",
+          "Symbol": "D",
+          "Name": "D",
+          "Currency": "USD",
+          "Exchange": "US_LISTED",
+          "TimeZoneId": "America/New_York",
+          "AssetClass": "Equity",
+          "TradingCalendarId": "US_EQUITY"
+        }
+      },
+      {
+        "Symbol": "ECL",
+        "Name": "ECL",
+        "Region": "United States",
+        "Currency": "USD",
+        "AssetClass": "Equity",
+        "TradingCalendarId": "US_EQUITY",
+        "HistoryAvailableFrom": "2020-01-01",
+        "ProviderSymbols": {
+          "TwelveData": "ECL",
+          "Alpaca": "ECL"
+        },
+        "Instrument": {
+          "Id": "US-EQUITY-ECL",
+          "Symbol": "ECL",
+          "Name": "ECL",
+          "Currency": "USD",
+          "Exchange": "US_LISTED",
+          "TimeZoneId": "America/New_York",
+          "AssetClass": "Equity",
+          "TradingCalendarId": "US_EQUITY"
+        }
+      },
+      {
+        "Symbol": "SHW",
+        "Name": "SHW",
+        "Region": "United States",
+        "Currency": "USD",
+        "AssetClass": "Equity",
+        "TradingCalendarId": "US_EQUITY",
+        "HistoryAvailableFrom": "2020-01-01",
+        "ProviderSymbols": {
+          "TwelveData": "SHW",
+          "Alpaca": "SHW"
+        },
+        "Instrument": {
+          "Id": "US-EQUITY-SHW",
+          "Symbol": "SHW",
+          "Name": "SHW",
+          "Currency": "USD",
+          "Exchange": "US_LISTED",
+          "TimeZoneId": "America/New_York",
+          "AssetClass": "Equity",
+          "TradingCalendarId": "US_EQUITY"
+        }
+      },
+      {
+        "Symbol": "VZ",
+        "Name": "VZ",
+        "Region": "United States",
+        "Currency": "USD",
+        "AssetClass": "Equity",
+        "TradingCalendarId": "US_EQUITY",
+        "HistoryAvailableFrom": "2020-01-01",
+        "ProviderSymbols": {
+          "TwelveData": "VZ",
+          "Alpaca": "VZ"
+        },
+        "Instrument": {
+          "Id": "US-EQUITY-VZ",
+          "Symbol": "VZ",
+          "Name": "VZ",
+          "Currency": "USD",
+          "Exchange": "US_LISTED",
+          "TimeZoneId": "America/New_York",
+          "AssetClass": "Equity",
+          "TradingCalendarId": "US_EQUITY"
+        }
+      },
+      {
+        "Symbol": "T",
+        "Name": "T",
+        "Region": "United States",
+        "Currency": "USD",
+        "AssetClass": "Equity",
+        "TradingCalendarId": "US_EQUITY",
+        "HistoryAvailableFrom": "2020-01-01",
+        "ProviderSymbols": {
+          "TwelveData": "T",
+          "Alpaca": "T"
+        },
+        "Instrument": {
+          "Id": "US-EQUITY-T",
+          "Symbol": "T",
+          "Name": "T",
+          "Currency": "USD",
+          "Exchange": "US_LISTED",
+          "TimeZoneId": "America/New_York",
+          "AssetClass": "Equity",
+          "TradingCalendarId": "US_EQUITY"
+        }
+      }
+    ],
+    "MaxAssets": 20,
+    "MarketDataProvider": "TwelveData",
+    "MacroDataProvider": "FredAlfred",
+    "FredSeries": [
+      "FEDFUNDS"
+    ],
+    "NewsQueries": [
+      "central bank"
+    ],
+    "MaxNewsPerQuery": 5,
+    "FedRssFeeds": [
+      "https://www.federalreserve.gov/feeds/press_monetary.xml"
+    ],
+    "MaxFedRssItemsPerFeed": 1,
+    "TwelveDataHistory": {
+      "Adjustment": "splits"
+    },
+    "AlpacaHistory": {
+      "Feed": "sip",
+      "Adjustment": "split"
+    }
+  },
+  "Agents": {
+    "Macro": {
+      "Enabled": true
+    },
+    "Equity": {
+      "Enabled": true
+    },
+    "News": {
+      "Enabled": true
+    },
+    "Risk": {
+      "Enabled": true
+    },
+    "Aggregation": {
+      "Enabled": true,
+      "ML": {
+        "Enabled": true
+      }
+    }
+  },
+  "Persistence": {
+    "Provider": "Sqlite"
+  }
+}

@@ -236,7 +236,38 @@ public sealed class NativeTechnicalHttpTests
         await app.StopAsync();
     }
 
-    private static async Task SeedCalendarAsync(WebApplication app, DateTimeOffset from)
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task ReadAsync_ReconstructedCalendarPublication_UsesFrozenObservationCutoff(bool publishedAfterObservation)
+    {
+        await using var database = SqliteTestDatabase.Create($"NativeTechnicalCalendarVintage/{Guid.NewGuid():N}");
+        await using var app = await StartApplicationAsync(database.DatabasePath, "Production", true);
+        var from = new DateTimeOffset(2020, 1, 1, 0, 0, 0, TimeSpan.Zero);
+        var decision = new DateTimeOffset(2025, 1, 1, 0, 0, 0, TimeSpan.Zero);
+        var publishedAt = DateTimeOffset.UtcNow.AddMinutes(publishedAfterObservation ? 1 : -1);
+        await SeedCalendarAsync(app, from, publishedAt);
+        await app.Services.GetRequiredService<MarketHistorySynchronizer>().SynchronizeAsync(CancellationToken.None);
+        var reader = app.Services.GetRequiredService<NativeTechnicalInputReader>();
+        var observedThrough = DateTimeOffset.UtcNow;
+
+        if (publishedAfterObservation)
+        {
+            Assert.ThrowsAsync<InvalidDataException>(async () => await reader.ReadAsync("QA", from, decision,
+                "HistoricalReconstruction", CancellationToken.None, observedThrough));
+        }
+        else
+        {
+            var input = await reader.ReadAsync("QA", from, decision, "HistoricalReconstruction", CancellationToken.None, observedThrough);
+
+            Assert.That(input.KnownThrough, Is.EqualTo(observedThrough));
+            Assert.That(input.DecisionAt, Is.EqualTo(decision));
+            Assert.That(input.Sources, Is.Not.Empty);
+            Assert.That(input.Sources.All(source => source.RecordedAtUtc > decision && source.RecordedAtUtc <= observedThrough), Is.True);
+        }
+        await app.StopAsync();
+    }
+
+    private static async Task SeedCalendarAsync(WebApplication app, DateTimeOffset from, DateTimeOffset? publishedAt = null)
     {
         var first = DateOnly.FromDateTime(from.UtcDateTime);
         var last = DateOnly.FromDateTime(DateTime.UtcNow);
@@ -248,7 +279,7 @@ public sealed class NativeTechnicalHttpTests
                 ? new CalendarDay(date, null, null, "SyntheticWeekend") : new CalendarDay(date, at.AddHours(14), at.AddHours(21));
         }).ToArray();
         var evidence = new ReferenceSourceVintage("synthetic-calendar-source", "SyntheticTestOnly", "https://example.org/synthetic-calendar",
-            from.AddDays(-1), from.AddDays(-1), new string('a', 64), first, last);
+            publishedAt ?? from.AddDays(-1), publishedAt ?? from.AddDays(-1), new string('a', 64), first, last);
         await app.Services.GetRequiredService<ITradingCalendarStore>().SaveAsync(
             new("native-test-calendar", "TEST", "UTC", "SyntheticTestOnly", first, last, days, [evidence]), CancellationToken.None);
     }

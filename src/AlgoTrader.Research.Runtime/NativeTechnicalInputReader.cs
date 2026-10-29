@@ -55,11 +55,11 @@ public sealed class NativeTechnicalInputReader(IMarketObservationReader observat
             {
                 continue;
             }
-            // A strict observed claim requires retained calendar publication and capture evidence.
+            // Reconstruction admits references observed by its frozen cutoff; strict inference binds publication to the decision.
             if (temporalMode == "StrictObservedAsOf" || snapshot.ReferenceSources is not null)
             {
                 ReferenceSourceIntegrity.RequireEligible(snapshot.ReferenceSources, applicable.Min(day => day.Date),
-                    applicable.Max(day => day.Date), decisionAt, knownThrough);
+                    applicable.Max(day => day.Date), temporalMode == "StrictObservedAsOf" ? decisionAt : knownThrough, knownThrough);
             }
             used.Add(snapshot);
             foreach (var day in applicable)

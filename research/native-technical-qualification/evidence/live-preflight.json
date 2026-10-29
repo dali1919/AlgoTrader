@@ -1,0 +1,46 @@
+{
+  "sourceRevision": "94edec739e89193cee967214f8b78c7e5637b927",
+  "mode": "live",
+  "startedAtUtc": "2026-10-29T11:41:41.740068+00:00",
+  "checks": [
+    {
+      "name": "admin-authentication",
+      "passed": true
+    },
+    {
+      "name": "fresh-provider-collection",
+      "passed": false
+    }
+  ],
+  "blockers": [
+    "MissingCredentials:TWELVEDATA_API_KEY,ALPACA_API_KEY_ID,ALPACA_API_SECRET_KEY"
+  ],
+  "calls": [
+    {
+      "label": "unauthenticated",
+      "httpStatus": 401
+    }
+  ],
+  "predictiveValidation": "NotEstablished",
+  "usage": "ResearchOnly",
+  "freshCollectionQualified": false,
+  "symbols": [
+    "ORCL",
+    "CSCO",
+    "COP",
+    "SLB",
+    "MRK",
+    "AMGN",
+    "CL",
+    "KMB",
+    "DE",
+    "MCD",
+    "TJX",
+    "D",
+    "ECL",
+    "SHW",
+    "VZ",
+    "T"
+  ],
+  "finishedAtUtc": "2026-10-29T11:41:43.966827+00:00"
+}

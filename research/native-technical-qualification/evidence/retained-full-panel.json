@@ -1,0 +1,103 @@
+{
+  "sourceRevision": "94edec739e89193cee967214f8b78c7e5637b927+calendar-fix",
+  "mode": "retained",
+  "startedAtUtc": "2026-10-29T11:42:20.847574+00:00",
+  "checks": [
+    {
+      "name": "admin-authentication",
+      "passed": true
+    },
+    {
+      "name": "training-0",
+      "passed": false
+    },
+    {
+      "name": "training-1",
+      "passed": false
+    },
+    {
+      "name": "sqlite-aggregation.db",
+      "passed": true
+    },
+    {
+      "name": "sqlite-algtrader-industrial.db",
+      "passed": true
+    },
+    {
+      "name": "sqlite-equity.db",
+      "passed": true
+    },
+    {
+      "name": "sqlite-macro.db",
+      "passed": true
+    },
+    {
+      "name": "sqlite-news.db",
+      "passed": true
+    },
+    {
+      "name": "sqlite-research.db",
+      "passed": true
+    },
+    {
+      "name": "sqlite-risk.db",
+      "passed": true
+    },
+    {
+      "name": "no-model-promotion",
+      "passed": true
+    },
+    {
+      "name": "complete-prediction-panel",
+      "passed": false
+    }
+  ],
+  "blockers": [],
+  "calls": [
+    {
+      "label": "unauthenticated",
+      "httpStatus": 401
+    },
+    {
+      "label": "train-0",
+      "httpStatus": 422
+    },
+    {
+      "label": "train-1",
+      "httpStatus": 422
+    }
+  ],
+  "predictiveValidation": "NotEstablished",
+  "usage": "ResearchOnly",
+  "freshCollectionQualified": false,
+  "retainedDatabaseSha256": {
+    "aggregation.db": "5b9cb19bb546667d93a3070c9c397d45e9db6b93ac08816c7b16e5761b084ff5",
+    "algtrader-industrial.db": "be7b6d174eaa488ab9aa3eeeb392837ff79080aec47da6fbef81d0e738503a9d",
+    "equity.db": "1dd4c73504860160bee49fb06e2b1511ef96547f223d09eb168fd505de2273c4",
+    "macro.db": "c6c99d1189eed4abd7d85fc67d575c06426cb7cececa7b6399489b7f22971ca8",
+    "news.db": "365a5a9a143e0fb610f32a9aae50c5f71197271c495c0ab61531d873fa4323a1",
+    "research.db": "e654b9deed166fc69d418c7a5e16d0f82361c8352bc416881ec292925e3fcf8d",
+    "risk.db": "2ec0b01d92521bc1ec7d70f18778fde4c8b92b6fb8993e62fb7119b58111604f"
+  },
+  "symbols": [
+    "ORCL",
+    "CSCO",
+    "COP",
+    "SLB",
+    "MRK",
+    "AMGN",
+    "CL",
+    "KMB",
+    "DE",
+    "MCD",
+    "TJX",
+    "D",
+    "ECL",
+    "SHW",
+    "VZ",
+    "T"
+  ],
+  "predictionCount": 0,
+  "distributionCount": 0,
+  "finishedAtUtc": "2026-10-29T11:42:28.736869+00:00"
+}

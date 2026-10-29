@@ -1,0 +1,62 @@
+{
+  "id": "native-lightgbm-short-prospective-v1",
+  "purpose": "Single prospective replication of the exploratory Short LightGbm signal; no automatic promotion or trading",
+  "firstSession": "2026-10-30",
+  "decisionSessions": 126,
+  "fitBoundary": "2026-10-29T00:00:00Z",
+  "from": "2020-01-02T00:00:00Z",
+  "symbols": [
+    "ORCL",
+    "CSCO",
+    "COP",
+    "SLB",
+    "MRK",
+    "AMGN",
+    "CL",
+    "KMB",
+    "DE",
+    "MCD",
+    "TJX",
+    "D",
+    "ECL",
+    "SHW",
+    "VZ",
+    "T"
+  ],
+  "horizonSessions": 5,
+  "algorithm": "LightGbm",
+  "protocol": "Unchanged native Short defaults: absolute net return, next-session open to fifth-session close, 20bps costs, five UpperInclusive classes at -3%,-1%,1%,3%, 50 features, seed1919, default trainer and independent temperature calibration; no selection",
+  "calibrationYears": 2,
+  "modelPolicy": "One candidate fitted once before registration; freeze model ID, bytes, training inputs, both reference fits, calendar and protocol for all126dates. No refit or tuning. Training is HistoricalReconstruction; issuance requires StrictObservedAsOf. Never mix their temporal claims.",
+  "issuePolicy": "Emit all16native forecasts after decision close and before next-session open; local atomic durable panel must also commit before that open. Incomplete, late or absent panels are explicit missed dates; never backfill. Append-only immutable receipts with native server timestamps and local commit receipt.",
+  "calendarPolicy": "Freeze a complete validated US_EQUITY reference calendar covering history and126decision dates plus5future sessions before first decision. Unexpected schedule changes require a separately registered campaign; this campaign reports incomplete coverage.",
+  "sourcePolicy": "Alpaca only, SIP ConsolidatedDaily, SplitAdjustedOHLCNoDividends, USD. Check native content/model identities, original source capture times and exact schedule coverage. Outcome labels use first accepted subsequent strict native snapshot; reject changed split-adjusted prefixes rather than mixing adjustment bases.",
+  "references": [
+    "Native per-asset training class frequency/global fallback, unsmoothed, logloss floor1e-15",
+    "Global training-only return60 buckets <=-.02f / middle / >=.02f; Laplace alpha1 per class"
+  ],
+  "outcomePolicy": "Use only labels with all5expected future sessions captured by scoring time. Native target: fifth-session close / first-future-session open * .998 -1. Freeze first accepted outcome including snapshot identity. No retroactive relabeling.",
+  "metrics": [
+    "multiclass logloss",
+    "five-class sum Brier",
+    "fixed10bin one-vs-rest calibration",
+    "per-asset diagnostics",
+    "three consecutive42decision-date stability blocks"
+  ],
+  "weighting": "Equal decision dates and16assets; no partial panel scores. All126scheduled dates required for the final replication gate.",
+  "checkpoints": [
+    63,
+    126
+  ],
+  "uncertainty": {
+    "method": "Paired circular full-date moving-block bootstrap, preserving16asset pairing",
+    "blockSessions": 20,
+    "draws": 5000,
+    "seed": 1919,
+    "familyComparisons": 2,
+    "familyAlpha": 0.05,
+    "minimumBlockEquivalents": 4
+  },
+  "replicationGate": "Only at126mature scheduled dates, complete126/126coverage: positive Bonferroni-adjusted lower logloss-gain bound against BOTH fixed references; nonnegative Brier gain against BOTH; positive point logloss gain against BOTH in all3predeclared42date blocks. The63date checkpoint is descriptive only. No early stopping or changed final date.",
+  "decisionLimit": "PredictiveValidation remains NotEstablished until a separate reviewed decision; a replication gate pass does not establish economic PnL or authorize promotion/orders. Fixed contemporary surviving panel and training revision biases remain. Local clocks, append-only SQL and private receipts provide operational evidence, not an independent timestamp authority."
+}

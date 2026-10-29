@@ -72,3 +72,27 @@ class NativeQualificationTests(unittest.TestCase):
             with self.assertRaises(Q.QualificationError):
                 Q.save_json(path, {'provider': 'secret-value'}, ['secret-value'])
             self.assertFalse(path.exists())
+
+    def test_failure_detail_provider_status_excludes_credential_url(self):
+        from urllib.error import HTTPError
+        error = HTTPError('https://example.org?apikey=private-value', 401,
+                          'private-value', None, None)
+        detail = Q.failure_detail(error)
+        self.assertEqual(detail, {'errorType': 'HTTPError', 'httpStatus': 401})
+        self.assertNotIn('private-value', str(detail))
+
+    def test_failure_detail_network_error_excludes_message(self):
+        detail = Q.failure_detail(OSError('private-value'))
+        self.assertEqual(detail, {'errorType': 'OSError'})
+
+    def test_runtime_environment_bounds_host_processors_without_mutating_parent(self):
+        parent = {'DOTNET_PROCESSOR_COUNT': '128', 'PROVIDER_TEST': 'preserved'}
+        result = Q.runtime_environment(parent, 4)
+        self.assertEqual(result['DOTNET_PROCESSOR_COUNT'], '4')
+        self.assertEqual(result['PROVIDER_TEST'], 'preserved')
+        self.assertEqual(parent['DOTNET_PROCESSOR_COUNT'], '128')
+
+    def test_runtime_environment_unbounded_profile_refuses(self):
+        for count in (0, 17):
+            with self.assertRaises(Q.QualificationError):
+                Q.runtime_environment({}, count)

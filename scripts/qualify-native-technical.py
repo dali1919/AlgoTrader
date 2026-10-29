@@ -59,6 +59,13 @@ def save_json(path, value, sensitive=()):
     path.write_bytes(raw)
 
 
+def failure_detail(error):
+    detail = {'errorType': type(error).__name__}
+    if isinstance(error, HTTPError):
+        detail['httpStatus'] = error.code
+    return detail
+
+
 def is_qualified(report):
     return (report['mode'] == 'live' and bool(report['checks']) and not report['blockers']
             and all(check['passed'] for check in report['checks']))
@@ -87,6 +94,11 @@ def validate_prediction(prediction, artifact_id, request_id, decision_at):
                 and abs(sum(probabilities.values()) - 1) < 1e-9, 'FiveClassDistribution')
 
 
+def runtime_environment(environment, processor_count):
+    require(1 <= processor_count <= 16, 'BoundedRuntimeProcessorCountRequired')
+    return dict(environment, DOTNET_PROCESSOR_COUNT=str(processor_count))
+
+
 class Campaign:
     def __init__(self, args):
         self.args = args
@@ -105,7 +117,8 @@ class Campaign:
         self.report = {'sourceRevision': args.source_revision, 'mode': args.mode,
                        'startedAtUtc': utc(), 'checks': [], 'blockers': [], 'calls': [],
                        'predictiveValidation': 'NotEstablished', 'usage': 'ResearchOnly',
-                       'freshCollectionQualified': False}
+                       'freshCollectionQualified': False, 'runtimeProcessorCount': args.processor_count,
+                       'inferencePasses': args.inference_passes}
 
     def check(self, name, passed, **details):
         self.report['checks'].append(dict(name=name, passed=bool(passed), **details))
@@ -160,7 +173,8 @@ class Campaign:
         save_json(self.host / 'appsettings.json', config, self.sensitive)
         self.symbols = self.args.symbols or [a['Symbol'] for a in config['DataHub']['Assets']]
         self.report['symbols'] = self.symbols
-        self.env = dict(os.environ, ALGOTRADER_ADMIN_TOKEN=self.token, ASPNETCORE_URLS=self.args.url,
+        self.env = dict(runtime_environment(os.environ, self.args.processor_count),
+                        ALGOTRADER_ADMIN_TOKEN=self.token, ASPNETCORE_URLS=self.args.url,
                         ASPNETCORE_ENVIRONMENT='Production', DOTNET_CLI_TELEMETRY_OPTOUT='1')
         # Keep host logs credential-free by disabling all external HTTP request logging.
         self.env['Logging__LogLevel__System__Net__Http__HttpClient'] = 'None'
@@ -289,21 +303,22 @@ class Campaign:
                 retained_models.append((artifact_id, model_raw))
                 if status != 200:
                     continue
-                for symbol in self.symbols:
-                    request_id = 'qualification-' + str(algorithm) + '-' + symbol
-                    request = dict(requestId=request_id, modelArtifactId=artifact_id, symbol=symbol,
-                                   **{'from': self.args.from_date}, decisionAt=utc(), temporalMode='StrictObservedAsOf')
-                    status, prediction, raw = self.call('POST', '/api/technical/predictions', request, request_id)
-                    passed = status == 200
-                    reason = None
-                    if passed:
-                        try:
-                            validate_prediction(prediction, artifact_id, request_id, request['decisionAt'])
-                        except (QualificationError, KeyError, TypeError) as error:
-                            passed, reason = False, type(error).__name__
-                    self.check(request_id, passed, httpStatus=status, reason=reason)
-                    if passed:
-                        predictions.append((request, raw))
+                for inference_pass in range(self.args.inference_passes):
+                    for symbol in self.symbols:
+                        request_id = 'qualification-' + str(algorithm) + '-' + symbol + '-pass' + str(inference_pass)
+                        request = dict(requestId=request_id, modelArtifactId=artifact_id, symbol=symbol,
+                                       **{'from': self.args.from_date}, decisionAt=utc(), temporalMode='StrictObservedAsOf')
+                        status, prediction, raw = self.call('POST', '/api/technical/predictions', request, request_id)
+                        passed = status == 200
+                        reason = None
+                        if passed:
+                            try:
+                                validate_prediction(prediction, artifact_id, request_id, request['decisionAt'])
+                            except (QualificationError, KeyError, TypeError) as error:
+                                passed, reason = False, type(error).__name__
+                        self.check(request_id, passed, httpStatus=status, reason=reason)
+                        if passed:
+                            predictions.append((request, raw))
             self.stop()
             self.start()
             for index, (artifact_id, raw) in enumerate(retained_models):
@@ -332,10 +347,11 @@ class Campaign:
                         self.check('no-model-promotion', row is None or row[0] is None)
             self.report['predictionCount'] = len(predictions)
             self.report['distributionCount'] = len(predictions) * 3
-            self.check('complete-prediction-panel', len(predictions) == 2 * len(self.symbols))
+            self.check('complete-prediction-panel', len(predictions) == 2 * len(self.symbols) * self.args.inference_passes)
         except Exception as error:
             # Exception messages may contain credential-bearing URLs. Retain type only.
             self.report['blockers'].append(type(error).__name__)
+            self.report['failure'] = failure_detail(error)
         finally:
             self.stop()
             self.report['finishedAtUtc'] = utc()
@@ -355,6 +371,10 @@ def main():
     parser.add_argument('--dotnet', default='dotnet')
     parser.add_argument('--url', default='http://127.0.0.1:5297')
     parser.add_argument('--timeout', type=int, default=900)
+    parser.add_argument('--processor-count', type=int, default=4, choices=range(1, 17),
+                        help='Bound the Host GC/thread-pool processor profile; model training threads remain unchanged')
+    parser.add_argument('--inference-passes', type=int, default=1, choices=range(1, 4),
+                        help='Distinct persisted inference requests per symbol/algorithm before restart')
     parser.add_argument('--symbols', nargs='+')
     parser.add_argument('--from-date', default='2020-01-01T00:00:00Z')
     parser.add_argument('--data-through', required=True)

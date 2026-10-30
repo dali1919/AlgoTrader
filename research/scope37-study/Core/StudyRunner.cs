@@ -14,7 +14,7 @@ public static class StudyRunner
         {
             throw new ArgumentException("A new output directory is required.");
         }
-        var target = TechnicalTrendProtocol.Defaults().Single(item => item.Name == horizon && item.Name != "Short");
+        var target = StudyTarget.Resolve(horizon);
         var locked = System.Text.Json.JsonDocument.Parse(await File.ReadAllTextAsync(frozenLock)).RootElement;
         var bytes = await File.ReadAllBytesAsync(input);
         var checksum = Convert.ToHexString(SHA256.HashData(bytes));
@@ -25,6 +25,7 @@ public static class StudyRunner
         var rows = (await File.ReadAllLinesAsync(input)).Select(ResearchJson.Decode<PreparedRow>)
             .OrderBy(row => row.AsOf).ThenBy(row => row.Symbol, StringComparer.Ordinal).ToArray();
         StudyAdmission.Validate(rows);
+        StudyTarget.ValidateRows(target, rows);
         var classes = rows.ToDictionary(row => row, row => row.ForwardReturn.HasValue ? target.Classify(row.ForwardReturn.Value) : (int?)null);
         var allowed = locked.GetProperty("symbols").EnumerateArray().Select(value => value.GetString()!).ToHashSet();
         if (!rows.Select(row => row.Symbol).ToHashSet().SetEquals(allowed))
@@ -89,7 +90,8 @@ public static class StudyRunner
                 temperatures[variant] = model.InverseTemperature;
             }
             TechnicalMlRow NativeRow(PreparedRow row) => new(row.Symbol, row.AsOf, row.Technical, row.LabelEndAt,
-                row.ForwardReturn, row.ForwardReturn.HasValue ? row.ForwardReturn > 0 : null, row.ForwardReturn, null, row.SourceSha256);
+                row.ForwardReturn, row.ForwardReturn.HasValue ? row.ForwardReturn > 0 : null,
+                row.AssetNetReturn ?? row.ForwardReturn, row.BenchmarkReturn, row.SourceSha256);
             var nativeFitting = fitting.Select(NativeRow).ToArray();
             var momentum = MomentumReference.Fit(nativeFitting, target, calibrationStart);
             if (!nativeParityDone)
@@ -123,7 +125,7 @@ public static class StudyRunner
                 var row = test[index];
                 await predictions.WriteLineAsync(ResearchJson.Encode(new
                 {
-                    row.Symbol, row.Segment, row.AsOf, row.LabelEndAt, row.ForwardReturn, actual = classes[row], fold,
+                    row.Symbol, row.Segment, row.AsOf, row.LabelEndAt, row.ForwardReturn, row.AssetNetReturn, row.BenchmarkReturn, actual = classes[row], fold,
                     row.FundamentalSnapshotAtIntervalStart, row.SourceSha256, modelIds = identities,
                     technical = scores["Technical"][index], fundamental = scores["Fundamental"][index], combined = scores["Combined"][index],
                     frequency, assetFrequency = assetFrequency.GetValueOrDefault(row.Symbol) ?? frequency, momentum = momentum.Predict(NativeRow(row))

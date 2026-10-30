@@ -40,3 +40,11 @@ The private extended collection uses disjoint 2005-2015 and 2016-onward windows.
 `tools/history_quality.py` checks supplied OHLCV rows against an expected session list. It reports every out-of-calendar row excluded from the derived series while preserving the raw capture. Duplicates, invalid expected-session bars and missing expected sessions remain failures. A closed-day exclusion can never repair a missing real session. A complete calendar-aligned derived series is **price/session evidence only**, not identity, corporate-action, total-return or combined-model certification. Do not replace unresolved identity or event evidence with a favorable calendar result.
 
 Run the independent controls with `PYTHONPATH=research/historical-qualification/tools python3 -m unittest discover -s research/historical-qualification/tools/tests -v`.
+
+## Complete joint training scope
+
+`joint-scope-policy.json` fixes all nine existing native corporate factors, the 180-day freshness rule and zero missing values/imputation for the strict complete-data scope. `tools/joint_scope.py` reports the company-count/contiguous-history frontier on exact Boolean daily support. Missing or duplicated evidence rows are refused; incomplete days break a window.
+
+The separate admission function requires explicit price, fundamental, identity, event and chronology gates. Missing gates fail. Full numeric coverage never establishes legal security continuity, event-adjusted return correctness or point-in-time ingestion. Current historical candidates remain blocked unless all five gates are supported. Scope selection uses completeness only, without returns or model metrics; panel selection can still introduce survivorship and availability bias.
+
+The frontier is a research diagnostic, not an automatically selected or promoted production dataset. The consuming training pipeline must enforce the admission policy; no production entry point is changed by this research module.

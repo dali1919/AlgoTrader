@@ -1,0 +1,15 @@
+{
+  "id": "complete-native-joint-scope-v1",
+  "purpose": "Retain only jointly qualified price and fundamental scopes for training; coverage diagnostics cannot promote themselves",
+  "requiredFundamentalFeatures": ["RevenueYoY", "OperatingMargin", "CfoToAssets", "DebtToAssets", "Accruals", "MarginChangeYoY", "NetMargin", "NetIncomeYoY", "AssetsGrowthYoY"],
+  "maximumFeatureAgeDays": 180,
+  "imputationAllowed": false,
+  "missingFundamentalValueAllowed": false,
+  "calendarSessionCompressionAllowed": false,
+  "requiredGates": ["prices", "fundamentals", "identity", "events", "chronology"],
+  "unknownGateMeans": "Fail",
+  "scopeSelection": "Report the frontier of company count versus contiguous complete sessions; no universal maximum without choosing a tradeoff. Never optimize using returns or model scores.",
+  "temporalMode": "HistoricalReconstruction must remain explicit; do not claim historical observation. StrictObservedAsOf requires separate first-observation evidence.",
+  "trainingAdmission": "Every required gate must be explicitly true. A complete price/ratio rectangle alone is not a certified scope. Eligibility must be integrated at the consuming dataset boundary before fitting; this policy does not activate a production model.",
+  "targetSupport": "Validate train/calibration class support and horizon-specific label maturity separately. Do not lower purges, calibration or minimum independent history to make a scope fit."
+}

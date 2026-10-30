@@ -19,6 +19,7 @@ public sealed class PointReturnModelTests
     public void Train_ContinuousSignedReturns_ReplaysUnboundedPointScores()
     {
         var model = PointReturnAdapter.Train(Enumerable.Range(0, 100).Select(Row).ToArray(), DateTimeOffset.Parse("2021-01-01T00:00:00Z"));
+        Assert.That(model.TargetId, Is.EqualTo(StudyTarget.Resolve("MediumRelativeSPY").ReturnProtocol.TargetId));
         var test = new[] { Row(0) with { AsOf = DateTimeOffset.Parse("2021-01-02T21:00:00Z"), LabelEndAt = null, ForwardReturn = null, AssetNetReturn = null, BenchmarkReturn = null },
             Row(99) with { AsOf = DateTimeOffset.Parse("2021-01-03T21:00:00Z"), LabelEndAt = null, ForwardReturn = null, AssetNetReturn = null, BenchmarkReturn = null } };
 

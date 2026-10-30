@@ -22,7 +22,7 @@ public static class PointReturnAdapter
         var pipeline = estimator.Fit(data);
         using var stream = new MemoryStream();
         context.Model.Save(pipeline, data.Schema, stream);
-        var model = new PointReturnModel(string.Empty, stream.ToArray(), transform, StudyTarget.Resolve("MediumRelativeSPY").TargetId,
+        var model = new PointReturnModel(string.Empty, stream.ToArray(), transform, StudyTarget.Resolve("MediumRelativeSPY").ReturnProtocol.TargetId,
             rows.Max(row => row.LabelEndAt!.Value), MlContentIdentity.Compute(rows));
         return model with { Id = PointReturnModel.ComputeId(model) };
     }
@@ -30,7 +30,7 @@ public static class PointReturnAdapter
     public static double[] Predict(PointReturnModel model, PreparedRow[] rows)
     {
         StudyAdmission.Validate(rows);
-        if (model.Id != PointReturnModel.ComputeId(model) || model.TargetId != StudyTarget.Resolve("MediumRelativeSPY").TargetId
+        if (model.Id != PointReturnModel.ComputeId(model) || model.TargetId != StudyTarget.Resolve("MediumRelativeSPY").ReturnProtocol.TargetId
             || rows.Any(row => row.AsOf <= model.TrainingKnowledgeThrough))
         {
             throw new ArgumentException("An intact relative-return model and strictly later observations are required.");

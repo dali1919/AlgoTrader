@@ -26,3 +26,7 @@ Eight interval controls cover strict publication timing, UTC staleness, mixed is
 ## Admission limits
 
 Fundamental completeness, price quality, issuer/security identity, corporate events and chronology remain distinct gates. New issuer discovery and current SEC metadata do not establish a historical investable universe. Companies with malformed source facts remain blocked pending source review. The joint certified admission list remains empty while identity/event evidence is unresolved; numerical completeness alone cannot activate training.
+
+## Frozen producer compatibility
+
+The earlier source-qualification receipt and its native-producer binding remain immutable. A reviewed migration separately binds the current parser and an exact archived copy of the historical parser. The verifier checks both versions, every unchanged dependency, and rejects unregistered edits or altered archives. Retained numeric-CIK interval outputs are compared before and after the representation fix; the compatibility proof remains in the private dossier. Neither historical output hashes nor a frozen receipt are rewritten to describe newer code.

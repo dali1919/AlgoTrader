@@ -1,0 +1,8 @@
+{
+  "src/AlgoTrader.Fundamental.Sources/FundamentalSourceParser.cs": {
+    "frozenSourceSha256": "dce48cd59999f048025ffa05846e0fb0fcf12e6097ed0ddd2daca16aa28a6cea",
+    "currentSourceSha256": "5a8bf0a10c2192e5d69c3f99766d806214327a15b6149852a1fb89d35ae28f63",
+    "archivedSourcePath": "research/new-panel-pilot/source-qualification/producer-sources/FundamentalSourceParser.cs.txt",
+    "reason": "Accept equivalent integer/ASCII-digit-string CIK representations with exact issuer matching; accounting mappings and historical producer bytes are preserved."
+  }
+}

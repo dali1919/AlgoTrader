@@ -80,7 +80,7 @@ public sealed class CorporateFeatureBuilder
                 oldIncome.HasValue && Math.Abs(oldIncome.Value) > 1e-12 ? (income - oldIncome) / Math.Abs(oldIncome.Value) : null,
                 oldAssets > 0 ? assets / oldAssets - 1 : null];
         }
-        var snapshot = new FundamentalFeatureSnapshot(string.Empty, symbol, decision, "Corporate-Compact-v1",
+        var snapshot = new FundamentalFeatureSnapshot(string.Empty, symbol, decision, "Corporate-Compact-v2",
             ["RevenueYoY", "OperatingMargin", "CfoToAssets", "DebtToAssets", "Accruals", "MarginChangeYoY", "NetMargin", "NetIncomeYoY", "AssetsGrowthYoY"],
             values, Enumerable.Repeat(age, values.Length).ToArray(), mode,
             used.Distinct().OrderBy(fact => fact.Concept).ThenBy(fact => fact.PeriodEnd).ThenBy(fact => fact.PeriodStart).ToArray());

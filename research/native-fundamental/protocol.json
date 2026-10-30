@@ -1,0 +1,105 @@
+{
+  "id": "native-short-corporate-ablation-v1",
+  "purpose": "Retrospective incremental corporate-information study on the exact native Short LightGbm walk-forward panel; never changes the registered prospective campaign",
+  "baseStudy": "PR62 protocol13e6bb9f318d46a576e17eaab912b15eb94f3b1b; explicit retained source-series, dataset identity and8ShortLightGbm models",
+  "datasetId": "6773C72A08F887731D6FE4AA1B80549B471F4C173F2C90053B893B5F7FE46B8C",
+  "symbols": [
+    "ORCL",
+    "CSCO",
+    "COP",
+    "SLB",
+    "MRK",
+    "AMGN",
+    "CL",
+    "KMB",
+    "DE",
+    "MCD",
+    "TJX",
+    "D",
+    "ECL",
+    "SHW",
+    "VZ",
+    "T"
+  ],
+  "issuers": {
+    "CSCO": "0000858877",
+    "ORCL": "0001341439",
+    "MRK": "0000310158",
+    "AMGN": "0000318154",
+    "VZ": "0000732712",
+    "COP": "0001163165",
+    "MCD": "0000063908",
+    "DE": "0000315189",
+    "TJX": "0000109198",
+    "T": "0000732717",
+    "SHW": "0000089800",
+    "ECL": "0000031462",
+    "SLB": "0000087347",
+    "CL": "0000021665",
+    "D": "0000715957",
+    "KMB": "0000055785"
+  },
+  "sourceManifestSha256": "7a424605261a0ad1721fa72c6adfd7ed46aa9faed7f8019882510624cfbb1679",
+  "sourceAvailability": "SEC companyfacts10-K/10-Q and amendments; existing parser alias/debt rules unchanged; only filed-date next-New-York-midnight facts strictly before each decision. HistoricalReconstruction only: present-day captures and revised corpus are not historically observed data. No data from after decision allowed in feature values.",
+  "sourceQualification": "All16captured and parsed by existing native fundamental source/parser/builder before fitting. Missing or stale fields stay missing; no assets/dates are removed. Existing Revenue mapping excludes including-assessed-tax-only tags: TJX has missing current corporate features. No alias or feature selection is changed after model scoring.",
+  "fundamentalFeatures": [
+    "RevenueYoY",
+    "OperatingMargin",
+    "CfoToAssets",
+    "DebtToAssets",
+    "Accruals",
+    "MarginChangeYoY",
+    "NetMargin",
+    "NetIncomeYoY",
+    "AssetsGrowthYoY"
+  ],
+  "maximumFeatureAgeDays": 180,
+  "debtComponents": [
+    "DebtCurrent",
+    "DebtNoncurrent",
+    "ShortTermBorrowings"
+  ],
+  "variants": [
+    "Technical",
+    "TechnicalAvailability",
+    "Corporate",
+    "Combined"
+  ],
+  "featureContract": {
+    "Technical": "Exact50native technical factors; retained native default Short LightGbm control",
+    "TechnicalAvailability": "50technical +9fundamental observed flags +9ages capped365days/365",
+    "Corporate": "9corporate values +9observed flags +9ages",
+    "Combined": "50technical +same27corporate channels"
+  },
+  "preprocessing": "Corporate-only numeric preprocessing fitted on each training partition, never calibration or test: median imputation and empirical1st/99th percentile winsorization; completely missing training columns use0andremain explicitly diagnosed. Technical factors unchanged. No feature drops, no eligibility filtering, exact all16paired support.",
+  "evaluationStart": "2025-01-01T00:00:00Z",
+  "evaluationCutoff": "2026-10-29T00:00:00Z",
+  "refitMonths": 3,
+  "calibrationYears": 2,
+  "target": "Native Short5sessions, next-session open to fifth-session close net20bps, UpperInclusive classes[-.03,-.01,.01,.03]",
+  "modelRecipe": "Native LightGbm defaults:80iterations,7leaves,min10examples/leaf,learningRate.05,threads1,seed1919; independent native-equivalent temperature fit[0,10],80search iterations,floor1e-15. Fixed architecture/hyperparameters; no feature/horizon/model/weight tuning. A dynamic-vector research adapter must reproduce the native50feature control before any challenger is accepted.",
+  "chronology": "Same expanding quarterly partitions as PR62: fitting label ends strictly before calibration; calibration ends strictly before test; test labels mature by fixed cutoff. No refit on calibration. Full membership hashes and model/feature identities retained.",
+  "primaryComparisons": [
+    "Combined minus Technical",
+    "Combined minus TechnicalAvailability"
+  ],
+  "secondaryDiagnostics": "Corporate vs Technical and all variants vs original frequency/momentum references are descriptive only; no additional inferential claims",
+  "metrics": [
+    "date-equal multiclass logloss",
+    "sum-over5classes Brier",
+    "fixed10bin calibration",
+    "quarterly/per-asset stability",
+    "per-feature and per-issuer coverage"
+  ],
+  "uncertainty": {
+    "method": "Paired circular moving-block bootstrap on complete dates preserving16asset pairing",
+    "blockSessions": 20,
+    "draws": 5000,
+    "seed": 1919,
+    "familyComparisons": 2,
+    "familyAlpha": 0.05,
+    "minimumBlockEquivalents": 4
+  },
+  "incrementalGate": "Combined must improve logloss with adjusted lower reference-minus-Combined bound>0vsBOTH Technical and TechnicalAvailability; Brier gain>=0vsBOTH; positive point logloss gain vsBOTH in>=75%of8quarters. Complete matched support required. Otherwise no consistent incremental corporate evidence.",
+  "decisionLimit": "Reused history, fixed surviving panel, revised price/SEC corpora; PredictiveValidation remains NotEstablished irrespective of gate. No production/promotion/order changes, no alteration of PR63 prospective model/protocol/ledger. No repeated optimization after inspecting results."
+}

@@ -1,0 +1,13 @@
+using ScopeStudy;
+
+if (args.Length == 3 && args[0] == "features")
+{
+    await FeatureExport.RunAsync(args[1], args[2]);
+    return;
+}
+if (args.Length == 5 && args[0] == "study")
+{
+    await StudyRunner.RunAsync(args[1], args[2], args[3], args[4]);
+    return;
+}
+throw new ArgumentException("Expected features source-segments.json new-output.jsonl");

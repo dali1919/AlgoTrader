@@ -120,4 +120,47 @@ public sealed class IdentityCoverageTests
 
         Assert.That(IdentityCoverage.Resolve([a, a with { IssuerCik = "0001130713" }], "Test", "BBBY", DateOnly.Parse("2026-01-01"), Cutoff), Is.EqualTo("Ambiguous"));
     }
+    [Test]
+    public void Run_CompleteEvidencedScope_ReturnsConditionalQualification()
+    {
+        var date = DateOnly.Parse("2022-01-03");
+        var series = new CoverageSeries("Test", "BBBY", [date], [date], new string('a', 64), "independent calendar", true);
+
+        var json = System.Text.Json.JsonSerializer.Serialize(QualificationAudit.Run(new(Cutoff,
+            [Entry("old", "2010-01-01", "2023-10-01")], [series])));
+
+        Assert.That(json, Does.Contain("QualifiedForDeclaredScope"));
+    }
+
+    [Test]
+    public void Run_TwoIndividuallyResolvedSecurities_QuarantinesStitchedSeries()
+    {
+        var dates = new[] { DateOnly.Parse("2022-01-03"), DateOnly.Parse("2026-01-05") };
+        var series = new CoverageSeries("Test", "BBBY", dates, dates, new string('a', 64), "calendar", true);
+        var registry = new[] { Entry("old", "2010-01-01", "2023-10-01"), Entry("new", "2025-08-29", "2027-01-01") };
+
+        var json = System.Text.Json.JsonSerializer.Serialize(QualificationAudit.Run(new(Cutoff, registry, [series])));
+
+        Assert.That(json, Does.Contain("IdentityQuarantine"));
+    }
+
+    [Test]
+    public void Run_MissingIndependentCalendar_RefusesCoverageQualification()
+    {
+        var date = DateOnly.Parse("2022-01-03");
+        var series = new CoverageSeries("Test", "BBBY", [date], [date], new string('a', 64), "", true);
+
+        var json = System.Text.Json.JsonSerializer.Serialize(QualificationAudit.Run(new(Cutoff,
+            [Entry("old", "2010-01-01", "2023-10-01")], [series])));
+
+        Assert.That(json, Does.Contain("CoverageIncomplete"));
+    }
+
+    [Test]
+    public void Run_InvalidSourceHash_RejectsUntraceableInput()
+    {
+        var series = new CoverageSeries("Test", "BBBY", [], [], "invalid", "", false);
+
+        Assert.Throws<ArgumentException>(() => QualificationAudit.Run(new(Cutoff, [], [series])));
+    }
 }

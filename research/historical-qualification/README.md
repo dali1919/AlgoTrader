@@ -28,4 +28,4 @@ XOM requires separate issuer identities and documented succession, rather than r
 
 ## Validation
 
-TDD: the initial identity/calendar implementation failed seven of ten NUnit tests; after implementation they pass. The audit initially certified unresolved identities/events and failed two additional tests; these now pass. A conflicting-CIK case is also covered. No authenticated provider data or scores are committed. Existing production C# and both coverage gates remain unchanged.
+TDD: the initial identity/calendar implementation failed seven of ten NUnit tests; after implementation they pass. The audit initially certified unresolved identities/events and failed two additional tests; these now pass. All 17 controls, including successful conditional qualification, mixed-security quarantine, missing-calendar and invalid-hash cases, pass. A conflicting-CIK case is also covered. No authenticated provider data or scores are committed. Existing production C# and both coverage gates remain unchanged.

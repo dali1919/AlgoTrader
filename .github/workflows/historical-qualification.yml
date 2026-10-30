@@ -1,0 +1,18 @@
+name: Historical identity and coverage qualification
+on:
+  push:
+  pull_request:
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build qualification runner
+        run: dotnet build research/historical-qualification/Runner/HistoricalQualification.Runner.csproj -c Release --warnaserror
+      - name: Run NUnit identity and calendar controls
+        run: dotnet run --project research/historical-qualification/Tests/HistoricalQualification.Tests.csproj -c Release -- --result=qualification-tests.xml
+      - name: Verify research formatting
+        run: dotnet format whitespace . --folder --include research/historical-qualification --verify-no-changes --verbosity quiet

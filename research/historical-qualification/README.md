@@ -1,0 +1,31 @@
+# Historical security identity and coverage qualification
+
+This opt-in .NET 8 research gate precedes expanded native training. It does not change production model selection, existing certified datasets or prospective campaigns.
+
+`SecurityInterval` maps a provider symbol to a **security and issuer** over a half-open interval `[From, Until)`. A current ticker/CIK directory is not evidence of historical membership. Overlapping distinct identities are ambiguous, including conflicting CIKs under one security ID. Evidence must be available strictly before the declared knowledge cutoff. The cutoff is the **reconstruction knowledge cutoff**, not proof of historical ingestion. Never set it to a historical trading date while using a modern capture.
+
+`IdentityCoverage` refuses to compress a horizon over missing expected sessions. Supply an independent exchange calendar, restricted to the evidenced listing lifetime. Missing calendar, duplicates, unexpected dates and missing sessions have explicit outcomes. Trading suspensions require an explicit policy; a missing source bar is never automatically a holiday.
+
+`QualificationAudit` keeps every supplied series in its output, including quarantined series. Multiple resolved securities in one series are quarantined rather than stitched. A single interval is not a complete corporate-event proof: the caller must separately resolve terminal events. The gate checks metadata and session coverage; it does not certify OHLC prices, return adjustments, issuer succession economics, accounting ratios or predictive skill. A `QualifiedForDeclaredScope` result is conditional on truthful, independently reviewed evidence supplied by the operator; it is not a universe-wide certificate.
+
+## Run
+
+```text
+dotnet build research/historical-qualification/Runner/HistoricalQualification.Runner.csproj -c Release --warnaserror
+dotnet run --project research/historical-qualification/Tests/HistoricalQualification.Tests.csproj -c Release -- --result=qualification-tests.xml
+dotnet run --project research/historical-qualification/Runner/HistoricalQualification.Runner.csproj -c Release -- request.json NEW-output.json
+```
+
+Input uses web/camelCase JSON and the shapes in `QualificationRequest`, `SecurityInterval` and `CoverageSeries`. Dates are ISO YYYY-MM-DD, timestamps include UTC offsets, source hashes are SHA-256. The runner refuses to overwrite an existing output. Empty registries are permitted so incomplete evidence remains visible. Empty expected sessions or missing calendar evidence can never yield complete coverage.
+
+## Empirical qualification conclusion
+
+The private October 30 dossier applies this gate to the retained price series. Historical issuer/security intervals, an independent calendar and terminal-event coverage are not yet sufficient to certify the expanded universe. Retained SEC files and previously clean numeric prices do not waive these requirements. Data remains usable as explicitly limited research input, not automatically approved expanded training input.
+
+BBBY is a mandatory negative control: the old issuer (CIK 886158) must not be stitched to Beyond (CIK 1130713), which reused the symbol on August 29, 2025. Source: https://www.sec.gov/Archives/edgar/data/1130713/000114036125032363/ef20054350_8k.htm
+
+XOM requires separate issuer identities and documented succession, rather than replacing its CIK across all history. Source: https://www.sec.gov/Archives/edgar/data/2115436/000119312526291990/d71068d8k12b.htm . The native SEC parser's current numeric/string CIK incompatibility remains a separately identified ingestion issue; this research gate does not silently fix or merge that corpus.
+
+## Validation
+
+TDD: the initial identity/calendar implementation failed seven of ten NUnit tests; after implementation they pass. The audit initially certified unresolved identities/events and failed two additional tests; these now pass. A conflicting-CIK case is also covered. No authenticated provider data or scores are committed. Existing production C# and both coverage gates remain unchanged.

@@ -16,3 +16,6 @@ jobs:
         run: dotnet run --project research/historical-qualification/Tests/HistoricalQualification.Tests.csproj -c Release -- --result=qualification-tests.xml
       - name: Verify research formatting
         run: dotnet format whitespace . --folder --include research/historical-qualification --verify-no-changes --verbosity quiet
+      - name: Test independent price and session controls
+        run: PYTHONPATH=research/historical-qualification/tools python3 -m unittest discover -s research/historical-qualification/tools/tests -v
+

@@ -29,3 +29,14 @@ XOM requires separate issuer identities and documented succession, rather than r
 ## Validation
 
 TDD: the initial identity/calendar implementation failed seven of ten NUnit tests; after implementation they pass. The audit initially certified unresolved identities/events and failed two additional tests; these now pass. All 17 controls, including successful conditional qualification, mixed-security quarantine, missing-calendar and invalid-hash cases, pass. A conflicting-CIK case is also covered. No authenticated provider data or scores are committed. Existing production C# and both coverage gates remain unchanged.
+
+
+## Extending the price-history evidence to 2005
+
+The private extended collection uses disjoint 2005-2015 and 2016-onward windows. Do not assume provider end dates are inclusive: reconcile against the expected sessions to detect a missing boundary day. Current collection has recovered history from 2005 for additional companies; exact coverage and retained provider evidence remain private.
+
+`tools/build_calendar.py START THROUGH NEW-output.json` exports an independent modeled XNYS regular-session calendar with pinned package version and implementation hash. Install its optional research requirements first. XNAS venue equivalence must be reviewed explicitly; this is not an exchange-issued historical certificate.
+
+`tools/history_quality.py` checks supplied OHLCV rows against an expected session list. It reports every out-of-calendar row excluded from the derived series while preserving the raw capture. Duplicates, invalid expected-session bars and missing expected sessions remain failures. A closed-day exclusion can never repair a missing real session. A complete calendar-aligned derived series is **price/session evidence only**, not identity, corporate-action, total-return or combined-model certification. Do not replace unresolved identity or event evidence with a favorable calendar result.
+
+Run the independent controls with `PYTHONPATH=research/historical-qualification/tools python3 -m unittest discover -s research/historical-qualification/tools/tests -v`.

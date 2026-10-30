@@ -33,3 +33,15 @@ dotnet research/scope37-study/Runner/bin/Release/net8.0/ScopeStudy.Runner.dll st
 The exporter delegates target calculation to the existing native dataset builder and requires exact original decision, feature, source, accounting and maturity support. Mature relative inputs must retain both finite asset and benchmark return legs and their exact difference. All originally missing outcomes remain missing. Native technical parity remains blocking at the first evaluated relative fold. Legacy absolute target identities remain unchanged; old dossiers retain their own source commit and immutable bindings.
 
 Six additional NUnit controls bring the suite to14. Two new target controls failed before target resolution was added; two leg-consistency controls failed before input validation. Tests include an asset rising5percent while SPY rises10percent: its equally costed native excess return is negative. Historical log-loss numbers for absolute and relative labels are different tasks and must not be compared as evidence of improvement. Ranking and portfolio diagnostics must use identical outcomes/support for any paired comparison against retained absolute-target forecasts.
+
+## Continuous relative-return diagnostic
+
+The `point` mode fits a native LightGBM regression reference on the same Combined59-coordinate inputs and exact historical fitting/test membership. The intervening calibration labels are not used by regression. Tree parameters remain80iterations,7leaves,min10perleaf,rate.05,seed1919,threads1. Corporate clipping is learned on fitting rows only; signed continuous returns are not converted into probabilities or clipped to[0,1].
+
+```bash
+dotnet research/scope37-study/Runner/bin/Release/net8.0/ScopeStudy.Runner.dll point rows-MediumRelativeSPY.jsonl original-folds.json new-point-output
+```
+
+Models retain explicit target identity, source-derived fitting identity, fitting-only transform and strict knowledge cutoff. They are saved and reloaded before predictions. Five new NUnit controls bring the suite to19: all five failed before implementation, covering boundary leakage, unobserved outcomes, duplicates, signed regression/replay and intact-but-incompatible target rejection. The original classification protocol and model receipts remain unchanged.
+
+Private controlled diagnostics compare classification scores with training-only class-conditional mean-return scores, external fixed linear references and continuous LightGBM predictions. Scalar point scores are evaluated through ranking/portfolio metrics; classification log-loss is not applied to regression outputs. These opt-in diagnostics do not activate production or certify historical sector classifications, exhaustive distributions or investment alpha.

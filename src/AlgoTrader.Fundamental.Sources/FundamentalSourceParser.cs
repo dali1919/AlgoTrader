@@ -60,8 +60,19 @@ public static class FundamentalSourceParser
     {
         using var document = JsonDocument.Parse(json);
         var root = document.RootElement;
+        var identity = root.GetProperty("cik");
+        string? reportedCik = null;
+        if (identity.ValueKind == JsonValueKind.Number && identity.TryGetInt64(out var number) && number >= 0)
+        {
+            reportedCik = number.ToString(CultureInfo.InvariantCulture);
+        }
+        else if (identity.ValueKind == JsonValueKind.String)
+        {
+            reportedCik = identity.GetString();
+        }
         if (cik.Length != 10 || cik.Any(character => !char.IsAsciiDigit(character))
-            || root.GetProperty("cik").GetInt64().ToString("D10", CultureInfo.InvariantCulture) != cik)
+            || reportedCik is null || reportedCik.Length is < 1 or > 10
+            || reportedCik.Any(character => !char.IsAsciiDigit(character)) || reportedCik.PadLeft(10, '0') != cik)
         {
             throw new ArgumentException("SEC facts must match the stable issuer CIK.");
         }

@@ -1,0 +1,16 @@
+name: Complete v2 scope walk-forward controls
+on:
+  push:
+  pull_request:
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build native three-way study
+        run: dotnet build research/scope37-study/Runner/ScopeStudy.Runner.csproj -c Release --warnaserror
+      - name: Verify complete v2 data and fitting-only transforms
+        run: dotnet run --project research/scope37-study/Tests/ScopeStudy.Tests.csproj -c Release -- --result=scope-study-tests.xml

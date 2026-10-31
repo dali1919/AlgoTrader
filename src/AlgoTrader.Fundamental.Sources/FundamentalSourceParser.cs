@@ -11,7 +11,9 @@ public static class FundamentalSourceParser
     {
         ["Revenue"] = ["RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet", "Revenues", "SalesRevenueGoodsNet", "RegulatedAndUnregulatedOperatingRevenue"],
         ["OperatingIncome"] = ["OperatingIncomeLoss"],
-        ["NetIncome"] = ["NetIncomeLoss", "ProfitLoss"],
+        ["NetIncome"] = ["NetIncomeLoss"],
+        ["NetIncomeConsolidated"] = ["ProfitLoss"],
+        ["NetIncomeMinority"] = ["NetIncomeLossAttributableToNoncontrollingInterest"],
         ["OperatingCashFlow"] = ["NetCashProvidedByUsedInOperatingActivities"],
         ["OperatingCashFlowContinuing"] = ["NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"],
         ["OperatingCashFlowDiscontinued"] = ["CashProvidedByUsedInOperatingActivitiesDiscontinuedOperations"],
@@ -60,8 +62,19 @@ public static class FundamentalSourceParser
     {
         using var document = JsonDocument.Parse(json);
         var root = document.RootElement;
+        var identity = root.GetProperty("cik");
+        string? reportedCik = null;
+        if (identity.ValueKind == JsonValueKind.Number && identity.TryGetInt64(out var number) && number >= 0)
+        {
+            reportedCik = number.ToString(CultureInfo.InvariantCulture);
+        }
+        else if (identity.ValueKind == JsonValueKind.String)
+        {
+            reportedCik = identity.GetString();
+        }
         if (cik.Length != 10 || cik.Any(character => !char.IsAsciiDigit(character))
-            || root.GetProperty("cik").GetInt64().ToString("D10", CultureInfo.InvariantCulture) != cik)
+            || reportedCik is null || reportedCik.Length is < 1 or > 10
+            || reportedCik.Any(character => !char.IsAsciiDigit(character)) || reportedCik.PadLeft(10, '0') != cik)
         {
             throw new ArgumentException("SEC facts must match the stable issuer CIK.");
         }
@@ -105,6 +118,29 @@ public static class FundamentalSourceParser
                     throw new ArgumentException("Ambiguous same-accession SEC fact; mapping review is required.");
                 }
                 facts.Add(selected[0]);
+            }
+        }
+        // ProfitLoss includes noncontrolling interests and is not an alias for parent
+        // income. Subtract the explicitly reported signed minority share only when
+        // both components describe the exact period in the same filing.
+        foreach (var group in facts.Where(fact => fact.PeriodStart.HasValue
+            && fact.Concept is "NetIncomeConsolidated" or "NetIncomeMinority")
+            .GroupBy(fact => (fact.PeriodStart, fact.PeriodEnd, fact.Version)).ToArray())
+        {
+            if (group.Select(fact => fact.Concept).Distinct().Count() == 2
+                && !facts.Any(fact => fact.Concept == "NetIncome" && fact.PeriodStart == group.Key.PeriodStart
+                    && fact.PeriodEnd == group.Key.PeriodEnd && fact.Version == group.Key.Version))
+            {
+                var total = group.Single(fact => fact.Concept == "NetIncomeConsolidated");
+                var minority = group.Single(fact => fact.Concept == "NetIncomeMinority");
+                facts.Add(total with
+                {
+                    Concept = "NetIncome",
+                    Value = total.Value - minority.Value,
+                    AvailableFrom = group.Max(fact => fact.AvailableFrom),
+                    FirstObservedAt = group.Max(fact => fact.FirstObservedAt),
+                    SourceHash = MlContentIdentity.Compute(group.OrderBy(fact => fact.Concept).ToArray())
+                });
             }
         }
         // Continuing cash flow is not an alias for total cash flow. Reconstruct only

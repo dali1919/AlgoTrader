@@ -1,0 +1,28 @@
+name: Historical identity and coverage qualification
+on:
+  push:
+  pull_request:
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build qualification runner
+        run: dotnet build research/historical-qualification/Runner/HistoricalQualification.Runner.csproj -c Release --warnaserror
+      - name: Run NUnit identity and calendar controls
+        run: dotnet run --project research/historical-qualification/Tests/HistoricalQualification.Tests.csproj -c Release -- --result=qualification-tests.xml
+      - name: Build fundamental coverage runner
+        run: dotnet build research/fundamental-qualification/Runner/FundamentalCoverage.Runner.csproj -c Release --warnaserror
+      - name: Test publication and staleness intervals
+        run: dotnet run --project research/fundamental-qualification/Tests/FundamentalCoverage.Tests.csproj -c Release -- --result=fundamental-coverage-tests.xml
+      - name: Test SEC issuer representations
+        run: dotnet test tests/Unit/AlgoTrader.Fundamental.ML.Tests/AlgoTrader.Fundamental.ML.Tests.csproj -c Release --filter FullyQualifiedName~SecIssuerIdentityTests --logger "trx;LogFileName=SecIssuerIdentity.trx"
+      - name: Verify research formatting
+        run: dotnet format whitespace . --folder --include research/historical-qualification research/fundamental-qualification --verify-no-changes --verbosity quiet
+      - name: Test independent price and session controls
+        run: PYTHONPATH=research/historical-qualification/tools python3 -m unittest discover -s research/historical-qualification/tools/tests -v
+
+

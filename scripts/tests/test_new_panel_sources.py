@@ -10,6 +10,10 @@ spec = importlib.util.spec_from_file_location('sources', Path(__file__).resolve(
 audit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit)
 
+source_spec = importlib.util.spec_from_file_location('frozen_native_sources', Path(__file__).resolve().parents[1] / 'verify-frozen-native-sources.py')
+source_verifier = importlib.util.module_from_spec(source_spec)
+source_spec.loader.exec_module(source_verifier)
+
 
 def fact(value, filed='2024-02-01', accession='a', start='2023-01-01', end='2023-12-31'):
     row = {'val': value, 'filed': filed, 'accn': accession, 'end': end, 'form': '10-K'}
@@ -147,8 +151,8 @@ class NewPanelSourceTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         scope = root / 'research/new-panel-pilot/source-qualification/results'
         binding = json.loads((scope / 'native-producer-binding.json').read_text())
-        for name, expected in binding['nativeSources'].items():
-            self.assertEqual(expected, hashlib.sha256((root / name).read_bytes()).hexdigest(), name)
+        migrations = json.loads((scope.parent / 'source-migrations.json').read_text())
+        self.assertTrue(source_verifier.verify(root, binding, migrations))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,14 @@
+{
+  "src/AlgoTrader.Fundamental.Sources/FundamentalSourceParser.cs": {
+    "frozenSourceSha256": "dce48cd59999f048025ffa05846e0fb0fcf12e6097ed0ddd2daca16aa28a6cea",
+    "currentSourceSha256": "a7938db4eae4820b57dc4d27096a9f62e5b02154afde8cc9349b78b6eb78ea7b",
+    "archivedSourcePath": "research/new-panel-pilot/source-qualification/producer-sources/FundamentalSourceParser.cs.txt",
+    "reason": "Current profile reconstructs parent-attributable income from explicit same-filing consolidated profit minus minority income. This semantic correction requires fresh qualification; historical producer bytes and receipts remain unchanged."
+  },
+  "src/AlgoTrader.Fundamental.Features/CorporateFeatureBuilder.cs": {
+    "frozenSourceSha256": "88d7ab134d1076cfc3d24091d8e21329fb4b18749f07cfdca25ce8f95436e8ad",
+    "currentSourceSha256": "c3826ceb416f60e31682dbb60d59a0974081adadc7fd15700c5f1251805c3ca3",
+    "archivedSourcePath": "research/new-panel-pilot/source-qualification/producer-sources/CorporateFeatureBuilder.cs.txt",
+    "reason": "Corporate-Compact-v2 explicitly versions the corrected parent-income semantics; it does not relabel historical v1 outputs."
+  }
+}

@@ -14,12 +14,14 @@ Routine main CI artifacts expire after 7 days; certification and research artifa
 
 All 18 workflow names and existing job identifiers are retained. All 118 original shell/run steps are preserved, including Debug/Release builds, Windows certification, research controls, discovery checks and financial/integrity gates. The global and changed-production-source 80% coverage gates and their implementation are unchanged. No required test is replaced by a successful placeholder. Some acceptance workflows still overlap the full suite; removing those needs an explicit dependency/check migration, not simply disabling workflows.
 
-The GitHub integration could not read branch protection (403). Existing check identities are therefore preserved instead of assuming they are unused. The six resource-policy regression controls run in main CI using `.github/requirements-ci.txt` and `.github/tests`.
+The GitHub integration could not read branch protection (403). Existing check identities are therefore preserved instead of assuming they are unused. The seven resource-policy regression controls run in main CI using `.github/requirements-ci.txt` and `.github/tests`.
 
 ## Verification and savings
 
 Before the change, commit `885b2fcbf937d823b8c4c5a41b2570f17adbb6f9` triggered 29 workflow runs: 16 PR runs and 13 feature-push runs. For that same relevant-change pattern, restricting feature validation to the PR removes 13/29 executions (about 45%), before cache and cancellation effects. This is an execution-count comparison, not a promise of equal savings in billed minutes or euros. Master merge validation is intentionally retained. An edit to all workflow files can activate both legacy path-filtered jobs, so this CI-policy PR itself is not a representative steady-state measurement.
 
 Local TDD: the first five policy controls failed before implementation; all passed after it. The sixth control failed before restricting NuGet cache saves to master and passed afterward. All YAML files parse; every original run step is preserved byte-for-byte; existing Linux shell scripts pass `bash -n`. GitHub validates runner-specific execution. Production source is unchanged, so no additional local .NET suite is claimed for this workflow-only patch.
+
+The initial GitHub run caught the stale `ci.yml` hash in the derived Lot 2 integrity report. Only that current source hash is refreshed; the retained executions, historical evidence, assessments and certification verdict are unchanged. A seventh regression control rejects an outdated workflow binding. No integrity verification is bypassed.
 
 For future changes: validate locally, batch related corrections into one push, wait for the current run, and retry only failed jobs when justified. Compare actual job durations and artifact sizes over subsequent runs before claiming monetary savings. Avoid adding redundant full-solution builds or new expensive research workflows.

@@ -1,5 +1,7 @@
 """Guard CI cost controls without changing production acceptance criteria."""
 import unittest
+import hashlib
+import json
 from pathlib import Path
 
 import yaml
@@ -14,6 +16,11 @@ def workflows():
 
 
 class WorkflowPolicyTests(unittest.TestCase):
+    def test_retained_integrity_report_binds_current_main_workflow(self):
+        report = json.loads((ROOT / 'docs/certification/LOT2_INTEGRITY.json').read_text())
+        digest = hashlib.sha256((ROOT / '.github/workflows/ci.yml').read_bytes()).hexdigest()
+        self.assertEqual(digest, report['FileHashes']['.github/workflows/ci.yml'])
+
     def test_branch_pushes_do_not_duplicate_pull_request_runs(self):
         for path, workflow in workflows():
             with self.subTest(workflow=path.name):

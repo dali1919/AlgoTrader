@@ -1,7 +1,7 @@
 name: Technical learning qualification and pilot
 on:
   push:
-    branches: [codex/technical-ml-challenger]
+    branches: [master]
     paths:
       - 'src/AlgoTrader.Technical.*/**'
       - 'scripts/*technical*'
@@ -13,12 +13,24 @@ on:
       - 'scripts/*technical*'
       - 'research/technical-learning/**'
       - '.github/workflows/technical-learning.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   retained-pilot:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Cache NuGet downloads
+        id: nuget-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', '**/*.props', '**/*.targets', '**/packages.lock.json', '**/NuGet.Config', '**/nuget.config', 'global.json') }}
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
@@ -36,4 +48,11 @@ jobs:
           name: technical-learning-pilot
           path: TestResults/TechnicalLearning/**
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 14
+
+      - name: Save shared NuGet downloads on master only
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master' && steps.nuget-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ steps.nuget-cache.outputs.cache-primary-key }}

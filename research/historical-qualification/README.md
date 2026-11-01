@@ -56,3 +56,6 @@ ordinary-split and opening-price settlement audit. It preserves original
 forecasts and training data, leaves distinct-security distributions blocked,
 and does not extend the identity or predictive certification scope above.
 
+
+- [Evidence-bound distribution and entry-open resolution](MEASUREMENT_RESOLUTION.md):
+  follow-up frozen settlement ledger and explicit remaining closure criteria.

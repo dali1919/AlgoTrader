@@ -1,0 +1,504 @@
+{
+  "rule": "FrozenOutcomeDistributionAndOpenResolution-v1",
+  "scope": "FrozenForecastSettlementOnly",
+  "horizonSessions": 63,
+  "costMultiplier": 0.998,
+  "cutoff": "2026-10-28",
+  "referencePolicy": "Retain exact Q4/LSEG daily open; accept only when a frozen feed corroborates it under the unchanged tolerance. Never choose using return outcomes.",
+  "priceConvention": "Parent: retained split-adjusted OHLC with documented synthetic adjustment reversed at entry; child: contemporaneous daily close excluding cash dividends.",
+  "sources": {
+    "distribution-OKE.html": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1039684/000103968414000010/onegasseparation.htm",
+      "bytes": 50559,
+      "sha256": "9dbbfe5fef2701c438518fafaac7a1e6ad6d329fe99d31e8fd16c6c89652c231"
+    },
+    "reference-OGS.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=OGS&pageSize=1000&startDate=Feb-03-2014&endDate=May-02-2014",
+      "bytes": 6950,
+      "sha256": "f5feaaa636d538666a5dfd8a19f2b2abd6ecd6ce63dd57a2168d6512d85f816f"
+    },
+    "yahoo-OGS.data": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/OGS?period1=1388534400&period2=1556668800&interval=1d&events=div%2Csplits",
+      "bytes": 143216,
+      "sha256": "9f4ecf6aafc0524aeccda28400aa8ababf0679943941d327a0868080419c93e1"
+    },
+    "distribution-PPL.html": {
+      "url": "https://www.sec.gov/Archives/edgar/data/922224/000119312515208124/d937301dex991.htm",
+      "bytes": 7185,
+      "sha256": "0be3cc0274449b89762378ecb1076ac0a9ffa8ee7a8c10bd607bd588fa961331"
+    },
+    "reference-TLN.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=TLN&pageSize=1000&startDate=Jun-02-2015&endDate=Aug-28-2015",
+      "bytes": 6911,
+      "sha256": "a11af3aa91b0494fa5eb80845e69dbff073b74c64101c2097c3dcafdcafc3255"
+    },
+    "ppl-shareowners.html": {
+      "url": "https://investors.pplweb.com/shareowner-services",
+      "bytes": 71933,
+      "sha256": "6e116452762822cd0009c201f3e2b5d7e203563261a097f9f1802646bd045430"
+    },
+    "distribution-APD.html": {
+      "url": "https://www.sec.gov/Archives/edgar/data/2969/000119312516731580/d184846dex991.htm",
+      "bytes": 8895,
+      "sha256": "2a9f907bd16513c2aa681276a291a592928dfd093449d5a8c11a300721ea4214"
+    },
+    "reference-VSM.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=VSM&pageSize=1000&startDate=Oct-03-2016&endDate=Dec-30-2016",
+      "bytes": 6982,
+      "sha256": "3668662ddde8a653e5b168bcb439e49269b305b363cffca4181a000cd046090d"
+    },
+    "apd-proxy.txt": {
+      "url": "https://airproducts.gcs-web.com/static-files/9ff0306a-efb5-4afb-8a5c-f36aa1fad87d",
+      "bytes": 301164,
+      "sha256": "a3932d06a96317f5d64f5b6f6f16a3b6cd7841772f78ac856215d50cad6ae59f"
+    },
+    "apd-proxy.pdf": {
+      "url": "https://airproducts.gcs-web.com/static-files/9ff0306a-efb5-4afb-8a5c-f36aa1fad87d",
+      "bytes": 707092,
+      "sha256": "91cd8f591ac3b781752a45fbc9dc1ee2b02cc3d57632116a5783e33a1ab94244"
+    },
+    "distribution-DOV.html": {
+      "url": "https://www.sec.gov/Archives/edgar/data/29905/000119312518161162/d585845dex991.htm",
+      "bytes": 5769,
+      "sha256": "ecbdcf628264585c1f915be8f0c7d72cab68230ffec3077ee471cf1607e9d724"
+    },
+    "reference-APY.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=APY&pageSize=1000&startDate=May-09-2018&endDate=Aug-07-2018",
+      "bytes": 6196,
+      "sha256": "5e2841b774f5b5b4bf1d9149a8a6106ea9a34ee5106607df3887cf996f65af81"
+    },
+    "kaggle2020-APY.data": {
+      "url": "https://www.kaggle.com/api/v1/datasets/download/jacksoncrow/stock-market-dataset/stocks%2FAPY.csv",
+      "bytes": 51544,
+      "sha256": "a537edf3db8b87811644d3b4eb9301cbd071f92de3afb68fc0425868d09b21aa"
+    },
+    "kaggle2020-symbols.data": {
+      "url": "https://www.kaggle.com/api/v1/datasets/download/jacksoncrow/stock-market-dataset/symbols_valid_meta.csv",
+      "bytes": 611626,
+      "sha256": "9a202f550b14453978a65e2e7a3f2bcd4b24db1bab4f2375e42100d06461ffb5"
+    },
+    "kaggle2020-meta.json": {
+      "url": "https://www.kaggle.com/api/v1/datasets/view/jacksoncrow/stock-market-dataset",
+      "bytes": 7899,
+      "sha256": "bb4d88675f580cb59d75bb47bda74a0b0c286d632ec1004087173f44488fcad5"
+    },
+    "distribution-FMC.html": {
+      "url": "https://www.sec.gov/Archives/edgar/data/37785/000003778519000045/fmcex991liventclose.htm",
+      "bytes": 21606,
+      "sha256": "8933a9ae6c9de7f890bdf7dd5afed6c6090fbb958516b9784bd91067d33b3ce1"
+    },
+    "reference-LTHM.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=LTHM&pageSize=1000&startDate=Mar-04-2019&endDate=May-31-2019",
+      "bytes": 6932,
+      "sha256": "e2608cf74f97c91fd6243b529d096fed0d8124f430b193400d28bda471d79f03"
+    },
+    "kaggle2020-LTHM.data": {
+      "url": "https://www.kaggle.com/api/v1/datasets/download/jacksoncrow/stock-market-dataset/stocks%2FLTHM.csv",
+      "bytes": 39141,
+      "sha256": "b132fe27a58b44815d4630f6fdacf7b577fac47db9c98ad8f5c919a27bdde1db"
+    },
+    "open-HSY-2015-03-02.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=HSY&pageSize=1000&startDate=Mar-02-2015&endDate=Mar-02-2015",
+      "bytes": 153,
+      "sha256": "a3818f4fd61b3f64f2b54be5e9b7d44ab51fb6a6565150a0c1aca731c8f4315b"
+    },
+    "open-ELV-2016-02-22.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=ELV&pageSize=1000&startDate=Feb-22-2016&endDate=Feb-22-2016",
+      "bytes": 148,
+      "sha256": "9ee58ea99ddae2543b7adffbf916da03dc93d1be8c910cf7457cc99220ed47aa"
+    },
+    "open-ELV-2016-06-01.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=ELV&pageSize=1000&startDate=Jun-01-2016&endDate=Jun-01-2016",
+      "bytes": 154,
+      "sha256": "779c8bf6d16df8ba5f7235182d598f40760beb04c1169366623c5be5787620c7"
+    },
+    "open-ELV-2016-08-30.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=ELV&pageSize=1000&startDate=Aug-30-2016&endDate=Aug-30-2016",
+      "bytes": 151,
+      "sha256": "e09c804a54da4e7c07b3962cd7c649a7be0dd1c7e69b15b8d9b15ea6b2c698d6"
+    },
+    "open-HSY-2016-11-21.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=HSY&pageSize=1000&startDate=Nov-21-2016&endDate=Nov-21-2016",
+      "bytes": 151,
+      "sha256": "0ac12a84db1c1298f72d6d1ba73af973603071c4e15b3900f14e1161a35e8349"
+    },
+    "open-HSY-2017-02-09.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=HSY&pageSize=1000&startDate=Feb-09-2017&endDate=Feb-09-2017",
+      "bytes": 154,
+      "sha256": "52b945fc0e98ed3a34901548b1f5f6d5be28ff9838a8e647a109362d65afa533"
+    },
+    "open-ELV-2017-02-28.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=ELV&pageSize=1000&startDate=Feb-28-2017&endDate=Feb-28-2017",
+      "bytes": 154,
+      "sha256": "075524921e8caed8fb6690ef5daa4c9795bb859ed588daa007179cc73a909836"
+    },
+    "open-ELV-2017-03-10.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=ELV&pageSize=1000&startDate=Mar-10-2017&endDate=Mar-10-2017",
+      "bytes": 155,
+      "sha256": "3448ed4cf702a63893c867ebec665905d029ad64a37be0fd1a5277a48627945b"
+    },
+    "open-ELV-2017-04-03.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=ELV&pageSize=1000&startDate=Apr-03-2017&endDate=Apr-03-2017",
+      "bytes": 154,
+      "sha256": "ea463d31d6fb0d590448793ab45a9e4ace317fcd82c31390674c5dbe105fcb96"
+    },
+    "open-ELV-2017-04-10.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=ELV&pageSize=1000&startDate=Apr-10-2017&endDate=Apr-10-2017",
+      "bytes": 155,
+      "sha256": "508656f16c04871ec33edab59f0eb908cc3dbacff363bd122b99d99b65a05679"
+    },
+    "open-ELV-2017-05-17.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=ELV&pageSize=1000&startDate=May-17-2017&endDate=May-17-2017",
+      "bytes": 154,
+      "sha256": "529cab63836c9f1acdb495041a8690e667fb72a7482147859dc5f24c94a8e081"
+    },
+    "open-HSY-2017-05-17.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=HSY&pageSize=1000&startDate=May-17-2017&endDate=May-17-2017",
+      "bytes": 154,
+      "sha256": "9b91e7319c0d470c232544adf5bd783303adf76cf84e92745e225a020c9011ea"
+    },
+    "open-ELV-2017-06-08.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=ELV&pageSize=1000&startDate=Jun-08-2017&endDate=Jun-08-2017",
+      "bytes": 150,
+      "sha256": "136290f59a1b683ba8202c8dc38be9404be4fd39ddd1ac59d9ab0cfbad1ecb02"
+    },
+    "open-HSY-2017-06-08.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=HSY&pageSize=1000&startDate=Jun-08-2017&endDate=Jun-08-2017",
+      "bytes": 154,
+      "sha256": "0a4d82b1e750a2437078bde45d8d55c7af54ed6d9f0ea47f141cfca0daee8ce2"
+    },
+    "issuer-CVS-history.data": {
+      "url": "https://investors.cvshealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=CVS&pageSize=200&startDate=Jun-21-2017&endDate=Dec-12-2017",
+      "bytes": 13497,
+      "sha256": "417d376468b2cf5e64ee2e1aad92baf512382beffc09ac591f69186e422fc8ba"
+    },
+    "open-HSY-2021-07-13.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=HSY&pageSize=1000&startDate=Jul-13-2021&endDate=Jul-13-2021",
+      "bytes": 154,
+      "sha256": "7a16156857389ea0cfe11d87fdbe57544db2eed0d25f149c6643d2f524cb93ca"
+    },
+    "open-HSY-2021-08-31.json": {
+      "url": "https://ir.elevancehealth.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=HSY&pageSize=1000&startDate=Aug-31-2021&endDate=Aug-31-2021",
+      "bytes": 150,
+      "sha256": "6272f4b94b72f3559559df4744678e391586367885d750a2af87cbcef27aea8b"
+    },
+    "issuer-BBY-history.data": {
+      "url": "https://investors.bestbuy.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=BBY&pageSize=200&startDate=Nov-12-2021&endDate=Nov-12-2021",
+      "bytes": 155,
+      "sha256": "cecb4e602a297cc1ba956b0ed38a6c392f94f773f6361e90d205dc49ee628616"
+    }
+  },
+  "entryOpens": [
+    {
+      "symbol": "HSY",
+      "decision": "2015-02-27",
+      "entry": "2015-03-02",
+      "sourcePath": "open-HSY-2015-03-02.json"
+    },
+    {
+      "symbol": "ELV",
+      "decision": "2016-02-19",
+      "entry": "2016-02-22",
+      "sourcePath": "open-ELV-2016-02-22.json"
+    },
+    {
+      "symbol": "ELV",
+      "decision": "2016-05-31",
+      "entry": "2016-06-01",
+      "sourcePath": "open-ELV-2016-06-01.json"
+    },
+    {
+      "symbol": "ELV",
+      "decision": "2016-08-29",
+      "entry": "2016-08-30",
+      "sourcePath": "open-ELV-2016-08-30.json"
+    },
+    {
+      "symbol": "HSY",
+      "decision": "2016-11-18",
+      "entry": "2016-11-21",
+      "sourcePath": "open-HSY-2016-11-21.json"
+    },
+    {
+      "symbol": "HSY",
+      "decision": "2017-02-08",
+      "entry": "2017-02-09",
+      "sourcePath": "open-HSY-2017-02-09.json"
+    },
+    {
+      "symbol": "ELV",
+      "decision": "2017-02-27",
+      "entry": "2017-02-28",
+      "sourcePath": "open-ELV-2017-02-28.json"
+    },
+    {
+      "symbol": "ELV",
+      "decision": "2017-03-09",
+      "entry": "2017-03-10",
+      "sourcePath": "open-ELV-2017-03-10.json"
+    },
+    {
+      "symbol": "ELV",
+      "decision": "2017-03-31",
+      "entry": "2017-04-03",
+      "sourcePath": "open-ELV-2017-04-03.json"
+    },
+    {
+      "symbol": "ELV",
+      "decision": "2017-04-07",
+      "entry": "2017-04-10",
+      "sourcePath": "open-ELV-2017-04-10.json"
+    },
+    {
+      "symbol": "ELV",
+      "decision": "2017-05-16",
+      "entry": "2017-05-17",
+      "sourcePath": "open-ELV-2017-05-17.json"
+    },
+    {
+      "symbol": "HSY",
+      "decision": "2017-05-16",
+      "entry": "2017-05-17",
+      "sourcePath": "open-HSY-2017-05-17.json"
+    },
+    {
+      "symbol": "ELV",
+      "decision": "2017-06-07",
+      "entry": "2017-06-08",
+      "sourcePath": "open-ELV-2017-06-08.json"
+    },
+    {
+      "symbol": "HSY",
+      "decision": "2017-06-07",
+      "entry": "2017-06-08",
+      "sourcePath": "open-HSY-2017-06-08.json"
+    },
+    {
+      "symbol": "CVS",
+      "decision": "2017-06-20",
+      "entry": "2017-06-21",
+      "sourcePath": "issuer-CVS-history.data"
+    },
+    {
+      "symbol": "CVS",
+      "decision": "2017-12-05",
+      "entry": "2017-12-06",
+      "sourcePath": "issuer-CVS-history.data"
+    },
+    {
+      "symbol": "CVS",
+      "decision": "2017-12-07",
+      "entry": "2017-12-08",
+      "sourcePath": "issuer-CVS-history.data"
+    },
+    {
+      "symbol": "CVS",
+      "decision": "2017-12-11",
+      "entry": "2017-12-12",
+      "sourcePath": "issuer-CVS-history.data"
+    },
+    {
+      "symbol": "HSY",
+      "decision": "2021-07-12",
+      "entry": "2021-07-13",
+      "sourcePath": "open-HSY-2021-07-13.json"
+    },
+    {
+      "symbol": "HSY",
+      "decision": "2021-08-30",
+      "entry": "2021-08-31",
+      "sourcePath": "open-HSY-2021-08-31.json"
+    },
+    {
+      "symbol": "BBY",
+      "decision": "2021-11-11",
+      "entry": "2021-11-12",
+      "sourcePath": "issuer-BBY-history.data"
+    }
+  ],
+  "distributions": [
+    {
+      "parent": "OKE",
+      "child": "OGS",
+      "childSecurityId": "SEC:1587732:NYSE:OGS:2014-02-03",
+      "decision": "2014-01-02",
+      "firstExSession": "2014-02-03",
+      "numerator": 1,
+      "denominator": 4,
+      "vendorNumerator": 11422,
+      "vendorDenominator": 10000,
+      "identity": {
+        "name": "ONE Gas",
+        "symbol": "OGS",
+        "secCik": "1587732",
+        "exchange": "XNYS",
+        "currency": "USD",
+        "validFrom": "2014-02-03",
+        "validThrough": "2026-10-28"
+      },
+      "documentReview": {
+        "path": "distribution-OKE.html",
+        "format": "html",
+        "requiredText": [
+          "ONE Gas",
+          "for every four shares",
+          "January 31, 2014"
+        ]
+      },
+      "childSourcePath": "reference-OGS.json",
+      "independentKind": "YahooChart",
+      "independentPath": "yahoo-OGS.data"
+    },
+    {
+      "parent": "PPL",
+      "child": "TLN",
+      "childSecurityId": "SEC:1622536:NYSE:TLN:2015-06-02",
+      "decision": "2015-04-06",
+      "firstExSession": "2015-06-02",
+      "numerator": 62453,
+      "denominator": 500000,
+      "vendorNumerator": 10000,
+      "vendorDenominator": 9314,
+      "identity": {
+        "name": "Talen Energy",
+        "symbol": "TLN",
+        "secCik": "1622536",
+        "exchange": "XNYS",
+        "currency": "USD",
+        "validFrom": "2015-06-02",
+        "validThrough": "2016-12-05"
+      },
+      "documentReview": {
+        "path": "distribution-PPL.html",
+        "format": "html",
+        "requiredText": [
+          "Talen Energy Corporation",
+          "June 1, 2015"
+        ]
+      },
+      "childSourcePath": "reference-TLN.json",
+      "independentKind": "Unavailable",
+      "additionalReviews": [
+        {
+          "path": "ppl-shareowners.html",
+          "format": "html",
+          "requiredText": [
+            "0.124906",
+            "Talen Energy",
+            "June 1, 2015"
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "APD",
+      "child": "VSM",
+      "childSecurityId": "SEC:1660690:NYSE:VSM:2016-10-03",
+      "decision": "2016-07-05",
+      "firstExSession": "2016-10-03",
+      "numerator": 1,
+      "denominator": 2,
+      "vendorNumerator": 1081,
+      "vendorDenominator": 1000,
+      "identity": {
+        "name": "Versum Materials",
+        "symbol": "VSM",
+        "secCik": "1660690",
+        "exchange": "XNYS",
+        "currency": "USD",
+        "validFrom": "2016-10-03",
+        "validThrough": "2019-10-04"
+      },
+      "documentReview": {
+        "path": "distribution-APD.html",
+        "format": "html",
+        "requiredText": [
+          "Versum",
+          "one share",
+          "for every two shares",
+          "October 3, 2016"
+        ]
+      },
+      "childSourcePath": "reference-VSM.json",
+      "independentKind": "IssuerDocumentClose",
+      "closeReview": {
+        "path": "apd-proxy.txt",
+        "format": "text",
+        "requiredText": [
+          "Versum",
+          "October 3, 2016 closing price of $28.00"
+        ]
+      },
+      "closePdfPath": "apd-proxy.pdf"
+    },
+    {
+      "parent": "DOV",
+      "child": "APY",
+      "childSecurityId": "SEC:1723089:NYSE:APY:2018-05-09",
+      "decision": "2018-04-05",
+      "firstExSession": "2018-05-09",
+      "numerator": 1,
+      "denominator": 2,
+      "vendorNumerator": 1238,
+      "vendorDenominator": 1000,
+      "identity": {
+        "name": "Apergy Corporation",
+        "symbol": "APY",
+        "secCik": "1723089",
+        "exchange": "XNYS",
+        "currency": "USD",
+        "validFrom": "2018-05-09",
+        "validThrough": "2020-06-02"
+      },
+      "documentReview": {
+        "path": "distribution-DOV.html",
+        "format": "html",
+        "requiredText": [
+          "Apergy",
+          "one share",
+          "for every two shares",
+          "May 9, 2018"
+        ]
+      },
+      "childSourcePath": "reference-APY.json",
+      "independentKind": "YahooArchiveCSV",
+      "independentPath": "kaggle2020-APY.data",
+      "archiveIdentityPath": "kaggle2020-symbols.data",
+      "archiveLineagePath": "kaggle2020-meta.json"
+    },
+    {
+      "parent": "FMC",
+      "child": "LTHM",
+      "childSecurityId": "SEC:1742924:NYSE:LTHM:2018-10-11",
+      "decision": "2019-01-04",
+      "firstExSession": "2019-03-04",
+      "numerator": 935301,
+      "denominator": 1000000,
+      "vendorNumerator": 1153,
+      "vendorDenominator": 1000,
+      "identity": {
+        "name": "Livent Corporation",
+        "symbol": "LTHM",
+        "secCik": "1742924",
+        "exchange": "XNYS",
+        "currency": "USD",
+        "validFrom": "2018-10-11",
+        "validThrough": "2024-01-03"
+      },
+      "documentReview": {
+        "path": "distribution-FMC.html",
+        "format": "html",
+        "requiredText": [
+          "Livent Corporation",
+          "0.935301",
+          "March 1, 2019"
+        ]
+      },
+      "childSourcePath": "reference-LTHM.json",
+      "independentKind": "YahooArchiveCSV",
+      "independentPath": "kaggle2020-LTHM.data",
+      "archiveIdentityPath": "kaggle2020-symbols.data",
+      "archiveLineagePath": "kaggle2020-meta.json"
+    }
+  ]
+}

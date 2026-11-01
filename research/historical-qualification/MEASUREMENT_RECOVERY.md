@@ -105,3 +105,9 @@ No profitability, historical-observed-as-of, global security or predictive
 validation is granted. The existing production coverage gates and workflows
 remain unchanged; the existing historical Python discovery step runs the new
 controls without an additional workflow or solution build.
+## Distribution and entry-open follow-up
+
+The figures above describe this unchanged ordinary-split baseline. The separate
+[evidence-bound resolution](MEASUREMENT_RESOLUTION.md) adds explicit distributed
+position accounting and source-based opening-price adjudication. It documents
+which exceptions can be measured and which still lack sufficient evidence.

@@ -66,6 +66,10 @@
 - Never log secrets or sensitive data.
 
 ## Tests and verification
+- Minimize GitHub Actions compute and storage costs for every change. Validate locally first, batch related fixes into one reviewed push, and do not rerun successful jobs; retry only a failed job when a retry is justified.
+- Run automatic branch validation through pull requests; restrict push workflows to master to avoid duplicate push/PR execution. Cancel superseded runs within the same workflow, event and ref. Keep finite job timeouts, dependency download caches, and short explicit artifact retention (7 days for routine reports, at most 14 days for certification/research dossiers unless specifically authorized).
+- Reuse existing acceptance coverage instead of adding overlapping solution builds or workflows. Preserve blocking global and changed-source coverage gates at 80%, test discovery and financial/data integrity controls. Never save Actions minutes by disabling a required check, hiding failures, narrowing production coverage, or skipping acceptance tests.
+- Keep runner costs in mind: prefer Linux unless a real platform-specific check needs Windows. Scope expensive research pilots to relevant changes or explicit dispatch. Keep long-lived scientific evidence outside Actions artifact storage; do not delete existing evidence or change account budgets without a concrete request.
 - Apply TDD to every behavior change: write a meaningful failing test first, verify the failure, implement the smallest correction, then refactor with the tests passing. Record the red and green checks in the PR.
 - Maintain at least 80% global production C# line coverage and 80% changed-source line coverage. Keep both CI gates blocking; do not narrow the denominator, exclude production projects, or weaken assertions to meet the thresholds.
 - Prioritize financial boundary cases, point-in-time availability, data quality and integrity, and end-to-end workflows using real isolated test databases. Mock external network services, not database IO.
@@ -76,4 +80,5 @@
 - From the appropriate directory, run dotnet build for the solution and dotnet test for the affected test projects.
 - Use explicit solution or project paths when multiple solutions or projects exist.
 - Never report a check as successful unless it was actually run.
+
 

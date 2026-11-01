@@ -1,15 +1,26 @@
 name: Simple learning analysis tests
 on:
+  push:
+    branches: [master]
+    paths:
+      - 'scripts/*simple*learning*'
+      - 'scripts/*learning_metrics*'
+      - '.github/workflows/simple-learning-unit.yml'
   pull_request:
     paths:
       - 'scripts/*simple*learning*'
       - 'scripts/*learning_metrics*'
       - '.github/workflows/simple-learning-unit.yml'
-  push:
-    branches: [codex/simple-logistic-learning]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   analysis:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
     steps:
@@ -17,6 +28,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            .github/requirements-ci.txt
+            scripts/forward-audit-requirements.txt
       - run: python3 -m pip install numpy
       - run: python3 -m unittest discover -s scripts -p test_learning_metrics.py -v
       - run: python3 -m unittest discover -s scripts -p test_simple_learning_analysis.py -v
+

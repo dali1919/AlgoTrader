@@ -7,3 +7,4 @@ Use the existing project boundaries and dependencies. Do not impose a new archit
 Tests use NUnit with `[Test]` and the repository's existing assertions and mocks. Do not use xUnit attributes such as `[Fact]`. Keep executable smoke checks runnable with `dotnet run`; for NUnit projects, CI must verify that at least one test was discovered.
 
 Keep code, identifiers, comments, commit messages, pull request text, and documentation in English. Explain non-obvious decisions in comments.
+

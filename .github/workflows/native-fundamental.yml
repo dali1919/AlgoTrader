@@ -1,12 +1,33 @@
 name: Native corporate increment research controls
 on:
   push:
+    branches: [master]
   pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   corporate-controls:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Cache NuGet downloads
+        id: nuget-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', '**/*.props', '**/*.targets', '**/packages.lock.json', '**/NuGet.Config', '**/nuget.config', 'global.json') }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            scripts/forward-audit-requirements.txt
+            .github/requirements-ci.txt
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
@@ -20,3 +41,10 @@ jobs:
         run: python3 -m unittest discover -s scripts/tests -p 'test_native_fundamental*.py' -v
       - name: Verify research formatting
         run: dotnet format whitespace . --folder --include research/native-fundamental --verify-no-changes --verbosity quiet
+
+      - name: Save shared NuGet downloads on master only
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master' && steps.nuget-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ steps.nuget-cache.outputs.cache-primary-key }}

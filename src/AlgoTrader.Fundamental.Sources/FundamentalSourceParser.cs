@@ -20,6 +20,7 @@ public static class FundamentalSourceParser
         ["Assets"] = ["Assets"],
         ["DebtCurrent"] = ["LongTermDebtCurrent"],
         ["DebtNoncurrent"] = ["LongTermDebtNoncurrent"],
+        ["LongTermDebtTotal"] = ["LongTermDebt"],
         ["CommercialPaper"] = ["CommercialPaper"],
         ["ShortTermBorrowings"] = ["ShortTermBorrowings"]
     };
@@ -58,8 +59,14 @@ public static class FundamentalSourceParser
     }
 
     public static FundamentalFactVersion[] ParseSec(string json, string cik, DateTimeOffset observedAt,
-        string sourceHash, string[]? debtComponents = null)
+        string sourceHash, string[]? debtComponents = null, string[]? reviewedDebtTotalAccessions = null)
     {
+        if (reviewedDebtTotalAccessions is not null
+            && (reviewedDebtTotalAccessions.Any(string.IsNullOrWhiteSpace)
+                || reviewedDebtTotalAccessions.Distinct().Count() != reviewedDebtTotalAccessions.Length))
+        {
+            throw new ArgumentException("Distinct reviewed debt-total accessions are required.");
+        }
         using var document = JsonDocument.Parse(json);
         var root = document.RootElement;
         var identity = root.GetProperty("cik");
@@ -170,19 +177,40 @@ public static class FundamentalSourceParser
             {
                 throw new ArgumentException("Distinct explicitly mapped debt components are required.");
             }
-            foreach (var group in facts.Where(fact => fact.PeriodStart is null && debtComponents.Contains(fact.Concept))
+            var allowReportedTotal = debtComponents.Length == 3 && debtComponents.Contains("DebtCurrent")
+                && debtComponents.Contains("DebtNoncurrent") && debtComponents.Contains("ShortTermBorrowings");
+            foreach (var group in facts.Where(fact => fact.PeriodStart is null
+                && (debtComponents.Contains(fact.Concept) || allowReportedTotal && fact.Concept == "LongTermDebtTotal"))
                 .GroupBy(fact => (fact.PeriodEnd, fact.Version)).ToArray())
             {
-                if (group.Select(fact => fact.Concept).Distinct().Count() == debtComponents.Length)
+                var selected = group.Where(fact => debtComponents.Contains(fact.Concept)).ToArray();
+                if (selected.Length != debtComponents.Length)
                 {
-                    var first = group.First();
-                    facts.Add(first with
+                    // LongTermDebt already includes current maturities and excludes capital
+                    // leases. Use it instead of the split, never in addition to that split.
+                    // Missing short-term borrowings remain unknown, including when commercial
+                    // paper or a debt-and-lease aggregate is available.
+                    // Taxonomy names alone do not prove a disjoint total: issuer filings
+                    // can include current maturities in ShortTermBorrowings or include
+                    // leases in LongTermDebt. Require an explicit filing review.
+                    var reviewed = reviewedDebtTotalAccessions?.Contains(group.Key.Version) == true;
+                    var total = allowReportedTotal && reviewed
+                        ? group.SingleOrDefault(fact => fact.Concept == "LongTermDebtTotal") : null;
+                    var shortTerm = group.SingleOrDefault(fact => fact.Concept == "ShortTermBorrowings");
+                    if (total is null || shortTerm is null || total.Value < 0 || shortTerm.Value < 0
+                        || selected.Any(fact => fact.Concept is "DebtCurrent" or "DebtNoncurrent"
+                            && (fact.Value < 0 || fact.Value > total.Value)))
                     {
-                        Concept = "Debt",
-                        Value = group.Sum(fact => fact.Value),
-                        AvailableFrom = group.Max(fact => fact.AvailableFrom)
-                    });
+                        continue;
+                    }
+                    selected = [total, shortTerm];
                 }
+                facts.Add(selected[0] with
+                {
+                    Concept = "Debt",
+                    Value = selected.Sum(fact => fact.Value),
+                    AvailableFrom = selected.Max(fact => fact.AvailableFrom)
+                });
             }
         }
         return facts.OrderBy(fact => fact.Concept).ThenBy(fact => fact.PeriodEnd)

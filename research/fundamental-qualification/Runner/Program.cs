@@ -24,7 +24,9 @@ foreach (var input in inputs.EnumerateArray())
             throw new ArgumentException("Source checksum mismatch.");
         }
         var facts = FundamentalSourceParser.ParseSec(System.Text.Encoding.UTF8.GetString(bytes), cik,
-            input.GetProperty("observedAt").GetDateTimeOffset(), hash, ["DebtCurrent", "DebtNoncurrent", "ShortTermBorrowings"]);
+            input.GetProperty("observedAt").GetDateTimeOffset(), hash, ["DebtCurrent", "DebtNoncurrent", "ShortTermBorrowings"],
+            input.TryGetProperty("reviewedDebtTotalAccessions", out var reviewed)
+                ? reviewed.Deserialize<string[]>(options) : null);
         var index = new FundamentalAsOfIndex(facts, FundamentalKnowledgeMode.HistoricalReconstruction);
         var builder = new CorporateFeatureBuilder();
         var boundaries = FundamentalCoverageIntervals.Boundaries(facts, closes, 180);
@@ -45,23 +47,48 @@ foreach (var input in inputs.EnumerateArray())
             }
             var full = snapshot.Values.All(value => value.HasValue);
             complete += full ? length : 0;
-            intervals.Add(new { symbol, firstIndex = first, endExclusive = end,
+            intervals.Add(new
+            {
+                symbol,
+                firstIndex = first,
+                endExclusive = end,
                 firstSession = sessions[first].GetProperty("session").GetString(),
-                throughSession = sessions[end - 1].GetProperty("session").GetString(), coveredSessions = length,
-                complete = full, valuesAtStart = snapshot.Values, snapshotAtStart = snapshot.Id,
+                throughSession = sessions[end - 1].GetProperty("session").GetString(),
+                coveredSessions = length,
+                complete = full,
+                valuesAtStart = snapshot.Values,
+                snapshotAtStart = snapshot.Id,
                 missing = snapshot.FeatureNames.Where((_, i) => !snapshot.Values[i].HasValue).ToArray(),
-                sourceSha256 = hash, decisionAtStart = closes[first] });
+                sourceSha256 = hash,
+                decisionAtStart = closes[first]
+            });
         }
         foreach (var interval in intervals)
         {
             await output.WriteLineAsync(JsonSerializer.Serialize(interval, options));
         }
-        statuses.Add(new { symbol, cik, status = "ParsedAndBuilt", facts = facts.Length, counts, complete, intervals = intervals.Count });
+        statuses.Add(new
+        {
+            symbol,
+            cik,
+            status = "ParsedAndBuilt",
+            facts = facts.Length,
+            counts,
+            complete,
+            intervals = intervals.Count
+        });
         Console.WriteLine(symbol + " audited: " + complete + " complete");
     }
     catch (Exception error) when (error is ArgumentException or InvalidOperationException or FormatException or KeyNotFoundException)
     {
-        statuses.Add(new { symbol, cik, status = "Blocked", error = error.GetType().Name, reason = error.Message });
+        statuses.Add(new
+        {
+            symbol,
+            cik,
+            status = "Blocked",
+            error = error.GetType().Name,
+            reason = error.Message
+        });
         Console.WriteLine(symbol + " blocked: " + error.GetType().Name);
     }
     await output.FlushAsync();

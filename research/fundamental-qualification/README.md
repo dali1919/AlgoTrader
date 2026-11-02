@@ -1,6 +1,6 @@
 # Fundamental completeness qualification
 
-This opt-in research tool measures complete windows under the existing native nine-ratio corporate contract. It retains a strict 180-day maximum age, explicit debt components, historical-reconstruction knowledge mode and all supplied exchange sessions. It does not impute missing values, change accounting mappings, train models or certify security continuity.
+This opt-in research tool measures complete windows under the existing native nine-ratio corporate contract. It retains a strict 180-day maximum age, explicit debt components, historical-reconstruction knowledge mode and all supplied exchange sessions. It does not impute missing values, train models or certify security continuity. Any reviewed source mapping requires a new replay and must not relabel historical receipts.
 
 ## Exact event intervals
 
@@ -24,6 +24,8 @@ dotnet research/fundamental-qualification/Runner/bin/Release/net8.0/FundamentalC
 Eight interval controls cover strict publication timing, UTC staleness, mixed issuers, ordering and invalid schedules; six failed with the initial permissive implementation. Eighteen additional issuer-format controls include fifteen failures/errors before correction. Independent retained-data replay compares interval completeness against the earlier exhaustive daily native audit. Detailed source captures and per-company results remain in the private reproduction dossier.
 
 ## Admission limits
+
+The [37-candidate debt audit](DEBT_SCOPE_AUDIT.md) records an accession-specific, disabled-by-default total fallback, accepted incremental support and rejected accounting counterexamples. Optional input `reviewedDebtTotalAccessions` is appropriate only after reviewing the exact issuer/capture/filing; taxonomy names alone do not authorize it. GEHC has a documented overlap in existing component values and remains blocked for new research admission pending qualification. Numerical completeness is not a financial correctness certificate.
 
 Fundamental completeness, price quality, issuer/security identity, corporate events and chronology remain distinct gates. New issuer discovery and current SEC metadata do not establish a historical investable universe. Companies with malformed source facts remain blocked pending source review. The joint certified admission list remains empty while identity/event evidence is unresolved; numerical completeness alone cannot activate training.
 

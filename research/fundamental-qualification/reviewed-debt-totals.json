@@ -1,0 +1,113 @@
+{
+  "scope": "Reviewed retained reconstruction only; not a general tag equivalence or training admission",
+  "symbol": "HSY",
+  "cik": "0000047111",
+  "sourceSha256": "eda9c4b82fe8dfa45bce49e7c37d28940fd5f7496cfb8b37e3e6bb93ca61f9e3",
+  "reviews": [
+    {
+      "accession": "0000047111-13-000019",
+      "periodEnd": "2013-03-31",
+      "reportedLongTermTotalUSD": 1792700000,
+      "reportedShortTermUSD": 100552000,
+      "reportedCurrentLongTermUSD": 252854000,
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/47111/000004711113000019/hsy-2013033110q.htm",
+      "review": "Long-term carrying-value disclosure explicitly includes current maturities; balance sheet reports short-term debt separately. Retain the reported total, including its disclosed rounding; do not substitute fair value."
+    },
+    {
+      "accession": "0000047111-13-000028",
+      "periodEnd": "2013-06-30",
+      "reportedLongTermTotalUSD": 1797800000,
+      "reportedShortTermUSD": 99081000,
+      "reportedCurrentLongTermUSD": 3316000,
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/47111/000004711113000028/hsy-2013063010q.htm",
+      "review": "Long-term carrying-value disclosure explicitly includes current maturities; balance sheet reports short-term debt separately. Retain the reported total, including its disclosed rounding; do not substitute fair value."
+    },
+    {
+      "accession": "0000047111-13-000036",
+      "periodEnd": "2013-09-29",
+      "reportedLongTermTotalUSD": 1799300000,
+      "reportedShortTermUSD": 107064000,
+      "reportedCurrentLongTermUSD": 3060000,
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/47111/000004711113000036/hsy-2013092910q.htm",
+      "review": "Long-term carrying-value disclosure explicitly includes current maturities; balance sheet reports short-term debt separately. Retain the reported total, including its disclosed rounding; do not substitute fair value."
+    },
+    {
+      "accession": "0000047111-14-000016",
+      "periodEnd": "2014-03-30",
+      "reportedLongTermTotalUSD": 1794500000,
+      "reportedShortTermUSD": 182007000,
+      "reportedCurrentLongTermUSD": 975000,
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/47111/000004711114000016/hsy-20140330q1.htm",
+      "review": "Long-term carrying-value disclosure explicitly includes current maturities; balance sheet reports short-term debt separately. Retain the reported total, including its disclosed rounding; do not substitute fair value."
+    },
+    {
+      "accession": "0000047111-14-000029",
+      "periodEnd": "2014-06-29",
+      "reportedLongTermTotalUSD": 1795832000,
+      "reportedShortTermUSD": 197031000,
+      "reportedCurrentLongTermUSD": 1002000,
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/47111/000004711114000029/hsy-20140629q2.htm",
+      "review": "Long-term carrying-value disclosure explicitly includes current maturities; balance sheet reports short-term debt separately. Retain the reported total, including its disclosed rounding; do not substitute fair value."
+    },
+    {
+      "accession": "0000047111-14-000042",
+      "periodEnd": "2014-09-28",
+      "reportedLongTermTotalUSD": 1810651000,
+      "reportedShortTermUSD": 649195000,
+      "reportedCurrentLongTermUSD": 250881000,
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/47111/000004711114000042/hsy-20140928q3.htm",
+      "review": "Long-term carrying-value disclosure explicitly includes current maturities; balance sheet reports short-term debt separately. Retain the reported total, including its disclosed rounding; do not substitute fair value."
+    },
+    {
+      "accession": "0000047111-15-000029",
+      "periodEnd": "2015-04-05",
+      "reportedLongTermTotalUSD": 1811049000,
+      "reportedShortTermUSD": 649103000,
+      "reportedCurrentLongTermUSD": 250784000,
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/47111/000004711115000029/hsy-20150405q1.htm",
+      "review": "Long-term carrying-value disclosure explicitly includes current maturities; balance sheet reports short-term debt separately. Retain the reported total, including its disclosed rounding; do not substitute fair value."
+    },
+    {
+      "accession": "0000047111-15-000056",
+      "periodEnd": "2015-07-05",
+      "reportedLongTermTotalUSD": 1798124000,
+      "reportedShortTermUSD": 615702000,
+      "reportedCurrentLongTermUSD": 250725000,
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/47111/000004711115000056/hsy-20150705q2.htm",
+      "review": "Long-term carrying-value disclosure explicitly includes current maturities; balance sheet reports short-term debt separately. Retain the reported total, including its disclosed rounding; do not substitute fair value."
+    },
+    {
+      "accession": "0000047111-15-000070",
+      "periodEnd": "2015-10-04",
+      "reportedLongTermTotalUSD": 2080607000,
+      "reportedShortTermUSD": 687981000,
+      "reportedCurrentLongTermUSD": 250421000,
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/47111/000004711115000070/hsy-20151004q3.htm",
+      "review": "Long-term carrying-value disclosure explicitly includes current maturities; balance sheet reports short-term debt separately. Retain the reported total, including its disclosed rounding; do not substitute fair value."
+    },
+    {
+      "accession": "0000047111-19-000059",
+      "periodEnd": "2019-09-29",
+      "reportedLongTermTotalUSD": 3245250000,
+      "reportedShortTermUSD": 1275430000,
+      "reportedCurrentLongTermUSD": null,
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/47111/000004711119000059/R33.htm",
+      "balanceSheetUrl": "https://www.sec.gov/Archives/edgar/data/47111/000004711119000059/R4.htm",
+      "review": "Carrying-value table explicitly reconciles current maturities 352954000 plus noncurrent debt 2892296000 to total 3245250000; short-term debt is a separate balance-sheet line. Do not use the fair-value column."
+    }
+  ],
+  "rejectedExamples": [
+    {
+      "symbol": "GEHC",
+      "accession": "0001932393-24-000013",
+      "reason": "LongTermDebt already contains ShortTermBorrowings; adding it double counts.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1932393/000193239324000013/R40.htm"
+    },
+    {
+      "symbol": "BBY",
+      "accession": "0000764478-14-000011",
+      "reason": "Reported total includes financing and capital lease obligations. Do not treat it as the lease-excluding total.",
+      "url": "https://www.sec.gov/Archives/edgar/data/764478/000076447814000011/R32.htm"
+    }
+  ]
+}

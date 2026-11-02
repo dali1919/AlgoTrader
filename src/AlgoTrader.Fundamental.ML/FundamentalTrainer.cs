@@ -91,6 +91,10 @@ public sealed class FundamentalTrainer : IFundamentalTrainer
         foreach (var row in rows)
         {
             row.Features.Validate();
+            if (!row.Features.HasQualifiedDebt())
+            {
+                throw new ArgumentException("Unqualified selected debt cannot enter training or calibration through imputation.");
+            }
             if (row.Features.Values.Count(value => value.HasValue) < row.Features.Values.Length * options.MinimumCoverage)
             {
                 throw new ArgumentException("Feature coverage is below the frozen policy.");

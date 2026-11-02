@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import http.client
 from unittest.mock import patch
 
 SPEC = importlib.util.spec_from_file_location('debt_calculations', Path(__file__).resolve().parents[1] / 'collect-debt-calculations.py')
@@ -80,6 +81,23 @@ class DebtCalculationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary, patch.object(Path, 'write_bytes', truncated):
             with self.assertRaises(OSError):
                 MODULE.retain(Path(temporary), 'capture', b'original', '.xml')
+
+    def test_truncated_http_response_is_retried_then_preserved_as_blocker(self):
+        class Response:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self, size):
+                raise http.client.IncompleteRead(b'partial')
+        with tempfile.TemporaryDirectory() as folder, patch.object(MODULE.urllib.request, 'urlopen', return_value=Response()) as request, patch.object(MODULE.time, 'sleep'):
+            row = MODULE.collect_capture(Path(folder), '0001234567', '0001234567-24-000001', MODULE.CaptureClient())
+            self.assertEqual(request.call_count, 2)
+            self.assertEqual(row['status'], 'Blocked')
+            self.assertIn('IncompleteRead', row['reason'])
+            self.assertNotIn('sha256', row)
 
     def test_rate_limit_and_immutable_collision_are_enforced(self):
         with self.assertRaises(ValueError):

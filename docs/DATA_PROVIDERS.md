@@ -76,3 +76,7 @@ These calls contact the actual provider and consume quota. Keep the benchmark AP
 - [Twelve Data historical ranges and output limits](https://support.twelvedata.com/en/articles/5214728-getting-historical-data)
 - [Alpaca multi-symbol historical bars](https://docs.alpaca.markets/us/reference/stockbars)
 - [Alpaca market-data plan and feed limits](https://docs.alpaca.markets/us/docs/about-market-data-api)
+
+## Expanding the research scope
+
+New instruments and deeper history follow the [qualified data expansion procedure](DATA_EXPANSION.md). Raw captures, fundamental qualification and joint model eligibility are measured separately; existing certificates retain their original scope.

@@ -20,7 +20,7 @@ The comparison-study loader, native corporate study, native source replay and co
 
 ## Capture and offline qualification
 
-Each input declares `symbol`, ten-digit `cik`, `path`, `sha256` and `observedAt` for retained CompanyFacts. Capture uses at most eight requests per second and preserves unavailable-source dispositions:
+Each input declares `symbol`, ten-digit `cik`, `path`, `sha256` and `observedAt` for retained CompanyFacts. Capture uses at most eight requests per second and preserves unavailable-source dispositions. Interrupted HTTP bodies receive bounded retries; exhausted retries remain blocked rather than terminating the entire collection campaign:
 
 ```bash
 python3 scripts/collect-debt-calculations.py inputs.json captures

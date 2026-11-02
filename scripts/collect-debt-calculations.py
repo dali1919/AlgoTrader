@@ -3,6 +3,7 @@ import argparse
 import concurrent.futures
 import datetime as dt
 import hashlib
+import http.client
 import json
 from pathlib import Path
 import re
@@ -71,7 +72,7 @@ class CaptureClient:
                     time.sleep(2)
                     continue
                 raise
-            except (urllib.error.URLError, TimeoutError):
+            except (urllib.error.URLError, TimeoutError, http.client.HTTPException):
                 if attempt:
                     raise
                 time.sleep(1)
@@ -109,9 +110,9 @@ def collect_capture(directory, cik, accession, client):
             xml, observed = client.get(result['instanceUrl'])
             result.update(instanceStatus='Captured', instancePath=retain(directory, compact + '-instance', xml, '.xml'),
                           instanceSha256=digest(xml), instanceObservedAt=observed)
-        except (OSError, ValueError, KeyError) as error:
+        except (OSError, ValueError, KeyError, http.client.HTTPException) as error:
             result.update(instanceStatus='Blocked', instanceReason=type(error).__name__ + ': ' + str(error))
-    except (OSError, ValueError, KeyError) as error:
+    except (OSError, ValueError, KeyError, http.client.HTTPException) as error:
         result.update(reason=type(error).__name__ + ': ' + str(error))
     return result
 

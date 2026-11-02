@@ -17,6 +17,8 @@ public static class SecDebtResolver
     {
         "us-gaap_ShortTermBorrowings", "us-gaap_ShortTermDebtCurrent", "us-gaap_DebtCurrent",
         "us-gaap_CommercialPaper", "us-gaap_LongTermDebtCurrent", "us-gaap_LongTermDebtNoncurrent",
+        "us-gaap_ShortTermBankLoansAndNotesPayable", "us-gaap_OtherShortTermBorrowings",
+        "us-gaap_NotesPayableRelatedPartiesClassifiedCurrent", "us-gaap_NotesPayableRelatedPartiesNoncurrent",
         "us-gaap_NotesPayableCurrent", "us-gaap_LinesOfCreditCurrent", "us-gaap_LoansAndNotesPayable",
         "us-gaap_LoansAndNotesPayableCurrent", "us-gaap_LoansAndNotesPayableNoncurrent"
     };

@@ -192,8 +192,21 @@ public static class SecDebtResolver
                     status = "AmbiguousBalanceSheetNetworks";
                 }
             }
-            var hash = MlContentIdentity.Compute(new { Policy, cik, key.End, key.Accession, companyFactsHash,
-                calculationHash = source?.Sha256, instanceHash = source?.InstanceSha256, status, reason = debt.HasValue ? reason : status, role, components, debt });
+            var hash = MlContentIdentity.Compute(new
+            {
+                Policy,
+                cik,
+                key.End,
+                key.Accession,
+                companyFactsHash,
+                calculationHash = source?.Sha256,
+                instanceHash = source?.InstanceSha256,
+                status,
+                reason = debt.HasValue ? reason : status,
+                role,
+                components,
+                debt
+            });
             resolutions.Add(new(cik, key.Accession, key.End, status, debt.HasValue ? reason : status, role, components, debt, available, firstObserved, hash));
         }
         return resolutions.ToArray();

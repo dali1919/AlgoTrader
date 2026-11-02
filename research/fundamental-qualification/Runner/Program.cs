@@ -91,7 +91,7 @@ foreach (var input in inputs.EnumerateArray())
         });
         Console.WriteLine(symbol + " audited: " + complete + " complete");
     }
-    catch (Exception error) when (error is ArgumentException or InvalidOperationException or FormatException or KeyNotFoundException or IOException or JsonException)
+    catch (Exception error) when (error is ArgumentException or InvalidOperationException or FormatException or KeyNotFoundException or IOException or InvalidDataException or JsonException)
     {
         statuses.Add(new
         {

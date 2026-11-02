@@ -86,6 +86,8 @@ def retain(directory, prefix, raw, extension):
             raise ValueError('Immutable capture collision')
     else:
         path.write_bytes(raw)
+        if path.read_bytes() != raw:
+            raise OSError('Retained source bytes differ after write')
     return name
 
 

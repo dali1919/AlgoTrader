@@ -182,7 +182,12 @@ public static class FundamentalSourceParser
             facts.Add(marker);
             if (qualified)
             {
-                facts.Add(marker with { Concept = "Debt", Unit = "USD", Value = (double)resolution.Debt!.Value });
+                facts.Add(marker with
+                {
+                    Concept = "Debt",
+                    Unit = "USD",
+                    Value = (double)resolution.Debt!.Value
+                });
             }
         }
         return facts.OrderBy(fact => fact.Concept).ThenBy(fact => fact.PeriodEnd)

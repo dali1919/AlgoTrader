@@ -1,6 +1,6 @@
 # Fundamental completeness qualification
 
-This opt-in research tool measures complete windows under the existing native nine-ratio corporate contract. It retains a strict 180-day maximum age, explicit debt components, historical-reconstruction knowledge mode and all supplied exchange sessions. It does not impute missing values, train models or certify security continuity. Any reviewed source mapping requires a new replay and must not relabel historical receipts.
+This opt-in research tool measures complete windows under the existing native nine-ratio corporate contract. It retains a strict 180-day maximum age, source-bound disjoint balance-sheet debt, historical-reconstruction knowledge mode and all supplied exchange sessions. It does not impute missing values, train models or certify security continuity. Any reviewed source mapping requires a new replay and must not relabel historical receipts.
 
 ## Exact event intervals
 
@@ -25,7 +25,7 @@ Eight interval controls cover strict publication timing, UTC staleness, mixed is
 
 ## Admission limits
 
-The [37-candidate debt audit](DEBT_SCOPE_AUDIT.md) records an accession-specific, disabled-by-default total fallback, accepted incremental support and rejected accounting counterexamples. Optional input `reviewedDebtTotalAccessions` is appropriate only after reviewing the exact issuer/capture/filing; taxonomy names alone do not authorize it. GEHC has a documented overlap in existing component values and remains blocked for new research admission pending qualification. Numerical completeness is not a financial correctness certificate.
+The [37-candidate debt audit](DEBT_SCOPE_AUDIT.md) is a retained historical assessment. Its accession-only total fallback is retired: passing an approval list to the parser is rejected, and numerical completeness no longer authorizes debt admission. Current callers must supply hash-bound calculation/instance captures under the shared [debt qualification rule](../../docs/DEBT_QUALIFICATION.md). The coverage runner exports every accession/period disposition and qualification evidence identity. GEHC's note-level current maturity is not added to its reported current borrowing aggregate. Remaining ambiguous periods are quarantined before studies.
 
 Fundamental completeness, price quality, issuer/security identity, corporate events and chronology remain distinct gates. New issuer discovery and current SEC metadata do not establish a historical investable universe. Companies with malformed source facts remain blocked pending source review. The joint certified admission list remains empty while identity/event evidence is unresolved; numerical completeness alone cannot activate training.
 

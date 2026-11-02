@@ -40,6 +40,8 @@ Deliver the simplest complete solution that meets the task objective, with appro
 - State return, currency, annualization, adjustment, and execution conventions. Use feasible execution timing and explicit fees/slippage when claiming economic performance.
 - Account for overlapping horizons, correlated assets, uncertainty, and repeated trials. A green CI, high coverage, or favorable backtest alone does not establish a predictive or trading advantage.
 
+Corporate debt must satisfy the shared [source-bound accounting qualification](docs/DEBT_QUALIFICATION.md) before entering debt ratios, preprocessing or studies. Never bypass it with issuer tag lists, accession approvals, residuals or imputation.
+
 ## Efficient validation and GitHub Actions costs
 - Minimize GitHub Actions compute and storage costs for every change. Validate locally first, batch related fixes into one reviewed push, and do not rerun successful jobs; retry only a failed job when a retry is justified.
 - Run automatic branch validation through pull requests; restrict push workflows to master to avoid duplicate push/PR execution. Cancel superseded runs within the same workflow, event and ref. Keep finite job timeouts, dependency download caches, and short explicit artifact retention (7 days for routine reports, at most 14 days for certification/research dossiers unless specifically authorized).

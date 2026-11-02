@@ -14,7 +14,7 @@ public sealed class DebtAdmissionTests
             at.AddDays(-1), at.AddDays(-1), "filing", "evidence-hash");
         var snapshot = new FundamentalFeatureSnapshot(string.Empty, "SYNTHETIC", at, "Corporate-Compact-v2",
             ["DebtToAssets"], [.25], [1], FundamentalKnowledgeMode.StrictObservedAsOf,
-            [debt, debt with { Concept = "Assets", Value = 200 }, debt with { Concept = "DebtQualification", Unit = "binary", Value = 1 }]);
+            [debt, debt with { Concept = "Assets", Value = 200 }, debt with { Concept = FundamentalFeatureSnapshot.DebtQualificationConcept, Unit = "binary", Value = 1 }]);
         return Rehash(snapshot);
     }
 

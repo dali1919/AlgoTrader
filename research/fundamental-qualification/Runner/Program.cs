@@ -69,7 +69,7 @@ foreach (var input in inputs.EnumerateArray())
                 snapshotAtStart = snapshot.Id,
                 debtQualificationPolicy = SecDebtResolver.Policy,
                 debtQualificationSha256 = snapshot.HasQualifiedDebt()
-                    ? snapshot.Dependencies.Single(fact => fact.Concept == "DebtQualification").SourceHash : null,
+                    ? snapshot.Dependencies.Single(fact => fact.Concept == FundamentalFeatureSnapshot.DebtQualificationConcept).SourceHash : null,
                 missing = snapshot.FeatureNames.Where((_, i) => !snapshot.Values[i].HasValue).ToArray(),
                 sourceSha256 = hash,
                 decisionAtStart = closes[first]

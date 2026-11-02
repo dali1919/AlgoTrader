@@ -88,7 +88,7 @@ public sealed class AdapterTests
         var debt = new FundamentalFactVersion("issuer", "Debt", "USD", null, new(2024, 12, 31), 50,
             at.AddDays(-1), at.AddDays(-1), "filing", "proof");
         var dependencies = new[] { debt, debt with { Concept = "Assets", Value = 100 },
-            debt with { Concept = "DebtQualification", Unit = "binary", Value = 1 } };
+            debt with { Concept = FundamentalFeatureSnapshot.DebtQualificationConcept, Unit = "binary", Value = 1 } };
         var snapshot = new FundamentalFeatureSnapshot(string.Empty, "A", DateTimeOffset.Parse("2025-01-02T21:00:00Z"), "Corporate-Compact-v1",
             CorporateSnapshots.Names, values, Enumerable.Repeat(90d, 9).ToArray(), FundamentalKnowledgeMode.HistoricalReconstruction, dependencies);
         return snapshot with { Id = FundamentalFeatureSnapshot.ComputeId(snapshot) };

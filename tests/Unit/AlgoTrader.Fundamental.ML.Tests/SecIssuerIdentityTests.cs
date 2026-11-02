@@ -1,3 +1,4 @@
+using AlgoTrader.Fundamental.Features;
 using AlgoTrader.Fundamental.Sources;
 using NUnit.Framework;
 
@@ -17,7 +18,7 @@ public sealed class SecIssuerIdentityTests
 
         var actual = FundamentalSourceParser.ParseSec(json, "0000002969", at, "raw-hash");
 
-        Assert.That(actual.Single(fact => fact.Concept == "DebtQualification").Value, Is.Zero);
+        Assert.That(actual.Single(fact => fact.Concept == FundamentalFeatureSnapshot.DebtQualificationConcept).Value, Is.Zero);
         Assert.That(actual.Any(fact => fact.Concept == "Debt"), Is.False);
         actual = actual.Where(fact => fact.Concept == "Assets").ToArray();
         Assert.That(actual, Has.Length.EqualTo(1));

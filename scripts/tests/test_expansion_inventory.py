@@ -19,7 +19,7 @@ class InventoryTests(unittest.TestCase):
             'complete': complete,
             'valuesAtStart': [1] * 9 if complete else [1, 1, 1, None, 1, 1, 1, 1, 1],
             'debtQualificationSha256': 'a' * 64 if complete else None,
-            'debtQualificationPolicy': 'SEC-BalanceSheet-DisjointDebt-v1',
+            'debtQualificationPolicy': 'SEC-BalanceSheet-DisjointDebt-v2',
         }
 
     def test_adjacent_complete_intervals_form_one_continuous_run(self):

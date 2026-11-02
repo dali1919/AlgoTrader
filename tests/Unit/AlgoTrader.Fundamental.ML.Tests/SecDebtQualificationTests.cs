@@ -37,8 +37,8 @@ public sealed class SecDebtQualificationTests
         var facts = new List<FundamentalFactVersion> { Fact("Revenue", 100), Fact("Assets", 200), Fact("Debt", 50) };
         if (revoked)
         {
-            facts.Add(Fact("DebtQualification", 1) with { Unit = "binary" });
-            facts.Add(Fact("DebtQualification", 0, "b") with { Unit = "binary", AvailableFrom = publication.AddDays(1) });
+            facts.Add(Fact(FundamentalFeatureSnapshot.DebtQualificationConcept, 1) with { Unit = "binary" });
+            facts.Add(Fact(FundamentalFeatureSnapshot.DebtQualificationConcept, 0, "b") with { Unit = "binary", AvailableFrom = publication.AddDays(1) });
         }
 
         var result = new CorporateFeatureBuilder().Build("asset", "issuer", publication.AddDays(20), facts.ToArray(),

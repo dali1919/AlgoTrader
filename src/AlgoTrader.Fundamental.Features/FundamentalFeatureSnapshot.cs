@@ -6,6 +6,9 @@ public sealed record FundamentalFeatureSnapshot(string Id, string Symbol, DateTi
     string Profile, string[] FeatureNames, double?[] Values, double[] AgesDays,
     FundamentalKnowledgeMode KnowledgeMode, FundamentalFactVersion[] Dependencies)
 {
+    public const string DebtQualificationPolicy = "SEC-BalanceSheet-DisjointDebt-v2";
+    public const string DebtQualificationConcept = "DebtQualificationV2";
+
     public static string ComputeId(FundamentalFeatureSnapshot snapshot)
         => MlContentIdentity.Compute(snapshot with
         {
@@ -28,7 +31,7 @@ public sealed record FundamentalFeatureSnapshot(string Id, string Symbol, DateTi
             && Dependencies.Any(assets => assets.Concept == "Assets" && assets.Unit == "USD" && assets.PeriodStart is null
                 && assets.Issuer == debt.Issuer && assets.PeriodEnd == debt.PeriodEnd && assets.Version == debt.Version
                 && assets.Value > 0 && Values[index] == debt.Value / assets.Value)
-            && Dependencies.Any(marker => marker.Concept == "DebtQualification" && marker.Unit == "binary"
+            && Dependencies.Any(marker => marker.Concept == DebtQualificationConcept && marker.Unit == "binary"
                 && marker.PeriodStart is null && marker.Value == 1 && marker.Issuer == debt.Issuer && marker.PeriodEnd == debt.PeriodEnd
                 && marker.Version == debt.Version && marker.SourceHash == debt.SourceHash));
     }

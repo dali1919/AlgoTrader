@@ -22,7 +22,7 @@ The [25-issuer protocol](../research/data-expansion/pilot-25.protocol.json) reco
 
 Retain current CompanyFacts and submissions for each selected CIK. Bind exact index, calculation and consolidated instance captures to CompanyFacts using the existing collector. Keep unavailable sources and unqualified accounting partitions visible. A current-vintage SEC capture supports explicitly declared `HistoricalReconstruction`; it does not reconstruct the historical contents of CompanyFacts as observed at the time.
 
-No issuer-specific debt exception, residual debt, absent-as-zero rule or lease substitution is introduced to improve coverage. The canonical borrowing concepts include bank loans/notes payable, other short-term borrowing and current/noncurrent related-party notes; all existing statement, context, disjointness and reconciliation controls still apply. Network interruptions receive bounded retries and then an explicit blocked disposition.
+No issuer-specific debt exception, residual debt, absent-as-zero rule or lease substitution is introduced to improve coverage. The canonical borrowing concepts include bank loans/notes payable, other short-term borrowing, current/noncurrent related-party notes, and explicitly noncurrent standard notes/convertible borrowing; all statement, context, disjointness and reconciliation controls still apply. Lease-inclusive `DebtCurrent` requires a proven disjoint decomposition. Version 2 markers invalidate legacy admissions across current builders, preprocessing and study inputs. Network interruptions receive bounded retries and then an explicit blocked disposition.
 
 ## Reproducible inventory
 

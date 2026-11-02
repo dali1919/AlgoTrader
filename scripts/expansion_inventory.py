@@ -8,7 +8,7 @@ import math
 import statistics
 from pathlib import Path
 
-DEBT_POLICY = 'SEC-BalanceSheet-DisjointDebt-v1'
+DEBT_POLICY = 'SEC-BalanceSheet-DisjointDebt-v2'
 FEATURES = ['RevenueYoY', 'OperatingMargin', 'CfoToAssets', 'DebtToAssets',
             'Accruals', 'MarginChangeYoY', 'NetMargin', 'NetIncomeYoY', 'AssetsGrowthYoY']
 

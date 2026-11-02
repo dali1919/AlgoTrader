@@ -177,7 +177,7 @@ public static class FundamentalSourceParser
         {
             debtResolutions?.Add(resolution);
             var qualified = resolution.Debt.HasValue;
-            var marker = new FundamentalFactVersion(cik, "DebtQualification", "binary", null, resolution.PeriodEnd,
+            var marker = new FundamentalFactVersion(cik, FundamentalFeatureSnapshot.DebtQualificationConcept, "binary", null, resolution.PeriodEnd,
                 qualified ? 1 : 0, resolution.AvailableFrom, resolution.FirstObservedAt, resolution.Accession, resolution.SourceHash);
             facts.Add(marker);
             if (qualified)

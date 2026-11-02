@@ -5,6 +5,7 @@ import datetime as dt
 import hashlib
 import json
 import math
+import statistics
 from pathlib import Path
 
 DEBT_POLICY = 'SEC-BalanceSheet-DisjointDebt-v1'
@@ -106,7 +107,7 @@ def main():
         'issuers': len(rows),
         'featureOrder': FEATURES,
         'featureSessions': [sum(row['featureSessions'][i] for row in rows) for i in range(len(FEATURES))],
-        'breadth': {'minimum': min(breadth), 'median': sorted(breadth)[len(breadth) // 2], 'last': breadth[-1]},
+        'breadth': {'minimum': min(breadth), 'median': statistics.median(breadth), 'last': breadth[-1]},
         'priority': sorted(rows, key=lambda row: (-row['debtOnlyMissingSessions'], row['symbol'])),
         'warning': ('Recovery opportunities are upper bounds, not recovered or admitted observations. '
                     'Distinct states are not statistically independent samples. '

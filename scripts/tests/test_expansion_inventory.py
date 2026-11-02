@@ -92,3 +92,19 @@ class InventoryTests(unittest.TestCase):
                     str(root / 'calendar.json'), str(root / 'output.json')], capture_output=True)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertFalse((root / 'output.json').exists())
+
+    def test_cli_uses_midpoint_median_for_even_session_count(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rows = [self.row(0, 1), self.row(1, 2, False)]
+            dates = ['2026-01-05', '2026-01-06']
+            for row, date in zip(rows, dates):
+                row.update(firstSession=date, throughSession=date, coveredSessions=1)
+            (root / 'rows.jsonl').write_text(''.join(json.dumps(row) + '\n' for row in rows))
+            (root / 'calendar.json').write_text(json.dumps([{'session': date} for date in dates]))
+            result = subprocess.run([
+                sys.executable, SPEC.origin, str(root / 'rows.jsonl'),
+                str(root / 'calendar.json'), str(root / 'output.json')], capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            output = json.loads((root / 'output.json').read_text())
+            self.assertEqual(output['breadth']['median'], 0.5)

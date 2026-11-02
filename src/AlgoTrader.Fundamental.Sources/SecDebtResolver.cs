@@ -156,7 +156,15 @@ public static class SecDebtResolver
                 var accepted = new List<(string Role, string[] Components, decimal Debt, string Reason)>();
                 foreach (var network in candidates)
                 {
-                    var result = Evaluate(network, values, radii, nonNumeric);
+                    (decimal? Debt, string[] Components, string Reason) result;
+                    try
+                    {
+                        result = Evaluate(network, values, radii, nonNumeric);
+                    }
+                    catch (OverflowException)
+                    {
+                        result = (null, [], "UnsupportedCalculationArithmetic");
+                    }
                     status = result.Reason;
                     if (result.Debt.HasValue)
                     {

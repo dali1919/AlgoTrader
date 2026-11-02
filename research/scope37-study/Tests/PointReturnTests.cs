@@ -1,3 +1,4 @@
+using AlgoTrader.Fundamental.Sources;
 using NUnit.Framework;
 
 namespace ScopeStudy.Tests;
@@ -5,7 +6,7 @@ namespace ScopeStudy.Tests;
 public sealed class PointReturnTests
 {
     private static PreparedRow Row() => new("A", "A-0", DateTimeOffset.Parse("2020-01-01T21:00:00Z"), new float[50],
-        new double[9], "Corporate-Compact-v2", "snapshot", "source", DateTimeOffset.Parse("2020-04-01T20:00:00Z"), -.05, .05, .10);
+        new double[9], "Corporate-Compact-v2", "snapshot", "source", DateTimeOffset.Parse("2020-04-01T20:00:00Z"), -.05, .05, .10, SecDebtResolver.Policy, new string('a', 64));
 
     [Test]
     public void RequireFitting_LabelAtCutoff_RejectsBoundaryLeak()

@@ -89,6 +89,11 @@ internal sealed record SecDebtInstanceFacts(Dictionary<string, decimal?> Values,
             }
             decimal? value = decimal.TryParse(fact.Value, NumberStyles.Float, CultureInfo.InvariantCulture, out var amount) ? amount : null;
             var decimals = (string?)fact.Attribute("decimals");
+            var precision = (string?)fact.Attribute("precision");
+            if (decimals is null && precision != "INF" || decimals is not null && precision is not null)
+            {
+                throw new ArgumentException("Explicit decimals or infinite precision is required; finite precision is not supported.");
+            }
             decimal radius = 0;
             if (decimals is not (null or "INF"))
             {

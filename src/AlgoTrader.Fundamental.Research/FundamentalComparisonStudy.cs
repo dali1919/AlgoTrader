@@ -90,6 +90,8 @@ public static class FundamentalComparisonStudy
             }
             var all = datasets[horizon.TargetId];
             var covered = all.Where(row => snapshots.TryGetValue((row.Symbol, row.AsOf), out var snapshot)
+                && (request.Profile != "Corporate" || request.FundamentalFeatures is not null && !request.FundamentalFeatures.Contains("DebtToAssets")
+                    || snapshot.HasQualifiedDebt())
                 && snapshot.Values.Count(value => value.HasValue) >= snapshot.Values.Length * (request.Profile == "Macro" ? 1 : request.MinimumFeatureCoverage)).ToArray();
             var development = covered.Where(row => request.DevelopmentSymbols.Contains(row.Symbol)).ToArray();
             var technicalDevelopment = all.Where(row => request.DevelopmentSymbols.Contains(row.Symbol)).ToArray();
@@ -348,8 +350,11 @@ public static class FundamentalComparisonStudy
                     continue;
                 }
                 var cik = CorporateIssuerRegistry.Resolve(symbol, request.CorporateCiks);
+                var calculations = await SecDebtCalculationFiles.ReadAsync(
+                    capture.DebtCalculationManifestPath is null ? null : Path.Combine(request.SourceDirectory, capture.DebtCalculationManifestPath),
+                    capture.DebtCalculationManifestSha256, capture.Sha256, cik, cancellationToken);
                 facts.AddRange(FundamentalSourceParser.ParseSec(text, cik, observed, capture.Sha256,
-                    symbol == "AAPL" ? ["DebtCurrent", "DebtNoncurrent", "CommercialPaper"] : ["DebtCurrent", "DebtNoncurrent", "ShortTermBorrowings"]));
+                    debtCalculationSources: calculations));
             }
         }
         if (facts.Count == 0)

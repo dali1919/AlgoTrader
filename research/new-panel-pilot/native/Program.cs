@@ -16,10 +16,12 @@ if (requests.Length == 0 || requests.Select(row => (row.Symbol, row.DecisionAt))
     throw new InvalidDataException("Nonempty distinct issuer/decision requests are required.");
 }
 var snapshots = new List<FundamentalFeatureSnapshot>();
-var sources = new Dictionary<(string Path, string Cik, string Hash, DateTimeOffset ObservedAt), FundamentalFactVersion[]>();
+var sources = new Dictionary<(string Path, string Cik, string Hash, DateTimeOffset ObservedAt, string? CalculationPath, string? CalculationHash), FundamentalFactVersion[]>();
 foreach (var request in requests)
 {
-    var key = (Path.GetFullPath(request.SourcePath), request.Cik, request.SourceHash, request.ObservedAt);
+    var key = (Path.GetFullPath(request.SourcePath), request.Cik, request.SourceHash, request.ObservedAt,
+        request.DebtCalculationManifestPath is null ? null : Path.GetFullPath(request.DebtCalculationManifestPath),
+        request.DebtCalculationManifestSha256);
     if (!sources.TryGetValue(key, out var facts))
     {
         var bytes = await File.ReadAllBytesAsync(key.Item1);
@@ -28,8 +30,10 @@ foreach (var request in requests)
         {
             throw new InvalidDataException("Source hash mismatch.");
         }
+        var calculations = await SecDebtCalculationFiles.ReadAsync(request.DebtCalculationManifestPath,
+            request.DebtCalculationManifestSha256, actualHash, request.Cik);
         facts = FundamentalSourceParser.ParseSec(System.Text.Encoding.UTF8.GetString(bytes), request.Cik,
-            request.ObservedAt, actualHash);
+            request.ObservedAt, actualHash, debtCalculationSources: calculations);
         sources.Add(key, facts);
     }
     var snapshot = new CorporateFeatureBuilder().Build(request.Symbol, request.Cik, request.DecisionAt,

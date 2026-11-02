@@ -39,7 +39,8 @@ public sealed class FundamentalFeatureTests
             facts.AddRange([Fact("Revenue", start, end, year == 2020 ? 100 : 120),
                 Fact("OperatingIncome", start, end, year == 2020 ? 10 : 24),
                 Fact("OperatingCashFlow", start, end, 30), Fact("NetIncome", start, end, 20),
-                Fact("Assets", null, end, 200), Fact("Debt", null, end, 50)]);
+                Fact("Assets", null, end, 200) with { Version = "Debt" + end }, Fact("Debt", null, end, 50),
+                Fact("Debt", null, end, 1) with { Concept = "DebtQualification", Unit = "binary" }]);
         }
 
         var result = new CorporateFeatureBuilder().Build("asset", "issuer", Decision, facts.ToArray(), FundamentalKnowledgeMode.HistoricalReconstruction);

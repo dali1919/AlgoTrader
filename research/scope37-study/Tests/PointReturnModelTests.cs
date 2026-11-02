@@ -1,3 +1,4 @@
+using AlgoTrader.Fundamental.Sources;
 using NativeFundamental;
 using NUnit.Framework;
 
@@ -12,7 +13,7 @@ public sealed class PointReturnModelTests
         features[0] = index - 50;
         var target = (index - 50) * .001;
         return new("A", "A-0", asOf, features, new double[9], "Corporate-Compact-v2", "snapshot", "source",
-            asOf.AddDays(64), target, .1 + target, .1);
+            asOf.AddDays(64), target, .1 + target, .1, SecDebtResolver.Policy, new string('a', 64));
     }
 
     [Test]

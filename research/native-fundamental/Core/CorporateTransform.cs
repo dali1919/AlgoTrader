@@ -12,7 +12,10 @@ public sealed record CorporateTransform(double[] Medians, double[] Lower, double
         }
         foreach (var row in rows)
         {
-            row.Validate();
+            if (!row.HasQualifiedDebt())
+            {
+                throw new ArgumentException("Unqualified debt cannot enter a corporate transform.");
+            }
         }
         var median = new double[9];
         var lower = new double[9];
@@ -34,7 +37,10 @@ public sealed record CorporateTransform(double[] Medians, double[] Lower, double
 
     public float[] Apply(FundamentalFeatureSnapshot snapshot)
     {
-        snapshot.Validate();
+        if (!snapshot.HasQualifiedDebt())
+        {
+            throw new ArgumentException("Unqualified debt cannot be imputed at inference.");
+        }
         if (!snapshot.FeatureNames.SequenceEqual(CorporateSnapshots.Names) || Medians.Length != 9 || Lower.Length != 9 || Upper.Length != 9)
         {
             throw new ArgumentException("A compatible frozen corporate transform is required.");

@@ -15,6 +15,7 @@
     <Compile Include="../../../src/AlgoTrader.Fundamental.Features/FundamentalFeatureSnapshot.cs" Link="Native/FundamentalFeatureSnapshot.cs" />
     <Compile Include="../../../src/AlgoTrader.Fundamental.Features/FundamentalKnowledgeMode.cs" Link="Native/FundamentalKnowledgeMode.cs" />
     <Compile Include="../../../src/AlgoTrader.Fundamental.Sources/FundamentalSourceParser.cs" Link="Native/FundamentalSourceParser.cs" />
+    <Compile Include="../../../src/AlgoTrader.Fundamental.Sources/SecDebt*.cs" Link="Native/%(Filename)%(Extension)" />
     <Compile Include="../../../src/AlgoTrader.MachineLearning.Contracts/MlContentIdentity.cs" Link="Native/MlContentIdentity.cs" />
   </ItemGroup>
 </Project>

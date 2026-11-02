@@ -1,4 +1,3 @@
-using System.Text.Json;
 using AlgoTrader.Fundamental.Features;
 using AlgoTrader.Fundamental.Sources;
 using NUnit.Framework;
@@ -8,223 +7,180 @@ namespace AlgoTrader.Fundamental.ML.Tests;
 [TestFixture]
 public sealed class SecDebtSemanticsTests
 {
-    private static readonly DateTimeOffset Observed = DateTimeOffset.Parse("2026-10-30T12:00:00Z");
-    private static readonly string[] Components = ["DebtCurrent", "DebtNoncurrent", "ShortTermBorrowings"];
-
-    private static string Source(params (string Tag, double Value, string Accession, string End, string Filed, string Unit, string? Start)[] rows)
+    [TestCase(DebtTestSource.Cik)]
+    [TestCase("0007654321")]
+    public void ParseSec_ReportedCurrentAggregate_ExcludesNoteMaturitiesForAnyIssuer(string cik)
     {
-        var taxonomy = new Dictionary<string, object>();
-        foreach (var concept in rows.GroupBy(row => row.Tag))
+        var facts = FundamentalSourceParser.ParseSec(DebtTestSource.Json(cik: cik), cik, DebtTestSource.Observed.AddDays(-1),
+            "company-hash", debtCalculationSources: [DebtTestSource.Capture(cik: cik)]);
+
+        Assert.That(facts.Single(fact => fact.Concept == "Debt").Value, Is.EqualTo(1000));
+        Assert.That(facts.Single(fact => fact.Concept == "Debt").FirstObservedAt, Is.EqualTo(DebtTestSource.Observed));
+        Assert.That(facts.Single(fact => fact.Concept == "DebtQualification").Value, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void ParseSec_DisjointCurrentSiblings_AddsEachOnce()
+    {
+        var amounts = DebtTestSource.Amounts();
+        amounts["ShortTermBorrowings"] = 70;
+        amounts["LongTermDebtCurrent"] = 30;
+        var edges = DebtTestSource.Edges().Append(("LiabilitiesCurrent", "LongTermDebtCurrent", 1m)).ToArray();
+
+        var result = DebtTestSource.Resolve(DebtTestSource.Json(amounts), DebtTestSource.Capture(DebtTestSource.Network(edges)));
+
+        Assert.That(result.Debt, Is.EqualTo(1000));
+        Assert.That(result.Components, Has.Length.EqualTo(3));
+    }
+
+    [TestCase("missing-current", "MissingOrConflicting")]
+    [TestCase("negative", "UnqualifiedDebtScopeOrSign")]
+    [TestCase("unbalanced", "Unreconciled")]
+    [TestCase("mixed-lease", "MixedDebtAndLeaseScope")]
+    [TestCase("unmapped", "UnmappedDebtScope")]
+    [TestCase("overlap", "OverlappingDebt")]
+    [TestCase("cycle", "OverlappingOrCyclic")]
+    public void ParseSec_UnsafePartition_QuarantinesInsteadOfGuessing(string scenario, string reason)
+    {
+        var amounts = DebtTestSource.Amounts();
+        var edges = DebtTestSource.Edges();
+        switch (scenario)
         {
-            var units = new Dictionary<string, object>();
-            foreach (var unit in concept.GroupBy(row => row.Unit))
-            {
-                units[unit.Key] = unit.Select(row =>
-                {
-                    var value = new Dictionary<string, object>
-                    {
-                        ["val"] = row.Value,
-                        ["accn"] = row.Accession,
-                        ["end"] = row.End,
-                        ["filed"] = row.Filed,
-                        ["form"] = "10-K"
-                    };
-                    if (row.Start is not null)
-                    {
-                        value["start"] = row.Start;
-                    }
-                    return value;
-                }).ToArray();
-            }
-            taxonomy[concept.Key] = new
-            {
-                units
-            };
+            case "missing-current": amounts.Remove("ShortTermBorrowings"); break;
+            case "negative": amounts["ShortTermBorrowings"] = -100; amounts["OtherLiabilitiesCurrent"] = 600; break;
+            case "unbalanced": amounts["LiabilitiesCurrent"] = 501; break;
+            case "mixed-lease":
+            case "unmapped":
+                var replacement = scenario == "mixed-lease" ? "LongTermDebtAndCapitalLeaseObligations" : "LongTermDebt";
+                amounts[replacement] = 900;
+                edges = edges.Select(edge => (edge.Parent, edge.Child == "LongTermDebtNoncurrent" ? replacement : edge.Child, edge.Weight)).ToArray();
+                break;
+            case "overlap":
+                amounts["OtherLiabilitiesCurrent"] = 340;
+                amounts["ShortTermDebtCurrent"] = 40;
+                edges = edges.Concat(new[] { ("LiabilitiesCurrent", "LongTermDebtCurrent", 1m),
+                    ("ShortTermBorrowings", "LongTermDebtCurrent", 1m), ("ShortTermBorrowings", "ShortTermDebtCurrent", 1m) }).ToArray();
+                break;
+            case "cycle": edges = edges.Append(("OtherLiabilitiesCurrent", "LiabilitiesCurrent", 0.8m)).ToArray(); break;
         }
-        return JsonSerializer.Serialize(new
+
+        var result = DebtTestSource.Resolve(DebtTestSource.Json(amounts), DebtTestSource.Capture(DebtTestSource.Network(edges)));
+
+        Assert.That(result.Debt, Is.Null);
+        Assert.That(result.Status, Does.StartWith(reason));
+    }
+
+    [TestCase("EUR", "2023-12-31", DebtTestSource.Accession)]
+    [TestCase("USD", "2023-09-30", DebtTestSource.Accession)]
+    [TestCase("USD", "2023-12-31", "0001234567-24-000099")]
+    public void ParseSec_IncompatibleContexts_DoesNotCombine(string unit, string end, string accession)
+    {
+        var result = DebtTestSource.Resolve(DebtTestSource.Json(changed: "ShortTermBorrowings", unit: unit, end: end, accession: accession), DebtTestSource.Capture());
+
+        Assert.That(result.Debt, Is.Null);
+    }
+
+    [Test]
+    public void ParseSec_ExplicitZero_DoesNotConfuseZeroWithAbsence()
+    {
+        var amounts = DebtTestSource.Amounts();
+        amounts["ShortTermBorrowings"] = 0;
+        amounts["OtherLiabilitiesCurrent"] = 500;
+
+        var result = DebtTestSource.Resolve(DebtTestSource.Json(amounts), DebtTestSource.Capture());
+
+        Assert.That(result.Debt, Is.EqualTo(900));
+    }
+
+    [Test]
+    public void ParseSec_LeaseInsideStandardNamedAggregate_UsesChildrenInsteadOfItsName()
+    {
+        var amounts = DebtTestSource.Amounts();
+        amounts["FinanceLeaseLiabilityCurrent"] = 40;
+        var edges = DebtTestSource.Edges().Concat(new[] { ("ShortTermBorrowings", "LongTermDebtCurrent", 1m),
+            ("ShortTermBorrowings", "FinanceLeaseLiabilityCurrent", 1m) }).ToArray();
+
+        var result = DebtTestSource.Resolve(DebtTestSource.Json(amounts), DebtTestSource.Capture(DebtTestSource.Network(edges)));
+
+        Assert.That(result.Debt, Is.EqualTo(960));
+    }
+
+    [Test]
+    public void ParseSec_UnboundNonDebtCaption_IsReportedWithoutInventingAnAmount()
+    {
+        var edges = DebtTestSource.Edges().Append(("LiabilitiesAndStockholdersEquity", "CommitmentsAndContingencies", 1m)).ToArray();
+
+        var result = DebtTestSource.Resolve(null, DebtTestSource.Capture(DebtTestSource.Network(edges)));
+
+        Assert.That(result.Debt, Is.EqualTo(1000));
+        Assert.That(result.Reason, Does.Contain("UnboundNonDebt"));
+    }
+
+    [TestCase("hash")]
+    [TestCase("url")]
+    [TestCase("duplicate")]
+    public void ParseSec_ContradictoryEvidenceIdentity_RejectsInput(string scenario)
+    {
+        var source = DebtTestSource.Capture();
+        var sources = scenario == "duplicate" ? new[] { source, source } : new[]
         {
-            cik = 2969,
-            facts = new Dictionary<string, object> { ["us-gaap"] = taxonomy }
-        });
+            scenario == "hash" ? source with { Sha256 = "bad" } : source with { Url = "https://www.sec.gov/Archives/other/foreign.xml" }
+        };
+
+        Assert.Throws<ArgumentException>(() => DebtTestSource.Resolve(null, sources));
     }
 
-    private static (string, double, string, string, string, string, string?) Row(string tag, double value,
-        string accession = "a", string end = "2023-12-31", string filed = "2024-02-01", string unit = "USD", string? start = null)
-        => (tag, value, accession, end, filed, unit, start);
-
-    [TestCase(null)]
-    [TestCase("LongTermDebtCurrent")]
-    [TestCase("LongTermDebtNoncurrent")]
-    public void ParseSec_ReportedLongTermTotal_UsesTotalWithoutAssumingMissingSplitIsZero(string? partialTag)
+    [TestCase("<broken>")]
+    [TestCase("<!DOCTYPE root [<!ENTITY x SYSTEM 'file:///etc/passwd'>]><root>&x;</root>")]
+    public void ParseSec_InvalidXml_QuarantinesWithoutDereferencing(string xml)
     {
-        var rows = new[] { Row("LongTermDebt", 100), Row("ShortTermBorrowings", 7) }.ToList();
-        if (partialTag is not null)
-        {
-            rows.Add(Row(partialTag, 30));
-        }
+        var result = DebtTestSource.Resolve(null, DebtTestSource.Capture(xml));
 
-        var facts = FundamentalSourceParser.ParseSec(Source(rows.ToArray()), "0000002969", Observed, "capture-hash", Components, ["a"]);
-
-        var debt = facts.Single(fact => fact.Concept == "Debt");
-        Assert.That(debt.Value, Is.EqualTo(107));
-        Assert.That(debt.SourceHash, Is.EqualTo("capture-hash"));
-        Assert.That(debt.Version, Is.EqualTo("a"));
-        Assert.That(debt.FirstObservedAt, Is.EqualTo(Observed));
-        Assert.That(facts.Any(fact => fact.Concept is "DebtCurrent" or "DebtNoncurrent" && fact.Value == 0), Is.False);
+        Assert.That(result.Status, Is.EqualTo("InvalidCalculationNetwork"));
     }
 
     [Test]
-    public void ParseSec_CompleteDeclaredComponents_PreservesExistingCalculationWithoutAddingTotal()
+    public void ParseSec_AccessionList_CannotAuthorizeAnUnprovenTotal()
     {
-        var json = Source(Row("LongTermDebt", 110), Row("LongTermDebtCurrent", 20),
-            Row("LongTermDebtNoncurrent", 80), Row("ShortTermBorrowings", 7));
-
-        var facts = FundamentalSourceParser.ParseSec(json, "0000002969", Observed, "hash", Components, ["a"]);
-
-        Assert.That(facts.Single(fact => fact.Concept == "Debt").Value, Is.EqualTo(107));
-    }
-
-    [TestCase("CommercialPaper")]
-    [TestCase("LongTermDebtAndCapitalLeaseObligations")]
-    [TestCase("LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities")]
-    public void ParseSec_IncompatibleAggregateOrShortTermProxy_DoesNotSubstitute(string tag)
-    {
-        var json = tag == "CommercialPaper"
-            ? Source(Row("LongTermDebt", 100), Row(tag, 7))
-            : Source(Row(tag, 100), Row("ShortTermBorrowings", 7));
-
-        var facts = FundamentalSourceParser.ParseSec(json, "0000002969", Observed, "hash", Components, ["a"]);
-
-        Assert.That(facts.Any(fact => fact.Concept == "Debt"), Is.False);
-    }
-
-    [TestCase("other", "2023-12-31", "USD", null)]
-    [TestCase("a", "2023-09-30", "USD", null)]
-    [TestCase("a", "2023-12-31", "EUR", null)]
-    [TestCase("a", "2023-12-31", "USD", "2023-01-01")]
-    public void ParseSec_TotalWithMismatchedContext_DoesNotReconstruct(string accession, string end, string unit, string? start)
-    {
-        var json = Source(Row("LongTermDebt", 100, accession, end, unit: unit, start: start), Row("ShortTermBorrowings", 7));
-
-        var facts = FundamentalSourceParser.ParseSec(json, "0000002969", Observed, "hash", Components, ["a"]);
-
-        Assert.That(facts.Any(fact => fact.Concept == "Debt"), Is.False);
-    }
-
-    [TestCase(-1, 7, 0)]
-    [TestCase(100, -1, 0)]
-    [TestCase(100, 7, 101)]
-    [TestCase(100, 7, -1)]
-    public void ParseSec_InvalidTotalOrPartialComponent_DoesNotReconstruct(double total, double shortTerm, double current)
-    {
-        var json = Source(Row("LongTermDebt", total), Row("ShortTermBorrowings", shortTerm), Row("LongTermDebtCurrent", current));
-
-        var facts = FundamentalSourceParser.ParseSec(json, "0000002969", Observed, "hash", Components, ["a"]);
-
-        Assert.That(facts.Any(fact => fact.Concept == "Debt"), Is.False);
+        Assert.Throws<ArgumentException>(() => FundamentalSourceParser.ParseSec(DebtTestSource.Json(), DebtTestSource.Cik,
+            DebtTestSource.Observed, "company-hash", reviewedDebtTotalAccessions: [DebtTestSource.Accession]));
     }
 
     [Test]
-    public void ParseSec_TotalFallback_PreservesPublicationAndObservationCutoffs()
+    public void ParseSec_PublicationAndObservationCutoffs_RemainStrict()
     {
-        var json = Source(Row("LongTermDebt", 100), Row("ShortTermBorrowings", 7, filed: "2024-02-03"));
-
-        var facts = FundamentalSourceParser.ParseSec(json, "0000002969", Observed, "hash", Components, ["a"]);
+        var facts = FundamentalSourceParser.ParseSec(DebtTestSource.Json(), DebtTestSource.Cik, DebtTestSource.Observed.AddDays(-1),
+            "company-hash", debtCalculationSources: [DebtTestSource.Capture()]);
         var debt = facts.Single(fact => fact.Concept == "Debt");
 
-        Assert.That(debt.AvailableFrom, Is.EqualTo(DateTimeOffset.Parse("2024-02-04T05:00:00Z")));
-        Assert.That(FundamentalAsOfReader.Read(facts, "0000002969", debt.AvailableFrom, FundamentalKnowledgeMode.HistoricalReconstruction)
+        Assert.That(FundamentalAsOfReader.Read(facts, DebtTestSource.Cik, debt.AvailableFrom, FundamentalKnowledgeMode.HistoricalReconstruction)
             .Any(fact => fact.Concept == "Debt"), Is.False);
-        Assert.That(FundamentalAsOfReader.Read(facts, "0000002969", debt.AvailableFrom.AddTicks(1), FundamentalKnowledgeMode.HistoricalReconstruction)
-            .Single(fact => fact.Concept == "Debt").Value, Is.EqualTo(107));
-        Assert.That(FundamentalAsOfReader.Read(facts, "0000002969", Observed, FundamentalKnowledgeMode.StrictObservedAsOf)
+        Assert.That(FundamentalAsOfReader.Read(facts, DebtTestSource.Cik, DebtTestSource.Observed, FundamentalKnowledgeMode.StrictObservedAsOf)
             .Any(fact => fact.Concept == "Debt"), Is.False);
-        Assert.That(FundamentalAsOfReader.Read(facts, "0000002969", Observed.AddTicks(1), FundamentalKnowledgeMode.StrictObservedAsOf)
-            .Single(fact => fact.Concept == "Debt").Value, Is.EqualTo(107));
+        Assert.That(FundamentalAsOfReader.Read(facts, DebtTestSource.Cik, DebtTestSource.Observed.AddTicks(1), FundamentalKnowledgeMode.StrictObservedAsOf)
+            .Single(fact => fact.Concept == "Debt").Value, Is.EqualTo(1000));
     }
 
     [Test]
-    public void ParseSec_NoDeclaredDebtComponents_DoesNotEnableAutomaticDebt()
+    public void ParseSec_SameRoleSplitAcrossLinks_CombinesItsEffectiveRelationships()
     {
-        var json = Source(Row("LongTermDebt", 100), Row("ShortTermBorrowings", 7));
+        var edges = DebtTestSource.Edges();
+        var a = DebtTestSource.Network(edges.Where(edge => edge.Parent != "LiabilitiesCurrent").ToArray());
+        var b = DebtTestSource.Network(edges.Where(edge => edge.Parent == "LiabilitiesCurrent").ToArray());
 
-        var facts = FundamentalSourceParser.ParseSec(json, "0000002969", Observed, "hash");
+        var result = DebtTestSource.Resolve(null, DebtTestSource.Capture(DebtTestSource.Combine(a, b)));
 
-        Assert.That(facts.Any(fact => fact.Concept == "Debt"), Is.False);
+        Assert.That(result.Debt, Is.EqualTo(1000));
     }
 
     [Test]
-    public void ParseSec_UnreviewedTotal_DoesNotAutomaticallyExpandCoverage()
+    public void ParseSec_ProhibitionInAnotherLinkOfSameRole_CannotBeIgnored()
     {
-        var json = Source(Row("LongTermDebt", 9442), Row("LongTermDebtNoncurrent", 8436), Row("ShortTermBorrowings", 1006));
+        var prohibition = DebtTestSource.Network([("LiabilitiesCurrent", "ShortTermBorrowings", 1m)])
+            .Replace("weight='1'", "weight='1' priority='1' use='prohibited'");
 
-        var facts = FundamentalSourceParser.ParseSec(json, "0000002969", Observed, "hash", Components);
+        var result = DebtTestSource.Resolve(null, DebtTestSource.Capture(DebtTestSource.Combine(DebtTestSource.Network(), prohibition)));
 
-        Assert.That(facts.Any(fact => fact.Concept == "Debt"), Is.False,
-            "A reported total can already include the reported short-term amount, as in GEHC's 2023 filing.");
-    }
-
-    [Test]
-    public void ParseSec_ReviewOfAnotherAccession_DoesNotAuthorizeCurrentFiling()
-    {
-        var json = Source(Row("LongTermDebt", 100), Row("ShortTermBorrowings", 7));
-
-        var facts = FundamentalSourceParser.ParseSec(json, "0000002969", Observed, "hash", Components, ["other"]);
-
-        Assert.That(facts.Any(fact => fact.Concept == "Debt"), Is.False);
-    }
-
-    [TestCase(" ", "a")]
-    [TestCase("a", "a")]
-    public void ParseSec_MalformedReviewPolicy_RejectsAmbiguousConfiguration(string first, string second)
-    {
-        var json = Source(Row("LongTermDebt", 100), Row("ShortTermBorrowings", 7));
-
-        Assert.Throws<ArgumentException>(() => FundamentalSourceParser.ParseSec(json, "0000002969", Observed,
-            "hash", Components, [first, second]));
-    }
-
-    [Test]
-    public void ParseSec_ExplicitZeroTotalAndShortTerm_PreservesReportedZero()
-    {
-        var json = Source(Row("LongTermDebt", 0), Row("ShortTermBorrowings", 0));
-
-        var facts = FundamentalSourceParser.ParseSec(json, "0000002969", Observed, "hash", Components, ["a"]);
-
-        Assert.That(facts.Single(fact => fact.Concept == "Debt").Value, Is.Zero);
-    }
-
-    [Test]
-    public void ParseSec_AlternativeExplicitPolicy_DoesNotReplaceItsComponents()
-    {
-        var json = Source(Row("LongTermDebt", 100), Row("ShortTermBorrowings", 7), Row("LongTermDebtCurrent", 20));
-
-        var facts = FundamentalSourceParser.ParseSec(json, "0000002969", Observed, "hash", ["DebtCurrent", "ShortTermBorrowings"]);
-
-        Assert.That(facts.Single(fact => fact.Concept == "Debt").Value, Is.EqualTo(27));
-    }
-
-    [Test]
-    public void ParseSec_ConflictingReportedTotals_RejectsAmbiguousFiling()
-    {
-        var json = Source(Row("LongTermDebt", 100), Row("LongTermDebt", 101), Row("ShortTermBorrowings", 7));
-
-        Assert.Throws<ArgumentException>(() => FundamentalSourceParser.ParseSec(json, "0000002969", Observed, "hash", Components));
-    }
-
-    [TestCase("2024-03-01T21:00:00Z", 0.535)]
-    [TestCase("2024-06-29T21:00:00Z", null)]
-    public void Build_ReportedDebtTotal_UsesNativeRatioAndUnchangedFreshness(string at, double? expected)
-    {
-        var json = Source(Row("LongTermDebt", 100), Row("ShortTermBorrowings", 7), Row("Assets", 200),
-            Row("Revenues", 50, start: "2023-01-01"));
-        var facts = FundamentalSourceParser.ParseSec(json, "0000002969", Observed, "hash", Components, ["a"]);
-
-        var snapshot = new CorporateFeatureBuilder().Build("APD", "0000002969", DateTimeOffset.Parse(at),
-            facts, FundamentalKnowledgeMode.HistoricalReconstruction, 180);
-
-        snapshot.Validate();
-        Assert.That(snapshot.Values[3], Is.EqualTo(expected));
-        Assert.That(snapshot.Profile, Is.EqualTo("Corporate-Compact-v2"));
+        Assert.That(result.Debt, Is.Null);
     }
 }

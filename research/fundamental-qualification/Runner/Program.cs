@@ -9,6 +9,7 @@ var inputs = JsonDocument.Parse(await File.ReadAllTextAsync(args[0])).RootElemen
 var decisions = JsonDocument.Parse(await File.ReadAllTextAsync(args[1])).RootElement;
 await using var output = new StreamWriter(new FileStream(args[2], FileMode.CreateNew));
 var statuses = new List<object>();
+await using var resolutions = new StreamWriter(new FileStream(args[2] + ".debt-resolutions.jsonl", FileMode.CreateNew));
 var sessions = decisions.EnumerateArray().ToArray();
 var closes = sessions.Select(session => session.GetProperty("close").GetDateTimeOffset()).ToArray();
 foreach (var input in inputs.EnumerateArray())
@@ -23,10 +24,18 @@ foreach (var input in inputs.EnumerateArray())
         {
             throw new ArgumentException("Source checksum mismatch.");
         }
+        var calculationPath = input.TryGetProperty("debtCalculationManifestPath", out var pathElement) ? pathElement.GetString() : null;
+        var calculationHash = input.TryGetProperty("debtCalculationManifestSha256", out var hashElement) ? hashElement.GetString() : null;
+        var calculations = await SecDebtCalculationFiles.ReadAsync(calculationPath, calculationHash, hash, cik);
+        var audit = new List<SecDebtResolution>();
         var facts = FundamentalSourceParser.ParseSec(System.Text.Encoding.UTF8.GetString(bytes), cik,
-            input.GetProperty("observedAt").GetDateTimeOffset(), hash, ["DebtCurrent", "DebtNoncurrent", "ShortTermBorrowings"],
-            input.TryGetProperty("reviewedDebtTotalAccessions", out var reviewed)
-                ? reviewed.Deserialize<string[]>(options) : null);
+            input.GetProperty("observedAt").GetDateTimeOffset(), hash,
+            debtCalculationSources: calculations, debtResolutions: audit);
+        foreach (var resolution in audit)
+        {
+            await resolutions.WriteLineAsync(JsonSerializer.Serialize(new { symbol, resolution }, options));
+        }
+        await resolutions.FlushAsync();
         var index = new FundamentalAsOfIndex(facts, FundamentalKnowledgeMode.HistoricalReconstruction);
         var builder = new CorporateFeatureBuilder();
         var boundaries = FundamentalCoverageIntervals.Boundaries(facts, closes, 180);
@@ -45,7 +54,7 @@ foreach (var input in inputs.EnumerateArray())
             {
                 counts[feature] += snapshot.Values[feature].HasValue ? length : 0;
             }
-            var full = snapshot.Values.All(value => value.HasValue);
+            var full = snapshot.Values.All(value => value.HasValue) && snapshot.HasQualifiedDebt();
             complete += full ? length : 0;
             intervals.Add(new
             {
@@ -58,6 +67,9 @@ foreach (var input in inputs.EnumerateArray())
                 complete = full,
                 valuesAtStart = snapshot.Values,
                 snapshotAtStart = snapshot.Id,
+                debtQualificationPolicy = SecDebtResolver.Policy,
+                debtQualificationSha256 = snapshot.HasQualifiedDebt()
+                    ? snapshot.Dependencies.Single(fact => fact.Concept == "DebtQualification").SourceHash : null,
                 missing = snapshot.FeatureNames.Where((_, i) => !snapshot.Values[i].HasValue).ToArray(),
                 sourceSha256 = hash,
                 decisionAtStart = closes[first]
@@ -79,7 +91,7 @@ foreach (var input in inputs.EnumerateArray())
         });
         Console.WriteLine(symbol + " audited: " + complete + " complete");
     }
-    catch (Exception error) when (error is ArgumentException or InvalidOperationException or FormatException or KeyNotFoundException)
+    catch (Exception error) when (error is ArgumentException or InvalidOperationException or FormatException or KeyNotFoundException or IOException or InvalidDataException or JsonException)
     {
         statuses.Add(new
         {

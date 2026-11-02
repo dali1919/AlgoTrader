@@ -1,3 +1,4 @@
+using AlgoTrader.Fundamental.Sources;
 using NUnit.Framework;
 
 namespace ScopeStudy.Tests;
@@ -6,12 +7,18 @@ public sealed class AdmissionTests
 {
     private static PreparedRow Row() => new("A", "A-0", DateTimeOffset.Parse("2020-01-02T21:00:00Z"),
         new float[50], new double[9], "Corporate-Compact-v2", "snapshot", "source",
-        DateTimeOffset.Parse("2020-04-02T20:00:00Z"), .1);
+        DateTimeOffset.Parse("2020-04-02T20:00:00Z"), .1, DebtQualificationPolicy: SecDebtResolver.Policy, DebtQualificationSha256: new string('a', 64));
 
     [Test]
     public void Validate_CompleteV2PriceOnlyRow_AcceptsResearchInput()
     {
         Assert.DoesNotThrow(() => StudyAdmission.Validate([Row()]));
+    }
+
+    [Test]
+    public void Validate_LegacyCompleteRowsWithoutDebtProof_RejectsBeforeStudy()
+    {
+        Assert.Throws<ArgumentException>(() => StudyAdmission.Validate([Row() with { DebtQualificationPolicy = null, DebtQualificationSha256 = null }]));
     }
 
     [Test]

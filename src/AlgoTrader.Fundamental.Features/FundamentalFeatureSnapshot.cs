@@ -12,6 +12,27 @@ public sealed record FundamentalFeatureSnapshot(string Id, string Symbol, DateTi
             Id = string.Empty
         });
 
+    public bool HasQualifiedDebt()
+    {
+        Validate();
+        var index = Array.IndexOf(FeatureNames, "DebtToAssets");
+        if (index < 0)
+        {
+            return true;
+        }
+        if (!Values[index].HasValue)
+        {
+            return false;
+        }
+        return Dependencies.Any(debt => debt.Concept == "Debt" && debt.Unit == "USD" && debt.PeriodStart is null && debt.Value >= 0
+            && Dependencies.Any(assets => assets.Concept == "Assets" && assets.Unit == "USD" && assets.PeriodStart is null
+                && assets.Issuer == debt.Issuer && assets.PeriodEnd == debt.PeriodEnd && assets.Version == debt.Version
+                && assets.Value > 0 && Values[index] == debt.Value / assets.Value)
+            && Dependencies.Any(marker => marker.Concept == "DebtQualification" && marker.Unit == "binary"
+                && marker.PeriodStart is null && marker.Value == 1 && marker.Issuer == debt.Issuer && marker.PeriodEnd == debt.PeriodEnd
+                && marker.Version == debt.Version && marker.SourceHash == debt.SourceHash));
+    }
+
     public void Validate()
     {
         if (string.IsNullOrWhiteSpace(Symbol) || string.IsNullOrWhiteSpace(Profile)

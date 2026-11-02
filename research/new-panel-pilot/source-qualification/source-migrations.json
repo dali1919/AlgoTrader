@@ -1,14 +1,20 @@
 {
   "src/AlgoTrader.Fundamental.Sources/FundamentalSourceParser.cs": {
     "frozenSourceSha256": "dce48cd59999f048025ffa05846e0fb0fcf12e6097ed0ddd2daca16aa28a6cea",
-    "currentSourceSha256": "c5918a50008bc9459a1a1a285d16d9971eb9aebd71ff1a69d85eb29ca6b58c94",
+    "currentSourceSha256": "462a58dfdb33f49b1c3e85fd077954754ff0219fcf152d7b74d937d8d33d34be",
     "archivedSourcePath": "research/new-panel-pilot/source-qualification/producer-sources/FundamentalSourceParser.cs.txt",
-    "reason": "Preserves the parent-income correction. Adds an opt-in same-filing LongTermDebt total fallback only for explicitly reviewed accessions under the canonical debt policy. Default outputs remain unchanged; unreviewed totals, missing short-term amounts and debt-and-lease substitutions remain blocked. Fresh coverage and rejected accounting counterexamples are recorded in research/fundamental-qualification/DEBT_SCOPE_AUDIT.md. Frozen producer bytes and receipts remain unchanged."
+    "reason": "Retains the immutable historical producer. Current debt requires a source-bound disjoint balance-sheet partition and matching qualification marker. No issuer-specific or accession-only approval bypass; unqualified debt is blocked before preprocessing and research. Historical receipts remain unchanged and do not certify the new implementation."
   },
   "src/AlgoTrader.Fundamental.Features/CorporateFeatureBuilder.cs": {
     "frozenSourceSha256": "88d7ab134d1076cfc3d24091d8e21329fb4b18749f07cfdca25ce8f95436e8ad",
-    "currentSourceSha256": "c3826ceb416f60e31682dbb60d59a0974081adadc7fd15700c5f1251805c3ca3",
+    "currentSourceSha256": "496888420890bd043bca3064913b4a5964feac8644686465361bc5d57b05c69b",
     "archivedSourcePath": "research/new-panel-pilot/source-qualification/producer-sources/CorporateFeatureBuilder.cs.txt",
-    "reason": "Corporate-Compact-v2 explicitly versions the corrected parent-income semantics; it does not relabel historical v1 outputs."
+    "reason": "Retains the immutable historical producer. Current debt requires a source-bound disjoint balance-sheet partition and matching qualification marker. No issuer-specific or accession-only approval bypass; unqualified debt is blocked before preprocessing and research. Historical receipts remain unchanged and do not certify the new implementation."
+  },
+  "src/AlgoTrader.Fundamental.Features/FundamentalFeatureSnapshot.cs": {
+    "frozenSourceSha256": "1c8dd62f779a028a044253f38637f46f4e9cf384297e55f74516190bf34754b7",
+    "currentSourceSha256": "0860387fa4fcd360bd42bb841be1ff00cbe01dcd674e2547485f487141c131b2",
+    "archivedSourcePath": "research/new-panel-pilot/source-qualification/producer-sources/FundamentalFeatureSnapshot.cs.txt",
+    "reason": "Retains the immutable historical producer. Current debt requires a source-bound disjoint balance-sheet partition and matching qualification marker. No issuer-specific or accession-only approval bypass; unqualified debt is blocked before preprocessing and research. Historical receipts remain unchanged and do not certify the new implementation."
   }
 }

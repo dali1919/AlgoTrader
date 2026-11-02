@@ -1,0 +1,144 @@
+{
+  "scope": "Actual local affected-project checks; full solution/global coverage is deferred to new-head GitHub CI.",
+  "sdk": "8.0.427",
+  "runtime": "8.0.33",
+  "nunit": {
+    "fundamental": {
+      "result": "Passed",
+      "total": 189,
+      "passed": 189,
+      "failed": 0,
+      "evidenceSha256": "94fb973834447e755d395125fa556fc01933557d742fe290bb34015ebe461cf7"
+    },
+    "nativeCorporate": {
+      "result": "Passed",
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "evidenceSha256": "de6d9d16de15bd02744ffeed432a9ab6946a04f2e31457fd532c83aed723274d"
+    },
+    "scopeStudy": {
+      "result": "Passed",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "evidenceSha256": "0960870673b64e3226382aae45ece5c19b44393a12e964415bc7b58a4eaafafe"
+    },
+    "intervals": {
+      "result": "Passed",
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "evidenceSha256": "b04a0a85292264d1927a3c6ae6afcdf9775c2f76cc2c956bcd7b7114c1c5f7b7"
+    }
+  },
+  "python": {
+    "capture": 7,
+    "frozenSources": 21,
+    "actualNativeReplay": 5
+  },
+  "builds": {
+    "affectedFundamentalTestDependencyClosure": 0,
+    "coverageRunner": 0,
+    "nativePanelReplay": 0,
+    "scopeStudyTests": 0,
+    "intervalTests": 0
+  },
+  "productionFormattingExitCode": 0,
+  "changedCoverage": {
+    "kind": "Affected fundamental suite only; not global solution coverage",
+    "comparisonSource": "6da50c3b6a679f2750766c7557765c8425c24da7",
+    "changedSourceCovered": 450,
+    "changedSourceLines": 472,
+    "files": [
+      {
+        "path": "src/AlgoTrader.Fundamental.Research/FundamentalComparisonStudy.cs",
+        "covered": 6,
+        "lines": 6
+      },
+      {
+        "path": "src/AlgoTrader.Fundamental.Research/FundamentalSourceCapture.cs",
+        "covered": 3,
+        "lines": 3
+      },
+      {
+        "path": "src/AlgoTrader.Fundamental.Features/CorporateFeatureBuilder.cs",
+        "covered": 1,
+        "lines": 1
+      },
+      {
+        "path": "src/AlgoTrader.Fundamental.Features/FundamentalFeatureSnapshot.cs",
+        "covered": 13,
+        "lines": 13
+      },
+      {
+        "path": "src/AlgoTrader.Fundamental.Sources/FundamentalSourceParser.cs",
+        "covered": 17,
+        "lines": 18
+      },
+      {
+        "path": "src/AlgoTrader.Fundamental.Sources/SecDebtCalculationFiles.cs",
+        "covered": 57,
+        "lines": 57
+      },
+      {
+        "path": "src/AlgoTrader.Fundamental.Sources/SecDebtCalculationNetwork.cs",
+        "covered": 55,
+        "lines": 56
+      },
+      {
+        "path": "src/AlgoTrader.Fundamental.Sources/SecDebtCalculationSource.cs",
+        "covered": 3,
+        "lines": 3
+      },
+      {
+        "path": "src/AlgoTrader.Fundamental.Sources/SecDebtInstanceFacts.cs",
+        "covered": 70,
+        "lines": 76
+      },
+      {
+        "path": "src/AlgoTrader.Fundamental.Sources/SecDebtResolution.cs",
+        "covered": 3,
+        "lines": 3
+      },
+      {
+        "path": "src/AlgoTrader.Fundamental.Sources/SecDebtResolver.cs",
+        "covered": 217,
+        "lines": 230
+      },
+      {
+        "path": "src/AlgoTrader.Fundamental.ML/FundamentalPreprocessor.cs",
+        "covered": 4,
+        "lines": 4
+      },
+      {
+        "path": "src/AlgoTrader.Fundamental.ML/FundamentalTrainer.cs",
+        "covered": 1,
+        "lines": 2
+      }
+    ],
+    "changedSourcePercent": 95.33898305084746
+  },
+  "environmentLimitation": "Local VSTest crashed in ShouldRunInProcess before assertions. NUnitLite executed the actual affected NUnit assemblies; coverlet.console instrumented production DLLs. No required CI gate was removed or weakened.",
+  "redEvidence": [
+    "Cross-link effective calculation graph composition and prohibition",
+    "Unspecified/unsupported numeric precision",
+    "Debt calculation arithmetic overflow",
+    "Unqualified debt admission before native and scope-study preprocessing",
+    "Truncated retained capture write",
+    "Different assets/debt accession binding",
+    "Duration marker cannot qualify an instant debt stock",
+    "XBRL priorities only override equivalent relationships, including non-exempt weight/order/custom attributes"
+  ],
+  "accountingSourceSha256": {
+    "src/AlgoTrader.Fundamental.Sources/SecDebtInstanceFacts.cs": "b4df457496bb31581017661459ebfedb0b44753170c963f6e07e7c22b7dcafd5",
+    "src/AlgoTrader.Fundamental.Sources/SecDebtCalculationFiles.cs": "3eeb5c4ab5f7004d6870942f3c66477fa91945a60e08cbc86a01452c873d5a17",
+    "src/AlgoTrader.Fundamental.Sources/SecDebtCalculationSource.cs": "2a0170c1ba8285eafb4522c2fed96cbd45cabff2cf80cab5d3151e2f94526de4",
+    "src/AlgoTrader.Fundamental.Sources/SecDebtResolver.cs": "193185add1debbf26d39c9abdfe2b9158fb586cabcdefe50387a5e32b996ba81",
+    "src/AlgoTrader.Fundamental.Sources/SecDebtResolution.cs": "5f9a9778bd35a4faa64d8283c57e12b60b328c1d02247fba1b82ac072116a4a8",
+    "src/AlgoTrader.Fundamental.Sources/SecDebtCalculationNetwork.cs": "fa11546bedfecd1f3e78b545c046291edad38334235a9189687df62c9b2adec6",
+    "src/AlgoTrader.Fundamental.Sources/FundamentalSourceParser.cs": "462a58dfdb33f49b1c3e85fd077954754ff0219fcf152d7b74d937d8d33d34be",
+    "src/AlgoTrader.Fundamental.Features/CorporateFeatureBuilder.cs": "496888420890bd043bca3064913b4a5964feac8644686465361bc5d57b05c69b",
+    "src/AlgoTrader.Fundamental.Features/FundamentalFeatureSnapshot.cs": "0860387fa4fcd360bd42bb841be1ff00cbe01dcd674e2547485f487141c131b2"
+  }
+}

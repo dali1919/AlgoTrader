@@ -68,9 +68,13 @@ public static class CorporateStudy
             {
                 throw new InvalidDataException("SEC issuer identity or retained source hash is inconsistent.");
             }
+            var calculations = await SecDebtCalculationFiles.ReadAsync(
+                capture.TryGetProperty("debtCalculationManifestPath", out var path) ? Path.Combine(sourceRoot, path.GetString()!) : null,
+                capture.TryGetProperty("debtCalculationManifestSha256", out var checksum) ? checksum.GetString() : null,
+                capture.GetProperty("sha256").GetString()!, cik);
             var facts = FundamentalSourceParser.ParseSec(System.Text.Encoding.UTF8.GetString(bytes), cik,
                 capture.GetProperty("observedAt").GetDateTimeOffset(), capture.GetProperty("sha256").GetString()!,
-                ["DebtCurrent", "DebtNoncurrent", "ShortTermBorrowings"]);
+                debtCalculationSources: calculations);
             sourceFacts.AddRange(facts);
             foreach (var snapshot in CorporateSnapshots.Build(symbol, cik, rows.Where(row => row.Symbol == symbol).Select(row => row.AsOf).ToArray(), facts))
             {
@@ -88,6 +92,10 @@ public static class CorporateStudy
                 name, observed = snapshots.Values.Count(value => value.Symbol == symbol && value.Values[index].HasValue)
             }).ToArray()
         }).ToArray());
+        if (snapshots.Values.Any(snapshot => !snapshot.HasQualifiedDebt()))
+        {
+            throw new InvalidDataException("The registered corporate cohort contains unqualified debt. Qualify its sources and register an eligible cohort before fitting.");
+        }
         var observations = new List<CorporateObservation>();
         var folds = new List<object>();
         foreach (var testStart in Enumerable.Range(0, 8).Select(index => start.AddMonths(index * 3)))

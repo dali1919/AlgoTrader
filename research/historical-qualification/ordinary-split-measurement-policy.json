@@ -1,0 +1,39 @@
+{
+  "rule": "FrozenOutcomeOrdinarySplitRecovery-v1",
+  "scope": "Historical reconstruction of already issued MediumRelativeSPY forecasts only",
+  "horizonSessions": 63,
+  "costMultiplier": 0.998,
+  "cutoff": "2026-10-28",
+  "events": [
+    {
+      "symbol": "MKC",
+      "firstExSession": "2020-12-01",
+      "type": "OrdinaryShareSplit",
+      "numerator": 2,
+      "denominator": 1,
+      "source": "https://www.sec.gov/Archives/edgar/data/63754/000006375421000020/mkc-20201130.htm",
+      "documentSha256": "f576a384d39d0fd8d194ff57592655017413a55ada20cc0ba64bf20188dbaf7f",
+      "requiredText": ["2-for-1 stock split", "December 1, 2020"]
+    },
+    {
+      "symbol": "SHW",
+      "firstExSession": "2021-04-01",
+      "type": "OrdinaryShareSplit",
+      "numerator": 3,
+      "denominator": 1,
+      "source": "https://www.sec.gov/Archives/edgar/data/89800/000119312521027314/d37953dex991.htm",
+      "documentSha256": "c0cd8a27cfa64c9ce0e6bf6145cb802befd82947ee050dab435f99b25f587bf3",
+      "requiredText": ["three-for-one stock split", "April 1, 2021"]
+    },
+    {
+      "symbol": "WMT",
+      "firstExSession": "2024-02-26",
+      "type": "OrdinaryShareSplit",
+      "numerator": 3,
+      "denominator": 1,
+      "source": "https://corporate.walmart.com/news/2024/01/30/walmart-announces-3-for-1-stock-split",
+      "documentSha256": "e8d4f57810ed7bf8d3b57d91557b7ce4bdec846023c0f06e36f5abfdc2ba812b",
+      "requiredText": ["3-for-1 Stock Split", "Feb. 26, 2024"]
+    }
+  ]
+}

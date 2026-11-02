@@ -48,3 +48,15 @@ Run the independent controls with `PYTHONPATH=research/historical-qualification/
 The separate admission function requires explicit price, fundamental, identity, event and chronology gates. Missing gates fail. Full numeric coverage never establishes legal security continuity, event-adjusted return correctness or point-in-time ingestion. Current historical candidates remain blocked unless all five gates are supported. Scope selection uses completeness only, without returns or model metrics; panel selection can still introduce survivorship and availability bias.
 
 The frontier is a research diagnostic, not an automatically selected or promoted production dataset. The consuming training pipeline must enforce the admission policy; no production entry point is changed by this research module.
+
+## Historical price measurement follow-up
+
+See [frozen forecast measurement recovery](MEASUREMENT_RECOVERY.md) for the opt-in
+ordinary-split and opening-price settlement audit. It preserves original
+forecasts and training data, leaves distinct-security distributions blocked,
+and does not extend the identity or predictive certification scope above.
+
+
+- [Evidence-bound distribution and entry-open resolution](MEASUREMENT_RESOLUTION.md):
+  follow-up frozen settlement ledger and a passing explicit closure gate for
+  all 51 mature scheduled cohorts and all 21 identified opening exceptions.

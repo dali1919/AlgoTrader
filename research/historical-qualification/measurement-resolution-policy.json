@@ -4,7 +4,7 @@
   "horizonSessions": 63,
   "costMultiplier": 0.998,
   "cutoff": "2026-10-28",
-  "referencePolicy": "Retain exact Q4/LSEG daily open; accept only when a frozen feed corroborates it under the unchanged tolerance. Never choose using return outcomes.",
+  "referencePolicy": "Retain prior Q4 adjudications. Resolve only the three reviewed outstanding openings using exact raw historical WIKI rows corroborating all four original OHLC fields. Preserve the Q4 disagreements and unchanged numeric tolerance. Use the public Quiver raw daily close only within old TLN security validity.",
   "priceConvention": "Parent: retained split-adjusted OHLC with documented synthetic adjustment reversed at entry; child: contemporaneous daily close excluding cash dividends.",
   "sources": {
     "distribution-OKE.html": {
@@ -186,6 +186,41 @@
       "url": "https://investors.bestbuy.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?exchange=XNYS&symbol=BBY&pageSize=200&startDate=Nov-12-2021&endDate=Nov-12-2021",
       "bytes": 155,
       "sha256": "cecb4e602a297cc1ba956b0ed38a6c392f94f773f6361e90d205dc49ee628616"
+    },
+    "wiki-reviewed-opens.json": {
+      "url": "https://www.kaggle.com/api/v1/datasets/download/marketneutral/quandl-wiki-prices-us-equites/WIKI_PRICES.csv",
+      "bytes": 2510,
+      "sha256": "c9e3b1b428900df82e4ed5736b9cdb50d15e4f3a330d6c3c6abcc436ea8aed80"
+    },
+    "wiki-meta.json": {
+      "url": "https://www.kaggle.com/api/v1/datasets/view/marketneutral/quandl-wiki-prices-us-equites",
+      "bytes": 4684,
+      "sha256": "99d2f5298690f3c7f0eff4ec34b0adc75cc60eb779aa2eef41f5da5f509642c0"
+    },
+    "wiki-extraction-receipt.json": {
+      "url": "https://www.kaggle.com/api/v1/datasets/download/marketneutral/quandl-wiki-prices-us-equites/WIKI_PRICES.csv",
+      "bytes": 408,
+      "sha256": "8b5c2056d15c9ee915f1f78a18b4200a0674eb824b489bb43e158491d586b790"
+    },
+    "HSY-2017-identity.html": {
+      "url": "https://www.sec.gov/Archives/edgar/data/47111/000004711118000011/a2017_formx10-kq4.htm",
+      "bytes": 3426940,
+      "sha256": "9439f361ceaeba4708e33767f8b52d354da2f751878531d6f641eeea8d063d1c"
+    },
+    "ANTM-2017-identity.html": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603918000003/R1.htm",
+      "bytes": 30091,
+      "sha256": "9abcf7434fd1a181c4373a511f93225fc78b5934e8afc906025be3bc1250cb7b"
+    },
+    "quiver-TLN.json": {
+      "url": "https://www.quiverquant.com/stock/TLN/historical-prices/data/",
+      "bytes": 63703,
+      "sha256": "d0106c38edc0eec43385cd8556617574cf3a43eb39bca00b1556999c3fbb24ca"
+    },
+    "old-TLN-delisting.html": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1622536/000119312516786494/d306108dex991.htm",
+      "bytes": 11040,
+      "sha256": "a11f780f2291480f8c9ef1f74fce421d312893b6658eaaba7cdd973aa44b59ad"
     }
   },
   "entryOpens": [
@@ -217,13 +252,41 @@
       "symbol": "HSY",
       "decision": "2016-11-18",
       "entry": "2016-11-21",
-      "sourcePath": "open-HSY-2016-11-21.json"
+      "sourcePath": "open-HSY-2016-11-21.json",
+      "supplementaryPath": "wiki-reviewed-opens.json",
+      "historicalSymbol": "HSY",
+      "archiveLineagePath": "wiki-meta.json",
+      "extractionReceiptPath": "wiki-extraction-receipt.json",
+      "expectedOriginalReferenceStatus": "ReferenceOnly",
+      "historicalIdentityReview": {
+        "path": "HSY-2017-identity.html",
+        "format": "html",
+        "requiredText": [
+          "THE HERSHEY COMPANY",
+          "New York Stock Exchange",
+          "HSY"
+        ]
+      }
     },
     {
       "symbol": "HSY",
       "decision": "2017-02-08",
       "entry": "2017-02-09",
-      "sourcePath": "open-HSY-2017-02-09.json"
+      "sourcePath": "open-HSY-2017-02-09.json",
+      "supplementaryPath": "wiki-reviewed-opens.json",
+      "historicalSymbol": "HSY",
+      "archiveLineagePath": "wiki-meta.json",
+      "extractionReceiptPath": "wiki-extraction-receipt.json",
+      "expectedOriginalReferenceStatus": "InvalidReferenceData",
+      "historicalIdentityReview": {
+        "path": "HSY-2017-identity.html",
+        "format": "html",
+        "requiredText": [
+          "THE HERSHEY COMPANY",
+          "New York Stock Exchange",
+          "HSY"
+        ]
+      }
     },
     {
       "symbol": "ELV",
@@ -235,7 +298,21 @@
       "symbol": "ELV",
       "decision": "2017-03-09",
       "entry": "2017-03-10",
-      "sourcePath": "open-ELV-2017-03-10.json"
+      "sourcePath": "open-ELV-2017-03-10.json",
+      "supplementaryPath": "wiki-reviewed-opens.json",
+      "historicalSymbol": "ANTM",
+      "archiveLineagePath": "wiki-meta.json",
+      "extractionReceiptPath": "wiki-extraction-receipt.json",
+      "expectedOriginalReferenceStatus": "ReferenceOnly",
+      "historicalIdentityReview": {
+        "path": "ANTM-2017-identity.html",
+        "format": "html",
+        "requiredText": [
+          "ANTM",
+          "Anthem, Inc.",
+          "0001156039"
+        ]
+      }
     },
     {
       "symbol": "ELV",
@@ -377,7 +454,7 @@
         ]
       },
       "childSourcePath": "reference-TLN.json",
-      "independentKind": "Unavailable",
+      "independentKind": "QuiverPublicHistoricalTable",
       "additionalReviews": [
         {
           "path": "ppl-shareowners.html",
@@ -388,7 +465,18 @@
             "June 1, 2015"
           ]
         }
-      ]
+      ],
+      "independentPath": "quiver-TLN.json",
+      "historicalIdentityReview": {
+        "path": "old-TLN-delisting.html",
+        "format": "html",
+        "requiredText": [
+          "Talen Energy Corporation",
+          "NYSE: TLN",
+          "December 6, 2016",
+          "ceased trading"
+        ]
+      }
     },
     {
       "parent": "APD",
@@ -500,5 +588,7 @@
       "archiveIdentityPath": "kaggle2020-symbols.data",
       "archiveLineagePath": "kaggle2020-meta.json"
     }
-  ]
+  ],
+  "closureScope": "All 51 matured scheduled cohorts, all five selected distribution windows and all 21 entry exceptions; one genuinely unmatured cohort remains excluded.",
+  "lineageLimit": "Different retained publishers corroborate the quotes; ultimate market-data ancestry and auction venue semantics are not globally certified."
 }

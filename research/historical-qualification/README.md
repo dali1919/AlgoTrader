@@ -58,4 +58,5 @@ and does not extend the identity or predictive certification scope above.
 
 
 - [Evidence-bound distribution and entry-open resolution](MEASUREMENT_RESOLUTION.md):
-  follow-up frozen settlement ledger and explicit remaining closure criteria.
+  follow-up frozen settlement ledger and a passing explicit closure gate for
+  all 51 mature scheduled cohorts and all 21 identified opening exceptions.

@@ -4,8 +4,11 @@
 baseline in [MEASUREMENT_RECOVERY.md](MEASUREMENT_RECOVERY.md). It addresses five
 frozen scheduled distribution windows and the 21 entry-open exceptions. It does
 not admit a new training dataset, retrain a model, reselect a portfolio or change
-an original provider file. Full closure remains blocked by the evidence gaps
-listed below; do not treat this increment as approval for the next research step.
+an original provider file.
+
+Point 2 is closed for this frozen scheduled measurement scope: all 51 mature
+cohorts and all 21 opening exceptions pass the explicit closure gate. The final
+cohort is genuinely unmatured at the frozen cutoff. Point 3 has not been started.
 
 ## Reviewed settlement contract
 
@@ -72,9 +75,14 @@ Two routes to the same Q4/LSEG feed are not independent sources. Corroboration i
 - APY and LTHM: the retained April 2020 Yahoo archive from
   `jacksoncrow/stock-market-dataset`, with its source description and exact
   NYSE symbol/name metadata row. Use `Close`, never dividend-adjusted `Adj Close`.
-- Original TLN: a Q4 reference exists, but no independent exact-date quote is
-  retained. It produces `referenceNetReturn` only and stays excluded from all
-  measured portfolio metrics. Current NASDAQ TLN is not the old NYSE security.
+- Original TLN: Q4 and the public Quiver historical table both report the
+  2015-07-06 raw close as 17.31. The parser uses the documented raw-close column,
+  never adjusted close, and admits only the reviewed 2015-2016 NYSE security
+  vintage. A retained SEC delisting notice binds the original issuer. The
+  public table contains later reused-symbol history; those rows and its chained
+  performance statistics are excluded. The public table endpoint is exposed by
+  the website's normal free-table JavaScript; no premium chart, login or API key
+  is used.
 
 The Air Products tax basis document uses VWAP and Dover's uses a high-low
 midpoint. Neither is a daily close and neither is used as an exit-price
@@ -85,10 +93,30 @@ another company's prices.
 For entry opens, preserve both frozen prices and compare the retained full
 precision Q4/LSEG reference to each using the unchanged tolerance
 `1e-4 + 1e-5 * max(abs(a), abs(b))`. Accept the reference only if at least one
-frozen feed corroborates it. An invalid OHLC range or a third price that matches
-neither feed remains unresolved. Do not round references to manufacture
-agreement, select by investment performance, or certify opening-auction venue
-semantics from this historical backfill.
+frozen feed corroborates it. Invalid or non-corroborated Q4 values stay retained.
+
+For exactly the three outstanding exceptions, a supplementary adjudication uses
+raw WIKI archive rows: ANTM 2017-03-10 (the historical symbol for frozen ELV),
+HSY 2016-11-21 and HSY 2017-02-09. Each archived **open, high, low and close**
+corroborates the original primary row under the unchanged tolerance. Preserve the
+failed Q4 adjudication inside `originalReference`; it is not overwritten.
+Previously admitted Q4 adjudications cannot be overridden by this supplementary
+path. No return value is used to select a reference.
+
+The three WIKI rows are an explicit extraction from the complete public Quandl
+WIKI archive mirrored by `marketneutral/quandl-wiki-prices-us-equites`. Retain
+the ZIP/payload hashes, original CSV header, exact raw lines, line numbers,
+field strings, archive metadata and historical SEC identity documents. Use raw
+`open/high/low/close`, never `adj_*`. The producer validates these retained
+extraction identities and corroborates all four fields. The separate verifier
+also checked the three original lines against the entire downloaded 15,389,314-row
+CSV payload. The original 2018 WIKI dataset is discontinued; its archive is an
+additional historical cross-check, not a current trading-data recommendation.
+
+These are separately retained publisher references. Ultimate upstream ancestry,
+exchange auction semantics and global raw-price quality are not certified. Do
+not round references to manufacture agreement, select by investment performance,
+or promote this historical backfill to an observed-as-of or learning dataset.
 
 ## Offline reproduction
 
@@ -108,8 +136,9 @@ python3 research/historical-qualification/tools/measurement_resolution.py \
   --evidence /private/resolution/raw \
   --resolution research/historical-qualification/measurement-resolution-policy.json \
   --manifest-sha256 31c28b18a69401cdb84d8c5b02cd2e2f132586e5a4b3a273355d62f9669b762c \
-  --resolution-sha256 858872d73379cb5035b7861ab33d8eed483884fc06c6c950d6ea9f5b829ea1de \
-  --output /private/new-resolution-output
+  --resolution-sha256 dafa69ecaa23ebecdd114a32dd8709711a0278682bcbd3551c6becf2c84f25cf \
+  --output /private/new-resolution-output \
+  --require-closure
 ```
 
 The output must not exist. The tool first regenerates the unchanged strict
@@ -121,28 +150,41 @@ remain blocked outside the five explicitly reviewed scheduled windows.
 
 ## Closure criteria and retained result
 
-The retained run increases complete common cohorts from 46 to 50 of 52 scheduled
-dates (43 before ordinary-split recovery). Four additional scheduled windows
-become measured; PPL remains blocked and one final cohort is immature at the
-original cutoff. All 46 previously complete cohorts retain identical members and
-returns. The four distribution outcomes are additional to the 189 ordinary-split
-outcomes, not a claim that all daily distribution-crossing labels are recovered.
+The retained replay produces 51 complete common cohorts out of 52 scheduled
+dates: every matured cohort is measured, and the last remains genuinely
+unmatured at the original cutoff. All five scheduled distribution windows and
+all 21 identified opening exceptions are resolved. The result has no remaining
+blocked scheduled cohorts or unresolved entries. The 50 previously complete
+cohorts preserve identical members and returns.
 
-Of 21 opening exceptions, 18 become corroborated settlements. Three remain
-quarantined:
+The original 43 complete cohorts increased to 46 with ordinary-split recovery,
+then 50 in the first distribution follow-up, and finally 51 with the corroborated
+old-TLN close. The 189 ordinary-split outcomes and five scheduled distribution
+outcomes yield 194 originally missing outcomes recovered. This is not a claim
+that every other daily distribution-crossing label is now admitted.
 
-| Security / entry | Remaining evidence gap | Acceptance criterion |
-| --- | --- | --- |
-| ELV / 2017-03-10 | Q4 166.975 corroborates neither frozen open under the unchanged tolerance | Retain an independently documented opening-price convention and corroborating exact-date quote |
-| HSY / 2016-11-21 | Q4 97.942 corroborates neither frozen open under the unchanged tolerance | Same; no arbitrary rounding or tolerance increase |
-| HSY / 2017-02-09 | Reference open 106.98 is below its stated daily low 107.23 | Obtain a coherent dated OHLC record with documented venue semantics |
-| Old NYSE TLN / 2015-07-06 | Q4 close 17.31 has no independent retained quote | Obtain the old security's independently sourced daily close and identity; never substitute current TLN |
+`--require-closure` exits unsuccessfully unless `measurementClosure.closed` is
+true. The gate requires exactly 52 scheduled cohorts, all 51 mature cohorts
+measured, one unmatured cohort, all five distribution windows measured and all
+21 entry opens corroborated. Reference-only values, invalid records, an omitted
+case or an empty dataset cannot satisfy the gate. It does not grant training
+admission, prospective validation or production activation; point 3 stays
+unstarted until separately requested.
 
-The three open exceptions are daily forecasts outside the scheduled common
-cohorts. Their quarantine does not remove an originally complete scheduled
-portfolio. A source gap is not a software failure that can be fixed by inventing
-a price. Point 2 is therefore improved but **not fully closed**. Keep point 3 on
-hold until these specific acceptance criteria are met, or a separately explicit
-research-scope decision is made. Current-vintage reconstruction, incomplete
-period coverage, fixed cost assumptions and reused research samples do not prove
-prospective alpha, trading profitability or production readiness.
+The local historical suite has 60 passing controls, including eight additional
+archive, historical-identity, raw-field, provenance and closure boundary tests.
+The independently written Decimal verifier checks all 621 original payloads,
+43 external captures, 53,458 unchanged frozen forecast/model identities, every
+measured daily outcome and every portfolio mean. It also confirms that all 50
+previously complete cohorts are byte-for-byte equivalent as decoded records.
+
+Code and tests stay in Git; private source captures and derived ledgers stay in
+the reproduction dossier. The full public WIKI download is identified by its
+hash and extraction recipe; the three exact reviewed rows are retained with the
+small evidence package. Reacquiring that large public archive is needed only to
+repeat full-payload extraction verification, not for normal offline settlement.
+
+The new input policy and producer are hash-bound in the report. The original
+failed Q4 values and prior incomplete reports remain available as evidence.
+Unchanged data-quality/maturity rules and explicitly bounded scope distinguish
+this closure from an unqualified certification of all market history.

@@ -43,6 +43,75 @@ def archive_quotes(data, metadata, identity):
     return csv_quotes(data)
 
 
+def wiki_quotes(data, symbol):
+    """Replay exact unadjusted rows selected from the retained WIKI archive."""
+    if any(re.fullmatch('[0-9a-f]{64}',data.get(key,'')) is None
+           for key in ['archiveSha256','payloadSha256']):
+        raise ValueError('Full archive and payload identities required')
+    fields = data['header'].split(',')
+    if fields[:6] != ['ticker','date','open','high','low','close']:
+        raise ValueError('Original WIKI raw-column schema required')
+    rows = []
+    for record in data['rows']:
+        original = next(csv.reader([record['rawLine']]))
+        values = record['values']
+        if (len(original) != len(fields) or dict(zip(fields,original)) != values
+                or record['symbol'] != values['ticker'] or record['session'] != values['date']
+                or isinstance(record['lineNumber'],bool) or not isinstance(record['lineNumber'],int)
+                or record['lineNumber'] < 2):
+            raise ValueError('Archive row identity or original line mismatch')
+        if values['ticker'] != symbol:
+            continue
+        day = datetime.strptime(values['date'],'%Y-%m-%d').date().isoformat()
+        rows.append(dict(session=day,**{f:float(values[f]) for f in recovery.FIELDS}))
+    if not rows:
+        raise ValueError('Reviewed historical symbol absent from archive rows')
+    return recovery.bar_index(sorted(rows,key=lambda row:row['session']))
+
+
+def adjudicate_archived_open(primary_bar, secondary, archive, entry, original_reference):
+    if 'acceptedOpen' in original_reference:
+        raise ValueError('Supplementary archive must resolve an outstanding exception only')
+    quote = archive.get(entry)
+    if quote is None:
+        return dict(status='MissingReferenceSession',originalReference=original_reference)
+    if any(not recovery.agrees(primary_bar[f],quote[f]) for f in recovery.FIELDS):
+        return dict(status='ArchivePriceDisagreement',originalReference=original_reference)
+    result = adjudicate_open(primary_bar['open'],secondary,quote['open'])
+    return dict(result,originalReference=original_reference,archiveComparedFields=4)
+
+
+def quiver_quotes(data, identity):
+    """Read the public table's raw-close column, within one historical security."""
+    if data['ticker'] != identity['symbol'] or data['trading_days'] != len(data['rows']):
+        raise ValueError('Public history symbol or row-count mismatch')
+    rows = []
+    for row in data['rows']:
+        if len(row) != 8:
+            raise ValueError('Reviewed public price-row schema required')
+        day = datetime.strptime(row[0],'%Y-%m-%d').date().isoformat()
+        if identity['validFrom'] <= day <= identity['validThrough']:
+            rows.append(dict(session=day,**dict(zip(recovery.FIELDS,row[1:5]))))
+    if not rows:
+        raise ValueError('No quotes in reviewed security vintage')
+    return recovery.bar_index(rows)
+
+
+def measurement_closure(cohorts, adjudications, ledgers):
+    measured = sum(v['status']=='PairedMeasured' for v in cohorts)
+    unmatured = sum(v['status']=='UnmaturedAtCutoff' for v in cohorts)
+    accepted = sum('acceptedOpen' in v and v['status'] in
+                   ('CorroboratedPrimary','CorroboratedSecondary','CorroboratedBoth')
+                   for v in adjudications)
+    distributions = sum(v['settlement']['status']=='Measured' for v in ledgers)
+    closed = (len(cohorts)==52 and measured==51 and unmatured==1
+              and len(adjudications)==accepted==21 and len(ledgers)==distributions==5)
+    return dict(closed=closed,scope='Frozen scheduled Medium63 measurement and the 21 identified entry exceptions',
+                measuredMatureCohorts=measured,unmaturedCohorts=unmatured,
+                resolvedEntryOpens=accepted,measuredDistributionWindows=distributions,
+                point3Started=False,trainingAdmissionGranted=False,prospectiveValidationGranted=False)
+
+
 def evidence_reader(root, manifest):
     if not manifest or any(not entry['url'].startswith('https://') for entry in manifest.values()):
         raise ValueError('Retained HTTPS source receipts required')
@@ -177,6 +246,19 @@ def run(dossier, split_documents, split_policy, evidence, resolution_path, outpu
             raise ValueError('Adjudication must match the sole retained entry-open exception')
         result = adjudicate_reference(expected[0]['primary'],expected[0]['secondary'],
                                       reader.json(review['sourcePath']),entry)
+        if 'supplementaryPath' in review:
+            if result['status'] != review['expectedOriginalReferenceStatus']:
+                raise ValueError('Supplementary evidence must match the reviewed outstanding exception')
+            lineage = reader.json(review['archiveLineagePath'])
+            if 'Quandl' not in lineage['description'] or lineage['ref'] != 'marketneutral/quandl-wiki-prices-us-equites':
+                raise ValueError('Reviewed WIKI archive lineage required')
+            archive = reader.json(review['supplementaryPath'])
+            provenance = reader.json(review['extractionReceiptPath'])
+            if archive['archiveSha256'] != provenance['zipSha256'] or archive['payloadSha256'] != provenance['payloadSha256']:
+                raise ValueError('Archive extraction provenance mismatch')
+            read_document(reader,review['historicalIdentityReview'])
+            archived = wiki_quotes(archive,review['historicalSymbol'])
+            result = adjudicate_archived_open(bars[symbol][entry],expected[0]['secondary'],archived,entry,result)
         adjudications.append(dict(review,**result))
         if 'acceptedOpen' not in result:
             continue
@@ -224,6 +306,9 @@ def run(dossier, split_documents, split_policy, evidence, resolution_path, outpu
             if end != '2016-10-03' or match is None:
                 raise ValueError('Exact dated issuer closing-price claim required')
             independent = float(match.group(1))
+        elif kind == 'QuiverPublicHistoricalTable':
+            read_document(reader,event['historicalIdentityReview'])
+            independent = quiver_quotes(reader.json(event['independentPath']),identity).get(end,{}).get('close')
         elif kind != 'Unavailable':
             raise ValueError('Unsupported independent price lineage')
         child = dict(session=end,securityId=event['childSecurityId'],currency='USD',field='close',
@@ -273,6 +358,7 @@ def run(dossier, split_documents, split_policy, evidence, resolution_path, outpu
                 'Normalized whole entitlement blocks; no account-specific fractional-share liquidation or tax modeling',
                 'Frozen 0.998 cost multiplier retained; no executable multi-security cost model or prospective alpha claim',
                 'Reference-only prices never enter measured cohorts'])
+    final['measurementClosure'] = measurement_closure(revised,adjudications,ledgers)
     output.mkdir(parents=True)
     for name,value in [('report.json',final),('cohorts.json',revised),('entry-open-adjudications.json',adjudications),
                        ('distribution-ledgers.json',ledgers),('changed-outcomes.json',changed),('evidence-receipts.json',reader.receipts),
@@ -289,9 +375,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ['dossier','split-documents','split-policy','evidence','resolution','output','manifest-sha256','resolution-sha256']:
         parser.add_argument('--'+name,required=True)
+    parser.add_argument('--require-closure',action='store_true',help='Exit unsuccessfully unless every frozen closure criterion passes')
     args = parser.parse_args()
-    print(json.dumps(run(args.dossier,args.split_documents,args.split_policy,args.evidence,args.resolution,args.output,
-                         args.manifest_sha256,args.resolution_sha256)))
+    report = run(args.dossier,args.split_documents,args.split_policy,args.evidence,args.resolution,args.output,
+                 args.manifest_sha256,args.resolution_sha256)
+    print(json.dumps(report))
+    if args.require_closure and not report['measurementClosure']['closed']:
+        raise SystemExit(2)
 
 
 if __name__ == '__main__':

@@ -109,5 +109,6 @@ controls without an additional workflow or solution build.
 
 The figures above describe this unchanged ordinary-split baseline. The separate
 [evidence-bound resolution](MEASUREMENT_RESOLUTION.md) adds explicit distributed
-position accounting and source-based opening-price adjudication. It documents
-which exceptions can be measured and which still lack sufficient evidence.
+position accounting and source-based opening-price adjudication. The final follow-up closes all five scheduled distribution windows and all
+21 entry-open exceptions with corroborating evidence; its explicit closure gate
+passes for all 51 mature scheduled cohorts.

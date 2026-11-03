@@ -22,6 +22,41 @@ class DebtCalculationTests(unittest.TestCase):
         self.assertEqual(MODULE.instance_name(raw, 'issuer_cal.xml'), 'issuer_htm.xml')
         self.assertEqual(MODULE.instance_name(self.index(['issuer_cal.xml', 'issuer.xml']), 'issuer_cal.xml'), 'issuer.xml')
 
+    def test_unique_schema_is_selected_only_without_a_standalone_calculation(self):
+        raw = self.index(['issuer.xsd', 'issuer_htm.xml'])
+        self.assertEqual(MODULE.calculation_name(raw, '1234567', '000123456724000001'), 'issuer.xsd')
+        self.assertEqual(MODULE.instance_name(self.index(['issuer.xsd', 'issuer.xml', 'another.xml']), 'issuer.xsd'), 'issuer.xml')
+        self.assertEqual(MODULE.calculation_name(self.index(['issuer.xsd', 'issuer_cal.xml']), '1234567', '000123456724000001'), 'issuer_cal.xml')
+        for names in [['a.xsd', 'b.xsd'], ['../issuer.xsd'], ['%2fissuer.xsd']]:
+            with self.subTest(names=names), self.assertRaises(ValueError):
+                MODULE.calculation_name(self.index(names), '1234567', '000123456724000001')
+
+    def test_embedded_schema_capture_retains_original_bytes_and_instance(self):
+        index = self.index(['issuer.xsd', 'issuer_htm.xml'])
+        schema = b'<schema xmlns="http://www.w3.org/2001/XMLSchema"><annotation><appinfo><link:linkbase xmlns:link="http://www.xbrl.org/2003/linkbase"><link:calculationLink/></link:linkbase></appinfo></annotation></schema>'
+        class Client:
+            def get(self, url):
+                return (index if url.endswith('index.json') else schema if url.endswith('.xsd') else b'<raw/>'), '2026-11-02T00:00:00+00:00'
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            row = MODULE.collect_capture(directory, '0001234567', '0001234567-24-000001', Client())
+            self.assertEqual(row['status'], 'Captured')
+            self.assertTrue(row['url'].endswith('issuer.xsd'))
+            self.assertEqual((directory / row['path']).read_bytes(), schema)
+            self.assertEqual(row['sha256'], MODULE.digest(schema))
+            self.assertEqual(row['instanceStatus'], 'Captured')
+
+    def test_schema_without_explicit_calculation_or_malformed_xml_stays_blocked(self):
+        index = self.index(['issuer.xsd', 'issuer_htm.xml'])
+        for schema in [b'<schema xmlns="http://www.w3.org/2001/XMLSchema"/>', b'<broken>',
+                       b'<link:linkbase xmlns:link="http://www.xbrl.org/2003/linkbase"><link:calculationLink/></link:linkbase>']:
+            class Client:
+                def get(self, url):
+                    return (index if url.endswith('index.json') else schema), '2026-11-02T00:00:00+00:00'
+            with tempfile.TemporaryDirectory() as temporary, self.subTest(schema=schema):
+                row = MODULE.collect_capture(Path(temporary), '0001234567', '0001234567-24-000001', Client())
+                self.assertEqual(row['status'], 'Blocked')
+
     def test_ambiguous_or_escaping_filenames_and_wrong_issuer_are_rejected(self):
         for names in [[], ['a_cal.xml', 'b_cal.xml'], ['../a_cal.xml'], ['%2fa_cal.xml']]:
             with self.subTest(names=names), self.assertRaises(ValueError):
@@ -112,3 +147,4 @@ class DebtCalculationTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+

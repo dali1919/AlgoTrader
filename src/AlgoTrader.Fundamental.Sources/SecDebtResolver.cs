@@ -40,13 +40,14 @@ public static class SecDebtResolver
         {
             var compact = source.Accession.Replace("-", string.Empty, StringComparison.Ordinal);
             var expected = $"/Archives/edgar/data/{long.Parse(cik, CultureInfo.InvariantCulture)}/{compact}/";
-            bool FilingUrl(string? url) => Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme == "https"
+            bool FilingUrl(string? url, bool allowSchema = false) => Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme == "https"
                 && uri.Host == "www.sec.gov" && string.IsNullOrEmpty(uri.Query) && string.IsNullOrEmpty(uri.Fragment)
                 && uri.AbsolutePath.StartsWith(expected, StringComparison.Ordinal)
                 && !Uri.UnescapeDataString(uri.AbsolutePath[expected.Length..]).Contains('/')
-                && uri.AbsolutePath.EndsWith(".xml", StringComparison.OrdinalIgnoreCase);
+                && (uri.AbsolutePath.EndsWith(".xml", StringComparison.OrdinalIgnoreCase)
+                    || (allowSchema && uri.AbsolutePath.EndsWith(".xsd", StringComparison.OrdinalIgnoreCase)));
             if (compact.Length != 18 || compact.Any(character => !char.IsAsciiDigit(character))
-                || !FilingUrl(source.Url)
+                || !FilingUrl(source.Url, allowSchema: true)
                 || !string.Equals(Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(source.Xml))), source.Sha256, StringComparison.OrdinalIgnoreCase)
                 || source.ObservedAt.Offset != TimeSpan.Zero)
             {
@@ -63,7 +64,8 @@ public static class SecDebtResolver
             }
             try
             {
-                graphs.Add(source.Accession, SecDebtCalculationNetwork.Parse(source.Xml));
+                graphs.Add(source.Accession, SecDebtCalculationNetwork.Parse(source.Xml,
+                    schemaExpected: source.Url.EndsWith(".xsd", StringComparison.OrdinalIgnoreCase)));
                 if (source.InstanceXml is not null)
                 {
                     instances.Add(source.Accession, SecDebtInstanceFacts.Parse(source.InstanceXml, cik));

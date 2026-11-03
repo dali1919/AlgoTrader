@@ -11,6 +11,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 
 
 def digest(raw):
@@ -22,6 +23,8 @@ def calculation_name(raw, cik, accession):
     if directory['name'].rstrip('/') != '/Archives/edgar/data/' + cik + '/' + accession:
         raise ValueError('Filing index identity mismatch')
     names = [row['name'] for row in directory['item'] if row['name'].lower().endswith(('_cal.xml', '-cal.xml'))]
+    if not names:
+        names = [row['name'] for row in directory['item'] if row['name'].lower().endswith('.xsd')]
     if len(names) != 1 or not local_name(names[0]):
         raise ValueError('One unambiguous local calculation linkbase is required')
     return names[0]
@@ -35,6 +38,7 @@ def instance_name(raw, calculation):
     names = [row['name'] for row in json.loads(raw)['directory']['item'] if row['name'].lower().endswith('.xml')]
     extracted = [name for name in names if name.lower().endswith('_htm.xml')]
     stem = re.sub(r'[_-]cal\.xml$', '', calculation, flags=re.I)
+    stem = re.sub(r'\.xsd$', '', stem, flags=re.I)
     direct = [name for name in names if name == stem + '.xml']
     candidates = extracted or direct or [name for name in names
         if name.lower() != 'filingsummary.xml' and not re.fullmatch(r'R\d+\.xml', name, flags=re.I)
@@ -104,6 +108,11 @@ def collect_capture(directory, cik, accession, client):
         name = calculation_name(raw, str(int(cik)), compact)
         result['url'] = base + name
         xml, observed = client.get(result['url'])
+        if name.lower().endswith('.xsd'):
+            document = ET.fromstring(xml)
+            if (document.tag != '{http://www.w3.org/2001/XMLSchema}schema'
+                    or not document.findall('.//{http://www.xbrl.org/2003/linkbase}calculationLink')):
+                raise ValueError('The filing schema must contain explicit embedded calculation networks')
         result.update(status='Captured', path=retain(directory, compact + '-cal', xml, '.xml'), sha256=digest(xml), observedAt=observed)
         try:
             result['instanceUrl'] = base + instance_name(raw, name)
@@ -112,7 +121,7 @@ def collect_capture(directory, cik, accession, client):
                           instanceSha256=digest(xml), instanceObservedAt=observed)
         except (OSError, ValueError, KeyError, http.client.HTTPException) as error:
             result.update(instanceStatus='Blocked', instanceReason=type(error).__name__ + ': ' + str(error))
-    except (OSError, ValueError, KeyError, http.client.HTTPException) as error:
+    except (OSError, ValueError, KeyError, http.client.HTTPException, ET.ParseError) as error:
         result.update(reason=type(error).__name__ + ': ' + str(error))
     return result
 

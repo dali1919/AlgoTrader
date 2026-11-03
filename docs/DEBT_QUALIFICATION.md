@@ -22,6 +22,8 @@ The comparison-study loader, native corporate study, native source replay and co
 
 ## Capture and offline qualification
 
+Calculation relationships may be embedded in a filing's XML Schema instead of a separate `_cal.xml` linkbase. When no standalone calculation linkbase is listed, the collector accepts one unambiguous local `.xsd` only if its retained bytes are an XML Schema containing explicit calculation networks. The native resolver accepts that exact SEC filing-bound schema as a calculation container, validates its schema root, and applies the same disjointness, reconciliation, issuer, hash and observation controls. An XSD without usable calculation relationships cannot qualify debt. Instance URLs remain `.xml` only. Existing blocked receipts are preserved; fresh captures must be explicitly bound rather than relabelled as previously accepted evidence.
+
 Each input declares `symbol`, ten-digit `cik`, `path`, `sha256` and `observedAt` for retained CompanyFacts. Capture uses at most eight requests per second and preserves unavailable-source dispositions. Interrupted HTTP bodies receive bounded retries; exhausted retries remain blocked rather than terminating the entire collection campaign:
 
 ```bash
@@ -34,3 +36,4 @@ dotnet run --project research/fundamental-qualification/Runner/FundamentalCovera
 Keep captures and outputs together, replacing machine-local paths explicitly when relocating them. The output includes an accession/period resolution ledger, complete/missing intervals, qualification policy and evidence identity. Verify all source hashes and all issuer dispositions. Compare the other eight ratios against the retained baseline, report coverage gains and losses, and keep failed inputs visible. Never edit old artifacts to make them match a new policy.
 
 Publication uses the conservative next New York date boundary. Qualification cannot precede the latest actual source observation under strict observed-as-of mode. Current captures can support historical reconstruction only when explicitly declared; they do not establish historically observed factor vintages, an investable historical universe, predictive improvement or trading readiness.
+

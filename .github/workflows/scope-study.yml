@@ -29,6 +29,11 @@ jobs:
       - name: Verify complete v2 data and fitting-only transforms
         run: dotnet run --project research/scope37-study/Tests/ScopeStudy.Tests.csproj -c Release -- --result=scope-study-tests.xml
 
+      - name: Build evidence-bound joint data admission
+        run: dotnet build research/joint-admission/Runner/JointAdmission.Runner.csproj -c Release --warnaserror
+      - name: Verify evidence-bound joint admission controls
+        run: dotnet run --project research/joint-admission/Tests/JointAdmission.Tests.csproj -c Release -- --result=joint-admission-tests.xml
+
       - name: Save shared NuGet downloads on master only
         if: github.event_name == 'push' && github.ref == 'refs/heads/master' && steps.nuget-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4

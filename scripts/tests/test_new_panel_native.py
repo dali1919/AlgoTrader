@@ -45,6 +45,48 @@ class NewPanelNativeTests(unittest.TestCase):
                                     capture_output=True, text=True)
             return result, json.loads((root / 'out.json').read_text()) if result.returncode == 0 else None
 
+    def test_same_source_with_different_debt_evidence_does_not_reuse_unqualified_cache(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            accession = '0000000001-24-000001'
+            amounts = {'Assets': 2000, 'AssetsCurrent': 800, 'AssetsNoncurrent': 1200,
+                       'LiabilitiesAndStockholdersEquity': 2000, 'LiabilitiesCurrent': 500,
+                       'ShortTermBorrowings': 100, 'OtherLiabilitiesCurrent': 400,
+                       'LongTermDebtNoncurrent': 900, 'StockholdersEquity': 600, 'Revenues': 100}
+            tags = {}
+            for name, value in amounts.items():
+                fact = {'end': '2023-12-31', 'filed': '2024-02-01', 'accn': accession, 'form': '10-K', 'val': value}
+                if name == 'Revenues':
+                    fact['start'] = '2023-01-01'
+                tags[name] = {'units': {'USD': [fact]}}
+            source = root / 'facts.json'
+            source.write_text(json.dumps({'cik': 1, 'facts': {'us-gaap': tags}}))
+            edges = [('Assets', 'AssetsCurrent'), ('Assets', 'AssetsNoncurrent'),
+                     ('LiabilitiesAndStockholdersEquity', 'LiabilitiesCurrent'),
+                     ('LiabilitiesAndStockholdersEquity', 'LongTermDebtNoncurrent'),
+                     ('LiabilitiesAndStockholdersEquity', 'StockholdersEquity'),
+                     ('LiabilitiesCurrent', 'ShortTermBorrowings'), ('LiabilitiesCurrent', 'OtherLiabilitiesCurrent')]
+            locations = ''.join(f"<l:loc x:label='{name}' x:href='taxonomy.xsd#us-gaap_{name}'/>" for name in amounts)
+            arcs = ''.join(f"<l:calculationArc x:arcrole='http://www.xbrl.org/2003/arcrole/summation-item' x:from='{a}' x:to='{b}' weight='1'/>" for a, b in edges)
+            xml = f"<l:linkbase xmlns:l='http://www.xbrl.org/2003/linkbase' xmlns:x='http://www.w3.org/1999/xlink'><l:calculationLink x:role='https://example.org/BalanceSheet'>{locations}{arcs}</l:calculationLink></l:linkbase>"
+            calculation = root / 'issuer_cal.xml'
+            calculation.write_text(xml)
+            manifest = root / 'manifest.json'
+            manifest.write_text(json.dumps({'cik': '0000000001', 'companyFactsSha256': hashlib.sha256(source.read_bytes()).hexdigest(),
+                'captures': [{'accession': accession, 'status': 'Captured', 'path': calculation.name,
+                    'sha256': hashlib.sha256(calculation.read_bytes()).hexdigest(), 'observedAt': '2026-11-02T00:00:00Z',
+                    'url': 'https://www.sec.gov/Archives/edgar/data/1/000000000124000001/issuer_cal.xml'}]}))
+            request = {'Symbol': 'SYNTHETIC', 'Cik': '0000000001', 'DecisionAt': '2024-03-01T21:00:00Z',
+                       'SourcePath': str(source), 'SourceHash': hashlib.sha256(source.read_bytes()).hexdigest(), 'MaximumAgeDays': 180}
+            qualified = {**request, 'DecisionAt': '2024-03-02T21:00:00Z', 'DebtCalculationManifestPath': str(manifest),
+                         'DebtCalculationManifestSha256': hashlib.sha256(manifest.read_bytes()).hexdigest()}
+            (root / 'requests.json').write_text(json.dumps([request, qualified]))
+            result = subprocess.run([DOTNET, str(self.assembly), str(root / 'requests.json'), str(root / 'out.json')], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            snapshots = json.loads((root / 'out.json').read_text())
+            self.assertIsNone(snapshots[0]['Values'][3])
+            self.assertEqual(snapshots[1]['Values'][3], .5)
+
     def test_actual_native_builder_reproduces_four_coherent_ratios(self):
         result, output = self.replay()
         self.assertEqual(result.returncode, 0, result.stderr)

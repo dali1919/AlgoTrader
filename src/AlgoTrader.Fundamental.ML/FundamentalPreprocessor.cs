@@ -7,6 +7,10 @@ public sealed record FundamentalPreprocessor(double[] Medians, double[] Lower, d
 {
     public static FundamentalPreprocessor Fit(FundamentalFeatureSnapshot[] rows)
     {
+        if (rows.Length == 0 || rows.Any(row => !row.HasQualifiedDebt()))
+        {
+            throw new ArgumentException("Selected debt requires accounting qualification before preprocessing.");
+        }
         var count = rows[0].Values.Length;
         var median = new double[count];
         var lower = new double[count];
@@ -37,6 +41,10 @@ public sealed record FundamentalPreprocessor(double[] Medians, double[] Lower, d
 
     public float[] Transform(FundamentalFeatureSnapshot row)
     {
+        if (!row.HasQualifiedDebt())
+        {
+            throw new ArgumentException("Unqualified debt cannot be imputed during inference.");
+        }
         var result = new float[Medians.Length * 3];
         for (var index = 0; index < Medians.Length; index++)
         {

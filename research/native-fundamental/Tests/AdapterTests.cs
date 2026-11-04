@@ -16,8 +16,10 @@ public sealed class AdapterTests
 
         var actual = fitted.Apply(missing);
         Assert.That(actual, Has.Length.EqualTo(27));
-        Assert.That(actual.Take(9), Is.All.EqualTo(2));
-        Assert.That(actual.Skip(9).Take(9), Is.All.EqualTo(0));
+        Assert.That(actual.Take(9).Where((_, index) => index != 3), Is.All.EqualTo(2));
+        Assert.That(actual[3], Is.EqualTo(.5f));
+        Assert.That(actual.Skip(9).Take(9).Where((_, index) => index != 3), Is.All.EqualTo(0));
+        Assert.That(actual[12], Is.EqualTo(1));
         fitted.Apply(Snapshot(1000000));
         Assert.That(fitted.Apply(missing), Is.EqualTo(actual));
     }
@@ -67,10 +69,28 @@ public sealed class AdapterTests
         Assert.That(repeated.KnowledgeMode, Is.EqualTo(FundamentalKnowledgeMode.HistoricalReconstruction));
     }
 
+    [Test]
+    public void CorporateTransform_UnprovenOrMissingDebt_RejectsBeforeImputation()
+    {
+        var unqualified = Snapshot(1) with { Dependencies = [] };
+        unqualified = unqualified with { Id = FundamentalFeatureSnapshot.ComputeId(unqualified) };
+        var fitted = new CorporateTransform(new double[9], new double[9], new double[9], new int[9]);
+
+        Assert.Throws<ArgumentException>(() => CorporateTransform.Fit([unqualified]));
+        Assert.Throws<ArgumentException>(() => fitted.Apply(unqualified));
+    }
+
     private static FundamentalFeatureSnapshot Snapshot(double? value)
     {
+        var at = DateTimeOffset.Parse("2025-01-02T21:00:00Z");
+        var values = Enumerable.Repeat(value, 9).ToArray();
+        values[3] = .5;
+        var debt = new FundamentalFactVersion("issuer", "Debt", "USD", null, new(2024, 12, 31), 50,
+            at.AddDays(-1), at.AddDays(-1), "filing", "proof");
+        var dependencies = new[] { debt, debt with { Concept = "Assets", Value = 100 },
+            debt with { Concept = "DebtQualification", Unit = "binary", Value = 1 } };
         var snapshot = new FundamentalFeatureSnapshot(string.Empty, "A", DateTimeOffset.Parse("2025-01-02T21:00:00Z"), "Corporate-Compact-v1",
-            CorporateSnapshots.Names, Enumerable.Repeat(value, 9).ToArray(), Enumerable.Repeat(90d, 9).ToArray(), FundamentalKnowledgeMode.HistoricalReconstruction, []);
+            CorporateSnapshots.Names, values, Enumerable.Repeat(90d, 9).ToArray(), FundamentalKnowledgeMode.HistoricalReconstruction, dependencies);
         return snapshot with { Id = FundamentalFeatureSnapshot.ComputeId(snapshot) };
     }
 }

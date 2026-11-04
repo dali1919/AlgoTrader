@@ -17,6 +17,9 @@ public sealed class SecIssuerIdentityTests
 
         var actual = FundamentalSourceParser.ParseSec(json, "0000002969", at, "raw-hash");
 
+        Assert.That(actual.Single(fact => fact.Concept == "DebtQualification").Value, Is.Zero);
+        Assert.That(actual.Any(fact => fact.Concept == "Debt"), Is.False);
+        actual = actual.Where(fact => fact.Concept == "Assets").ToArray();
         Assert.That(actual, Has.Length.EqualTo(1));
         Assert.That(actual[0].Issuer, Is.EqualTo("0000002969"));
         Assert.That(actual[0].SourceHash, Is.EqualTo("raw-hash"));

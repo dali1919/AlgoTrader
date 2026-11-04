@@ -17,11 +17,7 @@ public static class FundamentalSourceParser
         ["OperatingCashFlow"] = ["NetCashProvidedByUsedInOperatingActivities"],
         ["OperatingCashFlowContinuing"] = ["NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"],
         ["OperatingCashFlowDiscontinued"] = ["CashProvidedByUsedInOperatingActivitiesDiscontinuedOperations"],
-        ["Assets"] = ["Assets"],
-        ["DebtCurrent"] = ["LongTermDebtCurrent"],
-        ["DebtNoncurrent"] = ["LongTermDebtNoncurrent"],
-        ["CommercialPaper"] = ["CommercialPaper"],
-        ["ShortTermBorrowings"] = ["ShortTermBorrowings"]
+        ["Assets"] = ["Assets"]
     };
 
     public static FundamentalFactVersion[] ParseAlfred(string csv, string series, DateOnly vintage,
@@ -58,8 +54,20 @@ public static class FundamentalSourceParser
     }
 
     public static FundamentalFactVersion[] ParseSec(string json, string cik, DateTimeOffset observedAt,
-        string sourceHash, string[]? debtComponents = null)
+        string sourceHash, string[]? debtComponents = null, string[]? reviewedDebtTotalAccessions = null,
+        SecDebtCalculationSource[]? debtCalculationSources = null, ICollection<SecDebtResolution>? debtResolutions = null)
     {
+        if (reviewedDebtTotalAccessions is { Length: > 0 })
+        {
+            throw new ArgumentException("Accession-only approvals do not prove an accounting partition. Supply retained calculation sources.");
+        }
+        if (debtComponents is not null && (debtComponents.Length == 0
+            || debtComponents.Distinct().Count() != debtComponents.Length
+            || debtComponents.Any(component => component is not ("DebtCurrent" or "DebtNoncurrent"
+                or "LongTermDebtTotal" or "CommercialPaper" or "ShortTermBorrowings"))))
+        {
+            throw new ArgumentException("Distinct explicitly mapped debt components are required.");
+        }
         using var document = JsonDocument.Parse(json);
         var root = document.RootElement;
         var identity = root.GetProperty("cik");
@@ -163,26 +171,23 @@ public static class FundamentalSourceParser
                 });
             }
         }
-        if (debtComponents is not null)
+        // Tag lists cannot prove disjoint accounting scopes. All callers use
+        // the same source-bound balance-sheet resolver.
+        foreach (var resolution in SecDebtResolver.Resolve(root, cik, observedAt, sourceHash, debtCalculationSources ?? []))
         {
-            if (debtComponents.Length == 0 || debtComponents.Distinct().Count() != debtComponents.Length
-                || debtComponents.Any(component => !Tags.ContainsKey(component)))
+            debtResolutions?.Add(resolution);
+            var qualified = resolution.Debt.HasValue;
+            var marker = new FundamentalFactVersion(cik, "DebtQualification", "binary", null, resolution.PeriodEnd,
+                qualified ? 1 : 0, resolution.AvailableFrom, resolution.FirstObservedAt, resolution.Accession, resolution.SourceHash);
+            facts.Add(marker);
+            if (qualified)
             {
-                throw new ArgumentException("Distinct explicitly mapped debt components are required.");
-            }
-            foreach (var group in facts.Where(fact => fact.PeriodStart is null && debtComponents.Contains(fact.Concept))
-                .GroupBy(fact => (fact.PeriodEnd, fact.Version)).ToArray())
-            {
-                if (group.Select(fact => fact.Concept).Distinct().Count() == debtComponents.Length)
+                facts.Add(marker with
                 {
-                    var first = group.First();
-                    facts.Add(first with
-                    {
-                        Concept = "Debt",
-                        Value = group.Sum(fact => fact.Value),
-                        AvailableFrom = group.Max(fact => fact.AvailableFrom)
-                    });
-                }
+                    Concept = "Debt",
+                    Unit = "USD",
+                    Value = (double)resolution.Debt!.Value
+                });
             }
         }
         return facts.OrderBy(fact => fact.Concept).ThenBy(fact => fact.PeriodEnd)

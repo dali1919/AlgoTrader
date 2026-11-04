@@ -1,14 +1,20 @@
 {
   "src/AlgoTrader.Fundamental.Sources/FundamentalSourceParser.cs": {
     "frozenSourceSha256": "dce48cd59999f048025ffa05846e0fb0fcf12e6097ed0ddd2daca16aa28a6cea",
-    "currentSourceSha256": "a7938db4eae4820b57dc4d27096a9f62e5b02154afde8cc9349b78b6eb78ea7b",
+    "currentSourceSha256": "462a58dfdb33f49b1c3e85fd077954754ff0219fcf152d7b74d937d8d33d34be",
     "archivedSourcePath": "research/new-panel-pilot/source-qualification/producer-sources/FundamentalSourceParser.cs.txt",
-    "reason": "Current profile reconstructs parent-attributable income from explicit same-filing consolidated profit minus minority income. This semantic correction requires fresh qualification; historical producer bytes and receipts remain unchanged."
+    "reason": "Retains the immutable historical producer. Current debt requires a source-bound disjoint balance-sheet partition and matching qualification marker. No issuer-specific or accession-only approval bypass; unqualified debt is blocked before preprocessing and research. Historical receipts remain unchanged and do not certify the new implementation."
   },
   "src/AlgoTrader.Fundamental.Features/CorporateFeatureBuilder.cs": {
     "frozenSourceSha256": "88d7ab134d1076cfc3d24091d8e21329fb4b18749f07cfdca25ce8f95436e8ad",
-    "currentSourceSha256": "c3826ceb416f60e31682dbb60d59a0974081adadc7fd15700c5f1251805c3ca3",
+    "currentSourceSha256": "496888420890bd043bca3064913b4a5964feac8644686465361bc5d57b05c69b",
     "archivedSourcePath": "research/new-panel-pilot/source-qualification/producer-sources/CorporateFeatureBuilder.cs.txt",
-    "reason": "Corporate-Compact-v2 explicitly versions the corrected parent-income semantics; it does not relabel historical v1 outputs."
+    "reason": "Retains the immutable historical producer. Current debt requires a source-bound disjoint balance-sheet partition and matching qualification marker. No issuer-specific or accession-only approval bypass; unqualified debt is blocked before preprocessing and research. Historical receipts remain unchanged and do not certify the new implementation."
+  },
+  "src/AlgoTrader.Fundamental.Features/FundamentalFeatureSnapshot.cs": {
+    "frozenSourceSha256": "1c8dd62f779a028a044253f38637f46f4e9cf384297e55f74516190bf34754b7",
+    "currentSourceSha256": "0860387fa4fcd360bd42bb841be1ff00cbe01dcd674e2547485f487141c131b2",
+    "archivedSourcePath": "research/new-panel-pilot/source-qualification/producer-sources/FundamentalFeatureSnapshot.cs.txt",
+    "reason": "Retains the immutable historical producer. Current debt requires a source-bound disjoint balance-sheet partition and matching qualification marker. No issuer-specific or accession-only approval bypass; unqualified debt is blocked before preprocessing and research. Historical receipts remain unchanged and do not certify the new implementation."
   }
 }

@@ -57,6 +57,27 @@ public sealed class CorporateFeatureBuilder
             return quarters.Sum(fact => fact.Value);
         }
         double? Divide(double? numerator, double? denominator) => denominator > 0 ? numerator / denominator : null;
+        double? QualifiedDebt(DateOnly at)
+        {
+            var qualification = eligible.SingleOrDefault(fact => fact.Concept == "DebtQualification"
+                && fact.Unit == "binary" && fact.PeriodStart is null && fact.PeriodEnd == at);
+            if (qualification is not null)
+            {
+                used.Add(qualification);
+            }
+            var debt = eligible.SingleOrDefault(fact => fact.Concept == "Debt" && fact.Unit == "USD"
+                && fact.PeriodStart is null && fact.PeriodEnd == at);
+            var assets = eligible.SingleOrDefault(fact => fact.Concept == "Assets" && fact.Unit == "USD"
+                && fact.PeriodStart is null && fact.PeriodEnd == at);
+            if (qualification?.Value != 1 || debt is null || assets is null || assets.Version != debt.Version
+                || debt.Version != qualification.Version
+                || debt.SourceHash != qualification.SourceHash)
+            {
+                return null;
+            }
+            used.Add(debt);
+            return debt.Value;
+        }
         var values = new double?[9];
         if (end.HasValue && age <= maximumAgeDays)
         {
@@ -73,7 +94,7 @@ public sealed class CorporateFeatureBuilder
             var assets = Stock("Assets", end.Value);
             var oldAssets = oldEnd.HasValue ? Stock("Assets", oldEnd.Value) : null;
             var meanAssets = oldAssets.HasValue && assets.HasValue ? (assets + oldAssets) / 2 : null;
-            var debt = Stock("Debt", end.Value);
+            var debt = QualifiedDebt(end.Value);
             values = [oldRevenue > 0 ? revenue / oldRevenue - 1 : null, Divide(operating, revenue),
                 Divide(cashFlow, meanAssets), Divide(debt, assets), Divide(income - cashFlow, meanAssets),
                 Divide(operating, revenue) - Divide(oldOperating, oldRevenue), Divide(income, revenue),

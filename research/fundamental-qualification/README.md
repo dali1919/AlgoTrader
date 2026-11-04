@@ -1,6 +1,6 @@
 # Fundamental completeness qualification
 
-This opt-in research tool measures complete windows under the existing native nine-ratio corporate contract. It retains a strict 180-day maximum age, explicit debt components, historical-reconstruction knowledge mode and all supplied exchange sessions. It does not impute missing values, change accounting mappings, train models or certify security continuity.
+This opt-in research tool measures complete windows under the existing native nine-ratio corporate contract. It retains a strict 180-day maximum age, source-bound disjoint balance-sheet debt, historical-reconstruction knowledge mode and all supplied exchange sessions. It does not impute missing values, train models or certify security continuity. Any reviewed source mapping requires a new replay and must not relabel historical receipts.
 
 ## Exact event intervals
 
@@ -25,6 +25,8 @@ Eight interval controls cover strict publication timing, UTC staleness, mixed is
 
 ## Admission limits
 
+The [37-candidate debt audit](DEBT_SCOPE_AUDIT.md) is a retained historical assessment. Its accession-only total fallback is retired: passing an approval list to the parser is rejected, and numerical completeness no longer authorizes debt admission. Current callers must supply hash-bound calculation/instance captures under the shared [debt qualification rule](../../docs/DEBT_QUALIFICATION.md). The coverage runner exports every accession/period disposition and qualification evidence identity. GEHC's note-level current maturity is not added to its reported current borrowing aggregate. Remaining ambiguous periods are quarantined before studies.
+
 Fundamental completeness, price quality, issuer/security identity, corporate events and chronology remain distinct gates. New issuer discovery and current SEC metadata do not establish a historical investable universe. Companies with malformed source facts remain blocked pending source review. The joint certified admission list remains empty while identity/event evidence is unresolved; numerical completeness alone cannot activate training.
 
 ## Frozen producer compatibility
@@ -34,3 +36,7 @@ The earlier source-qualification receipt and its native-producer binding remain 
 ## Parent-income semantics in Corporate-Compact-v2
 
 NetIncomeLoss denotes income attributable to the parent. ProfitLoss includes noncontrolling interests and is not an alias. Parent income may be reconstructed only as ProfitLoss minus an explicitly reported signed NetIncomeLossAttributableToNoncontrollingInterest for the same period and accession, using the latest component availability and composite provenance. Missing minority income is never assumed zero. Direct reported parent income remains authoritative. Historical v1 receipts retain their old producer; current coverage must be recalculated, and prior model artifacts are not promoted by this correction.
+
+## Generic debt qualification replay
+
+The [37-issuer replay](GENERIC_DEBT_QUALIFICATION_2026-11-02.md) and [machine-readable results](generic-debt-qualification-results.json) supersede accession-only debt approvals. They report accepted partitions, quarantines, coverage gains/losses and unchanged other-eight-factor values. Software CI and accounting qualification remain distinct controls.

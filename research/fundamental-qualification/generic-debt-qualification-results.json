@@ -1,0 +1,2552 @@
+{
+  "policy": "SEC-BalanceSheet-DisjointDebt-v1",
+  "temporalMode": "HistoricalReconstruction",
+  "sourceObservationDate": "2026-11-02",
+  "restoredCodeCheckpoint": "93e08cce43a03ce40bc2d25ef8dcf4a5bedb2260",
+  "currentCodeTree": "63946168ae4f42ad2ef9b217438700aeb8648c5e",
+  "publicationStatus": "AuthorizedByUser;NewHeadCiPending",
+  "metrics": {
+    "windowStart": "2014-01-02",
+    "lastSession": "2026-10-28",
+    "issuerCount": 37,
+    "sessions": 3225,
+    "issuerSessions": 119325,
+    "baselineCompleteIssuerSessions": 54952,
+    "qualifiedCompleteIssuerSessions": 35460,
+    "baselineMedianCompleteIssuers": 17,
+    "medianQualifiedCompleteIssuers": 11,
+    "baselineLastSessionCompleteIssuers": 14,
+    "lastSessionCompleteIssuers": 12,
+    "issuersWithAnyQualifiedPeriod": 27,
+    "issuersWithAllPeriodsQualified": 1,
+    "issuersFullyQuarantined": 10,
+    "filingPeriods": 5565,
+    "qualifiedFilingPeriods": 1762,
+    "quarantinedFilingPeriods": 3803,
+    "qualifiedWithUnboundNonDebtWarnings": 834,
+    "otherEightRatioMismatchSessions": 0,
+    "captureCounts": {
+      "Captured": 2456,
+      "instance:Captured": 2453,
+      "Blocked": 21,
+      "instance:Blocked": 3
+    },
+    "nativeReplayFailedIssuers": 0,
+    "newlyCompleteIssuerSessions": 13117,
+    "noLongerCompleteIssuerSessions": 32609
+  },
+  "integrityRecaptures": [
+    {
+      "symbol": "AEP",
+      "accession": "0000004904-16-000086",
+      "instancePath": "000000490416000086-instance-50d9e907c80be6177d08.xml",
+      "instanceSha256": "50d9e907c80be6177d0826b8b8ae145f98ab6a4a347722f99a18e7623d742036",
+      "instanceObservedAt": "2026-11-02T17:08:22.236154+00:00",
+      "instanceUrl": "https://www.sec.gov/Archives/edgar/data/4904/000000490416000086/aep-20160630.xml",
+      "actualRetainedSha256": "1600c0e1edf19ff7ee8f0cc7c69ca0f2633fe9ecb02c7878ffee8dbb3668e03a",
+      "actualRetainedBytes": 37748736,
+      "disposition": "QuarantinedRetainedByteMismatch",
+      "replacementPath": "000000490416000086-instance-recaptured-50d9e907c80be6177d08.xml",
+      "replacementSha256": "50d9e907c80be6177d0826b8b8ae145f98ab6a4a347722f99a18e7623d742036"
+    }
+  ],
+  "issuers": [
+    {
+      "symbol": "ABT",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 148,
+      "qualifiedFilingPeriods": 57,
+      "rejectedFilingPeriods": 91,
+      "qualifiedWithWarnings": 14,
+      "debtValueChangedSessionsAllHistory": 1532,
+      "baselineCompleteSessions2014": 2064,
+      "completeSessions2014": 856,
+      "baselineDebtSessions2014": 2099,
+      "qualifiedDebtSessions2014": 891,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "Qualified": 57,
+        "UnsupportedCustomLiability:abt_EmployeeRelatedAndDividendsPayableCurrent": 11,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 8,
+        "UnsupportedCustomLiability:abt_PostEmploymentObligationsDeferredIncomeTaxesAndOtherLongTermLiabilities": 72
+      },
+      "topBlockers": [
+        [
+          "UnsupportedCustomLiability:abt_PostEmploymentObligationsDeferredIncomeTaxesAndOtherLongTermLiabilities",
+          72
+        ],
+        [
+          "Qualified",
+          57
+        ],
+        [
+          "UnsupportedCustomLiability:abt_EmployeeRelatedAndDividendsPayableCurrent",
+          11
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          8
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000001800",
+      "companyFactsSha256": "5d751f73769f5c0a1f9bee0de16cb39d8961cf3f1ebb5558d555bb2678afb4ff",
+      "calculationManifestSha256": "19668b6bbb6d70ccab2f9fbdbdd57e7f64919f78ce25ae0b21e9b09979417e0a",
+      "filings": 68,
+      "calculationCaptures": 68,
+      "instanceCaptures": 68,
+      "intervalsSha256": "2354c1bfbeb5e347a5587e937d1a31dc7aed3ae105ddd3435a5d02f92617a8e0",
+      "debtResolutionsSha256": "956a895dd84124f2439f6543dd659c68fdcfd0d005bd4b66c13ac92a11661cc4",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 1208
+    },
+    {
+      "symbol": "AEE",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 140,
+      "qualifiedFilingPeriods": 20,
+      "rejectedFilingPeriods": 120,
+      "qualifiedWithWarnings": 8,
+      "debtValueChangedSessionsAllHistory": 3175,
+      "baselineCompleteSessions2014": 2703,
+      "completeSessions2014": 235,
+      "baselineDebtSessions2014": 2903,
+      "qualifiedDebtSessions2014": 235,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "Qualified": 20,
+        "AmbiguousBalanceSheetNetworks": 2,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 2,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings": 4,
+        "MissingOrConflictingBalanceSheetFact:aee_DerivativeLiabilitiesAffiliatesCurrent": 6,
+        "UnreconciledBalanceSheet:us-gaap_LiabilitiesAndStockholdersEquity": 6,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_Liabilities": 2,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_AccountsPayableRelatedPartiesCurrent": 62,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_TaxesPayableCurrent": 14,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_OtherShortTermBorrowings": 4,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_InterestPayableCurrent": 6,
+        "UnreconciledBalanceSheet:us-gaap_LiabilitiesCurrent": 2,
+        "MissingBalanceSheetNetwork": 10
+      },
+      "topBlockers": [
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_AccountsPayableRelatedPartiesCurrent",
+          62
+        ],
+        [
+          "Qualified",
+          20
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_TaxesPayableCurrent",
+          14
+        ],
+        [
+          "MissingBalanceSheetNetwork",
+          10
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:aee_DerivativeLiabilitiesAffiliatesCurrent",
+          6
+        ],
+        [
+          "UnreconciledBalanceSheet:us-gaap_LiabilitiesAndStockholdersEquity",
+          6
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_InterestPayableCurrent",
+          6
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings",
+          4
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_OtherShortTermBorrowings",
+          4
+        ],
+        [
+          "AmbiguousBalanceSheetNetworks",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_Liabilities",
+          2
+        ],
+        [
+          "UnreconciledBalanceSheet:us-gaap_LiabilitiesCurrent",
+          2
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0001002910",
+      "companyFactsSha256": "1dbf62097916304fd1cdbef2625d004955010f316703d92adc9f8acda2d3fa4c",
+      "calculationManifestSha256": "894aa42d60183c40a941161d56d7057b5894bfff4e26ece4cd5414c999588b19",
+      "filings": 69,
+      "calculationCaptures": 69,
+      "instanceCaptures": 69,
+      "intervalsSha256": "5d9acdf5f433a722a76a501b69e613633411570e54d0088773d5a1cbe0beda47",
+      "debtResolutionsSha256": "78084eeb409b4e0b8fc4237d7c99edc66a4980abeb858a7c60643f68b02d3db6",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 2468
+    },
+    {
+      "symbol": "AEP",
+      "status": "QuarantinedAllPeriods",
+      "filingPeriods": 143,
+      "qualifiedFilingPeriods": 0,
+      "rejectedFilingPeriods": 143,
+      "qualifiedWithWarnings": 0,
+      "debtValueChangedSessionsAllHistory": 4312,
+      "baselineCompleteSessions2014": 2784,
+      "completeSessions2014": 0,
+      "baselineDebtSessions2014": 3202,
+      "qualifiedDebtSessions2014": 0,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "UnsupportedCustomLiability:aep_EmployeeBenefitsAndPensionObligations": 12,
+        "UnsupportedCustomLiability:aep_RegulatoryLiabilitiesAndDeferredInvestmentTaxCredits": 4,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_AccountsPayableRelatedPartiesCurrent": 22,
+        "MissingOrConflictingBalanceSheetFact:aep_AffiliatedLongTermDebtCurrent": 6,
+        "MissingOrConflictingBalanceSheetFact:aep_RateMatters": 72,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 7,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_MembersEquity": 20
+      },
+      "topBlockers": [
+        [
+          "MissingOrConflictingBalanceSheetFact:aep_RateMatters",
+          72
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_AccountsPayableRelatedPartiesCurrent",
+          22
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_MembersEquity",
+          20
+        ],
+        [
+          "UnsupportedCustomLiability:aep_EmployeeBenefitsAndPensionObligations",
+          12
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          7
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:aep_AffiliatedLongTermDebtCurrent",
+          6
+        ],
+        [
+          "UnsupportedCustomLiability:aep_RegulatoryLiabilitiesAndDeferredInvestmentTaxCredits",
+          4
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000004904",
+      "companyFactsSha256": "c9040e99381d768142f28e73688dbd888766a5619dd7f701d653a7905d17b84d",
+      "calculationManifestSha256": "bfd7460dfd9891cd357408b8a0c6319dedc558d9b76a3cb75aa2d19407a65a85",
+      "filings": 68,
+      "calculationCaptures": 68,
+      "instanceCaptures": 65,
+      "intervalsSha256": "b126a87a2a37fac7ad9fe1269281b9b59955f5759958d2b62cc488799142d028",
+      "debtResolutionsSha256": "498bacd0edd1eff3472de5ab0afb684d3fed2bc096784a84f56a3b0afa641536",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 2784
+    },
+    {
+      "symbol": "AMAT",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 142,
+      "qualifiedFilingPeriods": 38,
+      "rejectedFilingPeriods": 104,
+      "qualifiedWithWarnings": 8,
+      "debtValueChangedSessionsAllHistory": 1864,
+      "baselineCompleteSessions2014": 700,
+      "completeSessions2014": 1179,
+      "baselineDebtSessions2014": 700,
+      "qualifiedDebtSessions2014": 1179,
+      "completeAtLastSession": true,
+      "debtQualifiedAtLastSession": true,
+      "statuses": {
+        "UnsupportedCustomLiability:amat_CustomerDepositsDeferredRevenue": 2,
+        "UnsupportedCustomLiability:amat_CustomerDepositsAndDeferredRevenue": 32,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 2,
+        "UnsupportedCustomLiability:amat_CustomerDepositsAndDeferredRevenueCurrent": 36,
+        "UnsupportedCustomLiability:amat_AccountsPayableandAccruedLiabilitiesIncludingRestructuringReserveCurrent": 4,
+        "UnmappedDebtScope:amat_AccountsPayableandAccruedLiabilitiesCurrentandDebtCurrent": 4,
+        "UnmappedDebtScope:us-gaap_LiabilitiesOtherThanLongtermDebtNoncurrent": 8,
+        "Qualified": 38,
+        "MissingExplicitCurrentOrNoncurrentDebtPartition": 16
+      },
+      "topBlockers": [
+        [
+          "Qualified",
+          38
+        ],
+        [
+          "UnsupportedCustomLiability:amat_CustomerDepositsAndDeferredRevenueCurrent",
+          36
+        ],
+        [
+          "UnsupportedCustomLiability:amat_CustomerDepositsAndDeferredRevenue",
+          32
+        ],
+        [
+          "MissingExplicitCurrentOrNoncurrentDebtPartition",
+          16
+        ],
+        [
+          "UnmappedDebtScope:us-gaap_LiabilitiesOtherThanLongtermDebtNoncurrent",
+          8
+        ],
+        [
+          "UnsupportedCustomLiability:amat_AccountsPayableandAccruedLiabilitiesIncludingRestructuringReserveCurrent",
+          4
+        ],
+        [
+          "UnmappedDebtScope:amat_AccountsPayableandAccruedLiabilitiesCurrentandDebtCurrent",
+          4
+        ],
+        [
+          "UnsupportedCustomLiability:amat_CustomerDepositsDeferredRevenue",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          2
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000006951",
+      "companyFactsSha256": "65ecfedd5bfd3768d30286b52badee080c655cc8d1077524bdb6ca8928380fa7",
+      "calculationManifestSha256": "e1c16be73a2b311681d97d9ebca0b2ef513444f89865ca652e3f50fbc439a83c",
+      "filings": 70,
+      "calculationCaptures": 70,
+      "instanceCaptures": 70,
+      "intervalsSha256": "034eb0c9b71fb51842e36ae1fe9a5d708c16bc75152e674abb8c15c96ac1552b",
+      "debtResolutionsSha256": "758ffb6738053fe36e515999af8430767ed1da4ea13ec43e86b464bbad51170e",
+      "newlyCompleteSessions2014": 775,
+      "noLongerCompleteSessions2014": 296
+    },
+    {
+      "symbol": "AMD",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 130,
+      "qualifiedFilingPeriods": 59,
+      "rejectedFilingPeriods": 71,
+      "qualifiedWithWarnings": 41,
+      "debtValueChangedSessionsAllHistory": 1742,
+      "baselineCompleteSessions2014": 442,
+      "completeSessions2014": 1870,
+      "baselineDebtSessions2014": 442,
+      "qualifiedDebtSessions2014": 1870,
+      "completeAtLastSession": true,
+      "debtQualifiedAtLastSession": true,
+      "statuses": {
+        "MissingOrConflictingBalanceSheetFact:us-gaap_AccountsPayableRelatedPartiesCurrent": 1,
+        "MissingOrConflictingBalanceSheetFact:amd_AccumulatedLossInExcessOfInvestmentInEquityInvestee": 4,
+        "UnmappedDebtScope:us-gaap_OtherShortTermBorrowings": 8,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_OtherShortTermBorrowings": 1,
+        "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligationsCurrent": 38,
+        "Qualified": 59,
+        "MissingExplicitCurrentOrNoncurrentDebtPartition": 14,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_OperatingLeaseLiabilityNoncurrent": 1,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings": 2,
+        "UnreconciledBalanceSheet:us-gaap_LiabilitiesCurrent": 2
+      },
+      "topBlockers": [
+        [
+          "Qualified",
+          59
+        ],
+        [
+          "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligationsCurrent",
+          38
+        ],
+        [
+          "MissingExplicitCurrentOrNoncurrentDebtPartition",
+          14
+        ],
+        [
+          "UnmappedDebtScope:us-gaap_OtherShortTermBorrowings",
+          8
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:amd_AccumulatedLossInExcessOfInvestmentInEquityInvestee",
+          4
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings",
+          2
+        ],
+        [
+          "UnreconciledBalanceSheet:us-gaap_LiabilitiesCurrent",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_AccountsPayableRelatedPartiesCurrent",
+          1
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_OtherShortTermBorrowings",
+          1
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_OperatingLeaseLiabilityNoncurrent",
+          1
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000002488",
+      "companyFactsSha256": "21a29c75076d90fced568785d855fc427a15c7458bc0bb153a9dedd88ad3349e",
+      "calculationManifestSha256": "4ec22ee9c1afa6a169ac084bf20d7b5bbb517036a24af851d5deaad1ca3103ca",
+      "filings": 65,
+      "calculationCaptures": 65,
+      "instanceCaptures": 65,
+      "intervalsSha256": "90d644295b18f5e090c422e28e72cb9af3a483e3a3b71db9ed990bc6def487ad",
+      "debtResolutionsSha256": "27aa8fe1598909ca35ca41d74e3209e27efc57fd2ebac3cc34df6b9b109bf516",
+      "newlyCompleteSessions2014": 1492,
+      "noLongerCompleteSessions2014": 64
+    },
+    {
+      "symbol": "AMZN",
+      "status": "QuarantinedAllPeriods",
+      "filingPeriods": 151,
+      "qualifiedFilingPeriods": 0,
+      "rejectedFilingPeriods": 151,
+      "qualifiedWithWarnings": 0,
+      "debtValueChangedSessionsAllHistory": 947,
+      "baselineCompleteSessions2014": 947,
+      "completeSessions2014": 0,
+      "baselineDebtSessions2014": 947,
+      "qualifiedDebtSessions2014": 0,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "MissingExplicitCurrentOrNoncurrentDebtPartition": 126,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 11,
+        "UnsupportedCustomLiability:amzn_AccruedLiabilitiesAndOtherCurrent": 14
+      },
+      "topBlockers": [
+        [
+          "MissingExplicitCurrentOrNoncurrentDebtPartition",
+          126
+        ],
+        [
+          "UnsupportedCustomLiability:amzn_AccruedLiabilitiesAndOtherCurrent",
+          14
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          11
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0001018724",
+      "companyFactsSha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
+      "calculationManifestSha256": "01be863bd837887e25b254852c3b1764708b454c4c66a99c4e2f39e5d21f57b0",
+      "filings": 70,
+      "calculationCaptures": 70,
+      "instanceCaptures": 70,
+      "intervalsSha256": "4bd804a11e8fc947e5eb71881aa712e3abdfbbc7b94f2dc4dc097b4581f0c344",
+      "debtResolutionsSha256": "777719ce64102eb827a2e47a903643e84e5d276dfe592cf21359fbfd506ab970",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 947
+    },
+    {
+      "symbol": "APD",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 150,
+      "qualifiedFilingPeriods": 56,
+      "rejectedFilingPeriods": 94,
+      "qualifiedWithWarnings": 50,
+      "debtValueChangedSessionsAllHistory": 337,
+      "baselineCompleteSessions2014": 978,
+      "completeSessions2014": 978,
+      "baselineDebtSessions2014": 978,
+      "qualifiedDebtSessions2014": 978,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "UnsupportedCustomLiability:apd_DeferredIncomeAndOtherNoncurrentLiabilities": 10,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 8,
+        "Qualified": 56,
+        "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligationsCurrent": 76
+      },
+      "topBlockers": [
+        [
+          "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligationsCurrent",
+          76
+        ],
+        [
+          "Qualified",
+          56
+        ],
+        [
+          "UnsupportedCustomLiability:apd_DeferredIncomeAndOtherNoncurrentLiabilities",
+          10
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          8
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000002969",
+      "companyFactsSha256": "b950a51ccd6520b9874e8452b9be9d2a43736bf24b7ea2413c44d34cf72a623a",
+      "calculationManifestSha256": "a86ae26b5c230f84616484fb052eb88ba946207b1823fcb29202b3e54b6f6e91",
+      "filings": 69,
+      "calculationCaptures": 69,
+      "instanceCaptures": 69,
+      "intervalsSha256": "34b7a7183e9e948f6deb901de6444be0a9b92d9aefbc196434fb935c9a6c2ded",
+      "debtResolutionsSha256": "6934f2fddc657f8caa23d63a34d64b22cf79b57b3a638799c64cace8ce09b3c1",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 0
+    },
+    {
+      "symbol": "AWK",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 193,
+      "qualifiedFilingPeriods": 8,
+      "rejectedFilingPeriods": 185,
+      "qualifiedWithWarnings": 0,
+      "debtValueChangedSessionsAllHistory": 895,
+      "baselineCompleteSessions2014": 87,
+      "completeSessions2014": 0,
+      "baselineDebtSessions2014": 289,
+      "qualifiedDebtSessions2014": 0,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "Qualified": 8,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 61,
+        "UnsupportedCustomLiability:awk_RedeemablePreferredStockAtRedemptionValue": 28,
+        "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligations": 96
+      },
+      "topBlockers": [
+        [
+          "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligations",
+          96
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          61
+        ],
+        [
+          "UnsupportedCustomLiability:awk_RedeemablePreferredStockAtRedemptionValue",
+          28
+        ],
+        [
+          "Qualified",
+          8
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0001410636",
+      "companyFactsSha256": "4e6cceeeacd74fb03ced2b13209a913336a001826722cec211b9cd742db904af",
+      "calculationManifestSha256": "9f145d876785db2af3534324c92cd2f86f65ccc0881f61b1305736cc0f7ed66b",
+      "filings": 66,
+      "calculationCaptures": 66,
+      "instanceCaptures": 66,
+      "intervalsSha256": "6eb2dfd65c3d437e93c8e2ad8a85b829dea0039da2a39919cfd81be5d4d88fe4",
+      "debtResolutionsSha256": "e7e3a3ec9b7a15eed58676b7c12a04b0a34f38980cb554e6683f6ad4905b5c9f",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 87
+    },
+    {
+      "symbol": "BBY",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 202,
+      "qualifiedFilingPeriods": 55,
+      "rejectedFilingPeriods": 147,
+      "qualifiedWithWarnings": 55,
+      "debtValueChangedSessionsAllHistory": 973,
+      "baselineCompleteSessions2014": 385,
+      "completeSessions2014": 1220,
+      "baselineDebtSessions2014": 385,
+      "qualifiedDebtSessions2014": 1220,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligations": 84,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 14,
+        "MissingOrConflictingBalanceSheetFact:bby_IntercompanyPayable": 9,
+        "MissingOrConflictingBalanceSheetFact:bby_DisposalGroupIncludingDiscontinuedOperationLongtermLiabilities": 12,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_OperatingLeaseLiabilityNoncurrent": 7,
+        "Qualified": 55,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings": 11,
+        "UnreconciledBalanceSheet:us-gaap_LiabilitiesCurrent": 2,
+        "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligationsCurrent": 8
+      },
+      "topBlockers": [
+        [
+          "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligations",
+          84
+        ],
+        [
+          "Qualified",
+          55
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          14
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:bby_DisposalGroupIncludingDiscontinuedOperationLongtermLiabilities",
+          12
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings",
+          11
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:bby_IntercompanyPayable",
+          9
+        ],
+        [
+          "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligationsCurrent",
+          8
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_OperatingLeaseLiabilityNoncurrent",
+          7
+        ],
+        [
+          "UnreconciledBalanceSheet:us-gaap_LiabilitiesCurrent",
+          2
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000764478",
+      "companyFactsSha256": "c9cd833d8edc99921ff5d5fb26d6b5b7ef2a2109ebbba7107fb1a4127c3c7149",
+      "calculationManifestSha256": "f6e8875a194cf1c71654aac60435f57873004e72fa92c496b0fc8eefd5df7a53",
+      "filings": 68,
+      "calculationCaptures": 68,
+      "instanceCaptures": 68,
+      "intervalsSha256": "61a55dc54ad2db5cc3c385cf727d912356533dd5e98ab98f879cbaa08155a310",
+      "debtResolutionsSha256": "119fc2f837c615408f5300a21c22bb3a20d00c09f096d63e3a6361391d23f8db",
+      "newlyCompleteSessions2014": 835,
+      "noLongerCompleteSessions2014": 0
+    },
+    {
+      "symbol": "CCL",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 155,
+      "qualifiedFilingPeriods": 124,
+      "rejectedFilingPeriods": 31,
+      "qualifiedWithWarnings": 96,
+      "debtValueChangedSessionsAllHistory": 1025,
+      "baselineCompleteSessions2014": 1737,
+      "completeSessions2014": 2238,
+      "baselineDebtSessions2014": 1883,
+      "qualifiedDebtSessions2014": 2384,
+      "completeAtLastSession": true,
+      "debtQualifiedAtLastSession": true,
+      "statuses": {
+        "UnmappedDebtScope:us-gaap_ConvertibleDebtCurrent": 6,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 16,
+        "Qualified": 124,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_ConvertibleDebtCurrent": 1,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_OperatingLeaseLiabilityNoncurrent": 4,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_ContractWithCustomerLiabilityCurrent": 2,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings": 2
+      },
+      "topBlockers": [
+        [
+          "Qualified",
+          124
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          16
+        ],
+        [
+          "UnmappedDebtScope:us-gaap_ConvertibleDebtCurrent",
+          6
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_OperatingLeaseLiabilityNoncurrent",
+          4
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_ContractWithCustomerLiabilityCurrent",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_ConvertibleDebtCurrent",
+          1
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000815097",
+      "companyFactsSha256": "c207466469f69d3af50817c174fb9dc501bb65e4d2f64fdd51f2b3a3b9f3e5c9",
+      "calculationManifestSha256": "840b57a80718ce24274a244167b50b8e954b36386845a3a798d9746505f2a03b",
+      "filings": 69,
+      "calculationCaptures": 69,
+      "instanceCaptures": 69,
+      "intervalsSha256": "128a0ef41c6e754a12fb8ecd9da7ff3008b8d697a4173a2e8938fa7773928b78",
+      "debtResolutionsSha256": "033b7f8c77cc7529f66133870eb462fb44d8cc76c7732cee04509e3bfa15cbf6",
+      "newlyCompleteSessions2014": 649,
+      "noLongerCompleteSessions2014": 148
+    },
+    {
+      "symbol": "CHD",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 143,
+      "qualifiedFilingPeriods": 108,
+      "rejectedFilingPeriods": 35,
+      "qualifiedWithWarnings": 70,
+      "debtValueChangedSessionsAllHistory": 2274,
+      "baselineCompleteSessions2014": 791,
+      "completeSessions2014": 1054,
+      "baselineDebtSessions2014": 1545,
+      "qualifiedDebtSessions2014": 2548,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "Qualified": 108,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 12,
+        "MissingCalculationSource": 23
+      },
+      "topBlockers": [
+        [
+          "Qualified",
+          108
+        ],
+        [
+          "MissingCalculationSource",
+          23
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          12
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000313927",
+      "companyFactsSha256": "0b84a4359cd88c00bd767e8d40c6cf2f80cc1097cf62ff278219c328e9b3e747",
+      "calculationManifestSha256": "5f37517b528196ed252bd4fb6bc849aaed0e31d23a0ad06dcf087b2d468228a4",
+      "filings": 65,
+      "calculationCaptures": 54,
+      "instanceCaptures": 54,
+      "intervalsSha256": "c7547ee4374721482a45c00d9d0ff8ce79562ec8a34b24138b16fd139414dce1",
+      "debtResolutionsSha256": "2e0f396ab2fc0e3d010297b17c18f7f69bd0a7bc787202cab278f6dc65f24429",
+      "newlyCompleteSessions2014": 565,
+      "noLongerCompleteSessions2014": 302
+    },
+    {
+      "symbol": "CVS",
+      "status": "QuarantinedAllPeriods",
+      "filingPeriods": 147,
+      "qualifiedFilingPeriods": 0,
+      "rejectedFilingPeriods": 147,
+      "qualifiedWithWarnings": 0,
+      "debtValueChangedSessionsAllHistory": 1860,
+      "baselineCompleteSessions2014": 813,
+      "completeSessions2014": 0,
+      "baselineDebtSessions2014": 881,
+      "qualifiedDebtSessions2014": 0,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "UnsupportedCustomLiability:cvs_ClaimsAndDiscountsPayable": 71,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 9,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings": 5,
+        "UnsupportedCustomLiability:cvs_PharmacyClaimsAndDiscountsPayableCurrent": 23,
+        "UnreconciledBalanceSheet:us-gaap_Liabilities": 2,
+        "UnsupportedCustomLiability:cvs_PharmacyClaimsandDiscountsPayableCurrent": 9,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_OperatingLeaseLiabilityNoncurrent": 1,
+        "UnsupportedCustomLiability:cvs_OtherInsuranceLiabilitiesNoncurrent": 4,
+        "UnsupportedCustomLiability:cvs_OtherInsuranceLiabilitiesCurrent": 2,
+        "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligationsCurrent": 20,
+        "MissingOrConflictingBalanceSheetFact:cvs_LiabilityForClaimsAndClaimsAdjustmentExpenseAndHealthCareOrganizationAccountsPayableToThirdPartyPayor": 1
+      },
+      "topBlockers": [
+        [
+          "UnsupportedCustomLiability:cvs_ClaimsAndDiscountsPayable",
+          71
+        ],
+        [
+          "UnsupportedCustomLiability:cvs_PharmacyClaimsAndDiscountsPayableCurrent",
+          23
+        ],
+        [
+          "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligationsCurrent",
+          20
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          9
+        ],
+        [
+          "UnsupportedCustomLiability:cvs_PharmacyClaimsandDiscountsPayableCurrent",
+          9
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings",
+          5
+        ],
+        [
+          "UnsupportedCustomLiability:cvs_OtherInsuranceLiabilitiesNoncurrent",
+          4
+        ],
+        [
+          "UnreconciledBalanceSheet:us-gaap_Liabilities",
+          2
+        ],
+        [
+          "UnsupportedCustomLiability:cvs_OtherInsuranceLiabilitiesCurrent",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_OperatingLeaseLiabilityNoncurrent",
+          1
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:cvs_LiabilityForClaimsAndClaimsAdjustmentExpenseAndHealthCareOrganizationAccountsPayableToThirdPartyPayor",
+          1
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000064803",
+      "companyFactsSha256": "5c08d55a669ee073f26bb7dc68826076bf640f0a2b5ac5b2161408f67f96e3ff",
+      "calculationManifestSha256": "b253abe4c30ac8039ebf31de99bd41efcedc3b450af94b2ed93705be063f38b4",
+      "filings": 69,
+      "calculationCaptures": 69,
+      "instanceCaptures": 69,
+      "intervalsSha256": "3e93dc730bda2007206950f6049148e0a57e783af88b964417ae01a8029f5c15",
+      "debtResolutionsSha256": "01a7f531f90df0eb207421a4e7a8c4321228903702356a433e8d06869fc87983",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 813
+    },
+    {
+      "symbol": "D",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 136,
+      "qualifiedFilingPeriods": 60,
+      "rejectedFilingPeriods": 76,
+      "qualifiedWithWarnings": 49,
+      "debtValueChangedSessionsAllHistory": 928,
+      "baselineCompleteSessions2014": 1210,
+      "completeSessions2014": 1216,
+      "baselineDebtSessions2014": 1210,
+      "qualifiedDebtSessions2014": 1216,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "Qualified": 60,
+        "UnreconciledBalanceSheet:us-gaap_LiabilitiesAndStockholdersEquity": 4,
+        "UnmappedDebtScope:d_LongTermDebtCurrentVariableInterestEntity": 12,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_MembersEquity": 2,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_Assets": 8,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LongTermDebtCurrent": 20,
+        "MissingOrConflictingBalanceSheetFact:d_MandatorilyRedeemablePreferredStock": 1,
+        "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligationsCurrent": 7,
+        "MissingOrConflictingBalanceSheetFact:d_AffiliatedCurrentBorrowings": 2,
+        "MissingCalculationSource": 20
+      },
+      "topBlockers": [
+        [
+          "Qualified",
+          60
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LongTermDebtCurrent",
+          20
+        ],
+        [
+          "MissingCalculationSource",
+          20
+        ],
+        [
+          "UnmappedDebtScope:d_LongTermDebtCurrentVariableInterestEntity",
+          12
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_Assets",
+          8
+        ],
+        [
+          "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligationsCurrent",
+          7
+        ],
+        [
+          "UnreconciledBalanceSheet:us-gaap_LiabilitiesAndStockholdersEquity",
+          4
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_MembersEquity",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:d_AffiliatedCurrentBorrowings",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:d_MandatorilyRedeemablePreferredStock",
+          1
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000715957",
+      "companyFactsSha256": "a675a88ae458df679704cef7e50039e00032d0dc9b5e55f1f05ccc9294f09bcc",
+      "calculationManifestSha256": "f778b9f8194bb2a53ad5a8296747cc4c3149f63a61f32303bdc389234c64ca5d",
+      "filings": 68,
+      "calculationCaptures": 58,
+      "instanceCaptures": 58,
+      "intervalsSha256": "34849c9a0ce35a30043a5cdd671fbbded685ce68015bcaad6e63d0d3b0c8a7bb",
+      "debtResolutionsSha256": "5eb88a2f47f4b177e92f79d374e236a0452b6727c144090693b5bc5b6f8bcb61",
+      "newlyCompleteSessions2014": 46,
+      "noLongerCompleteSessions2014": 40
+    },
+    {
+      "symbol": "DOV",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 146,
+      "qualifiedFilingPeriods": 118,
+      "rejectedFilingPeriods": 28,
+      "qualifiedWithWarnings": 4,
+      "debtValueChangedSessionsAllHistory": 3554,
+      "baselineCompleteSessions2014": 585,
+      "completeSessions2014": 2328,
+      "baselineDebtSessions2014": 787,
+      "qualifiedDebtSessions2014": 2940,
+      "completeAtLastSession": true,
+      "debtQualifiedAtLastSession": true,
+      "statuses": {
+        "UnsupportedCustomLiability:dov_OtherDeferrals": 12,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 4,
+        "UnsupportedCustomLiability:dov_LiabilitiesOfDiscontinuedOperations": 4,
+        "Qualified": 118,
+        "UnsupportedCustomLiability:dov_LiabilitiesHeldForSaleCurrent": 2,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_DebtCurrent": 6
+      },
+      "topBlockers": [
+        [
+          "Qualified",
+          118
+        ],
+        [
+          "UnsupportedCustomLiability:dov_OtherDeferrals",
+          12
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_DebtCurrent",
+          6
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          4
+        ],
+        [
+          "UnsupportedCustomLiability:dov_LiabilitiesOfDiscontinuedOperations",
+          4
+        ],
+        [
+          "UnsupportedCustomLiability:dov_LiabilitiesHeldForSaleCurrent",
+          2
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000029905",
+      "companyFactsSha256": "8390be6428f137ceedf65142a76a027053c178f806f7dec9ab88375404378cb2",
+      "calculationManifestSha256": "9ddee43ca099cd8756a931d163222044ed8135de46c1cdf283dab7a24fb63391",
+      "filings": 71,
+      "calculationCaptures": 71,
+      "instanceCaptures": 71,
+      "intervalsSha256": "f1460c228e5b17b5a34e141a34dde184c51ce6bab7c55d136f7c5e7b7a208413",
+      "debtResolutionsSha256": "4b8985c340dec39a95b461923cb736352187c6aaeb7837e67d3001341039bee8",
+      "newlyCompleteSessions2014": 1743,
+      "noLongerCompleteSessions2014": 0
+    },
+    {
+      "symbol": "DUK",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 156,
+      "qualifiedFilingPeriods": 6,
+      "rejectedFilingPeriods": 150,
+      "qualifiedWithWarnings": 0,
+      "debtValueChangedSessionsAllHistory": 3539,
+      "baselineCompleteSessions2014": 3100,
+      "completeSessions2014": 0,
+      "baselineDebtSessions2014": 3202,
+      "qualifiedDebtSessions2014": 0,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "Qualified": 6,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_NotesPayableCurrent": 4,
+        "MissingOrConflictingBalanceSheetFact:duk_TotalMemberSEquity": 2,
+        "MissingOrConflictingBalanceSheetFact:duk_NonRecourseNotesPayableOfVariableInterestEntities": 1,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 20,
+        "UnmappedDebtScope:duk_NonRecourseNotesPayableOfVariableInterestEntities": 4,
+        "UnreconciledBalanceSheet:us-gaap_LiabilitiesCurrent": 4,
+        "UnmappedDebtScope:duk_NonRecourseLongTermDebtOfVariableInterestEntities": 1,
+        "UnmappedDebtScope:us-gaap_OtherNotesPayableCurrent": 2,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_NotesPayableRelatedPartiesNoncurrent": 67,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_MembersEquity": 40,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_OperatingLeaseLiabilityNoncurrent": 1,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_NotesPayable": 4
+      },
+      "topBlockers": [
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_NotesPayableRelatedPartiesNoncurrent",
+          67
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_MembersEquity",
+          40
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          20
+        ],
+        [
+          "Qualified",
+          6
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_NotesPayableCurrent",
+          4
+        ],
+        [
+          "UnmappedDebtScope:duk_NonRecourseNotesPayableOfVariableInterestEntities",
+          4
+        ],
+        [
+          "UnreconciledBalanceSheet:us-gaap_LiabilitiesCurrent",
+          4
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_NotesPayable",
+          4
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:duk_TotalMemberSEquity",
+          2
+        ],
+        [
+          "UnmappedDebtScope:us-gaap_OtherNotesPayableCurrent",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:duk_NonRecourseNotesPayableOfVariableInterestEntities",
+          1
+        ],
+        [
+          "UnmappedDebtScope:duk_NonRecourseLongTermDebtOfVariableInterestEntities",
+          1
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_OperatingLeaseLiabilityNoncurrent",
+          1
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0001326160",
+      "companyFactsSha256": "1e94bb53863e9fef2f5554a229aa7e0ebc197e06c759b5879db6137d8f1b1b3d",
+      "calculationManifestSha256": "cbd0029f6f6b0db17bf5442dd3d9bacf0c6d71ade915656a89d9396d888d24d9",
+      "filings": 68,
+      "calculationCaptures": 68,
+      "instanceCaptures": 68,
+      "intervalsSha256": "7fa1ac03d33eb94f67c2b2884f833df66e6074c7ffabbeb8a22b0adf25d6b611",
+      "debtResolutionsSha256": "a74c3d1e4602a3dc3db04d7423d56a00e5c770d79c3e87c248b0cbf2ebf7524f",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 3100
+    },
+    {
+      "symbol": "EBAY",
+      "status": "QuarantinedAllPeriods",
+      "filingPeriods": 142,
+      "qualifiedFilingPeriods": 0,
+      "rejectedFilingPeriods": 142,
+      "qualifiedWithWarnings": 0,
+      "debtValueChangedSessionsAllHistory": 1088,
+      "baselineCompleteSessions2014": 1088,
+      "completeSessions2014": 0,
+      "baselineDebtSessions2014": 1088,
+      "qualifiedDebtSessions2014": 0,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "UnsupportedCustomLiability:ebay_FundsPayableAndAmountsDueToCustomers": 50,
+        "UnsupportedCustomLiability:ebay_AssetsHeldforsaleNotPartofDisposalGroupLiabilitiesCurrent": 2,
+        "UnsupportedCustomLiability:ebay_NoncurrentDeferredAndUncertainTaxLiabilities": 10,
+        "UnmappedDebtScope:us-gaap_LongTermDebt": 24,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_OperatingLeaseLiabilityNoncurrent": 4,
+        "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligations": 18,
+        "UnsupportedCustomLiability:ebay_CustomerAccountsAndFundsPayableCurrent": 34
+      },
+      "topBlockers": [
+        [
+          "UnsupportedCustomLiability:ebay_FundsPayableAndAmountsDueToCustomers",
+          50
+        ],
+        [
+          "UnsupportedCustomLiability:ebay_CustomerAccountsAndFundsPayableCurrent",
+          34
+        ],
+        [
+          "UnmappedDebtScope:us-gaap_LongTermDebt",
+          24
+        ],
+        [
+          "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligations",
+          18
+        ],
+        [
+          "UnsupportedCustomLiability:ebay_NoncurrentDeferredAndUncertainTaxLiabilities",
+          10
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_OperatingLeaseLiabilityNoncurrent",
+          4
+        ],
+        [
+          "UnsupportedCustomLiability:ebay_AssetsHeldforsaleNotPartofDisposalGroupLiabilitiesCurrent",
+          2
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0001065088",
+      "companyFactsSha256": "371b87340f99c6a666c5a1cb6d74fe332cbbf779e7f1809af0e433ced1572a9a",
+      "calculationManifestSha256": "6fd413134505656dbb0bb40011b40e1600e848c8f7afa968c8cbd3f75177d938",
+      "filings": 71,
+      "calculationCaptures": 71,
+      "instanceCaptures": 71,
+      "intervalsSha256": "4500f1dc160797569830ea1c37afa433ef2f658f15fa677c0a95465ed660d871",
+      "debtResolutionsSha256": "8c8a2f3366707cf7e911c65cea974bec8513a4ce5829214b769220d26d080ece",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 1088
+    },
+    {
+      "symbol": "ED",
+      "status": "QuarantinedAllPeriods",
+      "filingPeriods": 142,
+      "qualifiedFilingPeriods": 0,
+      "rejectedFilingPeriods": 142,
+      "qualifiedWithWarnings": 0,
+      "debtValueChangedSessionsAllHistory": 358,
+      "baselineCompleteSessions2014": 358,
+      "completeSessions2014": 0,
+      "baselineDebtSessions2014": 358,
+      "qualifiedDebtSessions2014": 0,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "MissingOrConflictingBalanceSheetFact:us-gaap_NotesPayableCurrent": 3,
+        "MissingOrConflictingBalanceSheetFact:ed_CurrentPortionOfIntercompanyTaxPayable": 45,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_Liabilities": 22,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 18,
+        "UnreconciledBalanceSheet:us-gaap_LiabilitiesAndStockholdersEquity": 4,
+        "UnsupportedCustomLiability:ed_SystemBenefitsChargeLiabilityCurrent": 8,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_OperatingLeaseLiabilityCurrent": 2,
+        "MissingOrConflictingBalanceSheetFact:ed_TaxesPayableRelatedPartiesCurrent": 16,
+        "UnmappedDebtScope:us-gaap_OtherLongTermDebtCurrent": 18,
+        "UnsupportedCustomLiability:ed_ProvisionForInjuriesAndDamages": 6
+      },
+      "topBlockers": [
+        [
+          "MissingOrConflictingBalanceSheetFact:ed_CurrentPortionOfIntercompanyTaxPayable",
+          45
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_Liabilities",
+          22
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          18
+        ],
+        [
+          "UnmappedDebtScope:us-gaap_OtherLongTermDebtCurrent",
+          18
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:ed_TaxesPayableRelatedPartiesCurrent",
+          16
+        ],
+        [
+          "UnsupportedCustomLiability:ed_SystemBenefitsChargeLiabilityCurrent",
+          8
+        ],
+        [
+          "UnsupportedCustomLiability:ed_ProvisionForInjuriesAndDamages",
+          6
+        ],
+        [
+          "UnreconciledBalanceSheet:us-gaap_LiabilitiesAndStockholdersEquity",
+          4
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_NotesPayableCurrent",
+          3
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_OperatingLeaseLiabilityCurrent",
+          2
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0001047862",
+      "companyFactsSha256": "601927f4ea1fddbc6f3de3e8b97480e23d773d9c0bae64a1823ccd06d9e1a85a",
+      "calculationManifestSha256": "026c11d8fdfaeb911c446566c2cba090f5cec7cc7bd01560c0376a40639d9bda",
+      "filings": 62,
+      "calculationCaptures": 62,
+      "instanceCaptures": 62,
+      "intervalsSha256": "600167208c598d8c558c2739f33603aee4a8a0fd4b7e61a5f0298f5227bca2bb",
+      "debtResolutionsSha256": "f1ab38d652af30e2be08708886511ee6a2f038165aa4f3abaae9ea7abefd18b0",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 358
+    },
+    {
+      "symbol": "EIX",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 142,
+      "qualifiedFilingPeriods": 64,
+      "rejectedFilingPeriods": 78,
+      "qualifiedWithWarnings": 44,
+      "debtValueChangedSessionsAllHistory": 2112,
+      "baselineCompleteSessions2014": 2102,
+      "completeSessions2014": 855,
+      "baselineDebtSessions2014": 3202,
+      "qualifiedDebtSessions2014": 1366,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "UnsupportedCustomLiability:eix_BookOverdrafts": 6,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 2,
+        "Qualified": 64,
+        "AmbiguousBalanceSheetNetworks": 20,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_InterestAndDividendsPayableCurrent": 2,
+        "UnsupportedCustomLiability:eix_DepositsfromCustomersCurrent": 33,
+        "MissingExplicitCurrentOrNoncurrentDebtPartition": 6,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_InterestPayableCurrent": 2,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_OperatingLeaseLiabilityCurrent": 1,
+        "UnreconciledBalanceSheet:us-gaap_LiabilitiesAndStockholdersEquity": 6
+      },
+      "topBlockers": [
+        [
+          "Qualified",
+          64
+        ],
+        [
+          "UnsupportedCustomLiability:eix_DepositsfromCustomersCurrent",
+          33
+        ],
+        [
+          "AmbiguousBalanceSheetNetworks",
+          20
+        ],
+        [
+          "UnsupportedCustomLiability:eix_BookOverdrafts",
+          6
+        ],
+        [
+          "MissingExplicitCurrentOrNoncurrentDebtPartition",
+          6
+        ],
+        [
+          "UnreconciledBalanceSheet:us-gaap_LiabilitiesAndStockholdersEquity",
+          6
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_InterestAndDividendsPayableCurrent",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_InterestPayableCurrent",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_OperatingLeaseLiabilityCurrent",
+          1
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000827052",
+      "companyFactsSha256": "09629d6d15fe1dd4e4fb03cda6a1d0efbacdf4e835c56b6db35491cd27f80809",
+      "calculationManifestSha256": "cba1b437b82a592124bebdb19988231844e214565d11f0e8f63c194a846a367b",
+      "filings": 70,
+      "calculationCaptures": 70,
+      "instanceCaptures": 70,
+      "intervalsSha256": "a3dcfd0a251d598ea5e2cf0ac3499b1e214238a38fb07e80a282bae2e19712c2",
+      "debtResolutionsSha256": "93b604acaa92bbfea8f49dd45a1b5945290f28e156bf38ec74eec8bf7e88c06e",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 1247
+    },
+    {
+      "symbol": "ELV",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 143,
+      "qualifiedFilingPeriods": 55,
+      "rejectedFilingPeriods": 88,
+      "qualifiedWithWarnings": 49,
+      "debtValueChangedSessionsAllHistory": 2745,
+      "baselineCompleteSessions2014": 3065,
+      "completeSessions2014": 1590,
+      "baselineDebtSessions2014": 3162,
+      "qualifiedDebtSessions2014": 1590,
+      "completeAtLastSession": true,
+      "debtQualifiedAtLastSession": true,
+      "statuses": {
+        "UnsupportedCustomLiability:wlp_LiabilityForFuturePolicyBenefitsCurrent": 39,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings": 3,
+        "UnreconciledBalanceSheet:us-gaap_Liabilities": 10,
+        "AmbiguousBalanceSheetNetworks": 4,
+        "UnsupportedCustomLiability:antm_LiabilityForFuturePolicyBenefitsCurrent": 30,
+        "Qualified": 55,
+        "MissingOrConflictingBalanceSheetFact:antm_LiabilityForFuturePolicyBenefitsCurrent": 2
+      },
+      "topBlockers": [
+        [
+          "Qualified",
+          55
+        ],
+        [
+          "UnsupportedCustomLiability:wlp_LiabilityForFuturePolicyBenefitsCurrent",
+          39
+        ],
+        [
+          "UnsupportedCustomLiability:antm_LiabilityForFuturePolicyBenefitsCurrent",
+          30
+        ],
+        [
+          "UnreconciledBalanceSheet:us-gaap_Liabilities",
+          10
+        ],
+        [
+          "AmbiguousBalanceSheetNetworks",
+          4
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings",
+          3
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:antm_LiabilityForFuturePolicyBenefitsCurrent",
+          2
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0001156039",
+      "companyFactsSha256": "92363eeffac02977276492b72bbc9bf1a53fdaaca4dcb0d53588eb613be92f8f",
+      "calculationManifestSha256": "cc1c359eca6e759c0a1d29fb7785d1d0fc46f7d12a8ab5b61dd074d2d959792c",
+      "filings": 71,
+      "calculationCaptures": 71,
+      "instanceCaptures": 71,
+      "intervalsSha256": "b8daac26bbe4df7ab77c3cc396ef3d826a19c56b395a51bfdabc9d8d10c46a3c",
+      "debtResolutionsSha256": "e8759aa17f496a50b70673bb9bf021c355c95a0fc160b32f1d7e34a16b09a442",
+      "newlyCompleteSessions2014": 63,
+      "noLongerCompleteSessions2014": 1538
+    },
+    {
+      "symbol": "FMC",
+      "status": "QuarantinedAllPeriods",
+      "filingPeriods": 142,
+      "qualifiedFilingPeriods": 0,
+      "rejectedFilingPeriods": 142,
+      "qualifiedWithWarnings": 0,
+      "debtValueChangedSessionsAllHistory": 3332,
+      "baselineCompleteSessions2014": 3225,
+      "completeSessions2014": 0,
+      "baselineDebtSessions2014": 3225,
+      "qualifiedDebtSessions2014": 0,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "MissingOrConflictingBalanceSheetFact:us-gaap_Liabilities": 4,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_AccountsPayableAndAccruedLiabilitiesCurrent": 4,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 4,
+        "UnmappedDebtScope:us-gaap_ShortTermBankLoansAndNotesPayable": 24,
+        "UnsupportedCustomLiability:fmc_AccruedCustomerRebates": 106
+      },
+      "topBlockers": [
+        [
+          "UnsupportedCustomLiability:fmc_AccruedCustomerRebates",
+          106
+        ],
+        [
+          "UnmappedDebtScope:us-gaap_ShortTermBankLoansAndNotesPayable",
+          24
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_Liabilities",
+          4
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_AccountsPayableAndAccruedLiabilitiesCurrent",
+          4
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          4
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000037785",
+      "companyFactsSha256": "2b3983270fe84c11f97bf051c37734cf7ef65c07624da1675ee2891519367b03",
+      "calculationManifestSha256": "33d57449696ffa2d94ae9e30132217e772031da24b0dfa896a38fee435baec7b",
+      "filings": 69,
+      "calculationCaptures": 69,
+      "instanceCaptures": 69,
+      "intervalsSha256": "5591f78b2649752f040f730cfccae1b1039b57f820137711b0545fb4ad059093",
+      "debtResolutionsSha256": "a809e28618a86841b23f9e1d6af4b3d65322b8d1b32311de80253237e470024a",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 3225
+    },
+    {
+      "symbol": "GEHC",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 30,
+      "qualifiedFilingPeriods": 30,
+      "rejectedFilingPeriods": 0,
+      "qualifiedWithWarnings": 30,
+      "debtValueChangedSessionsAllHistory": 881,
+      "baselineCompleteSessions2014": 626,
+      "completeSessions2014": 684,
+      "baselineDebtSessions2014": 823,
+      "qualifiedDebtSessions2014": 881,
+      "completeAtLastSession": true,
+      "debtQualifiedAtLastSession": true,
+      "statuses": {
+        "Qualified": 30
+      },
+      "topBlockers": [
+        [
+          "Qualified",
+          30
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0001932393",
+      "companyFactsSha256": "5941140207ff0fc3427a9a31b20115cee6ca7eb8b3dac715a2b95af4d7e2183b",
+      "calculationManifestSha256": "fba7e7f723e33b2394075a8602c4e93bb3e0339a201c89156d455a579b249053",
+      "filings": 15,
+      "calculationCaptures": 15,
+      "instanceCaptures": 15,
+      "intervalsSha256": "31df8a0090bc2ae6ed8045c42f20378ba2a7efb3444736f0e875e7c10665ecd9",
+      "debtResolutionsSha256": "c32582c5cc825933f7e32a6744a18b92deba982fdd3c9e3b2d6db1ffbd6ee6d0",
+      "newlyCompleteSessions2014": 58,
+      "noLongerCompleteSessions2014": 0
+    },
+    {
+      "symbol": "GWW",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 150,
+      "qualifiedFilingPeriods": 90,
+      "rejectedFilingPeriods": 60,
+      "qualifiedWithWarnings": 0,
+      "debtValueChangedSessionsAllHistory": 2307,
+      "baselineCompleteSessions2014": 1845,
+      "completeSessions2014": 2811,
+      "baselineDebtSessions2014": 1845,
+      "qualifiedDebtSessions2014": 2811,
+      "completeAtLastSession": true,
+      "debtQualifiedAtLastSession": true,
+      "statuses": {
+        "UnsupportedCustomLiability:gww_AccruedContributionsToEmployeesProfitSharingPlans": 22,
+        "UnmappedDebtScope:us-gaap_LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths": 2,
+        "MissingBalanceSheetNetwork": 21,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 7,
+        "Qualified": 90,
+        "MissingExplicitCurrentOrNoncurrentDebtPartition": 2,
+        "UnmappedDebtScope:us-gaap_LongTermDebt": 6
+      },
+      "topBlockers": [
+        [
+          "Qualified",
+          90
+        ],
+        [
+          "UnsupportedCustomLiability:gww_AccruedContributionsToEmployeesProfitSharingPlans",
+          22
+        ],
+        [
+          "MissingBalanceSheetNetwork",
+          21
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          7
+        ],
+        [
+          "UnmappedDebtScope:us-gaap_LongTermDebt",
+          6
+        ],
+        [
+          "UnmappedDebtScope:us-gaap_LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths",
+          2
+        ],
+        [
+          "MissingExplicitCurrentOrNoncurrentDebtPartition",
+          2
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000277135",
+      "companyFactsSha256": "8d3ec595bc350ee93c25f411d8403337bf3535f81f761009d232be61774bb52b",
+      "calculationManifestSha256": "d056b58d800dce0225efa4144d695136c608b7740e057df936b648e17a0df9e6",
+      "filings": 69,
+      "calculationCaptures": 69,
+      "instanceCaptures": 69,
+      "intervalsSha256": "3b23b78bfbc6630e83d8ab2402dc0d0dc50e1b01c7a29c3eb3a5d63074c0f9cd",
+      "debtResolutionsSha256": "2c89b988c0f56655caa677e37eea4883037ac1e31578e9bba6d57ab7faf5a057",
+      "newlyCompleteSessions2014": 1112,
+      "noLongerCompleteSessions2014": 146
+    },
+    {
+      "symbol": "HSY",
+      "status": "QuarantinedAllPeriods",
+      "filingPeriods": 140,
+      "qualifiedFilingPeriods": 0,
+      "rejectedFilingPeriods": 140,
+      "qualifiedWithWarnings": 0,
+      "debtValueChangedSessionsAllHistory": 2506,
+      "baselineCompleteSessions2014": 2405,
+      "completeSessions2014": 0,
+      "baselineDebtSessions2014": 2454,
+      "qualifiedDebtSessions2014": 0,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "MissingBalanceSheetNetwork": 2,
+        "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligations": 122,
+        "MissingExplicitCurrentOrNoncurrentDebtPartition": 4,
+        "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligationsCurrent": 12
+      },
+      "topBlockers": [
+        [
+          "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligations",
+          122
+        ],
+        [
+          "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligationsCurrent",
+          12
+        ],
+        [
+          "MissingExplicitCurrentOrNoncurrentDebtPartition",
+          4
+        ],
+        [
+          "MissingBalanceSheetNetwork",
+          2
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000047111",
+      "companyFactsSha256": "eda9c4b82fe8dfa45bce49e7c37d28940fd5f7496cfb8b37e3e6bb93ca61f9e3",
+      "calculationManifestSha256": "27f2f77996a187e76a540b839da29cc1d570dfeea3b5dac7d3afda708c1f8e82",
+      "filings": 70,
+      "calculationCaptures": 70,
+      "instanceCaptures": 70,
+      "intervalsSha256": "3bff2220593c8c3fde531b7932f4ea19be94697bbafd91139e0560173c1d6222",
+      "debtResolutionsSha256": "bdb3123809e5212b3a416b08870e0494fa4cab3f0f53dec1b593f1dd76446a45",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 2405
+    },
+    {
+      "symbol": "LNG",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 139,
+      "qualifiedFilingPeriods": 74,
+      "rejectedFilingPeriods": 65,
+      "qualifiedWithWarnings": 30,
+      "debtValueChangedSessionsAllHistory": 2359,
+      "baselineCompleteSessions2014": 297,
+      "completeSessions2014": 2108,
+      "baselineDebtSessions2014": 297,
+      "qualifiedDebtSessions2014": 2108,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 15,
+        "Qualified": 74,
+        "AmbiguousBalanceSheetNetworks": 20,
+        "MissingExplicitCurrentOrNoncurrentDebtPartition": 22,
+        "MissingOrConflictingBalanceSheetFact:lng_CurrentDebtAffiliate": 2,
+        "UnsupportedCustomLiability:lng_AccruedLiabilitiesRelatedParty": 2,
+        "UnsupportedCustomLiability:lng_DeferredNormalPurchaseNormalSaleCurrentLiabilities": 4
+      },
+      "topBlockers": [
+        [
+          "Qualified",
+          74
+        ],
+        [
+          "MissingExplicitCurrentOrNoncurrentDebtPartition",
+          22
+        ],
+        [
+          "AmbiguousBalanceSheetNetworks",
+          20
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          15
+        ],
+        [
+          "UnsupportedCustomLiability:lng_DeferredNormalPurchaseNormalSaleCurrentLiabilities",
+          4
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:lng_CurrentDebtAffiliate",
+          2
+        ],
+        [
+          "UnsupportedCustomLiability:lng_AccruedLiabilitiesRelatedParty",
+          2
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000003570",
+      "companyFactsSha256": "a223a2a0404921175aebd09b9e34045e31431a8ea266092da0e21a5d2864de58",
+      "calculationManifestSha256": "418cf4a09b99926196a278d2faeb5220359ed37da282c5373db8e0bf166e8a2f",
+      "filings": 62,
+      "calculationCaptures": 62,
+      "instanceCaptures": 62,
+      "intervalsSha256": "26d79c57a3a14bbe0f24e26f98211336780062feef92c1cabbe12148ea7dc524",
+      "debtResolutionsSha256": "2da8a8ad1b2fd447aac1254c53d952be3589bc8edfe19472b0364a38fe1f5841",
+      "newlyCompleteSessions2014": 1906,
+      "noLongerCompleteSessions2014": 95
+    },
+    {
+      "symbol": "MKC",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 176,
+      "qualifiedFilingPeriods": 161,
+      "rejectedFilingPeriods": 15,
+      "qualifiedWithWarnings": 0,
+      "debtValueChangedSessionsAllHistory": 0,
+      "baselineCompleteSessions2014": 3225,
+      "completeSessions2014": 3225,
+      "baselineDebtSessions2014": 3225,
+      "qualifiedDebtSessions2014": 3225,
+      "completeAtLastSession": true,
+      "debtQualifiedAtLastSession": true,
+      "statuses": {
+        "Qualified": 161,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 15
+      },
+      "topBlockers": [
+        [
+          "Qualified",
+          161
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          15
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000063754",
+      "companyFactsSha256": "4512b6af93c37526ee245f356c5867ef2822a185a8bacf8e487f6a954dd6b308",
+      "calculationManifestSha256": "b3c7036a9dd9508bd9588a4103fa046eaf9bc371900f6180bd03c931b85d6cba",
+      "filings": 65,
+      "calculationCaptures": 65,
+      "instanceCaptures": 65,
+      "intervalsSha256": "8e387708f6aa0342e5cfbdc2797f3a8f99373e7945bdea87515f0b9b780fc936",
+      "debtResolutionsSha256": "74a05e23c2b3c4efb5908d7f445aea6eae10b973482009c184afa7d4b2c2c2ec",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 0
+    },
+    {
+      "symbol": "MO",
+      "status": "QuarantinedAllPeriods",
+      "filingPeriods": 140,
+      "qualifiedFilingPeriods": 0,
+      "rejectedFilingPeriods": 140,
+      "qualifiedWithWarnings": 0,
+      "debtValueChangedSessionsAllHistory": 3608,
+      "baselineCompleteSessions2014": 2285,
+      "completeSessions2014": 0,
+      "baselineDebtSessions2014": 2913,
+      "qualifiedDebtSessions2014": 0,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "UnsupportedCustomLiability:mo_AccruedMarketingTradeAndSelling": 2,
+        "UnsupportedCustomLiability:mo_AccruedMarketingTradeAndSellingCurrent": 9,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings": 2,
+        "MissingOrConflictingBalanceSheetFact:mo_DueToParentAndSubsidiariesNonCurrentConsumerProducts": 2,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LongTermDebtCurrent": 2,
+        "UnsupportedCustomLiability:mo_TaxesExceptIncomeTaxesAndIncludingExciseTaxes": 7,
+        "MissingOrConflictingBalanceSheetFact:mo_DueToParentAndSubsidiariesNoncurrentConsumerProducts": 8,
+        "UnsupportedCustomLiability:mo_SettlementPayable": 2,
+        "UnsupportedCustomLiability:mo_AccruedSettlementLiabilityCurrent": 50,
+        "MissingBalanceSheetNetwork": 46,
+        "UnsupportedCustomLiability:mo_DeferredGainOnSaleOfCommercializationRightsNoncurrent": 6,
+        "UnsupportedCustomLiability:mo_DeferredGainFromTheSaleOfIQOSSystemCommercializationRights": 2,
+        "UnsupportedCustomLiability:mo_DeferredGainFromTheSaleOfSystemCommercializationRights": 2
+      },
+      "topBlockers": [
+        [
+          "UnsupportedCustomLiability:mo_AccruedSettlementLiabilityCurrent",
+          50
+        ],
+        [
+          "MissingBalanceSheetNetwork",
+          46
+        ],
+        [
+          "UnsupportedCustomLiability:mo_AccruedMarketingTradeAndSellingCurrent",
+          9
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:mo_DueToParentAndSubsidiariesNoncurrentConsumerProducts",
+          8
+        ],
+        [
+          "UnsupportedCustomLiability:mo_TaxesExceptIncomeTaxesAndIncludingExciseTaxes",
+          7
+        ],
+        [
+          "UnsupportedCustomLiability:mo_DeferredGainOnSaleOfCommercializationRightsNoncurrent",
+          6
+        ],
+        [
+          "UnsupportedCustomLiability:mo_AccruedMarketingTradeAndSelling",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:mo_DueToParentAndSubsidiariesNonCurrentConsumerProducts",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LongTermDebtCurrent",
+          2
+        ],
+        [
+          "UnsupportedCustomLiability:mo_SettlementPayable",
+          2
+        ],
+        [
+          "UnsupportedCustomLiability:mo_DeferredGainFromTheSaleOfIQOSSystemCommercializationRights",
+          2
+        ],
+        [
+          "UnsupportedCustomLiability:mo_DeferredGainFromTheSaleOfSystemCommercializationRights",
+          2
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000764180",
+      "companyFactsSha256": "2c194634e0179023c99350e13ead15781d92091708f1886a3755f1eea70a01ad",
+      "calculationManifestSha256": "b342e32dcc5bb56a82503921958111829e2e9ed44e823ad733447c905529023d",
+      "filings": 70,
+      "calculationCaptures": 70,
+      "instanceCaptures": 70,
+      "intervalsSha256": "171c8289f3398b58529decced135437d9d784316388b15503519f9303e524e04",
+      "debtResolutionsSha256": "703c997278fa3d00f6889e658d18c6e456a1af6ff16255489e5d777273d7f79b",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 2285
+    },
+    {
+      "symbol": "NEE",
+      "status": "QuarantinedAllPeriods",
+      "filingPeriods": 150,
+      "qualifiedFilingPeriods": 0,
+      "rejectedFilingPeriods": 150,
+      "qualifiedWithWarnings": 0,
+      "debtValueChangedSessionsAllHistory": 1765,
+      "baselineCompleteSessions2014": 1308,
+      "completeSessions2014": 0,
+      "baselineDebtSessions2014": 1344,
+      "qualifiedDebtSessions2014": 0,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "UnreconciledBalanceSheet:fpl_TotalCapitalization": 6,
+        "MissingOrConflictingBalanceSheetFact:fpl_DerivativeLiabilitiesContract": 2,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 14,
+        "UnsupportedCustomLiability:nee_TotalCommonShareholdersEquity": 6,
+        "UnreconciledBalanceSheet:us-gaap_LiabilitiesAndStockholdersEquity": 5,
+        "UnsupportedCustomLiability:nee_OtherCurrentLiabilities": 2,
+        "MissingOrConflictingBalanceSheetFact:nee_CurrentRegulatoryLiabilitiesDeferredClauseAndFranchiseRevenues": 2,
+        "UnsupportedCustomLiability:nee_NoncurrentRegulatoryLiabilityAccruedAssetRemovalCosts": 10,
+        "MissingOrConflictingBalanceSheetFact:nee_LiabilitiesOfAssetsHeldForSaleCurrent": 6,
+        "UnsupportedCustomLiability:nee_AccruedInterestAndTaxes": 62,
+        "UnsupportedCustomLiability:nee_OtherLiabilitiesDerivatives": 4,
+        "UnsupportedCustomLiability:nee_DeferredProceedsFromSaleOfDifferentialMembershipInterests": 2,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_CapitalizationLongtermDebtAndEquity": 2,
+        "UnmappedDebtScope:us-gaap_OtherShortTermBorrowings": 19,
+        "MissingBalanceSheetNetwork": 8
+      },
+      "topBlockers": [
+        [
+          "UnsupportedCustomLiability:nee_AccruedInterestAndTaxes",
+          62
+        ],
+        [
+          "UnmappedDebtScope:us-gaap_OtherShortTermBorrowings",
+          19
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          14
+        ],
+        [
+          "UnsupportedCustomLiability:nee_NoncurrentRegulatoryLiabilityAccruedAssetRemovalCosts",
+          10
+        ],
+        [
+          "MissingBalanceSheetNetwork",
+          8
+        ],
+        [
+          "UnreconciledBalanceSheet:fpl_TotalCapitalization",
+          6
+        ],
+        [
+          "UnsupportedCustomLiability:nee_TotalCommonShareholdersEquity",
+          6
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:nee_LiabilitiesOfAssetsHeldForSaleCurrent",
+          6
+        ],
+        [
+          "UnreconciledBalanceSheet:us-gaap_LiabilitiesAndStockholdersEquity",
+          5
+        ],
+        [
+          "UnsupportedCustomLiability:nee_OtherLiabilitiesDerivatives",
+          4
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:fpl_DerivativeLiabilitiesContract",
+          2
+        ],
+        [
+          "UnsupportedCustomLiability:nee_OtherCurrentLiabilities",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:nee_CurrentRegulatoryLiabilitiesDeferredClauseAndFranchiseRevenues",
+          2
+        ],
+        [
+          "UnsupportedCustomLiability:nee_DeferredProceedsFromSaleOfDifferentialMembershipInterests",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_CapitalizationLongtermDebtAndEquity",
+          2
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000753308",
+      "companyFactsSha256": "99e84510f602363147dc6c83321aa76859e185d0807019d1efc9e0da60491954",
+      "calculationManifestSha256": "92c4ff3b250d36bdc45a4569f0ff2f66fa4f0c602cfaa071a58be2e34d66403a",
+      "filings": 68,
+      "calculationCaptures": 68,
+      "instanceCaptures": 68,
+      "intervalsSha256": "42296b6bb36126bb84c2cafdf5a6110d8944283bf4d66b57ffe1a24eecb252bd",
+      "debtResolutionsSha256": "164d562b7b7e9ecea9e8a976f2d04730adb281091b210eb6617b6f4f5501e3f4",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 1308
+    },
+    {
+      "symbol": "OKE",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 201,
+      "qualifiedFilingPeriods": 4,
+      "rejectedFilingPeriods": 197,
+      "qualifiedWithWarnings": 4,
+      "debtValueChangedSessionsAllHistory": 2230,
+      "baselineCompleteSessions2014": 1602,
+      "completeSessions2014": 126,
+      "baselineDebtSessions2014": 2250,
+      "qualifiedDebtSessions2014": 126,
+      "completeAtLastSession": true,
+      "debtQualifiedAtLastSession": true,
+      "statuses": {
+        "UnmappedDebtScope:us-gaap_ShortTermBankLoansAndNotesPayable": 32,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_Liabilities": 2,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 59,
+        "UnsupportedCustomLiability:oke_CommodityExchangesAndImbalancesLiabilitiesCurrent": 101,
+        "UnsupportedCustomLiability:oks_CommodityExchangesAndImbalancesLiabilitiesCurrent": 2,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LongTermDebtCurrent": 1,
+        "Qualified": 4
+      },
+      "topBlockers": [
+        [
+          "UnsupportedCustomLiability:oke_CommodityExchangesAndImbalancesLiabilitiesCurrent",
+          101
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          59
+        ],
+        [
+          "UnmappedDebtScope:us-gaap_ShortTermBankLoansAndNotesPayable",
+          32
+        ],
+        [
+          "Qualified",
+          4
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_Liabilities",
+          2
+        ],
+        [
+          "UnsupportedCustomLiability:oks_CommodityExchangesAndImbalancesLiabilitiesCurrent",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LongTermDebtCurrent",
+          1
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0001039684",
+      "companyFactsSha256": "d6d8401ab409287ad60d8a7ffe810a62c058121784a2146f45d627505d0e57ba",
+      "calculationManifestSha256": "7eb801c22e56ce69315a2448ab7e6e51f9070f1e8a99c7a9938aeb7be7804c6f",
+      "filings": 71,
+      "calculationCaptures": 71,
+      "instanceCaptures": 71,
+      "intervalsSha256": "8a90f297b6fc8e22ea87148e221af9b66132d7bcb394a5f20c309709929a228a",
+      "debtResolutionsSha256": "f63081d4fdcac6e6c478afffc8627d9ef6b425c55bd36227092cb610d6b84e3d",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 1476
+    },
+    {
+      "symbol": "PM",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 140,
+      "qualifiedFilingPeriods": 8,
+      "rejectedFilingPeriods": 132,
+      "qualifiedWithWarnings": 0,
+      "debtValueChangedSessionsAllHistory": 498,
+      "baselineCompleteSessions2014": 0,
+      "completeSessions2014": 0,
+      "baselineDebtSessions2014": 0,
+      "qualifiedDebtSessions2014": 0,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "UnsupportedCustomLiability:pm_AccruedMarketingTradeAndSelling": 2,
+        "UnsupportedCustomLiability:pm_AccruedMarketingTradeAndSellingCurrent": 14,
+        "Qualified": 8,
+        "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligationsCurrent": 114,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LongTermDebtCurrent": 2
+      },
+      "topBlockers": [
+        [
+          "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligationsCurrent",
+          114
+        ],
+        [
+          "UnsupportedCustomLiability:pm_AccruedMarketingTradeAndSellingCurrent",
+          14
+        ],
+        [
+          "Qualified",
+          8
+        ],
+        [
+          "UnsupportedCustomLiability:pm_AccruedMarketingTradeAndSelling",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LongTermDebtCurrent",
+          2
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0001413329",
+      "companyFactsSha256": "f58cd15a2dadd8202ce34e64dbba0b73ab8710032a0b52ea973cb241a6138709",
+      "calculationManifestSha256": "41be2bd2476ca056bd38160295a0942ea3d2e3c359ed4275aa1a8c3caffbdba6",
+      "filings": 70,
+      "calculationCaptures": 70,
+      "instanceCaptures": 70,
+      "intervalsSha256": "801e5b7f86972db5cbd9ea2692850ed6f101136007180907b0092087d3125481",
+      "debtResolutionsSha256": "91dc377620b31109e8345d4d89e50eaf2c21a116d9fdb956a8773a5158c84bcf",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 0
+    },
+    {
+      "symbol": "PPL",
+      "status": "QuarantinedAllPeriods",
+      "filingPeriods": 140,
+      "qualifiedFilingPeriods": 0,
+      "rejectedFilingPeriods": 140,
+      "qualifiedWithWarnings": 0,
+      "debtValueChangedSessionsAllHistory": 4027,
+      "baselineCompleteSessions2014": 2049,
+      "completeSessions2014": 0,
+      "baselineDebtSessions2014": 3202,
+      "qualifiedDebtSessions2014": 0,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "MissingOrConflictingBalanceSheetFact:ppl_AboveMarketNugContracts": 8,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LongTermDebtCurrent": 10,
+        "UnreconciledBalanceSheet:us-gaap_LiabilitiesAndStockholdersEquity": 4,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_AccountsPayableRelatedPartiesCurrent": 29,
+        "MissingOrConflictingBalanceSheetFact:ppl_CounterpartyCollateralCurrent": 1,
+        "MissingOrConflictingBalanceSheetFact:ppl_PriceRiskManagementLiabilitiesCurrent": 10,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_NotesPayableRelatedPartiesClassifiedCurrent": 54,
+        "MissingOrConflictingBalanceSheetFact:ppl_AccountsPayableToRelatedPartiesCurrent": 20,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_StockholdersEquity": 4
+      },
+      "topBlockers": [
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_NotesPayableRelatedPartiesClassifiedCurrent",
+          54
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_AccountsPayableRelatedPartiesCurrent",
+          29
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:ppl_AccountsPayableToRelatedPartiesCurrent",
+          20
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LongTermDebtCurrent",
+          10
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:ppl_PriceRiskManagementLiabilitiesCurrent",
+          10
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:ppl_AboveMarketNugContracts",
+          8
+        ],
+        [
+          "UnreconciledBalanceSheet:us-gaap_LiabilitiesAndStockholdersEquity",
+          4
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_StockholdersEquity",
+          4
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:ppl_CounterpartyCollateralCurrent",
+          1
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000922224",
+      "companyFactsSha256": "39e8ec896ba6f9d6ffae55e9c8d4449a5cd7bd7d5471cca5f57d78dc362c3dd5",
+      "calculationManifestSha256": "7ac3389fb8dbe5923e1b149bdce7f862cbe4c0d9b47324d816acb6a27b0fb83f",
+      "filings": 70,
+      "calculationCaptures": 70,
+      "instanceCaptures": 70,
+      "intervalsSha256": "7491aec77e3acc68158de61ffd009d4e0e17fa367700f8968d0a4177373262c5",
+      "debtResolutionsSha256": "04114bd10f673139b3afebdb6de6133ca6bddc4eb07973fb3fb8b68257f8bd44",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 2049
+    },
+    {
+      "symbol": "SBUX",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 146,
+      "qualifiedFilingPeriods": 51,
+      "rejectedFilingPeriods": 95,
+      "qualifiedWithWarnings": 1,
+      "debtValueChangedSessionsAllHistory": 1741,
+      "baselineCompleteSessions2014": 1587,
+      "completeSessions2014": 1578,
+      "baselineDebtSessions2014": 1587,
+      "qualifiedDebtSessions2014": 1578,
+      "completeAtLastSession": true,
+      "debtQualifiedAtLastSession": true,
+      "statuses": {
+        "UnsupportedCustomLiability:sbux_InsuranceReserves": 14,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 8,
+        "UnsupportedCustomLiability:sbux_AccruedOccupancyCosts": 10,
+        "MissingExplicitCurrentOrNoncurrentDebtPartition": 52,
+        "Qualified": 51,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings": 11
+      },
+      "topBlockers": [
+        [
+          "MissingExplicitCurrentOrNoncurrentDebtPartition",
+          52
+        ],
+        [
+          "Qualified",
+          51
+        ],
+        [
+          "UnsupportedCustomLiability:sbux_InsuranceReserves",
+          14
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings",
+          11
+        ],
+        [
+          "UnsupportedCustomLiability:sbux_AccruedOccupancyCosts",
+          10
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          8
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000829224",
+      "companyFactsSha256": "2488674b57020c5281665b0ff271a29da71da64a2c9fa66bec6a9118772970bb",
+      "calculationManifestSha256": "888bdd1d6b15a2d91e6e6ead76aeb19360c04913c5141374b7faa1b6401c0956",
+      "filings": 69,
+      "calculationCaptures": 69,
+      "instanceCaptures": 69,
+      "intervalsSha256": "3d2a33fb01a1bb646a772be5fffc05e441b0ea8b676e80c8fb22014c5336bb1b",
+      "debtResolutionsSha256": "980eee6327f708752273713968539ee92701e61dd98be98a841bffb3da241bb9",
+      "newlyCompleteSessions2014": 804,
+      "noLongerCompleteSessions2014": 813
+    },
+    {
+      "symbol": "SHW",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 210,
+      "qualifiedFilingPeriods": 166,
+      "rejectedFilingPeriods": 44,
+      "qualifiedWithWarnings": 4,
+      "debtValueChangedSessionsAllHistory": 824,
+      "baselineCompleteSessions2014": 2261,
+      "completeSessions2014": 1760,
+      "baselineDebtSessions2014": 3225,
+      "qualifiedDebtSessions2014": 2630,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": true,
+      "statuses": {
+        "MissingOrConflictingBalanceSheetFact:us-gaap_Liabilities": 9,
+        "Qualified": 166,
+        "UnreconciledBalanceSheet:us-gaap_LiabilitiesAndStockholdersEquity": 3,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_Assets": 24,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_OperatingLeaseLiabilityNoncurrent": 6,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LossContingencyAccrualAtCarryingValue": 2
+      },
+      "topBlockers": [
+        [
+          "Qualified",
+          166
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_Assets",
+          24
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_Liabilities",
+          9
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_OperatingLeaseLiabilityNoncurrent",
+          6
+        ],
+        [
+          "UnreconciledBalanceSheet:us-gaap_LiabilitiesAndStockholdersEquity",
+          3
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LossContingencyAccrualAtCarryingValue",
+          2
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000089800",
+      "companyFactsSha256": "736f5bac1390cbeee698eeb7d7dd6bd7037470e5e8ce88a9c70cb0370bf04e5a",
+      "calculationManifestSha256": "e65f0fbcaca5d803aceaee4ee598be419c776be3283a6da543fc59a6ced05f48",
+      "filings": 70,
+      "calculationCaptures": 70,
+      "instanceCaptures": 70,
+      "intervalsSha256": "8f643eae0f4392b4c1a372ca227cd15846e7f959b0685bd03abd248bb55cba9e",
+      "debtResolutionsSha256": "7ac4e19f22a55c276050ac3b097bd75ff6fa7362fde422ee1bb4da4267fbe63d",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 501
+    },
+    {
+      "symbol": "STZ",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 161,
+      "qualifiedFilingPeriods": 54,
+      "rejectedFilingPeriods": 107,
+      "qualifiedWithWarnings": 54,
+      "debtValueChangedSessionsAllHistory": 643,
+      "baselineCompleteSessions2014": 1571,
+      "completeSessions2014": 1639,
+      "baselineDebtSessions2014": 2146,
+      "qualifiedDebtSessions2014": 1639,
+      "completeAtLastSession": true,
+      "debtQualifiedAtLastSession": true,
+      "statuses": {
+        "UnmappedDebtScope:us-gaap_NotesPayableToBankCurrent": 30,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 12,
+        "MissingBalanceSheetNetwork": 63,
+        "UnmappedDebtScope:stz_NotesPayableIntercompanyNoncurrent": 2,
+        "Qualified": 54
+      },
+      "topBlockers": [
+        [
+          "MissingBalanceSheetNetwork",
+          63
+        ],
+        [
+          "Qualified",
+          54
+        ],
+        [
+          "UnmappedDebtScope:us-gaap_NotesPayableToBankCurrent",
+          30
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          12
+        ],
+        [
+          "UnmappedDebtScope:stz_NotesPayableIntercompanyNoncurrent",
+          2
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000016918",
+      "companyFactsSha256": "353e727136ceadadc684b9c5e2a2a452acd9ee01b6e0b6a48a6afe74f90d7a1c",
+      "calculationManifestSha256": "90bc144ca3164c13eabaada75501017a557eb23d51be58c1ba47bda30e2b2a39",
+      "filings": 65,
+      "calculationCaptures": 65,
+      "instanceCaptures": 65,
+      "intervalsSha256": "24ec44070178f0414e1473cf28a5d7b280c3f482a1a45511898e2fac9e319c98",
+      "debtResolutionsSha256": "f463e16aeadcccabc186317e69a214ecde7f6c1a37b64c2d9272b548870cf774",
+      "newlyCompleteSessions2014": 68,
+      "noLongerCompleteSessions2014": 0
+    },
+    {
+      "symbol": "TAP",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 136,
+      "qualifiedFilingPeriods": 61,
+      "rejectedFilingPeriods": 75,
+      "qualifiedWithWarnings": 52,
+      "debtValueChangedSessionsAllHistory": 3176,
+      "baselineCompleteSessions2014": 625,
+      "completeSessions2014": 1590,
+      "baselineDebtSessions2014": 784,
+      "qualifiedDebtSessions2014": 1648,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": true,
+      "statuses": {
+        "Qualified": 61,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_NotesPayableRelatedPartiesNoncurrent": 2,
+        "MissingOrInvalidConsolidatedInstanceContext": 2,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LongTermDebtCurrent": 1,
+        "UnsupportedCustomLiability:tap_UnrecognizedTaxBenefitsNetNoncurrent": 26,
+        "MissingOrConflictingBalanceSheetFact:tap_InvestmentsInAffiliatesSubsidiariesAssociatesAndJointVenturesLiability": 4,
+        "MissingBalanceSheetNetwork": 6,
+        "UnsupportedCustomLiability:tap_DeferredTaxLiabilitiesNetCurrentDomestic": 4,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_AccountsPayableCurrent": 8,
+        "UnsupportedCustomLiability:tap_OtherLiabilitiesIncludingLiabilitiesOnStatementOfFinancialPosition": 2,
+        "UnreconciledBalanceSheet:us-gaap_Liabilities": 2,
+        "MissingOrConflictingBalanceSheetFact:tap_UnrecognizedTaxBenefitsNetNoncurrent": 6,
+        "MissingExplicitCurrentOrNoncurrentDebtPartition": 2,
+        "AmbiguousBalanceSheetNetworks": 2,
+        "UnsupportedCustomLiability:tap_DeferredTaxLiabilitiesNetNoncurrentForeignDomestic": 8
+      },
+      "topBlockers": [
+        [
+          "Qualified",
+          61
+        ],
+        [
+          "UnsupportedCustomLiability:tap_UnrecognizedTaxBenefitsNetNoncurrent",
+          26
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_AccountsPayableCurrent",
+          8
+        ],
+        [
+          "UnsupportedCustomLiability:tap_DeferredTaxLiabilitiesNetNoncurrentForeignDomestic",
+          8
+        ],
+        [
+          "MissingBalanceSheetNetwork",
+          6
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:tap_UnrecognizedTaxBenefitsNetNoncurrent",
+          6
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:tap_InvestmentsInAffiliatesSubsidiariesAssociatesAndJointVenturesLiability",
+          4
+        ],
+        [
+          "UnsupportedCustomLiability:tap_DeferredTaxLiabilitiesNetCurrentDomestic",
+          4
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_NotesPayableRelatedPartiesNoncurrent",
+          2
+        ],
+        [
+          "MissingOrInvalidConsolidatedInstanceContext",
+          2
+        ],
+        [
+          "UnsupportedCustomLiability:tap_OtherLiabilitiesIncludingLiabilitiesOnStatementOfFinancialPosition",
+          2
+        ],
+        [
+          "UnreconciledBalanceSheet:us-gaap_Liabilities",
+          2
+        ],
+        [
+          "MissingExplicitCurrentOrNoncurrentDebtPartition",
+          2
+        ],
+        [
+          "AmbiguousBalanceSheetNetworks",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LongTermDebtCurrent",
+          1
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000024545",
+      "companyFactsSha256": "b05913f55a8a8be2fa236fecd7a816edf05c6211ffe9569eb812d2e7f791da46",
+      "calculationManifestSha256": "635ebedb1d985dfd455599c8168dd0cb86bb1821bc3c78347c915e0bde2a8f9f",
+      "filings": 68,
+      "calculationCaptures": 68,
+      "instanceCaptures": 68,
+      "intervalsSha256": "63ce44ae681eb76fa284a146014857b6d1f367eee36d1e0f9c7814ae0dfc1851",
+      "debtResolutionsSha256": "fa60c0684697b6b537dc9f89a80431310eac1ed0b018835008a8364ea7c9bab1",
+      "newlyCompleteSessions2014": 1527,
+      "noLongerCompleteSessions2014": 562
+    },
+    {
+      "symbol": "WDC",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 138,
+      "qualifiedFilingPeriods": 34,
+      "rejectedFilingPeriods": 104,
+      "qualifiedWithWarnings": 34,
+      "debtValueChangedSessionsAllHistory": 1520,
+      "baselineCompleteSessions2014": 257,
+      "completeSessions2014": 1064,
+      "baselineDebtSessions2014": 342,
+      "qualifiedDebtSessions2014": 1064,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "UnsupportedCustomLiability:wdc_AccruedWarranty": 37,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings": 9,
+        "UnsupportedCustomLiability:wdc_ArbitrationAwardReserve": 12,
+        "MissingOrConflictingBalanceSheetFact:wdc_ArbitrationAwardReserve": 4,
+        "MissingBalanceSheetNetwork": 22,
+        "Qualified": 34,
+        "MissingExplicitCurrentOrNoncurrentDebtPartition": 4,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_AccountsPayableCurrent": 16
+      },
+      "topBlockers": [
+        [
+          "UnsupportedCustomLiability:wdc_AccruedWarranty",
+          37
+        ],
+        [
+          "Qualified",
+          34
+        ],
+        [
+          "MissingBalanceSheetNetwork",
+          22
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_AccountsPayableCurrent",
+          16
+        ],
+        [
+          "UnsupportedCustomLiability:wdc_ArbitrationAwardReserve",
+          12
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings",
+          9
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:wdc_ArbitrationAwardReserve",
+          4
+        ],
+        [
+          "MissingExplicitCurrentOrNoncurrentDebtPartition",
+          4
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000106040",
+      "companyFactsSha256": "40160bdeb0eac939896bcb6a9f79b436fc467c41b473c17ef673e26fdccb80e7",
+      "calculationManifestSha256": "bacb15532096a73533faca97170d3d64b7496b74c6401266af190a6079eecb71",
+      "filings": 69,
+      "calculationCaptures": 69,
+      "instanceCaptures": 69,
+      "intervalsSha256": "12b8479d4282e018673e4a41599f84a5cf64ca8b5f7cd4732065786abb1dfacd",
+      "debtResolutionsSha256": "ffdafaf3eb73512594e725cc8ddd5dcbb7d2a62a59e41e75a04dff3fdab1179a",
+      "newlyCompleteSessions2014": 1064,
+      "noLongerCompleteSessions2014": 257
+    },
+    {
+      "symbol": "WEC",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 168,
+      "qualifiedFilingPeriods": 48,
+      "rejectedFilingPeriods": 120,
+      "qualifiedWithWarnings": 2,
+      "debtValueChangedSessionsAllHistory": 1378,
+      "baselineCompleteSessions2014": 620,
+      "completeSessions2014": 410,
+      "baselineDebtSessions2014": 620,
+      "qualifiedDebtSessions2014": 653,
+      "completeAtLastSession": false,
+      "debtQualifiedAtLastSession": false,
+      "statuses": {
+        "Qualified": 48,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 28,
+        "AmbiguousBalanceSheetNetworks": 2,
+        "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligationsCurrent": 62,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesNoncurrent": 2,
+        "MissingExplicitCurrentOrNoncurrentDebtPartition": 2,
+        "UnmappedDebtScope:us-gaap_LongTermDebt": 2,
+        "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligations": 10,
+        "UnsupportedCustomLiability:wec_IntangibleLiabilities": 12
+      },
+      "topBlockers": [
+        [
+          "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligationsCurrent",
+          62
+        ],
+        [
+          "Qualified",
+          48
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          28
+        ],
+        [
+          "UnsupportedCustomLiability:wec_IntangibleLiabilities",
+          12
+        ],
+        [
+          "MixedDebtAndLeaseScope:us-gaap_LongTermDebtAndCapitalLeaseObligations",
+          10
+        ],
+        [
+          "AmbiguousBalanceSheetNetworks",
+          2
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesNoncurrent",
+          2
+        ],
+        [
+          "MissingExplicitCurrentOrNoncurrentDebtPartition",
+          2
+        ],
+        [
+          "UnmappedDebtScope:us-gaap_LongTermDebt",
+          2
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000783325",
+      "companyFactsSha256": "18f39ec973320340abd7f155042f439bb9bf9a1d7f90faa1ce124ca1ec751367",
+      "calculationManifestSha256": "de457e9baa8797c789ca433dc03567f6b8b69076cb4801f9d990ec504fc7fa74",
+      "filings": 70,
+      "calculationCaptures": 70,
+      "instanceCaptures": 70,
+      "intervalsSha256": "4c7db8700fc6a34e3685b0a64df5db7ea5cdcaeff6951936219a7a97059cfc39",
+      "debtResolutionsSha256": "ebdcecb831bdad5762f42177a8da81be1276f55e02450f4642044857d6991272",
+      "newlyCompleteSessions2014": 410,
+      "noLongerCompleteSessions2014": 620
+    },
+    {
+      "symbol": "WMT",
+      "status": "QualifiedSomePeriods",
+      "filingPeriods": 207,
+      "qualifiedFilingPeriods": 153,
+      "rejectedFilingPeriods": 54,
+      "qualifiedWithWarnings": 135,
+      "debtValueChangedSessionsAllHistory": 791,
+      "baselineCompleteSessions2014": 3225,
+      "completeSessions2014": 2846,
+      "baselineDebtSessions2014": 3225,
+      "qualifiedDebtSessions2014": 2846,
+      "completeAtLastSession": true,
+      "debtQualifiedAtLastSession": true,
+      "statuses": {
+        "UnsupportedCustomLiability:wmt_DeferredIncomeTaxAndOtherLiabilitiesNoncurrent": 18,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_DividendsPayableCurrent": 8,
+        "Qualified": 153,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity": 14,
+        "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings": 14
+      },
+      "topBlockers": [
+        [
+          "Qualified",
+          153
+        ],
+        [
+          "UnsupportedCustomLiability:wmt_DeferredIncomeTaxAndOtherLiabilitiesNoncurrent",
+          18
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_LiabilitiesAndStockholdersEquity",
+          14
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_ShortTermBorrowings",
+          14
+        ],
+        [
+          "MissingOrConflictingBalanceSheetFact:us-gaap_DividendsPayableCurrent",
+          8
+        ]
+      ],
+      "otherEightMismatchSessions": 0,
+      "cik": "0000104169",
+      "companyFactsSha256": "49330f98609f70fcef4054edc90bc811398a58c4bf26dc0b218d607967a8dbe4",
+      "calculationManifestSha256": "854f62f75f9b0fae6168dd63f6d0e0559af94168947228e72cba9c81636c34f2",
+      "filings": 70,
+      "calculationCaptures": 70,
+      "instanceCaptures": 70,
+      "intervalsSha256": "3ceaecc0170099e503d761c68be3e6283a90c0e31fd6b857cf2919286638b41c",
+      "debtResolutionsSha256": "0d8fea3bde7bc1508665278f46706f2c351a0379a121b469ada553872d11e8e9",
+      "newlyCompleteSessions2014": 0,
+      "noLongerCompleteSessions2014": 379
+    }
+  ],
+  "limits": [
+    "Current-vintage captures do not prove historical observed-as-of availability.",
+    "Debt qualification is a disjoint borrowing partition, not full-statement certification.",
+    "A qualified period does not certify the entire issuer history.",
+    "Fixed ex-post roster; historical security eligibility and event/price gates remain separate.",
+    "No new model training, predictive validation or activation."
+  ]
+}

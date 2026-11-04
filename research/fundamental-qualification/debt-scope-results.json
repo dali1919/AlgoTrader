@@ -1,0 +1,391 @@
+{
+  "scope": "Fixed 37 candidates; HistoricalReconstruction; nine ratios; 180-day freshness; no fitting",
+  "baselineCommit": "79418221a1e08be51ad3f3d70e83664b788dd3d2",
+  "evaluationFirst": "2014-01-02",
+  "evaluationThrough": "2026-10-28",
+  "evaluationSessions": 3225,
+  "fixedRosterGrid": 119325,
+  "nativeBaselineComparedIssuerSessions": 203130,
+  "nativeBaselineDifferences": 0,
+  "changedPreviouslyKnownRatios": 0,
+  "lostCompleteIssuerSessions": 0,
+  "defaultPolicyDifferences": 0,
+  "baseline": {
+    "completeIssuerSessions": 54952,
+    "medianNamesPerSession": 17,
+    "minimumNamesPerSession": 9,
+    "maximumNamesPerSession": 22,
+    "finalSessionNames": 14,
+    "onlyDebtMissingIssuerSessions": 45317
+  },
+  "corrected": {
+    "completeIssuerSessions": 55031,
+    "medianNamesPerSession": 17,
+    "minimumNamesPerSession": 9,
+    "maximumNamesPerSession": 22,
+    "finalSessionNames": 14,
+    "onlyDebtMissingIssuerSessions": 45238
+  },
+  "jointSupportCapacity": {
+    "baselinePreparedKeysVerified": 63191,
+    "correctedPotentialKeys": 63270,
+    "additionalPotentialKeysAllDates": 79,
+    "additionalPotentialKeys2014Onward": 79,
+    "newForecasts": 0,
+    "newAdmittedSecurities": 0,
+    "limitation": "Date-key intersection with retained native technical support, not a new numeric dataset export, training admission or forecasts."
+  },
+  "perIssuer": [
+    {
+      "symbol": "ABT",
+      "baselineCompleteSessions": 2064,
+      "correctedCompleteSessions": 2064,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 1103
+    },
+    {
+      "symbol": "AEE",
+      "baselineCompleteSessions": 2703,
+      "correctedCompleteSessions": 2703,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 41
+    },
+    {
+      "symbol": "AEP",
+      "baselineCompleteSessions": 2784,
+      "correctedCompleteSessions": 2784,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 0
+    },
+    {
+      "symbol": "AMAT",
+      "baselineCompleteSessions": 700,
+      "correctedCompleteSessions": 700,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 2525
+    },
+    {
+      "symbol": "AMD",
+      "baselineCompleteSessions": 442,
+      "correctedCompleteSessions": 442,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 2783
+    },
+    {
+      "symbol": "AMZN",
+      "baselineCompleteSessions": 947,
+      "correctedCompleteSessions": 947,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 2278
+    },
+    {
+      "symbol": "APD",
+      "baselineCompleteSessions": 978,
+      "correctedCompleteSessions": 978,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 2247
+    },
+    {
+      "symbol": "AWK",
+      "baselineCompleteSessions": 87,
+      "correctedCompleteSessions": 87,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 2332
+    },
+    {
+      "symbol": "BBY",
+      "baselineCompleteSessions": 385,
+      "correctedCompleteSessions": 385,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 2623
+    },
+    {
+      "symbol": "CCL",
+      "baselineCompleteSessions": 1737,
+      "correctedCompleteSessions": 1737,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 649
+    },
+    {
+      "symbol": "CHD",
+      "baselineCompleteSessions": 791,
+      "correctedCompleteSessions": 791,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 619
+    },
+    {
+      "symbol": "CVS",
+      "baselineCompleteSessions": 813,
+      "correctedCompleteSessions": 813,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 1959
+    },
+    {
+      "symbol": "D",
+      "baselineCompleteSessions": 1210,
+      "correctedCompleteSessions": 1210,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 1992
+    },
+    {
+      "symbol": "DOV",
+      "baselineCompleteSessions": 585,
+      "correctedCompleteSessions": 585,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 1901
+    },
+    {
+      "symbol": "DUK",
+      "baselineCompleteSessions": 3100,
+      "correctedCompleteSessions": 3100,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 0
+    },
+    {
+      "symbol": "EBAY",
+      "baselineCompleteSessions": 1088,
+      "correctedCompleteSessions": 1088,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 1868
+    },
+    {
+      "symbol": "ED",
+      "baselineCompleteSessions": 358,
+      "correctedCompleteSessions": 358,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 2017
+    },
+    {
+      "symbol": "EIX",
+      "baselineCompleteSessions": 2102,
+      "correctedCompleteSessions": 2102,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 0
+    },
+    {
+      "symbol": "ELV",
+      "baselineCompleteSessions": 3065,
+      "correctedCompleteSessions": 3065,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 63
+    },
+    {
+      "symbol": "FMC",
+      "baselineCompleteSessions": 3225,
+      "correctedCompleteSessions": 3225,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 0
+    },
+    {
+      "symbol": "GEHC",
+      "baselineCompleteSessions": 626,
+      "correctedCompleteSessions": 626,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 58
+    },
+    {
+      "symbol": "GWW",
+      "baselineCompleteSessions": 1845,
+      "correctedCompleteSessions": 1845,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 1380
+    },
+    {
+      "symbol": "HSY",
+      "baselineCompleteSessions": 2405,
+      "correctedCompleteSessions": 2484,
+      "gainedCompleteSessions": 79,
+      "firstGain": "2019-10-28",
+      "lastGain": "2020-02-20",
+      "remainingOnlyDebtMissing": 248
+    },
+    {
+      "symbol": "LNG",
+      "baselineCompleteSessions": 297,
+      "correctedCompleteSessions": 297,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 2928
+    },
+    {
+      "symbol": "MKC",
+      "baselineCompleteSessions": 3225,
+      "correctedCompleteSessions": 3225,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 0
+    },
+    {
+      "symbol": "MO",
+      "baselineCompleteSessions": 2285,
+      "correctedCompleteSessions": 2285,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 272
+    },
+    {
+      "symbol": "NEE",
+      "baselineCompleteSessions": 1308,
+      "correctedCompleteSessions": 1308,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 1796
+    },
+    {
+      "symbol": "OKE",
+      "baselineCompleteSessions": 1602,
+      "correctedCompleteSessions": 1602,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 251
+    },
+    {
+      "symbol": "PM",
+      "baselineCompleteSessions": 0,
+      "correctedCompleteSessions": 0,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 3225
+    },
+    {
+      "symbol": "PPL",
+      "baselineCompleteSessions": 2049,
+      "correctedCompleteSessions": 2049,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 0
+    },
+    {
+      "symbol": "SBUX",
+      "baselineCompleteSessions": 1587,
+      "correctedCompleteSessions": 1587,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 1309
+    },
+    {
+      "symbol": "SHW",
+      "baselineCompleteSessions": 2261,
+      "correctedCompleteSessions": 2261,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 0
+    },
+    {
+      "symbol": "STZ",
+      "baselineCompleteSessions": 1571,
+      "correctedCompleteSessions": 1571,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 513
+    },
+    {
+      "symbol": "TAP",
+      "baselineCompleteSessions": 625,
+      "correctedCompleteSessions": 625,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 2290
+    },
+    {
+      "symbol": "WDC",
+      "baselineCompleteSessions": 257,
+      "correctedCompleteSessions": 257,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 2611
+    },
+    {
+      "symbol": "WEC",
+      "baselineCompleteSessions": 620,
+      "correctedCompleteSessions": 620,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 1357
+    },
+    {
+      "symbol": "WMT",
+      "baselineCompleteSessions": 3225,
+      "correctedCompleteSessions": 3225,
+      "gainedCompleteSessions": 0,
+      "firstGain": null,
+      "lastGain": null,
+      "remainingOnlyDebtMissing": 0
+    }
+  ],
+  "hashes": {
+    "diagnostic/prior/previous/expansion/fundamental-expand/previous/extracted/joint-scope/sessions.json": "766700b81a371449f183a65063ee496ac10176b74fe887335d7034d2afd3a61a",
+    "debt_scope_audit/inputs37.json": "f0d5a5f64f5aeec0af864fac35d14fd81117f86831bf28b2a3a72d7d0b35bd53",
+    "debt_scope_audit/reviewed-inputs37.json": "27dd9fb50f796714cee74d2b52968e0e138222554a47e961824e8034b9fa396b",
+    "debt_scope_audit/baseline-intervals.jsonl": "f16dd69849ad8663d3100d9276b5ba60fea9310ea4534ca2a118655dabf90081",
+    "debt_scope_audit/approved-final-intervals.jsonl": "453cc5fbd5f456020cb2904dc7a979567faa44c6cb3c68354b3a6deee872d86b",
+    "diagnostic/prior/previous/source-segments.json": "b89a3433a7c40ab97c902600c7859ad0db0db4a37feb557ed2e198bb10047e8f",
+    "diagnostic/prior/rows-MediumRelativeSPY.jsonl": "14195f6745896c6f773b982288bb4ffe143f1769d88dcf10fb2d5f796a168663",
+    "AlgoTrader/src/AlgoTrader.Fundamental.Sources/FundamentalSourceParser.cs": "c5918a50008bc9459a1a1a285d16d9971eb9aebd71ff1a69d85eb29ca6b58c94",
+    "AlgoTrader/research/fundamental-qualification/Runner/Program.cs": "245e7d1bf85821e8fc7c48520baabcadc8d5d7a4bb984de57930b351670f2310",
+    "AlgoTrader/research/fundamental-qualification/reviewed-debt-totals.json": "4e2149313cab56418f8622d1daeda10f421e34838b56b03e199813d6a28c8caa"
+  },
+  "limitations": [
+    "Fixed ex-post roster is not a historical investable universe; its denominator includes unavailable securities.",
+    "Captures are current-vintage reconstruction, not strict historically observed data.",
+    "Existing complete component calculations are preserved, including total/component discrepancies requiring separate review.",
+    "No model, training label, forecast, event/identity gate, measurement closure or production activation is changed."
+  ]
+}

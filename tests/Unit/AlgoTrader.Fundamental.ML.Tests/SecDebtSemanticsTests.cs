@@ -16,7 +16,7 @@ public sealed class SecDebtSemanticsTests
 
         Assert.That(facts.Single(fact => fact.Concept == "Debt").Value, Is.EqualTo(1000));
         Assert.That(facts.Single(fact => fact.Concept == "Debt").FirstObservedAt, Is.EqualTo(DebtTestSource.Observed));
-        Assert.That(facts.Single(fact => fact.Concept == "DebtQualification").Value, Is.EqualTo(1));
+        Assert.That(facts.Single(fact => fact.Concept == FundamentalFeatureSnapshot.DebtQualificationConcept).Value, Is.EqualTo(1));
     }
 
     [Test]

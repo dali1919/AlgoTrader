@@ -6,7 +6,7 @@ namespace AlgoTrader.Fundamental.Sources;
 
 internal sealed record SecDebtCalculationNetwork(string Role, Dictionary<string, Dictionary<string, decimal>> Children)
 {
-    internal static SecDebtCalculationNetwork[] Parse(string xml)
+    internal static SecDebtCalculationNetwork[] Parse(string xml, bool schemaExpected = false)
     {
         using var input = new StringReader(xml.TrimStart('\uFEFF'));
         using var reader = XmlReader.Create(input, new XmlReaderSettings
@@ -16,6 +16,11 @@ internal sealed record SecDebtCalculationNetwork(string Role, Dictionary<string,
             MaxCharactersInDocument = 32_000_000
         });
         var document = XDocument.Load(reader);
+        if (schemaExpected && document.Root?.Name != XName.Get("schema", "http://www.w3.org/2001/XMLSchema"))
+        {
+            throw new ArgumentException("An XSD calculation container must be an XML Schema document.");
+        }
+
         XNamespace link = "http://www.xbrl.org/2003/linkbase";
         XNamespace xlink = "http://www.w3.org/1999/xlink";
         var relationships = new List<(string Role, string Arcrole, string Parent, string Child, XElement Arc)>();

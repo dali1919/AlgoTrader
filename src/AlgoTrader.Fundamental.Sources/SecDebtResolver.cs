@@ -3,20 +3,24 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Xml;
+using AlgoTrader.Fundamental.Features;
 using AlgoTrader.MachineLearning;
 
 namespace AlgoTrader.Fundamental.Sources;
 
 public static class SecDebtResolver
 {
-    public const string Policy = "SEC-BalanceSheet-DisjointDebt-v1";
+    public const string Policy = FundamentalFeatureSnapshot.DebtQualificationPolicy;
     private const string Assets = "us-gaap_Assets";
     private const string Balance = "us-gaap_LiabilitiesAndStockholdersEquity";
     private const string Current = "us-gaap_LiabilitiesCurrent";
     private static readonly HashSet<string> DebtConcepts = new(StringComparer.Ordinal)
     {
-        "us-gaap_ShortTermBorrowings", "us-gaap_ShortTermDebtCurrent", "us-gaap_DebtCurrent",
+        "us-gaap_ShortTermBorrowings", "us-gaap_ShortTermDebtCurrent",
         "us-gaap_CommercialPaper", "us-gaap_LongTermDebtCurrent", "us-gaap_LongTermDebtNoncurrent",
+        "us-gaap_ShortTermBankLoansAndNotesPayable", "us-gaap_OtherShortTermBorrowings",
+        "us-gaap_NotesPayableRelatedPartiesClassifiedCurrent", "us-gaap_NotesPayableRelatedPartiesNoncurrent",
+        "us-gaap_LongTermNotesPayable", "us-gaap_ConvertibleDebtNoncurrent",
         "us-gaap_NotesPayableCurrent", "us-gaap_LinesOfCreditCurrent", "us-gaap_LoansAndNotesPayable",
         "us-gaap_LoansAndNotesPayableCurrent", "us-gaap_LoansAndNotesPayableNoncurrent"
     };
@@ -36,13 +40,14 @@ public static class SecDebtResolver
         {
             var compact = source.Accession.Replace("-", string.Empty, StringComparison.Ordinal);
             var expected = $"/Archives/edgar/data/{long.Parse(cik, CultureInfo.InvariantCulture)}/{compact}/";
-            bool FilingUrl(string? url) => Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme == "https"
+            bool FilingUrl(string? url, bool allowSchema = false) => Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme == "https"
                 && uri.Host == "www.sec.gov" && string.IsNullOrEmpty(uri.Query) && string.IsNullOrEmpty(uri.Fragment)
                 && uri.AbsolutePath.StartsWith(expected, StringComparison.Ordinal)
                 && !Uri.UnescapeDataString(uri.AbsolutePath[expected.Length..]).Contains('/')
-                && uri.AbsolutePath.EndsWith(".xml", StringComparison.OrdinalIgnoreCase);
+                && (uri.AbsolutePath.EndsWith(".xml", StringComparison.OrdinalIgnoreCase)
+                    || (allowSchema && uri.AbsolutePath.EndsWith(".xsd", StringComparison.OrdinalIgnoreCase)));
             if (compact.Length != 18 || compact.Any(character => !char.IsAsciiDigit(character))
-                || !FilingUrl(source.Url)
+                || !FilingUrl(source.Url, allowSchema: true)
                 || !string.Equals(Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(source.Xml))), source.Sha256, StringComparison.OrdinalIgnoreCase)
                 || source.ObservedAt.Offset != TimeSpan.Zero)
             {
@@ -59,7 +64,8 @@ public static class SecDebtResolver
             }
             try
             {
-                graphs.Add(source.Accession, SecDebtCalculationNetwork.Parse(source.Xml));
+                graphs.Add(source.Accession, SecDebtCalculationNetwork.Parse(source.Xml,
+                    schemaExpected: source.Url.EndsWith(".xsd", StringComparison.OrdinalIgnoreCase)));
                 if (source.InstanceXml is not null)
                 {
                     instances.Add(source.Accession, SecDebtInstanceFacts.Parse(source.InstanceXml, cik));
@@ -306,8 +312,10 @@ public static class SecDebtResolver
                 {
                     return false;
                 }
-                if (amount < 0 || contribution != 1 || inCurrent && concept.EndsWith("Noncurrent", StringComparison.Ordinal)
-                    || !inCurrent && !concept.EndsWith("Noncurrent", StringComparison.Ordinal))
+                // LongTermNotesPayable explicitly excludes the current portion in the taxonomy definition.
+                var isNoncurrent = concept.EndsWith("Noncurrent", StringComparison.Ordinal)
+                    || concept == "us-gaap_LongTermNotesPayable";
+                if (amount < 0 || contribution != 1 || inCurrent && isNoncurrent || !inCurrent && !isNoncurrent)
                 {
                     failure = "UnqualifiedDebtScopeOrSign:" + concept;
                     return false;
@@ -318,6 +326,11 @@ public static class SecDebtResolver
                 return true;
             }
             var decomposable = network.Children.ContainsKey(concept);
+            if (concept == "us-gaap_DebtCurrent" && !decomposable)
+            {
+                failure = "MixedDebtAndLeaseScope:" + concept;
+                return false;
+            }
             if (concept.Contains("Lease", StringComparison.Ordinal) && !decomposable)
             {
                 if (concept.Contains("Debt", StringComparison.Ordinal) || concept.Contains("Borrow", StringComparison.Ordinal))

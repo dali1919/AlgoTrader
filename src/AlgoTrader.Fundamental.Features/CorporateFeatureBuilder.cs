@@ -59,7 +59,7 @@ public sealed class CorporateFeatureBuilder
         double? Divide(double? numerator, double? denominator) => denominator > 0 ? numerator / denominator : null;
         double? QualifiedDebt(DateOnly at)
         {
-            var qualification = eligible.SingleOrDefault(fact => fact.Concept == "DebtQualification"
+            var qualification = eligible.SingleOrDefault(fact => fact.Concept == FundamentalFeatureSnapshot.DebtQualificationConcept
                 && fact.Unit == "binary" && fact.PeriodStart is null && fact.PeriodEnd == at);
             if (qualification is not null)
             {

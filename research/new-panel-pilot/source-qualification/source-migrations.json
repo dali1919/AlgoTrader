@@ -1,20 +1,20 @@
 {
   "src/AlgoTrader.Fundamental.Sources/FundamentalSourceParser.cs": {
     "frozenSourceSha256": "dce48cd59999f048025ffa05846e0fb0fcf12e6097ed0ddd2daca16aa28a6cea",
-    "currentSourceSha256": "462a58dfdb33f49b1c3e85fd077954754ff0219fcf152d7b74d937d8d33d34be",
+    "currentSourceSha256": "cff9a3391857da0c0e54e0177648c457835eceaae4877c37e0bcd66b6ecd989f",
     "archivedSourcePath": "research/new-panel-pilot/source-qualification/producer-sources/FundamentalSourceParser.cs.txt",
-    "reason": "Retains the immutable historical producer. Current debt requires a source-bound disjoint balance-sheet partition and matching qualification marker. No issuer-specific or accession-only approval bypass; unqualified debt is blocked before preprocessing and research. Historical receipts remain unchanged and do not certify the new implementation."
+    "reason": "Preserves the immutable historical producer. Current v2 rejects lease-inclusive DebtCurrent without a reconciled disjoint decomposition, recognizes explicitly noncurrent borrowing concepts, and requires DebtQualificationV2. Legacy debt markers and v1 study admission cannot certify current inputs. Rebuild data before a new study; historical receipts remain unchanged."
   },
   "src/AlgoTrader.Fundamental.Features/CorporateFeatureBuilder.cs": {
     "frozenSourceSha256": "88d7ab134d1076cfc3d24091d8e21329fb4b18749f07cfdca25ce8f95436e8ad",
-    "currentSourceSha256": "496888420890bd043bca3064913b4a5964feac8644686465361bc5d57b05c69b",
+    "currentSourceSha256": "0031cda95c44cd96d1b3a6238385e8054d2ccd9bd92253d8d602546a273eec44",
     "archivedSourcePath": "research/new-panel-pilot/source-qualification/producer-sources/CorporateFeatureBuilder.cs.txt",
-    "reason": "Retains the immutable historical producer. Current debt requires a source-bound disjoint balance-sheet partition and matching qualification marker. No issuer-specific or accession-only approval bypass; unqualified debt is blocked before preprocessing and research. Historical receipts remain unchanged and do not certify the new implementation."
+    "reason": "Preserves the immutable historical producer. Current v2 rejects lease-inclusive DebtCurrent without a reconciled disjoint decomposition, recognizes explicitly noncurrent borrowing concepts, and requires DebtQualificationV2. Legacy debt markers and v1 study admission cannot certify current inputs. Rebuild data before a new study; historical receipts remain unchanged."
   },
   "src/AlgoTrader.Fundamental.Features/FundamentalFeatureSnapshot.cs": {
     "frozenSourceSha256": "1c8dd62f779a028a044253f38637f46f4e9cf384297e55f74516190bf34754b7",
-    "currentSourceSha256": "0860387fa4fcd360bd42bb841be1ff00cbe01dcd674e2547485f487141c131b2",
+    "currentSourceSha256": "48091d7a7c1fa104a8594d0b3b1670968f8505ca162b0837a86dd03185a9fcac",
     "archivedSourcePath": "research/new-panel-pilot/source-qualification/producer-sources/FundamentalFeatureSnapshot.cs.txt",
-    "reason": "Retains the immutable historical producer. Current debt requires a source-bound disjoint balance-sheet partition and matching qualification marker. No issuer-specific or accession-only approval bypass; unqualified debt is blocked before preprocessing and research. Historical receipts remain unchanged and do not certify the new implementation."
+    "reason": "Preserves the immutable historical producer. Current v2 rejects lease-inclusive DebtCurrent without a reconciled disjoint decomposition, recognizes explicitly noncurrent borrowing concepts, and requires DebtQualificationV2. Legacy debt markers and v1 study admission cannot certify current inputs. Rebuild data before a new study; historical receipts remain unchanged."
   }
 }

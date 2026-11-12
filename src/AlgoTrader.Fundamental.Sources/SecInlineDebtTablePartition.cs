@@ -52,7 +52,8 @@ internal static class SecInlineDebtTablePartition
             foreach (var fact in instance.Root!.Elements())
             {
                 var context = (string?)fact.Attribute("contextRef");
-                if (context is null || !contexts.ContainsKey(context) || !units.Contains((string?)fact.Attribute("unitRef")))
+                var unit = (string?)fact.Attribute("unitRef");
+                if (context is null || !contexts.ContainsKey(context) || unit is null || !units.Contains(unit))
                 {
                     continue;
                 }
@@ -85,9 +86,10 @@ internal static class SecInlineDebtTablePartition
                             && element.Name.NamespaceName is "http://www.xbrl.org/2013/inlineXBRL" or "http://www.xbrl.org/2008/inlineXBRL"))
                         {
                             var context = (string?)fact.Attribute("contextRef");
+                            var unit = (string?)fact.Attribute("unitRef");
                             if (context is null || !contexts.TryGetValue(context, out var aspects)
                                 || !htmlContexts.TryGetValue(context, out var htmlAspects) || aspects != htmlAspects
-                                || !units.Contains((string?)fact.Attribute("unitRef")) || Hidden(fact))
+                                || unit is null || !units.Contains(unit) || Hidden(fact))
                             {
                                 continue;
                             }

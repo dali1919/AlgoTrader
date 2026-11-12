@@ -165,7 +165,8 @@ public static class SecDebtResolver
                     (decimal? Debt, string[] Components, string Reason) result;
                     try
                     {
-                        result = Evaluate(network, values, radii, nonNumeric);
+                        result = Evaluate(network, values, radii, nonNumeric,
+                            source?.InstanceXml is not null ? networks : []);
                     }
                     catch (OverflowException)
                     {
@@ -219,13 +220,15 @@ public static class SecDebtResolver
     }
 
     private static (decimal? Debt, string[] Components, string Reason) Evaluate(SecDebtCalculationNetwork network,
-        Dictionary<string, decimal?> values, Dictionary<string, decimal> radii, HashSet<string> nonNumeric)
+        Dictionary<string, decimal?> values, Dictionary<string, decimal> radii, HashSet<string> nonNumeric,
+        SecDebtCalculationNetwork[] supplementalNetworks)
     {
         var selected = new SortedSet<string>(StringComparer.Ordinal);
         var visited = new HashSet<string>(StringComparer.Ordinal);
         var currentFound = false;
         var noncurrentFound = false;
         var unboundNonDebt = new SortedSet<string>(StringComparer.Ordinal);
+        var supplementalProofs = new SortedSet<string>(StringComparer.Ordinal);
         string? failure = null;
         bool OmittedNonDebtLeaf(string concept) => !values.ContainsKey(concept)
             && (concept.StartsWith("us-gaap_", StringComparison.Ordinal) || nonNumeric.Contains(concept))
@@ -326,6 +329,14 @@ public static class SecDebtResolver
                 return true;
             }
             var decomposable = network.Children.ContainsKey(concept);
+            if (!decomposable && (concept == "us-gaap_DebtCurrent"
+                || concept.Contains("Debt", StringComparison.Ordinal) && concept.Contains("Lease", StringComparison.Ordinal))
+                && SecDebtNotePartition.TryRead(concept, network, supplementalNetworks, DebtConcepts, values, radii,
+                    out var borrowingChildren, out var supplementalProof))
+            {
+                supplementalProofs.Add(supplementalProof);
+                return borrowingChildren.All(child => Walk(child, inCurrent, contribution, depth + 1));
+            }
             if (concept == "us-gaap_DebtCurrent" && !decomposable)
             {
                 failure = "MixedDebtAndLeaseScope:" + concept;
@@ -395,7 +406,15 @@ public static class SecDebtResolver
         {
             return (null, [], "OverlappingDebtAggregatesAndDescendants");
         }
-        return (selected.Sum(concept => values[concept]!.Value), selected.ToArray(), unboundNonDebt.Count == 0
-            ? "QualifiedReportedDebtPartition" : "QualifiedReportedDebtPartition;UnboundNonDebt:" + string.Join(',', unboundNonDebt));
+        var reason = "QualifiedReportedDebtPartition";
+        if (unboundNonDebt.Count > 0)
+        {
+            reason += ";UnboundNonDebt:" + string.Join(',', unboundNonDebt);
+        }
+        if (supplementalProofs.Count > 0)
+        {
+            reason += ";" + string.Join(';', supplementalProofs);
+        }
+        return (selected.Sum(concept => values[concept]!.Value), selected.ToArray(), reason);
     }
 }

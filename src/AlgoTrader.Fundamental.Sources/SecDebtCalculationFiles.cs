@@ -79,9 +79,35 @@ public static class SecDebtCalculationFiles
                 instanceObserved = capture.GetProperty("instanceObservedAt").GetDateTimeOffset().ToUniversalTime();
                 instanceUrl = capture.GetProperty("instanceUrl").GetString();
             }
+            string? htmlXml = null;
+            string? htmlHash = null;
+            DateTimeOffset? htmlObserved = null;
+            string? htmlUrl = null;
+            if (capture.TryGetProperty("htmlStatus", out var htmlStatus))
+            {
+                if (htmlStatus.GetString() is not ("Captured" or "Blocked"))
+                {
+                    throw new InvalidDataException("Unknown inline HTML capture status.");
+                }
+                if (htmlStatus.GetString() == "Captured")
+                {
+                    var htmlRelative = capture.GetProperty("htmlPath").GetString()!;
+                    var htmlPath = Path.GetFullPath(Path.Combine(directory, htmlRelative));
+                    if (Path.IsPathRooted(htmlRelative) || !htmlPath.StartsWith(prefix, StringComparison.Ordinal))
+                    {
+                        throw new InvalidDataException("Inline HTML capture must remain inside its manifest directory.");
+                    }
+                    var htmlBytes = await File.ReadAllBytesAsync(htmlPath, cancellationToken);
+                    htmlHash = capture.GetProperty("htmlSha256").GetString();
+                    Verify(htmlBytes, htmlHash!);
+                    htmlXml = Encoding.UTF8.GetString(htmlBytes);
+                    htmlObserved = capture.GetProperty("htmlObservedAt").GetDateTimeOffset().ToUniversalTime();
+                    htmlUrl = capture.GetProperty("htmlUrl").GetString();
+                }
+            }
             sources.Add(new(accession, Encoding.UTF8.GetString(content), hash,
                 capture.GetProperty("observedAt").GetDateTimeOffset().ToUniversalTime(), capture.GetProperty("url").GetString()!,
-                instanceXml, instanceHash, instanceObserved, instanceUrl));
+                instanceXml, instanceHash, instanceObserved, instanceUrl, htmlXml, htmlHash, htmlObserved, htmlUrl));
         }
         return sources.ToArray();
     }

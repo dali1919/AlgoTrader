@@ -49,9 +49,10 @@ def instance_name(raw, calculation):
 
 
 class CaptureClient:
-    def __init__(self, requests_per_second=8):
+    def __init__(self, requests_per_second=8, inline_html=False):
         if not 0 < requests_per_second <= 8:
             raise ValueError('SEC collection is capped at eight requests per second')
+        self.inline_html = inline_html
         self.interval = 1 / requests_per_second
         self.lock = threading.Lock()
         self.next_request = 0.0
@@ -96,6 +97,38 @@ def retain(directory, prefix, raw, extension):
     return name
 
 
+def capture_inline(directory, capture, client, index_raw=None, cik=None):
+    """Supplement a capture without fetching its calculation or instance again."""
+    try:
+        raw = index_raw if index_raw is not None else (directory / capture['indexPath']).read_bytes()
+        if digest(raw) != capture['indexSha256']:
+            raise ValueError('Retained filing index changed')
+        directory_name = json.loads(raw)['directory']['name'].rstrip('/')
+        compact = capture['accession'].replace('-', '')
+        if not re.fullmatch(r'/Archives/edgar/data/[0-9]+/' + re.escape(compact), directory_name):
+            raise ValueError('Inline filing index identity mismatch')
+        indexed_cik = directory_name.split('/')[-2]
+        base = 'https://www.sec.gov' + directory_name + '/'
+        calculation = calculation_name(raw, indexed_cik, compact)
+        if (capture['indexUrl'] != base + 'index.json' or capture['url'] != base + calculation
+                or cik is not None and int(indexed_cik) != int(cik)):
+            raise ValueError('Inline URLs must belong to the exact SEC issuer and filing')
+        names = [row['name'] for row in json.loads(raw)['directory']['item']]
+        instance = instance_name(raw, calculation)
+        stem = re.sub(r'_htm\.xml$', '', instance, flags=re.I)
+        stem = re.sub(r'\.xml$', '', stem, flags=re.I)
+        candidates = [name for name in names if name in [stem + '.htm', stem + '.html']]
+        if len(candidates) != 1 or not local_name(candidates[0]):
+            raise ValueError('One exact index-listed primary HTML document is required')
+        url = capture['indexUrl'].rsplit('/', 1)[0] + '/' + candidates[0]
+        html, observed = client.get(url)
+        capture.update(htmlStatus='Captured', htmlPath=retain(directory, capture['accession'].replace('-', '') + '-inline', html, '.htm'),
+                       htmlSha256=digest(html), htmlObservedAt=observed, htmlUrl=url)
+    except (OSError, ValueError, KeyError, http.client.HTTPException) as error:
+        capture.update(htmlStatus='Blocked', htmlReason=type(error).__name__ + ': ' + str(error))
+    return capture
+
+
 def collect_capture(directory, cik, accession, client):
     if not re.fullmatch(r'[0-9]{10}-[0-9]{2}-[0-9]{6}', accession):
         raise ValueError('Invalid accession')
@@ -123,6 +156,8 @@ def collect_capture(directory, cik, accession, client):
             result.update(instanceStatus='Blocked', instanceReason=type(error).__name__ + ': ' + str(error))
     except (OSError, ValueError, KeyError, http.client.HTTPException, ET.ParseError) as error:
         result.update(reason=type(error).__name__ + ': ' + str(error))
+    if result['status'] == 'Captured' and getattr(client, 'inline_html', False):
+        capture_inline(directory, result, client, cik=cik)
     return result
 
 
@@ -155,13 +190,14 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--workers', type=int, default=8, choices=range(1, 9))
     parser.add_argument('--symbols', nargs='+')
+    parser.add_argument('--inline-html', action='store_true', help='Retain exact primary HTML for bounded publisher-table qualification; default requests stay unchanged')
     args = parser.parse_args()
     sources = json.loads(args.inputs.read_text())
     if args.symbols:
         sources = [source for source in sources if source['symbol'] in args.symbols]
     sources.sort(key=lambda source: (source['symbol'] != 'GEHC', source['symbol']))
     args.output.mkdir(parents=True, exist_ok=True)
-    client = CaptureClient()
+    client = CaptureClient(inline_html=args.inline_html)
     bound = []
     for source in sources:
         expected = accessions_for(source)
@@ -174,10 +210,12 @@ def main():
             if document['cik'] != source['cik'] or document['companyFactsSha256'].lower() != source['sha256'].lower():
                 raise ValueError('Prior collection belongs to another input')
             for capture in document['captures']:
-                for field, hash_field in [('path', 'sha256'), ('indexPath', 'indexSha256'), ('instancePath', 'instanceSha256')]:
+                for field, hash_field in [('path', 'sha256'), ('indexPath', 'indexSha256'), ('instancePath', 'instanceSha256'), ('htmlPath', 'htmlSha256')]:
                     if field in capture:
                         if not local_name(capture[field]) or digest((directory / capture[field]).read_bytes()) != capture[hash_field]:
                             raise ValueError('Retained evidence changed')
+                if args.inline_html and capture['status'] == 'Captured' and 'htmlStatus' not in capture:
+                    capture_inline(directory, capture, client, cik=source['cik'])
                 captures[capture['accession']] = capture
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
             jobs = [pool.submit(collect_capture, directory, source['cik'], accession, client)
@@ -198,3 +236,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

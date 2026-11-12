@@ -144,7 +144,62 @@ class DebtCalculationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 MODULE.retain(directory, 'capture', b'original', '.xml')
 
+    def test_optional_inline_html_capture_is_bound_without_changing_default_requests(self):
+        index = self.index(['issuer_cal.xml', 'issuer_htm.xml', 'issuer.htm'])
+        class Client:
+            inline_html = True
+            def get(self, url):
+                return (index if url.endswith('index.json') else b'<html/>' if url.endswith('.htm') else b'<raw/>'), '2026-11-12T00:00:00+00:00'
+        with tempfile.TemporaryDirectory() as directory:
+            row = MODULE.collect_capture(Path(directory), '0001234567', '0001234567-24-000001', Client())
+            self.assertEqual(row.get('htmlStatus'), 'Captured')
+            self.assertEqual((Path(directory) / row['htmlPath']).read_bytes(), b'<html/>')
+            self.assertEqual(row['htmlSha256'], MODULE.digest(b'<html/>'))
+            self.assertTrue(row['htmlUrl'].endswith('/issuer.htm'))
+            self.assertEqual(row['instanceStatus'], 'Captured')
+
+    def test_unavailable_inline_html_preserves_existing_calculation_evidence(self):
+        index = self.index(['issuer_cal.xml', 'issuer_htm.xml', 'issuer.htm'])
+        class Client:
+            inline_html = True
+            def get(self, url):
+                if url.endswith('.htm'):
+                    raise OSError('HTML unavailable')
+                return (index if url.endswith('index.json') else b'<raw/>'), '2026-11-12T00:00:00+00:00'
+        with tempfile.TemporaryDirectory() as directory:
+            row = MODULE.collect_capture(Path(directory), '0001234567', '0001234567-24-000001', Client())
+            self.assertEqual(row['status'], 'Captured')
+            self.assertEqual(row.get('htmlStatus'), 'Blocked')
+            self.assertNotIn('htmlSha256', row)
+
+    def test_ambiguous_primary_html_is_not_guessed(self):
+        index = self.index(['issuer_cal.xml', 'issuer_htm.xml', 'issuer.htm', 'issuer.html'])
+        class Client:
+            inline_html = True
+            def get(self, url):
+                return (index if url.endswith('index.json') else b'<raw/>'), '2026-11-12T00:00:00+00:00'
+        with tempfile.TemporaryDirectory() as directory:
+            row = MODULE.collect_capture(Path(directory), '0001234567', '0001234567-24-000001', Client())
+            self.assertEqual(row.get('htmlStatus'), 'Blocked')
+
+    def test_inline_resume_never_requests_an_origin_outside_the_exact_sec_filing(self):
+        index = self.index(['issuer_cal.xml', 'issuer_htm.xml', 'issuer.htm'])
+        class Client:
+            def __init__(self):
+                self.urls = []
+            def get(self, url):
+                self.urls.append(url)
+                return (index if url.endswith('index.json') else b'<raw/>'), '2026-11-12T00:00:00+00:00'
+        with tempfile.TemporaryDirectory() as directory:
+            client = Client()
+            row = MODULE.collect_capture(Path(directory), '0001234567', '0001234567-24-000001', client)
+            row['indexUrl'] = 'https://example.com/index.json'
+            MODULE.capture_inline(Path(directory), row, client)
+            self.assertEqual(row['htmlStatus'], 'Blocked')
+            self.assertTrue(all(url.startswith('https://www.sec.gov/Archives/edgar/data/1234567/') for url in client.urls))
+
 
 if __name__ == '__main__':
     unittest.main()
+
 

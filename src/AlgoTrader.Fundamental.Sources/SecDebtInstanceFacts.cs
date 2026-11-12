@@ -49,6 +49,7 @@ internal sealed record SecDebtInstanceFacts(Dictionary<string, decimal?> Values,
         }).Select(unit => unit.Attribute("id")!.Value).ToHashSet(StringComparer.Ordinal);
         var periods = new Dictionary<DateOnly, SecDebtInstanceFacts>();
         var nils = new HashSet<(DateOnly End, string Concept)>();
+        var numeric = new Dictionary<(DateOnly End, string Concept), List<(decimal? Value, decimal Radius)>>();
         foreach (var fact in document.Root.Elements())
         {
             var contextId = (string?)fact.Attribute("contextRef");
@@ -109,12 +110,29 @@ internal sealed record SecDebtInstanceFacts(Dictionary<string, decimal?> Values,
                 }
                 radius = quantum / 2;
             }
-            if (nils.Contains((end, concept)) || period.Values.TryGetValue(concept, out var previous) && previous != value)
+            if (!numeric.TryGetValue((end, concept), out var duplicates))
             {
-                value = null;
+                duplicates = new();
+                numeric.Add((end, concept), duplicates);
             }
-            period.Values[concept] = value;
-            period.Radii[concept] = period.Radii.TryGetValue(concept, out var previousRadius) ? Math.Min(radius, previousRadius) : radius;
+            duplicates.Add((value, radius));
+        }
+        foreach (var (key, facts) in numeric)
+        {
+            var period = periods[key.End];
+            var mostAccurate = facts.MinBy(fact => fact.Radius);
+            // SEC EDGAR XBRL Guide 9.10: equal accuracy requires equal values;
+            // otherwise every closed rounding interval must have a common overlap.
+            // Keep the most accurate reported value, never an average or residual.
+            var consistent = !nils.Contains(key) && facts.All(fact => fact.Value.HasValue)
+                && facts.GroupBy(fact => fact.Radius).All(group => group.Select(fact => fact.Value).Distinct().Count() == 1)
+                && facts.Max(fact => fact.Value!.Value - fact.Radius)
+                    <= facts.Min(fact => fact.Value!.Value + fact.Radius);
+            // Identical numeric values retain the previous last-reported decimal
+            // representation so existing serialized proof identities remain stable.
+            var reportedValue = facts.All(fact => fact.Value == mostAccurate.Value) ? facts[^1].Value : mostAccurate.Value;
+            period.Values[key.Concept] = consistent ? reportedValue : null;
+            period.Radii[key.Concept] = mostAccurate.Radius;
         }
         return periods;
     }

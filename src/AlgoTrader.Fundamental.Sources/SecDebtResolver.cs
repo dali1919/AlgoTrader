@@ -230,7 +230,11 @@ public static class SecDebtResolver
             });
             if (debt.HasValue && reason.Contains("SupplementalInlineDebtTable:", StringComparison.Ordinal))
             {
-                hash = MlContentIdentity.Compute(new { baseQualificationHash = hash, inlineHtmlHash = source!.HtmlSha256 });
+                hash = MlContentIdentity.Compute(new
+                {
+                    baseQualificationHash = hash,
+                    inlineHtmlHash = source!.HtmlSha256
+                });
                 if (source.HtmlObservedAt > firstObserved)
                 {
                     firstObserved = source.HtmlObservedAt.Value;

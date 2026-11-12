@@ -234,7 +234,12 @@ public static class SecDebtResolver
             && (concept.StartsWith("us-gaap_", StringComparison.Ordinal) || nonNumeric.Contains(concept))
             && !network.Children.ContainsKey(concept) && !DebtConcepts.Contains(concept)
             && !concept.Contains("Debt", StringComparison.Ordinal) && !concept.Contains("Borrow", StringComparison.Ordinal)
-            && !concept.Contains("Payable", StringComparison.Ordinal) && !concept.Contains("Lease", StringComparison.Ordinal)
+            // These standard captions are not borrowing principal. An absent leaf
+            // remains unbound; no zero or residual amount is inferred.
+            && (!concept.Contains("Payable", StringComparison.Ordinal)
+                || concept is "us-gaap_AccountsPayableRelatedPartiesCurrent" or "us-gaap_TaxesPayableCurrent"
+                    or "us-gaap_InterestPayableCurrent")
+            && !concept.Contains("Lease", StringComparison.Ordinal)
             && concept is not (Assets or Balance or Current or "us-gaap_Liabilities" or "us-gaap_LiabilitiesNoncurrent");
         bool Value(string concept, out decimal value)
         {

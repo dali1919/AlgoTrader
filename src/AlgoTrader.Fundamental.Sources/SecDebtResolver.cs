@@ -366,7 +366,7 @@ public static class SecDebtResolver
             }
             if (!decomposable && (concept == "us-gaap_DebtCurrent"
                 || concept.Contains("Debt", StringComparison.Ordinal) && concept.Contains("Lease", StringComparison.Ordinal))
-                && SecInlineDebtTablePartition.TryRead(source, cik, end, concept, network, supplementalNetworks, DebtConcepts,
+                && SecDebtInlineTablePartition.TryRead(source, cik, end, concept, network, supplementalNetworks, DebtConcepts,
                     values, out var tableChildren, out var tableProof))
             {
                 foreach (var child in tableChildren)

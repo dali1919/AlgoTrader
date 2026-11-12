@@ -4,7 +4,7 @@ using System.Xml.Linq;
 
 namespace AlgoTrader.Fundamental.Sources;
 
-internal static class SecInlineDebtTablePartition
+internal static class SecDebtInlineTablePartition
 {
     private static readonly XNamespace Instance = "http://www.xbrl.org/2003/instance";
     private static readonly XNamespace Dimension = "http://xbrl.org/2006/xbrldi";

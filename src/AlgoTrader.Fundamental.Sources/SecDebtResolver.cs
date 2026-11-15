@@ -171,14 +171,32 @@ public static class SecDebtResolver
             if (!invalid.Contains(key.Accession) && values.Count > 0 && graphs.TryGetValue(key.Accession, out var networks))
             {
                 var candidates = networks.Where(network => network.Children.ContainsKey(Assets) && network.Children.ContainsKey(Balance)).ToArray();
+                var assembleBoundBranches = candidates.Length == 0 && source?.InstanceXml is not null;
+                if (assembleBoundBranches)
+                {
+                    candidates = networks.Where(network => network.Children.ContainsKey(Balance)).ToArray();
+                }
                 var accepted = new List<(string Role, string[] Components, decimal Debt, string Reason, Dictionary<string, decimal?> Values)>();
                 foreach (var network in candidates)
                 {
+                    var evaluationNetwork = network;
+                    string[] branchProofs = [];
+                    if (assembleBoundBranches)
+                    {
+                        var assembled = SecDebtBalanceBranches.Build(network, networks);
+                        if (assembled is null)
+                        {
+                            status = "MissingOrAmbiguousBoundBalanceSheetBranch";
+                            continue;
+                        }
+                        evaluationNetwork = assembled.Value.Network;
+                        branchProofs = assembled.Value.Proofs;
+                    }
                     var candidateValues = new Dictionary<string, decimal?>(values, StringComparer.Ordinal);
                     (decimal? Debt, string[] Components, string Reason) result;
                     try
                     {
-                        result = Evaluate(network, candidateValues, radii, nonNumeric,
+                        result = Evaluate(evaluationNetwork, candidateValues, radii, nonNumeric,
                             source?.InstanceXml is not null ? networks : [], source, cik, key.End);
                     }
                     catch (OverflowException)
@@ -188,7 +206,8 @@ public static class SecDebtResolver
                     status = result.Reason;
                     if (result.Debt.HasValue)
                     {
-                        accepted.Add((network.Role, result.Components, result.Debt.Value, result.Reason, candidateValues));
+                        var proofReason = branchProofs.Length == 0 ? result.Reason : result.Reason + ";" + string.Join(';', branchProofs);
+                        accepted.Add((network.Role, result.Components, result.Debt.Value, proofReason, candidateValues));
                     }
                 }
                 if (accepted.Count > 0 && accepted.Select(value => value.Debt).Distinct().Count() == 1

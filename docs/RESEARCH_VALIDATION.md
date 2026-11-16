@@ -61,3 +61,7 @@ git pull --ff-only
 ```
 
 Conserver les travaux locaux sur une autre branche personnelle pour éviter les modifications concurrentes sur la branche de la PR. Les commits partagés sur GitHub servent de points de synchronisation. La fusion dans `master` reste une décision de revue.
+
+## Funded cohort cash ledger
+
+The offline [portfolio cash ledger](PORTFOLIO_CASH_LEDGER.md) adds source-bound daily positions, dividend receivables, documented payment dates, quantity/security events and self-financed transaction costs for individually qualified cohorts. It is separate from the host's gross reinvestment index. A reconciled historical cohort does not certify a continuous strategy, strict observed-as-of availability, or prospective trading performance.

@@ -58,3 +58,8 @@ Expand by measured batches only after reviewing capture yield, accepted accounti
 Before subsequent research, freeze chronological folds and feature definitions, reserve an uninspected final time segment, require mature 63/252-session labels if those horizons are retained, and purge overlapping label intervals at each boundary. Fit preprocessing inside each training fold. Repeated daily fundamentals and correlated issuers do not create independent observations. See [research validation](RESEARCH_VALIDATION.md) for the study controls.
 
 If an independent market reference or its credentials are unavailable, complete the fundamental and availability audits and record market/joint admission as blocked. Do not waive the gate, silently change provider conventions or describe raw acquisitions as training-ready.
+
+## Larger feasibility pilot
+
+The [100-issuer pilot](../research/data-expansion/PILOT100.md) adds a frozen roster, resumable source capture, explicit lifecycle stress cases and native per-feature coverage reporting. Its bounded filing sample measures feasibility and does not replace the earlier exhaustive issuer evidence or establish new market/joint admission. No model training is part of that campaign.
+

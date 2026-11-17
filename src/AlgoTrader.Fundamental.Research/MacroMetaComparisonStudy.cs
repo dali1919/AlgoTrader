@@ -27,7 +27,7 @@ public static class MacroMetaComparisonStudy
         using var document = JsonDocument.Parse(planBytes);
         var request = document.RootElement.GetProperty("Request").Deserialize<FundamentalStudyRequest>(json)!;
         request.Validate();
-        if (request.Profile != "Corporate" || request.Horizons.Length != 1
+        if (request.Profile is not ("Corporate" or CorporateFeatureProfiles.Eight) || request.Horizons.Length != 1
             || request.DevelopmentSymbols.Concat(request.ExternalSymbols).Any(symbol => !assets.TryGetValue(symbol, out var asset) || asset != "Equity"))
         {
             throw new ArgumentException("This controlled US macro experiment requires one corporate equity target and explicit asset classes.");

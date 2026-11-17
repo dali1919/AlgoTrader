@@ -21,7 +21,8 @@ public sealed record FundamentalStudyRequest(string DatasetVersion, string Price
     public void Validate()
     {
         LearnedFusion?.Validate();
-        if (ProducerCalibrationMonths is < 1 or > 36 || string.IsNullOrWhiteSpace(DatasetVersion) || Profile is not ("Macro" or "Corporate")
+        if (ProducerCalibrationMonths is < 1 or > 36 || string.IsNullOrWhiteSpace(DatasetVersion)
+            || Profile is not ("Macro" or "Corporate" or CorporateFeatureProfiles.Eight)
             || DevelopmentSymbols is null || DevelopmentSymbols.Length == 0 || ExternalSymbols is null
             || DevelopmentSymbols.Concat(ExternalSymbols).Any(string.IsNullOrWhiteSpace)
             || DevelopmentSymbols.Concat(ExternalSymbols).Distinct().Count() != DevelopmentSymbols.Length + ExternalSymbols.Length
@@ -49,7 +50,11 @@ public sealed record FundamentalStudyRequest(string DatasetVersion, string Price
         {
             horizon.Validate();
         }
-        if (Profile == "Corporate")
+        if (Profile == CorporateFeatureProfiles.Eight && FundamentalFeatures is not null)
+        {
+            throw new ArgumentException("P8 requires its complete canonical eight-factor schema; subsets use a different contract.");
+        }
+        if (Profile is "Corporate" or CorporateFeatureProfiles.Eight)
         {
             CorporateIssuerRegistry.Validate(DevelopmentSymbols.Concat(ExternalSymbols), CorporateCiks);
         }

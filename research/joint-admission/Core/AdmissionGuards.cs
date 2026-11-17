@@ -5,7 +5,13 @@ public static class AdmissionGuards
     public static void Validate(AdmissionPolicy policy)
     {
         ArgumentNullException.ThrowIfNull(policy);
-        if (policy.Id != "joint-reconstruction-admission-v1" || policy.TemporalMode != "HistoricalReconstruction"
+        var expectedId = policy.FundamentalProfile switch
+        {
+            AlgoTrader.Fundamental.Features.CorporateFeatureProfiles.Nine => "joint-reconstruction-admission-v1",
+            AlgoTrader.Fundamental.Features.CorporateFeatureProfiles.Eight => "joint-reconstruction-admission-p8-v1",
+            _ => throw new InvalidDataException("Unknown fundamental admission profile.")
+        };
+        if (policy.Id != expectedId || policy.TemporalMode != "HistoricalReconstruction"
             || policy.From > policy.Through || policy.Through >= DateOnly.FromDateTime(policy.EvidenceCutoff.UtcDateTime)
             || policy.Scopes.Length == 0 || policy.Scopes.Select(scope => scope.Symbol).Distinct().Count() != policy.Scopes.Length
             || policy.UnresolvedSymbols.Intersect(policy.Scopes.Select(scope => scope.Symbol)).Any())

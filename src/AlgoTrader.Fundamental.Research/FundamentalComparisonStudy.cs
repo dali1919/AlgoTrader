@@ -92,7 +92,7 @@ public static class FundamentalComparisonStudy
             var covered = all.Where(row => snapshots.TryGetValue((row.Symbol, row.AsOf), out var snapshot)
                 && (request.Profile != "Corporate" || request.FundamentalFeatures is not null && !request.FundamentalFeatures.Contains("DebtToAssets")
                     || snapshot.HasQualifiedDebt())
-                && snapshot.Values.Count(value => value.HasValue) >= snapshot.Values.Length * (request.Profile == "Macro" ? 1 : request.MinimumFeatureCoverage)).ToArray();
+                && snapshot.Values.Count(value => value.HasValue) >= snapshot.Values.Length * (request.Profile is "Macro" or CorporateFeatureProfiles.Eight ? 1 : request.MinimumFeatureCoverage)).ToArray();
             var development = covered.Where(row => request.DevelopmentSymbols.Contains(row.Symbol)).ToArray();
             var technicalDevelopment = all.Where(row => request.DevelopmentSymbols.Contains(row.Symbol)).ToArray();
             foreach (var declaredFold in request.Folds.OrderBy(item => item.TestStart))
@@ -111,7 +111,7 @@ public static class FundamentalComparisonStudy
                     var policy = new FundamentalTrainingOptions(horizon.TargetId, horizon.HorizonSessions, horizon.Currency,
                         horizon.ClassNames.ToArray(), MinimumClassSupport: request.MinimumClassSupport,
                         MinimumCalibrationRows: request.MinimumCalibrationRows, MinimumCalibrationDates: request.MinimumCalibrationDates,
-                        Seed: horizon.Seed, MinimumCoverage: request.Profile == "Macro" ? 1 : request.MinimumFeatureCoverage);
+                        Seed: horizon.Seed, MinimumCoverage: request.Profile is "Macro" or CorporateFeatureProfiles.Eight ? 1 : request.MinimumFeatureCoverage);
                     FundamentalTrainingRow FundamentalRow(TechnicalMlRow row) => new(snapshots[(row.Symbol, row.AsOf)],
                         row.LabelEndAt!.Value, horizon.Classify(row.ForwardReturn!.Value));
                     var selection = development.Where(row => row.AsOf >= fold.WeightSelectionStart && row.LabelEndAt < fold.TestStart).ToArray();
@@ -390,7 +390,8 @@ public static class FundamentalComparisonStudy
                 else
                 {
                     var cik = CorporateIssuerRegistry.Resolve(item.Symbol, request.CorporateCiks);
-                    snapshot = new CorporateFeatureBuilder().Build(item.Symbol, cik, frame.AsOf, sourceIndex.Read(cik, frame.AsOf), request.KnowledgeMode, request.MaximumFeatureAgeDays);
+                    snapshot = new CorporateFeatureBuilder().Build(item.Symbol, cik, frame.AsOf, sourceIndex.Read(cik, frame.AsOf), request.KnowledgeMode,
+                        request.MaximumFeatureAgeDays, request.Profile == CorporateFeatureProfiles.Eight ? CorporateFeatureProfiles.Eight : CorporateFeatureProfiles.Nine);
                 }
                 if (request.FundamentalFeatures is not null)
                 {

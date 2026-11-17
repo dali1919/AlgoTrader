@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using AlgoTrader.MachineLearning;
+using AlgoTrader.Fundamental.Features;
 using AlgoTrader.Technical.ML;
 using NativeFundamental;
 using NativeWalkForward;
@@ -22,10 +23,8 @@ public static class StudyRunner
         {
             throw new InvalidDataException("Frozen input checksum mismatch.");
         }
-        var rows = (await File.ReadAllLinesAsync(input)).Select(ResearchJson.Decode<PreparedRow>)
-            .OrderBy(row => row.AsOf).ThenBy(row => row.Symbol, StringComparer.Ordinal).ToArray();
-        StudyAdmission.Validate(rows);
-        StudyTarget.ValidateRows(target, rows);
+        var rows = PreparedCorpus.Read(input, checksum, horizon);
+        var corporateNames = CorporateFeatureProfiles.Names(rows[0].FundamentalProfile).ToArray();
         var classes = rows.ToDictionary(row => row, row => row.ForwardReturn.HasValue ? target.Classify(row.ForwardReturn.Value) : (int?)null);
         var allowed = locked.GetProperty("symbols").EnumerateArray().Select(value => value.GetString()!).ToHashSet();
         if (!rows.Select(row => row.Symbol).ToHashSet().SetEquals(allowed))
@@ -78,8 +77,8 @@ public static class StudyRunner
                 var names = variant switch
                 {
                     "Technical" => TechnicalMlDataset.FeatureNames.ToArray(),
-                    "Fundamental" => CorporateSnapshots.Names,
-                    _ => TechnicalMlDataset.FeatureNames.Concat(CorporateSnapshots.Names).ToArray()
+                    "Fundamental" => corporateNames,
+                    _ => TechnicalMlDataset.FeatureNames.Concat(corporateNames).ToArray()
                 };
                 var model = LightGbmAdapter.Train(ConvertRows(fitting, variant), ConvertRows(calibration, variant), calibrationStart, testStart, variant, names, target);
                 modelFits++;

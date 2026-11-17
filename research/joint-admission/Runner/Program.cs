@@ -1,5 +1,14 @@
 using System.Text.Json;
 using JointAdmission;
+using ScopeStudy;
+
+if (args.Length == 4 && args[0] == "validate")
+{
+    var rows = PreparedCorpus.Read(args[1], args[2], args[3]);
+    Console.WriteLine(JsonSerializer.Serialize(new { Status = "PreparedCorpusValidated", Profile = rows[0].FundamentalProfile,
+        Rows = rows.Length, Issuers = rows.Select(row => row.Symbol).Distinct().Count(), ModelFits = 0 }));
+    return 0;
+}
 
 if (args.Length != 3)
 {

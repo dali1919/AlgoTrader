@@ -7,9 +7,11 @@ public sealed record FundamentalPreprocessor(double[] Medians, double[] Lower, d
 {
     public static FundamentalPreprocessor Fit(FundamentalFeatureSnapshot[] rows)
     {
-        if (rows.Length == 0 || rows.Any(row => !row.HasQualifiedDebt()))
+        if (rows.Length == 0 || rows.Any(row => !row.HasQualifiedDebt()
+            || row.Profile == CorporateFeatureProfiles.Eight && !CorporateFeatureProfiles.IsCompleteEight(row))
+            || rows.Any(row => row.Profile != rows[0].Profile || !row.FeatureNames.SequenceEqual(rows[0].FeatureNames)))
         {
-            throw new ArgumentException("Selected debt requires accounting qualification before preprocessing.");
+            throw new ArgumentException("A homogeneous schema, qualified selected debt and complete P8 values are required before preprocessing.");
         }
         var count = rows[0].Values.Length;
         var median = new double[count];
@@ -41,9 +43,9 @@ public sealed record FundamentalPreprocessor(double[] Medians, double[] Lower, d
 
     public float[] Transform(FundamentalFeatureSnapshot row)
     {
-        if (!row.HasQualifiedDebt())
+        if (!row.HasQualifiedDebt() || row.Profile == CorporateFeatureProfiles.Eight && !CorporateFeatureProfiles.IsCompleteEight(row))
         {
-            throw new ArgumentException("Unqualified debt cannot be imputed during inference.");
+            throw new ArgumentException("Selected debt must be qualified; P8 requires eight observed values without imputation.");
         }
         var result = new float[Medians.Length * 3];
         for (var index = 0; index < Medians.Length; index++)

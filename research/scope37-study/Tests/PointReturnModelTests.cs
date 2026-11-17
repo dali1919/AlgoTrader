@@ -16,13 +16,17 @@ public sealed class PointReturnModelTests
             asOf.AddDays(64), target, .1 + target, .1, SecDebtResolver.Policy, new string('a', 64));
     }
 
-    [Test]
-    public void Train_ContinuousSignedReturns_ReplaysUnboundedPointScores()
+    [TestCase(false)]
+    [TestCase(true)]
+    public void Train_ContinuousSignedReturns_ReplaysUnboundedPointScores(bool eightFactor)
     {
-        var model = PointReturnAdapter.Train(Enumerable.Range(0, 100).Select(Row).ToArray(), DateTimeOffset.Parse("2021-01-01T00:00:00Z"));
+        PreparedRow SelectedRow(int index) => eightFactor
+            ? Row(index) with { FundamentalProfile = "Corporate-NonDebt-P8-v1", Fundamental = new double[8],
+                DebtQualificationPolicy = null, DebtQualificationSha256 = null } : Row(index);
+        var model = PointReturnAdapter.Train(Enumerable.Range(0, 100).Select(SelectedRow).ToArray(), DateTimeOffset.Parse("2021-01-01T00:00:00Z"));
         Assert.That(model.TargetId, Is.EqualTo(StudyTarget.Resolve("MediumRelativeSPY").ReturnProtocol.TargetId));
-        var test = new[] { Row(0) with { AsOf = DateTimeOffset.Parse("2021-01-02T21:00:00Z"), LabelEndAt = null, ForwardReturn = null, AssetNetReturn = null, BenchmarkReturn = null },
-            Row(99) with { AsOf = DateTimeOffset.Parse("2021-01-03T21:00:00Z"), LabelEndAt = null, ForwardReturn = null, AssetNetReturn = null, BenchmarkReturn = null } };
+        var test = new[] { SelectedRow(0) with { AsOf = DateTimeOffset.Parse("2021-01-02T21:00:00Z"), LabelEndAt = null, ForwardReturn = null, AssetNetReturn = null, BenchmarkReturn = null },
+            SelectedRow(99) with { AsOf = DateTimeOffset.Parse("2021-01-03T21:00:00Z"), LabelEndAt = null, ForwardReturn = null, AssetNetReturn = null, BenchmarkReturn = null } };
 
         var first = PointReturnAdapter.Predict(model, test);
         var restored = ResearchJson.Decode<PointReturnModel>(ResearchJson.Encode(model));

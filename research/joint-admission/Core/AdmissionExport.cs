@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using AlgoTrader.Technical.ML;
+using AlgoTrader.Fundamental.Features;
 using ScopeStudy;
 
 namespace JointAdmission;
@@ -41,7 +42,7 @@ public static class AdmissionExport
             {
                 BoundEvidence.Read(root, document);
             }
-            var fundamentals = FundamentalIntervals.Read(fundamentalBytes, scope.Symbol, calendar.Keys.ToArray());
+            var fundamentals = FundamentalIntervals.Read(fundamentalBytes, scope.Symbol, calendar.Keys.ToArray(), policy.FundamentalProfile);
             var segments = MarketEvidence.Read(root, scope, policy, calendar);
             foreach (var horizon in rowsByHorizon.Keys)
             {
@@ -62,10 +63,11 @@ public static class AdmissionExport
                         var sourceHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(
                             expectedPolicySha256 + "|" + technical.SourceSha256 + "|" + snapshot)));
                         all.Add(new(scope.Symbol, scope.SecurityId + ":" + segment.Bars[0].Session,
-                            technical.AsOf, technical.Features, fundamental.GetProperty("valuesAtStart").EnumerateArray().Select(value => value.GetDouble()).ToArray(),
-                            "Corporate-Compact-v2", snapshot, sourceHash, technical.LabelEndAt, technical.ForwardReturn,
-                            technical.AssetNetReturn, null, fundamental.GetProperty("debtQualificationPolicy").GetString(),
-                            fundamental.GetProperty("debtQualificationSha256").GetString()));
+                            technical.AsOf, technical.Features, FundamentalIntervals.SelectedValues(fundamental, policy.FundamentalProfile).Select(value => value.GetDouble()).ToArray(),
+                            policy.FundamentalProfile, snapshot, sourceHash, technical.LabelEndAt, technical.ForwardReturn,
+                            technical.AssetNetReturn, null,
+                            policy.FundamentalProfile == CorporateFeatureProfiles.Nine ? fundamental.GetProperty("debtQualificationPolicy").GetString() : null,
+                            policy.FundamentalProfile == CorporateFeatureProfiles.Nine ? fundamental.GetProperty("debtQualificationSha256").GetString() : null));
                     }
                 }
                 if (all.Count == 0)
@@ -110,6 +112,7 @@ public static class AdmissionExport
             Targets = new[] { "Medium", "Long" }.Select(StudyTarget.Resolve).Select(target => new { target.Name, target.HorizonSessions,
                 target.TargetId, target.Boundaries, target.BoundaryRule, target.RoundTripCostBps }).ToArray(),
             policy.UnresolvedSymbols, PriceBasis = "SplitAdjustedOHLCNoDividends", RoundTripCostBps = 20,
+            FundamentalProfile = policy.FundamentalProfile, FundamentalFeatureNames = CorporateFeatureProfiles.Names(policy.FundamentalProfile),
             PredictiveValidation = "NotEstablished", ProductionRelease = false, NativeRawCloseCertificateExpanded = false };
         using var reportStream = new FileStream(Path.Combine(output, "admission.json"), FileMode.CreateNew);
         JsonSerializer.Serialize(reportStream, report, new JsonSerializerOptions { WriteIndented = true });

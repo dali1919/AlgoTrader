@@ -154,6 +154,23 @@ class NewPanelSourceTests(unittest.TestCase):
         migrations = json.loads((scope.parent / 'source-migrations.json').read_text())
         self.assertTrue(source_verifier.verify(root, binding, migrations))
 
+    def test_current_migration_dependency_tampering_is_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'current.cs').write_bytes(b'current')
+            (root / 'archived.cs').write_bytes(b'frozen')
+            (root / 'profiles.cs').write_bytes(b'profiles')
+            frozen = hashlib.sha256(b'frozen').hexdigest()
+            binding = {'nativeSources': {'current.cs': frozen}}
+            migrations = {'current.cs': {'frozenSourceSha256': frozen,
+                'currentSourceSha256': hashlib.sha256(b'current').hexdigest(), 'archivedSourcePath': 'archived.cs',
+                'reason': 'Explicit current dependency; historical source unchanged',
+                'currentSourceDependencies': {'profiles.cs': hashlib.sha256(b'profiles').hexdigest()}}}
+            self.assertTrue(source_verifier.verify(root, binding, migrations))
+            (root / 'profiles.cs').write_bytes(b'changed')
+            with self.assertRaises(ValueError):
+                source_verifier.verify(root, binding, migrations)
+
 
 if __name__ == '__main__':
     unittest.main()

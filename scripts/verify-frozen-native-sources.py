@@ -25,4 +25,9 @@ def verify(root, binding, migrations):
               or not migration.get('reason')
               or digest(migration['archivedSourcePath']) != expected):
             raise ValueError('Frozen or current native-source identity mismatch: ' + name)
+        if migration is not None:
+            for dependency, expected_dependency in migration.get('currentSourceDependencies', {}).items():
+                if digest(dependency) != expected_dependency:
+                    raise ValueError('Current native-source dependency identity mismatch: ' + dependency)
     return True
+

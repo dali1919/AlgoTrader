@@ -1,14 +1,17 @@
 using System.Text.Json;
 using AlgoTrader.Fundamental.Sources;
+using AlgoTrader.Fundamental.Features;
 
 namespace JointAdmission;
 
 public static class FundamentalIntervals
 {
-    public static Dictionary<DateOnly, JsonElement> Read(byte[] bytes, string symbol, DateOnly[] calendar)
+    public static Dictionary<DateOnly, JsonElement> Read(byte[] bytes, string symbol, DateOnly[] calendar,
+        string profile = CorporateFeatureProfiles.Nine)
     {
         var result = new Dictionary<DateOnly, JsonElement>();
         var expectedIndex = 0;
+        CorporateFeatureProfiles.Names(profile);
         using var reader = new StringReader(System.Text.Encoding.UTF8.GetString(bytes));
         while (reader.ReadLine() is { } line)
         {
@@ -28,15 +31,36 @@ public static class FundamentalIntervals
                 throw new InvalidDataException("Fundamental intervals must form the exact original calendar partition.");
             }
             expectedIndex = end;
-            if (!row.GetProperty("complete").GetBoolean())
+            var sourceProfile = row.TryGetProperty("profile", out var declaredProfile)
+                ? declaredProfile.GetString() : CorporateFeatureProfiles.Nine;
+            if (sourceProfile is not (CorporateFeatureProfiles.Nine or CorporateFeatureProfiles.Eight)
+                || profile == CorporateFeatureProfiles.Nine && sourceProfile != CorporateFeatureProfiles.Nine)
+            {
+                throw new InvalidDataException("Fundamental source profile cannot be silently relabelled.");
+            }
+            var values = row.GetProperty("valuesAtStart");
+            var expectedWidth = sourceProfile == CorporateFeatureProfiles.Nine ? 9 : 8;
+            if (values.GetArrayLength() != expectedWidth
+                || sourceProfile == CorporateFeatureProfiles.Eight && (!row.TryGetProperty("featureNames", out var names)
+                    || !names.EnumerateArray().Select(value => value.GetString()).SequenceEqual(CorporateFeatureProfiles.Names(profile))))
+            {
+                throw new InvalidDataException("Fundamental values must match their declared ordered schema.");
+            }
+            var selected = SelectedValues(row, profile);
+            var allFinite = selected.All(value => value.ValueKind == JsonValueKind.Number && double.IsFinite(value.GetDouble()));
+            if (sourceProfile == CorporateFeatureProfiles.Eight && row.GetProperty("complete").GetBoolean() != allFinite)
+            {
+                throw new InvalidDataException("A canonical P8 completeness flag must agree with its eight finite values.");
+            }
+            if (profile == CorporateFeatureProfiles.Eight && !allFinite
+                || profile == CorporateFeatureProfiles.Nine && !row.GetProperty("complete").GetBoolean())
             {
                 continue;
             }
-            var values = row.GetProperty("valuesAtStart");
-            var proof = row.GetProperty("debtQualificationSha256").GetString();
-            if (values.GetArrayLength() != 9 || values.EnumerateArray().Any(value => value.ValueKind != JsonValueKind.Number || !double.IsFinite(value.GetDouble()))
-                || row.GetProperty("missing").GetArrayLength() != 0 || row.GetProperty("debtQualificationPolicy").GetString() != SecDebtResolver.Policy
-                || proof is null || proof.Length != 64 || !proof.All(Uri.IsHexDigit)
+            var proof = row.TryGetProperty("debtQualificationSha256", out var debtProof) ? debtProof.GetString() : null;
+            if (!allFinite || profile == CorporateFeatureProfiles.Nine && (row.GetProperty("missing").GetArrayLength() != 0
+                    || row.GetProperty("debtQualificationPolicy").GetString() != SecDebtResolver.Policy
+                    || proof is null || proof.Length != 64 || !proof.All(Uri.IsHexDigit))
                 || string.IsNullOrWhiteSpace(row.GetProperty("snapshotAtStart").GetString())
                 || DateTimeOffset.Parse(row.GetProperty("decisionAtStart").GetString()!) > DateTimeOffset.Parse(calendar[first].ToString("yyyy-MM-dd") + "T23:59:59Z"))
             {
@@ -52,5 +76,12 @@ public static class FundamentalIntervals
             throw new InvalidDataException("Missing issuer or incomplete fundamental partition.");
         }
         return result;
+    }
+
+    public static JsonElement[] SelectedValues(JsonElement row, string profile)
+    {
+        var values = row.GetProperty("valuesAtStart").EnumerateArray().ToArray();
+        return profile == CorporateFeatureProfiles.Eight && values.Length == 9
+            ? values.Where((_, index) => index != 3).ToArray() : values;
     }
 }

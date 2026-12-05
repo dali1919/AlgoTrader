@@ -3,12 +3,14 @@ namespace AlgoTrader.Fundamental.Features;
 public sealed class CorporateFeatureBuilder
 {
     public FundamentalFeatureSnapshot Build(string symbol, string issuer, DateTimeOffset decision,
-        FundamentalFactVersion[] facts, FundamentalKnowledgeMode mode, int maximumAgeDays = 180)
+        FundamentalFactVersion[] facts, FundamentalKnowledgeMode mode, int maximumAgeDays = 180,
+        string profile = CorporateFeatureProfiles.Nine)
     {
         if (maximumAgeDays < 1)
         {
             throw new ArgumentOutOfRangeException(nameof(maximumAgeDays));
         }
+        CorporateFeatureProfiles.Names(profile);
         var reported = FundamentalAsOfReader.Read(facts, issuer, decision, mode);
         var eligible = CorporateFlowNormalizer.Normalize(reported);
         var used = new List<FundamentalFactVersion>();
@@ -116,9 +118,10 @@ public sealed class CorporateFeatureBuilder
             ["RevenueYoY", "OperatingMargin", "CfoToAssets", "DebtToAssets", "Accruals", "MarginChangeYoY", "NetMargin", "NetIncomeYoY", "AssetsGrowthYoY"],
             values, Enumerable.Repeat(age, values.Length).ToArray(), mode,
             used.Distinct().OrderBy(fact => fact.Concept).ThenBy(fact => fact.PeriodEnd).ThenBy(fact => fact.PeriodStart).ToArray());
-        return snapshot with
+        var sealedSnapshot = snapshot with
         {
             Id = FundamentalFeatureSnapshot.ComputeId(snapshot)
         };
+        return profile == CorporateFeatureProfiles.Eight ? CorporateFeatureProfiles.ProjectEight(sealedSnapshot) : sealedSnapshot;
     }
 }

@@ -5,6 +5,12 @@ using AlgoTrader.Fundamental.Sources;
 using FundamentalCoverage;
 
 var options = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+if (args.Length is not (3 or 4))
+{
+    throw new ArgumentException("Expected inputs.json sessions.json new-output.jsonl [corporate-profile].");
+}
+var profile = args.Length == 4 ? args[3] : CorporateFeatureProfiles.Nine;
+var featureNames = CorporateFeatureProfiles.Names(profile);
 var inputs = JsonDocument.Parse(await File.ReadAllTextAsync(args[0])).RootElement;
 var decisions = JsonDocument.Parse(await File.ReadAllTextAsync(args[1])).RootElement;
 await using var output = new StreamWriter(new FileStream(args[2], FileMode.CreateNew));
@@ -39,7 +45,7 @@ foreach (var input in inputs.EnumerateArray())
         var index = new FundamentalAsOfIndex(facts, FundamentalKnowledgeMode.HistoricalReconstruction);
         var builder = new CorporateFeatureBuilder();
         var boundaries = FundamentalCoverageIntervals.Boundaries(facts, closes, 180);
-        var counts = new int[9];
+        var counts = new int[featureNames.Count];
         var complete = 0;
         var intervals = new List<object>();
         for (var interval = 0; interval < boundaries.Length - 1; interval++)
@@ -47,7 +53,7 @@ foreach (var input in inputs.EnumerateArray())
             var first = boundaries[interval];
             var end = boundaries[interval + 1];
             var snapshot = builder.Build(symbol, cik, closes[first], index.Read(cik, closes[first]),
-                FundamentalKnowledgeMode.HistoricalReconstruction, 180);
+                FundamentalKnowledgeMode.HistoricalReconstruction, 180, profile);
             snapshot.Validate();
             var length = end - first;
             for (var feature = 0; feature < counts.Length; feature++)
@@ -65,10 +71,12 @@ foreach (var input in inputs.EnumerateArray())
                 throughSession = sessions[end - 1].GetProperty("session").GetString(),
                 coveredSessions = length,
                 complete = full,
+                profile,
+                featureNames,
                 valuesAtStart = snapshot.Values,
                 snapshotAtStart = snapshot.Id,
-                debtQualificationPolicy = SecDebtResolver.Policy,
-                debtQualificationSha256 = snapshot.HasQualifiedDebt()
+                debtQualificationPolicy = profile == CorporateFeatureProfiles.Nine ? SecDebtResolver.Policy : null,
+                debtQualificationSha256 = profile == CorporateFeatureProfiles.Nine && snapshot.HasQualifiedDebt()
                     ? snapshot.Dependencies.Single(fact => fact.Concept == FundamentalFeatureSnapshot.DebtQualificationConcept).SourceHash : null,
                 missing = snapshot.FeatureNames.Where((_, i) => !snapshot.Values[i].HasValue).ToArray(),
                 sourceSha256 = hash,

@@ -12,7 +12,7 @@ public static class PointReturnAdapter
         RequireFitting(rows, cutoff);
         var transform = CompleteCorporateTransform.Fit(rows);
         var context = new MLContext(1919);
-        var data = context.Data.LoadFromEnumerable(rows.Select(row => Input(row, transform)), Definition());
+        var data = context.Data.LoadFromEnumerable(rows.Select(row => Input(row, transform)), Definition(transform.Lower.Length));
         var estimator = context.Regression.Trainers.LightGbm(new LightGbmRegressionTrainer.Options
         {
             LabelColumnName = nameof(PointReturnInput.Label), FeatureColumnName = nameof(PointReturnInput.Features),
@@ -38,7 +38,7 @@ public static class PointReturnAdapter
         var context = new MLContext(1919);
         using var stream = new MemoryStream(model.Pipeline, false);
         var pipeline = context.Model.Load(stream, out _);
-        var data = context.Data.LoadFromEnumerable(rows.Select(row => Input(row, model.Transform)), Definition());
+        var data = context.Data.LoadFromEnumerable(rows.Select(row => Input(row, model.Transform)), Definition(model.Transform.Lower.Length));
         var scores = context.Data.CreateEnumerable<PointReturnOutput>(pipeline.Transform(data), false).Select(row => (double)row.Score).ToArray();
         if (scores.Any(value => !double.IsFinite(value)))
         {
@@ -63,10 +63,10 @@ public static class PointReturnAdapter
         Label = (float)(row.ForwardReturn ?? 0), Features = row.Technical.Concat(transform.Apply(row.Fundamental)).ToArray()
     };
 
-    private static SchemaDefinition Definition()
+    private static SchemaDefinition Definition(int corporateWidth)
     {
         var definition = SchemaDefinition.Create(typeof(PointReturnInput));
-        definition[nameof(PointReturnInput.Features)].ColumnType = new VectorDataViewType(NumberDataViewType.Single, 59);
+        definition[nameof(PointReturnInput.Features)].ColumnType = new VectorDataViewType(NumberDataViewType.Single, 50 + corporateWidth);
         return definition;
     }
 }

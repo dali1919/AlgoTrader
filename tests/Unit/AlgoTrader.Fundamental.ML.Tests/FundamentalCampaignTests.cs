@@ -13,8 +13,9 @@ namespace AlgoTrader.Fundamental.ML.Tests;
 [TestFixture]
 public sealed class FundamentalCampaignTests
 {
-    [Test]
-    public async Task RunAsync_RetainedCorporateInputs_TrainsArchivesReplaysAndRejectsTampering()
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task RunAsync_RetainedCorporateInputs_TrainsArchivesReplaysAndRejectsTampering(bool eightFactor)
     {
         var root = Path.Combine(Path.GetTempPath(), "fundamental-campaign-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(Path.Combine(root, "sources", "sec"));
@@ -102,6 +103,12 @@ public sealed class FundamentalCampaignTests
                 MinimumCalibrationDates: 10, MinimumWeightRows: 20, MinimumWeightDates: 10, MaximumFeatureAgeDays: 180,
                 MinimumFeatureCoverage: 1, ProducerCalibrationMonths: 12, LearnedFusion: new LearnedEnsembleOptions(MinimumClassSupport: 3,
                     MinimumTrainingDates: 20, MinimumCalibrationRows: 20, MinimumCalibrationDates: 10));
+            if (eightFactor)
+            {
+                request = request with { Profile = CorporateFeatureProfiles.Eight, FundamentalFeatures = null };
+                Assert.DoesNotThrow(request.Validate);
+                Assert.Throws<ArgumentException>(() => (request with { FundamentalFeatures = ["NetMargin"] }).Validate());
+            }
             var requestJson = System.Text.Json.Nodes.JsonNode.Parse(JsonSerializer.Serialize(request))!;
             requestJson["ObservationStart"] = "2013-01-01T00:00:00Z";
             requestJson["Folds"]![0]!["IsOofHistoryOnly"] = true;
@@ -111,6 +118,11 @@ public sealed class FundamentalCampaignTests
             await FundamentalComparisonStudy.RunAsync(request, output);
             var testJson = new JsonSerializerOptions { Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() } };
             var savedFeatures = JsonSerializer.Deserialize<FundamentalFeatureSnapshot[]>(await File.ReadAllTextAsync(Path.Combine(output, "feature-snapshots.json")), testJson)!;
+            if (eightFactor)
+            {
+                Assert.That(savedFeatures.All(row => row.Profile == CorporateFeatureProfiles.Eight
+                    && row.FeatureNames.SequenceEqual(CorporateFeatureProfiles.Names(CorporateFeatureProfiles.Eight))), Is.True);
+            }
             Assert.That(savedFeatures.All(row => row.DecisionAt >= At(2013)), Is.True, "Warm-up prices must never become learning observations before the declared start.");
             var technicalArtifact = JsonSerializer.Deserialize<TechnicalTrendModel>(await File.ReadAllTextAsync(Path.Combine(output, "Short-fixture", "technical.model.json")), testJson)!;
             using var support = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(output, "Short-fixture", "support.json")));

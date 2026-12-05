@@ -4,6 +4,13 @@ All corporate debt features use `SEC-BalanceSheet-DisjointDebt-v2`. This is an a
 
 ## Canonical definition and evidence
 
+The explicit `Corporate-NonDebt-P8-v1` profile omits `DebtToAssets` altogether and
+requires all eight other corporate factors. It carries a distinct schema/content
+identity and makes no debt-qualification claim. It never imputes debt, relabels a
+mixed debt/lease amount, or weakens any nine-factor v2 gate. P8 preprocessing and
+inference also reject missing selected values before median imputation. See
+[joint reconstruction admission](../research/joint-admission/README.md).
+
 `DebtToAssets` uses explicitly reported current borrowing plus explicitly reported noncurrent borrowing from the same consolidated, instant balance-sheet context and filing as assets. Operating/finance leases are outside this borrowing-only definition. A known borrowing aggregate containing lease descendants must be decomposed into reconciled, disjoint borrowing children. A maturity reported in a note is not added to an aggregate already reported on the balance sheet.
 
 `DebtCurrent` is explicitly lease-inclusive in the SEC taxonomy description. A leaf with that name is not a borrowing-only amount, even if no lease descendant is reported. Require a reconciled decomposition into disjoint borrowing and lease children; otherwise quarantine it. An undisclosed lease amount is not zero. `LongTermNotesPayable` explicitly excludes the current portion and is classified as noncurrent even without a `Noncurrent` name suffix; `ConvertibleDebtNoncurrent` is also an explicitly noncurrent borrowing concept. Both retain the same filing, context, reconciliation, sign and overlap controls. Retained [SEC CompanyFacts metadata](https://data.sec.gov/api/xbrl/companyfacts/CIK0000318154.json) supplies these standard definitions; filing evidence still determines the actual partition.

@@ -63,3 +63,7 @@ If an independent market reference or its credentials are unavailable, complete 
 
 The [100-issuer pilot](../research/data-expansion/PILOT100.md) adds a frozen roster, resumable source capture, explicit lifecycle stress cases and native per-feature coverage reporting. Its bounded filing sample measures feasibility and does not replace the earlier exhaustive issuer evidence or establish new market/joint admission. No model training is part of that campaign.
 
+
+## Authenticated primary market capture
+
+The [authenticated market pilot](AUTHENTICATED_MARKET_PILOT.md) provides quota-bounded primary collection and independent all-field OHLC diagnostics for the frozen roster. Numerical corroboration, historical security identity and native joint admission remain separate. Credentials stay outside tracked configuration and evidence bundles.

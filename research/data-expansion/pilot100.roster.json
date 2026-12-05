@@ -1,0 +1,816 @@
+{
+  "protocolSha256": "a8a22c3af68e107448891f2ebd5053024915542978418f384bf7cd516e2345cb",
+  "frozenAt": "2026-11-16T16:44:50.858958+00:00",
+  "sourceReference": "1d24e2c354cad4244d1897956c95eff574af62aa",
+  "selectionLimitations": [
+    "Purposive contemporary feasibility sample, not historical membership or representative investment population",
+    "No historical size stratification could be established from the available metadata; disclose this departure from the study design rather than infer old market caps",
+    "Some inherited entities have successor or special accounting scopes; per-CIK diagnostics do not qualify historical price/security joins",
+    "One preliminary AAPL CompanyFacts connectivity response was inspected before freeze; no return targets were requested and it was not retained as a campaign input"
+  ],
+  "filingSampleBudgetPerIssuer": 3,
+  "temporalMode": "HistoricalReconstruction",
+  "throughSession": "2026-10-28",
+  "roster": [
+    {
+      "symbol": "ABT",
+      "cik": "0000001800",
+      "origin": "retained62",
+      "officialCurrentName": "ABBOTT LABORATORIES",
+      "currentSic": "2834",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "ADBE",
+      "cik": "0000796343",
+      "origin": "retained62",
+      "officialCurrentName": "ADOBE INC.",
+      "currentSic": "7372",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "AEE",
+      "cik": "0001002910",
+      "origin": "retained62",
+      "officialCurrentName": "AMEREN CORP",
+      "currentSic": "4931",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "AEP",
+      "cik": "0000004904",
+      "origin": "retained62",
+      "officialCurrentName": "AMERICAN ELECTRIC POWER CO INC",
+      "currentSic": "4911",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "AMAT",
+      "cik": "0000006951",
+      "origin": "retained62",
+      "officialCurrentName": "APPLIED MATERIALS INC /DE",
+      "currentSic": "3674",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "AMD",
+      "cik": "0000002488",
+      "origin": "retained62",
+      "officialCurrentName": "ADVANCED MICRO DEVICES INC",
+      "currentSic": "3674",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "AMGN",
+      "cik": "0000318154",
+      "origin": "retained62",
+      "officialCurrentName": "AMGEN INC",
+      "currentSic": "2836",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "AMZN",
+      "cik": "0001018724",
+      "origin": "retained62",
+      "officialCurrentName": "AMAZON COM INC",
+      "currentSic": "5961",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "APD",
+      "cik": "0000002969",
+      "origin": "retained62",
+      "officialCurrentName": "Air Products & Chemicals, Inc.",
+      "currentSic": "2810",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "AWK",
+      "cik": "0001410636",
+      "origin": "retained62",
+      "officialCurrentName": "American Water Works Company, Inc.",
+      "currentSic": "4941",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "BBY",
+      "cik": "0000764478",
+      "origin": "retained62",
+      "officialCurrentName": "BEST BUY CO INC",
+      "currentSic": "5731",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "CAT",
+      "cik": "0000018230",
+      "origin": "retained62",
+      "officialCurrentName": "CATERPILLAR INC",
+      "currentSic": "3531",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "CCL",
+      "cik": "0000815097",
+      "origin": "retained62",
+      "officialCurrentName": "Carnival Corp Ltd.",
+      "currentSic": "4400",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "CHD",
+      "cik": "0000313927",
+      "origin": "retained62",
+      "officialCurrentName": "CHURCH & DWIGHT CO INC /DE/",
+      "currentSic": "2840",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "CL",
+      "cik": "0000021665",
+      "origin": "retained62",
+      "officialCurrentName": "COLGATE PALMOLIVE CO",
+      "currentSic": "2844",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "COP",
+      "cik": "0001163165",
+      "origin": "retained62",
+      "officialCurrentName": "CONOCOPHILLIPS",
+      "currentSic": "2911",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "CSCO",
+      "cik": "0000858877",
+      "origin": "retained62",
+      "officialCurrentName": "CISCO SYSTEMS, INC.",
+      "currentSic": "3576",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "CVS",
+      "cik": "0000064803",
+      "origin": "retained62",
+      "officialCurrentName": "CVS HEALTH Corp",
+      "currentSic": "5912",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "CVX",
+      "cik": "0000093410",
+      "origin": "retained62",
+      "officialCurrentName": "CHEVRON CORP",
+      "currentSic": "2911",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "D",
+      "cik": "0000715957",
+      "origin": "retained62",
+      "officialCurrentName": "DOMINION ENERGY, INC",
+      "currentSic": "4911",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "DE",
+      "cik": "0000315189",
+      "origin": "retained62",
+      "officialCurrentName": "DEERE & CO",
+      "currentSic": "3523",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "DOV",
+      "cik": "0000029905",
+      "origin": "retained62",
+      "officialCurrentName": "DOVER Corp",
+      "currentSic": "3530",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "DUK",
+      "cik": "0001326160",
+      "origin": "retained62",
+      "officialCurrentName": "Duke Energy CORP",
+      "currentSic": "4931",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "EBAY",
+      "cik": "0001065088",
+      "origin": "retained62",
+      "officialCurrentName": "EBAY INC",
+      "currentSic": "7389",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "ED",
+      "cik": "0001047862",
+      "origin": "retained62",
+      "officialCurrentName": "CONSOLIDATED EDISON INC",
+      "currentSic": "4931",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "EIX",
+      "cik": "0000827052",
+      "origin": "retained62",
+      "officialCurrentName": "EDISON INTERNATIONAL",
+      "currentSic": "4911",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "ELV",
+      "cik": "0001156039",
+      "origin": "retained62",
+      "officialCurrentName": "Elevance Health, Inc.",
+      "currentSic": "6324",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "EOG",
+      "cik": "0000821189",
+      "origin": "retained62",
+      "officialCurrentName": "EOG RESOURCES INC",
+      "currentSic": "1311",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "FMC",
+      "cik": "0000037785",
+      "origin": "retained62",
+      "officialCurrentName": "FMC CORP",
+      "currentSic": "2800",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "GD",
+      "cik": "0000040533",
+      "origin": "retained62",
+      "officialCurrentName": "GENERAL DYNAMICS CORP",
+      "currentSic": "3730",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "GEHC",
+      "cik": "0001932393",
+      "origin": "retained62",
+      "officialCurrentName": "GE HealthCare Technologies Inc.",
+      "currentSic": "3844",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "GILD",
+      "cik": "0000882095",
+      "origin": "retained62",
+      "officialCurrentName": "GILEAD SCIENCES, INC.",
+      "currentSic": "2836",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "GWW",
+      "cik": "0000277135",
+      "origin": "retained62",
+      "officialCurrentName": "W.W. GRAINGER, INC.",
+      "currentSic": "5000",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "HON",
+      "cik": "0000773840",
+      "origin": "retained62",
+      "officialCurrentName": "HONEYWELL INTERNATIONAL INC",
+      "currentSic": "3724",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "HSY",
+      "cik": "0000047111",
+      "origin": "retained62",
+      "officialCurrentName": "HERSHEY CO",
+      "currentSic": "2060",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "JNJ",
+      "cik": "0000200406",
+      "origin": "retained62",
+      "officialCurrentName": "JOHNSON & JOHNSON",
+      "currentSic": "2834",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "KMB",
+      "cik": "0000055785",
+      "origin": "retained62",
+      "officialCurrentName": "KIMBERLY CLARK CORP",
+      "currentSic": "2670",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "KO",
+      "cik": "0000021344",
+      "origin": "retained62",
+      "officialCurrentName": "COCA COLA CO",
+      "currentSic": "2080",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "LNG",
+      "cik": "0000003570",
+      "origin": "retained62",
+      "officialCurrentName": "Cheniere Energy, Inc.",
+      "currentSic": "4924",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "MKC",
+      "cik": "0000063754",
+      "origin": "retained62",
+      "officialCurrentName": "MCCORMICK & CO INC",
+      "currentSic": "2090",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "MO",
+      "cik": "0000764180",
+      "origin": "retained62",
+      "officialCurrentName": "ALTRIA GROUP, INC.",
+      "currentSic": "2111",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "MRK",
+      "cik": "0000310158",
+      "origin": "retained62",
+      "officialCurrentName": "Merck & Co., Inc.",
+      "currentSic": "2834",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "MSFT",
+      "cik": "0000789019",
+      "origin": "retained62",
+      "officialCurrentName": "MICROSOFT CORP",
+      "currentSic": "7372",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "NEE",
+      "cik": "0000753308",
+      "origin": "retained62",
+      "officialCurrentName": "NEXTERA ENERGY INC",
+      "currentSic": "4911",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "OKE",
+      "cik": "0001039684",
+      "origin": "retained62",
+      "officialCurrentName": "ONEOK INC /NEW/",
+      "currentSic": "4923",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "ORCL",
+      "cik": "0001341439",
+      "origin": "retained62",
+      "officialCurrentName": "ORACLE CORP",
+      "currentSic": "7372",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "PEP",
+      "cik": "0000077476",
+      "origin": "retained62",
+      "officialCurrentName": "PEPSICO INC",
+      "currentSic": "2080",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "PFE",
+      "cik": "0000078003",
+      "origin": "retained62",
+      "officialCurrentName": "PFIZER INC",
+      "currentSic": "2834",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "PG",
+      "cik": "0000080424",
+      "origin": "retained62",
+      "officialCurrentName": "PROCTER & GAMBLE Co",
+      "currentSic": "2840",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "PM",
+      "cik": "0001413329",
+      "origin": "retained62",
+      "officialCurrentName": "Philip Morris International Inc.",
+      "currentSic": "2111",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "PPL",
+      "cik": "0000922224",
+      "origin": "retained62",
+      "officialCurrentName": "PPL Corp",
+      "currentSic": "4911",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "SBUX",
+      "cik": "0000829224",
+      "origin": "retained62",
+      "officialCurrentName": "STARBUCKS CORP",
+      "currentSic": "5810",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "SHW",
+      "cik": "0000089800",
+      "origin": "retained62",
+      "officialCurrentName": "SHERWIN WILLIAMS CO",
+      "currentSic": "5200",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "SLB",
+      "cik": "0000087347",
+      "origin": "retained62",
+      "officialCurrentName": "SLB LIMITED/NV",
+      "currentSic": "1389",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "STZ",
+      "cik": "0000016918",
+      "origin": "retained62",
+      "officialCurrentName": "CONSTELLATION BRANDS, INC.",
+      "currentSic": "2080",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "TAP",
+      "cik": "0000024545",
+      "origin": "retained62",
+      "officialCurrentName": "MOLSON COORS BEVERAGE CO",
+      "currentSic": "2082",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "TXN",
+      "cik": "0000097476",
+      "origin": "retained62",
+      "officialCurrentName": "TEXAS INSTRUMENTS INC",
+      "currentSic": "3674",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "UNP",
+      "cik": "0000100885",
+      "origin": "retained62",
+      "officialCurrentName": "UNION PACIFIC CORP",
+      "currentSic": "4011",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "WDC",
+      "cik": "0000106040",
+      "origin": "retained62",
+      "officialCurrentName": "WESTERN DIGITAL CORP",
+      "currentSic": "3572",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "WEC",
+      "cik": "0000783325",
+      "origin": "retained62",
+      "officialCurrentName": "WEC ENERGY GROUP, INC.",
+      "currentSic": "4931",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "WMT",
+      "cik": "0000104169",
+      "origin": "retained62",
+      "officialCurrentName": "Walmart Inc.",
+      "currentSic": "5331",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "XOM",
+      "cik": "0002115436",
+      "origin": "retained62",
+      "officialCurrentName": "ExxonMobil Holdings Corp",
+      "currentSic": "2911",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "AAPL",
+      "cik": "0000320193",
+      "origin": "new-active",
+      "officialCurrentName": "Apple Inc.",
+      "currentSic": "3571",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "IBM",
+      "cik": "0000051143",
+      "origin": "new-active",
+      "officialCurrentName": "INTERNATIONAL BUSINESS MACHINES CORP",
+      "currentSic": "3570",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "QCOM",
+      "cik": "0000804328",
+      "origin": "new-active",
+      "officialCurrentName": "QUALCOMM INC/DE",
+      "currentSic": "3663",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "INTC",
+      "cik": "0000050863",
+      "origin": "new-active",
+      "officialCurrentName": "INTEL CORP",
+      "currentSic": "3674",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "NVDA",
+      "cik": "0001045810",
+      "origin": "new-active",
+      "officialCurrentName": "NVIDIA CORP",
+      "currentSic": "3674",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "AVGO",
+      "cik": "0001730168",
+      "origin": "new-active",
+      "officialCurrentName": "Broadcom Inc.",
+      "currentSic": "3674",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "T",
+      "cik": "0000732717",
+      "origin": "new-active",
+      "officialCurrentName": "AT&T INC.",
+      "currentSic": "4813",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "VZ",
+      "cik": "0000732712",
+      "origin": "new-active",
+      "officialCurrentName": "VERIZON COMMUNICATIONS INC",
+      "currentSic": "4813",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "MCD",
+      "cik": "0000063908",
+      "origin": "new-active",
+      "officialCurrentName": "MCDONALDS CORP",
+      "currentSic": "5812",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "HD",
+      "cik": "0000354950",
+      "origin": "new-active",
+      "officialCurrentName": "HOME DEPOT, INC.",
+      "currentSic": "5211",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "LOW",
+      "cik": "0000060667",
+      "origin": "new-active",
+      "officialCurrentName": "LOWES COMPANIES INC",
+      "currentSic": "5211",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "NKE",
+      "cik": "0000320187",
+      "origin": "new-active",
+      "officialCurrentName": "NIKE, Inc.",
+      "currentSic": "3021",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "EMR",
+      "cik": "0000032604",
+      "origin": "new-active",
+      "officialCurrentName": "EMERSON ELECTRIC CO",
+      "currentSic": "3600",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "UPS",
+      "cik": "0001090727",
+      "origin": "new-active",
+      "officialCurrentName": "UNITED PARCEL SERVICE INC",
+      "currentSic": "4210",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "FDX",
+      "cik": "0001048911",
+      "origin": "new-active",
+      "officialCurrentName": "FEDEX CORP",
+      "currentSic": "4513",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "ECL",
+      "cik": "0000031462",
+      "origin": "new-active",
+      "officialCurrentName": "ECOLAB INC.",
+      "currentSic": "2840",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "NEM",
+      "cik": "0001164727",
+      "origin": "new-active",
+      "officialCurrentName": "NEWMONT Corp /DE/",
+      "currentSic": "1040",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "F",
+      "cik": "0000037996",
+      "origin": "new-active",
+      "officialCurrentName": "FORD MOTOR CO",
+      "currentSic": "3711",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "ALXN",
+      "cik": "0000899866",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "ALEXION PHARMACEUTICALS, INC.",
+      "currentSic": "2834",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "CELG",
+      "cik": "0000816284",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "CELGENE CORP /DE/",
+      "currentSic": "2834",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "AGN",
+      "cik": "0001578845",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "Allergan plc",
+      "currentSic": "2834",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "ATVI",
+      "cik": "0000718877",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "Activision Blizzard, Inc.",
+      "currentSic": "7372",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "SPLK",
+      "cik": "0001353283",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "SPLUNK INC",
+      "currentSic": "7372",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "XLNX",
+      "cik": "0000743988",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "XILINX INC",
+      "currentSic": "3674",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "MXIM",
+      "cik": "0000743316",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "MAXIM INTEGRATED PRODUCTS INC",
+      "currentSic": "3674",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "BRCM",
+      "cik": "0001054374",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "BROADCOM CORP",
+      "currentSic": "3674",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "CA",
+      "cik": "0000356028",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "CA, INC.",
+      "currentSic": "7372",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "CTXS",
+      "cik": "0000877890",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "CITRIX SYSTEMS INC",
+      "currentSic": "7372",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "CERN",
+      "cik": "0000804753",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "CERNER Corp",
+      "currentSic": "7373",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "DPS",
+      "cik": "0001418135",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "Keurig Dr Pepper Inc.",
+      "currentSic": "2080",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "MON",
+      "cik": "0001110783",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "MONSANTO CO /NEW/",
+      "currentSic": "2870",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "TWTR",
+      "cik": "0001418091",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "TWITTER, INC.",
+      "currentSic": "7370",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "YHOO",
+      "cik": "0001011006",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "ALTABA INC.",
+      "currentSic": "",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "S",
+      "cik": "0000101830",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "SPRINT LLC",
+      "currentSic": "4813",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "WFM",
+      "cik": "0000865436",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "WHOLE FOODS MARKET INC",
+      "currentSic": "5411",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "KSU",
+      "cik": "0000054480",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "KANSAS CITY SOUTHERN",
+      "currentSic": "4011",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "APC",
+      "cik": "0000773910",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "ANADARKO PETROLEUM CORP",
+      "currentSic": "1311",
+      "securityLifecycleAdmission": "NotEstablished"
+    },
+    {
+      "symbol": "NBL",
+      "cik": "0000072207",
+      "origin": "lifecycle-stress",
+      "officialCurrentName": "NOBLE ENERGY INC",
+      "currentSic": "1311",
+      "securityLifecycleAdmission": "NotEstablished"
+    }
+  ]
+}

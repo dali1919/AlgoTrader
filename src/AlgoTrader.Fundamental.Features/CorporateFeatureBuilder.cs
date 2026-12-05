@@ -9,7 +9,8 @@ public sealed class CorporateFeatureBuilder
         {
             throw new ArgumentOutOfRangeException(nameof(maximumAgeDays));
         }
-        var eligible = CorporateFlowNormalizer.Normalize(FundamentalAsOfReader.Read(facts, issuer, decision, mode));
+        var reported = FundamentalAsOfReader.Read(facts, issuer, decision, mode);
+        var eligible = CorporateFlowNormalizer.Normalize(reported);
         var used = new List<FundamentalFactVersion>();
         var latestRevenue = eligible.Where(fact => fact.Concept == "Revenue" && fact.Unit == "USD" && fact.PeriodStart.HasValue)
             .OrderByDescending(fact => fact.PeriodEnd).FirstOrDefault();
@@ -27,6 +28,16 @@ public sealed class CorporateFeatureBuilder
         }
         double? Flow(string concept, DateOnly at)
         {
+            double? TrailingBridge()
+            {
+                var bridge = CorporateTrailingFlow.Build(reported, concept, at);
+                if (bridge is null)
+                {
+                    return null;
+                }
+                used.AddRange(bridge.Value.Dependencies);
+                return bridge.Value.Value;
+            }
             var candidates = eligible.Where(fact => fact.Concept == concept && fact.Unit == "USD" && fact.PeriodStart.HasValue).ToArray();
             var annual = candidates.Where(fact => fact.PeriodEnd == at
                 && at.DayNumber - fact.PeriodStart!.Value.DayNumber is >= 350 and <= 380).ToArray();
@@ -44,14 +55,14 @@ public sealed class CorporateFeatureBuilder
                     && cursor.DayNumber - fact.PeriodStart!.Value.DayNumber is >= 75 and <= 125).ToArray();
                 if (matching.Length != 1)
                 {
-                    return null;
+                    return TrailingBridge();
                 }
                 quarters.Add(matching[0]);
                 cursor = matching[0].PeriodStart!.Value.AddDays(-1);
             }
             if (at.DayNumber - cursor.DayNumber is < 350 or > 380)
             {
-                return null;
+                return TrailingBridge();
             }
             used.AddRange(quarters);
             return quarters.Sum(fact => fact.Value);

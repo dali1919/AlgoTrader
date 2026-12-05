@@ -7,9 +7,9 @@
   },
   "src/AlgoTrader.Fundamental.Features/CorporateFeatureBuilder.cs": {
     "frozenSourceSha256": "88d7ab134d1076cfc3d24091d8e21329fb4b18749f07cfdca25ce8f95436e8ad",
-    "currentSourceSha256": "0031cda95c44cd96d1b3a6238385e8054d2ccd9bd92253d8d602546a273eec44",
+    "currentSourceSha256": "114da68266d35b3ace8c35f4b20b87986fffc56a6dd366b61402ab2eea9a82eb",
     "archivedSourcePath": "research/new-panel-pilot/source-qualification/producer-sources/CorporateFeatureBuilder.cs.txt",
-    "reason": "Preserves the immutable historical producer. Current v2 rejects lease-inclusive DebtCurrent without a reconciled disjoint decomposition, recognizes explicitly noncurrent borrowing concepts, and requires DebtQualificationV2. Legacy debt markers and v1 study admission cannot certify current inputs. Rebuild data before a new study; historical receipts remain unchanged."
+    "reason": "Preserves the immutable historical producer. Current v2 rejects lease-inclusive DebtCurrent without a reconciled disjoint decomposition, recognizes explicitly noncurrent borrowing concepts, and requires DebtQualificationV2. Legacy debt markers and v1 study admission cannot certify current inputs. Rebuild data before a new study; historical receipts remain unchanged. Current source adds a bounded annual-plus-comparable-YTD trailing-flow fallback with all dependencies retained. Frozen producer bytes and results are unchanged; new data must be rebuilt and admitted before a new study."
   },
   "src/AlgoTrader.Fundamental.Features/FundamentalFeatureSnapshot.cs": {
     "frozenSourceSha256": "1c8dd62f779a028a044253f38637f46f4e9cf384297e55f74516190bf34754b7",

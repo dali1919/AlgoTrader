@@ -62,6 +62,18 @@ public static class SecDebtResolver
                     throw new ArgumentException("Instance bytes, exact filing and observation time must be bound together.");
                 }
             }
+            if (source.HtmlXml is not null || source.HtmlSha256 is not null || source.HtmlObservedAt is not null || source.HtmlUrl is not null)
+            {
+                if (source.HtmlXml is null || source.HtmlSha256 is null || source.HtmlObservedAt is null || source.HtmlUrl is null
+                    || !Uri.TryCreate(source.HtmlUrl, UriKind.Absolute, out var htmlUri) || htmlUri.Scheme != "https"
+                    || htmlUri.Host != "www.sec.gov" || !htmlUri.AbsolutePath.StartsWith(expected, StringComparison.Ordinal)
+                    || !(htmlUri.AbsolutePath.EndsWith(".htm", StringComparison.OrdinalIgnoreCase) || htmlUri.AbsolutePath.EndsWith(".html", StringComparison.OrdinalIgnoreCase))
+                    || source.HtmlObservedAt.Value.Offset != TimeSpan.Zero
+                    || !string.Equals(Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(source.HtmlXml))), source.HtmlSha256, StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new ArgumentException("Supplemental inline HTML bytes, filing URL and observation time must be bound together.");
+                }
+            }
             try
             {
                 graphs.Add(source.Accession, SecDebtCalculationNetwork.Parse(source.Xml,
@@ -146,7 +158,7 @@ public static class SecDebtResolver
             {
                 if (instances.TryGetValue(key.Accession, out var dates) && dates.TryGetValue(key.End, out var facts))
                 {
-                    values = facts.Values;
+                    values = new Dictionary<string, decimal?>(facts.Values, StringComparer.Ordinal);
                     radii = facts.Radii;
                     nonNumeric = facts.NonNumeric;
                 }
@@ -159,14 +171,15 @@ public static class SecDebtResolver
             if (!invalid.Contains(key.Accession) && values.Count > 0 && graphs.TryGetValue(key.Accession, out var networks))
             {
                 var candidates = networks.Where(network => network.Children.ContainsKey(Assets) && network.Children.ContainsKey(Balance)).ToArray();
-                var accepted = new List<(string Role, string[] Components, decimal Debt, string Reason)>();
+                var accepted = new List<(string Role, string[] Components, decimal Debt, string Reason, Dictionary<string, decimal?> Values)>();
                 foreach (var network in candidates)
                 {
+                    var candidateValues = new Dictionary<string, decimal?>(values, StringComparer.Ordinal);
                     (decimal? Debt, string[] Components, string Reason) result;
                     try
                     {
-                        result = Evaluate(network, values, radii, nonNumeric,
-                            source?.InstanceXml is not null ? networks : []);
+                        result = Evaluate(network, candidateValues, radii, nonNumeric,
+                            source?.InstanceXml is not null ? networks : [], source, cik, key.End);
                     }
                     catch (OverflowException)
                     {
@@ -175,7 +188,7 @@ public static class SecDebtResolver
                     status = result.Reason;
                     if (result.Debt.HasValue)
                     {
-                        accepted.Add((network.Role, result.Components, result.Debt.Value, result.Reason));
+                        accepted.Add((network.Role, result.Components, result.Debt.Value, result.Reason, candidateValues));
                     }
                 }
                 if (accepted.Count > 0 && accepted.Select(value => value.Debt).Distinct().Count() == 1
@@ -183,7 +196,8 @@ public static class SecDebtResolver
                     && accepted.Count == candidates.Length)
                 {
                     var selected = accepted.OrderBy(value => value.Role, StringComparer.Ordinal).First();
-                    (role, components, debt, reason) = selected;
+                    (role, components, debt, reason) = (selected.Role, selected.Components, selected.Debt, selected.Reason);
+                    values = selected.Values;
                     status = "Qualified";
                     if (source?.InstanceXml is not null && components.Append(Assets).Any(concept =>
                         group.Value.TryGetValue(concept, out var captured) && (!captured.HasValue
@@ -214,6 +228,18 @@ public static class SecDebtResolver
                 components,
                 debt
             });
+            if (debt.HasValue && reason.Contains("SupplementalInlineDebtTable:", StringComparison.Ordinal))
+            {
+                hash = MlContentIdentity.Compute(new
+                {
+                    baseQualificationHash = hash,
+                    inlineHtmlHash = source!.HtmlSha256
+                });
+                if (source.HtmlObservedAt > firstObserved)
+                {
+                    firstObserved = source.HtmlObservedAt.Value;
+                }
+            }
             resolutions.Add(new(cik, key.Accession, key.End, status, debt.HasValue ? reason : status, role, components, debt, available, firstObserved, hash));
         }
         return resolutions.ToArray();
@@ -221,7 +247,7 @@ public static class SecDebtResolver
 
     private static (decimal? Debt, string[] Components, string Reason) Evaluate(SecDebtCalculationNetwork network,
         Dictionary<string, decimal?> values, Dictionary<string, decimal> radii, HashSet<string> nonNumeric,
-        SecDebtCalculationNetwork[] supplementalNetworks)
+        SecDebtCalculationNetwork[] supplementalNetworks, SecDebtCalculationSource? source, string cik, DateOnly end)
     {
         var selected = new SortedSet<string>(StringComparer.Ordinal);
         var visited = new HashSet<string>(StringComparer.Ordinal);
@@ -341,6 +367,18 @@ public static class SecDebtResolver
             {
                 supplementalProofs.Add(supplementalProof);
                 return borrowingChildren.All(child => Walk(child, inCurrent, contribution, depth + 1));
+            }
+            if (!decomposable && (concept == "us-gaap_DebtCurrent"
+                || concept.Contains("Debt", StringComparison.Ordinal) && concept.Contains("Lease", StringComparison.Ordinal))
+                && SecDebtInlineTablePartition.TryRead(source, cik, end, concept, network, supplementalNetworks, DebtConcepts,
+                    values, out var tableChildren, out var tableProof))
+            {
+                foreach (var child in tableChildren)
+                {
+                    values[child.Key] = child.Value;
+                }
+                supplementalProofs.Add(tableProof);
+                return tableChildren.Keys.All(child => Walk(child, inCurrent, contribution, depth + 1));
             }
             if (concept == "us-gaap_DebtCurrent" && !decomposable)
             {
